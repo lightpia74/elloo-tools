@@ -1,0 +1,1857 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>공정일정킷 SiteGanttKit — 공사 공정표 간트차트 자동 생성 · 휴일 제외 · A4 공정표 인쇄</title>
+<meta name="description" content="인테리어·리모델링·건설·전기·설비 현장 공정표를 공종·시작일·소요일수만 넣으면 간트차트로 자동 생성합니다. 주말·공휴일 제외 계산, 선행공정 연쇄 자동 밀림, 투입 인원·공수·지연 D-day 경고, 고객·관리사무소 제출용 A4 가로/세로 공정표 PDF, 공사 안내 공고문 복사, CSV·JSON 백업. 설치 0·서버 전송 0·외부 CDN 0.">
+<link rel="icon" type="image/webp" href="data:image/webp;base64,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">
+<style>
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#eef1f5;color:#152238;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;font-size:14px;line-height:1.55}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3{margin:0}
+a{color:#1b3a66}
+.wrap{max-width:1120px;margin:0 auto;padding:0 12px}
+.top{background:linear-gradient(160deg,#131f38 0%,#1c3157 55%,#264a80 100%);color:#fff;padding:16px 0 18px;margin-bottom:14px}
+.top .wrap{max-width:1120px}
+.brandline{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.brandlogo{width:42px;height:42px;border-radius:12px;background:#fff;display:inline-flex;align-items:center;justify-content:center;padding:2px;flex:0 0 auto;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.brandlogo img.elloo,.elloo{width:36px;height:36px;aspect-ratio:1/1;object-fit:contain;display:block;border-radius:8px}
+.brand{font-size:19px;font-weight:900;letter-spacing:-.01em}
+.branden{font-size:13px;font-weight:700;color:#bfd3f2;letter-spacing:.02em}
+.ver{font-size:11.5px;color:#9db6dc;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:2px 9px}
+.tag-demo{font-size:11.5px;font-weight:800;background:#ffcf5c;color:#3d2a00;border-radius:999px;padding:2px 10px}
+.top h1{font-size:22px;letter-spacing:-.02em;margin:10px 0 6px;line-height:1.3}
+.top .lead{margin:0 0 10px;color:#dbe6f7;font-size:13.5px;line-height:1.65;max-width:900px}
+.top .lead b{color:#fff}
+.toprow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.privacy{font-size:12px;color:#b9cbe8;border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:3px 11px}
+.why{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.why>div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:11px;padding:9px 11px}
+.why b{display:block;font-size:12.5px;color:#fff}
+.why span{display:block;font-size:11.5px;color:#c4d5ef;line-height:1.5;margin-top:1px}
+.demo-banner{margin-top:10px;background:rgba(255,207,92,.14);border:1px solid rgba(255,207,92,.55);border-radius:11px;padding:9px 12px;font-size:12.5px;color:#fff3d6;line-height:1.6}
+.demo-banner b{color:#ffe39b}
+.card{background:#fff;border:1px solid #dde3ec;border-radius:15px;padding:14px 16px 16px;margin:0 0 14px;box-shadow:0 1px 3px rgba(20,38,74,.05)}
+.card h2{font-size:17px;letter-spacing:-.01em;margin-bottom:4px;color:#14264a}
+.card .sub{margin:0 0 10px;font-size:12.5px;color:#5d6c82;line-height:1.6}
+.badge{display:inline-block;font-size:11.5px;font-weight:800;background:#e8eef8;color:#1c3f73;border-radius:999px;padding:1px 9px;vertical-align:middle}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+fieldset{border:1px solid #e0e6ef;border-radius:12px;padding:10px 12px 12px;margin:0;min-width:0}
+legend{font-size:12.5px;font-weight:800;padding:0 5px;color:#1c3f73}
+.field{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1 1 170px;margin-top:6px}
+.field label,.lbl{font-size:12px;font-weight:700;color:#3a4a61}
+input[type=text],input[type=email],input[type=date],input[type=month],input[type=number],select,textarea{width:100%;border:1px solid #c5d0de;border-radius:9px;padding:8px 10px;font-size:14px;background:#fff;min-height:40px}
+textarea{resize:vertical;line-height:1.6;min-height:74px}
+input:focus,select:focus,textarea:focus{outline:2px solid #3d6fb5;outline-offset:-1px;border-color:#3d6fb5}
+button{cursor:pointer}
+.primary{background:#1c3f73;color:#fff;border:1px solid #16325c;border-radius:10px;padding:9px 15px;font-weight:800;min-height:42px}
+.primary:hover{background:#17345f}
+.ghost{background:#fff;color:#1c3f73;border:1px solid #b9c7da;border-radius:10px;padding:8px 13px;font-weight:700;min-height:40px}
+.ghost:hover{background:#f2f6fb}
+.danger{background:#b0261c;color:#fff;border:1px solid #8f1d15;border-radius:10px;padding:8px 14px;font-weight:800;min-height:40px}
+.sm{padding:6px 11px;min-height:34px;font-size:12.5px;border-radius:9px}
+.btnlike{display:inline-flex;align-items:center;justify-content:center;background:#fff;color:#1c3f73;border:1px solid #b9c7da;border-radius:10px;padding:8px 13px;font-weight:700;min-height:40px;cursor:pointer;font-size:13px}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hint{font-size:12px;color:#5d6c82;line-height:1.55}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chipbtn{border:1px solid #b9c7da;background:#f6f9fd;color:#1c3f73;border-radius:999px;padding:6px 13px;font-weight:800;font-size:12.5px;min-height:34px}
+.chipbtn.on{background:#1c3f73;color:#fff;border-color:#1c3f73}
+.presetgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.presetbtn{position:relative;text-align:left;border:1.5px solid #d5dde9;border-radius:12px;background:#fbfcfe;padding:10px 11px 10px;display:flex;flex-direction:column;gap:2px;min-height:78px}
+.presetbtn b{font-size:13.5px;color:#14264a;line-height:1.35}
+.presetbtn span{font-size:11.5px;color:#62728a;line-height:1.45}
+.presetbtn em{font-style:normal;font-size:11px;font-weight:800;color:#1c3f73;background:#e8eef8;border-radius:999px;padding:0 7px;align-self:flex-start;margin-bottom:2px}
+.presetbtn.on{border-color:#1c3f73;background:#edf3fb;box-shadow:0 0 0 2px rgba(28,63,115,.12) inset}
+.optbar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:10px;background:#f6f8fb;border:1px solid #dde4ee;border-radius:11px;padding:8px 12px}
+.optbar label{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:#2c3c53;cursor:pointer}
+input[type=checkbox]{width:17px;height:17px;accent-color:#1c3f73;flex:0 0 auto;margin-top:1px}
+.optbar input[type=checkbox]{margin-top:0}
+.optbar .sep{flex:1 1 8px}
+.tasks{margin-top:10px;display:flex;flex-direction:column;gap:8px}
+.taskcard{border:1px solid #dbe2ec;border-radius:12px;background:#fbfcfe;padding:9px 10px 10px}
+.taskcard.done{background:#f3f8f4;border-color:#c3ddcb}
+.taskcard .thead{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+.taskcard .tno{font-size:11.5px;font-weight:900;color:#fff;background:#1c3f73;border-radius:999px;padding:1px 8px}
+.taskcard .tdate{margin-left:auto;font-size:12px;font-weight:800;color:#1c3f73}
+.taskcard .tdate.late{color:#b0261c}
+.taskcard .tdate.wait{color:#5d6c82}
+.taskcard .tfields{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:flex-end}
+.tf{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1 1 130px}
+.tf.w-name{flex:2 1 190px}
+.tf.w-cat{flex:0 1 108px}
+.tf.w-date{flex:0 1 140px}
+.tf.w-num{flex:0 1 76px}
+.tf.w-pred{flex:0 1 140px}
+.tf.w-memo{flex:2 1 190px}
+.tf label{font-size:11px;font-weight:700;color:#5d6c82}
+.tf input,.tf select{min-height:36px;padding:6px 8px;font-size:13px}
+.tf .chk{display:inline-flex;align-items:center;gap:5px;min-height:36px;font-size:12.5px;font-weight:700;color:#2c3c53;white-space:nowrap}
+.tbtns{display:flex;gap:4px;flex:0 0 auto}
+.tbtns button{min-height:34px;padding:4px 8px;font-size:12px;line-height:1;border-radius:8px;border:1px solid #b9c7da;background:#fff;color:#1c3f73;font-weight:800}
+.tbtns button.del{color:#b0261c;border-color:#e3b5ae}
+.tbtns button.arm{background:#b0261c;color:#fff;border-color:#8f1d15}
+.tbtns button:disabled{opacity:.35;cursor:default}
+.taddrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.kpi{border:1px solid #d9e1ec;border-radius:12px;background:#f7f9fc;padding:9px 10px;min-width:0}
+.kpi b{display:block;font-size:11px;font-weight:800;color:#5d6c82;letter-spacing:.01em}
+.kpi strong{display:block;font-size:19px;font-weight:900;color:#14264a;letter-spacing:-.02em;line-height:1.25;margin-top:1px;white-space:nowrap}
+.kpi span{display:block;font-size:11px;color:#62728a;line-height:1.4;margin-top:1px}
+.kpi.hl{background:#edf3fb;border-color:#c4d5ec}
+.kpi.hl strong{color:#1c3f73}
+.delaybox{border-radius:11px;padding:9px 12px;font-size:12.5px;line-height:1.6;margin-bottom:10px}
+.delaybox.ok{background:#eef8f2;border:1px solid #b9dfc8;color:#175a34}
+.delaybox.warn{background:#fdf0ee;border:1px solid #eab7b0;color:#8a1f15}
+.delaybox b{font-weight:800}
+.delaybox ul{margin:4px 0 0;padding-left:18px}
+.gwrap{overflow-x:auto;border:1px solid #dbe2ec;border-radius:12px;background:#fff}
+.gantt{display:flex;min-width:720px;font-size:11.5px}
+.g-left{flex:0 0 226px;border-right:1px solid #d5deea;background:#fbfcfe}
+.g-left .g-row,.g-right .g-row{height:32px;display:flex;align-items:center;border-bottom:1px solid #eef1f6}
+.g-left .g-row:last-child,.g-right .g-body .g-row:last-child{border-bottom:0}
+.g-left .g-row{padding:0 6px;gap:4px}
+.g-left .g-head{height:44px}
+.g-left .g-head-l{background:#f2f6fc;color:#1c3f73;font-weight:800;font-size:11px;border-bottom:1px solid #d5deea}
+.g-name{flex:1 1 auto;min-width:0;font-weight:800;color:#14264a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.g-name i{font-style:normal;display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px;vertical-align:middle}
+.g-per{flex:0 0 82px;color:#4a5a71;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:10.5px}
+.g-days{flex:0 0 24px;text-align:right;color:#4a5a71;font-variant-numeric:tabular-nums;font-size:10.5px}
+.g-crew{flex:0 0 22px;text-align:right;color:#4a5a71;font-variant-numeric:tabular-nums;font-size:10.5px}
+.g-row.is-done .g-name{color:#3f6b50}
+.g-right{flex:1 1 auto;min-width:0;display:flex;flex-direction:column}
+.g-scroll{overflow-x:auto;min-width:0}
+.g-inner{min-width:calc(var(--n,20) * 22px);position:relative}
+.g-head{position:relative}
+.g-months,.g-days-row{display:grid;grid-template-columns:repeat(var(--n,20),minmax(0,1fr));height:22px}
+.g-months div{background:#f2f6fc;color:#1c3f73;font-weight:800;font-size:10.5px;display:flex;align-items:center;justify-content:center;border-right:1px solid #d5deea;border-bottom:1px solid #e3e9f2;white-space:nowrap;overflow:hidden}
+.g-days-row div{background:#f7f9fc;color:#4a5a71;font-weight:700;font-size:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05;border-right:1px solid #e8edf4;border-bottom:1px solid #d5deea}
+.g-days-row div em{font-style:normal;font-size:9px;color:#7b8aa0}
+.g-days-row div.we{background:#e9edf4;color:#8593a8}
+.g-days-row div.ho{background:#fbded9;color:#a3352a}
+.g-days-row div.today{background:#ffe08a;color:#5a3b00;box-shadow:inset 0 -3px 0 #d97706}
+.g-body{position:relative}
+.g-body .g-row{display:grid;grid-template-columns:repeat(var(--n,20),minmax(0,1fr));position:relative}
+.g-body .g-row .gc{border-right:1px solid #f0f3f8}
+.g-body .g-row .gc.we{background:#f5f7fa}
+.g-body .g-row .gc.ho{background:#fdf3f1}
+.g-bar{grid-row:1;height:16px;align-self:center;border-radius:4px;color:#fff;font-size:10px;font-weight:800;display:flex;align-items:center;padding:0 4px;overflow:hidden;white-space:nowrap;z-index:2;box-shadow:0 1px 2px rgba(15,30,60,.18);min-width:0}
+.g-bar.done{opacity:.72}
+.g-bar.narrow{padding:0}
+.g-today{position:absolute;top:0;bottom:0;width:2px;background:#e11d48;z-index:3;pointer-events:none}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;font-size:11.5px;color:#4a5a71}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px}
+.sumwrap{overflow-x:auto;margin-top:10px;border:1px solid #dde4ee;border-radius:11px}
+table.sum{width:100%;border-collapse:collapse;font-size:12px;min-width:780px}
+table.sum th{background:#f2f6fc;color:#1c3f73;font-weight:800;text-align:left;padding:7px 7px;border-bottom:1px solid #d5deea;white-space:nowrap}
+table.sum td{padding:6px 7px;border-bottom:1px solid #e7ecf3;vertical-align:middle}
+table.sum tr:last-child td{border-bottom:0}
+table.sum td.r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+table.sum td.memo{color:#4a5a71;max-width:220px;overflow-wrap:anywhere}
+.st{display:inline-block;font-size:11px;font-weight:800;border-radius:999px;padding:1px 7px;white-space:nowrap}
+.st.done{background:#e3f3e8;color:#1c6b3c}
+.st.run{background:#e4efff;color:#1c4f9e}
+.st.wait{background:#eef1f5;color:#56657b}
+.st.late{background:#fde7e3;color:#a3231a}
+.noticebox{background:#f7f9fc;border:1px solid #d5deea;border-radius:11px;padding:11px 13px;font-size:12.5px;line-height:1.7;white-space:pre-wrap;word-break:break-word;font-family:inherit;margin:8px 0 0;max-height:340px;overflow:auto}
+.outbox{background:#f2f6fc;border:1px solid #cfdcee;border-radius:11px;padding:10px 12px;margin:10px 0 6px;font-size:13px;line-height:1.65}
+.outbox b{color:#14264a}
+details summary{cursor:pointer;font-size:12.5px;font-weight:800;color:#1c3f73;padding:4px 0}
+.tips{margin:4px 0 0;padding-left:18px;font-size:12.5px;color:#33445c;line-height:1.65}
+.tips li{margin-bottom:3px}
+.infobox{margin-top:8px;background:#fff8e5;border:1px solid #ead9a4;border-radius:10px;padding:8px 11px;font-size:12.5px;color:#6a5208;line-height:1.6}
+.infobox.bad{background:#fdf0ee;border-color:#eab7b0;color:#8a1f15}
+.ledgerwrap{overflow-x:auto;margin-top:10px;border:1px solid #dde4ee;border-radius:11px}
+table.ledger{width:100%;border-collapse:collapse;font-size:12.5px;min-width:820px}
+table.ledger th{background:#f2f6fc;color:#1c3f73;font-weight:800;text-align:left;padding:8px 8px;border-bottom:1px solid #d5deea;white-space:nowrap}
+table.ledger td{padding:7px 8px;border-bottom:1px solid #e7ecf3;vertical-align:middle}
+table.ledger tr:last-child td{border-bottom:0}
+table.ledger td.r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ledger-empty{padding:16px 10px;text-align:center;color:#62728a;font-size:12.5px}
+.confirm{margin-top:10px;background:#fdf3f1;border:1px solid #eab7b0;border-radius:11px;padding:10px 12px;font-size:13px;color:#7c1b12}
+.confirm .row{margin-top:6px}
+.lockcard{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;border:1px dashed #cdd7e5;border-radius:11px;padding:9px 12px;margin-top:8px;background:#f8fafc}
+.lockcard .lk-t b{display:block;font-size:13px;color:#14264a}
+.lockcard .lk-d{display:block;font-size:12px;color:#62728a;line-height:1.5}
+.disc{max-width:1120px;margin:-2px auto 22px;padding:0 14px;font-size:11.5px;color:#5d6c82;line-height:1.65}
+.disc b{color:#33445c}
+#printRoot{margin:0 auto 30px;max-width:1120px;padding:0 12px}
+.previewHead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 0 8px}
+.previewHead h2{font-size:17px;color:#14264a}
+#sheetHost{display:flex;flex-direction:column;gap:10px;align-items:center}
+.sheetWrap{width:100%;overflow-x:auto;display:flex;justify-content:center}
+.sheet{width:297mm;min-height:210mm;background:#fff;color:#111;box-sizing:border-box;padding:9mm 10mm 8mm;position:relative;box-shadow:0 2px 10px rgba(15,30,60,.14);font-family:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;font-size:9pt;line-height:1.4;flex:0 0 auto}
+.sheet.port{width:210mm;min-height:297mm;padding:10mm 9mm 9mm}
+.sh-top{display:flex;align-items:center;gap:8px;border-bottom:2px solid #1c3f73;padding-bottom:2.5mm;margin-bottom:2.5mm}
+.sh-top img.sh-logo{width:10mm;height:10mm;aspect-ratio:1/1;object-fit:contain;border-radius:2mm;border:1px solid #d5deea;padding:.4mm;background:#fff}
+.sh-title{flex:1 1 auto;min-width:0}
+.sh-title b{display:block;font-size:17pt;font-weight:900;letter-spacing:.22em;color:#14264a;line-height:1.15}
+.sh-title span{display:block;font-size:8.5pt;color:#5d6c82;margin-top:.5mm;letter-spacing:.02em}
+.sh-meta{text-align:right;font-size:7.5pt;color:#4a5a71;line-height:1.5;white-space:nowrap}
+.sh-info{width:100%;border-collapse:collapse;table-layout:fixed;margin-bottom:2.5mm;font-size:8pt}
+.sh-info th{width:22mm;background:#f2f6fc;color:#1c3f73;font-weight:800;border:1px solid #b9c7da;padding:1.1mm 1.6mm;text-align:left;white-space:nowrap}
+.sh-info td{border:1px solid #b9c7da;padding:1.1mm 1.8mm;vertical-align:middle;word-break:break-all}
+.sh-kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:1.6mm;margin-bottom:2.5mm}
+.sh-kpi{border:1px solid #b9c7da;border-radius:2mm;background:#f7f9fc;padding:1.2mm 1.8mm}
+.sh-kpi b{display:block;font-size:6.8pt;color:#5d6c82;font-weight:700}
+.sh-kpi strong{display:block;font-size:10.5pt;font-weight:900;color:#14264a;white-space:nowrap}
+.sh-g{margin-bottom:2.2mm}
+.sheet .gantt{min-width:0;font-size:7pt}
+.sheet .g-left{flex:0 0 58mm}
+.sheet .g-left .g-row,.sheet .g-right .g-row{height:5.6mm}
+.sheet .g-left .g-head{height:8.6mm}
+.sheet .g-left .g-head-l{font-size:6.6pt}
+.sheet .g-name{font-size:7pt}
+.sheet .g-per{flex-basis:25mm;font-size:6.3pt}
+.sheet .g-days{flex-basis:7mm;font-size:6.3pt}
+.sheet .g-crew{flex-basis:6.5mm;font-size:6.3pt}
+.sheet .g-inner{min-width:0}
+.sheet .g-head .g-months{height:4.2mm}
+.sheet .g-head .g-days-row{height:4.4mm}
+.sheet .g-months div{font-size:6.2pt}
+.sheet .g-days-row div{font-size:5.8pt;line-height:1}
+.sheet .g-days-row div em{font-size:5.2pt}
+.sheet .g-bar{height:3.2mm;font-size:5.6pt;border-radius:1mm;padding:0 .8mm}
+.sheet .g-today{width:.5mm}
+.sh-notes{display:grid;grid-template-columns:1.15fr .85fr;gap:2.5mm;margin-top:1.5mm}
+.sheet.port .sh-notes{grid-template-columns:1fr}
+.sheet.dense .g-left .g-row,.sheet.dense .g-right .g-row{height:4.6mm}
+.sheet.dense .g-bar{height:2.7mm}
+.sheet .sh-legend b{font-size:6.8pt;color:#1c3f73}
+.sh-box{border:1px solid #b9c7da;border-radius:2mm;padding:1.5mm 2.2mm;font-size:7.4pt;line-height:1.5;min-width:0}
+.sh-box b.sh-bt{display:block;font-size:7.6pt;color:#1c3f73;margin-bottom:.5mm}
+.sh-box ul{margin:0;padding-left:3.6mm}
+.sh-box li{margin:0 0 .3mm}
+.sh-legend{display:flex;flex-wrap:wrap;gap:.6mm 2.6mm;font-size:6.8pt;color:#3a4a61}
+.sh-legend span{display:inline-flex;align-items:center;gap:.8mm;white-space:nowrap}
+.sh-legend i{display:inline-block;width:2.4mm;height:2.4mm;border-radius:.5mm}
+.sh-foot{display:flex;justify-content:space-between;gap:4mm;margin-top:1.8mm;border-top:1px solid #b9c7da;padding-top:1.2mm;font-size:6.6pt;color:#6b7a90}
+.sh-badge{display:inline-block;font-size:6.6pt;font-weight:800;color:#8a6d1f;background:#fff3cf;border-radius:999px;padding:0 1.6mm;margin-left:1mm}
+.sh-title span.sh-badge{display:inline-block;width:auto;font-size:6.6pt;color:#8a6d1f;background:#fff3cf;margin:0 0 0 1mm;padding:0 1.6mm;vertical-align:middle;letter-spacing:0}
+.pwm{display:none}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:#14264a;color:#fff;padding:9px 16px;border-radius:999px;font-size:13px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;z-index:999;max-width:92vw;text-align:center;box-shadow:0 6px 18px rgba(10,20,40,.3)}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.tbsib{max-width:1120px;margin:22px auto 0;padding:0 12px 40px;font-family:inherit;color:#14212b}
+.tbsib h2{font-size:15px;margin:0 0 6px;color:#14212b}
+.tbsib .tbsib-lead{font-size:12.5px;color:#67788a;line-height:1.6;margin:0 0 10px}
+.tbsib .tbsib-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tbsib a.tbsib-item{display:block;min-width:0;border:1px solid #dce4ec;border-radius:12px;background:#fff;padding:11px 13px;text-decoration:none;color:inherit}
+.tbsib a.tbsib-item:hover,.tbsib a.tbsib-item:focus-visible{border-color:#1c3f73}
+.tbsib a.tbsib-item b{display:block;font-size:13.5px;line-height:1.35;color:#14212b}
+.tbsib a.tbsib-item span{display:block;font-size:12px;line-height:1.55;color:#67788a;margin-top:2px}
+@media (max-width:900px){
+  .presetgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .why{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:620px){
+  .grid2,.grid3{grid-template-columns:1fr}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tbsib .tbsib-grid{grid-template-columns:1fr}
+  .top h1{font-size:19px}
+}
+@media print{
+  @page land{size:A4 landscape;margin:0}
+  @page port{size:A4 portrait;margin:0}
+  html,body{background:#fff !important}
+  body > *:not(#printRoot){display:none !important}
+  #printRoot{display:block !important;max-width:none;margin:0;padding:0}
+  #printRoot .no-print{display:none !important}
+  #sheetHost{display:block}
+  .sheetWrap{display:block;overflow:visible;width:auto;margin:0;break-after:page;page-break-after:always}
+  .sheetWrap:last-child{break-after:auto;page-break-after:auto}
+  .sheet{width:297mm;min-height:209mm;margin:0;box-shadow:none;border:0;transform:none}
+  .sheet.port{width:210mm;min-height:296mm}
+  .sheet.land{page:land}
+  .sheet.port{page:port}
+  .gwrap{overflow:visible}
+  .pwm{display:block;position:fixed;left:0;right:0;top:46%;text-align:center;font-size:34pt;font-weight:900;color:rgba(176,32,22,.22);transform:rotate(-28deg);pointer-events:none;z-index:99;letter-spacing:.04em;font-family:-apple-system,"Malgun Gothic",sans-serif;white-space:nowrap}
+}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="wrap">
+    <div class="brandline">
+      <span class="brandlogo"><img class="elloo" id="ellooImg" src="data:image/webp;base64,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" width="36" height="36" alt="엘루 Elloo 로고"></span>
+      <span class="brand">공정일정킷</span>
+      <span class="branden">SiteGanttKit</span>
+      <span class="ver">v1.0 · 공사 공정표 간트차트</span>
+      <!--DEMO-ONLY--><span class="tag-demo">체험판</span><!--/DEMO-ONLY-->
+    </div>
+    <h1>공사 공정표, 엑셀 셀 색칠 대신 1분 만에 간트차트로</h1>
+    <p class="lead">인테리어·리모델링·건설·전기·설비 현장의 <b>철거·설비·전기·목공·타일·도배·도장·조명·준공</b> 공종을 <b>시작일·소요일수·투입 인원</b>만 넣으면 <b>인터랙티브 간트차트</b>가 자동으로 그려집니다. 주말·공휴일 제외 계산, 선행공정 연쇄 자동 밀림, 공정률·지연 D-day 경고, 고객·관리사무소 제출용 <b>A4 가로/세로 공정표</b> 인쇄·PDF, 안내 공고문 복사까지. 설치 0 · 서버 전송 0 · 이 브라우저에서만 저장.</p>
+    <div class="toprow">
+      <span class="privacy">설치 0 · 회원가입 0 · 서버 전송 0 · 입력 내용은 이 브라우저(localStorage)에만</span>
+      <button class="ghost sm" id="sampleBtn" type="button">예시 불러오기</button>
+    </div>
+    <div class="why">
+      <div><b>업종 프리셋 4종</b><span>인테리어 30평대 · 상가 리모델링 · 아파트 LED 조명 · 도장/방수</span></div>
+      <div><b>간트차트 자동 계산</b><span>주말·공휴일 제외 · 선행공정 연쇄 자동 밀림</span></div>
+      <div><b>인원 · 공수 · 지연 경고</b><span>투입 인원·공수(인원일)·D-day · 최대 동시 인원</span></div>
+      <div><b>A4 공정표 · 공고문</b><span>가로/세로 1쪽 인쇄·PDF · 소음·단전·주차 안내문 복사</span></div>
+    </div>
+    <!--DEMO-ONLY-->
+    <div class="demo-banner" id="demoBanner"><b>체험판 안내</b> — 체험판은 <b>공종 4개</b>까지, <b>프로젝트 1개</b> 저장만 가능하며, 인쇄 공정표에 <b>워터마크</b>가 표시되고 CSV·JSON 백업이 잠깁니다. <b>정식판(크티 9,000원 · 1회 결제)</b>은 공종·프로젝트 무제한, 워터마크 0, CSV·JSON 백업을 제공합니다. <button class="sm ghost" id="demoReset" type="button">처음부터 시작</button><a href="https://ctee.kr/item/store/130819" target="_blank" rel="noopener" style="display:inline-block;margin-left:8px;font-weight:800;text-decoration:underline;white-space:nowrap;color:#0e5b48">정식판 구매 — 9,000원 →</a></div>
+    <!--/DEMO-ONLY-->
+  </div>
+</header>
+
+<section class="card" id="projCard">
+  <h2>① 프로젝트 정보 · 업종 프리셋</h2>
+  <p class="sub">공사명·현장·시공사를 넣고 업종 프리셋을 고르면 그 현장에 맞는 공종과 순서가 자동으로 들어갑니다. 공종은 아래 ②에서 얼마든지 고칠 수 있습니다. <span id="presetStatus"></span></p>
+  <div class="presetgrid" id="presetGrid"></div>
+  <div class="grid3">
+    <div class="field"><label for="pName">공사명 (필수)</label><input type="text" id="pName" maxlength="60" placeholder="예: 잠실 엘스 32평 리모델링" autocomplete="off"></div>
+    <div class="field"><label for="pSite">현장 소재지</label><input type="text" id="pSite" maxlength="100" placeholder="예: 서울 송파구 올림픽로 99, 108동 1502호" autocomplete="off"></div>
+    <div class="field"><label for="pClient">발주처 · 고객</label><input type="text" id="pClient" maxlength="60" placeholder="예: 김서연 (고객)" autocomplete="off"></div>
+    <div class="field"><label for="pCompany">시공사 · 업체</label><input type="text" id="pCompany" maxlength="60" placeholder="예: 도현인테리어" autocomplete="off"></div>
+    <div class="field"><label for="pManager">현장 담당</label><input type="text" id="pManager" maxlength="40" placeholder="예: 김도현 소장" autocomplete="off"></div>
+    <div class="field"><label for="pPhone">담당 연락처</label><input type="text" id="pPhone" maxlength="40" placeholder="예: 02-555-0123" autocomplete="off"></div>
+    <div class="field" style="flex:0 1 180px"><label for="pStart">착공일</label><input type="date" id="pStart"></div>
+    <div class="field" style="flex:2 1 320px"><label for="pMemo">공사 개요 · 특이사항 (선택)</label><input type="text" id="pMemo" maxlength="120" placeholder="예: 거주 중 공사 · 12/24~26 소음 공정 없음" autocomplete="off"></div>
+  </div>
+</section>
+
+<section class="card" id="taskCard">
+  <h2>② 공종 · 일정 편집 <span class="badge" id="taskCount"></span></h2>
+  <p class="sub">공종명 · 시작일 · 소요일수 · 투입 인원만 넣으세요. <b>선행공정</b>을 고르면 앞 공정이 밀릴 때 뒤 공정이 자동으로 따라 밀립니다. 종료일·상태는 자동 계산됩니다.</p>
+  <div class="optbar">
+    <label><input type="checkbox" id="exSat"> 토요일 제외</label>
+    <label><input type="checkbox" id="exSun"> 일요일 제외</label>
+    <label><input type="checkbox" id="exHol"> 공휴일 제외</label>
+    <span class="sep"></span>
+    <details id="holDetails" style="flex:1 1 260px">
+      <summary>공휴일 목록 편집 <span class="badge" id="holCount"></span></summary>
+      <p class="hint">기본 공휴일(2026~2027, 일요일·대체공휴일 포함)이 들어 있습니다. 한 줄에 하나씩 <b>YYYY-MM-DD</b>로 고치고 [공휴일 적용]을 누르세요.</p>
+      <textarea id="holText" spellcheck="false" aria-label="공휴일 목록" style="min-height:120px;font-size:12.5px"></textarea>
+      <div class="row" style="margin-top:6px"><button type="button" class="sm ghost" id="holApply">공휴일 적용</button><button type="button" class="sm ghost" id="holDefault">기본 공휴일 복원</button><span class="hint" id="holStatus"></span></div>
+    </details>
+  </div>
+  <div class="tasks" id="taskList"></div>
+  <div class="taddrow">
+    <button type="button" class="primary" id="addTask">＋ 공종 추가</button>
+    <span class="hint" id="taskHint">추가한 공종은 맨 아래에 붙고, 위·아래 버튼으로 순서를 바꿀 수 있습니다.</span>
+  </div>
+</section>
+
+<section class="card" id="ganttCard">
+  <h2>③ 자동 간트차트 · 진행률 · 지연 경고</h2>
+  <p class="sub">주말·공휴일 제외 설정과 선행공정이 반영된 최종 일정입니다. 막대에 마우스를 올리면 상세가, 빨간 세로선이 오늘 위치입니다.</p>
+  <div class="kpis" id="kpiGrid">
+    <div class="kpi hl"><b>총 공사기간</b><strong id="kTotal">–</strong><span id="kTotalSub"></span></div>
+    <div class="kpi"><b>공종</b><strong id="kCount">–</strong><span id="kCountSub">완료 0개 · 지연 0개</span></div>
+    <div class="kpi hl"><b>오늘 진행률</b><strong id="kProg">–</strong><span id="kProgSub">일정 경과 기준</span></div>
+    <div class="kpi"><b>완료 공정</b><strong id="kDone">–</strong><span id="kDoneSub">공수 기준 공정률</span></div>
+    <div class="kpi"><b>총 투입 공수</b><strong id="kMan">–</strong><span>소요일 × 투입 인원</span></div>
+    <div class="kpi"><b>최대 동시 인원</b><strong id="kPeak">–</strong><span id="kPeakSub">같은 날 최대 합계</span></div>
+  </div>
+  <div class="delaybox ok" id="delayBox"></div>
+  <div class="gwrap" id="ganttWrap"><div id="gantt"></div></div>
+  <div class="legend" id="legend"></div>
+  <div class="sumwrap">
+    <table class="sum" id="sumTable">
+      <thead><tr><th>순번</th><th>공종</th><th>분류</th><th>시작일</th><th>종료일</th><th>소요일</th><th>인원</th><th>공수</th><th>선행공정</th><th>상태</th><th>메모</th></tr></thead>
+      <tbody id="sumBody"></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="card" id="noticeCard">
+  <h2>④ 고객 · 관리사무소 안내 공고문 <span class="badge">1클릭 복사</span></h2>
+  <p class="sub">공사 기간·소음 공정·단전 공정이 일정표에서 자동으로 들어갑니다. 문구를 다듬고 [공고문 복사]를 누르면 카톡·문자·게시판에 붙여넣을 수 있습니다.</p>
+  <div class="grid2">
+    <div class="field"><label for="noiseTime">소음 · 분진 발생 시간대</label><input type="text" id="noiseTime" maxlength="60" placeholder="예: 평일 09:00~18:00" autocomplete="off"></div>
+    <div class="field"><label for="powerNote">단전 · 단수 안내 문구</label><input type="text" id="powerNote" maxlength="100" placeholder="예: 전기 공정일 09:00~18:00 단전 예정입니다." autocomplete="off"></div>
+    <div class="field"><label for="parkText">주차 통제 안내 문구</label><input type="text" id="parkText" maxlength="100" placeholder="예: 공사 차량 외 단지 내 주차를 통제합니다." autocomplete="off"></div>
+    <div class="field"><label for="elevText">엘리베이터 · 동선 안내 문구</label><input type="text" id="elevText" maxlength="100" placeholder="예: 자재 반입·폐기물 반출 시 엘리베이터를 임시 사용합니다." autocomplete="off"></div>
+  </div>
+  <div class="row" style="margin-top:10px">
+    <button type="button" class="primary" id="copyNotice">📋 공고문 복사</button>
+    <span class="hint" id="copyStatus" style="margin:0"></span>
+  </div>
+  <pre class="noticebox" id="noticeOut"></pre>
+</section>
+
+<section class="card" id="printCard">
+  <h2>⑤ A4 공정표 미리보기 · 인쇄 / PDF 저장</h2>
+  <p class="sub">인쇄 대화상자에서 용지 <b>A4</b> · 여백 <b>없음</b> · 배율 <b>100%</b>로 인쇄하거나 ‘PDF로 저장’을 고르세요. 미리보기는 페이지 맨 아래에 있습니다.</p>
+  <div class="row">
+    <div class="field" style="flex:0 1 330px"><label for="orient">용지 방향</label>
+      <select id="orient">
+        <option value="land">가로 — A4 landscape (공정표 기본)</option>
+        <option value="port">세로 — A4 portrait</option>
+      </select>
+    </div>
+    <button type="button" class="primary" id="printBtn">A4 공정표 인쇄 / PDF 저장</button>
+    <span class="hint" id="printInfo" style="margin:0"></span>
+  </div>
+  <div class="infobox" id="fitWarn" hidden></div>
+  <details style="margin-top:8px">
+    <summary>인쇄 팁 · 고객·관리사무소 제출 체크리스트</summary>
+    <ul class="tips">
+      <li>공정표에는 <b>공사명·현장·발주처·시공사·공사기간·오늘 진행률·공종별 간트차트·지연 공종·공종 메모</b>가 한 장에 들어갑니다.</li>
+      <li>관리사무소 제출용으로는 <b>가로(A4 landscape)</b>가 간트차트가 넓어 읽기 좋습니다. 세로는 문서철에 끼울 때 편합니다.</li>
+      <li>인쇄 대화상자에서 <b>머리글/바닥글</b>을 끄고 <b>배경 그래픽</b>을 켜면 막대 색이 그대로 나옵니다.</li>
+      <li>공종 수가 많으면 막대가 가늘어집니다. 행 높이는 자동으로 줄지 않으니 공종이 18개를 넘으면 인쇄가 2쪽으로 넘어갈 수 있으니 세로 인쇄도 함께 확인하거나 공종을 나눠 인쇄하세요.</li>
+      <li>PDF로 저장한 파일은 카톡·이메일 첨부로 그대로 보낼 수 있습니다. 모든 계산은 이 브라우저 안에서만 이루어집니다.</li>
+    </ul>
+  </details>
+</section>
+
+<section class="card" id="ledgerCard">
+  <h2>⑥ 프로젝트 원장</h2>
+  <p class="sub">저장한 공정표의 공사명·현장·기간·공종 수·진행률을 관리합니다. <span id="ledgerSummary"></span></p>
+  <div class="row">
+    <div class="field" style="flex:1 1 220px"><label for="ledgerSearch">검색</label><input type="text" id="ledgerSearch" maxlength="40" placeholder="공사명 · 현장 · 번호" autocomplete="off"></div>
+    <button type="button" class="primary" id="saveBtn">이 프로젝트 원장에 저장</button>
+  </div>
+  <div class="ledgerwrap">
+    <table class="ledger" id="ledgerTable">
+      <thead>
+        <tr><th>번호</th><th>저장일시</th><th>공사명</th><th>현장</th><th>공사기간</th><th>공종</th><th>총 일수</th><th>진행률</th><th>관리</th></tr>
+      </thead>
+      <tbody id="ledgerBody"></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="card" id="dataCard">
+  <h2>⑦ 저장 · 백업 · 초기화</h2>
+  <p class="sub">모든 자료는 이 브라우저(localStorage)에만 있습니다. 다른 기기로 옮기거나 브라우저 기록을 지우기 전에 백업하세요. CSV는 UTF-8 BOM과 수식 주입 방어가 들어간 엑셀용 파일로 내려받습니다.</p>
+  
+
+  <!--DEMO-ONLY-->
+  <div class="lockcard" id="csvCard"><div class="lk-t"><b>CSV 저장 — 공정표</b><span class="lk-d">CSV 저장은 정식판 기능입니다(크티 9,000원). 공종별 일정·인원·공수·메모를 UTF-8 BOM과 수식 주입 방어가 들어간 엑셀용 CSV로 내려받습니다.</span></div><button type="button" class="ghost sm" data-lock="csv">CSV 저장</button></div>
+  <div class="lockcard" id="jsonCard"><div class="lk-t"><b>JSON 백업 · 복원</b><span class="lk-d">JSON 백업·복원은 정식판 기능입니다(크티 9,000원).</span></div><button type="button" class="ghost sm" data-lock="json">JSON 백업</button></div>
+  <!--/DEMO-ONLY-->
+  <div class="row" style="margin-top:10px">
+    <button type="button" class="ghost" id="resetBtn">전체 초기화</button>
+    <span class="hint" style="margin:0">두 번 확인합니다.</span>
+  </div>
+  <div class="confirm" id="resetConfirm" hidden>
+    <b>정말 모든 데이터를 지울까요?</b> 입력 중인 공정표·저장한 프로젝트 원장·공휴일 설정이 모두 삭제됩니다.
+    <div class="row"><button type="button" class="danger" id="resetYes">삭제</button><button type="button" class="ghost" id="resetNo">취소</button></div>
+  </div>
+</section>
+
+<p class="disc" id="discBottom"><b>이 도구는 공정표 작성을 돕는 보조 도구입니다.</b> 공사 기간·인원·비용은 현장 상황과 계약 조건에 따라 달라질 수 있으니 최종 일정은 현장 담당자가 확인하세요. 공휴일 목록은 2026~2027년 기준으로 넣어 두었으며, 실제 공휴일·임시공휴일은 [공휴일 목록 편집]에서 고칠 수 있습니다. 입력한 내용은 이 브라우저(localStorage)에만 저장되며 서버로 전송되지 않습니다.</p>
+</div>
+
+<div id="printRoot">
+  <div class="previewHead no-print"><h2>A4 공정표 미리보기</h2><button type="button" class="primary sm" id="printBtn3">A4 공정표 인쇄 / PDF 저장</button></div>
+  <div id="sheetHost"></div>
+  <!--DEMO-ONLY--><div class="pwm" aria-hidden="true">체험판 — 공정일정킷 정식판 아님</div><!--/DEMO-ONLY-->
+</div>
+
+<!--DEMO-ONLY-->
+<section id="notify" style="max-width:1120px;margin:18px auto 0;padding:0 12px 44px;font-family:inherit">
+  <div style="border:1px solid #d9e3ee;border-radius:14px;background:#f7fafd;padding:16px;font-family:inherit">
+    <h2 style="font-size:16px;margin:0 0 6px;color:#0f172a">정식판 구매 — 9,000원</h2>
+    <p style="font-size:13px;color:#475569;line-height:1.6;margin:0 0 12px">지금 바로 구매할 수 있습니다. <b>1회 결제 · 평생 사용</b> — 체험판의 모든 제한과 워터마크가 사라집니다.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <a href="https://ctee.kr/item/store/130819" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:10px;background:#0e5b48;color:#fff;font-size:14px;font-weight:800;text-decoration:none">크티에서 구매 — 9,000원 (즉시 다운로드) →</a>
+      <a href="https://code-market.kr/resources/공정일정킷-공사-공정표-간트차트-자동-생성-휴일-제외-a4-공정표-인쇄-웹앱-uxc7" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid #c2d0dd;background:#fff;color:#0f172a;font-size:13.5px;font-weight:700;text-decoration:none">코드마켓에서 보기</a>
+    </div>
+    <p style="font-size:12px;color:#64748b;line-height:1.5;margin:10px 0 0">크티: 결제 즉시 다운로드 · 코드마켓: 결제 확인 후 평일 24시간 이내 판매자 전달 · 문의·환불은 판매처 규정 기준입니다.</p>
+  </div>
+</section>
+<script>
+window.__SG_DEMO__ = {
+  maxTasks: 4,
+  maxLedger: 1,
+  lockLabel: '체험판 잠금',
+  wm: '체험판 — 공정일정킷 정식판 아님',
+  msg: {
+    add: '체험판은 공종 4개까지 추가할 수 있습니다. 정식판(12,000원)은 공종 수 제한이 없습니다.',
+    preset: '체험판은 공종 4개까지 — 앞 4개 공종만 불러왔습니다. 정식판(12,000원)은 전체 공종을 제공합니다.',
+    ledger: '체험판은 프로젝트 1개까지 저장할 수 있습니다. 정식판(12,000원)은 무제한입니다.',
+    csv: 'CSV 저장은 정식판 기능입니다(크티 9,000원). 체험판에서는 잠겨 있습니다.',
+    json: 'JSON 백업·복원은 정식판 기능입니다(크티 9,000원).',
+    lock: '정식판 기능입니다(크티 9,000원).',
+    hint: '체험판은 공종 4개까지입니다. 정식판은 공종·프로젝트 수 제한이 없습니다.'
+  }
+};
+</script>
+<!--/DEMO-ONLY-->
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* 공정일정킷 SiteGanttKit v1.0 — 단일 HTML, 서버 전송 0, localStorage 저장 */
+(function(){
+'use strict';
+var DEMO = true;
+var CFG = window['__SG_DEMO'+'__'] || {};
+var LIM_TASKS = CFG.maxTasks || 9999;
+var LIM_LEDGER = CFG.maxLedger || 99999;
+var WM = CFG.wm || '';
+var MSG = CFG.msg || {};
+var LS_PROJ = 'sitegantt_v1_project';
+var LS_TASKS = 'sitegantt_v1_tasks';
+var LS_LEDGER = 'sitegantt_v1_ledger';
+var LS_HOL = 'sitegantt_v1_holidays';
+
+/* ================= 공통 유틸 ================= */
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
+function pad2(n){ return (n < 10 ? '0' : '') + n; }
+function fmt(n){ var v = Math.round(Number(n) || 0); return String(v).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+function toInt(v){
+  if(v == null) return 0;
+  var n = Number(String(v).replace(/[,\s]/g, ''));
+  if(!isFinite(n)) return 0;
+  return Math.trunc(n);
+}
+function clampNum(v, lo, hi){ var n = toInt(v); if(!isFinite(n) || n < lo) n = lo; if(n > hi) n = hi; return n; }
+function isYmd(s){
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(String(s || ''))) return false;
+  var p = String(s).split('-');
+  var d = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2]));
+  return d.getUTCFullYear() === +p[0] && d.getUTCMonth() === +p[1] - 1 && d.getUTCDate() === +p[2];
+}
+function utc(ymd){ var p = String(ymd).split('-'); return Date.UTC(+p[0], +p[1] - 1, +p[2]); }
+function diffDays(a, b){ return Math.round((utc(b) - utc(a)) / 86400000); }
+function addDays(ymd, n){
+  var d = new Date(utc(ymd) + n * 86400000);
+  return d.getUTCFullYear() + '-' + pad2(d.getUTCMonth() + 1) + '-' + pad2(d.getUTCDate());
+}
+var TODAY_OVERRIDE = null;
+function todayYmd(){
+  if(TODAY_OVERRIDE) return TODAY_OVERRIDE;
+  var d = new Date();
+  return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+}
+function nowStr(){
+  var d = new Date();
+  return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+}
+function koDate(ymd){
+  if(!isYmd(ymd)) return '';
+  var p = String(ymd).split('-');
+  return (+p[0]) + '년 ' + (+p[1]) + '월 ' + (+p[2]) + '일';
+}
+function mmdd(ymd){ return String(ymd || '').slice(5); }
+function weekdayKo(ymd){
+  var p = String(ymd).split('-');
+  return ['일','월','화','수','목','금','토'][new Date(utc(ymd)).getUTCDay()];
+}
+
+/* ================= 공휴일 (2026~2027 · 일요일·대체공휴일 포함) ================= */
+var DEFAULT_HOL = [
+  '2026-01-01', '2026-02-16', '2026-02-17', '2026-02-18', '2026-03-02', '2026-05-05', '2026-05-25',
+  '2026-06-03', '2026-08-17', '2026-09-24', '2026-09-25', '2026-09-28', '2026-10-05', '2026-10-09', '2026-12-25',
+  '2027-01-01', '2027-02-05', '2027-02-06', '2027-02-07', '2027-02-08', '2027-03-01', '2027-05-05',
+  '2027-05-13', '2027-06-07', '2027-08-16', '2027-09-14', '2027-09-15', '2027-09-16', '2027-10-04',
+  '2027-10-11', '2027-12-27'
+];
+
+/* ================= 공종 분류 ================= */
+var CATS = {
+  demolish:   { name: '철거',      color: '#b45309' },
+  plumbing:   { name: '설비',      color: '#0e7490' },
+  electrical: { name: '전기',      color: '#1d4ed8' },
+  carpentry:  { name: '목공',      color: '#7c3aed' },
+  tile:       { name: '타일',      color: '#be185d' },
+  paint:      { name: '도장·도배', color: '#15803d' },
+  lighting:   { name: '조명',      color: '#ca8a04' },
+  finish:     { name: '마감·준공', color: '#475569' }
+};
+var CAT_ORDER = ['demolish', 'plumbing', 'electrical', 'carpentry', 'tile', 'paint', 'lighting', 'finish'];
+
+/* ================= 업종 프리셋 4종 ================= */
+var PRESETS = {
+  interior: {
+    name: '인테리어 30평대',
+    tag: '아파트 30평',
+    desc: '철거 → 설비 → 전기 → 목공 → 타일 → 도배 → 도장 → 조명 → 준공 (9개 · 20영업일)',
+    tasks: [
+      { name: '철거·폐기물 반출', cat: 'demolish',   days: 3, crew: 4, memo: '폐기물 스티커 부착 후 반출' },
+      { name: '설비 (배관·에어컨)', cat: 'plumbing',  days: 2, crew: 2, memo: '' },
+      { name: '전기 배선·분전반',   cat: 'electrical', days: 2, crew: 2, memo: '' },
+      { name: '목공 (석고·문틀)',   cat: 'carpentry', days: 4, crew: 2, memo: '' },
+      { name: '타일·욕실',          cat: 'tile',      days: 3, crew: 2, memo: '' },
+      { name: '도배',               cat: 'paint',     days: 2, crew: 2, memo: '도배 전 바탕 정리' },
+      { name: '도장·필름',          cat: 'paint',     days: 2, crew: 2, memo: '' },
+      { name: '조명·스위치 설치',   cat: 'lighting',  days: 1, crew: 2, memo: '' },
+      { name: '준공 청소·검수',     cat: 'finish',    days: 1, crew: 2, memo: '' }
+    ]
+  },
+  commercial: {
+    name: '상가 리모델링',
+    tag: '상가 · 점포',
+    desc: '철거 → 설비·소방 → 전기·통신 → 목공 → 타일 → 도장 → 간판·조명 → 집기·청소 (8개 · 26영업일)',
+    tasks: [
+      { name: '철거·반출',          cat: 'demolish',   days: 4, crew: 5, memo: '야간 반출 금지 · 관리규약 확인' },
+      { name: '설비·소방',          cat: 'plumbing',   days: 3, crew: 2, memo: '' },
+      { name: '전기·통신',          cat: 'electrical', days: 3, crew: 2, memo: '' },
+      { name: '목공·파티션',        cat: 'carpentry',  days: 5, crew: 3, memo: '' },
+      { name: '타일·바닥',          cat: 'tile',       days: 4, crew: 2, memo: '' },
+      { name: '도장·필름',          cat: 'paint',      days: 3, crew: 2, memo: '' },
+      { name: '간판·조명',          cat: 'lighting',   days: 2, crew: 2, memo: '간판 설치 전 관리사무소 신고' },
+      { name: '집기 설치·청소',     cat: 'finish',     days: 2, crew: 3, memo: '' }
+    ]
+  },
+  apartment: {
+    name: '아파트 LED·경관조명 교체',
+    tag: '공동주택 조명',
+    desc: '실측·안전교육 → 등기구 철거 → 배선 점검 → LED 설치 → 경관조명 → 점등 시험 → 준공 (7개 · 19영업일)',
+    tasks: [
+      { name: '현장 실측·안전교육', cat: 'finish',     days: 1, crew: 3, memo: '작업계획서 · 안전교육 서명' },
+      { name: '기존 등기구 철거',   cat: 'demolish',   days: 4, crew: 4, memo: '동별 순차 철거 · 폐등기구 분리 보관' },
+      { name: '배선·분전반 점검',   cat: 'electrical', days: 3, crew: 3, memo: '단전 일정 관리사무소 공지 후 진행' },
+      { name: 'LED 등기구 설치',    cat: 'lighting',   days: 5, crew: 4, memo: '' },
+      { name: '경관조명·센서',      cat: 'lighting',   days: 3, crew: 3, memo: '' },
+      { name: '통전·점등 시험',     cat: 'electrical', days: 2, crew: 3, memo: '야간 점등 확인 1회 포함' },
+      { name: '준공 청소·서류',     cat: 'finish',     days: 1, crew: 2, memo: '시공 내역서 · 보증서 제출' }
+    ]
+  },
+  paint: {
+    name: '도장/방수',
+    tag: '외벽 · 옥상',
+    desc: '바탕 정리 → 프라이머 → 방수 1·2차 → 외벽 도장 1·2차 → 양생·검수 (7개 · 16영업일)',
+    tasks: [
+      { name: '바탕 정리·균열 보수', cat: 'finish',  days: 3, crew: 3, memo: '' },
+      { name: '프라이머',            cat: 'paint',   days: 1, crew: 2, memo: '' },
+      { name: '방수 도막 1차',       cat: 'paint',   days: 2, crew: 3, memo: '우천 시 순연' },
+      { name: '방수 도막 2차',       cat: 'paint',   days: 2, crew: 3, memo: '' },
+      { name: '외벽 도장 1차',       cat: 'paint',   days: 3, crew: 4, memo: '고소작업 안전벨트 확인' },
+      { name: '외벽 도장 2차',       cat: 'paint',   days: 3, crew: 4, memo: '' },
+      { name: '양생·검수',           cat: 'finish',  days: 2, crew: 2, memo: '' }
+    ]
+  }
+};
+var PRESET_ORDER = ['interior', 'commercial', 'apartment', 'paint'];
+
+/* ================= 상태 ================= */
+function defaultProject(){
+  return {
+    name: '', site: '', client: '', company: '', manager: '', phone: '',
+    start: todayYmd(), memo: '', orient: 'land',
+    noiseTime: '평일 09:00~18:00',
+    powerNote: '전기 공정일 09:00~18:00 단전 예정입니다.',
+    parkText: '공사 차량 외 단지 내 주차를 통제합니다.',
+    elevText: '자재 반입·폐기물 반출 시 엘리베이터를 임시 사용합니다.',
+    exSat: true, exSun: true, exHol: true
+  };
+}
+var S = { project: defaultProject(), tasks: [], ledger: [], holidays: DEFAULT_HOL.slice(), presetId: 'interior' };
+var armDelId = null, armDelTimer = null, armLedId = null, armLedTimer = null, toastTimer = null;
+var seq = 100;
+
+function clone(o){ return JSON.parse(JSON.stringify(o)); }
+
+/* ================= 정규화 ================= */
+function normalizeProject(p){
+  var d = defaultProject();
+  if(!p || typeof p !== 'object') return d;
+  function str(v, max){ return String(v == null ? '' : v).trim().slice(0, max); }
+  d.name = str(p.name, 60);
+  d.site = str(p.site, 100);
+  d.client = str(p.client, 60);
+  d.company = str(p.company, 60);
+  d.manager = str(p.manager, 40);
+  d.phone = str(p.phone, 40);
+  d.memo = str(p.memo, 120);
+  d.start = isYmd(p.start) ? p.start : todayYmd();
+  d.orient = p.orient === 'port' ? 'port' : 'land';
+  d.noiseTime = str(p.noiseTime, 60) || '평일 09:00~18:00';
+  d.powerNote = str(p.powerNote, 100) || '전기 공정일 09:00~18:00 단전 예정입니다.';
+  d.parkText = str(p.parkText, 100) || '공사 차량 외 단지 내 주차를 통제합니다.';
+  d.elevText = str(p.elevText, 100) || '자재 반입·폐기물 반출 시 엘리베이터를 임시 사용합니다.';
+  d.exSat = p.exSat !== false;
+  d.exSun = p.exSun !== false;
+  d.exHol = p.exHol !== false;
+  return d;
+}
+function normalizeHolidays(arr){
+  if(!Array.isArray(arr)) return DEFAULT_HOL.slice();
+  var seen = {}, out = [];
+  arr.forEach(function(v){
+    var s = String(v == null ? '' : v).trim();
+    if(isYmd(s) && !seen[s]){ seen[s] = true; out.push(s); }
+  });
+  out.sort();
+  return out.slice(0, 240);
+}
+function normalizeTasks(arr, projectStart){
+  if(!Array.isArray(arr)) return [];
+  var seen = {}, out = [];
+  arr.forEach(function(t, i){
+    if(!t || typeof t !== 'object') return;
+    var id = String(t.id == null ? '' : t.id).trim().slice(0, 16);
+    if(!id || seen[id]) id = 't' + (i + 1);
+    while(seen[id]) id = 't' + (i + 1) + 'x' + out.length;
+    seen[id] = true;
+    var name = String(t.name == null ? '' : t.name).trim().slice(0, 40) || '공종';
+    var cat = CATS[t.cat] ? t.cat : 'finish';
+    var start = isYmd(t.start) ? t.start : (isYmd(projectStart) ? projectStart : todayYmd());
+    out.push({
+      id: id, name: name, cat: cat, start: start,
+      days: clampNum(t.days, 1, 365), crew: clampNum(t.crew, 1, 99),
+      pred: String(t.pred == null ? '' : t.pred).trim().slice(0, 16),
+      done: !!t.done, memo: String(t.memo == null ? '' : t.memo).trim().slice(0, 120)
+    });
+  });
+  fixPreds(out);
+  return out;
+}
+function fixPreds(tasks){
+  var seen = {};
+  for(var i = 0; i < tasks.length; i++){
+    var t = tasks[i];
+    if(t.pred){
+      if(!seen[t.pred]) t.pred = '';
+    }
+    seen[t.id] = true;
+  }
+  return tasks;
+}
+function normalizeLedger(arr){
+  if(!Array.isArray(arr)) return [];
+  var out = [];
+  arr.forEach(function(r, i){
+    if(!r || typeof r !== 'object') return;
+    var proj = normalizeProject(r.project);
+    var tasks = normalizeTasks(r.tasks, proj.start);
+    if(!tasks.length) return;
+    out.push({
+      id: String(r.id || ('p' + (i + 1))),
+      no: String(r.no || '').slice(0, 30) || ('SG-' + todayYmd().replace(/-/g, '') + '-' + ('00' + (i + 1)).slice(-3)),
+      name: String(r.name || proj.name || '이름 없는 공사').trim().slice(0, 60),
+      site: String(r.site || proj.site || '').trim().slice(0, 100),
+      savedAt: String(r.savedAt || nowStr()).slice(0, 20),
+      project: proj, tasks: tasks, holidays: normalizeHolidays(r.holidays)
+    });
+  });
+  return out;
+}
+
+/* ================= 일정 계산 ================= */
+function isWork(ymd, opt, hs){
+  var dow = new Date(utc(ymd)).getUTCDay();
+  if(opt.exSun && dow === 0) return false;
+  if(opt.exSat && dow === 6) return false;
+  if(opt.exHol && hs[ymd]) return false;
+  return true;
+}
+function nextWork(ymd, opt, hs){
+  var d = ymd, n = 0;
+  while(!isWork(d, opt, hs) && n < 400){ d = addDays(d, 1); n++; }
+  return d;
+}
+function addWorkDays(start, days, opt, hs){
+  var d = start, c = 1, n = 0;
+  while(c < days && n < 4000){
+    d = addDays(d, 1); n++;
+    if(isWork(d, opt, hs)) c++;
+  }
+  return d;
+}
+function countWork(start, end, opt, hs){
+  if(!isYmd(start) || !isYmd(end) || end < start) return 0;
+  var c = 0, d = start, n = 0;
+  while(d <= end && n < 4000){
+    if(isWork(d, opt, hs)) c++;
+    d = addDays(d, 1); n++;
+  }
+  return c;
+}
+function holSetOf(holidays){
+  var hs = {};
+  (holidays || []).forEach(function(d){ if(isYmd(d)) hs[d] = true; });
+  return hs;
+}
+function taskStatus(r, today){
+  if(r.done) return { key: 'done', label: '완료', cls: 'done' };
+  if(today < r.start) return { key: 'wait', label: '시작 D-' + diffDays(today, r.start), cls: 'wait' };
+  if(today > r.end) return { key: 'late', label: '지연 D+' + diffDays(r.end, today), cls: 'late' };
+  var rem = diffDays(today, r.end);
+  return { key: 'run', label: rem === 0 ? '진행 중 · 오늘 종료' : '진행 중 · D-' + rem, cls: 'run' };
+}
+
+function computeScheduleFor(project, tasks, holidays){
+  var opt = { exSat: !!project.exSat, exSun: !!project.exSun, exHol: !!project.exHol };
+  var hs = holSetOf(holidays);
+  var today = todayYmd();
+  var base = isYmd(project.start) ? project.start : today;
+  var list = normalizeTasks(tasks, base);
+  var idxById = {};
+  list.forEach(function(t, i){ if(idxById[t.id] == null) idxById[t.id] = i; });
+  var res = [];
+  for(var i = 0; i < list.length; i++){
+    var t = list[i];
+    var rawStart = isYmd(t.start) ? t.start : base;
+    var predIdx = -1;
+    if(t.pred && idxById[t.pred] != null && idxById[t.pred] < i) predIdx = idxById[t.pred];
+    var predEnd = predIdx >= 0 ? res[predIdx].end : '';
+    var from = rawStart;
+    if(predEnd){
+      var after = addDays(predEnd, 1);
+      if(after > from) from = after;
+    }
+    var start = nextWork(from, opt, hs);
+    var end = addWorkDays(start, t.days, opt, hs);
+    var r = {
+      id: t.id, idx: i, name: t.name, cat: t.cat, crew: t.crew, days: t.days,
+      rawStart: rawStart, start: start, end: end,
+      calDays: diffDays(start, end) + 1,
+      predId: predIdx >= 0 ? t.pred : '', predName: predIdx >= 0 ? res[predIdx].name : '',
+      done: !!t.done, memo: t.memo, pushed: start !== rawStart
+    };
+    r.man = r.days * r.crew;
+    r.status = taskStatus(r, today);
+    res.push(r);
+  }
+  var minStart = '', maxEnd = '';
+  res.forEach(function(r){
+    if(!minStart || r.start < minStart) minStart = r.start;
+    if(!maxEnd || r.end > maxEnd) maxEnd = r.end;
+  });
+  var totalCal = (minStart && maxEnd) ? diffDays(minStart, maxEnd) + 1 : 0;
+  var totalWork = (minStart && maxEnd) ? countWork(minStart, maxEnd, opt, hs) : 0;
+  var totalMan = 0, doneMan = 0, doneCount = 0, sumDays = 0;
+  res.forEach(function(r){
+    totalMan += r.man; sumDays += r.days;
+    if(r.done){ doneMan += r.man; doneCount++; }
+  });
+  var planProgress = 0;
+  if(minStart && maxEnd){
+    if(today < minStart) planProgress = 0;
+    else if(today > maxEnd) planProgress = 100;
+    else planProgress = Math.round(((diffDays(minStart, today) + 1) / totalCal) * 100);
+    if(planProgress > 100) planProgress = 100;
+  }
+  var doneProgress = totalMan ? Math.round((doneMan / totalMan) * 100) : 0;
+  var peakCrew = 0, peakDate = '';
+  if(minStart && maxEnd){
+    var d = minStart, guard = 0;
+    while(d <= maxEnd && guard < 4000){
+      var sum = 0;
+      for(var k = 0; k < res.length; k++){ if(res[k].start <= d && d <= res[k].end) sum += res[k].crew; }
+      if(sum > peakCrew){ peakCrew = sum; peakDate = d; }
+      d = addDays(d, 1); guard++;
+    }
+  }
+  var delayed = res.filter(function(r){ return r.status.key === 'late'; });
+  return {
+    tasks: res, opt: opt, hs: hs, today: today,
+    minStart: minStart, maxEnd: maxEnd, totalCal: totalCal, totalWork: totalWork,
+    totalMan: totalMan, sumDays: sumDays, doneMan: doneMan, doneCount: doneCount,
+    planProgress: planProgress, doneProgress: doneProgress, peakCrew: peakCrew, peakDate: peakDate,
+    delayed: delayed
+  };
+}
+function computeSchedule(){
+  return computeScheduleFor(S.project, S.tasks, S.holidays);
+}
+
+/* ================= 프리셋 적용 ================= */
+function presetTasks(pid, startYmd){
+  var pre = PRESETS[pid] || PRESETS.interior;
+  var start = isYmd(startYmd) ? startYmd : (isYmd(S.project.start) ? S.project.start : todayYmd());
+  var tasks = pre.tasks.map(function(t, i){
+    return {
+      id: 't' + (i + 1), name: t.name, cat: t.cat, start: start,
+      days: t.days, crew: t.crew, pred: i > 0 ? ('t' + i) : '', done: false, memo: t.memo || ''
+    };
+  });
+  if(DEMO && tasks.length > LIM_TASKS){ tasks = tasks.slice(0, LIM_TASKS); fixPreds(tasks); }
+  return tasks;
+}
+function applyPreset(pid, silent){
+  if(!PRESETS[pid]) return false;
+  var before = S.tasks.length;
+  S.presetId = pid;
+  S.tasks = presetTasks(pid);
+  armDelId = null;
+  saveTasks();
+  renderPresets(); renderHolidayUI(); renderTasks(); renderOutputs();
+  if(!silent){
+    if(DEMO && PRESETS[pid].tasks.length > LIM_TASKS){
+      toast(MSG.preset || ('프리셋을 불러왔습니다 — 공종 ' + S.tasks.length + '개'));
+    } else {
+      toast('프리셋 「' + PRESETS[pid].name + '」 — 공종 ' + S.tasks.length + '개를 불러왔습니다.');
+    }
+  }
+  return true;
+}
+
+/* ================= 렌더: 프로젝트 ================= */
+function renderProject(){
+  var p = S.project;
+  $('pName').value = p.name; $('pSite').value = p.site; $('pClient').value = p.client;
+  $('pCompany').value = p.company; $('pManager').value = p.manager; $('pPhone').value = p.phone;
+  $('pStart').value = p.start; $('pMemo').value = p.memo; $('orient').value = p.orient;
+  $('noiseTime').value = p.noiseTime; $('powerNote').value = p.powerNote;
+  $('parkText').value = p.parkText; $('elevText').value = p.elevText;
+  $('exSat').checked = !!p.exSat; $('exSun').checked = !!p.exSun; $('exHol').checked = !!p.exHol;
+}
+function renderPresets(){
+  var html = PRESET_ORDER.map(function(pid){
+    var pre = PRESETS[pid];
+    return '<button type="button" class="presetbtn' + (S.presetId === pid ? ' on' : '') + '" data-preset="' + pid + '">'
+      + '<em>' + esc(pre.tag) + '</em><b>' + esc(pre.name) + '</b><span>' + esc(pre.desc) + '</span></button>';
+  }).join('');
+  $('presetGrid').innerHTML = html;
+  $('presetStatus').textContent = '현재 프리셋: ' + PRESETS[S.presetId].name;
+}
+function renderHolidayUI(){
+  $('holText').value = S.holidays.join('\n');
+  $('holCount').textContent = S.holidays.length + '일';
+  $('holStatus').textContent = S.holidays.length + '개 공휴일이 적용되어 있습니다.';
+}
+
+/* ================= 렌더: 공종 목록 ================= */
+function catOpts(sel){
+  return CAT_ORDER.map(function(k){ return '<option value="' + k + '"' + (k === sel ? ' selected' : '') + '>' + esc(CATS[k].name) + '</option>'; }).join('');
+}
+function taskCardHtml(t, i, sch){
+  var r = sch.tasks[i];
+  var st = r.status;
+  var dateCls = st.key === 'late' ? ' late' : (st.key === 'wait' ? ' wait' : '');
+  var predOpts = '<option value="">없음</option>' + sch.tasks.slice(0, i).map(function(p){
+    return '<option value="' + esc(p.id) + '"' + (t.pred === p.id ? ' selected' : '') + '>' + esc(p.name) + '</option>';
+  }).join('');
+  return '<div class="taskcard' + (t.done ? ' done' : '') + '" data-id="' + esc(t.id) + '">'
+    + '<div class="thead"><span class="tno">' + (i + 1) + '</span>'
+    + '<b class="tname" style="font-size:12.5px;color:#14264a">' + esc(t.name || '공종') + '</b>'
+    + '<span class="tdate' + dateCls + '">→ ' + mmdd(r.start) + ' ~ ' + mmdd(r.end) + ' · ' + r.days + '일 · ' + r.crew + '명 · ' + esc(st.label) + (r.pushed ? ' · 자동 밀림' : '') + '</span></div>'
+    + '<div class="tfields">'
+    + '<div class="tf w-name"><label>공종명</label><input type="text" data-k="name" maxlength="40" value="' + esc(t.name) + '" autocomplete="off"></div>'
+    + '<div class="tf w-cat"><label>분류</label><select data-k="cat">' + catOpts(t.cat) + '</select></div>'
+    + '<div class="tf w-date"><label>시작일</label><input type="date" data-k="start" value="' + esc(t.start) + '"></div>'
+    + '<div class="tf w-num"><label>소요일</label><input type="number" data-k="days" min="1" max="365" step="1" inputmode="numeric" value="' + t.days + '"></div>'
+    + '<div class="tf w-num"><label>인원</label><input type="number" data-k="crew" min="1" max="99" step="1" inputmode="numeric" value="' + t.crew + '"></div>'
+    + '<div class="tf w-pred"><label>선행공정</label><select data-k="pred">' + predOpts + '</select></div>'
+    + '<div class="tf w-memo"><label>메모</label><input type="text" data-k="memo" maxlength="120" value="' + esc(t.memo) + '" placeholder="예: 폐기물 스티커 부착" autocomplete="off"></div>'
+    + '<div class="tf" style="flex:0 0 auto"><label>완료</label><label class="chk"><input type="checkbox" data-k="done"' + (t.done ? ' checked' : '') + '> 완료</label></div>'
+    + '<div class="tbtns">'
+    + '<button type="button" data-act="up" title="위로"' + (i === 0 ? ' disabled' : '') + '>↑</button>'
+    + '<button type="button" data-act="down" title="아래로"' + (i === sch.tasks.length - 1 ? ' disabled' : '') + '>↓</button>'
+    + '<button type="button" data-act="del" class="del' + (armDelId === t.id ? ' arm' : '') + '" title="삭제">' + (armDelId === t.id ? '삭제 확인' : '삭제') + '</button>'
+    + '</div></div></div>';
+}
+function renderTasks(){
+  var sch = computeSchedule();
+  $('taskCount').textContent = S.tasks.length + '개' + (DEMO ? ' / 최대 ' + LIM_TASKS + '개' : '');
+  $('taskList').innerHTML = sch.tasks.map(function(t, i){ return taskCardHtml(S.tasks[i], i, sch); }).join('');
+  $('taskHint').textContent = DEMO
+    ? (MSG.hint || '')
+    : '추가한 공종은 맨 아래에 붙고, 위·아래 버튼으로 순서를 바꿀 수 있습니다.';
+  renderTaskMeta(sch);
+}
+function renderTaskMeta(sch){
+  var cards = $('taskList').querySelectorAll('.taskcard');
+  for(var i = 0; i < cards.length && i < sch.tasks.length; i++){
+    var r = sch.tasks[i], st = r.status, card = cards[i];
+    var d = card.querySelector('.tdate');
+    if(d){
+      d.textContent = '→ ' + mmdd(r.start) + ' ~ ' + mmdd(r.end) + ' · ' + r.days + '일 · ' + r.crew + '명 · ' + st.label + (r.pushed ? ' · 자동 밀림' : '');
+      d.className = 'tdate' + (st.key === 'late' ? ' late' : (st.key === 'wait' ? ' wait' : ''));
+    }
+    var n = card.querySelector('.tname');
+    if(n) n.textContent = r.name || '공종';
+  }
+}
+
+/* ================= 렌더: 간트차트 ================= */
+function ganttInner(sch){
+  var ts = sch.tasks;
+  if(!ts.length) return '<div style="padding:14px" class="hint">공종을 추가하면 간트차트가 그려집니다.</div>';
+  var n = diffDays(sch.minStart, sch.maxEnd) + 1;
+  if(n < 1) return '';
+  var days = [];
+  for(var i = 0; i < n; i++) days.push(addDays(sch.minStart, i));
+  var opt = sch.opt, hs = sch.hs, today = sch.today;
+  var months = [];
+  days.forEach(function(d, i){
+    var key = d.slice(0, 7), last = months[months.length - 1];
+    if(last && last.key === key) last.cnt++;
+    else months.push({ key: key, i: i, cnt: 1 });
+  });
+  function mlbl(key){ var p = key.split('-'); return p[0] + '년 ' + (+p[1]) + '월'; }
+  var monHtml = months.map(function(m){
+    return '<div style="grid-column:' + (m.i + 1) + ' / span ' + m.cnt + '">' + mlbl(m.key) + '</div>';
+  }).join('');
+  function dayCls(d){
+    var dow = new Date(utc(d)).getUTCDay();
+    var we = (dow === 6 && opt.exSat) || (dow === 0 && opt.exSun);
+    var ho = opt.exHol && !!hs[d];
+    return (we ? ' we' : '') + (ho ? ' ho' : '') + (d === today ? ' today' : '');
+  }
+  var dayHtml = days.map(function(d){
+    return '<div class="' + dayCls(d).trim() + '" title="' + d + ' (' + weekdayKo(d) + ')">' + (+d.slice(8)) + '<em>' + weekdayKo(d) + '</em></div>';
+  }).join('');
+  var leftRows = ts.map(function(t){
+    var c = (CATS[t.cat] || CATS.finish).color;
+    return '<div class="g-row' + (t.done ? ' is-done' : '') + '"><span class="g-name"><i style="background:' + c + '"></i>' + esc(t.name) + '</span>'
+      + '<span class="g-per">' + mmdd(t.start) + '~' + mmdd(t.end) + '</span><span class="g-days">' + t.days + '</span><span class="g-crew">' + t.crew + '</span></div>';
+  }).join('');
+  var bodyRows = ts.map(function(t){
+    var c = (CATS[t.cat] || CATS.finish).color;
+    var cells = days.map(function(d){ return '<div class="gc' + dayCls(d) + '"></div>'; }).join('');
+    var si = diffDays(sch.minStart, t.start) + 1;
+    var span = diffDays(t.start, t.end) + 1;
+    var label = span >= 3 ? esc(t.name) : '';
+    var tip = esc(t.name) + ' · ' + t.start + ' ~ ' + t.end + ' · ' + t.days + '일 · ' + t.crew + '명' + (t.done ? ' · 완료' : ' · ' + t.status.label);
+    var bar = '<div class="g-bar' + (t.done ? ' done' : '') + (span < 2 ? ' narrow' : '') + '" style="grid-column:' + si + ' / span ' + span + ';background:' + c + '" title="' + tip + '">' + label + '</div>';
+    return '<div class="g-row">' + cells + bar + '</div>';
+  }).join('');
+  var todayLine = '';
+  if(today >= sch.minStart && today <= sch.maxEnd){
+    var ti = diffDays(sch.minStart, today);
+    todayLine = '<div class="g-today" style="left:' + (((ti + 0.5) / n) * 100).toFixed(3) + '%"></div>';
+  }
+  return '<div class="gantt" style="--n:' + n + '">'
+    + '<div class="g-left"><div class="g-row g-head g-head-l"><span class="g-name">공종</span><span class="g-per">기간</span><span class="g-days">일</span><span class="g-crew">명</span></div>' + leftRows + '</div>'
+    + '<div class="g-right"><div class="g-scroll"><div class="g-inner" style="--n:' + n + '">'
+    + '<div class="g-head"><div class="g-months">' + monHtml + '</div><div class="g-days-row">' + dayHtml + '</div></div>'
+    + '<div class="g-body">' + todayLine + bodyRows + '</div>'
+    + '</div></div></div></div>';
+}
+function renderGantt(sch){
+  $('gantt').innerHTML = ganttInner(sch);
+  $('ganttWrap').style.visibility = '';
+}
+function renderLegend(sch){
+  var used = {}, order = [];
+  sch.tasks.forEach(function(t){ var k = CATS[t.cat] ? t.cat : 'finish'; if(!used[k]){ used[k] = true; order.push(k); } });
+  $('legend').innerHTML = order.map(function(k){
+    return '<span><i style="background:' + CATS[k].color + '"></i>' + esc(CATS[k].name) + '</span>';
+  }).join('') + '<span><i style="background:#e11d48"></i>오늘</span><span><i style="background:#f5f7fa;border:1px solid #d5deea"></i>주말·공휴일 제외</span>';
+}
+function renderKpis(sch){
+  $('kTotal').textContent = sch.totalCal ? sch.totalCal + '일' : '–';
+  $('kTotalSub').textContent = sch.minStart ? ('영업일 ' + sch.totalWork + '일 · ' + mmdd(sch.minStart) + '~' + mmdd(sch.maxEnd)) : '공종을 추가하세요';
+  $('kCount').textContent = sch.tasks.length + '개';
+  $('kCountSub').textContent = '완료 ' + sch.doneCount + '개 · 지연 ' + sch.delayed.length + '개';
+  $('kProg').textContent = sch.totalCal ? sch.planProgress + '%' : '–';
+  $('kProgSub').textContent = sch.minStart ? ('기준일 ' + sch.today + ' · 일정 경과') : '일정 경과 기준';
+  $('kDone').textContent = sch.doneCount + '/' + sch.tasks.length;
+  $('kDoneSub').textContent = '공수 기준 ' + sch.doneProgress + '%';
+  $('kMan').textContent = fmt(sch.totalMan) + '인일';
+  $('kPeak').textContent = sch.peakCrew ? sch.peakCrew + '명' : '–';
+  $('kPeakSub').textContent = sch.peakDate ? (mmdd(sch.peakDate) + ' · 같은 날 최대 합계') : '같은 날 최대 합계';
+
+  var db = $('delayBox');
+  if(sch.delayed.length){
+    db.className = 'delaybox warn';
+    db.innerHTML = '<b>지연 공종 ' + sch.delayed.length + '개</b> — 오늘(' + sch.today + ') 기준 종료일이 지났는데 완료 처리되지 않았습니다. 일정을 조정하거나 [완료]를 체크하세요.<ul>'
+      + sch.delayed.map(function(t){ return '<li><b>' + esc(t.name) + '</b> — ' + t.start + ' ~ ' + t.end + ' (예정 ' + t.days + '일) · <b>' + esc(t.status.label) + '</b></li>'; }).join('') + '</ul>';
+  } else if(sch.tasks.length){
+    db.className = 'delaybox ok';
+    db.innerHTML = '<b>지연 공종 없음</b> — 오늘(' + sch.today + ') 기준 계획된 공정이 모두 제때 진행 중입니다. 오늘 진행률 ' + sch.planProgress + '% · 완료 공정 ' + sch.doneCount + '/' + sch.tasks.length + ' (공수 기준 ' + sch.doneProgress + '%)';
+  } else {
+    db.className = 'delaybox ok';
+    db.innerHTML = '<b>공종을 추가해 주세요</b> — 공종명·시작일·소요일수만 넣으면 간트차트와 진행률이 바로 계산됩니다.';
+  }
+}
+function renderSummary(sch){
+  $('sumBody').innerHTML = sch.tasks.map(function(t, i){
+    return '<tr>'
+      + '<td class="r">' + (i + 1) + '</td>'
+      + '<td><b>' + esc(t.name) + '</b></td>'
+      + '<td>' + esc((CATS[t.cat] || CATS.finish).name) + '</td>'
+      + '<td>' + t.start + '</td>'
+      + '<td>' + t.end + '</td>'
+      + '<td class="r">' + t.days + '일</td>'
+      + '<td class="r">' + t.crew + '명</td>'
+      + '<td class="r">' + t.man + '인일</td>'
+      + '<td>' + esc(t.predName || '–') + '</td>'
+      + '<td><span class="st ' + t.status.cls + '">' + esc(t.status.label) + '</span></td>'
+      + '<td class="memo">' + esc(t.memo || '') + '</td>'
+      + '</tr>';
+  }).join('') || '<tr><td colspan="11" class="ledger-empty">공종이 없습니다. ②에서 [＋ 공종 추가] 또는 프리셋을 고르세요.</td></tr>';
+}
+
+/* ================= 공고문 ================= */
+function catRangeText(list){
+  return list.map(function(t){ return t.name + ' (' + koDate(t.start) + ' ~ ' + koDate(t.end) + ')'; }).join(', ');
+}
+function buildNotice(sch){
+  sch = sch || computeSchedule();
+  var p = S.project;
+  var lines = [];
+  lines.push('[' + (p.name || '공사') + '] 공사 안내');
+  lines.push('안녕하세요. 아래와 같이 공사를 진행하오니 입주민(고객) 여러분의 양해를 부탁드립니다.');
+  lines.push('');
+  lines.push('· 공 사 명: ' + (p.name || '공사명 미입력'));
+  lines.push('· 공사 위치: ' + (p.site || '현장 소재지 미입력'));
+  lines.push('· 공사 기간: ' + (sch.minStart ? koDate(sch.minStart) + ' ~ ' + koDate(sch.maxEnd) + ' (총 ' + sch.totalCal + '일)' : '일정 미정'));
+  lines.push('· 시 공 사: ' + (p.company || '시공사 미입력') + (p.manager ? ' / 현장 담당 ' + p.manager : '') + (p.phone ? ' (' + p.phone + ')' : ''));
+  lines.push('· 발 주 처: ' + (p.client || '발주처 미입력'));
+  lines.push('');
+  lines.push('■ 소음 · 분진 안내');
+  lines.push('- ' + (p.noiseTime || '평일 09:00~18:00') + ' 시간대에 철거·타공 등 소음과 분진이 발생할 수 있습니다.');
+  var noise = sch.tasks.filter(function(t){ return t.cat === 'demolish'; });
+  if(noise.length) lines.push('- 소음 공정: ' + catRangeText(noise));
+  lines.push('');
+  lines.push('■ 단전 · 단수 안내');
+  lines.push('- ' + (p.powerNote || '전기 공정일 09:00~18:00 단전 예정입니다.'));
+  var elec = sch.tasks.filter(function(t){ return t.cat === 'electrical'; });
+  if(elec.length) lines.push('- 전기 공정: ' + catRangeText(elec));
+  lines.push('');
+  lines.push('■ 주차 안내');
+  lines.push('- ' + (p.parkText || '공사 차량 외 단지 내 주차를 통제합니다.'));
+  lines.push('');
+  lines.push('■ 엘리베이터 · 동선 안내');
+  lines.push('- ' + (p.elevText || '자재 반입·폐기물 반출 시 엘리베이터를 임시 사용합니다.'));
+  lines.push('');
+  lines.push('■ 문의처');
+  lines.push('- ' + (p.company || '시공사') + (p.manager ? ' ' + p.manager : '') + (p.phone ? ' · ' + p.phone : ''));
+  lines.push('공사 중 불편사항은 위 연락처로 알려 주시기 바랍니다. 감사합니다.');
+  return lines.join('\n');
+}
+function renderNotice(sch){
+  var txt = buildNotice(sch);
+  $('noticeOut').textContent = txt;
+  $('copyStatus').textContent = txt.length + '자 · [공고문 복사]를 누르면 클립보드에 복사됩니다.';
+}
+function copyText(text, label){
+  var done = function(ok){
+    var el = $('copyStatus');
+    if(el) el.textContent = ok ? (label + '을(를) 복사했습니다 (' + text.length + '자) — 카톡·문자·게시판에 붙여넣기(Ctrl+V)하세요.') : (label + ' 복사에 실패했습니다 — 아래 내용을 길게 눌러 직접 복사하세요.');
+    toast(ok ? label + ' 복사 완료 (' + text.length + '자)' : label + ' 복사에 실패했습니다.');
+  };
+  var fallback = function(){
+    try{
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.left = '-9999px'; ta.style.top = '0';
+      document.body.appendChild(ta); ta.focus(); ta.select();
+      var ok = false; try{ ok = document.execCommand('copy'); }catch(e){ ok = false; }
+      document.body.removeChild(ta); done(ok);
+    }catch(e){ done(false); }
+  };
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){ done(true); }, fallback);
+  } else fallback();
+}
+
+/* ================= A4 공정표 ================= */
+function sheetHtml(sch){
+  sch = sch || computeSchedule();
+  var p = S.project;
+  var land = p.orient !== 'port';
+  var logoSrc = ($('ellooImg') && $('ellooImg').src) || '';
+  var today = sch.today;
+  var h = [];
+  h.push('<div class="sheetWrap"><div class="sheet ' + (land ? 'land' : 'port') + (sch.tasks.length > 12 ? ' dense' : '') + '" id="sheetMain">');
+  h.push('<div class="sh-top">'
+    + (logoSrc ? '<img class="sh-logo" alt="엘루 Elloo 로고" src="' + esc(logoSrc) + '">' : '')
+    + '<div class="sh-title"><b>공 사 공 정 표</b><span>' + esc(p.name || '공사명 미입력') + (DEMO && WM ? '<span class="sh-badge">' + esc(WM.split(' — ')[0]) + '</span>' : '') + '</span></div>'
+    + '<div class="sh-meta">SiteGanttKit v1.0<br>기준일 ' + today + ' (' + weekdayKo(today) + ')</div></div>');
+  h.push('<table class="sh-info"><colgroup><col style="width:22mm"><col><col style="width:22mm"><col></colgroup>');
+  h.push('<tr><th>공 사 명</th><td>' + esc(p.name || '-') + '</td><th>발주처 · 고객</th><td>' + esc(p.client || '-') + '</td></tr>');
+  h.push('<tr><th>현장 소재지</th><td>' + esc(p.site || '-') + '</td><th>시공사 · 담당</th><td>' + esc([p.company, p.manager].filter(function(x){ return !!x; }).join(' / ') || '-') + (p.phone ? ' (' + esc(p.phone) + ')' : '') + '</td></tr>');
+  h.push('<tr><th>공사 기간</th><td>' + (sch.minStart ? esc(sch.minStart) + ' ~ ' + esc(sch.maxEnd) + ' (총 ' + sch.totalCal + '일)' : '-') + '</td><th>오늘 진행률</th><td>' + sch.planProgress + '% · 완료 ' + sch.doneCount + '/' + sch.tasks.length + '</td></tr>');
+  if(p.memo) h.push('<tr><th>공사 개요</th><td colspan="3">' + esc(p.memo) + '</td></tr>');
+  h.push('</table>');
+  h.push('<div class="sh-kpis">'
+    + '<div class="sh-kpi"><b>총 공사기간</b><strong>' + sch.totalCal + '일</strong></div>'
+    + '<div class="sh-kpi"><b>영업일</b><strong>' + sch.totalWork + '일</strong></div>'
+    + '<div class="sh-kpi"><b>오늘 진행률</b><strong>' + sch.planProgress + '%</strong></div>'
+    + '<div class="sh-kpi"><b>총 투입 공수</b><strong>' + fmt(sch.totalMan) + '인일</strong></div>'
+    + '<div class="sh-kpi"><b>최대 동시 인원</b><strong>' + sch.peakCrew + '명</strong></div>'
+    + '</div>');
+  h.push('<div class="sh-g gwrap">' + ganttInner(sch) + '</div>');
+  var used = {}, order = [];
+  sch.tasks.forEach(function(t){ var k = CATS[t.cat] ? t.cat : 'finish'; if(!used[k]){ used[k] = true; order.push(k); } });
+  h.push('<div class="sh-legend"><b>분류:</b>' + order.map(function(k){ return '<span><i style="background:' + CATS[k].color + '"></i>' + esc(CATS[k].name) + '</span>'; }).join('') + '<span><i style="background:#e11d48"></i>오늘 위치</span></div>');
+  var notes = [];
+  if(p.memo) notes.push('공사 개요: ' + p.memo);
+  sch.tasks.forEach(function(t){ if(t.memo) notes.push(t.name + ': ' + t.memo); });
+  if(sch.delayed.length) notes.push('지연 공종: ' + sch.delayed.map(function(t){ return t.name + ' (' + t.status.label + ')'; }).join(', '));
+  if(!notes.length) notes.push('특이사항 없음');
+  var noise = sch.tasks.filter(function(t){ return t.cat === 'demolish'; });
+  var elec = sch.tasks.filter(function(t){ return t.cat === 'electrical'; });
+  h.push('<div class="sh-notes"><div class="sh-box"><b class="sh-bt">■ 공종 메모 · 특이사항</b><ul>' + notes.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>'
+    + '<div class="sh-box"><b class="sh-bt">■ 공사 안내 (공고문 요약)</b><ul>'
+    + '<li>소음·분진: ' + esc(p.noiseTime || '') + (noise.length ? ' (' + esc(noise.map(function(t){ return t.name + ' ' + mmdd(t.start) + '~' + mmdd(t.end); }).join(', ')) + ')' : '') + '</li>'
+    + '<li>단전·단수: ' + esc(p.powerNote || '') + (elec.length ? ' (' + esc(elec.map(function(t){ return t.name + ' ' + mmdd(t.start) + '~' + mmdd(t.end); }).join(', ')) + ')' : '') + '</li>'
+    + '<li>주차: ' + esc(p.parkText || '') + '</li>'
+    + '<li>엘리베이터: ' + esc(p.elevText || '') + '</li>'
+    + '</ul></div></div>');
+  h.push('<div class="sh-foot"><span>SiteGanttKit v1.0 · 브라우저에서 생성 · 입력 내용은 서버로 전송되지 않음</span><span>확인자(관리사무소 · 고객): __________________</span></div>');
+  h.push('</div></div>');
+  return h.join('');
+}
+function renderSheet(sch){
+  $('sheetHost').innerHTML = sheetHtml(sch);
+  var land = S.project.orient !== 'port';
+  $('printInfo').textContent = 'A4 ' + (land ? '가로 297×210mm' : '세로 210×297mm') + ' · 1쪽 · 공종 ' + sch.tasks.length + '개' + (DEMO && WM ? ' · ' + WM.split(' — ')[0] + ' 워터마크' : '');
+  var fw = $('fitWarn');
+  if(sch.tasks.length > 18){
+    fw.hidden = false;
+    fw.textContent = '공종이 ' + sch.tasks.length + '개로 많습니다. 인쇄가 2쪽으로 넘어갈 수 있으니 세로 인쇄도 함께 확인하거나 공종을 나눠 주세요.';
+  } else {
+    fw.hidden = true; fw.textContent = '';
+  }
+}
+
+/* ================= 렌더 종합 ================= */
+function renderOutputs(){
+  var sch = computeSchedule();
+  renderKpis(sch); renderGantt(sch); renderLegend(sch); renderSummary(sch); renderNotice(sch); renderSheet(sch);
+  return sch;
+}
+function renderAll(){
+  renderPresets(); renderHolidayUI(); renderTasks(); renderOutputs(); renderLedger();
+}
+
+/* ================= 원장 ================= */
+function nextNo(){
+  var prefix = 'SG-' + todayYmd().replace(/-/g, '') + '-';
+  var max = 0;
+  S.ledger.forEach(function(r){
+    if(String(r.no || '').indexOf(prefix) === 0){
+      var n = toInt(String(r.no).slice(prefix.length));
+      if(n > max) max = n;
+    }
+  });
+  return prefix + ('00' + (max + 1)).slice(-3);
+}
+function summarize(proj, tasks, holidays){
+  var sch = computeScheduleFor(proj, tasks, holidays);
+  return { start: sch.minStart, end: sch.maxEnd, taskCount: sch.tasks.length, totalCal: sch.totalCal, progress: sch.planProgress };
+}
+function saveLedgerRecord(){
+  if(DEMO && S.ledger.length >= LIM_LEDGER){ toast(MSG.ledger || '저장 한도에 도달했습니다.'); return false; }
+  if(!S.tasks.length){ toast('공종이 없습니다. 공종을 먼저 추가하세요.'); return false; }
+  var p = S.project;
+  var name = String(p.name || '').trim();
+  if(!name){ toast('공사명을 먼저 입력하세요.'); return false; }
+  var rec = {
+    id: 'p' + Date.now() + '_' + (seq++), no: nextNo(), name: name, site: p.site || '',
+    savedAt: nowStr(), project: clone(p), tasks: clone(S.tasks), holidays: clone(S.holidays)
+  };
+  S.ledger.unshift(rec);
+  saveLedger(); renderLedger();
+  toast('프로젝트를 원장에 저장했습니다 (' + rec.no + ').');
+  return true;
+}
+function loadRecord(id){
+  var rec = null;
+  for(var i = 0; i < S.ledger.length; i++){ if(S.ledger[i].id === id){ rec = S.ledger[i]; break; } }
+  if(!rec) return false;
+  S.project = normalizeProject(clone(rec.project));
+  S.tasks = normalizeTasks(clone(rec.tasks), S.project.start);
+  if(DEMO && S.tasks.length > LIM_TASKS) S.tasks = S.tasks.slice(0, LIM_TASKS);
+  S.holidays = normalizeHolidays(clone(rec.holidays));
+  armDelId = null;
+  saveProject(); saveTasks(); saveHols();
+  renderProject(); renderPresets(); renderHolidayUI(); renderTasks(); renderOutputs();
+  toast('원장에서 불러왔습니다 — ' + rec.name);
+  return true;
+}
+function markLedgerDel(id){
+  if(armLedId === id){
+    armLedId = null; clearTimeout(armLedTimer);
+    S.ledger = S.ledger.filter(function(r){ return r.id !== id; });
+    saveLedger(); renderLedger();
+    toast('원장에서 삭제했습니다.');
+    return;
+  }
+  armLedId = id;
+  clearTimeout(armLedTimer);
+  armLedTimer = setTimeout(function(){ armLedId = null; renderLedger(); }, 4000);
+  renderLedger();
+}
+function renderLedger(){
+  var q = String(($('ledgerSearch') && $('ledgerSearch').value) || '').trim().toLowerCase();
+  var rows = S.ledger.filter(function(r){
+    if(!q) return true;
+    return (r.name + ' ' + r.site + ' ' + r.no).toLowerCase().indexOf(q) >= 0;
+  });
+  $('ledgerSummary').textContent = '총 ' + S.ledger.length + '건' + (q ? (' · 검색 ' + rows.length + '건') : '');
+  $('ledgerBody').innerHTML = rows.map(function(r){
+    var sm = summarize(r.project, r.tasks, r.holidays);
+    return '<tr data-id="' + esc(r.id) + '">'
+      + '<td><b>' + esc(r.no) + '</b></td>'
+      + '<td>' + esc(r.savedAt) + '</td>'
+      + '<td><b>' + esc(r.name) + '</b></td>'
+      + '<td>' + esc(r.site || '–') + '</td>'
+      + '<td>' + (sm.start ? esc(mmdd(sm.start)) + '~' + esc(mmdd(sm.end)) : '–') + '</td>'
+      + '<td class="r">' + sm.taskCount + '개</td>'
+      + '<td class="r">' + sm.totalCal + '일</td>'
+      + '<td class="r">' + sm.progress + '%</td>'
+      + '<td><button type="button" class="sm ghost" data-act="load" data-id="' + esc(r.id) + '">불러오기</button> '
+      + '<button type="button" class="sm ' + (armLedId === r.id ? 'danger' : 'ghost') + '" data-act="del" data-id="' + esc(r.id) + '">' + (armLedId === r.id ? '삭제 확인' : '삭제') + '</button></td>'
+      + '</tr>';
+  }).join('') || '<tr><td colspan="9" class="ledger-empty">' + (q ? '검색 결과가 없습니다.' : '저장한 프로젝트가 없습니다. [이 프로젝트 원장에 저장]을 누르면 이 공정표가 보관됩니다.') + '</td></tr>';
+}
+
+/* ================= 저장 ================= */
+function saveProject(){ try{ localStorage.setItem(LS_PROJ, JSON.stringify(S.project)); }catch(e){} }
+function saveTasks(){ try{ localStorage.setItem(LS_TASKS, JSON.stringify(S.tasks)); }catch(e){} }
+function saveLedger(){ try{ localStorage.setItem(LS_LEDGER, JSON.stringify(S.ledger)); }catch(e){} }
+function saveHols(){ try{ localStorage.setItem(LS_HOL, JSON.stringify(S.holidays)); }catch(e){} }
+function saveAll(){ saveProject(); saveTasks(); saveLedger(); saveHols(); }
+function defaultState(){
+  S.project = defaultProject();
+  S.presetId = 'interior';
+  S.holidays = DEFAULT_HOL.slice();
+  S.tasks = presetTasks('interior');
+  S.ledger = [];
+}
+function loadState(){
+  var ok = false;
+  try{
+    var pj = localStorage.getItem(LS_PROJ);
+    var ts = localStorage.getItem(LS_TASKS);
+    var lg = localStorage.getItem(LS_LEDGER);
+    var hl = localStorage.getItem(LS_HOL);
+    if(pj){ S.project = normalizeProject(JSON.parse(pj)); ok = true; }
+    if(hl){ S.holidays = normalizeHolidays(JSON.parse(hl)); }
+    if(ts){
+      var arr = JSON.parse(ts);
+      if(Array.isArray(arr)){ S.tasks = normalizeTasks(arr, S.project.start); ok = true; }
+    }
+    if(lg){ S.ledger = normalizeLedger(JSON.parse(lg)); }
+  }catch(e){ ok = false; }
+  if(!ok || !S.tasks.length){
+    var keepProj = ok ? S.project : null;
+    defaultState();
+    if(keepProj) S.project = keepProj;
+  }
+  if(DEMO){
+    if(S.tasks.length > LIM_TASKS){ S.tasks = S.tasks.slice(0, LIM_TASKS); fixPreds(S.tasks); }
+    if(S.ledger.length > LIM_LEDGER) S.ledger = S.ledger.slice(0, LIM_LEDGER);
+  }
+}
+
+/* ================= CSV · JSON ================= */
+function csvSafe(v){
+  var s = String(v == null ? '' : v);
+  if(/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+  if(/[",\r\n]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
+  return s;
+}
+function buildCsv(){
+  var sch = computeSchedule();
+  var head = ['프로젝트', '현장', '공종', '분류', '시작일', '종료일', '소요일수', '투입인원', '공수(인원일)', '선행공정', '완료', '상태', '메모'];
+  var lines = [head.map(csvSafe).join(',')];
+  sch.tasks.forEach(function(t){
+    lines.push([S.project.name, S.project.site, t.name, (CATS[t.cat] || CATS.finish).name, t.start, t.end, t.days, t.crew, t.man, t.predName || '', t.done ? 'Y' : 'N', t.status.label, t.memo].map(csvSafe).join(','));
+  });
+  lines.push('');
+  lines.push(['[요약]', '항목', '값'].map(csvSafe).join(','));
+  [
+    ['공사명', S.project.name], ['현장', S.project.site],
+    ['공사기간', sch.minStart ? (sch.minStart + ' ~ ' + sch.maxEnd) : ''],
+    ['총 공사기간(달력일)', sch.totalCal], ['총 영업일', sch.totalWork],
+    ['오늘 진행률', sch.planProgress + '%'], ['완료 공정', sch.doneCount + '/' + sch.tasks.length],
+    ['총 투입 공수(인원일)', sch.totalMan], ['최대 동시 투입 인원', sch.peakCrew]
+  ].forEach(function(rw){ lines.push(['[요약]', rw[0], rw[1]].map(csvSafe).join(',')); });
+  return '\ufeff' + lines.join('\r\n') + '\r\n';
+}
+function jsonPayload(){
+  return { app: 'sitegantt-kit', v: 1, exportedAt: new Date().toISOString(), project: S.project, holidays: S.holidays, tasks: S.tasks, ledger: S.ledger };
+}
+function downloadText(name, text, mime){
+  var blob = new Blob([text], { type: (mime || 'text/plain') + ';charset=utf-8' });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url; a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ try{ URL.revokeObjectURL(url); }catch(e){} }, 1500);
+}
+function exportCsv(){
+  if(DEMO) return;
+  downloadText('SiteGanttKit_공정표.csv', buildCsv(), 'text/csv');
+  toast('CSV를 내려받았습니다 (공종 ' + S.tasks.length + '개).');
+}
+function exportJson(){
+  if(DEMO) return;
+  downloadText('SiteGanttKit_백업_' + todayYmd() + '.json', JSON.stringify(jsonPayload(), null, 2), 'application/json');
+  toast('JSON 백업을 내려받았습니다.');
+}
+function importJsonText(text){
+  if(DEMO){ toast(MSG.json || '잠겨 있습니다.'); return false; }
+  var o;
+  try{ o = JSON.parse(String(text)); }catch(e){ toast('JSON 파일을 읽을 수 없습니다.'); return false; }
+  if(!o || typeof o !== 'object' || o.app !== 'sitegantt-kit'){ toast('이 도구의 JSON 백업 파일이 아닙니다.'); return false; }
+  if(o.v !== 1){ toast('지원하지 않는 백업 버전입니다.'); return false; }
+  if(!o.project || typeof o.project !== 'object' || !Array.isArray(o.tasks)){ toast('백업 파일에 공정표 데이터가 없습니다.'); return false; }
+  var proj = normalizeProject(o.project);
+  var tasks = normalizeTasks(o.tasks, proj.start);
+  if(DEMO && tasks.length > LIM_TASKS) tasks = tasks.slice(0, LIM_TASKS);
+  S.project = proj; S.tasks = tasks;
+  S.holidays = normalizeHolidays(o.holidays);
+  if(Array.isArray(o.ledger)){
+    var led = normalizeLedger(o.ledger);
+    if(DEMO && led.length > LIM_LEDGER) led = led.slice(0, LIM_LEDGER);
+    S.ledger = led;
+  }
+  saveAll();
+  renderProject(); renderPresets(); renderHolidayUI(); renderTasks(); renderOutputs(); renderLedger();
+  toast('JSON 백업을 복원했습니다 (공종 ' + S.tasks.length + '개 · 원장 ' + S.ledger.length + '건).');
+  return true;
+}
+function resetAll(){
+  try{
+    localStorage.removeItem(LS_PROJ); localStorage.removeItem(LS_TASKS);
+    localStorage.removeItem(LS_LEDGER); localStorage.removeItem(LS_HOL);
+  }catch(e){}
+  TODAY_OVERRIDE = null;
+  armDelId = null; armLedId = null;
+  defaultState();
+  saveAll();
+  renderProject(); renderAll();
+  toast('모든 데이터를 초기화했습니다.');
+}
+
+/* ================= 예시 ================= */
+function applySample(){
+  var T = todayYmd();
+  var p = defaultProject();
+  p.name = '잠실 엘스 32평 리모델링';
+  p.site = '서울 송파구 올림픽로 99, 108동 1502호';
+  p.client = '김서연 (고객)';
+  p.company = '도현인테리어';
+  p.manager = '김도현 소장';
+  p.phone = '02-555-0123';
+  p.memo = '거주 중 공사 · 12/25 크리스마스 공휴일 제외 · 현관 자재 반입';
+  p.start = addDays(T, -5);
+  p.orient = 'land';
+  p.noiseTime = '평일 09:00~18:00';
+  p.powerNote = '전기 공정일 09:00~18:00 단전 예정입니다.';
+  p.parkText = '공사 차량 외 단지 내 주차를 통제합니다.';
+  p.elevText = '자재 반입·폐기물 반출 시 엘리베이터를 임시 사용합니다.';
+  p.exSat = true; p.exSun = true; p.exHol = true;
+  S.project = p;
+  S.presetId = 'interior';
+  S.holidays = DEFAULT_HOL.slice();
+  S.tasks = presetTasks('interior', p.start);
+  if(S.tasks.length > 0) S.tasks[0].done = true;
+  if(S.tasks.length > 1) S.tasks[1].done = true;
+  armDelId = null;
+  saveAll();
+  renderProject(); renderPresets(); renderHolidayUI(); renderTasks(); renderOutputs();
+  toast('예시를 불러왔습니다 — 인테리어 30평대 (공종 ' + S.tasks.length + '개)');
+  return true;
+}
+
+/* ================= 토스트 · 인쇄 ================= */
+function toast(msg){
+  var t = $('toast');
+  t.textContent = String(msg == null ? '' : msg);
+  t.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove('on'); }, 2800);
+}
+function doPrint(){ try{ window.print(); }catch(e){} }
+
+/* ================= 이벤트 ================= */
+function taskIndexById(id){
+  for(var i = 0; i < S.tasks.length; i++){ if(S.tasks[i].id === id) return i; }
+  return -1;
+}
+function newTaskId(){
+  var n = 1, ids = {};
+  S.tasks.forEach(function(t){ ids[t.id] = true; });
+  while(ids['t' + n]) n++;
+  return 't' + n;
+}
+function addTask(){
+  if(DEMO && S.tasks.length >= LIM_TASKS){ toast(MSG.add || '공종을 더 추가할 수 없습니다.'); return false; }
+  var last = S.tasks[S.tasks.length - 1];
+  var id = newTaskId();
+  var start = isYmd(S.project.start) ? S.project.start : todayYmd();
+  S.tasks.push({ id: id, name: '새 공종', cat: 'finish', start: start, days: 1, crew: 1, pred: last ? last.id : '', done: false, memo: '' });
+  saveTasks();
+  renderTasks(); renderOutputs();
+  var el = $('taskList').querySelector('[data-id="' + id + '"] [data-k="name"]');
+  if(el){ try{ el.focus(); el.select(); }catch(e){} }
+  toast('공종을 추가했습니다 — 이름과 일정을 입력하세요.');
+  return true;
+}
+function moveTask(id, dir){
+  var i = taskIndexById(id);
+  var j = i + dir;
+  if(i < 0 || j < 0 || j >= S.tasks.length) return;
+  var tmp = S.tasks[i]; S.tasks[i] = S.tasks[j]; S.tasks[j] = tmp;
+  fixPreds(S.tasks);
+  armDelId = null;
+  saveTasks();
+  renderTasks(); renderOutputs();
+}
+function armDeleteTask(id){
+  if(armDelId === id){
+    armDelId = null; clearTimeout(armDelTimer);
+    var i = taskIndexById(id);
+    if(i >= 0) S.tasks.splice(i, 1);
+    fixPreds(S.tasks);
+    saveTasks();
+    renderTasks(); renderOutputs();
+    toast('공종을 삭제했습니다.');
+    return;
+  }
+  armDelId = id;
+  clearTimeout(armDelTimer);
+  armDelTimer = setTimeout(function(){ armDelId = null; renderTasks(); }, 4000);
+  renderTasks();
+}
+function onTaskField(e, isChange){
+  var el = e.target;
+  if(!el || !el.getAttribute) return;
+  var k = el.getAttribute('data-k');
+  if(!k) return;
+  var card = el.closest ? el.closest('.taskcard') : null;
+  if(!card) return;
+  var id = card.getAttribute('data-id');
+  var i = taskIndexById(id);
+  if(i < 0) return;
+  var t = S.tasks[i];
+  if(k === 'name'){
+    t.name = String(el.value).slice(0, 40);
+    saveTasks();
+    var nm = card.querySelector('.tname'); if(nm) nm.textContent = t.name || '공종';
+    renderOutputs();
+  } else if(k === 'memo'){
+    t.memo = String(el.value).slice(0, 120);
+    saveTasks(); renderOutputs();
+  } else if(k === 'cat'){
+    t.cat = CATS[el.value] ? el.value : 'finish';
+    saveTasks(); renderTasks(); renderOutputs();
+  } else if(k === 'start'){
+    if(isYmd(el.value)) t.start = el.value;
+    saveTasks(); renderTasks(); renderOutputs();
+  } else if(k === 'days'){
+    t.days = clampNum(el.value, 1, 365);
+    if(isChange) el.value = t.days;
+    saveTasks();
+    if(isChange){ renderTasks(); renderOutputs(); } else { renderTaskMeta(computeSchedule()); renderOutputs(); }
+  } else if(k === 'crew'){
+    t.crew = clampNum(el.value, 1, 99);
+    if(isChange) el.value = t.crew;
+    saveTasks();
+    if(isChange){ renderTasks(); renderOutputs(); } else { renderTaskMeta(computeSchedule()); renderOutputs(); }
+  } else if(k === 'pred'){
+    var v = el.value;
+    var pi = taskIndexById(v);
+    t.pred = (v && pi >= 0 && pi < i) ? v : '';
+    saveTasks(); renderTasks(); renderOutputs();
+  } else if(k === 'done'){
+    t.done = !!el.checked;
+    saveTasks(); renderTasks(); renderOutputs();
+  }
+}
+
+function bind(){
+  $('presetGrid').addEventListener('click', function(e){
+    var b = e.target && e.target.closest ? e.target.closest('.presetbtn') : null;
+    if(!b) return;
+    applyPreset(b.getAttribute('data-preset'));
+  });
+  var PROJ_FIELDS = { pName: 'name', pSite: 'site', pClient: 'client', pCompany: 'company', pManager: 'manager', pPhone: 'phone', pMemo: 'memo' };
+  ['pName', 'pSite', 'pClient', 'pCompany', 'pManager', 'pPhone', 'pMemo', 'noiseTime', 'powerNote', 'parkText', 'elevText'].forEach(function(id){
+    var el = $(id), key = PROJ_FIELDS[id] || id;
+    el.addEventListener('input', function(){ S.project[key] = el.value; saveProject(); renderOutputs(); });
+  });
+  $('pStart').addEventListener('change', function(){
+    var old = S.project.start, nv = $('pStart').value;
+    if(!isYmd(nv)) return;
+    S.project.start = nv;
+    S.tasks.forEach(function(t){ if(t.start === old) t.start = nv; });
+    saveProject(); saveTasks(); renderTasks(); renderOutputs();
+  });
+  ['exSat', 'exSun', 'exHol'].forEach(function(id){
+    $(id).addEventListener('change', function(){ S.project[id] = $(id).checked; saveProject(); renderOutputs(); renderTaskMeta(computeSchedule()); });
+  });
+  $('orient').addEventListener('change', function(){ S.project.orient = $('orient').value === 'port' ? 'port' : 'land'; saveProject(); renderSheet(computeSchedule()); });
+  $('holApply').addEventListener('click', function(){
+    var raw = $('holText').value.split(/\r?\n/);
+    var bad = 0, good = [];
+    raw.forEach(function(ln){
+      var s = ln.trim(); if(!s) return;
+      if(isYmd(s)){ if(good.indexOf(s) < 0) good.push(s); } else bad++;
+    });
+    good.sort();
+    S.holidays = good;
+    saveHols(); renderHolidayUI(); renderOutputs(); renderTaskMeta(computeSchedule());
+    $('holStatus').textContent = '공휴일 ' + good.length + '일을 적용했습니다' + (bad ? ' (형식이 맞지 않는 ' + bad + '줄은 무시)' : '') + '.';
+    toast('공휴일 ' + good.length + '일을 적용했습니다.');
+  });
+  $('holDefault').addEventListener('click', function(){
+    S.holidays = DEFAULT_HOL.slice(); saveHols(); renderHolidayUI(); renderOutputs(); renderTaskMeta(computeSchedule());
+    $('holStatus').textContent = '기본 공휴일 ' + S.holidays.length + '일로 되돌렸습니다.';
+    toast('기본 공휴일로 되돌렸습니다.');
+  });
+
+  $('taskList').addEventListener('click', function(e){
+    var b = e.target && e.target.closest ? e.target.closest('button[data-act]') : null;
+    if(!b) return;
+    var card = b.closest('.taskcard'); if(!card) return;
+    var id = card.getAttribute('data-id'), act = b.getAttribute('data-act');
+    if(act === 'up') moveTask(id, -1);
+    else if(act === 'down') moveTask(id, 1);
+    else if(act === 'del') armDeleteTask(id);
+  });
+  $('taskList').addEventListener('input', function(e){ onTaskField(e, false); });
+  $('taskList').addEventListener('change', function(e){ onTaskField(e, true); });
+  $('addTask').addEventListener('click', addTask);
+
+  $('sampleBtn').addEventListener('click', applySample);
+  $('printBtn').addEventListener('click', doPrint);
+  $('printBtn3').addEventListener('click', doPrint);
+  $('copyNotice').addEventListener('click', function(){ copyText(buildNotice(), '공사 안내 공고문'); });
+
+  $('saveBtn').addEventListener('click', saveLedgerRecord);
+  $('ledgerSearch').addEventListener('input', renderLedger);
+  $('ledgerBody').addEventListener('click', function(e){
+    var b = e.target && e.target.closest ? e.target.closest('button[data-act]') : null;
+    if(!b) return;
+    var id = b.getAttribute('data-id'), act = b.getAttribute('data-act');
+    if(act === 'load') loadRecord(id);
+    else if(act === 'del') markLedgerDel(id);
+  });
+
+  var csvBtn = $('csvBtn'); if(csvBtn) csvBtn.addEventListener('click', exportCsv);
+  var jsonBtn = $('jsonBtn'); if(jsonBtn) jsonBtn.addEventListener('click', exportJson);
+  var jsonFile = $('jsonFile');
+  if(jsonFile) jsonFile.addEventListener('change', function(){
+    var f = jsonFile.files && jsonFile.files[0];
+    if(!f) return;
+    var fr = new FileReader();
+    fr.onload = function(){ importJsonText(String(fr.result || '')); jsonFile.value = ''; };
+    fr.onerror = function(){ toast('파일을 읽을 수 없습니다.'); jsonFile.value = ''; };
+    fr.readAsText(f);
+  });
+  document.addEventListener('click', function(e){
+    var el = e.target && e.target.closest ? e.target.closest('[data-lock]') : null;
+    if(el){ toast(MSG[el.getAttribute('data-lock')] || MSG.lock || '잠겨 있습니다.'); }
+  });
+
+  $('resetBtn').addEventListener('click', function(){ $('resetConfirm').hidden = false; });
+  $('resetYes').addEventListener('click', function(){ $('resetConfirm').hidden = true; resetAll(); });
+  $('resetNo').addEventListener('click', function(){ $('resetConfirm').hidden = true; });
+  var dr = $('demoReset');
+  if(dr) dr.addEventListener('click', function(){
+    try{
+      localStorage.removeItem(LS_PROJ); localStorage.removeItem(LS_TASKS);
+      localStorage.removeItem(LS_LEDGER); localStorage.removeItem(LS_HOL);
+    }catch(e){}
+    location.reload();
+  });
+}
+
+/* ================= 시작 ================= */
+function init(){
+  loadState();
+  bind();
+  renderProject();
+  renderAll();
+  window.__SG__ = {
+    isDemo: function(){ return DEMO; },
+    state: function(){ return S; },
+    presets: function(){ return PRESET_ORDER.map(function(id){ return { id: id, name: PRESETS[id].name, count: PRESETS[id].tasks.length }; }); },
+    presetData: function(){ return PRESETS; },
+    cats: function(){ return CATS; },
+    computeSchedule: computeSchedule,
+    computeScheduleFor: computeScheduleFor,
+    taskStatus: taskStatus,
+    isWork: isWork,
+    nextWork: nextWork,
+    addWorkDays: addWorkDays,
+    countWork: countWork,
+    buildNotice: buildNotice,
+    buildCsv: buildCsv,
+    csvSafe: csvSafe,
+    jsonPayload: jsonPayload,
+    importJsonText: importJsonText,
+    normalizeProject: normalizeProject,
+    normalizeTasks: normalizeTasks,
+    normalizeHolidays: normalizeHolidays,
+    normalizeLedger: normalizeLedger,
+    koDate: koDate,
+    addDays: addDays,
+    diffDays: diffDays,
+    todayYmd: todayYmd,
+    setToday: function(ymd){ TODAY_OVERRIDE = isYmd(ymd) ? ymd : null; renderTasks(); renderOutputs(); return todayYmd(); },
+    applyPreset: applyPreset,
+    applySample: applySample,
+    addTask: addTask,
+    moveTask: moveTask,
+    armDeleteTask: armDeleteTask,
+    saveLedgerRecord: saveLedgerRecord,
+    loadRecord: loadRecord,
+    markLedgerDel: markLedgerDel,
+    nextNo: nextNo,
+    renderAll: renderAll,
+    renderOutputs: renderOutputs,
+    renderSheet: function(){ return renderSheet(computeSchedule()); },
+    sheetHtml: sheetHtml,
+    ganttInner: ganttInner,
+    saveAll: saveAll,
+    resetAll: resetAll,
+    holidaysDefault: DEFAULT_HOL.slice(),
+    limit: function(){ return { tasks: LIM_TASKS, ledger: LIM_LEDGER }; }
+  };
+}
+if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+else init();
+})();
+
+</script>
+<!--TB-FUNNEL-->
+<section class="tbf" id="tbFunnel" aria-label="정식판 구매 안내">
+<style>
+.tbf{max-width:1120px;margin:18px auto 0;padding:0 12px 8px;font-family:inherit;color:#0f1b2d;line-height:1.6;text-align:left}
+.tbf *{box-sizing:border-box}
+.tbf-card{border:1px solid #d9e3ee;border-radius:16px;background:#ffffff;padding:18px 16px;box-shadow:0 8px 22px rgba(15,27,45,.06)}
+.tbf-kicker{display:inline-block;font-size:12px;font-weight:800;color:#0e5b48;background:#e8f7f0;border:1px solid #bfe3d4;border-radius:999px;padding:4px 10px;margin:0 0 10px}
+.tbf h2{font-size:20px;line-height:1.3;margin:0 0 6px;letter-spacing:-.02em;color:#0f1b2d}
+.tbf-sub{font-size:13.5px;color:#475569;margin:0 0 12px}
+.tbf-trust{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:0;margin:0 0 14px}
+.tbf-trust li{font-size:12.5px;font-weight:700;color:#0f1b2d;background:#f3f7fb;border:1px solid #dbe5f0;border-radius:10px;padding:8px 10px;min-width:0;word-break:keep-all}
+.tbf-cmp{width:100%;border-collapse:collapse;margin:0 0 14px;font-size:12.5px;table-layout:fixed}
+.tbf-cmp th,.tbf-cmp td{border:1px solid #dbe5f0;padding:8px 8px;text-align:left;vertical-align:top;word-break:keep-all;overflow-wrap:anywhere}
+.tbf-cmp thead th{background:#f3f7fb;font-size:12px}
+.tbf-cmp th:first-child{width:24%}
+.tbf-cmp .win{background:#f1fbf6;font-weight:800;color:#0e5b48}
+.tbf-btns{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 8px}
+.tbf-btns a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 18px;border-radius:12px;font-size:14.5px;font-weight:900;text-decoration:none;text-align:center;line-height:1.35}
+.tbf-buy{flex:1 1 260px;background:#0e5b48;color:#ffffff !important}
+.tbf-alt{flex:1 1 160px;border:1px solid #c2d0dd;background:#ffffff;color:#0f1b2d !important}
+.tbf-note{font-size:11.5px;color:#64748b;margin:0}
+.tbf-faq{margin:14px 0 0;border-top:1px dashed #d9e3ee;padding-top:12px}
+.tbf-faq h3{font-size:15px;margin:0 0 6px;color:#0f1b2d}
+.tbf-faq details{border:1px solid #dbe5f0;border-radius:10px;padding:10px 12px;margin:6px 0;background:#fbfdff}
+.tbf-faq summary{font-size:13px;font-weight:800;cursor:pointer;color:#0f1b2d}
+.tbf-faq details p{font-size:12.5px;color:#475569;margin:6px 0 0}
+@media(max-width:600px){.tbf-trust{grid-template-columns:1fr}.tbf h2{font-size:18px}.tbf-cmp{font-size:11.5px}.tbf-cmp th,.tbf-cmp td{padding:6px 6px}}
+#tbSticky{position:fixed;left:0;right:0;bottom:0;z-index:9999;display:none;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid #d9e3ee;box-shadow:0 -6px 18px rgba(15,27,45,.12);font-family:inherit;text-align:left}
+#tbSticky.on{display:block}
+#tbSticky .in{max-width:1120px;margin:0 auto;display:flex;align-items:center;gap:8px}
+#tbSticky .tx{flex:1 1 auto;min-width:0;font-size:12px;line-height:1.35;color:#0f1b2d;font-weight:700;overflow:hidden;text-overflow:ellipsis}
+#tbSticky .tx b{display:block;font-size:13px;color:#0e5b48}
+#tbSticky a.go{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:10px;background:#0e5b48;color:#ffffff !important;font-size:13.5px;font-weight:900;text-decoration:none;white-space:nowrap}
+#tbSticky button.x{flex:0 0 auto;width:36px;height:44px;border:0;background:transparent;color:#64748b;font-size:18px;cursor:pointer}
+@media print{#tbSticky{display:none !important}}
+</style>
+<div class="tbf-card">
+  <span class="tbf-kicker">정식판 9,000원 · 1회 결제 · 평생 사용</span>
+  <h2>공정일정킷 정식판 — 체험판에서 확인하셨다면, 이제 제한 없이 쓰세요.</h2>
+  <p class="tbf-sub">설치·회원가입 없이 파일 하나로 동작합니다. 체험판의 모든 제한이 풀리고, 결제 후 바로 내려받아 지금부터 계속 씁니다.</p>
+  <ul class="tbf-trust">
+    <li>✓ 결제 즉시 다운로드 (크티)</li>
+    <li>✓ 1회 결제 · 평생 사용</li>
+    <li>✓ 설치·회원가입 없음</li>
+    <li>✓ 입력 자료 서버 전송 0</li>
+  </ul>
+  <table class="tbf-cmp">
+    <thead><tr><th>비교</th><th>체험판 (무료)</th><th class="win">정식판 (9,000원)</th></tr></thead>
+    <tbody>
+      <tr><td>가격</td><td>0원</td><td class="win">9,000원 · 1회 결제</td></tr>
+      <tr><td>사용 기간</td><td>무제한</td><td class="win">평생 소장 (파일 1개)</td></tr>
+      <tr><td>기능 제한</td><td>일부 제한·체험판 표시</td><td class="win">모든 제한 해제</td></tr>
+      <tr><td>받는 방법</td><td>지금 이 페이지</td><td class="win">크티 결제 즉시 다운로드 · 코드마켓 평일 24시간 이내 전달</td></tr>
+      <tr><td>설치·회원가입</td><td>없음</td><td class="win">없음 (동일)</td></tr>
+    </tbody>
+  </table>
+  <div class="tbf-btns">
+    <a class="tbf-buy" href="https://ctee.kr/item/store/130819" target="_blank" rel="noopener">크티에서 구매 — 9,000원 (즉시 다운로드) →</a>
+    <a class="tbf-alt" href="https://code-market.kr/resources/공정일정킷-공사-공정표-간트차트-자동-생성-휴일-제외-a4-공정표-인쇄-웹앱-uxc7" target="_blank" rel="noopener">코드마켓에서 보기</a>
+  </div>
+  <p class="tbf-note">크티: 결제 즉시 다운로드 · 코드마켓: 결제 확인 후 평일 24시간 이내 판매자 전달 · 문의·환불은 판매처 규정 기준입니다.</p>
+  
+</div>
+</section>
+<!--/TB-FUNNEL-->
+
+<!--TB-SIBLINGS-->
+<section class="tbsib" id="siblings" aria-label="함께 쓰는 무료 도구">
+  <h2>함께 쓰는 무료 도구</h2>
+  <p class="tbsib-lead">같이 쓰면 좋은 도구입니다. 모두 설치·회원가입 없이 브라우저에서만 동작하고, 입력 내용은 서버로 전송되지 않습니다.</p>
+  <div class="tbsib-grid">
+    <a class="tbsib-item" href="https://ellootools.com/quotekit-demo/" target="_blank" rel="noopener"><b>견적킷 QuoteKit</b><span>시공·인테리어 견적서 — 원가·마진·부가세·한글 금액과 A4 견적서 PDF</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/launchcheck/" target="_blank" rel="noopener"><b>LaunchCheck</b><span>출시 전 개인정보 처리방침·AI 고지 초안과 점검 결과</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/receiptkit/" target="_blank" rel="noopener"><b>영수증킷 ReceiptKit</b><span>영수증·카드내역을 경비 CSV로 — 계약서 위험 조항도 표시</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/fieldlog/" target="_blank" rel="noopener"><b>현장로그 FieldLog</b><span>현장 사진을 넣으면 사진+설명이 정리된 A4 작업일지 PDF</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/shiftcheck/" target="_blank" rel="noopener"><b>ShiftCheck</b><span>3교대 근무표의 중복·최소 휴식·주휴 위반을 브라우저에서 검사</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/yearend-kit/" target="_blank" rel="noopener"><b>연말정산 서류 취합</b><span>직원별 제출 현황과 독촉 문구 — 주민등록번호·금액 저장 없음</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/bidmargin/" target="_blank" rel="noopener"><b>낙찰계산킷 BidMargin Kit</b><span>경매 입찰 전 실질 총매입원가·취득세·최대 입찰가 계산</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/sellerpick/" target="_blank" rel="noopener"><b>셀러픽킷 SellerPick Kit</b><span>상품명 SEO·썸네일 규격·마진·손익분기 ROAS·상품 CSV 정리</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/datapick/" target="_blank" rel="noopener"><b>데이터픽킷 DataPick Kit</b><span>SEO 점검·표 추출·CSV 병합·PDF 병합과 텍스트 추출</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/orderkit/" target="_blank" rel="noopener"><b>발주변환킷 OrderKit</b><span>의뢰사 주문 표를 5대 택배사 CSV로 — 합포장·수식 방어</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/sessionkit/" target="_blank" rel="noopener"><b>회차킷 SessionKit</b><span>학원·필라테스 수강권 회차·출결·홀딩·미납 관리</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/subtitlekit/" target="_blank" rel="noopener"><b>자막픽킷 SubtitlePick Kit</b><span>SRT·VTT 자막 오류 진단·싱크·줄바꿈·용어 일괄 치환</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/adcheck/" target="_blank" rel="noopener"><b>협찬검수킷 AdCheckKit</b><span>공정위 표시 문구·위험 표현 87종·UTM/QR·해시태그 검수</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/rentkit/" target="_blank" rel="noopener"><b>임대정산킷 RentKit</b><span>호실 계약·관리비 안분·월세 수납·퇴실 정산 — 개인 임대인</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/laborcheck/" target="_blank" rel="noopener"><b>노무계약킷 LaborCheckKit</b><span>주휴·연차·퇴직금·4대보험 실수령·표준근로계약서 A4 인쇄</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/detailcut/" target="_blank" rel="noopener"><b>상세컷킷 DetailCutKit</b><span>상세페이지 긴 이미지 자동 분할·여백 트리밍·용량 최적화</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/clubsplit/" target="_blank" rel="noopener"><b>총무정산킷 ClubSplitKit</b><span>동호회·모임 회비·지출 더치페이·미납 독촉문·A4 정산표</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/lessonroll/" target="_blank" rel="noopener"><b>회차출결킷 LessonRollKit</b><span>공부방·PT·미용실 회차권 차감·보강·재등록 문자</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/freebill/" target="_blank" rel="noopener"><b>프리랜서정산킷 FreeBillKit</b><span>3.3% 원천징수·분할 입금·미수금 독촉·A4 견적서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/sitedoc/" target="_blank" rel="noopener"><b>현장공무킷 SiteDocKit</b><span>작업일보·일용직 노무비(15만 원 공제)·자재검수·A4 사진대지</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/menumargin/" target="_blank" rel="noopener"><b>메뉴마진킷 MenuMarginKit</b><span>카페·음식점 메뉴 원가·배달 수수료 반영 실마진과 목표 마진 역산</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/shiftroster/" target="_blank" rel="noopener"><b>교대근무킷 ShiftRosterKit</b><span>3교대 근무표·주휴·야간·연장수당·4대보험·A4 급여명세서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/receipt2csv/" target="_blank" rel="noopener"><b>Receipt2CSV (EN)</b><span>영수증 사진을 QuickBooks·Xero용 CSV로 바꾸는 글로벌 도구</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/importmargin/" target="_blank" rel="noopener"><b>직구마진킷 ImportMarginKit</b><span>해외구매대행 원가·관세·부가세·마켓 수수료·마진 계산</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/docform/" target="_blank" rel="noopener"><b>서식문서킷 DocFormKit</b><span>재직·경력·퇴직증명서·위임장·차용증·합의서 12종 A4 문서 즉시 인쇄</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/aptadmin/" target="_blank" rel="noopener"><b>단지관리킷 AptAdminKit</b><span>아파트 시설점검·하자보수·장기수선충당금·비교견적·A4 보고서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/revisit/" target="_blank" rel="noopener"><b>예약리콜킷 RevisitKit</b><span>미용실·네일 1인샵 시술 주기 리콜·정액권 잔액·카톡 문구 관리</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/localpdf/" target="_blank" rel="noopener"><b>로컬PDF킷 LocalPDFKit</b><span>PDF 합치기·나누기·회전·워터마크·이미지 PDF — 서버 업로드 0</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/cardnews/" target="_blank" rel="noopener"><b>카드뉴스킷 CardNewsKit</b><span>1080×1080·1080×1350 인스타·블로그 카드뉴스 제작과 PNG·ZIP 저장</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/biztrip/" target="_blank" rel="noopener"><b>출장경비킷 BizTripKit</b><span>출장 유류비·통행료·숙박·식대 정산과 A4 지출결의서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/giftledger/" target="_blank" rel="noopener"><b>경조사맞교환킷 GiftLedgerKit</b><span>축의금·부의금 장부, 사람별 주고받은 내역 검색과 내 행사 정산</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/propbrief/" target="_blank" rel="noopener"><b>부동산브리핑킷 PropBriefKit</b><span>매물 비교·취득세·중개보수·대출 한도·수익률 계산과 A4 매물 브리핑서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/seatplan/" target="_blank" rel="noopener"><b>행사좌석킷 SeatPlanKit</b><span>결혼식·세미나 하객 좌석 배치·정원 초과 경고·A4 좌석 배치도·안내 명단표 인쇄</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/blurkit/" target="_blank" rel="noopener"><b>사진가림킷 PhotoBlurKit</b><span>얼굴·번호판·주소·계좌번호 가림 + EXIF 위치정보 자동 삭제</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/wagereverse/" target="_blank" rel="noopener"><b>인건비역산킷 WageReverseKit</b><span>실수령액에서 세전 월급·사업주 4대보험·퇴직충당금 역산과 A4 인건비 내역서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/careguide/" target="_blank" rel="noopener"><b>시술안내킷 CareGuideKit</b><span>피부·네일·헤어·필라테스 시술 후 주의사항과 재방문 안내문·A4 안내지</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/freightrate/" target="_blank" rel="noopener"><b>운임단가킷 FreightRateKit</b><span>화물·용달·택배 운임·부피중량·팔레트 적재 계산과 A4 운임 견적서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/tripsplit/" target="_blank" rel="noopener"><b>여행정산킷 TripSplitKit</b><span>다통화 여행 경비·멤버 가중치·최소 송금 경로와 A4 정산서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/foodlabel/" target="_blank" rel="noopener"><b>식자재라벨킷 FoodLabelKit</b><span>식품 표시사항·알레르기 19종·소비기한·영양성분 A4 라벨지 인쇄</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/utmkit/" target="_blank" rel="noopener"><b>마케팅링크킷 UTMKit</b><span>UTM 링크 8채널 일괄 생성·규칙 검증·QR 코드·A4 캠페인 링크 시트</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/legalnotice/" target="_blank" rel="noopener"><b>내용증명킷 LegalNoticeKit</b><span>8대 상황별 내용증명 자동 작성과 우체국 규격 A4 3통 인쇄</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/studyloop/" target="_blank" rel="noopener"><b>회독오답킷 StudyLoopKit</b><span>에빙하우스 회독·오답 복습과 A4 오답 시험지 인쇄</span></a>
+  </div>
+</section>
+<!--/TB-SIBLINGS-->
+
+
+<div id="tbSticky" role="complementary" aria-label="정식판 구매">
+  <div class="in">
+    <div class="tx">공정일정킷 정식판<b>9,000원 · 결제 즉시 다운로드</b></div>
+    <a class="go" href="https://ctee.kr/item/store/130819" target="_blank" rel="noopener">정식판 구매 →</a>
+    <button class="x" type="button" aria-label="닫기">×</button>
+  </div>
+</div>
+<script>
+(function(){
+  try{
+    var bar=document.getElementById('tbSticky'); if(!bar) return;
+    var closed=false;
+    var xb=bar.querySelector('.x'); if(xb) xb.addEventListener('click',function(){closed=true;bar.classList.remove('on');});
+    function vis(el){ if(!el) return false; var r=el.getBoundingClientRect(); return r.top < window.innerHeight && r.bottom > 0; }
+    function upd(){
+      if(closed){return;}
+      var y=window.scrollY||document.documentElement.scrollTop||0;
+      var show=(y>420) && !vis(document.getElementById('tbFunnel')) && !vis(document.getElementById('notify'));
+      if(show) bar.classList.add('on'); else bar.classList.remove('on');
+    }
+    window.addEventListener('scroll',upd,{passive:true});
+    window.addEventListener('resize',upd);
+    upd();
+  }catch(e){}
+})();
+</script>
+<!--/TB-STICKY-->
+
+<!--ELLOO-BRAND-FOOTER-->
+<style>@media print{#ellooBrandFooter{display:none!important}}</style>
+<div id="ellooBrandFooter" style="max-width:1120px;margin:18px auto 0;padding:14px 14px 20px;border-top:1px solid #e2e8f0;color:#64748b;font-family:system-ui,-apple-system,'Malgun Gothic','Apple SD Gothic Neo',sans-serif;font-size:12.5px;line-height:1.7;text-align:center">
+  <b style="color:#0f172a">엘루툴즈 (Elloo Tools)</b> · 공식 사이트 <a href="https://ellootools.com" style="color:#0e5b48;font-weight:700;text-decoration:underline">ellootools.com</a> · 문의 <a href="mailto:ellootools@gmail.com" style="color:#0e5b48;text-decoration:underline">ellootools@gmail.com</a>
+</div>
+<!--/ELLOO-BRAND-FOOTER-->
+</body>
+</html>

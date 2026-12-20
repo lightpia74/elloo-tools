@@ -1,0 +1,1640 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>임대정산킷 — 호실·계약·관리비 안분·월세 수납·퇴실 정산 (RentKit)</title>
+<meta name="description" content="원룸·다가구·오피스텔·꼬마빌딩 개인 임대인용 정산 웹앱. 호실별 계약과 만기·묵시적 갱신 통지 기한 배지, 건물 관리비 고지서의 면적·균등 안분(공실 몫은 임대인 부담 분리), 월별 청구·입금·미납·연체 안내문 복사, 일할 퇴실 정산서 A4 인쇄까지 브라우저에서만 처리하고 서버로 전송하지 않습니다.">
+<style>
+  :root{--ink:#0f1b2d;--ink2:#3a4b61;--muted:#66788c;--line:#dbe2ec;--line2:#c3cedd;--bg:#f1f4f9;--card:#fff;--accent:#1d4f91;--accent2:#173e73;--ok:#0f7b4f;--okbg:#e6f6ee;--warn:#9a5405;--warnbg:#fdf1e1;--bad:#b42318;--badbg:#fdecea;--info:#0b5cad;--infobg:#e8f1fb;--shadow:0 1px 2px rgba(16,32,46,.05),0 10px 26px rgba(16,32,46,.06)}
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-text-size-adjust:100%;overflow-wrap:anywhere}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 12px 90px}
+  header.top{background:linear-gradient(135deg,#0d1a33 0%,#1b3765 56%,#1d4f91 100%);color:#fff;padding:16px 12px}
+  header.top .wrap{padding:0;max-width:1116px}
+  .brandline{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .brand{display:inline-block;font-size:12.5px;font-weight:900;color:#12305c;background:#fff;border-radius:7px;padding:3px 9px;letter-spacing:.02em}
+  .branden{font-size:11.5px;font-weight:800;color:#bcd3f3;letter-spacing:.05em}
+  .ver{font-size:10.5px;font-weight:800;color:#dbe8fb;background:rgba(255,255,255,.14);border-radius:999px;padding:2px 8px}
+  header.top h1{font-size:21px;margin:8px 0 5px;letter-spacing:-.02em;line-height:1.3}
+  .lead{font-size:13px;color:#d2e0f3;margin:0;line-height:1.68;max-width:920px}
+  .lead b{color:#fff}
+  .toprow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:11px}
+  header.top button.primary{background:#fff;border-color:#fff;color:#12305c}
+  header.top button.primary:hover{background:#eef4fc}
+  .privacy{display:inline-block;font-size:12px;font-weight:800;color:#c5f3dd;background:rgba(255,255,255,.12);border-radius:999px;padding:4px 10px}
+  .quickstart{margin-top:10px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#e2ebf5;border-radius:10px;padding:8px 12px;font-size:12.5px;line-height:1.65}
+  .quickstart b{color:#fff;margin-right:6px}
+  .why{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+  .why div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:8px 10px;min-width:0}
+  .why b{display:block;font-size:12.5px;color:#fff;font-weight:900}
+  .why span{display:block;font-size:11px;color:#cfe0f3;line-height:1.5;margin-top:2px}
+  .disc{font-size:11.5px;color:#7a5a12;background:#fff8e6;border:1px solid #efd48a;border-radius:8px;padding:7px 10px;line-height:1.6;margin:10px 0 0}
+  header.top .disc{color:#ffe9b8;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18)}
+  .card{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0;box-shadow:var(--shadow)}
+  h2{font-size:15px;margin:0 0 8px;letter-spacing:-.01em}
+  h3{font-size:13px;margin:12px 0 6px}
+  .sub{font-size:12px;color:var(--muted);line-height:1.6;margin:0 0 8px}
+  .sub b{color:var(--ink2)}
+  .layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 14px;align-items:start}
+  .col-l,.col-r{min-width:0}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}
+  label{display:block;font-size:12px;font-weight:700;color:var(--ink2);margin-bottom:4px}
+  .field{flex:1 1 140px;min-width:0}
+  .field.wide{flex:2 1 220px}
+  input[type=text],input[type=email],input[type=number],input[type=month],input[type=date],select,textarea{width:100%;font:inherit;font-size:14px;padding:9px 10px;border:1px solid var(--line2);border-radius:9px;background:#fff;color:var(--ink);min-width:0}
+  input:focus-visible,button:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  button{font:inherit;font-weight:800;border-radius:10px;border:1px solid var(--line2);background:#fff;color:var(--ink);padding:9px 13px;cursor:pointer;min-height:42px}
+  button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  button.primary:hover{background:var(--accent2)}
+  button.ghost{background:#fff}
+  button.sm{min-height:32px;padding:4px 9px;font-size:12px;font-weight:800;border-radius:8px}
+  button.big{min-height:46px;padding:11px 18px;font-size:14.5px}
+  button:active{transform:translateY(1px)}
+  button:disabled{opacity:.45;cursor:not-allowed}
+  .hint{font-size:11.5px;color:var(--muted);line-height:1.6;margin:7px 0 0}
+  .hint b{color:var(--ink2)}
+  .checkline{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;color:var(--ink2);margin:6px 14px 0 0}
+  .checkline input{width:17px;height:17px}
+  .tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0 0}
+  .tabs.five{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .tab{display:flex;flex-direction:column;align-items:flex-start;gap:1px;border:1px solid var(--line2);background:#fff;border-radius:13px;padding:10px 12px;text-align:left;cursor:pointer;min-height:62px;font:inherit;color:var(--ink);position:relative}
+  .tab i{font-style:normal;font-size:11px;font-weight:900;color:var(--accent);background:#e9f1fb;border-radius:6px;padding:1px 6px;position:absolute;right:9px;top:9px}
+  .tab b{font-size:13.5px;font-weight:900;letter-spacing:-.02em;padding-right:26px}
+  .tab span{font-size:11px;color:var(--muted);font-weight:700}
+  .tab.on{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 8px 18px rgba(29,79,145,.26)}
+  .tab.on span{color:#d6e2f7}
+  .tab.on i{background:rgba(255,255,255,.22);color:#fff}
+  .tabpane{display:none}
+  .tabpane.on{display:block}
+  .seg{display:flex;gap:6px;flex-wrap:wrap}
+  .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+  .chip{font:inherit;font-size:12.5px;font-weight:800;border:1px solid var(--line2);background:#fff;border-radius:999px;padding:7px 12px;cursor:pointer;min-height:36px;color:var(--ink)}
+  .chip:hover{border-color:var(--accent)}
+  .chip.on{background:#eaf1fc;border-color:var(--accent);color:var(--accent)}
+  .filechip{display:inline-flex;align-items:center;cursor:pointer;margin:0;background:#fff;border:1px solid var(--line2);border-radius:999px;padding:7px 12px;font-size:12.5px;font-weight:800;min-height:36px}
+  .filechip input{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+  .tblwrap{overflow-x:auto;max-width:100%}
+  table.data{width:100%;border-collapse:collapse;font-size:12.5px}
+  table.data th,table.data td{padding:6px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+  table.data th{font-size:11px;color:var(--muted);font-weight:800;white-space:nowrap;background:#f7fafd}
+  table.data td.num,table.data th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  table.data td.nw,table.data th.nw{white-space:nowrap}
+  table.data.rooms{min-width:1080px}
+  table.data tr.bad td{background:#fff7f6}
+  table.data tr.warn td{background:#fffdf5}
+  table.data tr.muted td{background:#f7f9fc;color:var(--muted)}
+  table.data tr.total td{border-top:2px solid #9fb3c6;font-weight:900;background:#f3f8fd}
+  table.data td .sub2{display:block;font-size:10.5px;color:var(--muted);font-weight:700;margin-top:1px}
+  .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+  .kpi{border:1px solid var(--line);border-radius:11px;padding:9px 10px;min-width:0;background:#fff}
+  .kpi span{display:block;font-size:11px;color:var(--muted);font-weight:800}
+  .kpi b{display:block;font-size:17px;font-variant-numeric:tabular-nums;letter-spacing:-.02em;margin-top:1px}
+  .kpi i{display:block;font-style:normal;font-size:10.5px;color:var(--muted);line-height:1.4;margin-top:2px}
+  .kpi.hero{background:#17315a;border-color:#17315a;color:#fff}
+  .kpi.hero span,.kpi.hero i{color:#b9cdea}
+  .kpi.hero b{color:#fff}
+  .kpi.bad{border-color:#f0a39a;background:#fff7f6}
+  .kpi.bad b{color:var(--bad)}
+  .kpi.warn{border-color:#efd48a;background:#fffaf0}
+  .kpi.warn b{color:var(--warn)}
+  .kpi.ok{border-color:#9fd8bd;background:#f4fdf8}
+  .kpi.ok b{color:var(--ok)}
+  .alertbar{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;align-items:center;min-height:20px}
+  .badge{display:inline-block;font-size:10.5px;font-weight:900;border-radius:999px;padding:2px 7px;white-space:nowrap}
+  .badge.ok{background:var(--okbg);color:var(--ok)}
+  .badge.warn{background:var(--warnbg);color:var(--warn)}
+  .badge.bad{background:var(--badbg);color:var(--bad)}
+  .badge.info{background:var(--infobg);color:var(--info)}
+  .badge.mute{background:#eef2f7;color:var(--muted)}
+  .undobar{margin-top:8px;background:#eef4fc;border:1px solid #bdd3ee;border-radius:10px;padding:8px 11px;font-size:12.5px;font-weight:700;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .billgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:8px}
+  .billgrid .field{flex:none}
+  .dunlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+  .duncard{border:1px solid var(--line);border-radius:11px;padding:10px 11px;background:#fbfdff;min-width:0}
+  .duncard .dc-top{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:13px}
+  .duncard .dc-top b{font-weight:900}
+  .duncard .dc-mid{font-size:12px;color:var(--ink2);line-height:1.55;margin:4px 0 7px}
+  .duncard button{width:100%}
+  .dunpreview{white-space:pre-wrap;background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:12px;line-height:1.62;max-height:280px;overflow:auto;margin:0;font-family:ui-monospace,"D2Coding",Menlo,monospace}
+  .lockcard{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border:1px dashed #c2d0dd;border-radius:11px;padding:10px 12px;margin-top:10px;background:#f9fbfd}
+  .lockcard .lk-t{flex:1 1 220px;min-width:0}
+  .lockcard b{display:block;font-size:13px}
+  .lockcard .lk-d{display:block;font-size:11.5px;color:var(--muted);line-height:1.5;margin-top:2px}
+  .empty{padding:12px 6px;color:var(--muted);font-size:12.5px;line-height:1.7}
+  .outbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+  .paidin{width:112px;text-align:right;font-variant-numeric:tabular-nums;padding:6px 8px !important;font-size:13px !important}
+  ol.steps{margin:8px 0 0;padding-left:24px;font-size:12.5px;line-height:1.85;color:var(--ink2)}
+  ol.steps li{padding-left:2px}
+  ol.steps li::marker{font-weight:900;color:var(--accent)}
+  .sheet{background:#fff;border:1px solid var(--line2);border-radius:12px;padding:22px 24px;max-width:800px;color:#111}
+  .sheet .sheet-head{border-bottom:2px solid #222;padding-bottom:10px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap}
+  .sheet .sheet-head h1{font-size:21px;margin:0;letter-spacing:.08em}
+  .sheet .sheet-sub{font-size:12.5px;color:#444;font-weight:700}
+  .sheet h2.sheet-h{font-size:13px;margin:14px 0 6px;padding-left:7px;border-left:4px solid #1d4f91}
+  .sheet table.sheet-tbl{width:100%;border-collapse:collapse;font-size:12px;table-layout:fixed}
+  .sheet table.sheet-tbl th,.sheet table.sheet-tbl td{border:1px solid #aaa;padding:5px 7px;word-break:break-word;vertical-align:middle}
+  .sheet table.sheet-tbl th{background:#f1f4f9;font-weight:800;text-align:left}
+  .sheet table.sheet-tbl th.num,.sheet table.sheet-tbl td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .sheet table.sheet-tbl tr.sum td{font-weight:900;background:#f7f9fc}
+  .sheet .sheet-result{margin:12px 0 0;padding:10px 12px;border:1.5px solid #1d4f91;background:#f2f6fc;border-radius:8px;font-size:13.5px;font-weight:900}
+  .sheet .sheet-memo{font-size:12px;margin:8px 0 0}
+  .sheet .sheet-note{font-size:10.5px;color:#555;line-height:1.55;margin:8px 0 0}
+  .sheet .sheet-sign{margin-top:20px;font-size:12.5px}
+  .sheet .sheet-sign p{margin:0 0 4px}
+  .sheet .sheet-date{font-weight:800;margin-top:6px}
+  .sheet .signrow{display:flex;gap:26px;margin-top:16px;flex-wrap:wrap}
+  .sheet .signcol{flex:1 1 200px;min-width:0}
+  .sheet .signlabel{font-weight:800;font-size:12.5px;display:flex;gap:6px;align-items:baseline;flex-wrap:wrap}
+  .sheet .signname{font-weight:600;color:#555;font-size:11px;white-space:nowrap}
+  .sheet .signline{display:block;border-bottom:1.4px solid #222;height:30px;margin-top:4px}
+  .sheet .sign-foot{margin-top:16px;font-size:12px;font-weight:800}
+  #toast{position:fixed;left:50%;bottom:18px;transform:translate(-50%,20px);background:#0f1b2d;color:#fff;font-size:13px;font-weight:700;padding:11px 15px;border-radius:11px;opacity:0;pointer-events:none;transition:.22s;max-width:92vw;text-align:center;z-index:99;line-height:1.5}
+  #toast.on{opacity:1;transform:translate(-50%,0)}
+  .demo-banner{display:none;background:#fff7e6;border:1px solid #e8b04a;color:#7a4b00;border-radius:12px;padding:11px 14px;font-size:13px;font-weight:700;line-height:1.6;margin:14px 0 0}
+  body.demo .demo-banner{display:block}
+  @media(max-width:900px){
+    .layout{grid-template-columns:minmax(0,1fr)}
+    .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .billgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  }
+  @media(max-width:640px){
+    .tabs,.tabs.five{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .tabs.five .tab:last-child{grid-column:1/-1}
+    .why{display:none}
+    .quickstart{display:none}
+    .billgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .dunlist{grid-template-columns:minmax(0,1fr)}
+    .sheet{padding:14px 12px}
+    header.top{padding:12px 12px 10px}
+    header.top h1{font-size:17px;margin:6px 0 4px}
+    .lead{font-size:12px;line-height:1.55}
+    .disc{font-size:11px}
+    .toprow{margin-top:8px}
+    .kpi b{font-size:15px}
+    .tab{min-height:56px;padding:8px 10px}
+    .tab b{font-size:12.5px}
+  }
+  @page{size:A4;margin:12mm}
+  @media print{
+    body{background:#fff;margin:0}
+    body *{visibility:hidden}
+    #sheet,#sheet *{visibility:visible}
+    body > header.top, body > .wrap > *:not(#pane-settle), body > #notify, body > #toast, body > .tbsib{display:none !important}
+    .wrap{max-width:none !important;padding:0 !important}
+    #pane-settle{display:block !important;margin:0 !important;padding:0 !important}
+    #pane-settle > .card{margin:0 !important;border:0 !important;border-radius:0 !important;box-shadow:none !important;padding:0 !important}
+    #pane-settle > .card > *:not(#sheet){display:none !important}
+    #sheet{display:block !important;position:static !important;width:100% !important;max-width:none !important;border:0 !important;border-radius:0 !important;padding:0 !important;box-shadow:none !important}
+    .sheet table.sheet-tbl{font-size:11.5px}
+    .sheet table.sheet-tbl th{background:#f1f4f9 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .sheet .sheet-result{background:#f2f6fc !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    tr,td,th{page-break-inside:avoid}
+  }
+</style>
+<link rel="icon" type="image/webp" href="data:image/webp;base64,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">
+<style id="ellooLogoStyle">
+.ellooBadge{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:40px;height:40px;padding:2px;border-radius:10px;background:#fff;box-sizing:border-box;line-height:0;vertical-align:middle;overflow:hidden;margin-right:2px}
+.ellooBadge img.elloo{display:block;width:36px;height:36px;aspect-ratio:1/1;object-fit:contain;border-radius:8px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="brandline"><span class="ellooBadge" id="ellooBadge"><img class="elloo" id="ellooImg" src="data:image/webp;base64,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" width="36" height="36" alt="엘루 Elloo 로고"></span><span class="brand">임대정산킷</span><span class="branden">RentKit</span><span class="ver">v1.0</span></div>
+  <h1>호실 계약 · 월세 수납 · 관리비 안분 · 퇴실 정산을 한 파일에</h1>
+  <p class="lead">원룸·다가구·오피스텔·꼬마빌딩 <b>개인 임대인용 정산 도구</b>입니다. 호실별 <b>계약과 만기·묵시적 갱신 통지 기한</b>을 자동으로 배지로 보여 주고, 건물 관리비 고지서를 <b>면적 비율·균등 배분(공실 몫은 임대인 부담 분리)</b>, 월별 <b>월세·관리비 청구와 입금·미납·연체 안내문 복사</b>, <b>일할 퇴실 정산서 A4 인쇄</b>까지 — 설치·회원가입 없이 브라우저에서만 동작하고, <b>세입자 주민등록번호·계좌번호는 받지 않습니다</b>.</p>
+  <div class="toprow">
+    <button class="primary big" id="sample" type="button">예시로 채워 보기 (빌라 예시)</button>
+    <span class="privacy">100% 브라우저 로컬 · 주민번호 미수집 · 서버 전송 0</span>
+  </div>
+  <div class="quickstart"><b>10초 사용법</b>① [예시로 채워 보기] → ② 호실·계약의 만기·갱신 배지 확인 → ③ 관리비 고지서를 넣고 안분 → ④ 월별 수납 입금액 입력 후 미납 안내문 복사 → ⑤ 퇴실 정산서 A4 인쇄.</div>
+  <div class="why" aria-label="임대정산킷의 4가지 약속">
+    <div><b>만기·갱신 배지</b><span>계약 만료 D-60, 묵시적 갱신 통지 기한(만기 6~2개월 전) 자동 표시</span></div>
+    <div><b>관리비 안분 + 공실 분리</b><span>전기·수도·청소·승강기·기타를 면적/균등 배분, 공실 몫은 임대인 부담</span></div>
+    <div><b>미납·연체 안내문 복사</b><span>청구 자동 계산 · 입금 기록 · 미납 호실 카톡·문자 문구 한 번에 복사</span></div>
+    <div><b>일할 퇴실 정산서 A4</b><span>1일 단위 계산 근거 한 줄씩 · 양쪽 서명란 · A4 인쇄</span></div>
+  </div>
+  <p class="disc" id="discTop">참고용 관리 도구입니다. 일할 계산과 묵시적 갱신 안내는 일반적인 주택임대차 관행(주택임대차보호법 제6조·제6조의2)을 기준으로 한 것이며, 계약 유형·특약·계약서 내용에 따라 달라질 수 있습니다. 중요한 통지는 내용증명 등 증빙을 남기세요.</p>
+</div></header>
+
+<div class="wrap">
+<!--DEMO-ONLY-->
+  <script>
+  window.__RK_DEMO_MSG__={
+    rooms:"체험판은 호실 3개까지 등록할 수 있습니다 (정식판은 제한 없음 · 크티 12,000원)",
+    sample:"예시 3호실을 채웠습니다 — 5개 단계를 둘러보세요 (체험판: 호실 3개 제한)", 
+    settle:"퇴실 정산서(일할 계산·A4 인쇄)는 정식판 기능입니다 (크티 12,000원)",
+    csv:"CSV 내보내기는 정식판 기능입니다 (크티 12,000원)",
+    backup:"JSON 백업·복원은 정식판 기능입니다 (크티 12,000원)"
+  };
+  </script>
+  <div class="demo-banner" id="demoBanner">체험판 — <b>호실 3개</b>까지 등록할 수 있습니다. <b>퇴실 정산서(일할 계산·A4 인쇄) · CSV 내보내기 · JSON 백업·복원</b>은 잠겨 있습니다. 정식판(지금 판매 중, <b>12,000원 · 1회 결제</b>)은 호실 수 제한 없이 모든 기능을 사용합니다. 아래 <a href="https://ctee.kr/item/store/130426" target="_blank" rel="noopener" style="color:#7a4b00;font-weight:800">정식판 구매 — 12,000원 →</a></div>
+<!--/DEMO-ONLY-->
+
+  <div class="card" id="settingsBar">
+    <h2 style="margin-bottom:6px">건물 정보 <span class="badge mute" style="vertical-align:1px">안내문·정산서에 표시</span></h2>
+    <div class="row">
+      <div class="field"><label for="bName">건물명</label><input id="bName" type="text" placeholder="예: 행복빌라" autocomplete="off"></div>
+      <div class="field"><label for="bAccount">입금 계좌 (안내문에 표시 · 선택)</label><input id="bAccount" type="text" placeholder="예: ○○은행 000-000-000000" autocomplete="off"></div>
+      <div class="field"><label for="bSender">보내는 사람 (정산서 서명 · 선택)</label><input id="bSender" type="text" placeholder="예: 관리인 김○○" autocomplete="off"></div>
+    </div>
+    <p class="hint">건물명·계좌·보내는 사람은 <b>이 브라우저에만</b> 저장되며, 미납 안내문과 퇴실 정산서에만 쓰입니다. 세입자 주민등록번호·신분증 번호·카드번호는 입력하지 마세요.</p>
+  </div>
+
+  <div class="tabs five" id="mainTabs" role="tablist" aria-label="단계">
+    <button class="tab on" id="tab-rooms" type="button" role="tab" aria-selected="true" aria-controls="pane-rooms"><i>1</i><b>호실·계약</b><span>만기·갱신 배지</span></button>
+    <button class="tab" id="tab-util" type="button" role="tab" aria-selected="false" aria-controls="pane-util"><i>2</i><b>관리비 안분</b><span>면적·균등 · 공실 분리</span></button>
+    <button class="tab" id="tab-bill" type="button" role="tab" aria-selected="false" aria-controls="pane-bill"><i>3</i><b>월별 수납</b><span>청구·입금·안내문</span></button>
+    <button class="tab" id="tab-settle" type="button" role="tab" aria-selected="false" aria-controls="pane-settle"><i>4</i><b>퇴실 정산</b><span>일할 계산·A4 인쇄</span></button>
+    <button class="tab" id="tab-data" type="button" role="tab" aria-selected="false" aria-controls="pane-data"><i>5</i><b>CSV·백업</b><span>내보내기·복원</span></button>
+  </div>
+
+  <!-- ================= 1. 호실·계약 ================= -->
+  <section class="tabpane on" id="pane-rooms" role="tabpanel" aria-labelledby="tab-rooms">
+    <div class="card">
+      <h2>호실·계약 현황</h2>
+      <p class="sub">호실별 보증금·월세·기본관리비·납부일·계약기간·선불/후불·상태를 관리합니다. <b>계약 만료 60일 전</b>부터 <b>만료 D-60 배지</b>가, 만기 6개월~2개월 전 기간에는 <b>묵시적 갱신 통지 기한 배지</b>가 자동으로 붙습니다.</p>
+      <div class="kpis" id="roomKpis"></div>
+      <div class="alertbar" id="roomAlerts"></div>
+      <div id="roomUndo"></div>
+      <div class="tblwrap" id="roomTable" style="margin-top:8px"></div>
+      <p class="hint" id="roomNote"></p>
+    </div>
+
+    <div class="card" id="roomFormCard">
+      <h2 id="roomFormTitle">호실 추가</h2>
+      <p class="sub">호실명과 금액만 넣어도 등록됩니다. <b>납부일</b>은 1~31일 중 고르면 되고, 31일로 두면 그 달 말일(2월은 28·29일)로 자동 보정됩니다.</p>
+      <div class="row">
+        <div class="field" style="flex:0 1 130px"><label for="rName">호실명</label><input id="rName" type="text" placeholder="예: 101호" autocomplete="off"></div>
+        <div class="field" style="flex:0 1 130px"><label for="rStatus">상태</label><select id="rStatus"><option value="rented">임대중</option><option value="vacant">공실</option><option value="planned">계약예정</option></select></div>
+        <div class="field" style="flex:1 1 140px"><label for="rTenant">세입자 (이름·호칭 · 선택)</label><input id="rTenant" type="text" placeholder="예: 김○○" autocomplete="off"></div>
+        <div class="field" style="flex:0 1 110px"><label for="rArea">면적 (㎡)</label><input id="rArea" type="number" min="0" step="0.1" inputmode="decimal" placeholder="24.5"></div>
+        <div class="field" style="flex:0 1 150px"><label for="rDeposit">보증금 (원)</label><input id="rDeposit" type="number" min="0" step="10000" inputmode="numeric" placeholder="10000000"></div>
+      </div>
+      <div class="row">
+        <div class="field" style="flex:1 1 130px"><label for="rRent">월세 (원)</label><input id="rRent" type="number" min="0" step="1000" inputmode="numeric" placeholder="520000"></div>
+        <div class="field" style="flex:1 1 130px"><label for="rMgmt">기본관리비 (원)</label><input id="rMgmt" type="number" min="0" step="1000" inputmode="numeric" placeholder="50000"></div>
+        <div class="field" style="flex:0 1 120px"><label for="rPayDay">납부일 (1~31)</label><input id="rPayDay" type="number" min="1" max="31" step="1" inputmode="numeric" placeholder="25"></div>
+        <div class="field" style="flex:0 1 140px"><label for="rType">선불/후불</label><select id="rType"><option value="prepaid">선불 (월초 선납)</option><option value="postpaid">후불 (월말 정산)</option></select></div>
+      </div>
+      <div class="row">
+        <div class="field" style="flex:1 1 150px"><label for="rStart">계약 시작일</label><input id="rStart" type="date"></div>
+        <div class="field" style="flex:1 1 150px"><label for="rEnd">계약 만료일</label><input id="rEnd" type="date"></div>
+        <div class="field wide"><label for="rMemo">메모 (선택)</label><input id="rMemo" type="text" placeholder="예: 주차 1대 포함" autocomplete="off"></div>
+      </div>
+      <div class="outbar">
+        <button class="primary" id="roomSave" type="button">호실 저장</button>
+        <button class="ghost" id="roomNew" type="button">새 호실 입력</button>
+        <button class="ghost" id="roomCancel" type="button" style="display:none">수정 취소</button>
+      </div>
+      <p class="hint" id="roomFormNote">입력한 내용은 <b>이 브라우저에만</b> 저장됩니다. [예시로 채워 보기]를 누르면 예시 호실이 채워집니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 2. 관리비 안분 ================= -->
+  <section class="tabpane" id="pane-util" role="tabpanel" aria-labelledby="tab-util">
+    <div class="card">
+      <h2>건물 관리비 고지서 안분</h2>
+      <p class="sub">건물 전체 고지서 금액을 넣으면 호실별로 나눕니다. <b>임대중</b> 호실 몫만 세입자에게 청구하고, <b>공실·계약예정 호실 몫은 '임대인 부담'으로 자동 분리</b>합니다. 원 단위 배분은 최대 잔여법으로 나눠 합계가 고지서와 정확히 같습니다.</p>
+      <div class="row">
+        <div class="field" style="flex:0 1 170px"><label for="utilMonth">청구월</label><input id="utilMonth" type="month"></div>
+        <div class="field" style="flex:0 0 auto">
+          <label>배분 방식</label>
+          <div class="seg" role="group" aria-label="배분 방식">
+            <button type="button" class="chip on" id="utilMethodArea" data-method="area" aria-pressed="true">면적 비율</button>
+            <button type="button" class="chip" id="utilMethodEqual" data-method="equal" aria-pressed="false">균등 배분</button>
+          </div>
+        </div>
+      </div>
+      <div class="billgrid">
+        <div class="field"><label for="uElectric">전기</label><input id="uElectric" type="number" min="0" step="100" inputmode="numeric" placeholder="0"></div>
+        <div class="field"><label for="uWater">수도</label><input id="uWater" type="number" min="0" step="100" inputmode="numeric" placeholder="0"></div>
+        <div class="field"><label for="uCleaning">청소</label><input id="uCleaning" type="number" min="0" step="100" inputmode="numeric" placeholder="0"></div>
+        <div class="field"><label for="uElevator">승강기</label><input id="uElevator" type="number" min="0" step="100" inputmode="numeric" placeholder="0"></div>
+        <div class="field"><label for="uOther">기타</label><input id="uOther" type="number" min="0" step="100" inputmode="numeric" placeholder="0"></div>
+        <div class="field"><label for="uOtherLabel">기타 항목명</label><input id="uOtherLabel" type="text" placeholder="예: 공용인터넷" autocomplete="off"></div>
+      </div>
+      <div class="kpis" id="utilKpis" style="margin-top:10px"></div>
+      <h3>호실별 배분 결과</h3>
+      <div class="tblwrap" id="utilTable"></div>
+      <h3>항목별 세입자 청구 / 임대인 부담</h3>
+      <div class="tblwrap" id="utilCats"></div>
+      <p class="hint" id="utilNote"></p>
+    </div>
+  </section>
+
+  <!-- ================= 3. 월별 수납 ================= -->
+  <section class="tabpane" id="pane-bill" role="tabpanel" aria-labelledby="tab-bill">
+    <div class="card">
+      <h2>월별 청구 · 수납</h2>
+      <p class="sub">선택한 달의 청구액(<b>월세 + 기본관리비 + 관리비 배분액</b>)을 자동 계산합니다. 입금액을 기록하면 <b>완납·부분납·미납</b>과 <b>연체일</b>이 바로 갱신됩니다. (관리비 배분액은 2단계에서 그 달 고지서를 입력하면 반영됩니다.)</p>
+      <div class="row">
+        <div class="field" style="flex:0 1 170px"><label for="billMonth">청구월</label><input id="billMonth" type="month"></div>
+        <button class="ghost" id="billPrev" type="button">◀ 이전 달</button>
+        <button class="ghost" id="billNext" type="button">다음 달 ▶</button>
+        <button class="ghost" id="billNow" type="button">이번 달</button>
+      </div>
+      <div class="kpis" id="billKpis" style="margin-top:10px"></div>
+      <div class="tblwrap" id="billTable" style="margin-top:10px"></div>
+      <p class="hint" id="billNote"></p>
+    </div>
+    <div class="card">
+      <h2>미납·연체 안내문 (카톡·문자용) <span class="badge bad" id="dunCount" style="vertical-align:1px">0곳</span></h2>
+      <p class="sub">미납·부분납·연체 호실만 모은 안내문을 만듭니다. <b>[미납·연체 전체 복사]</b>로 한 번에 복사해 호실별로 나눠 보내거나, 호실 카드의 <b>[복사]</b>로 따로 보내세요.</p>
+      <div class="outbar">
+        <button class="primary" id="dunCopyAll" type="button">미납·연체 전체 복사</button>
+      </div>
+      <div class="dunlist" id="dunList"></div>
+      <h3>전체 안내문 미리보기</h3>
+      <pre class="dunpreview" id="dunPreview"></pre>
+      <p class="hint">문구에는 건물명·호실·금액·납부기한만 들어가며, 세입자 연락처·주민등록번호는 넣지 않습니다. 위 <b>건물 정보</b>의 건물명·입금 계좌·보내는 사람이 반영됩니다.</p>
+    </div>
+  </section>
+
+<!--DEMO-ONLY-->
+  <section class="tabpane" id="pane-settle" role="tabpanel" aria-labelledby="tab-settle">
+    <div class="card">
+      <h2>일할 퇴실 정산서</h2>
+      <p class="sub">퇴실일·선불/후불·기납부액·공과금·미납금·수선비 공제를 넣으면 1일 단위 일할 계산과 계산 근거를 한 줄씩 출력하고, <b>양쪽 서명란이 있는 A4 정산서</b>로 인쇄하는 기능입니다.</p>
+      <div class="lockcard" id="lockSettle">
+        <div class="lk-t"><b>🔒 퇴실 정산서 (일할 계산 · A4 인쇄 · 양쪽 서명란)</b><span class="lk-d">정식판 전용 기능입니다. 체험판에서는 호실 3개까지 등록하고 호실·계약, 관리비 안분, 월별 수납·안내문까지 사용할 수 있습니다.</span></div>
+        <button type="button" class="ghost sm" data-lock="settle">정식판에서 사용</button>
+      </div>
+      <div class="lockcard">
+        <div class="lk-t"><b>정식판(지금 판매 중 · 15,000원 · 1회 결제)에 포함</b><span class="lk-d">호실 수 제한 없음 · 일할 퇴실 정산서 A4 인쇄 · CSV 내보내기 3종 · JSON 백업·복원</span></div>
+      </div>
+    </div>
+  </section>
+<!--/DEMO-ONLY-->
+
+<!--DEMO-ONLY-->
+  <section class="tabpane" id="pane-data" role="tabpanel" aria-labelledby="tab-data">
+    <div class="card">
+      <h2>CSV 내보내기 · JSON 백업</h2>
+      <p class="sub">호실·계약 / 청구·수납 / 관리비 안분 CSV 내보내기와 JSON 백업·복원은 정식판 기능입니다.</p>
+      <div class="lockcard"><div class="lk-t"><b>🔒 CSV 내보내기 3종</b><span class="lk-d">호실·계약 CSV, 이번 달 청구·수납 CSV, 이번 달 관리비 안분 CSV — UTF-8 BOM + 수식 주입 방어.</span></div><button type="button" class="ghost sm" data-lock="csv">정식판에서 사용</button></div>
+      <div class="lockcard"><div class="lk-t"><b>🔒 JSON 백업 · 복원</b><span class="lk-d">호실·계약·고지서·입금액·건물 정보를 파일 하나로 백업하고 다른 기기에서 복원합니다.</span></div><button type="button" class="ghost sm" data-lock="backup">정식판에서 사용</button></div>
+    </div>
+  </section>
+<!--/DEMO-ONLY-->
+
+  <p class="disc" id="discBottom">이 도구는 참고용 임대 관리 도구이며 세무·법률 자문이 아닙니다. 입력한 호실·계약·수납 자료는 <b>이 브라우저에만 저장되고 서버로 전송되지 않습니다</b>. 주민등록번호·계좌번호·신분증 번호 등 민감정보는 입력하지 마세요. 브라우저 저장 데이터를 지우거나 다른 기기로 옮기면 자료가 사라지니 백업을 주기적으로 받아 두세요.</p>
+</div>
+
+<!--DEMO-ONLY-->
+<!--TB-WAITLIST-->
+<section id="notify" style="max-width:1120px;margin:18px auto 0;padding:0 12px 44px;font-family:inherit">
+  <div style="border:1px solid #d9e3ee;border-radius:14px;background:#f7fafd;padding:16px;font-family:inherit">
+    <h2 style="font-size:16px;margin:0 0 6px;color:#0f172a">정식판 구매 — 12,000원</h2>
+    <p style="font-size:13px;color:#475569;line-height:1.6;margin:0 0 12px">지금 바로 구매할 수 있습니다. <b>1회 결제 · 평생 사용</b> — 체험판의 모든 제한과 워터마크가 사라집니다.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <a href="https://ctee.kr/item/store/130426" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:10px;background:#0e5b48;color:#fff;font-size:14px;font-weight:800;text-decoration:none">크티에서 구매 — 12,000원 (즉시 다운로드) →</a>
+      <a href="https://code-market.kr/resources/임대정산킷-호실-계약-관리비-안분-월세-수납-퇴실-정산-웹앱-qxlh" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid #c2d0dd;background:#fff;color:#0f172a;font-size:13.5px;font-weight:700;text-decoration:none">코드마켓에서 보기</a>
+    </div>
+    <p style="font-size:12px;color:#64748b;line-height:1.5;margin:10px 0 0">크티: 결제 즉시 다운로드 · 코드마켓: 결제 확인 후 평일 24시간 이내 판매자 전달 · 문의·환불은 판매처 규정 기준입니다.</p>
+  </div>
+</section>
+<!--/TB-WAITLIST-->
+<!--/DEMO-ONLY-->
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+var DEMO=true;
+var DM=window['__RK_DEMO'+'_MSG__']||{};
+var DEMO_MAX_ROOMS=3;
+var LS_ROOMS='rentkit_v1_rooms', LS_BILLS='rentkit_v1_bills', LS_PAY='rentkit_v1_payments', LS_SET='rentkit_v1_settings';
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function num(v){var s=String(v==null?'':v).replace(/[^0-9.\-]/g,'');var n=parseFloat(s);return isFinite(n)?n:0}
+function comma(n){return (n==null?'':Math.round(n)).toString().replace(/\B(?=(\d{3})+(?!\d))/g,',')}
+function won(n){return comma(Math.round(num(n)))+'원'}
+function pad2(n){return (n<10?'0':'')+n}
+var toastTimer=null;
+function toast(msg){var t=$('toast');if(!t) return;t.textContent=msg;t.className='on';clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.className=''},2800)}
+
+/* ---------------- 날짜 ---------------- */
+function parseDate(s){
+  var m=/^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(String(s==null?'':s).trim());
+  if(!m) return null;
+  var d=new Date(Date.UTC(+m[1],+m[2]-1,+m[3]));
+  if(isNaN(d.getTime())) return null;
+  if(d.getUTCMonth()!==+m[2]-1||d.getUTCDate()!==+m[3]) return null;
+  return d;
+}
+function iso(d){return d.getUTCFullYear()+'-'+pad2(d.getUTCMonth()+1)+'-'+pad2(d.getUTCDate())}
+function todayDate(){
+  if(S.todayOverride){var o=parseDate(S.todayOverride); if(o) return o}
+  var d=new Date();
+  return new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));
+}
+function daysDiff(a,b){return Math.round((b.getTime()-a.getTime())/86400000)}
+function addMonths(d,n){
+  var y=d.getUTCFullYear(), m=d.getUTCMonth()+n, day=d.getUTCDate();
+  var last=new Date(Date.UTC(y,m+1,0)).getUTCDate();
+  return new Date(Date.UTC(y,m,Math.min(day,last)));
+}
+function daysInMonth(y,m){return new Date(Date.UTC(y,m,0)).getUTCDate()}
+function parseYM(s){var m=/^(\d{4})-(\d{2})$/.exec(String(s==null?'':s));if(!m) return null;return {y:+m[1],m:+m[2]}}
+function ymNow(){var t=todayDate();return t.getUTCFullYear()+'-'+pad2(t.getUTCMonth()+1)}
+function ymLabel(ym){var p=parseYM(ym);return p? p.y+'년 '+p.m+'월':String(ym||'')}
+function ymShift(ym,delta){var p=parseYM(ym);if(!p) return ym;var d=new Date(Date.UTC(p.y,p.m-1+delta,1));return d.getUTCFullYear()+'-'+pad2(d.getUTCMonth()+1)}
+function dueDateOf(month,payDay){
+  var p=parseYM(month); if(!p) return '';
+  var pd=Math.round(num(payDay)); if(!pd||pd<1) pd=1; if(pd>31) pd=31;
+  var d=Math.min(pd,daysInMonth(p.y,p.m));
+  return p.y+'-'+pad2(p.m)+'-'+pad2(d);
+}
+function shortDue(due){
+  var d=parseDate(due); if(!d) return '';
+  return (d.getUTCMonth()+1)+'월 '+d.getUTCDate()+'일';
+}
+
+/* ---------------- 상태·저장 ---------------- */
+var S={rooms:[],bills:{},payments:{},settings:{bName:'○○빌라',account:'',sender:''},month:'',editId:null,lastDeleted:null,lastCopy:'',todayOverride:null,undoTimer:null,resetArmed:false};
+function loadLS(k,def){try{var v=localStorage.getItem(k);return v?JSON.parse(v):def}catch(e){return def}}
+function saveLS(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+
+var ST_LABEL={rented:'임대중',vacant:'공실',planned:'계약예정'};
+var NOTICE_LABEL={none:'',before:'통지 기한 전',open:'갱신 통지 기한 진행',passed:'통지 기한 지남',expired:'기간 만료'};
+var BILL_STATE={paid:'완납',partial:'부분납',unpaid:'미납'};
+
+function normRoom(r){
+  r=r||{};
+  var pd=Math.round(num(r.payDay)); if(!pd) pd=25; if(pd<1) pd=1; if(pd>31) pd=31;
+  var st=(r.status==='vacant'||r.status==='planned')?r.status:'rented';
+  var s=String(r.start||'').trim(), e=String(r.end||'').trim();
+  return {
+    id: r.id || ('r'+Date.now().toString(36)+Math.floor(Math.random()*1e5).toString(36)),
+    name: String(r.name||'').trim(),
+    status: st,
+    tenant: String(r.tenant||'').trim(),
+    area: Math.max(0, Math.round(num(r.area)*100)/100),
+    deposit: Math.max(0, Math.round(num(r.deposit))),
+    rent: Math.max(0, Math.round(num(r.rent))),
+    mgmt: Math.max(0, Math.round(num(r.mgmt))),
+    payDay: pd,
+    start: /^\d{4}-\d{2}-\d{2}$/.test(s)?s:'',
+    end: /^\d{4}-\d{2}-\d{2}$/.test(e)?e:'',
+    payType: r.payType==='postpaid'?'postpaid':'prepaid',
+    memo: String(r.memo||'').trim()
+  };
+}
+function roomSortKey(name){return String(name||'').replace(/(\d+)/g,function(m){return ('00000000'+m).slice(-8)})}
+function sortedRooms(list){return (list||S.rooms).slice().sort(function(a,b){var ka=roomSortKey(a.name),kb=roomSortKey(b.name);return ka<kb?-1:ka>kb?1:0})}
+function roomById(id){var f=null; S.rooms.forEach(function(r){if(r.id===id) f=r}); return f}
+
+function addRoom(data){
+  var r=normRoom(data);
+  if(!r.name) return {ok:false,msg:'호실명을 입력해 주세요'};
+  if(DEMO && S.rooms.length>=DEMO_MAX_ROOMS) return {ok:false,msg:DM.rooms||'등록 한도에 도달했습니다'};
+  if(S.rooms.some(function(x){return x.name===r.name})) return {ok:false,msg:'같은 이름의 호실이 이미 있습니다: '+r.name};
+  S.rooms.push(r); saveLS(LS_ROOMS,S.rooms);
+  return {ok:true,room:r};
+}
+function updateRoom(id,data){
+  var idx=-1; S.rooms.forEach(function(x,i){if(x.id===id) idx=i});
+  if(idx<0) return {ok:false,msg:'호실을 찾을 수 없습니다'};
+  var merged=Object.assign({},S.rooms[idx],data,{id:id});
+  var r=normRoom(merged);
+  if(!r.name) return {ok:false,msg:'호실명을 입력해 주세요'};
+  if(S.rooms.some(function(x){return x.id!==id&&x.name===r.name})) return {ok:false,msg:'같은 이름의 호실이 이미 있습니다: '+r.name};
+  S.rooms[idx]=r; saveLS(LS_ROOMS,S.rooms);
+  return {ok:true,room:r};
+}
+function deleteRoom(id){
+  var idx=-1; S.rooms.forEach(function(x,i){if(x.id===id) idx=i});
+  if(idx<0) return null;
+  var r=S.rooms[idx];
+  S.lastDeleted={room:r,index:idx};
+  S.rooms.splice(idx,1); saveLS(LS_ROOMS,S.rooms);
+  if(S.undoTimer) clearTimeout(S.undoTimer);
+  S.undoTimer=setTimeout(function(){ if(S.lastDeleted){S.lastDeleted=null; renderRooms();} }, 9000);
+  return r;
+}
+function undoDelete(){
+  if(!S.lastDeleted) return false;
+  var d=S.lastDeleted;
+  if(!S.rooms.some(function(x){return x.id===d.room.id})) S.rooms.splice(Math.min(d.index,S.rooms.length),0,d.room);
+  S.lastDeleted=null; saveLS(LS_ROOMS,S.rooms); renderAll();
+  return true;
+}
+
+/* ---------------- 만기·묵시적 갱신 ---------------- */
+function expiryInfo(r, t){
+  t=t||todayDate();
+  var out={state:'none',days:null,soon:false,windowStart:'',windowEnd:'',daysToWindowStart:null,daysToWindowEnd:null};
+  var end=parseDate(r&&r.end);
+  if(!end) return out;
+  var ws=addMonths(end,-6), we=addMonths(end,-2);
+  out.windowStart=iso(ws); out.windowEnd=iso(we);
+  out.days=daysDiff(t,end);
+  out.daysToWindowStart=daysDiff(t,ws);
+  out.daysToWindowEnd=daysDiff(t,we);
+  out.soon=(out.days>=0&&out.days<=60);
+  if(!r||r.status!=='rented'){out.state='none'; return out}
+  if(out.days<0) out.state='expired';
+  else if(t.getTime()<ws.getTime()) out.state='before';
+  else if(t.getTime()<=we.getTime()) out.state='open';
+  else out.state='passed';
+  return out;
+}
+function expiryBadges(r){
+  if(r.status!=='rented') return '';
+  var e=expiryInfo(r);
+  if(e.state==='none') return '';
+  var b=[];
+  if(e.state==='expired') b.push('<span class="badge bad">기간 만료 D+'+Math.abs(e.days)+'</span>');
+  else if(e.soon) b.push('<span class="badge warn">만료 D-'+e.days+'</span>');
+  if(e.state==='open') b.push('<span class="badge info" title="갱신 통지 기한 '+e.windowStart+' ~ '+e.windowEnd+'">갱신 통지 기한 D-'+e.daysToWindowEnd+'</span>');
+  else if(e.state==='passed' && e.days>=0) b.push('<span class="badge warn" title="통지 기한 '+e.windowStart+' ~ '+e.windowEnd+' 지남">통지 기한 지남</span>');
+  else if(e.state==='before') b.push('<span class="badge mute" title="갱신 통지 기한 '+e.windowStart+' ~ '+e.windowEnd+'">통지 기한 전</span>');
+  return b.join(' ');
+}
+
+/* ---------------- 관리비 안분 ---------------- */
+function emptyBill(){return {electric:0,water:0,cleaning:0,elevator:0,other:0,otherLabel:'',method:'area'}}
+function billOf(month){
+  var b=S.bills[month];
+  if(!b) return emptyBill();
+  return {electric:num(b.electric),water:num(b.water),cleaning:num(b.cleaning),elevator:num(b.elevator),other:num(b.other),otherLabel:String(b.otherLabel||''),method:b.method==='equal'?'equal':'area'};
+}
+function ensureBill(month){
+  if(!S.bills[month]) S.bills[month]=emptyBill();
+  return S.bills[month];
+}
+function allocate(amount, weights){
+  amount=Math.round(num(amount));
+  var n=weights.length, out=[], total=0, i;
+  for(i=0;i<n;i++){ out.push(0); total+=Math.max(0,num(weights[i])); }
+  if(amount<=0||total<=0||n===0) return out;
+  var raw=[], base=[], used=0;
+  for(i=0;i<n;i++){ var v=amount*Math.max(0,num(weights[i]))/total; raw.push(v); var f=Math.floor(v); base.push(f); used+=f; }
+  var left=amount-used;
+  var order=[];
+  for(i=0;i<n;i++){ if(Math.max(0,num(weights[i]))>0) order.push({i:i,frac:raw[i]-Math.floor(raw[i])}); }
+  order.sort(function(a,b){return b.frac-a.frac || a.i-b.i});
+  for(var k=0;k<left&&order.length;k++){ base[order[k%order.length].i]++; }
+  return base;
+}
+function splitMonth(month){
+  var bill=billOf(month);
+  var rooms=sortedRooms(S.rooms);
+  var method=bill.method;
+  var weights=rooms.map(function(r){return method==='area'?Math.max(0,num(r.area)):1});
+  var totalW=weights.reduce(function(a,b){return a+b},0);
+  var items=[['electric','전기',Math.max(0,Math.round(bill.electric))],['water','수도',Math.max(0,Math.round(bill.water))],['cleaning','청소',Math.max(0,Math.round(bill.cleaning))],['elevator','승강기',Math.max(0,Math.round(bill.elevator))],['other',(bill.otherLabel||'기타'),Math.max(0,Math.round(bill.other))]];
+  var perItem=items.map(function(it){return allocate(it[2],weights)});
+  var rows=rooms.map(function(r,i){
+    var share=0, cat={};
+    items.forEach(function(it,k){ cat[it[0]]=perItem[k][i]; share+=perItem[k][i]; });
+    var tenant=(r.status==='rented')?share:0;
+    return {id:r.id,name:r.name,status:r.status,area:num(r.area),weight:weights[i],share:share,tenant:tenant,landlord:share-tenant,cat:cat};
+  });
+  var byRoom={}; rows.forEach(function(x){byRoom[x.id]=x.share});
+  var total=items.reduce(function(a,it){return a+it[2]},0);
+  var tenantTotal=rows.reduce(function(a,x){return a+x.tenant},0);
+  var landlordTotal=total-tenantTotal;
+  var cats=items.map(function(it,k){
+    var sumT=0, sumAll=0;
+    for(var j=0;j<rows.length;j++){ sumAll+=perItem[k][j]; if(rows[j].status==='rented') sumT+=perItem[k][j]; }
+    return {key:it[0],label:it[1],total:it[2],tenant:sumT,landlord:sumAll-sumT};
+  });
+  return {month:month,method:method,total:total,tenantTotal:tenantTotal,landlordTotal:landlordTotal,rows:rows,byRoom:byRoom,cats:cats,totalWeight:totalW,rentedCount:rows.filter(function(x){return x.status==='rented'}).length,roomCount:rows.length};
+}
+
+/* ---------------- 월별 청구·수납 ---------------- */
+function billingRows(month){
+  var sp=splitMonth(month);
+  var t=todayDate();
+  var pays=S.payments[month]||{};
+  var rows=[];
+  sortedRooms(S.rooms).forEach(function(r){
+    if(r.status!=='rented') return;
+    var share=sp.byRoom[r.id]||0;
+    var rent=num(r.rent), mgmt=num(r.mgmt);
+    var total=Math.round(rent+mgmt+share);
+    var paid=Math.max(0,Math.round(num(pays[r.id])));
+    var due=dueDateOf(month,r.payDay);
+    var state;
+    if(paid>=total) state='paid'; else if(paid>0) state='partial'; else state='unpaid';
+    var overdueDays=0;
+    var dd=parseDate(due);
+    if(state!=='paid' && dd){ var diff=daysDiff(dd,t); if(diff>0) overdueDays=diff; }
+    rows.push({id:r.id,name:r.name,tenant:r.tenant,rent:rent,mgmt:mgmt,share:share,total:total,paid:paid,remain:Math.max(0,total-paid),due:due,payDay:r.payDay,state:state,overdueDays:overdueDays});
+  });
+  return rows;
+}
+function dunningRows(month){
+  return billingRows(month||S.month).filter(function(r){return r.state!=='paid'});
+}
+function perRoomMessage(r, month){
+  month=month||S.month;
+  var st=S.settings||{};
+  var bname=st.bName||'우리 건물';
+  var L=[];
+  L.push('['+bname+'] '+ymLabel(month)+' 월세·관리비 안내');
+  L.push('');
+  L.push(r.name+(r.tenant?(' '+r.tenant):' 세입자')+'님, 안녕하세요.');
+  L.push(ymLabel(month)+' 청구 내역입니다.');
+  L.push('· 월세 '+won(r.rent));
+  L.push('· 기본관리비 '+won(r.mgmt));
+  if(r.share>0) L.push('· 관리비 배분 '+won(r.share));
+  L.push('· 합계 '+won(r.total));
+  if(r.paid>0) L.push('· 입금 확인 '+won(r.paid)+' / 남은 금액 '+won(r.remain));
+  else L.push('· 미납액 '+won(r.remain));
+  L.push('');
+  if(r.overdueDays>0) L.push('납부기한('+shortDue(r.due)+')이 '+r.overdueDays+'일 지났습니다. 확인 후 입금 부탁드립니다.');
+  else L.push('납부기한은 '+shortDue(r.due)+'입니다. 기한 안에 입금 부탁드립니다.');
+  if(st.account) L.push('입금계좌: '+st.account);
+  L.push('감사합니다.');
+  if(st.sender) L.push('— '+st.sender);
+  return L.join('\n');
+}
+function allDunningText(month){
+  var rows=dunningRows(month);
+  if(!rows.length) return '';
+  return rows.map(function(r){return perRoomMessage(r,month)}).join('\n\n━━━━━━━━━━━━━━━━━━\n\n');
+}
+
+/* ---------------- 퇴실 정산 ---------------- */
+function computeSettlement(o){
+  o=o||{};
+  var d=parseDate(o.moveDate);
+  if(!d) return null;
+  var y=d.getUTCFullYear(), m=d.getUTCMonth()+1, day=d.getUTCDate();
+  var D=daysInMonth(y,m), N=day, remain=D-N;
+  var rent=Math.max(0,num(o.rent)), mgmt=Math.max(0,num(o.mgmt)), deposit=Math.max(0,num(o.deposit));
+  var paid=Math.max(0,num(o.paid)), utility=Math.max(0,num(o.utility)), unpaid=Math.max(0,num(o.unpaid)), repair=Math.max(0,num(o.repair));
+  var rentP=Math.round(rent*N/D);
+  var mgmtP=Math.round(mgmt*N/D);
+  var usage=rentP+mgmtP+utility;
+  var deductions=unpaid+repair;
+  var balance=Math.round(paid-usage-deductions);
+  var depositReturn=Math.round(deposit+balance);
+  return {
+    y:y,m:m,day:day,monthDays:D,usedDays:N,remainDays:remain,moveDate:o.moveDate,
+    rent:rent,mgmt:mgmt,deposit:deposit,paid:paid,utility:utility,unpaid:unpaid,repair:repair,
+    rentP:rentP,mgmtP:mgmtP,usage:usage,deductions:deductions,balance:balance,depositReturn:depositReturn,
+    result:(balance>0?'refund':(balance<0?'extra':'even')),
+    payType:o.payType==='postpaid'?'postpaid':'prepaid',
+    roomName:String(o.roomName||''),tenant:String(o.tenant||''),memo:String(o.memo||''),
+    bName:String(o.bName||''),sender:String(o.sender||''),
+    today:String(o.today||iso(todayDate()))
+  };
+}
+function settlementLines(s){
+  var L=[];
+  L.push('사용 기간: '+s.y+'년 '+s.m+'월 1일 ~ '+s.m+'월 '+s.day+'일 — '+s.usedDays+'일 / '+s.monthDays+'일 (퇴실일 포함)');
+  L.push('일할 월세: '+comma(s.rent)+' × '+s.usedDays+' ÷ '+s.monthDays+' = '+comma(s.rentP)+'원');
+  L.push('일할 기본관리비: '+comma(s.mgmt)+' × '+s.usedDays+' ÷ '+s.monthDays+' = '+comma(s.mgmtP)+'원');
+  L.push('공과금: '+comma(s.utility)+'원');
+  L.push('이번 달 사용분 합계: '+comma(s.rentP)+' + '+comma(s.mgmtP)+' + '+comma(s.utility)+' = '+comma(s.usage)+'원');
+  L.push('미납금: '+comma(s.unpaid)+'원');
+  L.push('수선비 공제: '+comma(s.repair)+'원');
+  L.push('공제 합계: '+comma(s.unpaid)+' + '+comma(s.repair)+' = '+comma(s.deductions)+'원');
+  L.push('기납부액 ('+(s.payType==='prepaid'?'선불':'후불')+'): '+comma(s.paid)+'원');
+  L.push('정산: '+comma(s.paid)+' − '+comma(s.usage)+' − '+comma(s.deductions)+' = '+comma(Math.abs(s.balance))+'원 '+(s.balance>0?'세입자에게 환급':(s.balance<0?'세입자 추가 납부':'차액 없음')));
+  L.push('보증금 '+comma(s.deposit)+'원 '+(s.balance>=0?'+ 환급 ':'− 추가 납부 ')+comma(Math.abs(s.balance))+'원 → 보증금 반환 예정액 '+comma(s.depositReturn)+'원');
+  return L;
+}
+function sheetHtml(s){
+  var dateLbl=s.y+'년 '+s.m+'월 '+s.day+'일';
+  var td=parseDate(s.today);
+  var todayLbl=td?(td.getUTCFullYear()+'년 '+(td.getUTCMonth()+1)+'월 '+td.getUTCDate()+'일'):s.today;
+  var resultLine=s.balance>0?('세입자에게 '+won(s.balance)+' 환급 — 보증금 반환 예정액 '+won(s.depositReturn)):
+    (s.balance<0?('세입자 추가 납부 '+won(-s.balance)+' — 보증금에서 공제 후 반환 예정액 '+won(s.depositReturn)):
+    ('정산 차액 없음 — 보증금 반환 예정액 '+won(s.depositReturn)));
+  var landlord=s.sender?('임대인 '+esc(s.sender)):'임대인';
+  var h='';
+  h+='<div class="sheet-head"><h1>퇴실 정산서</h1><div class="sheet-sub">'+(s.bName?esc(s.bName)+' · ':'')+esc(s.roomName||'—')+'</div></div>';
+  h+='<table class="sheet-tbl"><tbody>';
+  h+='<tr><th style="width:16%">건물명</th><td style="width:34%">'+esc(s.bName||'—')+'</td><th style="width:16%">호실</th><td style="width:34%">'+esc(s.roomName||'—')+'</td></tr>';
+  h+='<tr><th>세입자</th><td>'+esc(s.tenant||'—')+'</td><th>퇴실일</th><td>'+dateLbl+'</td></tr>';
+  h+='<tr><th>보증금</th><td>'+won(s.deposit)+'</td><th>선불/후불</th><td>'+(s.payType==='prepaid'?'선불 (월초 선납)':'후불 (월말 정산)')+'</td></tr>';
+  h+='</tbody></table>';
+  h+='<h2 class="sheet-h">정산 내역</h2>';
+  h+='<table class="sheet-tbl"><thead><tr><th style="width:22%">항목</th><th>계산 근거</th><th class="num" style="width:22%">금액</th></tr></thead><tbody>';
+  h+='<tr><td>일할 월세</td><td>'+comma(s.rent)+' × '+s.usedDays+'일 ÷ '+s.monthDays+'일 (퇴실일 포함 '+s.usedDays+'일 사용)</td><td class="num">'+won(s.rentP)+'</td></tr>';
+  h+='<tr><td>일할 기본관리비</td><td>'+comma(s.mgmt)+' × '+s.usedDays+'일 ÷ '+s.monthDays+'일</td><td class="num">'+won(s.mgmtP)+'</td></tr>';
+  h+='<tr><td>공과금</td><td>입력값</td><td class="num">'+won(s.utility)+'</td></tr>';
+  h+='<tr><td>미납금</td><td>입력값</td><td class="num">'+won(s.unpaid)+'</td></tr>';
+  h+='<tr><td>수선비 공제</td><td>입력값</td><td class="num">'+won(s.repair)+'</td></tr>';
+  h+='<tr class="sum"><td>사용분 + 공제 합계</td><td>사용분 '+won(s.usage)+' + 공제 '+won(s.deductions)+'</td><td class="num">'+won(s.usage+s.deductions)+'</td></tr>';
+  h+='<tr><td>기납부액 ('+(s.payType==='prepaid'?'선불':'후불')+')</td><td>이번 달에 이미 낸 금액</td><td class="num">'+won(s.paid)+'</td></tr>';
+  h+='</tbody></table>';
+  h+='<p class="sheet-result">'+resultLine+'</p>';
+  if(s.memo) h+='<p class="sheet-memo">비고: '+esc(s.memo)+'</p>';
+  h+='<p class="sheet-note">※ 일할 계산은 해당 월의 일수로 나눈 뒤 원 단위 반올림하며, 퇴실일을 사용일에 포함합니다. 계약서의 특약이 있으면 특약이 우선합니다.</p>';
+  h+='<div class="sheet-sign"><p>위 정산 내용을 확인합니다.</p><p class="sheet-date">'+todayLbl+'</p>';
+  h+='<div class="signrow"><div class="signcol"><div class="signlabel">'+landlord+'<span class="signname">(서명 또는 인)</span></div><div class="signline"></div></div><div class="signcol"><div class="signlabel">임차인<span class="signname">(서명 또는 인)</span></div><div class="signline"></div></div></div>';
+  h+='<p class="sign-foot">보증금 반환 예정액: '+won(s.depositReturn)+'</p></div>';
+  return h;
+}
+
+/* ---------------- CSV·백업 ---------------- */
+function sanitizeCell(v){
+  var s=String(v==null?'':v);
+  if(/^[\s]*[=+\-@]/.test(s)||/^[\t\r]/.test(s)) return "'"+s;
+  return s;
+}
+function toCsv(rows){
+  return '\ufeff'+rows.map(function(r){
+    return r.map(function(c){
+      var s=String(c==null?'':c);
+      if(/[",\r\n]/.test(s)) return '"'+s.replace(/"/g,'""')+'"';
+      return s;
+    }).join(',');
+  }).join('\r\n')+'\r\n';
+}
+function todayTag(){return iso(todayDate()).replace(/-/g,'')}
+function csvRoomsText(){
+  var t=todayDate();
+  var rows=[['호실','상태','세입자','면적(㎡)','보증금','월세','기본관리비','납부일','선불/후불','계약시작','계약만료','만료D-day','갱신통지시작','갱신통지끝','갱신통지상태','메모']];
+  sortedRooms(S.rooms).forEach(function(r){
+    var e=expiryInfo(r,t);
+    rows.push([sanitizeCell(r.name),ST_LABEL[r.status],sanitizeCell(r.tenant),r.area,r.deposit,r.rent,r.mgmt,r.payDay,(r.payType==='postpaid'?'후불':'선불'),r.start,r.end,(e.days==null?'':e.days),e.windowStart,e.windowEnd,NOTICE_LABEL[e.state]||'',sanitizeCell(r.memo)]);
+  });
+  return toCsv(rows);
+}
+function csvBillText(month){
+  month=month||S.month;
+  var rows=[['청구월','호실','세입자','월세','기본관리비','배분관리비','청구액','입금액','잔액','납부일','상태','연체일']];
+  billingRows(month).forEach(function(r){
+    rows.push([month,sanitizeCell(r.name),sanitizeCell(r.tenant),r.rent,r.mgmt,r.share,r.total,r.paid,r.remain,r.due,BILL_STATE[r.state],(r.overdueDays||'')]);
+  });
+  return toCsv(rows);
+}
+function csvUtilText(month){
+  month=month||S.month;
+  var sp=splitMonth(month);
+  var rows=[['청구월','호실','상태','면적(㎡)','비율(%)','전기','수도','청소','승강기','기타','배분액','세입자청구','임대인부담']];
+  sp.rows.forEach(function(x){
+    var ratio=sp.method==='area'?(sp.totalWeight>0?Math.round(x.area/sp.totalWeight*1000)/10:0):'균등';
+    rows.push([month,sanitizeCell(x.name),ST_LABEL[x.status],x.area,ratio,x.cat.electric,x.cat.water,x.cat.cleaning,x.cat.elevator,x.cat.other,x.share,x.tenant,x.landlord]);
+  });
+  return toCsv(rows);
+}
+function download(name,text,mime){
+  var blob=new Blob([text],{type:mime||'text/csv;charset=utf-8'});
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement('a');
+  a.href=url; a.download=name;
+  document.body.appendChild(a); a.click();
+  setTimeout(function(){document.body.removeChild(a);URL.revokeObjectURL(url)},1200);
+}
+function backupObj(){return {app:'RentKit',version:1,exportedAt:new Date().toISOString(),rooms:S.rooms,bills:S.bills,payments:S.payments,settings:S.settings}}
+function restoreBackup(text){
+  try{
+    var o=JSON.parse(text);
+    if(!o||!Array.isArray(o.rooms)) return {ok:false,msg:'백업 파일 형식이 아닙니다'};
+    S.rooms=o.rooms.map(normRoom);
+    S.bills=(o.bills&&typeof o.bills==='object')?o.bills:{};
+    S.payments=(o.payments&&typeof o.payments==='object')?o.payments:{};
+    S.settings=Object.assign({bName:'○○빌라',account:'',sender:''},o.settings||{});
+    S.editId=null; S.lastDeleted=null;
+    saveLS(LS_ROOMS,S.rooms); saveLS(LS_BILLS,S.bills); saveLS(LS_PAY,S.payments); saveLS(LS_SET,S.settings);
+    fillSettings(); loadUtilInputs(); resetRoomForm(); renderAll();
+    if($('stRoom')) fillSettleRooms(true);
+    return {ok:true,count:S.rooms.length};
+  }catch(e){ return {ok:false,msg:'백업 파일을 읽지 못했습니다'} }
+}
+function copyText(text, okMsg){
+  S.lastCopy=text;
+  var done=function(){toast(okMsg||'복사했습니다')};
+  try{
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){
+        if(fallbackCopy(text)) done(); else toast('복사 권한이 없습니다 — 미리보기에서 직접 선택해 복사해 주세요');
+      });
+      return true;
+    }
+  }catch(e){}
+  if(fallbackCopy(text)){done(); return true}
+  toast('복사 권한이 없습니다 — 미리보기에서 직접 선택해 복사해 주세요');
+  return false;
+}
+function fallbackCopy(text){
+  try{
+    var ta=document.createElement('textarea');
+    ta.value=text; ta.setAttribute('readonly','');
+    ta.style.position='fixed'; ta.style.left='-9999px'; ta.style.top='0';
+    document.body.appendChild(ta); ta.select(); if(ta.setSelectionRange) ta.setSelectionRange(0,text.length);
+    var ok=document.execCommand('copy');
+    document.body.removeChild(ta);
+    return ok;
+  }catch(e){return false}
+}
+
+/* ---------------- 화면: 설정 ---------------- */
+function fillSettings(){
+  if($('bName')) $('bName').value=S.settings.bName||'';
+  if($('bAccount')) $('bAccount').value=S.settings.account||'';
+  if($('bSender')) $('bSender').value=S.settings.sender||'';
+}
+
+/* ---------------- 화면: 호실 ---------------- */
+function renderRooms(){
+  var t=todayDate();
+  var rooms=S.rooms;
+  var rented=0, vacant=0, planned=0, rentSum=0, areaSum=0;
+  var expired=0, soon=0, open=0, passed=0;
+  rooms.forEach(function(r){
+    areaSum+=num(r.area);
+    if(r.status==='rented'){rented++; rentSum+=num(r.rent);} else if(r.status==='vacant') vacant++; else planned++;
+  });
+  rooms.forEach(function(r){
+    if(r.status!=='rented') return;
+    var e=expiryInfo(r,t);
+    if(e.state==='expired') expired++;
+    if(e.soon) soon++;
+    if(e.state==='open') open++;
+    if(e.state==='passed') passed++;
+  });
+  $('roomKpis').innerHTML=
+    '<div class="kpi hero"><span>전체 호실</span><b>'+comma(rooms.length)+'</b><i>면적 합계 '+(Math.round(areaSum*10)/10)+'㎡</i></div>'+
+    '<div class="kpi ok"><span>임대중</span><b>'+comma(rented)+'</b><i>월세 합계 '+won(rentSum)+'</i></div>'+
+    '<div class="kpi"><span>공실</span><b>'+comma(vacant)+'</b><i>계약예정 '+comma(planned)+'호실</i></div>'+
+    '<div class="kpi'+((expired+soon+open+passed)?' warn':'')+'"><span>만기·갱신 주의</span><b>'+comma(expired+soon+open+passed)+'</b><i>만료 60일 내 '+soon+' · 통지 진행 '+open+' · 지남 '+passed+'</i></div>';
+
+  var al=[];
+  if(expired) al.push('<span class="badge bad">기간 만료 '+expired+'호실</span>');
+  if(soon) al.push('<span class="badge warn">만료 60일 내 '+soon+'호실</span>');
+  if(open) al.push('<span class="badge info">갱신 통지 기한 진행 '+open+'호실</span>');
+  if(passed) al.push('<span class="badge warn">통지 기한 지남 '+passed+'호실</span>');
+  $('roomAlerts').innerHTML=al.length
+    ? '<span style="font-size:11.5px;font-weight:900;color:var(--muted);align-self:center">오늘('+iso(t)+') 기준</span> '+al.join(' ')
+    : '<span class="hint" style="margin:0">오늘('+iso(t)+') 기준 긴급한 만료·갱신 알림이 없습니다.</span>';
+
+  var undoBox=$('roomUndo');
+  if(undoBox){
+    if(S.lastDeleted){
+      undoBox.innerHTML='<div class="undobar" id="undoBar">'+esc(S.lastDeleted.room.name||'호실')+'을(를) 삭제했습니다. <button class="ghost sm" type="button" data-undo="1">되돌리기</button></div>';
+    } else undoBox.innerHTML='';
+  }
+
+  var tb=$('roomTable');
+  if(!rooms.length){
+    tb.innerHTML='<div class="empty">아직 등록된 호실이 없습니다. 아래 <b>[호실 추가]</b>에서 첫 호실을 넣거나, 위 <b>[예시로 채워 보기]</b>로 빌라 예시를 불러와 보세요.</div>';
+    $('roomNote').textContent='호실 데이터는 이 브라우저에만 저장됩니다.';
+    return;
+  }
+  var h='<table class="data rooms"><thead><tr><th>호실</th><th>상태</th><th>세입자</th><th class="num">면적(㎡)</th><th class="num">보증금</th><th class="num">월세</th><th class="num">기본관리비</th><th>납부일</th><th>계약기간</th><th>구분</th><th>만기·갱신 배지</th><th></th></tr></thead><tbody>';
+  sortedRooms(rooms).forEach(function(r){
+    var stBadge=r.status==='rented'?'<span class="badge ok">임대중</span>':(r.status==='vacant'?'<span class="badge mute">공실</span>':'<span class="badge info">계약예정</span>');
+    var e=expiryInfo(r,t);
+    var period=(r.start||'—')+' ~ '+(r.end||'—');
+    var subDay=(r.status==='rented'&&e.days!=null)?'<span class="sub2 nw" style="white-space:nowrap">'+(e.days<0?('만료 D+'+Math.abs(e.days)):('만료까지 D-'+e.days))+' · 통지 '+e.windowStart+'~'+e.windowEnd+'</span>':'';
+    h+='<tr data-row="'+esc(r.id)+'">'+
+      '<td><b>'+esc(r.name)+'</b>'+(r.memo?'<span class="sub2">'+esc(r.memo)+'</span>':'')+'</td>'+
+      '<td class="nw">'+stBadge+'</td>'+
+      '<td>'+esc(r.tenant||'—')+'</td>'+
+      '<td class="num">'+(Math.round(num(r.area)*10)/10)+'</td>'+
+      '<td class="num">'+comma(r.deposit)+'</td>'+
+      '<td class="num">'+comma(r.rent)+'</td>'+
+      '<td class="num">'+comma(r.mgmt)+'</td>'+
+      '<td class="nw">'+(r.payDay||'')+'일</td>'+
+      '<td class="nw"><span style="white-space:nowrap">'+esc(period)+'</span>'+subDay+'</td>'+
+      '<td class="nw">'+(r.payType==='postpaid'?'후불':'선불')+'</td>'+
+      '<td class="nw">'+(expiryBadges(r)||'<span style="color:var(--muted)">—</span>')+'</td>'+
+      '<td class="nw"><button class="ghost sm" type="button" data-edit="'+esc(r.id)+'">수정</button> <button class="ghost sm" type="button" data-del="'+esc(r.id)+'">삭제</button></td>'+
+      '</tr>';
+  });
+  h+='</tbody></table>';
+  tb.innerHTML=h;
+  $('roomNote').innerHTML='호실 '+rooms.length+'개 · 데이터는 이 브라우저에만 저장됩니다. 만기·갱신 배지는 오늘('+iso(t)+') 기준이며, <b>계약 만료 60일 전</b>부터 <b>만료 D-n</b>, 만기 6개월~2개월 전 기간에는 <b>묵시적 갱신 통지 기한</b>이 표시됩니다.';
+}
+
+function resetRoomForm(){
+  S.editId=null;
+  ['rName','rTenant','rArea','rDeposit','rRent','rMgmt','rMemo','rStart','rEnd'].forEach(function(id){if($(id)) $(id).value=''});
+  if($('rStatus')) $('rStatus').value='rented';
+  if($('rPayDay')) $('rPayDay').value='25';
+  if($('rType')) $('rType').value='prepaid';
+  if($('roomFormTitle')) $('roomFormTitle').textContent='호실 추가';
+  if($('roomCancel')) $('roomCancel').style.display='none';
+}
+function fillRoomForm(r){
+  S.editId=r.id;
+  $('rName').value=r.name||''; $('rStatus').value=r.status||'rented'; $('rTenant').value=r.tenant||'';
+  $('rArea').value=(r.area||''); $('rDeposit').value=(r.deposit||''); $('rRent').value=(r.rent||''); $('rMgmt').value=(r.mgmt||'');
+  $('rPayDay').value=r.payDay||25; $('rType').value=r.payType||'prepaid'; $('rStart').value=r.start||''; $('rEnd').value=r.end||''; $('rMemo').value=r.memo||'';
+  $('roomFormTitle').textContent=r.name+' 수정';
+  $('roomCancel').style.display='';
+}
+function readRoomForm(){
+  return {name:$('rName').value,status:$('rStatus').value,tenant:$('rTenant').value,area:$('rArea').value,deposit:$('rDeposit').value,rent:$('rRent').value,mgmt:$('rMgmt').value,payDay:$('rPayDay').value,payType:$('rType').value,start:$('rStart').value,end:$('rEnd').value,memo:$('rMemo').value};
+}
+function saveRoomFromForm(){
+  var data=readRoomForm();
+  if(!String(data.name||'').trim()){toast('호실명을 입력해 주세요 (예: 101호)'); if($('rName')) $('rName').focus(); return null}
+  var pd=Math.round(num(data.payDay));
+  if(pd<1||pd>31){toast('납부일은 1~31 사이로 입력해 주세요'); if($('rPayDay')) $('rPayDay').focus(); return null}
+  if(data.start&&data.end&&data.start>data.end){toast('계약 만료일이 시작일보다 빠릅니다'); return null}
+  var res=(S.editId)?updateRoom(S.editId,data):addRoom(data);
+  if(!res.ok){toast(res.msg); return null}
+  toast((S.editId?'':'호실 ')+res.room.name+' 저장했습니다');
+  saveLS(LS_ROOMS,S.rooms);
+  resetRoomForm();
+  renderAll(); fillSettleRooms(false);
+  return res.room;
+}
+
+/* ---------------- 화면: 관리비 안분 ---------------- */
+function loadUtilInputs(){
+  var b=billOf(S.month);
+  if($('uElectric')) $('uElectric').value=b.electric||'';
+  if($('uWater')) $('uWater').value=b.water||'';
+  if($('uCleaning')) $('uCleaning').value=b.cleaning||'';
+  if($('uElevator')) $('uElevator').value=b.elevator||'';
+  if($('uOther')) $('uOther').value=b.other||'';
+  if($('uOtherLabel')) $('uOtherLabel').value=b.otherLabel||'';
+  setMethodChips(b.method);
+}
+function setMethodChips(method){
+  if($('utilMethodArea')){ $('utilMethodArea').classList.toggle('on',method!=='equal'); $('utilMethodArea').setAttribute('aria-pressed',method!=='equal'?'true':'false'); }
+  if($('utilMethodEqual')){ $('utilMethodEqual').classList.toggle('on',method==='equal'); $('utilMethodEqual').setAttribute('aria-pressed',method==='equal'?'true':'false'); }
+}
+function renderUtil(){
+  var sp=splitMonth(S.month);
+  var bill=billOf(S.month);
+  $('utilKpis').innerHTML=
+    '<div class="kpi hero"><span>이 달 고지서 합계</span><b>'+won(sp.total)+'</b><i>'+ymLabel(S.month)+' · '+(sp.method==='area'?'면적 비율 배분':'균등 배분')+'</i></div>'+
+    '<div class="kpi ok"><span>세입자 청구 합계</span><b>'+won(sp.tenantTotal)+'</b><i>임대중 '+sp.rentedCount+'호실</i></div>'+
+    '<div class="kpi warn"><span>임대인 부담 (공실·계약예정)</span><b>'+won(sp.landlordTotal)+'</b><i>세입자 청구에서 자동 제외</i></div>'+
+    '<div class="kpi"><span>배분 호실</span><b>'+comma(sp.roomCount)+'호실</b><i>면적 합계 '+(Math.round(sp.totalWeight*10)/10)+(sp.method==='area'?'㎡':' 가중치')+'</i></div>';
+
+  var tb=$('utilTable');
+  if(!sp.rows.length){
+    tb.innerHTML='<div class="empty">호실을 먼저 등록하세요. (1단계 호실·계약)</div>';
+  } else {
+    var h='<table class="data"><thead><tr><th>호실</th><th>상태</th><th class="num">면적(㎡)</th><th class="num">비율</th><th class="num">배분액</th><th class="num">세입자 청구</th><th class="num">임대인 부담</th></tr></thead><tbody>';
+    var totalT=0, totalL=0;
+    sp.rows.forEach(function(x){
+      totalT+=x.tenant; totalL+=x.landlord;
+      var ratio=sp.method==='area'?(sp.totalWeight>0?((x.area/sp.totalWeight*100).toFixed(1)+'%'):'0%'):('1/'+sp.roomCount);
+      var stBadge=x.status==='rented'?'<span class="badge ok">임대중</span>':(x.status==='vacant'?'<span class="badge mute">공실</span>':'<span class="badge info">계약예정</span>');
+      h+='<tr class="'+(x.status==='rented'?'':'muted')+'" data-util="'+esc(x.id)+'">'+
+        '<td><b>'+esc(x.name)+'</b></td>'+
+        '<td>'+stBadge+'</td>'+
+        '<td class="num">'+(Math.round(x.area*10)/10)+'</td>'+
+        '<td class="num">'+ratio+'</td>'+
+        '<td class="num"><b>'+comma(x.share)+'</b></td>'+
+        '<td class="num">'+comma(x.tenant)+'</td>'+
+        '<td class="num">'+comma(x.landlord)+'</td>'+
+        '</tr>';
+    });
+    h+='<tr class="total"><td colspan="4">합계</td><td class="num">'+comma(sp.total)+'</td><td class="num">'+comma(totalT)+'</td><td class="num">'+comma(totalL)+'</td></tr>';
+    h+='</tbody></table>';
+    tb.innerHTML=h;
+  }
+
+  var cats=$('utilCats');
+  var ch='<table class="data"><thead><tr><th>항목</th><th class="num">고지서 금액</th><th class="num">세입자 청구</th><th class="num">임대인 부담</th></tr></thead><tbody>';
+  sp.cats.forEach(function(c){
+    ch+='<tr><td>'+esc(c.label)+'</td><td class="num">'+comma(c.total)+'</td><td class="num">'+comma(c.tenant)+'</td><td class="num">'+comma(c.landlord)+'</td></tr>';
+  });
+  ch+='<tr class="total"><td>합계</td><td class="num">'+comma(sp.total)+'</td><td class="num">'+comma(sp.tenantTotal)+'</td><td class="num">'+comma(sp.landlordTotal)+'</td></tr></tbody></table>';
+  cats.innerHTML=(sp.total>0||sp.rows.length)?ch:'';
+
+  var note='';
+  if(!sp.rows.length) note='호실을 먼저 등록하세요. (1단계 호실·계약)';
+  else if(sp.method==='area'&&sp.totalWeight<=0) note='면적(㎡)이 입력된 호실이 없어 배분액이 0입니다. 1단계에서 호실 면적을 입력하세요.';
+  else if(sp.method==='area') note='면적 비율로 배분했습니다(면적 0인 호실은 배분 없음). ';
+  else note='균등 배분: '+sp.roomCount+'개 호실에 같은 금액을 나눴습니다. ';
+  if(sp.rows.length) note+='<b>공실·계약예정 호실 몫('+won(sp.landlordTotal)+')은 세입자 청구에서 제외되어 임대인 부담</b>으로 분리됩니다. 이 배분액은 3단계 <b>월별 수납</b>의 배분관리비에 자동 반영됩니다.';
+  $('utilNote').innerHTML=note;
+}
+
+/* ---------------- 화면: 월별 청구·수납 ---------------- */
+function renderBill(){
+  var month=S.month;
+  var rows=billingRows(month);
+  var t=todayDate();
+  var totalSum=rows.reduce(function(a,r){return a+r.total},0);
+  var paidSum=rows.reduce(function(a,r){return a+r.paid},0);
+  var remainSum=rows.reduce(function(a,r){return a+Math.max(0,r.total-r.paid)},0);
+  var paidCnt=rows.filter(function(r){return r.state==='paid'}).length;
+  var unpaidCnt=rows.filter(function(r){return r.state==='unpaid'}).length;
+  var partialCnt=rows.filter(function(r){return r.state==='partial'}).length;
+  var overdueCnt=rows.filter(function(r){return r.state!=='paid'&&r.overdueDays>0}).length;
+  var rate=totalSum>0?Math.round(paidSum/totalSum*100):0;
+
+  $('billKpis').innerHTML=
+    '<div class="kpi hero"><span>'+ymLabel(month)+' 총 청구액</span><b>'+won(totalSum)+'</b><i>청구 호실 '+rows.length+'호실</i></div>'+
+    '<div class="kpi ok"><span>수납 합계</span><b>'+won(paidSum)+'</b><i>수납률 '+rate+'% · 완납 '+paidCnt+'호실</i></div>'+
+    '<div class="kpi'+(remainSum>0?' bad':'')+'"><span>미수금 (잔액)</span><b>'+won(remainSum)+'</b><i>부분납 '+partialCnt+' · 미납 '+unpaidCnt+'호실</i></div>'+
+    '<div class="kpi'+(overdueCnt?' warn':'')+'"><span>연체 호실</span><b>'+comma(overdueCnt)+'</b><i>납부기한이 지난 호실</i></div>';
+
+  var tb=$('billTable');
+  if(!rows.length){
+    tb.innerHTML='<div class="empty">이 달에 청구할 <b>임대중</b> 호실이 없습니다. 1단계에서 호실을 추가하거나 상태를 확인하세요.</div>';
+  } else {
+    var h='<table class="data"><thead><tr><th>호실</th><th>세입자</th><th class="num">월세</th><th class="num">기본관리비</th><th class="num">배분관리비</th><th class="num">청구액</th><th class="num">입금액</th><th class="num">잔액</th><th>납부일</th><th>상태</th></tr></thead><tbody>';
+    rows.forEach(function(r){
+      var badge, rowCls='';
+      if(r.state==='paid') badge='<span class="badge ok">완납</span>';
+      else if(r.state==='partial'){ badge='<span class="badge warn">부분납</span>'+(r.overdueDays>0?' <span class="badge bad">연체 '+r.overdueDays+'일</span>':''); rowCls='warn'; }
+      else { badge='<span class="badge bad">미납</span>'+(r.overdueDays>0?' <span class="badge bad">연체 '+r.overdueDays+'일</span>':' <span class="badge mute">기한 전</span>'); rowCls=(r.overdueDays>0?'bad':'warn'); }
+      h+='<tr class="'+rowCls+'" data-brow="'+esc(r.id)+'">'+
+        '<td><b>'+esc(r.name)+'</b></td><td>'+esc(r.tenant||'—')+'</td>'+
+        '<td class="num">'+comma(r.rent)+'</td><td class="num">'+comma(r.mgmt)+'</td><td class="num">'+comma(r.share)+'</td>'+
+        '<td class="num"><b>'+comma(r.total)+'</b></td>'+
+        '<td class="num"><input class="paidin" type="number" min="0" step="1000" inputmode="numeric" data-paid="'+esc(r.id)+'" value="'+(r.paid||'')+'" aria-label="'+esc(r.name)+' 입금액"></td>'+
+        '<td class="num remcell" data-remain="'+esc(r.id)+'">'+comma(r.remain)+'</td>'+
+        '<td>'+shortDue(r.due)+'</td>'+
+        '<td class="stcell" data-st="'+esc(r.id)+'">'+badge+'</td>'+
+        '</tr>';
+    });
+    h+='<tr class="total"><td colspan="2">합계</td><td class="num">'+comma(rows.reduce(function(a,r){return a+r.rent},0))+'</td><td class="num">'+comma(rows.reduce(function(a,r){return a+r.mgmt},0))+'</td><td class="num">'+comma(rows.reduce(function(a,r){return a+r.share},0))+'</td><td class="num">'+comma(totalSum)+'</td><td class="num">'+comma(paidSum)+'</td><td class="num">'+comma(remainSum)+'</td><td></td><td></td></tr>';
+    h+='</tbody></table>';
+    tb.innerHTML=h;
+  }
+
+  var excluded=S.rooms.filter(function(r){return r.status!=='rented'}).length;
+  var note='청구액 = 월세 + 기본관리비 + 이 달 관리비 배분액. 납부일은 호실의 납부일을 그 달 말일에 맞춰 자동 보정합니다(예: 31일 → 2월 28일). 오늘 기준일: '+iso(t)+'.';
+  if(excluded) note+=' 공실·계약예정 '+excluded+'호실은 청구에서 제외했습니다.';
+  if(!(S.bills[month])) note+=' 이 달 관리비 고지서를 2단계에서 입력하면 배분관리비가 반영됩니다.';
+  $('billNote').innerHTML=note;
+
+  renderDunning();
+}
+function renderDunning(){
+  var rows=dunningRows(S.month);
+  var list=$('dunList'), prev=$('dunPreview'), btn=$('dunCopyAll'), cnt=$('dunCount');
+  if(!list) return;
+  cnt.textContent=rows.length+'곳';
+  cnt.className='badge '+(rows.length?'bad':'ok');
+  if(!rows.length){
+    list.innerHTML='<div class="empty" style="grid-column:1/-1">이 달은 미납·연체 호실이 없습니다 — 모두 완납입니다.</div>';
+    prev.textContent='(미납·연체 호실이 없어 안내문이 없습니다)';
+    if(btn) btn.disabled=true;
+    return;
+  }
+  if(btn){btn.disabled=false;btn.textContent='미납·연체 전체 복사 ('+rows.length+'곳)';}
+  var h='';
+  rows.forEach(function(r){
+    var badges=r.state==='partial'?'<span class="badge warn">부분납</span>':'<span class="badge bad">미납</span>';
+    if(r.overdueDays>0) badges+=' <span class="badge bad">연체 '+r.overdueDays+'일</span>';
+    h+='<div class="duncard">'+
+      '<div class="dc-top"><b>'+esc(r.name)+(r.tenant?' '+esc(r.tenant):'')+'</b> '+badges+'</div>'+
+      '<div class="dc-mid">청구 '+won(r.total)+' · 입금 '+won(r.paid)+' · 남은 금액 <b>'+won(r.remain)+'</b><br>납부일 '+shortDue(r.due)+(r.overdueDays>0?' ('+r.overdueDays+'일 지남)':'')+'</div>'+
+      '<button class="ghost sm" type="button" data-copy="'+esc(r.id)+'">이 호실 안내문 복사</button>'+
+      '</div>';
+  });
+  list.innerHTML=h;
+  prev.textContent=allDunningText(S.month);
+}
+function updateBillDerived(){
+  // 입력 중에는 표를 다시 그리지 않고 KPI·상태·잔액·안내문만 갱신 (커서 유지)
+  var rows=billingRows(S.month);
+  var totalSum=rows.reduce(function(a,r){return a+r.total},0);
+  var paidSum=rows.reduce(function(a,r){return a+r.paid},0);
+  var remainSum=rows.reduce(function(a,r){return a+Math.max(0,r.total-r.paid)},0);
+  var paidCnt=rows.filter(function(r){return r.state==='paid'}).length;
+  var unpaidCnt=rows.filter(function(r){return r.state==='unpaid'}).length;
+  var partialCnt=rows.filter(function(r){return r.state==='partial'}).length;
+  var overdueCnt=rows.filter(function(r){return r.state!=='paid'&&r.overdueDays>0}).length;
+  var rate=totalSum>0?Math.round(paidSum/totalSum*100):0;
+  $('billKpis').innerHTML=
+    '<div class="kpi hero"><span>'+ymLabel(S.month)+' 총 청구액</span><b>'+won(totalSum)+'</b><i>청구 호실 '+rows.length+'호실</i></div>'+
+    '<div class="kpi ok"><span>수납 합계</span><b>'+won(paidSum)+'</b><i>수납률 '+rate+'% · 완납 '+paidCnt+'호실</i></div>'+
+    '<div class="kpi'+(remainSum>0?' bad':'')+'"><span>미수금 (잔액)</span><b>'+won(remainSum)+'</b><i>부분납 '+partialCnt+' · 미납 '+unpaidCnt+'호실</i></div>'+
+    '<div class="kpi'+(overdueCnt?' warn':'')+'"><span>연체 호실</span><b>'+comma(overdueCnt)+'</b><i>납부기한이 지난 호실</i></div>';
+  rows.forEach(function(r){
+    var tr=document.querySelector('tr[data-brow="'+r.id+'"]');
+    if(!tr) return;
+    var remCell=document.querySelector('[data-remain="'+r.id+'"]');
+    if(remCell) remCell.textContent=comma(r.remain);
+    var stCell=document.querySelector('[data-st="'+r.id+'"]');
+    if(stCell){
+      var badge;
+      if(r.state==='paid') badge='<span class="badge ok">완납</span>';
+      else if(r.state==='partial') badge='<span class="badge warn">부분납</span>'+(r.overdueDays>0?' <span class="badge bad">연체 '+r.overdueDays+'일</span>':'');
+      else badge='<span class="badge bad">미납</span>'+(r.overdueDays>0?' <span class="badge bad">연체 '+r.overdueDays+'일</span>':' <span class="badge mute">기한 전</span>');
+      stCell.innerHTML=badge;
+      tr.className=r.state==='paid'?'':(r.state==='partial'?'warn':(r.overdueDays>0?'bad':'warn'));
+    }
+  });
+  // 합계 행 갱신
+  var tot=document.querySelector('#billTable tr.total');
+  if(tot){
+    var tds=tot.querySelectorAll('td');
+    if(tds.length>=10){
+      tds[3].textContent=comma(rows.reduce(function(a,r){return a+r.rent},0));
+      tds[4].textContent=comma(rows.reduce(function(a,r){return a+r.mgmt},0));
+      tds[5].textContent=comma(rows.reduce(function(a,r){return a+r.share},0));
+      tds[6].textContent=comma(totalSum);
+      tds[7].textContent=comma(paidSum);
+      tds[8].textContent=comma(remainSum);
+    }
+  }
+  renderDunning();
+}
+
+/* ---------------- 화면: 정산 ---------------- */
+function fillSettleRooms(applyDefaults){
+  var sel=$('stRoom');
+  if(!sel) return;
+  var cur=sel.value;
+  var rooms=sortedRooms(S.rooms);
+  var h='';
+  if(!rooms.length) h='<option value="">— 호실 없음 (1단계에서 등록) —</option>';
+  else rooms.forEach(function(r){
+    var st=r.status==='rented'?'':(' · '+ST_LABEL[r.status]);
+    h+='<option value="'+esc(r.id)+'">'+esc(r.name)+(r.tenant?' · '+esc(r.tenant):'')+st+'</option>';
+  });
+  sel.innerHTML=h;
+  var pick=rooms.filter(function(r){return r.id===cur})[0];
+  if(!pick){ pick=rooms.filter(function(r){return r.status==='rented'})[0]||rooms[0]||null; sel.value=pick?pick.id:''; }
+  if(pick && (applyDefaults||sel.value)) applyRoomDefaults(pick);
+}
+function applyRoomDefaults(r){
+  if(!r) return;
+  if($('stRoom')) $('stRoom').value=r.id;
+  if($('stDeposit')) $('stDeposit').value=r.deposit||0;
+  if($('stRent')) $('stRent').value=r.rent||0;
+  if($('stMgmt')) $('stMgmt').value=r.mgmt||0;
+  if($('stPayType')) $('stPayType').value=r.payType||'prepaid';
+  if($('stPaid')) $('stPaid').value=(r.payType==='postpaid')?0:(num(r.rent)+num(r.mgmt));
+  if($('stUtility')) $('stUtility').value=0;
+  if($('stUnpaid')) $('stUnpaid').value=0;
+  if($('stRepair')) $('stRepair').value=0;
+  if($('stMemo')) $('stMemo').value='';
+}
+function settleOptsFromForm(){
+  var rid=$('stRoom')?$('stRoom').value:'';
+  var r=roomById(rid)||{};
+  return {
+    roomName:r.name||'', tenant:r.tenant||'',
+    deposit:num($('stDeposit').value), rent:num($('stRent').value), mgmt:num($('stMgmt').value),
+    payType:$('stPayType')?$('stPayType').value:'prepaid', moveDate:$('stMoveDate').value,
+    paid:num($('stPaid').value), utility:num($('stUtility').value), unpaid:num($('stUnpaid').value), repair:num($('stRepair').value),
+    memo:$('stMemo').value, bName:S.settings.bName||'', sender:S.settings.sender||''
+  };
+}
+function renderSettlement(){
+  if(!$('stRoom')||!$('sheet')) return null;
+  var o=settleOptsFromForm();
+  var s=computeSettlement(Object.assign({},o,{today:iso(todayDate())}));
+  if(!s){
+    $('stKpis').innerHTML='<div class="empty" style="grid-column:1/-1">호실을 고르고 퇴실일을 입력하면 정산됩니다.</div>';
+    $('stLines').innerHTML='<li>퇴실일을 입력하면 계산 근거가 표시됩니다.</li>';
+    $('sheet').innerHTML='<div class="empty">퇴실일을 입력하면 정산서가 만들어집니다.</div>';
+    return null;
+  }
+  S.settle=s;
+  var resTxt=s.balance>0?('환급 '+won(s.balance)):(s.balance<0?('추가 납부 '+won(-s.balance)):'차액 없음');
+  var resCls=s.balance>0?'ok':(s.balance<0?'bad':'');
+  $('stKpis').innerHTML=
+    '<div class="kpi hero"><span>사용일수</span><b>'+s.usedDays+'일 / '+s.monthDays+'일</b><i>'+s.m+'월 '+s.day+'일 퇴실 (퇴실일 포함)</i></div>'+
+    '<div class="kpi"><span>이번 달 사용분 합계</span><b>'+won(s.usage)+'</b><i>일할 월세 '+comma(s.rentP)+' + 관리비 '+comma(s.mgmtP)+' + 공과금 '+comma(s.utility)+'</i></div>'+
+    '<div class="kpi '+resCls+'"><span>정산 결과</span><b>'+resTxt+'</b><i>기납부 − 사용분 − 공제</i></div>'+
+    '<div class="kpi"><span>보증금 반환 예정액</span><b>'+won(s.depositReturn)+'</b><i>보증금 '+won(s.deposit)+' 기준</i></div>';
+  $('stLines').innerHTML=settlementLines(s).map(function(l){return '<li>'+esc(l)+'</li>'}).join('');
+  $('sheet').innerHTML=sheetHtml(s);
+  return s;
+}
+function printSettlement(){
+  var s=renderSettlement();
+  if(!s){toast('호실과 퇴실일을 먼저 입력해 주세요'); return false}
+  showTab('settle');
+  try{ window.print(); }catch(e){}
+  return true;
+}
+
+/* ---------------- 탭 ---------------- */
+var TAB_IDS=['rooms','util','bill','settle','data'];
+function showTab(id){
+  if(TAB_IDS.indexOf(id)<0) return;
+  TAB_IDS.forEach(function(k){
+    var t=$('tab-'+k), p=$('pane-'+k);
+    var on=(k===id);
+    if(t){t.classList.toggle('on',on); t.setAttribute('aria-selected',on?'true':'false')}
+    if(p) p.classList.toggle('on',on);
+  });
+  if(id==='bill') renderBill();
+  if(id==='util') renderUtil();
+  if(id==='settle'&&$('stRoom')) renderSettlement();
+}
+function setMonth(ym){
+  if(!parseYM(ym)) return;
+  S.month=ym;
+  if($('billMonth')) $('billMonth').value=ym;
+  if($('utilMonth')) $('utilMonth').value=ym;
+  loadUtilInputs();
+  renderUtil();
+  renderBill();
+}
+function renderAll(){
+  renderRooms();
+  renderUtil();
+  renderBill();
+  if($('stRoom')&&$('sheet')) renderSettlement();
+}
+
+/* ---------------- 예시 데이터 ---------------- */
+function sampleRooms(){
+  return [
+    {id:'s101',name:'101호',status:'rented',tenant:'김○○',area:24.5,deposit:10000000,rent:520000,mgmt:50000,payDay:25,start:'2024-12-31',end:'2026-12-31',payType:'prepaid',memo:''},
+    {id:'s102',name:'102호',status:'rented',tenant:'이○○',area:23.0,deposit:10000000,rent:500000,mgmt:50000,payDay:15,start:'2025-06-01',end:'2027-05-31',payType:'prepaid',memo:''},
+    {id:'s103',name:'103호',status:'rented',tenant:'박○○',area:26.0,deposit:12000000,rent:550000,mgmt:55000,payDay:30,start:'2025-09-01',end:'2028-02-28',payType:'postpaid',memo:''},
+    {id:'s201',name:'201호',status:'rented',tenant:'최○○',area:22.0,deposit:8000000,rent:480000,mgmt:45000,payDay:31,start:'2025-01-16',end:'2027-01-15',payType:'prepaid',memo:'주차 1대 포함'},
+    {id:'s202',name:'202호',status:'vacant',tenant:'',area:22.0,deposit:8000000,rent:480000,mgmt:45000,payDay:31,start:'2024-03-01',end:'2026-02-28',payType:'prepaid',memo:'공실 — 다음 입주자 모집 중'},
+    {id:'s301',name:'301호',status:'planned',tenant:'정○○',area:30.0,deposit:15000000,rent:650000,mgmt:60000,payDay:5,start:'2027-01-01',end:'2027-12-31',payType:'prepaid',memo:'2027-01-01 입주 예정'},
+    {id:'s302',name:'302호',status:'rented',tenant:'강○○',area:28.0,deposit:12000000,rent:600000,mgmt:55000,payDay:25,start:'2025-11-01',end:'2029-06-30',payType:'prepaid',memo:''},
+    {id:'s401',name:'401호',status:'rented',tenant:'윤○○',area:33.0,deposit:15000000,rent:700000,mgmt:65000,payDay:30,start:'2025-08-15',end:'2027-08-14',payType:'postpaid',memo:''}
+  ];
+}
+var DEMO_SAMPLE_IDS=['s101','s102','s202'];
+function sampleBill(){return {electric:180000,water:62000,cleaning:80000,elevator:90000,other:28000,otherLabel:'기타(공용인터넷)',method:'area'}}
+function loadSample(){
+  var all=sampleRooms();
+  if(DEMO) all=all.filter(function(r){return DEMO_SAMPLE_IDS.indexOf(r.id)>=0});
+  S.rooms=all.map(normRoom); saveLS(LS_ROOMS,S.rooms);
+  S.month=ymNow();
+  if($('billMonth')) $('billMonth').value=S.month;
+  if($('utilMonth')) $('utilMonth').value=S.month;
+  S.bills[S.month]=sampleBill(); saveLS(LS_BILLS,S.bills);
+  S.payments[S.month]={};
+  S.settings=Object.assign({},S.settings,{bName:'○○빌라',account:'○○은행 000-000-000000',sender:'○○빌라 관리인'});
+  saveLS(LS_SET,S.settings); fillSettings();
+  var rows=billingRows(S.month);
+  rows.forEach(function(r){
+    var pay=0;
+    if(r.id==='s102') pay=400000;
+    else if(r.id==='s103'||r.id==='s302'||r.id==='s401') pay=r.total;
+    if(pay) S.payments[S.month][r.id]=pay;
+  });
+  saveLS(LS_PAY,S.payments);
+  resetRoomForm(); loadUtilInputs(); fillSettleRooms(true); renderAll();
+  toast(DEMO?(DM.sample||'예시를 채웠습니다'):'예시 8호실을 채웠습니다 — 5개 단계를 모두 확인해 보세요');
+  return {rooms:S.rooms.length};
+}
+
+/* ---------------- 이벤트 ---------------- */
+function bind(){
+  document.querySelectorAll('#mainTabs .tab').forEach(function(t){
+    t.addEventListener('click',function(){showTab(t.id.replace('tab-',''))});
+  });
+  if($('sample')) $('sample').addEventListener('click',function(){loadSample()});
+
+  // 건물 정보
+  [['bName','bName'],['bAccount','account'],['bSender','sender']].forEach(function(p){
+    var el=$(p[0]); if(!el) return;
+    el.addEventListener('input',function(){
+      S.settings[p[1]]=el.value.trim();
+      saveLS(LS_SET,S.settings);
+      clearTimeout(S._setT);
+      S._setT=setTimeout(function(){renderDunning(); if($('stRoom')) renderSettlement();},260);
+    });
+  });
+
+  // 월 선택
+  if($('billMonth')) $('billMonth').addEventListener('change',function(){setMonth(this.value)});
+  if($('utilMonth')) $('utilMonth').addEventListener('change',function(){setMonth(this.value)});
+  if($('billPrev')) $('billPrev').addEventListener('click',function(){setMonth(ymShift(S.month,-1))});
+  if($('billNext')) $('billNext').addEventListener('click',function(){setMonth(ymShift(S.month,1))});
+  if($('billNow')) $('billNow').addEventListener('click',function(){setMonth(ymNow()); toast(ymLabel(S.month)+'으로 이동했습니다')});
+
+  // 호실 폼
+  if($('roomSave')) $('roomSave').addEventListener('click',saveRoomFromForm);
+  if($('roomNew')) $('roomNew').addEventListener('click',function(){resetRoomForm(); toast('새 호실 입력'); if($('rName')) $('rName').focus()});
+  if($('roomCancel')) $('roomCancel').addEventListener('click',function(){resetRoomForm(); toast('수정을 취소했습니다')});
+  if($('roomTable')) $('roomTable').addEventListener('click',function(e){
+    var eb=e.target.closest('[data-edit]');
+    if(eb){var r=roomById(eb.getAttribute('data-edit')); if(r){fillRoomForm(r); $('roomFormCard').scrollIntoView({behavior:'smooth',block:'start'}); toast(r.name+' 수정 중');} return}
+    var db=e.target.closest('[data-del]');
+    if(db){var rr=deleteRoom(db.getAttribute('data-del')); if(rr){renderAll(); fillSettleRooms(false); toast(rr.name+' 삭제 — [되돌리기] 가능');}}
+  });
+  if($('roomUndo')) $('roomUndo').addEventListener('click',function(e){
+    if(e.target.closest('[data-undo]')){ if(undoDelete()){ toast('삭제를 되돌렸습니다'); fillSettleRooms(false);} }
+  });
+
+  // 관리비 입력
+  var utilIds=['uElectric','uWater','uCleaning','uElevator','uOther','uOtherLabel'];
+  var utilKeys=['electric','water','cleaning','elevator','other','otherLabel'];
+  utilIds.forEach(function(id,i){
+    var el=$(id); if(!el) return;
+    el.addEventListener('input',function(){
+      var b=ensureBill(S.month);
+      if(utilKeys[i]==='otherLabel') b.otherLabel=el.value.trim();
+      else b[utilKeys[i]]=Math.max(0,Math.round(num(el.value)));
+      saveLS(LS_BILLS,S.bills);
+      clearTimeout(S._utilT);
+      S._utilT=setTimeout(function(){renderUtil(); renderBill();},180);
+    });
+  });
+  ['utilMethodArea','utilMethodEqual'].forEach(function(id){
+    var el=$(id); if(!el) return;
+    el.addEventListener('click',function(){
+      var b=ensureBill(S.month);
+      b.method=el.getAttribute('data-method');
+      saveLS(LS_BILLS,S.bills);
+      setMethodChips(b.method);
+      renderUtil(); renderBill();
+      toast(b.method==='equal'?'균등 배분으로 바꿨습니다':'면적 비율 배분으로 바꿨습니다');
+    });
+  });
+
+  // 월별 입금액
+  if($('billTable')){
+    $('billTable').addEventListener('input',function(e){
+      var inp=e.target.closest('input[data-paid]'); if(!inp) return;
+      var id=inp.getAttribute('data-paid');
+      if(!S.payments[S.month]) S.payments[S.month]={};
+      var v=Math.max(0,Math.round(num(inp.value)));
+      if(v) S.payments[S.month][id]=v; else delete S.payments[S.month][id];
+      saveLS(LS_PAY,S.payments);
+      updateBillDerived();
+    });
+    $('billTable').addEventListener('change',function(e){
+      var inp=e.target.closest('input[data-paid]'); if(!inp) return;
+      var id=inp.getAttribute('data-paid');
+      var v=Math.max(0,Math.round(num(inp.value)));
+      if(inp.value!==String(v||'')) inp.value=v?v:'';
+      if(!S.payments[S.month]) S.payments[S.month]={};
+      if(v) S.payments[S.month][id]=v; else delete S.payments[S.month][id];
+      saveLS(LS_PAY,S.payments);
+      updateBillDerived();
+    });
+  }
+  if($('dunCopyAll')) $('dunCopyAll').addEventListener('click',function(){
+    var rows=dunningRows(S.month);
+    if(!rows.length){toast('미납·연체 호실이 없습니다 — 모두 완납입니다');return}
+    copyText(allDunningText(S.month), '미납·연체 안내문 '+rows.length+'곳을 복사했습니다 — 카톡·문자에 붙여넣으세요');
+  });
+  if($('dunList')) $('dunList').addEventListener('click',function(e){
+    var b=e.target.closest('[data-copy]'); if(!b) return;
+    var id=b.getAttribute('data-copy');
+    var r=billingRows(S.month).filter(function(x){return x.id===id})[0];
+    if(!r) return;
+    copyText(perRoomMessage(r,S.month), r.name+' 안내문을 복사했습니다');
+  });
+
+  // 정산
+  if($('stRoom')){
+    $('stRoom').addEventListener('change',function(){
+      var r=roomById(this.value); if(r) applyRoomDefaults(r); renderSettlement();
+    });
+    if($('stPayType')) $('stPayType').addEventListener('change',function(){
+      if($('stPaid')) $('stPaid').value=(this.value==='postpaid')?0:(num($('stRent').value)+num($('stMgmt').value));
+      renderSettlement();
+    });
+    ['stMoveDate','stDeposit','stRent','stMgmt','stPaid','stUtility','stUnpaid','stRepair','stMemo'].forEach(function(id){
+      var el=$(id); if(!el) return;
+      el.addEventListener('input',function(){ clearTimeout(S._stT); S._stT=setTimeout(renderSettlement,140); });
+      el.addEventListener('change',function(){ renderSettlement(); });
+    });
+    if($('stCalc')) $('stCalc').addEventListener('click',function(){ var s=renderSettlement(); toast(s?'정산 계산을 갱신했습니다':'퇴실일을 먼저 입력해 주세요'); });
+    if($('stPrint')) $('stPrint').addEventListener('click',printSettlement);
+    if($('stCopy')) $('stCopy').addEventListener('click',function(){
+      var s=renderSettlement(); if(!s){toast('퇴실일을 먼저 입력해 주세요');return}
+      copyText(settlementLines(s).join('\n'), '계산 근거를 복사했습니다');
+    });
+  }
+
+  // CSV·백업
+  if($('csvRooms')) $('csvRooms').addEventListener('click',function(){
+    if(!S.rooms.length){toast('호실이 없습니다 먼저 등록해 주세요');return}
+    download('임대정산킷_호실계약_'+todayTag()+'.csv', csvRoomsText(), 'text/csv;charset=utf-8');
+    toast('호실·계약 CSV '+S.rooms.length+'호실 내려받음');
+  });
+  if($('csvBill')) $('csvBill').addEventListener('click',function(){
+    var rows=billingRows(S.month);
+    if(!rows.length){toast('이 달에 청구할 임대중 호실이 없습니다');return}
+    download('임대정산킷_청구수납_'+S.month+'.csv', csvBillText(S.month), 'text/csv;charset=utf-8');
+    toast('청구·수납 CSV '+rows.length+'호실 내려받음 ('+S.month+')');
+  });
+  if($('csvUtil')) $('csvUtil').addEventListener('click',function(){
+    if(!S.rooms.length){toast('호실이 없습니다 먼저 등록해 주세요');return}
+    download('임대정산킷_관리비안분_'+S.month+'.csv', csvUtilText(S.month), 'text/csv;charset=utf-8');
+    toast('관리비 안분 CSV 내려받음 ('+S.month+')');
+  });
+  if($('bkExport')) $('bkExport').addEventListener('click',function(){
+    download('임대정산킷_백업_'+todayTag()+'.json', JSON.stringify(backupObj(),null,2), 'application/json');
+    toast('백업 파일을 내려받았습니다 ('+S.rooms.length+'호실)');
+  });
+  if($('bkFile')) $('bkFile').addEventListener('change',function(e){
+    var f=e.target.files&&e.target.files[0]; if(!f) return;
+    var rd=new FileReader();
+    rd.onload=function(){
+      var res=restoreBackup(String(rd.result||''));
+      if(res.ok) toast('백업에서 '+res.count+'호실을 불러왔습니다'); else toast(res.msg);
+      e.target.value='';
+    };
+    rd.readAsText(f,'utf-8');
+  });
+  if($('dataReset')) $('dataReset').addEventListener('click',function(){
+    var btn=this;
+    if(!S.resetArmed){
+      S.resetArmed=true;
+      btn.textContent='한 번 더 누르면 초기화';
+      toast('한 번 더 누르면 모든 호실·고지서·입금 기록이 지워집니다');
+      clearTimeout(S._resetT);
+      S._resetT=setTimeout(function(){S.resetArmed=false; if(btn) btn.textContent='전체 데이터 초기화';},4500);
+      return;
+    }
+    S.resetArmed=false; clearTimeout(S._resetT);
+    btn.textContent='전체 데이터 초기화';
+    try{localStorage.removeItem(LS_ROOMS);localStorage.removeItem(LS_BILLS);localStorage.removeItem(LS_PAY);localStorage.removeItem(LS_SET);}catch(e){}
+    S.rooms=[]; S.bills={}; S.payments={}; S.settings={bName:'○○빌라',account:'',sender:''}; S.editId=null; S.lastDeleted=null;
+    S.month=ymNow();
+    if($('billMonth')) $('billMonth').value=S.month;
+    if($('utilMonth')) $('utilMonth').value=S.month;
+    fillSettings(); resetRoomForm(); loadUtilInputs(); fillSettleRooms(true); renderAll();
+    toast('모든 데이터를 초기화했습니다');
+  });
+
+  // 잠금 안내 (잠금 카드)
+  document.querySelectorAll('[data-lock]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var k=b.getAttribute('data-lock');
+      toast(DM[k]||'정식판에서 사용할 수 있습니다');
+    });
+  });
+}
+
+/* ---------------- 초기화 ---------------- */
+function init(){
+  S.rooms=(loadLS(LS_ROOMS,[])||[]).map(normRoom);
+  S.bills=loadLS(LS_BILLS,{})||{};
+  S.payments=loadLS(LS_PAY,{})||{};
+  S.settings=Object.assign({bName:'○○빌라',account:'',sender:''}, loadLS(LS_SET,{})||{});
+  S.month=ymNow();
+  fillSettings();
+  resetRoomForm();
+  if($('billMonth')) $('billMonth').value=S.month;
+  if($('utilMonth')) $('utilMonth').value=S.month;
+  if($('stMoveDate')&&!$('stMoveDate').value) $('stMoveDate').value=iso(todayDate());
+  bind();
+  loadUtilInputs();
+  fillSettleRooms(true);
+  renderAll();
+  if(DEMO) document.body.classList.add('demo');
+}
+
+window.__RK__={
+  isDemo:function(){return DEMO},
+  state:function(){return S},
+  setToday:function(s){S.todayOverride=s||null; renderAll(); return iso(todayDate())},
+  today:function(){return iso(todayDate())},
+  parseDate:parseDate, iso:iso, addMonths:addMonths, daysDiff:daysDiff, daysInMonth:daysInMonth,
+  dueDateOf:dueDateOf, expiryInfo:expiryInfo, expiryBadges:expiryBadges,
+  addRoom:addRoom, updateRoom:updateRoom, deleteRoom:deleteRoom, undoDelete:undoDelete, roomById:roomById,
+  splitMonth:splitMonth, allocate:allocate, billingRows:billingRows,
+  dunningRows:dunningRows, perRoomMessage:perRoomMessage, allDunningText:allDunningText,
+  computeSettlement:computeSettlement, settlementLines:settlementLines, sheetHtml:sheetHtml,
+  settleFromForm:function(){return renderSettlement()},
+  printSettlement:printSettlement,
+  csvRoomsText:csvRoomsText, csvBillText:csvBillText, csvUtilText:csvUtilText,
+  sanitizeCell:sanitizeCell, toCsv:toCsv,
+  backupObj:backupObj, restoreBackup:restoreBackup,
+  loadSample:loadSample, showTab:showTab, setMonth:setMonth, renderAll:renderAll,
+  copyText:copyText, lastCopy:function(){return S.lastCopy},
+  saveRoomFromForm:saveRoomFromForm, fillRoomForm:fillRoomForm, resetRoomForm:resetRoomForm,
+  fillSettleRooms:fillSettleRooms, applyRoomDefaults:applyRoomDefaults,
+  getMonth:function(){return S.month}
+};
+
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init);
+else init();
+})();
+</script>
+<!--TB-FUNNEL-->
+<section class="tbf" id="tbFunnel" aria-label="정식판 구매 안내">
+<style>
+.tbf{max-width:1120px;margin:18px auto 0;padding:0 12px 8px;font-family:inherit;color:#0f1b2d;line-height:1.6;text-align:left}
+.tbf *{box-sizing:border-box}
+.tbf-card{border:1px solid #d9e3ee;border-radius:16px;background:#ffffff;padding:18px 16px;box-shadow:0 8px 22px rgba(15,27,45,.06)}
+.tbf-kicker{display:inline-block;font-size:12px;font-weight:800;color:#0e5b48;background:#e8f7f0;border:1px solid #bfe3d4;border-radius:999px;padding:4px 10px;margin:0 0 10px}
+.tbf h2{font-size:20px;line-height:1.3;margin:0 0 6px;letter-spacing:-.02em;color:#0f1b2d}
+.tbf-sub{font-size:13.5px;color:#475569;margin:0 0 12px}
+.tbf-trust{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:0;margin:0 0 14px}
+.tbf-trust li{font-size:12.5px;font-weight:700;color:#0f1b2d;background:#f3f7fb;border:1px solid #dbe5f0;border-radius:10px;padding:8px 10px;min-width:0;word-break:keep-all}
+.tbf-cmp{width:100%;border-collapse:collapse;margin:0 0 14px;font-size:12.5px;table-layout:fixed}
+.tbf-cmp th,.tbf-cmp td{border:1px solid #dbe5f0;padding:8px 8px;text-align:left;vertical-align:top;word-break:keep-all;overflow-wrap:anywhere}
+.tbf-cmp thead th{background:#f3f7fb;font-size:12px}
+.tbf-cmp th:first-child{width:24%}
+.tbf-cmp .win{background:#f1fbf6;font-weight:800;color:#0e5b48}
+.tbf-btns{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 8px}
+.tbf-btns a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 18px;border-radius:12px;font-size:14.5px;font-weight:900;text-decoration:none;text-align:center;line-height:1.35}
+.tbf-buy{flex:1 1 260px;background:#0e5b48;color:#ffffff !important}
+.tbf-alt{flex:1 1 160px;border:1px solid #c2d0dd;background:#ffffff;color:#0f1b2d !important}
+.tbf-note{font-size:11.5px;color:#64748b;margin:0}
+.tbf-faq{margin:14px 0 0;border-top:1px dashed #d9e3ee;padding-top:12px}
+.tbf-faq h3{font-size:15px;margin:0 0 6px;color:#0f1b2d}
+.tbf-faq details{border:1px solid #dbe5f0;border-radius:10px;padding:10px 12px;margin:6px 0;background:#fbfdff}
+.tbf-faq summary{font-size:13px;font-weight:800;cursor:pointer;color:#0f1b2d}
+.tbf-faq details p{font-size:12.5px;color:#475569;margin:6px 0 0}
+@media(max-width:600px){.tbf-trust{grid-template-columns:1fr}.tbf h2{font-size:18px}.tbf-cmp{font-size:11.5px}.tbf-cmp th,.tbf-cmp td{padding:6px 6px}}
+#tbSticky{position:fixed;left:0;right:0;bottom:0;z-index:9999;display:none;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid #d9e3ee;box-shadow:0 -6px 18px rgba(15,27,45,.12);font-family:inherit;text-align:left}
+#tbSticky.on{display:block}
+#tbSticky .in{max-width:1120px;margin:0 auto;display:flex;align-items:center;gap:8px}
+#tbSticky .tx{flex:1 1 auto;min-width:0;font-size:12px;line-height:1.35;color:#0f1b2d;font-weight:700;overflow:hidden;text-overflow:ellipsis}
+#tbSticky .tx b{display:block;font-size:13px;color:#0e5b48}
+#tbSticky a.go{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:10px;background:#0e5b48;color:#ffffff !important;font-size:13.5px;font-weight:900;text-decoration:none;white-space:nowrap}
+#tbSticky button.x{flex:0 0 auto;width:36px;height:44px;border:0;background:transparent;color:#64748b;font-size:18px;cursor:pointer}
+@media print{#tbSticky{display:none !important}}
+</style>
+<div class="tbf-card">
+  <span class="tbf-kicker">정식판 12,000원 · 1회 결제 · 평생 사용</span>
+  <h2>임대정산킷 정식판 — 체험판에서 확인하셨다면, 이제 제한 없이 쓰세요.</h2>
+  <p class="tbf-sub">설치·회원가입 없이 파일 하나로 동작합니다. 체험판의 모든 제한이 풀리고, 결제 후 바로 내려받아 지금부터 계속 씁니다.</p>
+  <ul class="tbf-trust">
+    <li>✓ 결제 즉시 다운로드 (크티)</li>
+    <li>✓ 1회 결제 · 평생 사용</li>
+    <li>✓ 설치·회원가입 없음</li>
+    <li>✓ 입력 자료 서버 전송 0</li>
+  </ul>
+  <table class="tbf-cmp">
+    <thead><tr><th>비교</th><th>체험판 (무료)</th><th class="win">정식판 (12,000원)</th></tr></thead>
+    <tbody>
+      <tr><td>가격</td><td>0원</td><td class="win">12,000원 · 1회 결제</td></tr>
+      <tr><td>사용 기간</td><td>무제한</td><td class="win">평생 소장 (파일 1개)</td></tr>
+      <tr><td>기능 제한</td><td>일부 제한·체험판 표시</td><td class="win">모든 제한 해제</td></tr>
+      <tr><td>받는 방법</td><td>지금 이 페이지</td><td class="win">크티 결제 즉시 다운로드 · 코드마켓 평일 24시간 이내 전달</td></tr>
+      <tr><td>설치·회원가입</td><td>없음</td><td class="win">없음 (동일)</td></tr>
+    </tbody>
+  </table>
+  <div class="tbf-btns">
+    <a class="tbf-buy" href="https://ctee.kr/item/store/130426" target="_blank" rel="noopener">크티에서 구매 — 12,000원 (즉시 다운로드) →</a>
+    <a class="tbf-alt" href="https://code-market.kr/resources/임대정산킷-호실-계약-관리비-안분-월세-수납-퇴실-정산-웹앱-qxlh" target="_blank" rel="noopener">코드마켓에서 보기</a>
+  </div>
+  <p class="tbf-note">크티: 결제 즉시 다운로드 · 코드마켓: 결제 확인 후 평일 24시간 이내 판매자 전달 · 문의·환불은 판매처 규정 기준입니다.</p>
+  <div class="tbf-faq"><h3>구매 전 자주 묻는 질문</h3><details><summary>정식판은 어떻게 받나요?</summary><p>크티에서는 결제 즉시 다운로드로 받고, 코드마켓에서는 결제 확인 후 평일 24시간 이내에 판매자가 전달합니다. 받은 파일 하나를 브라우저에서 열면 바로 씁니다.</p></details><details><summary>설치나 회원가입이 필요한가요?</summary><p>아니요. 설치·회원가입·로그인 없이 브라우저에서 파일 하나만 열면 됩니다.</p></details><details><summary>어떤 기기에서 쓸 수 있나요?</summary><p>PC·태블릿·휴대폰의 최신 브라우저에서 동작합니다. 현장에서 휴대폰으로 열어 바로 쓸 수 있습니다.</p></details><details><summary>입력한 자료는 서버로 전송되나요?</summary><p>아니요. 모든 계산과 처리는 지금 쓰는 브라우저 안에서만 이루어지고 서버로 전송되지 않습니다.</p></details><details><summary>결제 후 환불·문의는 어떻게 하나요?</summary><p>결제·환불은 판매처(크티·코드마켓)의 규정에 따르며, 상품 문의는 판매처 메시지로 남겨 주세요.</p></details></div>
+</div>
+</section>
+<!--/TB-FUNNEL-->
+
+<!--TB-SIBLINGS-->
+<section class="tbsib" id="siblings" aria-label="함께 쓰는 무료 도구">
+  <h2>함께 쓰는 무료 도구</h2>
+  <p class="tbsib-lead">같이 쓰면 좋은 업무 도구입니다. 모두 설치·회원가입 없이 브라우저에서만 동작하고, 입력한 내용은 서버로 전송되지 않습니다.</p>
+  <div class="tbsib-grid">
+    <a class="tbsib-item" href="https://ellootools.com/quotekit-demo/" target="_blank" rel="noopener"><b>견적킷 QuoteKit</b><span>시공·인테리어 견적서 — 원가·마진·부가세·한글 금액과 A4 견적서 PDF</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/launchcheck/" target="_blank" rel="noopener"><b>LaunchCheck</b><span>출시 전 개인정보 처리방침·AI 고지 초안과 점검 결과</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/receiptkit/" target="_blank" rel="noopener"><b>영수증킷 ReceiptKit</b><span>영수증·카드내역을 경비 CSV로 — 계약서 위험 조항도 표시</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/fieldlog/" target="_blank" rel="noopener"><b>현장로그 FieldLog</b><span>현장 사진을 넣으면 사진+설명이 정리된 A4 작업일지 PDF</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/shiftcheck/" target="_blank" rel="noopener"><b>ShiftCheck</b><span>3교대 근무표의 중복·최소 휴식·주휴 위반을 브라우저에서 검사</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/yearend-kit/" target="_blank" rel="noopener"><b>연말정산 서류 취합</b><span>직원별 제출 현황과 독촉 문구 — 주민등록번호·금액 저장 없음</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/bidmargin/" target="_blank" rel="noopener"><b>낙찰계산킷 BidMargin Kit</b><span>경매 입찰 전 실질 총매입원가·취득세·최대 입찰가 계산</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/sellerpick/" target="_blank" rel="noopener"><b>셀러픽킷 SellerPick Kit</b><span>상품명 SEO·썸네일 규격·마진·손익분기 ROAS·상품 CSV 정리</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/datapick/" target="_blank" rel="noopener"><b>데이터픽킷 DataPick Kit</b><span>SEO 점검·표 추출·CSV 병합·PDF 병합과 텍스트 추출</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/sessionkit/" target="_blank" rel="noopener"><b>회차킷 SessionKit</b><span>수강권 회차·출결·홀딩·미납 알림 — 학원·필라테스·공방</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/subtitlekit/" target="_blank" rel="noopener"><b>자막픽킷 SubtitleKit</b><span>SRT·VTT 자막 오류 진단·일괄 싱크·줄바꿈·금지어 점검</span></a>
+  </div>
+  <style>
+.tbsib{max-width:1120px;margin:22px auto 0;padding:0 12px 40px;font-family:inherit;color:#0f1b2d}
+.tbsib h2{font-size:15px;margin:0 0 6px;color:#0f1b2d}
+.tbsib .tbsib-lead{font-size:12.5px;color:#51637a;line-height:1.6;margin:0 0 10px}
+.tbsib .tbsib-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tbsib a.tbsib-item{display:block;min-width:0;border:1px solid #d9e3ee;border-radius:12px;background:#fff;padding:11px 13px;text-decoration:none;color:inherit}
+.tbsib a.tbsib-item:hover,.tbsib a.tbsib-item:focus-visible{border-color:#1d4f91}
+.tbsib a.tbsib-item b{display:block;font-size:13.5px;line-height:1.35;color:#0f1b2d}
+.tbsib a.tbsib-item span{display:block;font-size:12px;line-height:1.55;color:#51637a;margin-top:2px}
+@media(max-width:560px){.tbsib .tbsib-grid{grid-template-columns:1fr}}
+</style>
+</section>
+<!--/TB-SIBLINGS-->
+
+
+<div id="tbSticky" role="complementary" aria-label="정식판 구매">
+  <div class="in">
+    <div class="tx">임대정산킷 정식판<b>12,000원 · 결제 즉시 다운로드</b></div>
+    <a class="go" href="https://ctee.kr/item/store/130426" target="_blank" rel="noopener">정식판 구매 →</a>
+    <button class="x" type="button" aria-label="닫기">×</button>
+  </div>
+</div>
+<script>
+(function(){
+  try{
+    var bar=document.getElementById('tbSticky'); if(!bar) return;
+    var closed=false;
+    var xb=bar.querySelector('.x'); if(xb) xb.addEventListener('click',function(){closed=true;bar.classList.remove('on');});
+    function vis(el){ if(!el) return false; var r=el.getBoundingClientRect(); return r.top < window.innerHeight && r.bottom > 0; }
+    function upd(){
+      if(closed){return;}
+      var y=window.scrollY||document.documentElement.scrollTop||0;
+      var show=(y>420) && !vis(document.getElementById('tbFunnel')) && !vis(document.getElementById('notify'));
+      if(show) bar.classList.add('on'); else bar.classList.remove('on');
+    }
+    window.addEventListener('scroll',upd,{passive:true});
+    window.addEventListener('resize',upd);
+    upd();
+  }catch(e){}
+})();
+</script>
+<!--/TB-STICKY-->
+
+<!--ELLOO-BRAND-FOOTER-->
+<style>@media print{#ellooBrandFooter{display:none!important}}</style>
+<div id="ellooBrandFooter" style="max-width:1120px;margin:18px auto 0;padding:14px 14px 20px;border-top:1px solid #e2e8f0;color:#64748b;font-family:system-ui,-apple-system,'Malgun Gothic','Apple SD Gothic Neo',sans-serif;font-size:12.5px;line-height:1.7;text-align:center">
+  <b style="color:#0f172a">엘루툴즈 (Elloo Tools)</b> · 공식 사이트 <a href="https://ellootools.com" style="color:#0e5b48;font-weight:700;text-decoration:underline">ellootools.com</a> · 문의 <a href="mailto:ellootools@gmail.com" style="color:#0e5b48;text-decoration:underline">ellootools@gmail.com</a>
+</div>
+<!--/ELLOO-BRAND-FOOTER-->
+</body>
+</html>

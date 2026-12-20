@@ -1,0 +1,1456 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>인건비역산킷 WageReverseKit — 실수령액으로 세전 월급·사업주 4대보험·퇴직충당금 역산 계산기</title>
+<meta name="description" content="직원에게 세후 250만 원을 주려면 세전 월급은 얼마이고, 사업주 4대보험·퇴직금 충당금까지 합쳐 회사 돈은 총 얼마 나갈까? 실수령액에서 세전 월급을 1원 단위로 역산하고 2026년 최저임금(10,320원)·주휴수당·연장·야간·휴일수당·일할계산·퇴직금·A4 인건비 내역서(사장님/직원용)까지 한 파일로 끝내는 단일 HTML 계산기. 설치 0·서버 전송 0·외부 CDN 0.">
+<link rel="icon" type="image/webp" href="data:image/webp;base64,UklGRmAJAABXRUJQVlA4IFQJAACQMgCdASqgAKAAPjEWiUMiISEU2vVcIAMEsYBqCQm/iO4dKD5TzmrD/d/xHzC5nuz2eJ5gH6jdPnzLebL6W/QA/aXrWfQe8uH2TP7t/1P279pTVO1LemY9++1ugV9fv3P5Vcpuwz8wFjMK99ADxTtDr1b/5PcJ/XL/jdi30cv2ZOI0V0iKxePDonU7WH5YG12IbB9qqEU4T3+EmtXL5oM2mgyyCuNsG2wW3ExllTN9uEwVBfhbJbeoWCnvBEvTbbfmnsWA0c6gzh+/0VyxO6Xjl0sXuyI9uJM2RMf8Uaamqj9OHNWChc7OgILsqKeFfuXe++wv6D52WyV2Ye5DqqXyxJDCv+JOIpl9C6TyBOTRBod/iNKHEk/xoKIXSN6d1QOalUxgYu9vWhf5v83/AsUMsglIcVD+ypszKY8wBxez9w8t3kdkT5bUxGsEX4Ewqd2YgXoA+xKCRe+/UGw43jwHGuSg2OsBcl9/cJBBkUja266Vo2sofw+4ywSel0dbtYCz5fvkHAiqQm6PTj9reESTy3noPnRnAVi36gHWIAD+/t14AAB5FiWDW6cGRls6VBJS9PsLY8xntJR2OI51z/mMyHYZ4qDvDN8xlxleqKmwtbhqBcDzxWEqZ50BxVrO4dgYvefWunqOBQ4di/Dfz7sBrt/8xmQ7DPFRWyaXlV2cQ1n+rtRAqBlDjRrtogQTPks+Nkr0Kmo1a1w0qzSCo8lRLris/CNAqoUEJII63AGypYKXPS2w9SbQjPEWaQxNG8ulBTtqHKvdcx4tEhesT/K64MHTJ2BfeMnvi8m7flTL02smZOQuRNyXfl7Nt2p01wh8dLsfZ8F+3p7FtazoZu2ZUNbF8vIjXgLGOVjnpqTnRS8v+P29Myr9PEXGozuHnyp5cAbF4R6m7Nci10kbvHQnsIhSQcP59N1ceVplh9SfBRenM+V2MnIyDQoafISKLqmfXh4NAVaxa2aHg0Qm19krobE3Q5/zSE6eVhYqjnAy60iAGD7B5KDdckLqftH88Ys24KMAHgNqA+meSoXYtcLkWaqFjIyV8hyyItLwnrTEL9AOYwwGTQUk4a+ntLX1ufii52wbY4UOxhNjhVb/6INwXLLQY9+MSGqBvNO6T6eM6qj0vcwjC3KCCRYa8nV2OrtdO7DQ4ZoJ/RuWOu7tKIeVLFBAKJ1HxSq+a5MptIsCZX1yyUIAealIPL/GSK4UqR1KBvdOILI48N+91jF2Vaes6xVmABzfByIXcgJAAL5l7vWVM+a6t6sKZ/SYhpuUoqPLJUdyosXxjsoh/96BlHgsvHepjITfLbWWLZ/n8Z/xeXQrhDPZb7riJV02d0crQWZIARSOhBsq18mItTTGx0B6fO8OWu6qFwSWrVMnI2eoNCfUxeCAzBHLCaWb/c5cUKtH7X+z5hkz9n0HvMSQncDK8YaJb2yc3dzAH5/Qppek8B9dkbmFvj5Labf8hKYr1mgAtn3yOAXazqe+vOISVVLzhk9Z5ME7J41D/zcV9JpUSy3sKDaacxJ6lgHS9VZXfh4IICjo41I86haLJxsm7eL/fuLdrr6uMKEtugR/sanV2ftfV2kYdbFb7NWC0QfScVThuk3duxaQiEuL4jC3ntg3P4rtstzjY3THMnC5R/jgNP2lSd/RN3nzWepm7+CtVzDgzVgR1PbcjxwgW0dJ/BunbVDHR9HzpjrZSDSKY6JCG+NiYG35mx/IqrM7MYdmD2HrusmSUhTsy11sxPSWZ0H90j8wv1i47t7JaT8pYQy/BfyQxCsawZsnq6vV/vGjFepG09heakic+nGjY6wYvxLQXsDGuZVWAyVXtpuGi+Lv81559EnMeserwJlH9slq47RuFc9IlR1lz8nk/4Y/192tkdXi5eiRFZEicKKP9Q2W226059Zf/bLKARdVNLy1UK0W0wf108qmNJeOC6O8t9PCbJ0mcwEkFVLsyi8ivMw/Dp8yH51rTAoQogTfD72tJpkC7AMALmWI2eE3790kdSP+ffR5KkqqRpiodjM/oYyMDJwtGqypLuhQH6neXKT83WyTyfhVWfMGtUv5aHi3pjAeEKLwZUvCA3m23Q4mneGXCYmswZWgq9utyRqS+wiAGqRFw1Z/8JYCPTMNEtA5ZE3RKAlrVzBfe1UKEEQSPuamgHD+7P29O4I0+jP6sUNUADmHmwwodM62oemzCs39oP7tTis+rMv7ianA9g/l6L/9A6q4fiY+YF1naPkUX04nyqxglYuP2xA4oEAqnPCzKPxdRQuvz8CgBPYpAcyyouvZajMC0zON+QtyQjckjmf/kt9QjAPikuGneCkrpxZZyyfApm56aXXBZLmsa+PqSqWVnUW+AeAYQ2EhJD8tj4IyjBAGWqFe/Ig6NBeJIu5sYPfQZHtfmk7asE1UF1aWeLWPc032sZSrEl989sODQSTQ00DkLPFJ9YeJB0TULK8Nj1IyZ/sx0FCg0TePISwWTljR+OC/Ly7AxLODurrrpy1PfUZjFLbdvp7hJEXqWfSystLy1whvaqmbzMaBP/fi0eF37k8Y1p/9DAq3FisVvYYmjfsEQuWY0dKaUoNTPNHR3Az5KdB4mWSd89QNqNGyEj+diqafuNYN26qRXuNhh2Cd6aEKY5HhtZn688ToQICTblyU+eGesesyrVFngx3TgiOGCQx6JvWUbzJE27U5ynrPgOAuJzln5ynQi/4fsSIKsaFu9l2X9APZZb9h+cWlWYETgPlj7WkAZz9OByLvj/TfzaKu3UDJijM/K7fHXVsQoORfTSH3d/QmeKnZE+6b/o5zK0mlj2mGugslvrhIXtBF5L+tnVXL4DWbg+yrH/Ab5FVk/xQ5SxUsM7UbtLfLSVEUBgs57u+XliDdKetSv+zbBhw8kLD1QSoN8Epi//vDjM3vuagtZtqYIP9xKoYzShyenFzBl4NgJPZR5xn8JN9EXNbqO0lvL1+GbVF/y5Ui+W+n/RKl6J3nXfLIJUJVmbkosVYC4WDIHU3d5gTvzXLm3Xu9FMpN6KoIllnLwuYY5Rvz78vqgXPDG7ZnInLVI6BYyMq+FCA/OtvOgaKnAjaoP73/M0WD+4HwXyxKAa/Z/OAyr1nY7TSwDnvQIE7gw3CgCBF0Fm/OuhYc1RxfeTuoNp2fvfpwKIjPq/uA5+k2fe4gYHa9dpsuU7r9bZWDo5U6T3jAAAA=">
+<style>
+:root{--ink:#14212b;--ink2:#3c4c5b;--muted:#67788a;--line:#dce4ec;--line2:#bccbda;--bg:#eef4f5;--card:#fff;--accent:#0f766e;--accent2:#0b5c56;--accent3:#2a9d8f;--mint:#a9e4db;--ok:#0f7b4f;--okbg:#e6f6ee;--warn:#8a5a05;--warnbg:#fdf1e1;--bad:#b42318;--badbg:#fdecea;--info:#1d4f91;--infobg:#e8f1fb;--gold:#8a6a08;--goldbg:#fff7dd;--shadow:0 1px 2px rgba(16,36,46,.05),0 10px 26px rgba(16,36,46,.08)}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-text-size-adjust:100%;overflow-wrap:anywhere}
+[hidden]{display:none !important}
+.wrap{max-width:1180px;margin:0 auto;padding:0 12px 60px}
+header.top{background:linear-gradient(135deg,#0d2b2a 0%,#0f524c 52%,#1f8278 100%);color:#fff;padding:16px 12px}
+header.top .wrap{padding:0;max-width:1156px}
+.brandline{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.brandlogo{display:inline-flex;align-items:center;justify-content:center;border-radius:10px;background:#fff;padding:2px;line-height:0;flex:0 0 auto}
+.elloo{display:block;flex:0 0 auto;width:36px;height:36px;aspect-ratio:1/1;border-radius:8px;object-fit:contain}
+.brand{display:inline-block;font-size:13px;font-weight:900;color:#0f524c;background:#fff;border-radius:7px;padding:3px 9px;letter-spacing:.02em}
+.branden{font-size:11.5px;font-weight:800;color:#c7efe9;letter-spacing:.05em}
+.ver{font-size:10.5px;font-weight:800;color:#e6faf7;background:rgba(255,255,255,.14);border-radius:999px;padding:2px 8px}
+.tag-demo{font-size:10.5px;font-weight:900;color:#7a4b00;background:#ffe6a8;border-radius:999px;padding:2px 9px}
+header.top h1{font-size:21px;margin:8px 0 5px;letter-spacing:-.02em;line-height:1.32}
+.lead{font-size:13px;color:#d3efec;margin:0;line-height:1.68;max-width:1060px}
+.lead b{color:#fff}
+.toprow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:11px}
+.privacy{display:inline-block;font-size:12px;font-weight:800;color:#c9f7ea;background:rgba(255,255,255,.12);border-radius:999px;padding:4px 10px}
+.toprow button.ghost{background:rgba(255,255,255,.92);border-color:transparent;color:#0f524c}
+.why{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+.why div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:10px;padding:8px 10px;min-width:0}
+.why b{display:block;font-size:12.5px;color:#fff;font-weight:900}
+.why span{display:block;font-size:11px;color:#d3efec;line-height:1.5;margin-top:2px}
+.demo-banner{margin-top:12px;border:1px solid #efd48a;background:#fff8e6;color:#7a5a12;border-radius:11px;padding:10px 13px;font-size:12.5px;line-height:1.65}
+.demo-banner b{color:#5c4306}
+.demo-banner button{margin-left:6px}
+.card{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0;box-shadow:var(--shadow)}
+h2{font-size:15px;margin:0 0 8px;letter-spacing:-.01em;line-height:1.4}
+h3{font-size:13px;margin:0 0 6px;color:var(--ink2)}
+.sub{font-size:12px;color:var(--muted);line-height:1.65;margin:0 0 8px}
+.sub b{color:var(--ink2)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}
+label{display:block;font-size:12px;font-weight:700;color:var(--ink2);margin-bottom:4px}
+.field{flex:1 1 140px;min-width:0}
+input[type=text],input[type=email],input[type=number],input[type=date],input[type=month],input[type=search],select,textarea{width:100%;font:inherit;font-size:14px;padding:9px 10px;border:1px solid var(--line2);border-radius:9px;background:#fff;color:var(--ink);min-width:0}
+input:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible,.btnlike:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button{font:inherit;font-weight:800;border-radius:10px;border:1px solid var(--line2);background:#fff;color:var(--ink);padding:9px 13px;cursor:pointer;min-height:42px}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+button.primary:hover{background:var(--accent2)}
+button.ghost{background:#fff}
+button.danger{background:var(--bad);border-color:var(--bad);color:#fff}
+button.sm{min-height:32px;padding:4px 9px;font-size:12px;font-weight:800;border-radius:8px}
+button:active{transform:translateY(1px)}
+.btnlike{display:inline-flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;border-radius:10px;border:1px solid var(--line2);background:#fff;color:var(--ink);padding:9px 13px;min-height:42px;cursor:pointer;position:relative}
+.seg{display:inline-flex;flex-wrap:wrap;gap:0;border:1px solid var(--line2);border-radius:10px;overflow:hidden;background:#f6f9fa;max-width:100%}
+.segbtn{border:0;border-radius:0;min-height:40px;padding:8px 12px;font-size:12.5px;background:transparent;color:var(--ink2)}
+.segbtn+.segbtn{border-left:1px solid var(--line2)}
+.segbtn.on{background:var(--accent);color:#fff}
+.chk{flex:1 1 220px;min-width:0;display:flex;align-items:flex-end}
+.chk label{display:flex;align-items:center;gap:6px;font-weight:700;font-size:12px;margin:0;padding:9px 0;line-height:1.4}
+.chk input{width:18px;height:18px;margin:0;accent-color:var(--accent);flex:0 0 auto}
+.hint{font-size:11.5px;color:var(--muted);line-height:1.6;margin:7px 0 0}
+.hint b{color:var(--ink2)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:6px 0 4px}
+.stat{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#f9fbfc;min-width:0}
+.stat .sl{display:block;font-size:11px;font-weight:800;color:var(--muted);letter-spacing:.01em}
+.stat b{display:block;font-size:19px;font-weight:900;line-height:1.3;margin-top:2px;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.stat small{display:block;font-size:11px;color:var(--muted);line-height:1.45;margin-top:1px}
+.stat.big{background:linear-gradient(135deg,#0f524c,#1f8278);border-color:#0f524c;color:#fff;grid-column:span 3}
+.stat.big .sl{color:#c7efe9}
+.stat.big b{font-size:26px}
+.stat.big small{color:#d3efec}
+.okbox{margin-top:8px;border:1px solid #bfe3d0;background:var(--okbg);color:#0b5e3c;border-radius:10px;padding:8px 11px;font-size:12px;line-height:1.6}
+.warn{margin-top:8px;border:1px solid #f1c2bc;background:var(--badbg);color:#8f1d14;border-radius:10px;padding:9px 12px;font-size:12.5px;line-height:1.65;font-weight:700}
+.warn ul{margin:4px 0 0;padding-left:18px;font-weight:600}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.mini{border:1px solid var(--line);border-radius:12px;padding:10px 11px;background:#f9fbfc;min-width:0}
+.mini .row{margin-top:5px}
+.mini .result{margin-top:8px;border-top:1px dashed var(--line2);padding-top:7px;font-size:12px;line-height:1.7}
+.mini .result dl{display:grid;grid-template-columns:auto 1fr;gap:2px 8px;margin:0}
+.mini .result dt{color:var(--muted);font-weight:700;white-space:nowrap}
+.mini .result dd{margin:0;text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
+.mini .result .big{display:flex;justify-content:space-between;gap:8px;font-size:13.5px;font-weight:900;color:var(--accent2);border-top:1px solid var(--line);margin-top:5px;padding-top:5px}
+.mini .result .msg{color:var(--muted);font-weight:700}
+.tblwrap{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}
+table.tbl{width:100%;border-collapse:collapse;font-size:12px;min-width:0}
+table.tbl th,table.tbl td{border-bottom:1px solid var(--line);padding:6px 6px;text-align:left;vertical-align:middle}
+table.tbl th{font-size:11px;color:var(--muted);font-weight:800;white-space:nowrap;background:#f4f8f9}
+table.tbl td.num,table.tbl th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+table.tbl tr.total td{font-weight:900;background:#eef8f6;border-top:2px solid var(--accent3)}
+table.tbl tr.sub td{color:var(--muted);font-size:11px}
+table.tbl td.idle{white-space:nowrap;font-weight:800}
+table.tbl .ok{color:var(--ok)}
+table.tbl .bad{color:var(--bad)}
+#empTable{min-width:820px}
+.kv{font-size:12.5px;font-weight:800;color:var(--ink2);margin:0 0 6px}
+.lockcard{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;border:1px dashed #c9d4e0;border-radius:11px;background:#f7f9fb;padding:9px 12px;margin-top:8px}
+.lk-t{flex:1 1 260px;min-width:0}
+.lk-t b{display:block;font-size:12.5px}
+.lk-d{display:block;font-size:11.5px;color:var(--muted);line-height:1.55;margin-top:2px}
+.confirm{margin-top:10px;border:1px solid #f1c2bc;background:var(--badbg);border-radius:11px;padding:10px 12px;font-size:12.5px;line-height:1.7}
+.confirm .row{margin-top:8px}
+details{border:1px solid var(--line);border-radius:11px;padding:8px 12px;background:#f9fbfc}
+summary{cursor:pointer;font-size:13px;font-weight:800;line-height:1.5}
+details[open] summary{margin-bottom:6px}
+.disc{font-size:11.5px;color:#5a6878;background:#f6f9fa;border:1px solid var(--line);border-radius:9px;padding:8px 11px;line-height:1.65;margin:12px 0 0}
+.visually-hidden{position:absolute !important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;opacity:0}
+.radiochip{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:800;color:var(--ink2);border:1px solid var(--line2);border-radius:9px;padding:7px 10px;background:#fff;margin:0;cursor:pointer;min-height:40px}
+.radiochip input{margin:0;accent-color:var(--accent)}
+#toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:#14212b;color:#fff;font-size:12.5px;font-weight:700;padding:10px 16px;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;z-index:50;max-width:92vw;text-align:center;line-height:1.5}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ---- 인쇄 미리보기 & A4 내역서 ---- */
+#printRoot{max-width:920px;margin:0 auto;padding:0 12px 60px}
+.previewHead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:6px 0 8px}
+.previewHead h2{margin:0}
+.paper{position:relative;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);max-width:820px;margin:0 auto;padding:22px 24px 18px;font-size:11.5px;line-height:1.5;color:#111;overflow:hidden}
+.paper .ph{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;border-bottom:2px solid #14212b;padding-bottom:8px;margin-bottom:9px}
+.paper .ph-title{font-size:19px;font-weight:900;letter-spacing:-.01em}
+.paper .ph-sub{font-size:11px;color:#556;font-weight:700;margin-top:2px}
+.paper .ph-r{text-align:right;font-size:10.5px;color:#445;line-height:1.55}
+.paper .ph-co{font-size:12.5px;font-weight:900;color:#111}
+.paper table{width:100%;border-collapse:collapse;margin-top:6px}
+.paper th,.paper td{border:1px solid #b9c4cc;padding:3.5px 6px;text-align:left;font-size:10.6px;vertical-align:middle}
+.paper th{background:#eef3f5;font-weight:800;white-space:nowrap}
+.paper td.num,.paper th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.paper tr.total td{font-weight:900;background:#eef8f6}
+.paper tr.major td{font-weight:900;font-size:12px;background:#0f524c;color:#fff}
+.paper .ptitle{font-size:11.5px;font-weight:900;margin:9px 0 2px;color:#0f524c}
+.paper .pinfo{margin-top:0}
+.paper .pinfo th{width:15%;background:#f4f7f8}
+.paper .pinfo td{width:35%;font-weight:700}
+.paper .pnote{margin-top:8px;font-size:9.6px;color:#556;line-height:1.55;border-top:1px solid #ccd6dd;padding-top:5px}
+.paper .pbad{color:#a1261b;font-weight:900}
+.paper .psign{display:flex;justify-content:space-between;gap:20px;margin-top:12px;font-size:10.5px;color:#333}
+@media screen and (max-width:760px){
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stat.big{grid-column:span 2}
+  .grid2,.grid3{grid-template-columns:1fr}
+  .why{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .paper{padding:14px 12px}
+}
+@media screen and (max-width:480px){
+  .stats{grid-template-columns:1fr}
+  .stat.big{grid-column:span 1}
+  header.top h1{font-size:18px}
+  .seg{width:100%}
+  .segbtn{flex:1 1 50%;min-height:44px;padding:8px 8px}
+}
+@media print{
+  @page{size:A4;margin:10mm}
+  html,body{background:#fff}
+  body > *:not(#printRoot){display:none !important}
+  #printRoot{display:block !important;max-width:none;margin:0;padding:0}
+  #printRoot .no-print{display:none !important}
+  #printRoot .paper{max-width:none;width:auto;min-height:0;margin:0;padding:0;border:0;border-radius:0;box-shadow:none;font-size:10.5px}
+  .paper th,.paper td{font-size:9.6px;padding:2.8px 5px}
+  .paper .ph-title{font-size:17px}
+}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="wrap">
+    <div class="brandline">
+      <span class="brandlogo"><img class="elloo" id="ellooImg" src="data:image/webp;base64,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" width="36" height="36" alt="엘루 Elloo 로고"></span>
+      <span class="brand">인건비역산킷</span>
+      <span class="branden">WageReverseKit</span>
+      <span class="ver">v1.0 · 2026년 요율</span>
+      <!--DEMO-ONLY--><span class="tag-demo">체험판</span><!--/DEMO-ONLY-->
+    </div>
+    <h1>직원 세후 250만 원, 세전 월급은 얼마이고 회사 돈은 총 얼마 나갈까?</h1>
+    <p class="lead">중소기업 대표·경리·식당·카페 사장님을 위한 <b>인건비 역산 계산기</b>입니다. 목표 실수령액을 넣으면 <b>세전 월급 → 4대보험 → 소득세 → 사업주 4대보험 → 월 퇴직금 충당금</b>까지 거꾸로 계산하고, 2026년 최저임금(10,320원)·주휴·연장·야간·휴일수당, 일할계산, <b>A4 인건비 내역서(사장님용/직원용)</b>까지 한 화면에서 끝냅니다.</p>
+    <div class="toprow">
+      <span class="privacy">설치 0 · 서버 전송 0 · 이 브라우저에서만 계산·저장</span>
+      <button class="ghost sm" id="sampleBtn" type="button">예시로 채워 보기</button>
+    </div>
+    <div class="why">
+      <div><b>실수령 → 세전 역산</b><span>세후 목표액에서 세전 월급을 1원 단위로</span></div>
+      <div><b>회사 총 인건비</b><span>세전 + 사업주 4대보험 + 월 퇴직충당금</span></div>
+      <div><b>알바·수당·최저임금</b><span>주휴·연장·야간·휴일수당 + 미달 경고</span></div>
+      <div><b>A4 인건비 내역서</b><span>사장님용 / 직원용 인쇄·PDF</span></div>
+    </div>
+    <!--DEMO-ONLY-->
+    <div class="demo-banner" id="demoBanner"><b>체험판 안내</b> — 체험판은 직원 2명까지 저장할 수 있고, 인쇄물에 <b>체험판 워터마크</b>가 표시되며, CSV·JSON 저장이 잠깁니다. <b>정식판(크티 7,000원 · 1회 결제)</b>은 직원 무제한·워터마크 0·CSV·JSON 백업을 제공합니다. <button class="sm ghost" id="demoReset" type="button">처음부터 시작</button><a href="https://ctee.kr/item/store/130804" target="_blank" rel="noopener" style="display:inline-block;margin-left:8px;font-weight:800;text-decoration:underline;white-space:nowrap;color:#0e5b48">정식판 구매 — 7,000원 →</a></div>
+    <!--/DEMO-ONLY-->
+  </div>
+</header>
+
+<section class="card" id="calcCard">
+  <h2>① 급여 형태와 조건</h2>
+  <p class="sub">값을 바꾸면 <b>바로 다시 계산</b>됩니다. 입력한 이름·급여는 이 브라우저(localStorage)에만 저장됩니다.</p>
+  <div class="row">
+    <div class="seg" role="group" aria-label="급여 형태">
+      <button type="button" class="segbtn on" id="typeMonthly" data-type="monthly">월급제 (정규직)</button>
+      <button type="button" class="segbtn" id="typeHourly" data-type="hourly">시급제 (알바·파트타임)</button>
+    </div>
+    <div class="seg" id="modeSeg" role="group" aria-label="계산 방향">
+      <button type="button" class="segbtn on" id="modeReverse" data-mode="reverse">실수령액으로 세전 역산</button>
+      <button type="button" class="segbtn" id="modeForward" data-mode="forward">세전 월급으로 실수령 계산</button>
+    </div>
+  </div>
+
+  <div id="monthlyBox" class="row" style="margin-top:10px">
+    <div class="field" id="revRow">
+      <label for="netTarget">목표 실수령액 (월, 세후)</label>
+      <input type="number" id="netTarget" data-case="netTarget" min="0" step="10000" inputmode="numeric">
+    </div>
+    <div class="field" id="fwdRow" hidden>
+      <label for="grossInput">세전 월급 (월)</label>
+      <input type="number" id="grossInput" data-case="grossInput" min="0" step="10000" inputmode="numeric">
+    </div>
+    <div class="field">
+      <label for="fixedOT">포괄 고정연장 (월 시간)</label>
+      <input type="number" id="fixedOT" data-case="fixedOT" min="0" max="200" step="1" inputmode="numeric">
+    </div>
+  </div>
+
+  <div id="hourlyBox" class="row" style="margin-top:10px" hidden>
+    <div class="field">
+      <label for="hourlyInput">시급 (원)</label>
+      <input type="number" id="hourlyInput" data-case="hourly" min="0" step="10" inputmode="numeric">
+    </div>
+    <div class="field">
+      <label for="otHours">월 연장근로 (시간)</label>
+      <input type="number" id="otHours" data-case="otHours" min="0" max="300" step="1" inputmode="numeric">
+    </div>
+    <div class="field">
+      <label for="nightHours">월 야간근로 (22~06시)</label>
+      <input type="number" id="nightHours" data-case="nightHours" min="0" max="300" step="1" inputmode="numeric">
+    </div>
+    <div class="field">
+      <label for="hol8">월 휴일근로 (8h 이내)</label>
+      <input type="number" id="hol8" data-case="hol8" min="0" max="300" step="1" inputmode="numeric">
+    </div>
+    <div class="field">
+      <label for="holOver">월 휴일근로 (8h 초과)</label>
+      <input type="number" id="holOver" data-case="holOver" min="0" max="300" step="1" inputmode="numeric">
+    </div>
+  </div>
+
+  <div class="row" style="margin-top:10px">
+    <div class="field" style="flex:0 1 130px">
+      <label for="weeklyHours">주 소정근로시간</label>
+      <input type="number" id="weeklyHours" data-case="weekly" min="0" max="80" step="1" inputmode="numeric">
+    </div>
+    <div class="field" style="flex:0 1 150px">
+      <label for="dependents">공제대상 가족 수</label>
+      <select id="dependents" data-case="dependents">
+        <option value="1">1명 (본인)</option>
+        <option value="2">2명</option>
+        <option value="3">3명</option>
+        <option value="4">4명</option>
+        <option value="5">5명</option>
+        <option value="6">6명</option>
+        <option value="7">7명</option>
+        <option value="8">8명</option>
+        <option value="9">9명</option>
+        <option value="10">10명</option>
+        <option value="11">11명</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="meal">비과세 식대 (월)</label>
+      <input type="number" id="meal" data-case="meal" min="0" step="10000" inputmode="numeric">
+    </div>
+    <div class="field">
+      <label for="car">비과세 자가운전 (월)</label>
+      <input type="number" id="car" data-case="car" min="0" step="10000" inputmode="numeric">
+    </div>
+    <div class="field">
+      <label for="otherNonTax">기타 비과세 (월)</label>
+      <input type="number" id="otherNonTax" data-case="otherNonTax" min="0" step="10000" inputmode="numeric">
+    </div>
+  </div>
+
+  <div class="row" style="margin-top:8px">
+    <div class="field">
+      <label for="empName">직원 이름 (인쇄·저장용)</label>
+      <input type="text" id="empName" data-case="name" maxlength="30" placeholder="예: 김하늘" autocomplete="off">
+    </div>
+    <div class="field">
+      <label for="empHire">입사일 (연차·퇴직금)</label>
+      <input type="date" id="empHire" data-case="hire">
+    </div>
+    <div class="field">
+      <label for="companyName">회사·매장명 (인쇄용)</label>
+      <input type="text" id="companyName" data-case="company" maxlength="40" placeholder="예: 한빛식당" autocomplete="off">
+    </div>
+    <div class="chk"><label><input type="checkbox" id="age65" data-case="age65"> 만 65세 이상 (고용보험 근로자 0.9% 면제)</label></div>
+    <div class="chk"><label><input type="checkbox" id="biz5" data-case="biz5"> 5인 이상 사업장 (연장·야간·휴일 가산)</label></div>
+  </div>
+  <p class="hint">비과세 한도: 식대 월 20만 원, 자가운전보조금 월 20만 원(자가차량 업무 사용 요건). 국민연금 기준소득월액은 1,000원 미만 절사 후 <b>41만~659만 원</b> 범위로 적용합니다. 주 15시간 미만은 주휴수당이 없습니다.</p>
+</section>
+
+<section class="card" id="resultCard">
+  <h2>② 계산 결과 — 실수령액에서 거꾸로, 회사 총부담까지</h2>
+  <div class="stats" id="stats">
+    <div class="stat"><span class="sl">필요 세전 월급</span><b id="rGross">0원</b><small id="rGrossSub"></small></div>
+    <div class="stat"><span class="sl">예상 실수령액</span><b id="rNet">0원</b><small id="rNetSub"></small></div>
+    <div class="stat"><span class="sl">근로자 공제 합계</span><b id="rEmpDed">0원</b><small id="rEmpDedSub"></small></div>
+    <div class="stat"><span class="sl">사업주 4대보험</span><b id="rErIns">0원</b><small id="rErInsSub"></small></div>
+    <div class="stat"><span class="sl">월 퇴직금 충당금</span><b id="rSev">0원</b><small id="rSevSub"></small></div>
+    <div class="stat big"><span class="sl">회사 월 총 인건비</span><b id="rTotal">0원</b><small id="rTotalSub"></small></div>
+  </div>
+  <p class="hint" id="rRatio"></p>
+  <div class="okbox" id="rRound" hidden></div>
+  <div class="warn" id="warnBox" hidden></div>
+
+  <div class="grid2">
+    <div>
+      <h3>지급 구성 (세전)</h3>
+      <div class="tblwrap"><table class="tbl" id="payTable"><tbody id="payBody"></tbody></table></div>
+    </div>
+    <div>
+      <h3>근로자 공제 내역</h3>
+      <div class="tblwrap"><table class="tbl" id="empDedTable"><tbody id="empDedBody"></tbody></table></div>
+    </div>
+  </div>
+  <h3 style="margin-top:12px">사업주 부담 내역 (회사가 더 내는 돈)</h3>
+  <div class="tblwrap"><table class="tbl" id="erTable"><tbody id="erBody"></tbody></table></div>
+  <div class="row" style="margin-top:10px">
+    <button type="button" class="primary" id="saveEmpBtn">이 직원으로 저장</button>
+    <span class="hint" style="margin:0">저장한 직원은 아래 ⑤ 비교표와 CSV에 쌓입니다.</span>
+  </div>
+</section>
+
+<section class="card" id="extraCard">
+  <h2>③ 연차수당 · 퇴직금 · 일할계산</h2>
+  <p class="sub">입사일은 위 ①의 <b>입사일</b>을 함께 씁니다. 현재 계산의 세전 월급을 기준으로 자동 반영됩니다.</p>
+  <div class="grid3">
+    <div class="mini">
+      <h3>연차수당</h3>
+      <div class="row">
+        <div class="field"><label for="leaveAsOf">기준일</label><input type="date" id="leaveAsOf" data-case="leaveAsOf"></div>
+        <div class="field" style="flex:0 1 110px"><label for="leaveUsed">사용 연차 (일)</label><input type="number" id="leaveUsed" data-case="leaveUsed" min="0" max="40" step="0.5" inputmode="decimal"></div>
+      </div>
+      <div class="chk"><label><input type="checkbox" id="leaveUseGross" data-case="leaveUseGross" checked> 현재 세전 월급 기준</label></div>
+      <div class="field" id="leaveWageRow" hidden><label for="leaveWage">월 통상임금 (원)</label><input type="number" id="leaveWage" data-case="leaveWage" min="0" step="10000" inputmode="numeric"></div>
+      <div class="result" id="leaveResult"></div>
+    </div>
+    <div class="mini">
+      <h3>퇴직금</h3>
+      <div class="row">
+        <div class="field"><label for="quitDate">퇴사일(기준일)</label><input type="date" id="quitDate" data-case="quitDate"></div>
+      </div>
+      <div class="chk"><label><input type="checkbox" id="sevUseGross" data-case="sevUseGross" checked> 최근 3개월 임금총액·통상임금을 현재 세전 월급 기준으로</label></div>
+      <div id="sevManual" hidden>
+        <div class="row">
+          <div class="field"><label for="sevLast3">최근 3개월 임금총액</label><input type="number" id="sevLast3" data-case="sevLast3" min="0" step="10000" inputmode="numeric"></div>
+          <div class="field"><label for="sevOrdinary">월 통상임금</label><input type="number" id="sevOrdinary" data-case="sevOrdinary" min="0" step="10000" inputmode="numeric"></div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="field"><label for="sevBonus">연간 상여금 (3/12 반영)</label><input type="number" id="sevBonus" data-case="sevBonus" min="0" step="10000" inputmode="numeric"></div>
+        <div class="field"><label for="sevLeavePay">연차수당 (3개월 내 지급)</label><input type="number" id="sevLeavePay" data-case="sevLeavePay" min="0" step="10000" inputmode="numeric"></div>
+      </div>
+      <div class="result" id="sevResult"></div>
+    </div>
+    <div class="mini">
+      <h3>일할계산</h3>
+      <div class="row">
+        <div class="field"><label for="prorateMonth">대상 월</label><input type="month" id="prorateMonth" data-case="prorateMonth"></div>
+      </div>
+      <div class="row">
+        <div class="field"><label for="prorateStart">재직 시작일</label><input type="date" id="prorateStart" data-case="prorateStart"></div>
+        <div class="field"><label for="prorateEnd">재직 종료일</label><input type="date" id="prorateEnd" data-case="prorateEnd"></div>
+      </div>
+      <div class="result" id="prorateResult"></div>
+    </div>
+  </div>
+</section>
+
+<section class="card" id="printCard">
+  <h2>④ A4 인건비 내역서 인쇄</h2>
+  <p class="sub">인쇄 창에서 용지를 <b>A4</b>로, 대상을 "PDF로 저장"으로 고르면 PDF가 됩니다. <b>사장님용</b>은 회사 총부담까지, <b>직원용</b>은 지급·공제·실수령액만, <b>총괄표</b>는 저장한 직원 전체의 월 인건비를 한 장에 담습니다.</p>
+  <div class="row">
+    <label class="radiochip"><input type="radio" name="printFor" value="owner" checked> 사장님용 (회사 총부담 포함)</label>
+    <label class="radiochip"><input type="radio" name="printFor" value="employee"> 직원용 (실수령 중심)</label>
+    <label class="radiochip"><input type="radio" name="printFor" value="summary"> 직원별 월 인건비 총괄표 (저장 직원 전체)</label>
+    <button type="button" class="primary" id="printBtn">A4 인쇄 / PDF 저장</button>
+  </div>
+  <p class="hint">미리보기는 이 페이지 맨 아래 <b>인쇄 미리보기</b>에 있습니다.</p>
+</section>
+
+<section class="card" id="compareCard">
+  <h2>⑤ 직원별 인건비 비교표</h2>
+  <p class="sub">저장한 직원의 세전 월급·실수령액·사업주 4대보험·퇴직충당금·회사 월 총 인건비를 한 표로 봅니다. <!--DEMO-ONLY--><span id="limitNote"><b>체험판은 직원 2명까지</b> 저장할 수 있습니다.</span><!--/DEMO-ONLY--></p>
+  <p class="kv" id="empSummary"></p>
+  <div class="tblwrap"><table class="tbl" id="empTable"><thead><tr><th>직원</th><th>형태</th><th class="num">세전 월급</th><th class="num">근로자 공제</th><th class="num">실수령액</th><th class="num">사업주 4대보험</th><th class="num">월 퇴직충당</th><th class="num">회사 월 총인건비</th><th>최저임금</th><th>관리</th></tr></thead><tbody id="empBody"></tbody></table></div>
+</section>
+
+<section class="card" id="dataCard">
+  <h2>⑥ 저장 · 백업 · 초기화</h2>
+  <p class="sub">모든 자료는 이 브라우저(localStorage)에만 있습니다. 다른 기기로 옮기거나 브라우저 기록을 지우기 전에 백업하세요.</p>
+  
+
+  <!--DEMO-ONLY-->
+  <div class="lockcard" id="csvCard"><div class="lk-t"><b>CSV 저장 — 직원 비교표</b><span class="lk-d">CSV 저장은 정식판 기능입니다(크티 7,000원). UTF-8 BOM과 수식 주입 방어가 들어간 엑셀용 CSV를 내려받습니다.</span></div><button type="button" class="ghost sm" data-lock="csv">CSV 저장</button></div>
+  <div class="lockcard" id="jsonCard"><div class="lk-t"><b>JSON 백업 · 복원</b><span class="lk-d">JSON 백업·복원은 정식판 기능입니다(크티 7,000원).</span></div><button type="button" class="ghost sm" data-lock="json">JSON 백업</button></div>
+  <!--/DEMO-ONLY-->
+  <div class="row" style="margin-top:8px">
+    <button type="button" class="ghost" id="resetBtn">전체 초기화</button>
+    <span class="hint" style="margin:0">두 번 확인합니다.</span>
+  </div>
+  <div class="confirm" id="resetConfirm" hidden>
+    <b>정말 모든 데이터를 지울까요?</b> 저장한 직원·설정·입력값이 모두 삭제됩니다.
+    <div class="row"><button type="button" class="danger" id="resetYes">삭제</button><button type="button" class="ghost" id="resetNo">취소</button></div>
+  </div>
+</section>
+
+<section class="card" id="settingsCard">
+  <details id="settingsDetails">
+    <summary>⑦ 요율 설정 (2026년 기준 내장 · 필요하면 수정)</summary>
+    <p class="sub">2026년 요율: 국민연금 9.5%(근로자·사업주 각 4.75%) · 건강보험 7.19%(각 3.595%) · 장기요양은 건강보험료의 13.14% · 고용보험 근로자 0.9% / 사업주 1.15%(실업급여 0.9% + 고용안정·직업능력개발 0.25%, 150인 미만) · 산재보험 업종 평균 1.47%(사업주 전액) · 임금채권보장 부담금 0.09%(상시 5인 미만 면제). 2026년 최저임금은 시급 10,320원(월 환산 2,156,880원, 209시간)입니다.</p>
+    <div class="row">
+      <div class="field"><label for="setMinWage">최저임금 시급(원)</label><input type="number" id="setMinWage" data-set="minWage" step="10" min="0"></div>
+      <div class="field"><label for="setNpEmp">국민연금 근로자 %</label><input type="number" id="setNpEmp" data-set="npEmp" step="0.001" min="0"></div>
+      <div class="field"><label for="setNpEr">국민연금 사업주 %</label><input type="number" id="setNpEr" data-set="npEr" step="0.001" min="0"></div>
+      <div class="field"><label for="setNhsEmp">건강보험 근로자 %</label><input type="number" id="setNhsEmp" data-set="nhsEmp" step="0.001" min="0"></div>
+      <div class="field"><label for="setNhsEr">건강보험 사업주 %</label><input type="number" id="setNhsEr" data-set="nhsEr" step="0.001" min="0"></div>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <div class="field"><label for="setLtc">장기요양 (건강보험의 %)</label><input type="number" id="setLtc" data-set="ltc" step="0.01" min="0"></div>
+      <div class="field"><label for="setEiEmp">고용보험 근로자 %</label><input type="number" id="setEiEmp" data-set="eiEmp" step="0.01" min="0"></div>
+      <div class="field"><label for="setEiEr">고용보험 사업주(실업급여) %</label><input type="number" id="setEiEr" data-set="eiEr" step="0.01" min="0"></div>
+      <div class="field"><label for="setEiStab">고용안정·직능개발(사업주) %</label><input type="number" id="setEiStab" data-set="eiStab" step="0.01" min="0"></div>
+      <div class="field"><label for="setSanjae">산재보험(사업주, 업종별) %</label><input type="number" id="setSanjae" data-set="sanjae" step="0.01" min="0"></div>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <div class="field"><label for="setWci">임금채권보장 부담금(사업주) %</label><input type="number" id="setWci" data-set="wci" step="0.01" min="0"></div>
+      <div class="field"><label for="setNpMin">국민연금 기준소득월액 하한</label><input type="number" id="setNpMin" data-set="npMin" step="1000" min="0"></div>
+      <div class="field"><label for="setNpMax">국민연금 기준소득월액 상한</label><input type="number" id="setNpMax" data-set="npMax" step="1000" min="0"></div>
+      <div class="field" style="flex:0 0 auto"><button type="button" class="ghost" id="setReset">2026년 기본값 복원</button></div>
+    </div>
+  </details>
+</section>
+
+<p class="disc" id="discBottom"><b>본 도구는 2026년 요율·근로소득 간이세액표(100% 원천징수 기준)에 따른 참고용 인건비 계산 도구이며, 실제 고지액·원천징수액·퇴직금은 상여·연말정산·사업장 사정에 따라 달라질 수 있습니다.</b> 산재보험 요율은 업종별로 다르니 위 ‘⑦ 요율 설정’에서 확인해 수정하세요. 입력한 이름·급여·근로조건은 이 브라우저(localStorage)에만 저장되며 서버로 전송되지 않습니다.</p>
+</div>
+
+<div id="printRoot">
+  <div class="previewHead no-print"><h2>인쇄 미리보기 (A4)</h2><button type="button" class="primary sm" id="printBtn2">A4 인쇄 / PDF 저장</button></div>
+  <div id="paperPrint" class="paper" aria-label="A4 인쇄 미리보기"></div>
+</div>
+
+<!--DEMO-ONLY-->
+<section id="notify" style="max-width:1156px;margin:18px auto 0;padding:0 12px 44px;font-family:inherit">
+  <div style="border:1px solid #d9e3ee;border-radius:14px;background:#f7fafd;padding:16px;font-family:inherit">
+    <h2 style="font-size:16px;margin:0 0 6px;color:#0f172a">정식판 구매 — 7,000원</h2>
+    <p style="font-size:13px;color:#475569;line-height:1.6;margin:0 0 12px">지금 바로 구매할 수 있습니다. <b>1회 결제 · 평생 사용</b> — 체험판의 모든 제한과 워터마크가 사라집니다.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <a href="https://ctee.kr/item/store/130804" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:10px;background:#0e5b48;color:#fff;font-size:14px;font-weight:800;text-decoration:none">크티에서 구매 — 7,000원 (즉시 다운로드) →</a>
+      <a href="https://code-market.kr/resources/인건비역산킷-세후-실수령액으로-세전-월급-사업주-4대보험-퇴직충당금-역산-계산기-aop6" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid #c2d0dd;background:#fff;color:#0f172a;font-size:13.5px;font-weight:700;text-decoration:none">코드마켓에서 보기</a>
+    </div>
+    <p style="font-size:12px;color:#64748b;line-height:1.5;margin:10px 0 0">크티: 결제 즉시 다운로드 · 코드마켓: 결제 확인 후 평일 24시간 이내 판매자 전달 · 문의·환불은 판매처 규정 기준입니다.</p>
+  </div>
+</section>
+<style>
+.paper::after{content:"체험판 — 인건비역산킷 정식판 아님";position:absolute;left:0;right:0;top:44%;text-align:center;font-size:24px;font-weight:900;color:rgba(180,35,24,.14);transform:rotate(-24deg);pointer-events:none;letter-spacing:2px;white-space:nowrap}
+</style>
+<script>
+window.__WR_DEMO__ = {
+  maxEmp: 2,
+  msg: {
+    emp: '체험판은 직원 2명까지 저장할 수 있습니다. 정식판(9,000원)은 직원 무제한입니다.',
+    csv: 'CSV 저장은 정식판 기능입니다(크티 7,000원). 체험판에서는 잠겨 있습니다.',
+    json: 'JSON 백업·복원은 정식판 기능입니다(크티 7,000원).',
+    lock: '정식판 기능입니다(크티 7,000원).'
+  }
+};
+</script>
+<!--/DEMO-ONLY-->
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+var DEMO=true;
+var CFG = window['__WR_DEMO'+'__'] || {};
+var LIM = CFG.maxEmp || 1000000;
+var MSG = CFG.msg || {};
+var LS_SET='wagereverse_v1_settings', LS_CASE='wagereverse_v1_case', LS_EMP='wagereverse_v1_employees';
+var F = 365/7/12;
+var DEFAULTS = {minWage:10320,npEmp:4.75,npEr:4.75,nhsEmp:3.595,nhsEr:3.595,ltc:13.14,eiEmp:0.9,eiEr:0.9,eiStab:0.25,sanjae:1.47,wci:0.09,npMin:410000,npMax:6590000};
+var RATE_KEYS = ['minWage','npEmp','npEr','nhsEmp','nhsEr','ltc','eiEmp','eiEr','eiStab','sanjae','wci','npMin','npMax'];
+var NUM_KEYS = {netTarget:1,grossInput:1,meal:1,car:1,otherNonTax:1,weekly:1,fixedOT:1,hourly:1,otHours:1,nightHours:1,hol8:1,holOver:1,dependents:1,leaveUsed:1,leaveWage:1,sevLast3:1,sevBonus:1,sevLeavePay:1,sevOrdinary:1};
+var $ = function(id){ return document.getElementById(id); };
+
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function num(v){ var s=String(v==null?'':v).replace(/[^0-9.\-]/g,''); var n=parseFloat(s); return isFinite(n)?n:0; }
+function comma(n){ return (n==null||n===''?'':Math.round(Number(n))).toString().replace(/\B(?=(\d{3})+(?!\d))/g,','); }
+function won(n){ return comma(n)+'원'; }
+function r10(x){ return Math.floor((Number(x)||0)/10+1e-9)*10; }
+function clone(o){ return JSON.parse(JSON.stringify(o)); }
+function pct(x){ return String(Math.round(Number(x)*1000)/1000); }
+var toastTimer=null;
+function toast(msg){
+  var t=$('toast'); if(!t) return;
+  t.textContent=msg; t.className='on';
+  clearTimeout(toastTimer); toastTimer=setTimeout(function(){ t.className=''; }, 2800);
+}
+function loadLS(key,def){ try{ var v=localStorage.getItem(key); return v?JSON.parse(v):def; }catch(e){ return def; } }
+function saveLS(key,val){ try{ localStorage.setItem(key, JSON.stringify(val)); }catch(e){} }
+
+/* ---------------- 날짜 ---------------- */
+function pad(n){ return (n<10?'0':'')+n; }
+function fmtDate(d){ return d.getUTCFullYear()+'-'+pad(d.getUTCMonth()+1)+'-'+pad(d.getUTCDate()); }
+function parseDate(s){ var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s||'')); if(!m) return null; var d=new Date(Date.UTC(+m[1],+m[2]-1,+m[3])); return (d.getUTCFullYear()===+m[1]&&d.getUTCMonth()===+m[2]-1&&d.getUTCDate()===+m[3])?d:null; }
+function todayStr(){ var n=new Date(); return n.getFullYear()+'-'+pad(n.getMonth()+1)+'-'+pad(n.getDate()); }
+function thisMonthStr(){ var n=new Date(); return n.getFullYear()+'-'+pad(n.getMonth()+1); }
+function addDays(d,n){ return new Date(d.getTime()+n*86400000); }
+function addMonths(d,n){ var y=d.getUTCFullYear(), m=d.getUTCMonth()+n, day=d.getUTCDate(); var first=new Date(Date.UTC(y,m,1)); var last=new Date(Date.UTC(first.getUTCFullYear(),first.getUTCMonth()+1,0)).getUTCDate(); first.setUTCDate(Math.min(day,last)); return first; }
+function dayDiff(a,b){ return Math.round((b.getTime()-a.getTime())/86400000); }
+function fullMonths(hire,asOf){ var y=asOf.getUTCFullYear()-hire.getUTCFullYear(), m=asOf.getUTCMonth()-hire.getUTCMonth(), d=asOf.getUTCDate()-hire.getUTCDate(); var t=y*12+m; if(d<0) t--; return Math.max(0,t); }
+
+/* ---------------- 계산: 주휴·월 시간 ---------------- */
+function clampWeekly(w){ w=Number(w)||0; return Math.max(0,Math.min(40,w)); }
+function holidayHours(w){ w=Number(w)||0; if(w<15) return 0; return clampWeekly(w)/40*8; }
+function monthlyHours(w){ return Math.round((clampWeekly(w)+holidayHours(w))*F); }
+
+/* ---------------- 계산: 세금·4대보험 ---------------- */
+var BRACKETS=[[14000000,0.06,0],[50000000,0.15,1260000],[88000000,0.24,5760000],[150000000,0.35,15440000],[300000000,0.38,19940000],[500000000,0.40,25940000],[1000000000,0.42,35940000],[Infinity,0.45,65940000]];
+function bracketTax(base){
+  base=Number(base)||0; if(base<=0) return 0;
+  for(var i=0;i<BRACKETS.length;i++){ if(base<=BRACKETS[i][0]) return Math.max(0,base*BRACKETS[i][1]-BRACKETS[i][2]); }
+  return 0;
+}
+function earnedDeduction(annual){
+  if(annual<=5000000) return annual*0.7;
+  if(annual<=15000000) return 3500000+(annual-5000000)*0.4;
+  if(annual<=45000000) return 7500000+(annual-15000000)*0.15;
+  if(annual<=100000000) return 12000000+(annual-45000000)*0.05;
+  return 14750000+(annual-100000000)*0.02;
+}
+/* 2026년 근로소득 간이세액표(소득세법 시행령 별표 2, 2026.2.27. 개정 · 2026.3.1. 이후 원천징수분)
+   월급여액 구간(천원) × 공제대상가족 수(1~11명) 금액을 4자리 base36으로 압축 저장 */
+var TAX_B=[770,775,780,785,790,795,800,805,810,815,820,825,830,835,840,845,850,855,860,865,870,875,880,885,890,895,900,905,910,915,920,925,930,935,940,945,950,955,960,965,970,975,980,985,990,995,1000,1005,1010,1015,1020,1025,1030,1035,1040,1045,1050,1055,1060,1065,1070,1075,1080,1085,1090,1095,1100,1105,1110,1115,1120,1125,1130,1135,1140,1145,1150,1155,1160,1165,1170,1175,1180,1185,1190,1195,1200,1205,1210,1215,1220,1225,1230,1235,1240,1245,1250,1255,1260,1265,1270,1275,1280,1285,1290,1295,1300,1305,1310,1315,1320,1325,1330,1335,1340,1345,1350,1355,1360,1365,1370,1375,1380,1385,1390,1395,1400,1405,1410,1415,1420,1425,1430,1435,1440,1445,1450,1455,1460,1465,1470,1475,1480,1485,1490,1495,1500,1510,1520,1530,1540,1550,1560,1570,1580,1590,1600,1610,1620,1630,1640,1650,1660,1670,1680,1690,1700,1710,1720,1730,1740,1750,1760,1770,1780,1790,1800,1810,1820,1830,1840,1850,1860,1870,1880,1890,1900,1910,1920,1930,1940,1950,1960,1970,1980,1990,2000,2010,2020,2030,2040,2050,2060,2070,2080,2090,2100,2110,2120,2130,2140,2150,2160,2170,2180,2190,2200,2210,2220,2230,2240,2250,2260,2270,2280,2290,2300,2310,2320,2330,2340,2350,2360,2370,2380,2390,2400,2410,2420,2430,2440,2450,2460,2470,2480,2490,2500,2510,2520,2530,2540,2550,2560,2570,2580,2590,2600,2610,2620,2630,2640,2650,2660,2670,2680,2690,2700,2710,2720,2730,2740,2750,2760,2770,2780,2790,2800,2810,2820,2830,2840,2850,2860,2870,2880,2890,2900,2910,2920,2930,2940,2950,2960,2970,2980,2990,3000,3020,3040,3060,3080,3100,3120,3140,3160,3180,3200,3220,3240,3260,3280,3300,3320,3340,3360,3380,3400,3420,3440,3460,3480,3500,3520,3540,3560,3580,3600,3620,3640,3660,3680,3700,3720,3740,3760,3780,3800,3820,3840,3860,3880,3900,3920,3940,3960,3980,4000,4020,4040,4060,4080,4100,4120,4140,4160,4180,4200,4220,4240,4260,4280,4300,4320,4340,4360,4380,4400,4420,4440,4460,4480,4500,4520,4540,4560,4580,4600,4620,4640,4660,4680,4700,4720,4740,4760,4780,4800,4820,4840,4860,4880,4900,4920,4940,4960,4980,5000,5020,5040,5060,5080,5100,5120,5140,5160,5180,5200,5220,5240,5260,5280,5300,5320,5340,5360,5380,5400,5420,5440,5460,5480,5500,5520,5540,5560,5580,5600,5620,5640,5660,5680,5700,5720,5740,5760,5780,5800,5820,5840,5860,5880,5900,5920,5940,5960,5980,6000,6020,6040,6060,6080,6100,6120,6140,6160,6180,6200,6220,6240,6260,6280,6300,6320,6340,6360,6380,6400,6420,6440,6460,6480,6500,6520,6540,6560,6580,6600,6620,6640,6660,6680,6700,6720,6740,6760,6780,6800,6820,6840,6860,6880,6900,6920,6940,6960,6980,7000,7020,7040,7060,7080,7100,7120,7140,7160,7180,7200,7220,7240,7260,7280,7300,7320,7340,7360,7380,7400,7420,7440,7460,7480,7500,7520,7540,7560,7580,7600,7620,7640,7660,7680,7700,7720,7740,7760,7780,7800,7820,7840,7860,7880,7900,7920,7940,7960,7980,8000,8020,8040,8060,8080,8100,8120,8140,8160,8180,8200,8220,8240,8260,8280,8300,8320,8340,8360,8380,8400,8420,8440,8460,8480,8500,8520,8540,8560,8580,8600,8620,8640,8660,8680,8700,8720,8740,8760,8780,8800,8820,8840,8860,8880,8900,8920,8940,8960,8980,9000,9020,9040,9060,9080,9100,9120,9140,9160,9180,9200,9220,9240,9260,9280,9300,9320,9340,9360,9380,9400,9420,9440,9460,9480,9500,9520,9540,9560,9580,9600,9620,9640,9660,9680,9700,9720,9740,9760,9780,9800,9820,9840,9860,9880,9900,9920,9940,9960,9980];
+var TAX_V="00000000000000000000000000000000000000000000/00000000000000000000000000000000000000000000/00000000000000000000000000000000000000000000/00000000000000000000000000000000000000000000/00000000000000000000000000000000000000000000/00000000000000000000000000000000000000000000/00000000000000000000000000000000000000000000/00000000000000000000000000000000000000000000/00000000000000000000000000000000000000000000/00000000000000000000000000000000000000000000/00000000000000000000000000000000000000000000/00000000000000000000000000000000000000000000/00000000000000000000000000000000000000000000/00000000000000000000000000000000000000000000/00000000000000000000000000000000000000000000/00000000000000000000000000000000000000000000/00000000000000000000000000000000000000000000/00000000000000000000000000000000000000000000/00000000000000000000000000000000000000000000/00000000000000000000000000000000000000000000/00000000000000000000000000000000000000000000/00000000000000000000000000000000000000000000/00000000000000000000000000000000000000000000/00000000000000000000000000000000000000000000/00000000000000000000000000000000000000000000/00000000000000000000000000000000000000000000/00000000000000000000000000000000000000000000/00000000000000000000000000000000000000000000/00000000000000000000000000000000000000000000/00000000000000000000000000000000000000000000/00000000000000000000000000000000000000000000/00000000000000000000000000000000000000000000/00000000000000000000000000000000000000000000/00000000000000000000000000000000000000000000/00000000000000000000000000000000000000000000/00000000000000000000000000000000000000000000/00000000000000000000000000000000000000000000/00000000000000000000000000000000000000000000/00000000000000000000000000000000000000000000/00000000000000000000000000000000000000000000/00000000000000000000000000000000000000000000/00000000000000000000000000000000000000000000/00000000000000000000000000000000000000000000/00000000000000000000000000000000000000000000/00000000000000000000000000000000000000000000/00000000000000000000000000000000000000000000/00000000000000000000000000000000000000000000/00000000000000000000000000000000000000000000/00000000000000000000000000000000000000000000/00000000000000000000000000000000000000000000/00000000000000000000000000000000000000000000/00000000000000000000000000000000000000000000/00000000000000000000000000000000000000000000/00000000000000000000000000000000000000000000/00000000000000000000000000000000000000000000/00000000000000000000000000000000000000000000/00000000000000000000000000000000000000000000/00000000000000000000000000000000000000000000/00sw0000000000000000000000000000000000000000/00uu0000000000000000000000000000000000000000/00ws0000000000000000000000000000000000000000/00yq0000000000000000000000000000000000000000/010o0000000000000000000000000000000000000000/012m0000000000000000000000000000000000000000/014k0000000000000000000000000000000000000000/016i0000000000000000000000000000000000000000/018g0000000000000000000000000000000000000000/01ae0000000000000000000000000000000000000000/01cc0000000000000000000000000000000000000000/01ea0000000000000000000000000000000000000000/01g80000000000000000000000000000000000000000/01i60000000000000000000000000000000000000000/01k40000000000000000000000000000000000000000/01m20000000000000000000000000000000000000000/01o00000000000000000000000000000000000000000/01py0000000000000000000000000000000000000000/01rw0000000000000000000000000000000000000000/01tu0000000000000000000000000000000000000000/01vs0000000000000000000000000000000000000000/01xg0000000000000000000000000000000000000000/01ze0000000000000000000000000000000000000000/021c0000000000000000000000000000000000000000/023a0000000000000000000000000000000000000000/02580000000000000000000000000000000000000000/02760000000000000000000000000000000000000000/02940000000000000000000000000000000000000000/02b20000000000000000000000000000000000000000/02d00000000000000000000000000000000000000000/02ey0000000000000000000000000000000000000000/02gw0000000000000000000000000000000000000000/02iu0000000000000000000000000000000000000000/02ks0000000000000000000000000000000000000000/02mq0000000000000000000000000000000000000000/02oo0000000000000000000000000000000000000000/02qm0000000000000000000000000000000000000000/02sk0000000000000000000000000000000000000000/02us0000000000000000000000000000000000000000/02xu0000000000000000000000000000000000000000/030m0000000000000000000000000000000000000000/033e0000000000000000000000000000000000000000/036g0000000000000000000000000000000000000000/03980000000000000000000000000000000000000000/03c00000000000000000000000000000000000000000/03f20000000000000000000000000000000000000000/03hu0000000000000000000000000000000000000000/03km0000000000000000000000000000000000000000/03no0000000000000000000000000000000000000000/03qg0000000000000000000000000000000000000000/03t80000000000000000000000000000000000000000/03wa0000000000000000000000000000000000000000/03z20000000000000000000000000000000000000000/041u0000000000000000000000000000000000000000/044w0000000000000000000000000000000000000000/047o0000000000000000000000000000000000000000/04ag00tg000000000000000000000000000000000000/04di00wi000000000000000000000000000000000000/04ga00za000000000000000000000000000000000000/04j20122000000000000000000000000000000000000/04m40154000000000000000000000000000000000000/04ow017w000000000000000000000000000000000000/04ro01ao000000000000000000000000000000000000/04uq01dq000000000000000000000000000000000000/04xi01gi000000000000000000000000000000000000/050a01ja000000000000000000000000000000000000/053c01mc000000000000000000000000000000000000/056401p4000000000000000000000000000000000000/058w01rw000000000000000000000000000000000000/05by01uy000000000000000000000000000000000000/05eq01xq000000000000000000000000000000000000/05hi020i000000000000000000000000000000000000/05ka023a000000000000000000000000000000000000/05nc026c000000000000000000000000000000000000/05q40294000000000000000000000000000000000000/05sw02bw000000000000000000000000000000000000/05vy02ey000000000000000000000000000000000000/05yq02hq000000000000000000000000000000000000/061i02ki000000000000000000000000000000000000/064k02nk000000000000000000000000000000000000/067c02qc000000000000000000000000000000000000/06a402t4000000000000000000000000000000000000/06d602w6000000000000000000000000000000000000/06fy02yy000000000000000000000000000000000000/06iq031q000000000000000000000000000000000000/06ls034s000000000000000000000000000000000000/06ok037k000000000000000000000000000000000000/06rc03ac000000000000000000000000000000000000/06vs03es000000000000000000000000000000000000/071c03kc000000000000000000000000000000000000/077603q6000000000000000000000000000000000000/07d003w0000000000000000000000000000000000000/07ik041k000000000000000000000000000000000000/07oe047e000000000000000000000000000000000000/07u804d8000000000000000000000000000000000000/07zs04is000000000000000000000000000000000000/085m04om000000000000000000000000000000000000/08bg04ug000000000000000000000000000000000000/08h00500000000000000000000000000000000000000/08mu055u000000000000000000000000000000000000/08so05bo000000000000000000000000000000000000/08y805h8000000000000000000000000000000000000/094205n2000000000000000000000000000000000000/099w05sw000000000000000000000000000000000000/09fg05yg000000000000000000000000000000000000/09la064a000000000000000000000000000000000000/09r406a4000000000000000000000000000000000000/09wo06fo000000000000000000000000000000000000/0a2i06li000000000000000000000000000000000000/0a8c06rc000000000000000000000000000000000000/0adw06ww00sw00000000000000000000000000000000/0ajq072q00yg00000000000000000000000000000000/0apk078k014000000000000000000000000000000000/0av407e4019k00000000000000000000000000000000/0b0y07jy01eu00000000000000000000000000000000/0b6s07ps01ke00000000000000000000000000000000/0bcc07vc01py00000000000000000000000000000000/0bi6081601vi00000000000000000000000000000000/0bnq086q021200000000000000000000000000000000/0btk08ck026m00000000000000000000000000000000/0bze08ie02bw00000000000000000000000000000000/0c4y08ny02hg00000000000000000000000000000000/0cas08ts02n000000000000000000000000000000000/0cgm08zm02sk00000000000000000000000000000000/0cm6095602y400000000000000000000000000000000/0cs009b0033o00000000000000000000000000000000/0cxu09gu039800000000000000000000000000000000/0d3e09me03ei00sw0000000000000000000000000000/0d9809s803k200yg0000000000000000000000000000/0df209y203pm01400000000000000000000000000000/0dkm0a3m03v6019a0000000000000000000000000000/0dqg0a9g040q01eu0000000000000000000000000000/0dwa0afa046a01ke0000000000000000000000000000/0e1u0aku04bk01py0000000000000000000000000000/0e7o0aqo04h401vi0000000000000000000000000000/0edi0awi04mo02120000000000000000000000000000/0ekg0b2204s8026c0000000000000000000000000000/0etc0b7w04xs02bw0000000000000000000000000000/0f280bdq053c02hg0000000000000000000000000000/0fbe0bja058w02n00000000000000000000000000000/0fka0bp405e602sk0000000000000000000000000000/0ft60buy05jq02y40000000000000000000000000000/0g220c0i05pa033o0000000000000000000000000000/0gay0c6c05uu038y0000000000000000000000000000/0gju0cc6060e03ei00sw000000000000000000000000/0gsq0chq065y03k200yg000000000000000000000000/0h1m0cnk06b803pm013q000000000000000000000000/0has0ct406gs03v6019a000000000000000000000000/0hjo0cyy06mc040q01eu000000000000000000000000/0hsk0d4s06rw046001ke000000000000000000000000/0i1g0dac06xg04bk01py000000000000000000000000/0iac0dg6073004h401vi000000000000000000000000/0ij80dm0078k04mo0212000000000000000000000000/0is40drk07du04s8026c000000000000000000000000/0j100dxe07je04xs02bw000000000000000000000000/0ja60e3807oy053c02hg000000000000000000000000/0jj20e8s07ui058m02n0000000000000000000000000/0jry0eem080205e602sk000000000000000000000000/0k0u0eme085m05jq02y4000000000000000000000000/0k9q0eva08aw05pa033e000000000000000000000000/0kim0f4608gg05uu038y000000000000000000000000/0kri0fd208m0060e03ei00sw00000000000000000000/0l0o0fm808rk065o03k200y600000000000000000000/0l9k0fv408x406b803pm013q00000000000000000000/0lig0g40092o06gs03v6019a00000000000000000000/0lrc0gcw098806mc040q01eu00000000000000000000/0m080gls09di06rw046001ke00000000000000000000/0m940guo09j206xg04bk01py00000000000000000000/0mi00h3k09om073004h401vi00000000000000000000/0mqw0hcg09u6078a04mo020s00000000000000000000/0n020hlm09zq07du04s8026c00000000000000000000/0n8y0hui0a5a07je04xs02bw00000000000000000000/0nhu0i3e0aak07oy053202hg00000000000000000000/0nqq0ica0ag407ui058m02n000000000000000000000/0nzm0il60alo080205e602sk00000000000000000000/0o8i0iu20ar8085c05jq02xu00000000000000000000/0ohe0j2y0aws08aw05pa033e00000000000000000000/0oqa0jbu0b2c08gg05uu038y00000000000000000000/0ozg0jl00b7m08m0060403ei00sm0000000000000000/0p8c0jtw0bd608rk065o03k200y60000000000000000/0ph80k2s0biq08x406b803pm013q0000000000000000/0pq40kbo0boa092o06gs03v6019a0000000000000000/0pz00kkk0btu097y06mc040g01eu0000000000000000/0q7w0ktg0bze09di06rw046001ke0000000000000000/0qgs0l2c0c4y09j206xg04bk01py0000000000000000/0qpy0lbi0ca809om072q04h401v80000000000000000/0qyu0lke0cfs09u6078a04mo020s0000000000000000/0r7q0lta0clc09zq07du04s8026c0000000000000000/0rgw0m2g0cr60a5a07jo04xs02c60000000000000000/0rqc0mbw0cx00ab407pi053m02i00000000000000000/0rzs0mlc0d2u0ah807vc059q02nu0000000000000000/0s9i0mv20d8o0an2081605fk02to0000000000000000/0siy0n4i0dei0asw087005le02zi0000000000000000/0sse0ndy0dkm0ayq08d405r8035m0000000000000000/0t1u0nne0dqg0b4k08iy05x203bg0000000000000000/0tbk0nx40dwa0bae08os062w03ha00ve000000000000/0tl00o6k0e240bgi08um069003n4011i000000000000/0tym0og00e7y0bmc090g06eu03sy017c000000000000/0umi0opg0ee20bs6096k06ko03z201d6000000000000/0va40oyw0elk0by009ce06qi044w01j0000000000000/0vy00p8m0euq0c3u09i806wc04aq01ou000000000000/0wlw0pi20f3w0c9y09o2072g04gk01uy000000000000/0x9i0pri0fd20cfs09tw078a04me020s000000000000/0xxe0q0y0fm80clm0a0007e404si026m000000000000/0yl00qao0fve0crg0a5u07jy04yc02cg000000000000/0z8w0qk40g4k0cxa0abo07ps054602ia000000000000/0zws0qtk0gdq0d3e0ahi07vw05a002oe000000000000/10ke0r300gmw0d980anc081q05fu02u8000000000000/118a0rcq0gw20df20atg087k05ly0302000000000000/11vw0rm60h580dkw0aza08de05rs035w000000000000/12js0rvm0hee0dqq0b5408j805xm03bq000000000000/137e0s520hnk0dwu0bay08pc063g03hu00vy00000000/13va0sei0hwq0e2o0bgs08v6069a03no011s00000000/14j60so80i5w0e8i0bmm091006f403ti017m00000000/156s0sxo0if20eec0bsq096u06l803zc01dq00000000/15uo0t740io80eme0byk09co06r2045601jk00000000/16ia0tgk0ix40eva0c4e09is06ww04ba01pe00000000/17660tqa0j6a0f4g0ca809om072q04h401v800000000/17ts0ubo0jfg0fdm0cg209ug078k04my021200000000/18ho0uzk0jom0fms0cm60a0a07eo04ss027600000000/195k0vng0jxs0fvy0cs00a6407ki04ym02d000000000/19t60wb20k6y0g540cxu0ac807qc054q02iu00000000/1ah20wyy0kg40gea0d3o0ai207w605ak02oo00000000/1b4o0xmk0kpa0gng0d9i0anw082005ge02ui00000000/1bsk0yag0kyg0gwm0dfm0atq088405m8030m00000000/1cg60yy20l7m0h5s0dlg0azk08dy05s2036g00000000/1d420zly0lgs0hey0dra0b5o08js05y603ca00000000/1dry109u0lpy0ho40dx40bbi08pm064003i400wi0000/1efk10xg0lz40hxa0e2y0bhc08vg069u03ny012c0000/1f3g11lc0m8a0i6g0e920bn6091k06fo03u201860000/1fr2128y0mhg0ifm0eew0bt0097e06li03zw01e00000/1gey12wu0mqm0ios0emy0byu09d806rc045q01ju0000/1h2k13kg0mzs0ixy0ew40c4y09j206xg04bk01py0000/1hqg148c0n8y0j740f5a0cas09ow073a04he01vs0000/1iec14w80ni40jga0feg0cgm09v0079404ni021m0000/1j1y15ju0nra0jpg0fnm0cmg0a0u07ey04tc027g0000/1jpu167q0o0g0jym0fws0csa0a6o07ks04z602da0000/1kdg16vc0o9m0k7s0g5y0cye0aci07qw055002je0000/1lda17v60on80kle0gjk0d700ale07zi05dw02s00000/1mos196o0p5k0l3q0h1w0diy0ax208bg05pk033y0000/1o0a1ai60pnw0lm20hk80dum0b9008n4061i03fm00u0/1pbs1bto0q680m4e0i2k0e6k0bko08z206d603rk015o/1qna1d560qok0mmq0ikw0ej20bwm09aq06p4043801hm/1rys1ego0r6w0n520j380f1e0c8a09me070s04ew01ta/1tak1fsg0rp80nne0jlk0fjq0cjy09yc07cg04qu024y/1um21h3y0s7k0o5q0k3w0g220cvw0aa007oe052i02gw/1vxk1ifg0spw0oo20km80gke0d7k0aly080205eg02sk/1x921jqy0t880p6e0l4k0h2q0dj80axm08bq05q40348/1ykk1l2g0tqk0poq0lmw0hl20dv60b9a08no061s03g6/1zw21mdy0uyg0q720m580i3e0e6u0bl808zc06dq03ru/21mu1npg0w8a0qpe0mnk0ilq0ejw0bww09ba06pe043s/23iw1p180xi40r7q0n5w0j420f280c8u09my071c04fg/25eo1qcq0yry0rps0nny0jm40fka0cki09ym07d004r4/27aq1ro8101s0s840o6a0k4g0g2m0cw60aak07oo0532/296i1szq11bm0sqg0oom0kms0gky0d840am8080m05eq/2b2k1ub812j80t7y0p640l4a0h2g0dj80axm08bq05q4/2cyc1vmq13qu0tpg0pnm0lls0hjy0dum0b8q08n40618/2eue1wyi14y60utq0q540m3a0i1g0e5q0bju08y806cc/2gq61ya0165s0w120qmc0mki0iio0egu0buy099c06ng/2im81zli17d40x8o0r3u0n200j060eyc0c6c09kg06yu/2ki0217k18kq0yg00rl20nj80jhe0ffk0chg09vk079y/2me2233m19s20znm0s2k0o0q0jyw0fx20csk0a6y07l2/2o9u24ze1azo10uy0sk20oi80kge0gek0d3o0ai207w6/2q5w26vg1c70122k0t1a0ozg0kxm0gvs0df20at6087k/2s1o28r81dem139w0tis0pgy0lf40hda0dq60b4a08io/2txq2ana1ely14h80ucs0py60lwc0hui0e1a0bfo08ts/2vti2cj21fta15ou0vk40qfo0mdu0ic00ece0bqs094w/2xpk2ef41h0w16w60wrq0qww0mv20it80ere0c1w09ga/2zlc2gaw1i88183s0xz20ree0nck0jaq0f8w0cd009re/31he2i6y1jfu19b40z6o0rvw0nu20js80fqe0co40a2i/33d62k2q1kn61aiq10e00sd40oba0k9g0g7m0czi0adm/35982lys1lus1bq211lm0sum0oss0kqy0gp40dam0aoq/37502nuk1n241cxo12sy0tbu0pa00l860h6c0dlq0b04/39122pqm1o9q1e50140k0tvu0pri0lpo0hnu0dwu0bb8/3awu2rme1ph21fcm157w0v3g0q900m760i5c0e880bmc/3csw2tig1qoe1gjy16f80was0qq80moe0imk0ekq0bxg/3ihc2x0a1t0k1ivu18re0ymo0rnu0nm00jk60fic0cj4/3kji2z1w1uc21k7m1a2w0zyg0s700o560k3c0g1i0cvc/3mlo313s1vnk1lj41bee119y0spw0oo20km80gke0d7k/3onu335e1wz21mum1cpw12lg0t8s0p6y0l540h3a0djs/3qq0357a1yak1o641e1e13wy0ts80pq40loa0hmg0dw0/3ss6378w1zmc1phm1fd6158g0v400q900m760i5c0e88/3uuc39as218o1qt41goo16jy0wfi0qs60mqc0ioi0emo/3wwi3bce234q1s4m1i0617vg0xr00rb20n980j7e0f5k/3yyo3dea250i1tge1jbo19780z2i0ru80nse0jqk0foq/410u3ffw26wk1urw1kn61aiq10e00sd40oba0k9g0g7m/43303hhs28sc1w3e1lyo1bu811pi0swa0oug0ksm0gqs/45563jje2aoe1xew1nag1d5q131a0tf60pdc0lbi0h9o/477c3lla2ck61yqe1oly1eh814cs0u820pwi0luo0hsu/499i3nmw2eg8201w1pxg1fsq15oa0vjk0qfe0mdk0ibq/4bbo3pos2gc021v61r8y1h4816zs0wv20qya0mwg0ium/4ddu3rqe2i8223r81skg1ig018ba0y6u0rhg0nfm0jds/4fg03tsa2k3u25n01tvy1jri19ms0zic0s0c0nyi0jwo/4hi63vtw2lzw27j21v7g1l301aya10tu0sji0oho0kfu/4jkc3xvs2nvo29eu1wj81mei1ca2125c0t2e0p0k0kyq/4lmi3zxe2prq2baw1xuq1nq01dlk13gu0tlk0pjq0lhw/4noo41za2rni2d6o1z681p1i1ex214sc0unw0q2m0m0s/4pqu440w2tjk2f2q20lw1qda1g8k16440vze0qls0mjy/4rt0462s2vfc2gyi22ho1ros1hk217fm0xaw0r4o0n2u/4tv6484e2xbe2iuk24dq1t0a1ivk18r40yme0rnu0nm0/4vxc4a6a2z762kqc269i1ubs1k721a2m0zxw0s6q0o4w/4xzi4c7w31382mme285k1vna1liu1be4119o0spw0oo2/501o4e9s32z02oi62a1c1wys1muc1cpm12l60t8s0p6y/523u4gbe34v22qe82bxe1yaa1o5u1e1413wo0try0ppu/54604ida36qu2sa02dt61zm21phc1fcw15860v3q0q90/56864kew38mw2u622fp8218e1qsu1goe16jo0wf80qrw/58ac4mgs3aio2w1u2hl023461s4c1hzw17v60xqq0rb2/5aci4oie3ceq2xxw2jh225081tg41jbe196y0z280rty/5ceo4qka3eai2zto2lcu26w01urm1kmw1aig10dq0sd4/5egu4slw3g6k31pq2n8w28s21w341lye1bty11p80sw0/5gj04uns3i2c33li2p4o2anu1xem1n9w1d5g130q0tf6/5il64wpe3jye35hk2r0q2cjw1yq41olo1egy14ci0u7s/5knc4yra3lu637dc2swi2efo201m1px61fsg15o00vja/5mt450ws3ntu39d02uw62gfc21yi1rb61h6q17200wxk/5oz6532a3pti3bco2wvu2if023y61spg1ikq18ga0ybk/5r4y557s3rt63dcc2yvi2keo25xu1u3q1jz019uk0zpu/5tb057da3tsu3fc030v62mec27xi1vhq1lda1b8k1144/5xe85bg83xpy3j9434sa2qbg2bum1xds1mra1cmu12i4/5zka5dlq3zpm3l8s36ry2sb42dua1zdg1o5k1e0u13we/61q25fr841pa3n8g38rm2uas2fty21d41pjk1ff415ae/63w45hwq43oy3p843ara2wag2htm23cs1qxu1gte16oo/661w5k2845om3r7s3cqy2ya42jta25cg1sc41i7e182y/687y5m7q47oa3t7g3eqm309s2lsy27c41tq41jlo19gy/6adq5od849ny3v743gqa329g2nsm29bs1v4e1kzo1av8/6cjs5qiq4bnm3x6s3ipy34942psa2bbg1wum1mdy1c98/6epk5so84dna3z6g3kpm368s2rry2db41yua1ns81dni/6gvm5utq4fmy41643mpa388g2trm2fas20ty1p681f1s/6j1e5wz84hmm435s3ooy3a842vra2hag22tm1qki1gfs/6l7g5z4q4jma455g3qom3c7s2xqy2ja424ta1ryi1hu2/6nd861a84lly47543soa3e7g2zqm2l9s26sy1tcs1j82/6pja63fq4nlm494s3uny3g7431qa2n9g28sm1ur21kmc/6rp265l84pla4b4g3wnm3i6s33py2p942asa1wbg1m0m/6tv467qq4rky4d443yna3k6g35pm2r8s2cry1yb41nem/6w0w69w84tkm4f3s40my3m6437pa2t8g2erm20as1osw/6y6y6c1q4vka4h3g42mm3o5s39oy2v842gra22ag1q6w/70cq6e784xjy4j3444ma3q5g3bom2x7s2iqy24a41rl6/72is6gcq4zjm4l2s46ly3s543doa2z7g2kqm269s1szg/74ok6ii851ja4n2g48lm3u4s3fny31742mqa289g1udg/76um6knq53iy4p244ala3w4g3hnm336s2opy2a941vsa/790e6mt855im4r1s4cky3y443jna356g2qpm2c8s1xry/7b6g6oyq57ia4t1g4ekm403s3lmy37642spa2e8g1zrm/7dc86r4859hy4v144gka423g3nmm395s2uoy2g8421ra/7fia6t9q5bhm4x0s4ijy44343pma3b5g2wom2i7s23qy/7ho26vf85dha4z0g4kjm462s3rly3d542yoa2k7g25qm/7ju46xkq5fgy51044mja482g3tlm3f4s30ny2m7427qa/7lzw6zq85hgm52zs4oiy4a243vla3h4g32nm2o6s29py/7o5y71vq5jga54zg4qim4c1s3xky3j4434na2q6g2bpm/7qbq74185lfy56z44sia4e1g3zkm3l3s36my2s642dpa/7shs766q5nfm58ys4uhy4g1441ka3n3g38mm2u5s2foy/7unk78c85pfa5ayg4whm4i0s43jy3p343ama2w5g2hom/7wtm7ahq5rey5cy44yha4k0g45jm3r2s3cly2y542joa/7yze7cn85tem5exs50gy4m0447ja3t2g3elm304s2lny/815g7esq5vea5gxg52gm4nzs49iy3v243gla324g2nnm/83b87gy85xdy5ix454ga4pzg4bim3x1s3iky34442pna/85ha7j3q5zdm5kws56fy4rz44dia3z1g3kkm363s2rmy/87n27l9861da5mwg58fm4tys4fhy41143mka383g2tmm/89t47neq63cy5ow45afa4vyg4hhm430s3ojy3a342vma/8byw7pk865cm5qvs5cey4xy44jha450g3qjm3c2s2xly/8e4y7rpq67ca5svg5eem4zxs4lgy47043sja3e2g2zlm/8gaq7tv869by5uv45gea51xg4ngm48zs3uiy3g2431la/8igs7w0q6bbm5wus5idy53x44pga4azg3wim3i1s33ky/8kmk7y686dba5yug5kdm55ws4rfy4cz43yia3k1g35km/8msm80bq6fay60u45mda57wg4tfm4eys40hy3m1437ka/8oye82h86ham62ts5ocy59w44vfa4gyg42hm3o0s39jy/8r4g84mq6jaa64tg5qcm5bvs4xey4iy444ha3q0g3bjm/8ta886s86l9y66t45sca5dvg4zem4kxs46gy3s043dja/8vga88xq6n9m68ss5uby5fv451ea4mxg48gm3tzs3fiy/8xm28b386p9a6asg5wbm5hus53dy4ox44aga3vzg3him/8zs48d8q6r8y6cs45yba5jug55dm4qws4cfy3xz43jia/91xw8fe86t8m6ers60ay5lu457da4swg4efm3zys3lhy/943y8hjq6v8a6grg62am5nts59cy4uw44gfa41yg3nhm/969q8jp86x7y6ir464aa5ptg5bcm4wvs4iey43y43pha/98fs8luq6z7m6kqs669y5rt45dca4yvg4kem45xs3rgy/9alk8o08717a6mqg689m5tss5fby50v44mea47xg3tgm/9crm8q5q736y6oq46a9a5vsg5hbm52us4ody49x43vga/9exe8sb8756m6qps6c8y5xs45jba54ug4qdm4bws3xfy/9h3g8ugq776a6spg6e8m5zrs5lay56u44sda4dwg3zfm/9j988wm8795y6up46g8a61rg5nam58ts4ucy4fw441fa/9lfa8yrq7b5m6wos6i7y63r45paa5atg4wcm4hvs43ey/9nl290x87d5a6yog6k7m65qs5r9y5ct44yca4jvg45em/a2y49ga07z447kna766g6rpm6d8s5yry5kb455ua4rdg/a72g9kds832w7om27a586voe6h7k62qq5o9w59t24vc8/a9cy9mk485487qne7c6k6xpq6j8w64s25qb85bue4xdk/acus9oqg875k7soq7e7w6zr26la866te5sck5dvq4zew/agcw9qws896w7uq27g9871se6nbk68uq5udw5fx251g8/ajv09t348b887wre7iak73tq6pcw6aw25wf85hye53hk/ancu9v9g8d9k7ysq7kbw75v26re86cxe5ygk5jzq55iw/aquy9xfs8faw80u27md877we6tfk6eyq60hw5m1257k8/aucs9zm48hc882ve7oek79xq6vgw6h0262j85o2e59lk/axuwa1sg8jdk84wq7qfw7bz26xi86j1e64kk5q3q5bmw/b1d0a3ys8lew86y27sh87e0e6zjk6l2q66lw5s525do8/b4uua6548ng888ze7uik7g1q71kw6n4268n85u6e5fpk/b8cya8bg8phk8b0q7wjw7i3273m86p5e6aok5w7q5hqw/bbusabc28riw8d227yl87k4e75nk6r6q6cpw5y925js8/bfcwaetc8tk88f3e80mk7m5q77ow6t826er860ae5ltk/biv0aiaw8vlk8h4q82nw7o7279q86v9e6gsk62bq5nuw/bmcuals68xmw8j6284p87q8e7brk6xaq6itw64d25pw8/bpuyap9g8zo88l7e86qk7s9q7dsw6zc26kv866ee5rxk/btcsasqq91pk8n8q88rw7ub27fu871de6mwk68fq5tyw/bwuwaw8093qw8pa28at87wce7hvk73eq6oxw6ah25w08/c0d0azpk95s88rbe8cuk7ydq7jww75g26qz86cie5y1k/c3uub36u97tk8tcq8evw80f27ly877he6t0k6ejq602w/c7cyb6o499uw8ve28gx882ge7nzk79iq6v1w6gl26248/causba5e9bw88xfe8iyk84hq7q0w7bk26x386ime645k/cecwbdmo9dxk8zgq8kzw86j27s287dle6z4k6knq666w/chv0bh489fyw91i28n1888ke7u3k7fmq715w6mp26888/clcubkli9i0893je8p2k8alq7w4w7ho273786oqe6a9k/couybo2s9k1k95kq8r3w8cn27y687jpe758k6qrq6caw/cscsbrk29m2w97m28t588eoe807k7lqq779w6st26ec8/cvuwbv1c9o4899ne8v6k8gpq828w7ns279b86uue6gdk/czd0byiw9q5k9boq8x7w8ir284a87pte7bck6wvq6iew/d2uuc2069s6w9dq28z988kse86bk7ruq7ddw6yx26kg8/d6cyc5hg9u889fre91ak8mtq88cw7tw27ff870ye6mhk/d9usc8yq9w9k9hsq93bw8ov28ae87vxe7hgk72zq6oiw/ddcwccg09yaw9ju295d88qwe8cfk7xyq7jhw75126qk8/dgv0cfxka0c89lve97ek8sxq8egw80027lj8772e6slk/dkcucjeua2dk9nwq99fw8uz28gi8821e7nkk793q6umw/dnuycmw4a4ew9py29bh88x0e8ijk842q7plw7b526wo8/drcscqdea6g89rze9dik8z1q8kkw86427rn87d6e6ypk/duuwctuoa8hk9u0q9fjw91328mm8885e7tok7f7q70qw/dyd0cxc8abe09w229hl8934e8onk8a6q7vpw7h9272s8/e1uud0tiaen89y3e9jmk955q8qow8c827xr87jae74tk/e5cyd4asahwga04q9lnw97728sq88e9e7zsk7lbq76uw/e8usd7s2al5ya2629np8998e8urk8gaq81tw7nd278w8/eccwdb9caof6a47e9pqk9b9q8wsw8ic283v87pee7axk/efv0deqwarooa68q9rrw9db28yu88kde85wk7rfq7cyw/ejcudi86auxwa8a29tt89fce90vk8meq87xw7th27f08/emuydlpgay74ab1s9vuk9hdq92ww8og289z87vie7h1k/eqcsdp6qb1gmaeba9xvw9jf294y88qhe8c0k7xjq7j2w/etuwdso0b4puahki9zx89lge96zk8siq8e1w7zl27l48/exd0dw5kb7zcaku0a1yk9nhq990w8uk28g3881me7n5k/f0uudzmubb8kao38a3zw9pj29b288wle8i4k83nq7p6w/f4cye344behsarcga6189rke9d3k8ymq8k5w85p27r88/f7use6lebhraaulya82k9tlq9f4w90o28m7887qe7t9k/fbcwea2obl0iaxv6aapu9vn29h6892pe8o8k89rq7vaw/fev0edk8boa0b14oadzc9xoe9j7k94qq8q9w8bt27xc8/ficueh1ibrj8b4dwah8k9zpq9l8w96s28sb88due7zdk/fluyekisbusgb7n4akhsa1r29na898te8uck8fvq81ew/fpcseo02by1ybawmanraa3se9pbk9auq8wdw8hx283g8/fsuwerhcc1b6be5uar0ia5tq9rcw9cw28yf88jye85hk/fwd0euywc4kobhfcaua0a7v29te89exe90gk8lzq87iw/fzuueyg6c7twbkokaxj8aadw9vfk9gyq92hw8o1289k8/g3cyf1xgcb34bnxsb0sgadn49xgw9j0294j88q2e8blk/g6usf5eqcecmbr7ab41yagwm9zi89l1e96kk8s3q8dmw/gacwf8w0chlubugib7b6ak5ua1jk9n2q98lw8u528fo8/gdv0fcdkckvcbxq0bakoanfca3kw9p429an88w6e8hpk/ghcuffuuco4kc0z8bdtwaqoka5m89r5e9cok8y7q8jqw/gkuyfjc4crdsc48gbh34atxsa7nk9t6q9epw90928ls8/gocsfmtecunac7hybkcmax7aaa1y9v829gr892ae8ntk/gruwfqaocxwicar6bnlub0giadb69x9e9isk94bq8puw/gvd0fts8d160ce0obqvcb3q0agko9zaq9ktw96d28rw8/gyuufx9id4f8ch9wbu4kb6z8ajtwa1c29mv898ee8txk/h2cyg0qsd7ogckj4bxdsba8gan34a3de9owk9afq8vyw/h5usg482daxycnsmc0nabdhyaqcma5eq9qxw9ch28y08/h9cwg7pcde76cr1uc3wibgr6atlua7g29sz89eie901k/hcv0gb6wdhgocubcc760bk0oawvca9q09v0k9gjq922w/hgcugeo6dkpwcxkkcaf8bn9wb04kacz89x1w9il29448/hjuygi5gdnz4d0tscdogbqj4b3dsag8g9z389kme965k/hncsglmqdr8md43acgxybtsmb6naajhya14k9mnq986w/hquwgp40duhud7cick76bx1ub9wiamr6a35w9op29a88/hud0gslkdxrcdam0cngoc0bcbd60aq0oa5789qqe9c9k/hxuugw2ue10kddv8cqpwc3kkbgf8at9wa78k9srq9eaw/i1cygzk4e49sdh4gctz4c6tsbjogawj4a9ds9ut29gc8/i4ush31ee7jadkdycx8mca3abmxyazsmacna9wue9idk/i8cwh6ioeasidnn6d0hucdcibq76b31uafwi9yvq9kew/ibv0ha08ee20dqwod3rccgm0btgob6bcaj60a0x29mg8/ifcuhdhiehb8du5wd70kcjv8bwpwb9kkamf8a2ye9ohk/iiuyhgysekkgdxf4da9scn4gbzz4bctsapoga4zq9qiw/imcshkg2entye0omddjacqdyc38mbg3aasxya7129sk8/ipuwhnxcer36e3xudgsictn6c6hubjciaw76a92e9ulk/itd0hreweucoe77cdk20cwwoc9rcbmm0azgoacbc9wmw/iwuuhuw6exlweagkdnb8d05wcd0kbpv8b2pwafkk9yo8/j0cyhydgf0v4edpsdqkgd3f4cg9sbt4gb5z4aitsa0pk/j3usi1uqf44megzadttyd6omcjjabwdyb98mam3aa2qw/j7cwi5c0f7duek8idx36d9xucmsibzn6bchuapcia4s8/jav0i8tkfanceni0e0codd7ccq20c2wobfrcasm0a6tk/jecuicaufdwkeqr8e3lwdggkctb8c65wbj0kavv8a8uw/jhuyifs4fh5seu0ge6v4djpscwkgc9f4bm9saz4gabz4/jlcsij9efkfaex9yea4mdmzacztyccombpjab2dyaf8m/jouwimqofnoif0j6eddudq8id336cfxubssib5n6aihu/jsd0iq88fqy0f3soegncdti0d6cocj7cbw20b8woalrc/jvuuitpifu78f71wejwkdwr8d9lwcmgkbzb8bc5wap0k/jzcyix6sfxggfab4en5se00gdcv4cppsc2kgbff4as9s/k2usj0o2g0pyfdkmeqfae39ydg4mcszac5tybiomavja/k6cwj45cg3z6fgtuetoie6j6djducw8ic936blxuaysi/k9v0j7mwg78ofk3cewy0e9sodmncczi0cccobp7cb220/kdcujb46gahwfnckf078ed1wdpwkd2r8cflwbsgkb5b8/kguyjelggdr4fqlsf3ggegb4dt5sd60gciv4bvpsb8kg/kkcsji2qgh0mftvaf6pyejkmdwfad99ycm4mbyzabbty/knuwjlk0gk9ufx4if9z6emtudzoidcj6cpduc28ibf36/krd0jp1kgnjcg0e0fd8oeq3ce2y0dfsocsncc5i0bico/kuuujsiugqskg3n8fghwetcke678dj1wcvwkc8r8bllw/kycyjw04gu1sg6wgfjr4ewlse9ggdmb4cz5scc0gbov4/l1usjzhegxbaga5yfn0mezvaecpydpkmd2facf9ybs4m/l5cwk2yoh0kigdf6fq9uf34iefz6dstud5oicij6bvdu/l8v0k6g8h3u0ggooftjcf6e0ej8odw3cd8y0clsobync/lccuk9xih738gjxwfwskf9n8emhwdzckdc78cp1wc1wk/lfuykdeshacggn74g01sfcwgepr4e2lsdfggcsb4c55s/ljcskgw2hdlygqgmg3bafg5yet0me5vadipycvkmc8fa/lmuwkkdchgv6gtpug6kifjf6ew9ue94idlz6cytucboi/lqd0knuwhk4ogwzcg9u0fmooezjcece0dp8od23ccey0/ltuukrc6hndwh08kgd38fpxwf2skefn8dshwd5ckci78/lxcykutghqn4h3hsggcgft74f61seiwgdvr4d8lsclgg/m0uskyaqhtwmh6ragjlyfwgmf9baem5ydz0mdbvacopy/m4cwl1s0hx5uha0igmv6fzpufckiepf6e29udf4icrz6/m7ycl5cwi0iohddcgq80g32offxcess0e5modihccvc0/mbkcl8y2i3vshgqggtl4g6fsfjagew54e8zsdlugcyp4/mf6clcjii796hk3ugwyig9t6fmnueziiecd6dp7ud22i/misclg4oiamkhnh8h0bwgd6kfq18f2vwefqkdsl8d5fw/mmecljq4idzyhqumh3paggjyftemf69aej3ydvymd8ta/mq0clnbkihdchu80h72ogjxcfws0f9moemhcdzc0dc6o/mtmclqwqikqghxl4hafsgnagg054fczsepuge2p4dfjs/mx8clui6io3ui0yihdt6gqnug3iifgd6et7ue62idix6/n0ucly3cirh8i4bwhh6kgu18g6vwfjqkewl8e9fwdmak/n4gcm1osiuumi7pahkjygxemga9afn3yezymectadpny/n82cm5a8iy80ib2ohnxch0s0gdmofqhcf3c0eg6odt1c/nbocm8vej1l4iefshragh454ggzsftugf6p4ejjsdweg/nfacmcguj4yiiht6hunuh7iigkd6fx7ufa2iemx6dzru/niwcmg20j8bwil6khy18havwgnqkg0l8fdfweqake358/nmicmjngjbpaiojyi1emhe9agr3yg3ymfgtaetnye6im/nq4cmn8wjf2oirxci4s0hhmoguhcg7c0fk6oex1ce9w0/ntqcmqu2jifsivagi854hkzsgxuggap4fnjsf0eged94/nxccmufijlt6iynuibiihod6h17uge2ifqx6f3ruegmi/o0ycmy0ojp6kj218ievwhrqkh4l8ghfwfuakf758ejzw/o4kcn1m4jsjyj5emii9ahv3yh7ymgktafxnyfaimenda/o86cn57kjvxcj8s0ilmohyhchbc0go6og11cfdw0eqqo/obscn8sqjzagjc54iozsi1ughep4grjsg4egfh94eu3s/ofecnce6k2nujfiiisd6i57uhi2igux6g7rufkmiexh6/oj0cnfzck618jivwivqki8l8hlfwgyakgb58fnzwf0uk/ommcnjksk9emjm9aiz3yibymhotah1nygeimfrdaf47y/oq8cnn68kcs0jpmoj2hcifc0hs6oh51cghw0fuqof7lc/otucnqrekg54jszsj5ugiip4hvjsh8eggl94fy3sfayg/oxgcnucukjiijwd6j97uim2ihyx6hbrugomig1h6febu/p12cnxy0kmvwjzqkjcl8ipfwi2akhf58grzwg4ukfhp8/p4oco1jgkq9ak33yjfymistai5nyhiimgvdag87yfl2m/p8aco54wktmok6hcjjc0iw6oi91chlw0gyqogblcfog0/pbwco8q2kwzsk9ugjmp4izjsiceghp94h23sgeygfrt4/pficocbil0d6kd7ujq2ij2x6ifruhsmih5h6gibufv6i/pj4cofwol3qkkgl8jtfwj6akij58hvzwh8ukglp8fyjw/pmqcoji4l73ykjymjwtaj9nyimimhzdahc7ygp2mg1xa/pqccon3klahcknc0k06ojd1cipw0i2qohflcgsg0g5ao/ptycoqoqldugkqp4k3jsjgegit94i63shiyggvt4g8ns/pxkcoua6lh7uku2ik6x6jjruiwmii9h6hmbugz6igc16/q16coxvclkl8kxfwkaakjn58izzwicukhpp8h2jwgfek/q4scp1gslnyml0takdnyjqimj3daig7yht2mh5xagiry/q8ecp528lrc0l46okh1cjtw0j6qoijlchwg0h9aogm5c/qc0cp8nelup4l7jskkegjx94ja3simyghzt4hcnsgpig/qfmcpc8uly2ilax6knruk0mijdh6iqbui36ihg16gsvu/qj8cpfu0m1fwleakkr58k3zwjgukitp8i6jwhjekgw98/qodcpjfgm4talhnykuimk7dajk7yix2mi9xahmrygzmm/qtn2pn0wm86oll1ckxw0kaqojnlcj0g0idaohq5ch300/qywipqm2mbjsloegl194ke3sjqygj3t4ignshtigh6d4/r468pu7imex6lrrul4mikhh6jubuj76iik16hwvuh9qi/r9fopxsomiaklv58l7zwkkukjxp8jajwineki098hd3w/repeq1e4mlnylyimlbdako7yk12mjdxaiqryi3mmhgha/rjyuq4zkmp1cm1w0leqokrlck4g0jhaoiu5ci700hjuo/rp8kq8kqmsegm594li3skuygk7t4jknsixigiad4hn7s/rui0qc66mvrum8millh6kybukb6ijo16j0vuidqihql6/rzrqqfrcmz58mbzwloukl1p8kejwjrekj498ih3whtyk/s516qjcsn2immfdals7yl52mkhxajuryj7mmikhahxby/saawqoiwn5w0miqolvlcl8g0klaojy5cjb00inuoi0pc/sfkcqtrin994mm3slyyglbt4konsk1igjed4ir7si42g/sku2qz04ncmimph6m2bulf6iks16k4vujhqiiul6i7fu/sq3ir48qnfzwmsukm5p8lijwkvekk898jl3wixykiat8/svd8r9hcnjdamw7ym92mllxakyrykbmmjohaj1byie6m/t0morepynmqomzlcmcg0lpaol25ckf00jruoj4pcihk0/t5werjyknq3sn2ygmft4lsnsl5igkid4jv7sj82gikx4/tb5urp76nth6n6bumj6ilw16l8vuklqijyl6jbfuioai/tgfkrufsnwukn9p8mmjwlzeklc98kp3wk1ykjet8irnw/tlp0rzoeo07ynd2mmpxam2rylfmmkshak5byji6miv1a/tqyqs4x0o3lcngg0mtaom65clj00kvuok8pcjlk0iyeo/tw86sa5mo6ygnjt4mwnsm9iglmd4kz7skc2gjox4j1rs/u1hwsfe8oabunn6in016mcvulpqil2l6kffujsaij556/u6rcskmuodp8nqjwn3ekmg98lt3wl5ykkit8jvnwj8ik/uc12spvgoh2mntxan6rymjmmlwhal9bykm6mjz1ajbvy/uhaisv42okg0nxaona5cmn00lzuolcpckpk0k2eojf9c/umk8t0coont4o0nsndigmqd4m37slg2gksx4k5rsjimg/urtot5laor6io416ngvumtqim6l6ljfukwaik956jlzu/ux3etatwoujwo7eknk98mx3wm9yklmt8kznwkcikjpd8/v2cutg2ioxxaoarynnmmn0hamdbylq6ml31akfvyjsqm/v7mktlb4p1aooe5cnr00n3uomgpcltk0l6eokj9cjw40/vcw0tqjqp4nsohignud4n77smk2glwx4l9rskmmgjzh4/vi5qtvscp816okvunxqinal6mnfum0aild56kpzuk2ui/vnf6u10ypbekoo98o13wndykmqt8m3nwlgikktd8k67w/vsowu69kperyormmo4hanhbymu6mm71aljvykwqmk9la/vxycubi6pi5cov00o7uonkpcmxk0maeoln9cl040kcyo/w382ugqspligoyd4ob7sno2gn0x4mdrslqmgl3h4kgbs/w8hiulzepovup1qioel6nrfun4aimh56ltzul6uikjp6";
+var TAX_READY=false, TAX_ROWS=null;
+function taxTableInit(){ if(TAX_READY) return; if(typeof TAX_V==='string' && typeof TAX_B!=='undefined'){ TAX_ROWS=TAX_V.split('/'); TAX_READY=true; } }
+function taxTableLookup(taxableMonthly,dependents){
+  taxTableInit(); if(!TAX_ROWS||!TAX_B.length) return null;
+  var k=Math.floor(taxableMonthly/1000);
+  if(k<TAX_B[0]) return 0;
+  if(k>=10000) return null;
+  var lo=0, hi=TAX_B.length-1, idx=-1;
+  while(lo<=hi){ var mid=(lo+hi)>>1; if(TAX_B[mid]<=k){ idx=mid; lo=mid+1; } else hi=mid-1; }
+  if(idx<0) return 0;
+  var d=Math.min(11,Math.max(1,Math.round(Number(dependents)||1)));
+  var s=TAX_ROWS[idx].substr((d-1)*4,4);
+  return parseInt(s,36)||0;
+}
+function calcMonthlyTax(taxableMonthly,dependents,monthlyNp,monthlyOtherIns){
+  var t=taxTableLookup(taxableMonthly,dependents);
+  if(t!=null) return t;
+  var annual=taxableMonthly*12;
+  var income=earnedDeduction(annual);
+  var npDed=monthlyNp*12;
+  var otherDed=monthlyOtherIns*12;
+  var basic=1500000*Math.max(1,Number(dependents)||1);
+  var base=Math.max(0,Math.round(annual-income-npDed-otherDed-basic));
+  var calc=bracketTax(base);
+  var credit=calc<=1300000?calc*0.55:(715000+(calc-1300000)*0.3);
+  var cap=annual<=33000000?740000:annual<=70000000?660000:annual<=120000000?500000:350000;
+  var tax=Math.max(0,calc-Math.min(credit,cap));
+  return r10(tax/12);
+}
+function calcInsurance(gross,nonTax,dependents,age65,st,wciOn){
+  st = st || S.settings;
+  gross=Math.max(0,Number(gross)||0);
+  nonTax=Math.min(gross,Math.max(0,Number(nonTax)||0));
+  var taxable=Math.max(0,gross-nonTax);
+  var lo=Math.max(0,Number(st.npMin)||0), hi=Number(st.npMax)>0?Number(st.npMax):Infinity;
+  var npBase=Math.min(Math.max(Math.floor(taxable/1000)*1000,lo),hi);
+  var on=taxable>0;
+  var npE=on?r10(npBase*st.npEmp/100):0;
+  var npR=on?r10(npBase*st.npEr/100):0;
+  var nhsE=on?r10(taxable*st.nhsEmp/100):0;
+  var nhsR=on?r10(taxable*st.nhsEr/100):0;
+  var ltcE=r10(nhsE*st.ltc/100), ltcR=r10(nhsR*st.ltc/100);
+  var eiE=(on&&!age65)?r10(taxable*st.eiEmp/100):0;
+  var eiR=on?r10(taxable*((Number(st.eiEr)||0)+(Number(st.eiStab)||0))/100):0;
+  var sanjae=on?r10(taxable*st.sanjae/100):0;
+  var wci=(on&&wciOn!==false)?r10(taxable*st.wci/100):0;
+  var tax=calcMonthlyTax(taxable,dependents,npE,nhsE+ltcE+eiE);
+  var local=r10(tax*0.1);
+  var empIns=npE+nhsE+ltcE+eiE;
+  var empDed=empIns+tax+local;
+  var net=gross-empDed;
+  var erIns=npR+nhsR+ltcR+eiR+sanjae+wci;
+  return {gross:gross,nonTax:nonTax,taxable:taxable,npBase:npBase,npE:npE,npR:npR,nhsE:nhsE,nhsR:nhsR,ltcE:ltcE,ltcR:ltcR,eiE:eiE,eiR:eiR,sanjae:sanjae,wci:wci,tax:tax,local:local,empIns:empIns,empDed:empDed,net:net,erIns:erIns,employerTotal:gross+erIns};
+}
+/* 실수령액(target) 이상이 되는 최소 세전 월급(gross)을 1원 단위 이분 탐색 */
+function reverseGross(target,nonTax,dependents,age65,st,wciOn){
+  st = st || S.settings;
+  target=Math.max(0,Number(target)||0);
+  nonTax=Math.max(0,Number(nonTax)||0);
+  var lo=nonTax, hi=Math.max(nonTax,target*2+1000000), g=0;
+  while(calcInsurance(hi,nonTax,dependents,age65,st,wciOn).net<target && g++<60){ hi*=2; }
+  while(lo<hi){
+    var mid=Math.floor((lo+hi)/2);
+    if(calcInsurance(mid,nonTax,dependents,age65,st,wciOn).net>=target) hi=mid; else lo=mid+1;
+  }
+  return lo;
+}
+
+/* ---------------- 계산: 연차 ---------------- */
+function calcLeave(l){
+  l=l||{};
+  var hire=parseDate(l.hire), asOf=parseDate(l.asOf)||parseDate(todayStr());
+  var type=l.type==='hourly'?'hourly':'monthly';
+  var mh=monthlyHours(l.weekly), dh=Math.max(1,Number(l.daily)||8);
+  var o={ok:false,granted:0,used:Math.max(0,Number(l.used)||0),unused:0,daily:0,pay:0,detail:[],msg:'',type:type};
+  if(type==='hourly') o.daily=Math.round((Number(l.wage)||0)*dh);
+  else o.daily=mh>0?Math.round((Number(l.wage)||0)/mh*dh):0;
+  if(!hire){ o.msg='입사일을 입력해 주세요.'; return o; }
+  if(asOf<hire){ o.msg='기준일이 입사일보다 빠릅니다.'; return o; }
+  o.ok=true; o.asOf=fmtDate(asOf);
+  var tm=fullMonths(hire,asOf);
+  o.totalMonths=tm;
+  if(tm<12){
+    var fm=Math.min(11,tm);
+    o.under1y=true; o.granted=fm; o.months=fm;
+    for(var i=1;i<=fm;i++){
+      var s=addMonths(hire,i-1), e=addDays(addMonths(hire,i),-1);
+      o.detail.push({label:i+'개월차 ('+fmtDate(s)+' ~ '+fmtDate(e)+') · 1개월 개근',days:1});
+    }
+    o.nextDate=fmtDate(addMonths(hire,12)); o.nextYears=1; o.nextDays=15;
+  } else {
+    var years=Math.floor(tm/12);
+    var add=Math.min(10,Math.floor((years-1)/2));
+    o.under1y=false; o.years=years; o.add=add; o.granted=15+add;
+    o.detail.push({label:'1년 이상 기본 연차',days:15});
+    o.detail.push({label:'가산 연차 (근속 '+years+'년 · 최초 1년 초과 2년마다 1일)',days:add});
+    o.detail.push({label:'발생 연차 합계',days:o.granted,total:true});
+    o.nextDate=fmtDate(addMonths(hire,12*(years+1))); o.nextYears=years+1;
+    o.nextDays=15+Math.min(10,Math.floor(years/2));
+  }
+  o.unused=Math.max(0,o.granted-o.used);
+  o.pay=Math.round(o.unused*o.daily);
+  return o;
+}
+
+/* ---------------- 계산: 퇴직금·퇴직소득세 ---------------- */
+function calcSeverTax(pay,serviceDays){
+  pay=Math.max(0,Number(pay)||0);
+  var y=Math.max(1,Math.round(serviceDays/365*100)/100);
+  var ded=y<=5?1000000*y:y<=10?5000000+(y-5)*2000000:y<=20?15000000+(y-10)*2500000:40000000+(y-20)*3000000;
+  var conv=Math.max(0,(pay-ded)*12/y);
+  var cd=conv<=80000000?conv:conv<=100000000?80000000-(conv-80000000)*0.6:conv<=300000000?68000000-(conv-100000000)*0.55:conv<=700000000?158000000-(conv-300000000)*0.45:218000000-(conv-700000000)*0.35;
+  cd=Math.max(0,cd);
+  var base=Math.max(0,conv-cd);
+  var convTax=bracketTax(base);
+  var tax=r10(convTax/12*y);
+  var local=r10(tax*0.1);
+  return {years:y,deduction:Math.round(ded),conv:Math.round(conv),convDed:Math.round(cd),base:Math.round(base),convTax:Math.round(convTax),tax:tax,local:local,total:tax+local};
+}
+function calcSeverance(v){
+  v=v||{};
+  var o={ok:false,eligible:false,amount:0,detail:[],msg:'',tax:null};
+  var hire=parseDate(v.hire), quit=parseDate(v.quit);
+  if(!hire||!quit||quit<=hire){ o.msg='입사일과 퇴사일(기준일)을 바르게 입력해 주세요.'; return o; }
+  o.ok=true;
+  var serviceDays=dayDiff(hire,quit)+1;
+  var start3=addDays(addMonths(quit,-3),1);
+  var days3=dayDiff(start3,quit)+1;
+  var last3=Math.max(0,Number(v.last3)||0), bonus=Math.max(0,Number(v.bonus)||0), lpay=Math.max(0,Number(v.leavePay)||0);
+  var bonus3=bonus*3/12;
+  var total3=last3+bonus3+lpay;
+  var avg=days3>0?total3/days3:0;
+  var ord=(Number(v.ordinary)||0)>0?Math.round(Number(v.ordinary)/monthlyHours(v.weekly)*Math.max(1,Number(v.daily)||8)):0;
+  var useOrd=ord>avg;
+  var daily=useOrd?ord:avg;
+  o.serviceDays=serviceDays; o.start3=fmtDate(start3); o.days3=days3; o.last3=last3; o.bonus3=Math.round(bonus3); o.lpay=lpay; o.total3=total3;
+  o.avg=avg; o.ordinary=ord; o.useOrd=useOrd; o.daily=daily;
+  o.eligible=serviceDays>=365;
+  if(!o.eligible){ o.amount=0; o.msg='계속근로 1년(365일) 미만은 법정 퇴직금(근로자퇴직급여 보장법) 대상이 아닙니다.'; return o; }
+  o.amount=Math.floor(daily*30*serviceDays/365);
+  o.tax=calcSeverTax(o.amount,serviceDays);
+  return o;
+}
+
+/* ---------------- 계산: 일할계산 ---------------- */
+function calcProrate(pay,ym,startStr,endStr){
+  var m=/^(\d{4})-(\d{2})$/.exec(String(ym||''));
+  if(!m) return {ok:false,msg:'대상 월을 선택해 주세요.'};
+  var y=+m[1], mo=+m[2];
+  if(mo<1||mo>12) return {ok:false,msg:'대상 월이 올바르지 않습니다.'};
+  var dim=new Date(Date.UTC(y,mo,0)).getUTCDate();
+  var ms=Date.UTC(y,mo-1,1), me=Date.UTC(y,mo-1,dim);
+  var ps=parseDate(startStr)||new Date(ms), pe=parseDate(endStr)||new Date(me);
+  ps=new Date(Math.max(ps.getTime(),ms)); pe=new Date(Math.min(pe.getTime(),me));
+  var days=pe<ps?0:dayDiff(ps,pe)+1;
+  pay=Math.max(0,Number(pay)||0);
+  return {ok:true,year:y,month:mo,daysInMonth:dim,days:days,amount:Math.round(pay*days/dim),amount30:Math.round(pay/30*days)};
+}
+
+/* ---------------- 상태 ---------------- */
+function defaultCase(){
+  return {name:'',hire:'',company:'',type:'monthly',mode:'reverse',netTarget:2500000,grossInput:3000000,
+    meal:200000,car:0,otherNonTax:0,dependents:1,age65:false,biz5:true,weekly:40,fixedOT:0,
+    hourly:10320,otHours:0,nightHours:0,hol8:0,holOver:0,wciOn:true,
+    leaveAsOf:'',leaveUsed:0,leaveUseGross:true,leaveWage:0,
+    quitDate:'',sevUseGross:true,sevLast3:0,sevOrdinary:0,sevBonus:0,sevLeavePay:0,
+    prorateMonth:'',prorateStart:'',prorateEnd:'',printFor:'owner'};
+}
+function normalizeCase(o){
+  var d=defaultCase();
+  if(o && typeof o==='object'){
+    Object.keys(d).forEach(function(k){
+      if(o[k]===undefined||o[k]===null) return;
+      if(typeof d[k]==='boolean') d[k]=!!o[k];
+      else if(typeof d[k]==='number'){ var n=Number(o[k]); d[k]=isFinite(n)?n:0; }
+      else d[k]=String(o[k]);
+    });
+  }
+  if(d.type!=='hourly') d.type='monthly';
+  if(d.mode!=='forward') d.mode='reverse';
+  if(d.printFor!=='employee'&&d.printFor!=='summary') d.printFor='owner';
+  d.dependents=Math.min(11,Math.max(1,Math.round(d.dependents||1)));
+  d.weekly=Math.max(0,Math.min(80,d.weekly||0));
+  return d;
+}
+function mergeSettings(o){
+  var st=clone(DEFAULTS);
+  if(o && typeof o==='object'){ RATE_KEYS.forEach(function(k){ if(o[k]!==undefined && isFinite(Number(o[k]))) st[k]=Number(o[k]); }); }
+  return st;
+}
+function initDateDefaults(){
+  var c=S.case;
+  if(!c.leaveAsOf) c.leaveAsOf=todayStr();
+  if(!c.quitDate) c.quitDate=todayStr();
+  if(!c.prorateMonth) c.prorateMonth=thisMonthStr();
+  var m=/^(\d{4})-(\d{2})$/.exec(c.prorateMonth||'');
+  if(m){
+    var dim=new Date(Date.UTC(+m[1],+m[2],0)).getUTCDate();
+    if(!c.prorateStart) c.prorateStart=c.prorateMonth+'-01';
+    if(!c.prorateEnd) c.prorateEnd=c.prorateMonth+'-'+pad(dim);
+  }
+}
+var S={settings:clone(DEFAULTS),case:defaultCase(),employees:[]};
+var LAST=null;
+var saveTimer=null;
+function saveAll(){ saveLS(LS_SET,S.settings); saveLS(LS_CASE,S.case); saveLS(LS_EMP,S.employees); }
+function saveSoon(){ clearTimeout(saveTimer); saveTimer=setTimeout(saveAll,180); }
+
+/* ---------------- 계산: 통합 ---------------- */
+function computeCase(c,st){
+  c=c||defaultCase(); st=st||S.settings;
+  var o={type:c.type==='hourly'?'hourly':'monthly',mode:c.mode==='forward'?'forward':'reverse'};
+  var nonTax=Math.max(0,num(c.meal))+Math.max(0,num(c.car))+Math.max(0,num(c.otherNonTax));
+  var wRaw=Math.max(0,num(c.weekly));
+  var w=Math.min(40,wRaw);
+  var hol=wRaw>=15?w/40*8:0;
+  var mh=Math.round((w+hol)*F);
+  var dailyHours=wRaw>0?Math.round(Math.min(8,wRaw/5)*100)/100:8;
+  o.weekly=wRaw; o.weeklyClamped=w; o.holHours=hol; o.monthlyHours=mh; o.dailyHours=dailyHours; o.holidayEligible=wRaw>=15; o.over40=wRaw>40;
+  if(o.type==='hourly'){
+    var H=Math.max(0,num(c.hourly));
+    var ot=Math.max(0,num(c.otHours)), nt=Math.max(0,num(c.nightHours)), h8=Math.max(0,num(c.hol8)), ho=Math.max(0,num(c.holOver));
+    var prem=c.biz5===false?0:1;
+    var monthlyTotal=Math.round(H*mh);
+    var monthlyHoliday=(w+hol)>0?Math.round(monthlyTotal*hol/(w+hol)):0;
+    var monthlyBase=monthlyTotal-monthlyHoliday;
+    var otPay=Math.round(H*ot*(1+0.5*prem));
+    var nightPay=Math.round(H*nt*0.5*prem);
+    var holPay=Math.round(H*(h8*(1+0.5*prem)+ho*(1+1.0*prem)));
+    var gross=monthlyTotal+otPay+nightPay+holPay;
+    o.allow={hourly:H,weeklyBase:Math.round(H*w),weeklyHoliday:Math.round(H*hol),monthlyTotal:monthlyTotal,monthlyHoliday:monthlyHoliday,monthlyBase:monthlyBase,otHours:ot,nightHours:nt,hol8:h8,holOver:ho,otPay:otPay,nightPay:nightPay,holPay:holPay,gross:gross,biz5:c.biz5!==false};
+    o.gross=gross;
+    o.convHourly=H;
+    o.minMonthlyRequired=Math.ceil(Number(st.minWage)*mh-1e-6);
+    o.minOk=H+1e-9>=Number(st.minWage);
+    o.shortHourly=Math.max(0,Number(st.minWage)-H);
+    o.shortMonthly=Math.max(0,o.minMonthlyRequired-monthlyTotal);
+    o.mode='hourly';
+  } else {
+    var G=(o.mode==='reverse')?reverseGross(Math.max(0,num(c.netTarget)),nonTax,c.dependents,c.age65,st,c.wciOn):Math.max(0,num(c.grossInput));
+    o.gross=G;
+    var fOT=Math.max(0,num(c.fixedOT));
+    var effHours=mh+fOT*1.5;
+    o.effHours=effHours;
+    o.convHourly=effHours>0?G/effHours:0;
+    o.minMonthlyRequired=effHours>0?Math.ceil(Number(st.minWage)*effHours-1e-6):0;
+    o.minOk=o.convHourly+1e-9>=Number(st.minWage);
+    o.shortHourly=Math.max(0,Number(st.minWage)-o.convHourly);
+    o.shortMonthly=Math.max(0,o.minMonthlyRequired-G);
+    if(o.mode==='reverse'){
+      var up=Math.ceil(G/10000)*10000;
+      var upIns=calcInsurance(up,nonTax,c.dependents,c.age65,st,c.wciOn);
+      o.round={target:Math.max(0,num(c.netTarget)),grossUp:up,netUp:upIns.net,gross:G};
+    }
+  }
+  var ins=calcInsurance(o.gross,nonTax,c.dependents,c.age65,st,c.wciOn);
+  o.nonTax=ins.nonTax; o.taxable=ins.taxable; o.ins=ins;
+  o.empIns=ins.empIns; o.empDed=ins.empDed; o.tax=ins.tax; o.local=ins.local; o.net=ins.net;
+  o.erIns=ins.erIns; o.employerTotal=ins.employerTotal;
+  /* 월 퇴직금 충당금 = 1일 임금(평균임금과 통상임금 중 큰 값) × 30 ÷ 12 (근로기준법 제2조 제2항 하한 반영) */
+  var ordDaily=(o.type==='hourly')?(o.allow.hourly*dailyHours):(mh>0?o.gross/mh*dailyHours:0);
+  var avgDaily=o.gross/(365/12);
+  o.sevDaily=Math.max(ordDaily,avgDaily);
+  o.sev=Math.round(o.sevDaily*30/12);
+  o.total=o.gross+o.erIns+o.sev;
+  o.annual=o.total*12;
+  o.ratio=o.net>0?o.total/o.net:0;
+  return o;
+}
+
+/* ---------------- 화면: 입력 ---------------- */
+function stateToInputs(){
+  var els=document.querySelectorAll('[data-case]');
+  for(var i=0;i<els.length;i++){
+    var el=els[i], k=el.getAttribute('data-case');
+    if(el.type==='checkbox') el.checked=!!S.case[k];
+    else el.value=(S.case[k]==null?'':S.case[k]);
+  }
+  var st=document.querySelectorAll('[data-set]');
+  for(var j=0;j<st.length;j++){ var e2=st[j], k2=e2.getAttribute('data-set'); e2.value=(S.settings[k2]==null?'':S.settings[k2]); }
+  var radios=document.querySelectorAll('input[name="printFor"]');
+  for(var r=0;r<radios.length;r++) radios[r].checked=(radios[r].value===S.case.printFor);
+}
+function readInputs(){
+  var els=document.querySelectorAll('[data-case]');
+  for(var i=0;i<els.length;i++){
+    var el=els[i], k=el.getAttribute('data-case');
+    if(el.type==='checkbox') S.case[k]=el.checked;
+    else if(NUM_KEYS[k]) S.case[k]=num(el.value);
+    else S.case[k]=el.value;
+  }
+  var st=document.querySelectorAll('[data-set]');
+  for(var j=0;j<st.length;j++){ var e2=st[j], k2=e2.getAttribute('data-set'); S.settings[k2]=num(e2.value); }
+}
+
+/* ---------------- 화면: 계산 결과 ---------------- */
+function trow(label,val,cls){ return '<tr'+(cls?' class="'+cls+'"':'')+'><td>'+label+'</td><td class="num">'+val+'</td></tr>'; }
+function renderCalc(){
+  var c=S.case, st=S.settings;
+  var r=computeCase(c,st); LAST=r;
+  var monthly=r.type==='monthly';
+  $('monthlyBox').hidden=!monthly;
+  $('hourlyBox').hidden=monthly;
+  $('modeSeg').hidden=!monthly;
+  $('revRow').hidden=!(monthly&&r.mode==='reverse');
+  $('fwdRow').hidden=!(monthly&&r.mode==='forward');
+  $('typeMonthly').classList.toggle('on',monthly);
+  $('typeHourly').classList.toggle('on',!monthly);
+  $('modeReverse').classList.toggle('on',r.mode!=='forward');
+  $('modeForward').classList.toggle('on',r.mode==='forward');
+
+  $('rGross').textContent=won(r.gross);
+  if(monthly&&r.mode==='reverse') $('rGrossSub').textContent='목표 실수령 '+won(c.netTarget)+' 이상이 되는 최소 세전 월급';
+  else if(monthly) $('rGrossSub').textContent='입력한 세전 월급 (월)';
+  else $('rGrossSub').textContent='시급 '+comma(r.allow.hourly)+'원 · 월 '+r.monthlyHours+'시간(주휴 포함)';
+  $('rNet').textContent=won(r.net);
+  $('rNetSub').textContent=(monthly&&r.mode==='reverse')?'목표 이상 · 공제 '+won(r.empDed):('세전 − 공제 '+won(r.empDed));
+  $('rEmpDed').textContent=won(r.empDed);
+  $('rEmpDedSub').textContent='4대보험 '+won(r.empIns)+' + 세금 '+won(r.tax+r.local);
+  $('rErIns').textContent=won(r.erIns);
+  $('rErInsSub').textContent='세전의 '+(r.gross>0?(r.erIns/r.gross*100).toFixed(1):'0.0')+'% · 사업주 부담';
+  $('rSev').textContent=won(r.sev);
+  $('rSevSub').textContent='1일 임금(통상·평균 중 큰 값) × 30 ÷ 12 · 통상임금 하한 반영';
+  $('rTotal').textContent=won(r.total);
+  $('rTotalSub').textContent='세전 + 사업주 4대보험 + 월 퇴직충당금 · 연간 '+won(r.annual);
+  $('rRatio').innerHTML='실수령 <b>100만 원</b>을 드리려면 회사 부담은 약 <b>'+(r.net>0?(r.total/r.net).toFixed(2):'0.00')+'배</b>('+(r.net>0?won(Math.round(r.total/r.net*1000000)):'0원')+') — 세전 월급의 '+(r.gross>0?(r.total/r.gross*100).toFixed(1):'0.0')+'%가 회사 총부담입니다.';
+
+  if(monthly&&r.mode==='reverse'&&r.round){
+    $('rRound').hidden=false;
+    $('rRound').innerHTML='협상용 제안: <b>만원 단위 올림 '+won(r.round.grossUp)+'</b> → 예상 실수령 <b>'+won(r.round.netUp)+'</b> (+'+won(r.round.netUp-r.round.target)+'). 1원 단위 역산 최소값은 '+won(r.gross)+'입니다.';
+  } else { $('rRound').hidden=true; }
+
+  var warns=[];
+  if(!r.minOk){
+    if(r.type==='hourly'){
+      warns.push('시급 '+won(r.allow.hourly)+'이 2026년 최저임금 '+won(st.minWage)+'보다 <b>'+won(r.shortHourly)+' 부족</b>합니다. 주 '+r.weeklyClamped+'시간 기준 최저임금 월급은 '+won(r.minMonthlyRequired)+'입니다.');
+    } else {
+      warns.push('환산시급 '+comma(Math.round(r.convHourly))+'원'+(r.mode==='reverse'?'(월 '+(r.effHours||0)+'시간 기준)':'')+'이 2026년 최저임금 '+won(st.minWage)+'보다 <b>'+won(r.shortHourly)+' 부족</b>합니다. 최소 월급은 '+won(r.minMonthlyRequired)+'('+won(r.shortMonthly)+' 부족).');
+    }
+  }
+  if(r.over40) warns.push('주 소정근로시간이 40시간을 넘어 <b>40시간까지만</b> 반영했습니다.');
+  if(r.type==='hourly'&&!r.holidayEligible) warns.push('주 15시간 미만은 주휴수당이 없습니다(주휴 0시간 적용).');
+  $('warnBox').hidden=warns.length===0;
+  $('warnBox').innerHTML=warns.length?('⚠ 확인이 필요합니다<ul><li>'+warns.join('</li><li>')+'</li></ul>'):'';
+
+  var pay='';
+  if(r.type==='hourly'){
+    var a=r.allow;
+    pay+=trow('기본급 (주 소정 '+a.weeklyHoliday+'/'+r.monthlyHours+'시간 · 월 환산)','');
+    pay='';
+    pay+=trow('기본급 (월 소정 '+comma(a.hourly)+'원 × '+r.monthlyHours+'시간 중 주휴 제외)', won(a.monthlyBase));
+    pay+=trow('├ 주휴수당 ('+ (r.holidayEligible? '주 '+r.weeklyClamped+'시간 → '+pct(r.holHours)+'시간' : '주 15시간 미만 → 0시간') +')', won(a.monthlyHoliday),'sub');
+    if(a.otPay>0) pay+=trow('연장수당 '+a.otHours+'h × '+(a.biz5?'1.5':'1.0')+'배', won(a.otPay));
+    if(a.nightPay>0) pay+=trow('야간수당 '+a.nightHours+'h × 0.5배 추가', won(a.nightPay));
+    if(a.holPay>0) pay+=trow('휴일수당 (8h 이내 '+a.hol8+'h × '+(a.biz5?'1.5':'1.0')+' · 초과 '+a.holOver+'h × '+(a.biz5?'2.0':'1.0')+')', won(a.holPay));
+    pay+=trow('<b>지급 합계 (세전)</b>', '<b>'+won(r.gross)+'</b>');
+  } else {
+    pay+=trow('<b>월급 (세전)</b>', '<b>'+won(r.gross)+'</b>');
+    if(r.mode==='reverse') pay+=trow('목표 실수령액', won(c.netTarget),'sub');
+  }
+  pay+=trow('├ 과세 대상 (보수월액)', won(r.taxable),'sub');
+  pay+=trow('└ 비과세 (식대 '+won(num(c.meal))+' · 자가운전 '+won(num(c.car))+(num(c.otherNonTax)>0?' · 기타 '+won(num(c.otherNonTax)):'')+')', won(r.nonTax),'sub');
+  $('payBody').innerHTML=pay;
+
+  var ins=r.ins, ed='';
+  ed+=trow('국민연금 ('+pct(st.npEmp)+'% · 기준소득월액 '+won(ins.npBase)+')', won(ins.npE));
+  ed+=trow('건강보험 ('+pct(st.nhsEmp)+'%)', won(ins.nhsE));
+  ed+=trow('장기요양 (건강보험료의 '+pct(st.ltc)+'%)', won(ins.ltcE));
+  ed+=trow('고용보험 ('+pct(st.eiEmp)+'%)'+(c.age65?' — 만 65세 이상 면제':''), won(ins.eiE));
+  ed+=trow('소득세 (2026년 간이세액표 · 가족 '+Math.max(1,Math.round(c.dependents))+'명)', won(ins.tax));
+  ed+=trow('지방소득세 (소득세의 10%)', won(ins.local));
+  ed+='<tr class="total"><td>근로자 공제 합계</td><td class="num">'+won(r.empDed)+'</td></tr>';
+  ed+=trow('<b>예상 실수령액</b>', '<b>'+won(r.net)+'</b>');
+  $('empDedBody').innerHTML=ed;
+
+  var er='';
+  er+=trow('국민연금 ('+pct(st.npEr)+'%)', won(ins.npR));
+  er+=trow('건강보험 ('+pct(st.nhsEr)+'%)', won(ins.nhsR));
+  er+=trow('장기요양 (건강보험료의 '+pct(st.ltc)+'%)', won(ins.ltcR));
+  er+=trow('고용보험 (실업급여 '+pct(st.eiEr)+'% + 고용안정·직능 '+pct(st.eiStab)+'% = '+pct((Number(st.eiEr)||0)+(Number(st.eiStab)||0))+'%)', won(ins.eiR));
+  er+=trow('산재보험 ('+pct(st.sanjae)+'% · 업종별)', won(ins.sanjae));
+  er+=trow('임금채권보장 부담금 ('+pct(st.wci)+'%)', won(ins.wci));
+  er+='<tr class="total"><td>사업주 4대보험 합계</td><td class="num">'+won(r.erIns)+'</td></tr>';
+  er+=trow('월 퇴직금 충당금 (1일 임금 × 30 ÷ 12)', won(r.sev));
+  er+='<tr class="total"><td>회사 월 총 인건비</td><td class="num">'+won(r.total)+'</td></tr>';
+  er+=trow('참고: 회사 연간 총 인건비 (×12)', won(r.annual),'sub');
+  $('erBody').innerHTML=er;
+}
+
+/* ---------------- 화면: 연차·퇴직금·일할계산 ---------------- */
+function renderExtra(){
+  var c=S.case, r=LAST||computeCase(c,S.settings);
+  $('leaveWageRow').hidden=!!c.leaveUseGross;
+  $('sevManual').hidden=!!c.sevUseGross;
+  var leaveWage=c.leaveUseGross?(r.type==='hourly'?r.allow.hourly:r.gross):num(c.leaveWage);
+  var leave=calcLeave({hire:c.hire,asOf:c.leaveAsOf,type:r.type,wage:leaveWage,weekly:c.weekly,daily:r.dailyHours||8,used:num(c.leaveUsed)});
+  if(!leave.ok){
+    $('leaveResult').innerHTML='<div class="msg">'+esc(leave.msg)+'</div>';
+  } else {
+    $('leaveResult').innerHTML='<dl><dt>기준일</dt><dd>'+esc(leave.asOf)+'</dd><dt>발생 연차</dt><dd>'+leave.granted+'일 '+(leave.under1y?'(1년 미만)':'(근속 '+leave.years+'년)')+'</dd><dt>사용</dt><dd>'+pct(leave.used)+'일</dd><dt>미사용</dt><dd>'+pct(leave.unused)+'일</dd><dt>1일 통상임금</dt><dd>'+won(leave.daily)+'</dd></dl>'
+      +'<div class="big"><span>연차수당</span><span>'+won(leave.pay)+'</span></div>'
+      +'<div class="msg">다음 발생일 '+esc(leave.nextDate||'—')+' ('+leave.nextDays+'일)</div>';
+  }
+  var sev=calcSeverance({hire:c.hire,quit:c.quitDate,last3:c.sevUseGross?r.gross*3:num(c.sevLast3),bonus:num(c.sevBonus),leavePay:num(c.sevLeavePay),ordinary:c.sevUseGross?r.gross:num(c.sevOrdinary),weekly:c.weekly,daily:r.dailyHours||8});
+  if(!sev.ok){
+    $('sevResult').innerHTML='<div class="msg">'+esc(sev.msg)+'</div>';
+  } else if(!sev.eligible){
+    $('sevResult').innerHTML='<dl><dt>재직일수</dt><dd>'+sev.serviceDays+'일</dd></dl><div class="msg">'+esc(sev.msg)+'</div>';
+  } else {
+    $('sevResult').innerHTML='<dl><dt>재직일수</dt><dd>'+sev.serviceDays+'일</dd><dt>최근 3개월 임금총액</dt><dd>'+won(sev.total3)+'</dd><dt>1일 평균임금</dt><dd>'+won(Math.round(sev.daily))+'</dd><dt>통상임금 하한(1일)</dt><dd>'+won(sev.ordinary)+'</dd></dl>'
+      +'<div class="big"><span>예상 퇴직금</span><span>'+won(sev.amount)+'</span></div>'
+      +'<div class="msg">퇴직소득세(지방세 포함) '+won(sev.tax.total)+' → 세후 '+won(sev.amount-sev.tax.total)+' · 월 충당 약 '+won(Math.round(sev.amount*365/sev.serviceDays/12))+'</div>';
+  }
+  var pr=calcProrate(r.gross,c.prorateMonth,c.prorateStart,c.prorateEnd);
+  if(!pr.ok){
+    $('prorateResult').innerHTML='<div class="msg">'+esc(pr.msg)+'</div>';
+  } else {
+    $('prorateResult').innerHTML='<dl><dt>월 급여 (세전)</dt><dd>'+won(r.gross)+'</dd><dt>해당 월 일수</dt><dd>'+pr.daysInMonth+'일</dd><dt>재직일수</dt><dd>'+pr.days+'일</dd></dl>'
+      +'<div class="big"><span>일할계산액</span><span>'+won(pr.amount)+'</span></div>'
+      +'<div class="msg">월급 × 재직일수 ÷ 월 일수 ('+pr.days+'/'+pr.daysInMonth+') · 월급 ÷ 30 × 일수 참고 '+won(pr.amount30)+'</div>';
+  }
+}
+
+/* ---------------- 화면: 직원 비교 ---------------- */
+function sumOf(r){
+  return {type:r.type,gross:r.gross,empIns:r.empIns,empDed:r.empDed,tax:r.tax,local:r.local,net:r.net,erIns:r.erIns,sev:r.sev,total:r.total,annual:r.annual,convHourly:r.convHourly,minOk:r.minOk,ins:r.ins};
+}
+function fieldsOf(c){
+  return {type:c.type,mode:c.mode,netTarget:c.netTarget,grossInput:c.grossInput,meal:c.meal,car:c.car,otherNonTax:c.otherNonTax,dependents:c.dependents,age65:c.age65,biz5:c.biz5,weekly:c.weekly,fixedOT:c.fixedOT,hourly:c.hourly,otHours:c.otHours,nightHours:c.nightHours,hol8:c.hol8,holOver:c.holOver,hire:c.hire,wciOn:c.wciOn!==false};
+}
+function makeEmp(id,name,fields,st){
+  var c=normalizeCase(fields); var r=computeCase(c,st||S.settings);
+  return {id:id,name:name||'직원',fields:fieldsOf(c),sum:sumOf(r)};
+}
+function saveCurrentEmp(){
+  var c=S.case;
+  if(S.employees.length>=LIM){ toast(MSG.emp||'저장할 수 있는 직원 수를 넘었습니다.'); return false; }
+  var name=(c.name||'').trim()||('직원'+(S.employees.length+1));
+  var e=makeEmp('e'+Date.now()+Math.floor(Math.random()*1000),name,c,S.settings);
+  e.fields.name=name;
+  S.employees.push(e); saveAll(); renderCompare();
+  toast('저장했습니다: '+name+' — 회사 월 총 인건비 '+won(e.sum.total));
+  return true;
+}
+function applyEmp(id){
+  var e=null; for(var i=0;i<S.employees.length;i++){ if(S.employees[i].id===id){ e=S.employees[i]; break; } }
+  if(!e) return;
+  var f=clone(e.fields); f.name=e.name||''; f.company=S.case.company; f.hire=f.hire||S.case.hire;
+  var d=defaultCase(); Object.keys(f).forEach(function(k){ if(f[k]!==undefined&&f[k]!==null) d[k]=f[k]; });
+  // keep extra-card dates / print prefs from current case
+  d.leaveAsOf=S.case.leaveAsOf; d.quitDate=S.case.quitDate; d.prorateMonth=S.case.prorateMonth; d.prorateStart=S.case.prorateStart; d.prorateEnd=S.case.prorateEnd; d.printFor=S.case.printFor;
+  d.leaveUsed=S.case.leaveUsed; d.sevBonus=S.case.sevBonus; d.sevLeavePay=S.case.sevLeavePay;
+  S.case=normalizeCase(d);
+  stateToInputs(); saveAll(); renderAll();
+  toast('불러왔습니다: '+(e.name||'직원'));
+  try{ window.scrollTo({top:0,behavior:'smooth'}); }catch(err){ window.scrollTo(0,0); }
+}
+function deleteEmp(id){
+  var before=S.employees.length;
+  S.employees=S.employees.filter(function(e){ return e.id!==id; });
+  if(S.employees.length!==before){ saveAll(); renderCompare(); toast('삭제했습니다.'); }
+}
+function renderCompare(){
+  var body=$('empBody'); if(!body) return;
+  if(!S.employees.length){
+    body.innerHTML='<tr><td colspan="10" class="hint">아직 저장한 직원이 없습니다. 위 ② 계산 결과에서 <b>이 직원으로 저장</b>을 누르세요.</td></tr>';
+    $('empSummary').textContent='저장 0명 · 회사 월 총 인건비 0원';
+    return;
+  }
+  var T={gross:0,empDed:0,net:0,erIns:0,sev:0,total:0,annual:0}, rows='';
+  S.employees.forEach(function(e){
+    var s=e.sum;
+    T.gross+=s.gross; T.empDed+=s.empDed; T.net+=s.net; T.erIns+=s.erIns; T.sev+=s.sev; T.total+=s.total; T.annual+=s.annual;
+    rows+='<tr><td><b>'+esc(e.name)+'</b></td><td>'+(s.type==='hourly'?'시급제':'월급제')+'</td>'
+      +'<td class="num">'+won(s.gross)+'</td><td class="num">'+won(s.empDed)+'</td><td class="num">'+won(s.net)+'</td>'
+      +'<td class="num">'+won(s.erIns)+'</td><td class="num">'+won(s.sev)+'</td><td class="num"><b>'+won(s.total)+'</b></td>'
+      +'<td>'+(s.minOk?'<span class="ok">충족</span>':'<span class="bad">미달</span>')+'</td>'
+      +'<td class="idle"><button type="button" class="sm" data-act="load" data-id="'+esc(e.id)+'">불러오기</button> <button type="button" class="sm" data-act="del" data-id="'+esc(e.id)+'">삭제</button></td></tr>';
+  });
+  rows+='<tr class="total"><td>합계 ('+S.employees.length+'명)</td><td></td><td class="num">'+won(T.gross)+'</td><td class="num">'+won(T.empDed)+'</td><td class="num">'+won(T.net)+'</td><td class="num">'+won(T.erIns)+'</td><td class="num">'+won(T.sev)+'</td><td class="num">'+won(T.total)+'</td><td colspan="2"></td></tr>';
+  body.innerHTML=rows;
+  $('empSummary').innerHTML='저장 <b>'+S.employees.length+'명</b> · 세전 월급 합계 '+won(T.gross)+' · <b>회사 월 총 인건비 '+won(T.total)+'</b> · 연간 '+won(T.annual);
+}
+
+/* ---------------- CSV · JSON ---------------- */
+function csvSafe(s){
+  s=String(s==null?'':s);
+  if(/^[=+\-@\t\r]/.test(s)) s="'"+s;
+  if(/[",\n\r]/.test(s)) s='"'+s.replace(/"/g,'""')+'"';
+  return s;
+}
+function buildCsv(){
+  var head=['직원명','급여형태','세전월급','근로자_국민연금','근로자_건강보험','근로자_장기요양','근로자_고용보험','소득세','지방소득세','근로자공제합계','실수령액','사업주_국민연금','사업주_건강보험','사업주_장기요양','사업주_고용보험','산재보험','임금채권보장','사업주4대보험합계','월_퇴직충당금','회사_월_총인건비','회사_연간_총인건비','최저임금','환산시급'];
+  var lines=[head.join(',')];
+  var T={gross:0,empDed:0,net:0,erIns:0,sev:0,total:0,annual:0};
+  S.employees.forEach(function(e){
+    var s=e.sum, ins=s.ins||{};
+    T.gross+=s.gross; T.empDed+=s.empDed; T.net+=s.net; T.erIns+=s.erIns; T.sev+=s.sev; T.total+=s.total; T.annual+=s.annual;
+    var r=[csvSafe(e.name), s.type==='hourly'?'시급제':'월급제', s.gross,(ins.npE||0),(ins.nhsE||0),(ins.ltcE||0),(ins.eiE||0),(ins.tax||0),(ins.local||0),s.empDed,s.net,(ins.npR||0),(ins.nhsR||0),(ins.ltcR||0),(ins.eiR||0),(ins.sanjae||0),(ins.wci||0),s.erIns,s.sev,s.total,s.annual,s.minOk?'충족':'미달',Math.round(s.convHourly)];
+    lines.push(r.join(','));
+  });
+  lines.push(['합계','',T.gross,'','','','','','',T.empDed,T.net,'','','','','','',T.erIns,T.sev,T.total,T.annual,'',''].join(','));
+  return '\ufeff'+lines.join('\r\n')+'\r\n';
+}
+function download(name,text,mime){
+  var blob=new Blob([text],{type:mime||'text/plain;charset=utf-8'});
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement('a'); a.href=url; a.download=name; document.body.appendChild(a); a.click();
+  setTimeout(function(){ URL.revokeObjectURL(url); if(a.parentNode) a.parentNode.removeChild(a); }, 900);
+}
+function exportCsv(){
+  if(!S.employees.length){ toast('저장된 직원이 없습니다. 먼저 직원을 저장해 주세요.'); return; }
+  download('WageReverseKit_인건비_'+todayStr().replace(/-/g,'')+'.csv',buildCsv(),'text/csv;charset=utf-8');
+  toast('CSV를 저장했습니다 ('+S.employees.length+'명).');
+}
+function backupObj(){ return {app:'wagereverse-kit',version:1,exportedAt:new Date().toISOString(),settings:S.settings,case:S.case,employees:S.employees}; }
+function exportJson(){
+  download('인건비역산킷_백업_'+todayStr().replace(/-/g,'')+'.json',JSON.stringify(backupObj(),null,2),'application/json;charset=utf-8');
+  toast('JSON 백업을 저장했습니다.');
+}
+function normalizeSum(s){
+  var o={type:s&&s.type==='hourly'?'hourly':'monthly'};
+  ['gross','empIns','empDed','tax','local','net','erIns','sev','total','annual','convHourly'].forEach(function(k){ var n=Number(s&&s[k]); o[k]=isFinite(n)?n:0; });
+  o.minOk=!!(s&&s.minOk);
+  var i=(s&&s.ins)||{}; o.ins={};
+  ['npBase','npE','npR','nhsE','nhsR','ltcE','ltcR','eiE','eiR','sanjae','wci','tax','local','empIns','empDed','net','erIns','nonTax','taxable'].forEach(function(k){ var n=Number(i[k]); o.ins[k]=isFinite(n)?n:0; });
+  return o;
+}
+function importJsonText(text){
+  var o; try{ o=JSON.parse(text); }catch(e){ toast('JSON 파일을 읽을 수 없습니다.'); return false; }
+  if(!o||o.app!=='wagereverse-kit'||!Array.isArray(o.employees)){ toast('인건비역산킷 백업 파일이 아닙니다.'); return false; }
+  S.settings=mergeSettings(o.settings);
+  S.case=normalizeCase(o.case||{});
+  S.employees=o.employees.filter(function(e){ return e&&e.fields&&e.sum; }).map(function(e){ return {id:String(e.id||('e'+Math.random().toString(36).slice(2))),name:String(e.name||'직원'),fields:e.fields,sum:normalizeSum(e.sum)}; });
+  if(DEMO&&S.employees.length>LIM) S.employees=S.employees.slice(0,LIM);
+  initDateDefaults(); stateToInputs(); saveAll(); renderAll();
+  toast('JSON 백업을 불러왔습니다 ('+S.employees.length+'명).');
+  return true;
+}
+
+/* ---------------- 인쇄 (A4) ---------------- */
+function renderPrint(){
+  var c=S.case, st=S.settings, r=LAST||computeCase(c,st), ins=r.ins;
+  var today0=todayStr();
+  if(c.printFor==='summary'){ renderPrintSummary(st,today0); return; }
+  var owner=c.printFor!=='employee';
+  var name=(c.name||'').trim()||'직원';
+  var company=(c.company||'').trim()||'○○○ (사업장명)';
+  var today=todayStr(), period=today.slice(0,7);
+  function tr(l,v,cls){ return '<tr'+(cls?' class="'+cls+'"':'')+'><td>'+l+'</td><td class="num">'+v+'</td></tr>'; }
+  var h='';
+  h+='<div class="ph"><div><div class="ph-title">'+(owner?'인건비 산출 내역서':'급여 산출 내역서')+'</div><div class="ph-sub">'+(owner?'사장님용 · 회사 총부담 포함':'직원용 · 실수령액 중심')+'</div></div>'
+    +'<div class="ph-r"><div class="ph-co">'+esc(company)+'</div><div>작성일 '+esc(today)+'</div></div></div>';
+  h+='<table class="pinfo"><tr><th>성명</th><td>'+esc(name)+'</td><th>입사일</th><td>'+esc(c.hire||'—')+'</td></tr>'
+    +'<tr><th>급여형태</th><td>'+(r.type==='hourly'?'시급제':'월급제')+'</td><th>귀속</th><td>'+esc(period)+' (월)</td></tr></table>';
+
+  h+='<div class="ptitle">1. 지급 내역 (세전)</div><table>';
+  if(r.type==='hourly'){
+    var a=r.allow;
+    h+=tr('기본급 (주 소정 '+r.weeklyClamped+'시간 · 월 '+r.monthlyHours+'시간 기준, 주휴 제외)', won(a.monthlyBase));
+    h+=tr('주휴수당 ('+(r.holidayEligible?pct(r.holHours)+'시간':'주 15시간 미만 0시간')+')', won(a.monthlyHoliday));
+    if(a.otPay>0) h+=tr('연장수당 ('+a.otHours+'시간 × '+(a.biz5?'1.5':'1.0')+'배)', won(a.otPay));
+    if(a.nightPay>0) h+=tr('야간수당 ('+a.nightHours+'시간 × 0.5배 추가)', won(a.nightPay));
+    if(a.holPay>0) h+=tr('휴일수당 (8시간 이내 '+a.hol8+'시간 · 초과 '+a.holOver+'시간)', won(a.holPay));
+  } else {
+    h+=tr('월급 (세전)', won(r.gross));
+  }
+  h+=tr('지급 합계 (세전)', won(r.gross), 'total');
+  h+=tr('과세 대상 (보수월액)', won(r.taxable));
+  h+=tr('비과세 (식대 '+won(num(c.meal))+' · 자가운전 '+won(num(c.car))+(num(c.otherNonTax)>0?' · 기타 '+won(num(c.otherNonTax)):'')+')', won(r.nonTax));
+  h+='</table>';
+
+  h+='<div class="ptitle">2. 근로자 공제 내역</div><table>';
+  h+=tr('국민연금 ('+pct(st.npEmp)+'%)', won(ins.npE));
+  h+=tr('건강보험 ('+pct(st.nhsEmp)+'%)', won(ins.nhsE));
+  h+=tr('장기요양 ('+pct(st.ltc)+'%)', won(ins.ltcE));
+  h+=tr('고용보험 ('+pct(st.eiEmp)+'%)'+(c.age65?' — 만 65세 이상 면제':''), won(ins.eiE));
+  h+=tr('소득세 (간이세액 · 가족 '+Math.max(1,Math.round(c.dependents))+'명)', won(ins.tax));
+  h+=tr('지방소득세 (10%)', won(ins.local));
+  h+=tr('근로자 공제 합계', won(r.empDed), 'total');
+  h+='</table>';
+
+  h+='<div class="ptitle">3. 실수령액</div><table>'
+    +tr('세전 월급', won(r.gross))
+    +tr('근로자 공제 합계', '− '+won(r.empDed))
+    +tr('실수령액', won(r.net), 'major')+'</table>';
+
+  if(owner){
+    h+='<div class="ptitle">4. 사업주 부담 내역 (회사가 추가로 내는 돈)</div><table>';
+    h+=tr('국민연금 ('+pct(st.npEr)+'%)', won(ins.npR));
+    h+=tr('건강보험 ('+pct(st.nhsEr)+'%)', won(ins.nhsR));
+    h+=tr('장기요양 ('+pct(st.ltc)+'%)', won(ins.ltcR));
+    h+=tr('고용보험 (실업 '+pct(st.eiEr)+'% + 고용안정 '+pct(st.eiStab)+'%)', won(ins.eiR));
+    h+=tr('산재보험 ('+pct(st.sanjae)+'% · 업종별)', won(ins.sanjae));
+    h+=tr('임금채권보장 ('+pct(st.wci)+'%)', won(ins.wci));
+    h+=tr('사업주 4대보험 합계', won(r.erIns), 'total');
+    h+=tr('월 퇴직금 충당금 (1일 임금 × 30 ÷ 12)', won(r.sev));
+    h+=tr('회사 월 총 인건비', won(r.total), 'major');
+    h+=tr('회사 연간 총 인건비 (×12)', won(r.annual));
+    h+='</table>';
+  }
+
+  h+='<div class="pnote">※ 2026년 요율(국민연금 9.5%·건강보험 7.19%·장기요양 13.14%·고용보험 1.8%·산재 업종별 '+pct(st.sanjae)+'%)과 2026년 근로소득 간이세액표(공제대상가족 '+Math.max(1,Math.round(c.dependents))+'명·100% 기준)에 따른 참고용 계산입니다. 실제 고지액·원천징수액은 80%·120% 선택, 상여 지급 월, 연말정산에 따라 달라질 수 있습니다.';
+  if(owner) h+=' 월 퇴직금 충당금은 1일 평균임금(통상임금 하한 반영) × 30 ÷ 12로 추정했습니다.';
+  if(!r.minOk) h+='<br><span class="pbad">⚠ 최저임금 미달: 환산시급 '+comma(Math.round(r.convHourly))+'원 (2026년 최저임금 '+won(st.minWage)+'원).</span>';
+  h+='</div>';
+  h+='<div class="psign"><span>작성자(사업주): ________________</span><span>확인(근로자): ________________</span></div>';
+  $('paperPrint').innerHTML=h;
+}
+
+function renderPrintSummary(st,today){
+  var company=(S.case.company||'').trim()||'○○○ (사업장명)';
+  var h='';
+  h+='<div class="ph"><div><div class="ph-title">직원별 월 인건비 총괄표</div><div class="ph-sub">사장님용 · 저장한 직원 전체 · 월 기준</div></div>'
+    +'<div class="ph-r"><div class="ph-co">'+esc(company)+'</div><div>작성일 '+esc(today)+'</div></div></div>';
+  if(!S.employees.length){
+    h+='<div class="pnote">저장한 직원이 없습니다. 먼저 ② 계산 결과에서 ‘이 직원으로 저장’을 눌러 주세요.</div>';
+    $('paperPrint').innerHTML=h; return;
+  }
+  var T={gross:0,empDed:0,net:0,erIns:0,sev:0,total:0,annual:0};
+  h+='<table><thead><tr><th>직원</th><th>형태</th><th class="num">세전 월급</th><th class="num">근로자 공제</th><th class="num">실수령액</th><th class="num">사업주 4대보험</th><th class="num">월 퇴직충당</th><th class="num">회사 월 총인건비</th><th>최저임금</th></tr></thead><tbody>';
+  S.employees.forEach(function(e){
+    var s=e.sum;
+    T.gross+=s.gross; T.empDed+=s.empDed; T.net+=s.net; T.erIns+=s.erIns; T.sev+=s.sev; T.total+=s.total; T.annual+=s.annual;
+    h+='<tr><td><b>'+esc(e.name)+'</b></td><td>'+(s.type==='hourly'?'시급제':'월급제')+'</td><td class="num">'+won(s.gross)+'</td><td class="num">'+won(s.empDed)+'</td><td class="num">'+won(s.net)+'</td><td class="num">'+won(s.erIns)+'</td><td class="num">'+won(s.sev)+'</td><td class="num">'+won(s.total)+'</td><td>'+(s.minOk?'충족':'미달')+'</td></tr>';
+  });
+  h+='<tr class="total"><td>합계 ('+S.employees.length+'명)</td><td></td><td class="num">'+won(T.gross)+'</td><td class="num">'+won(T.empDed)+'</td><td class="num">'+won(T.net)+'</td><td class="num">'+won(T.erIns)+'</td><td class="num">'+won(T.sev)+'</td><td class="num">'+won(T.total)+'</td><td></td></tr>';
+  h+='</tbody></table>';
+  h+='<table><tr class="major"><td>회사 월 총 인건비 합계</td><td class="num">'+won(T.total)+'</td></tr><tr><td>회사 연간 총 인건비 합계 (×12)</td><td class="num">'+won(T.annual)+'</td></tr></table>';
+  h+='<div class="pnote">※ 2026년 요율(국민연금 9.5%·건강보험 7.19%·장기요양 13.14%·고용보험 1.8%·산재 업종별 '+pct(st.sanjae)+'%)과 2026년 근로소득 간이세액표(100% 기준)에 따른 참고용 계산입니다. 직원별 상세 내역은 각 직원을 불러와 ‘사장님용’ 또는 ‘직원용’으로 인쇄하세요. 월 퇴직금 충당금은 1일 평균임금(통상임금 하한 반영) × 30 ÷ 12로 추정했습니다.</div>';
+  h+='<div class="psign"><span>작성자(사업주): ________________</span><span>확인: ________________</span></div>';
+  $('paperPrint').innerHTML=h;
+}
+
+/* ---------------- 전체 렌더 ---------------- */
+function renderAll(){ renderCalc(); renderExtra(); renderCompare(); renderPrint(); }
+
+/* ---------------- 예시 ---------------- */
+function loadSample(){
+  S.settings=clone(DEFAULTS);
+  var st=S.settings;
+  var base={meal:200000,car:0,otherNonTax:0,dependents:1,age65:false,biz5:true,weekly:40,fixedOT:0,hourly:10320,otHours:0,nightHours:0,hol8:0,holOver:0,wciOn:true};
+  function mk(o){ var f=Object.assign({},base,o); return f; }
+  var f1=mk({type:'monthly',mode:'reverse',netTarget:2500000,meal:200000,hire:'2024-03-01'});
+  var f2=mk({type:'hourly',mode:'hourly',hourly:10320,weekly:20,otHours:4,nightHours:2,hol8:8,meal:0,hire:'2026-01-05'});
+  S.employees=[ makeEmp('s1','김하늘',f1,st), makeEmp('s2','박지훈',f2,st) ];
+  var c=normalizeCase(Object.assign({},f1,{name:'김하늘',company:'한빛식당',leaveAsOf:todayStr(),quitDate:todayStr(),leaveUsed:5,leaveUseGross:true,sevUseGross:true,sevBonus:0,sevLeavePay:0,prorateMonth:thisMonthStr(),printFor:'owner'}));
+  var mm=/^(\d{4})-(\d{2})$/.exec(c.prorateMonth);
+  var dim=new Date(Date.UTC(+mm[1],+mm[2],0)).getUTCDate();
+  c.prorateStart=c.prorateMonth+'-01'; c.prorateEnd=c.prorateMonth+'-'+pad(dim);
+  S.case=c;
+  stateToInputs(); saveAll(); renderAll();
+  toast('예시를 불러왔습니다 — 김하늘(월급제 역산) · 박지훈(시급제 수당)');
+  try{ window.scrollTo({top:0,behavior:'smooth'}); }catch(err){ window.scrollTo(0,0); }
+}
+
+/* ---------------- 이벤트 ---------------- */
+function setType(t){
+  readInputs();
+  S.case.type=(t==='hourly')?'hourly':'monthly';
+  saveSoon(); renderCalc(); renderExtra(); renderPrint();
+}
+function setMode(m){
+  readInputs();
+  S.case.mode=(m==='forward')?'forward':'reverse';
+  saveSoon(); renderCalc(); renderExtra(); renderPrint();
+}
+function onInput(e){
+  var t=e&&e.target;
+  if(!t) return;
+  if(t.name==='printFor'){ S.case.printFor=(t.value==='employee'||t.value==='summary')?t.value:'owner'; saveSoon(); renderPrint(); return; }
+  if(t.id==='jsonFile') return;
+  readInputs(); saveSoon(); renderCalc(); renderExtra(); renderPrint();
+}
+var resetHideTimer=null;
+function showResetConfirm(){
+  var p=$('resetConfirm'); if(!p) return;
+  p.hidden=false; clearTimeout(resetHideTimer); resetHideTimer=setTimeout(function(){ p.hidden=true; }, 5000);
+}
+function doReset(){
+  try{ localStorage.removeItem(LS_SET); localStorage.removeItem(LS_CASE); localStorage.removeItem(LS_EMP); }catch(e){}
+  S.settings=clone(DEFAULTS); S.case=defaultCase(); S.employees=[];
+  initDateDefaults(); stateToInputs(); saveAll(); renderAll();
+  var p=$('resetConfirm'); if(p) p.hidden=true;
+  toast('모든 데이터를 지웠습니다.');
+}
+function bind(){
+  $('sampleBtn').addEventListener('click',loadSample);
+  $('typeMonthly').addEventListener('click',function(){ setType('monthly'); });
+  $('typeHourly').addEventListener('click',function(){ setType('hourly'); });
+  $('modeReverse').addEventListener('click',function(){ setMode('reverse'); });
+  $('modeForward').addEventListener('click',function(){ setMode('forward'); });
+  $('saveEmpBtn').addEventListener('click',saveCurrentEmp);
+  $('empBody').addEventListener('click',function(e){
+    var b=e.target.closest?e.target.closest('button[data-act]'):null; if(!b) return;
+    var id=b.getAttribute('data-id');
+    if(b.getAttribute('data-act')==='load') applyEmp(id);
+    else if(b.getAttribute('data-act')==='del') deleteEmp(id);
+  });
+  var csvBtn=$('csvBtn'); if(csvBtn) csvBtn.addEventListener('click',exportCsv);
+  var jsonBtn=$('jsonBtn'); if(jsonBtn) jsonBtn.addEventListener('click',exportJson);
+  var jsonFile=$('jsonFile');
+  if(jsonFile) jsonFile.addEventListener('change',function(){
+    var f=jsonFile.files&&jsonFile.files[0]; if(!f) return;
+    var fr=new FileReader();
+    fr.onload=function(){ importJsonText(String(fr.result||'')); jsonFile.value=''; };
+    fr.onerror=function(){ toast('파일을 읽을 수 없습니다.'); jsonFile.value=''; };
+    fr.readAsText(f,'utf-8');
+  });
+  $('resetBtn').addEventListener('click',showResetConfirm);
+  $('resetNo').addEventListener('click',function(){ $('resetConfirm').hidden=true; });
+  $('resetYes').addEventListener('click',doReset);
+  $('printBtn').addEventListener('click',function(){ window.print(); });
+  var pb2=$('printBtn2'); if(pb2) pb2.addEventListener('click',function(){ window.print(); });
+  $('setReset').addEventListener('click',function(){
+    S.settings=clone(DEFAULTS); stateToInputs(); saveAll(); renderCalc(); renderExtra(); renderPrint();
+    toast('2026년 기본 요율로 되돌렸습니다.');
+  });
+  var dr=$('demoReset');
+  if(dr) dr.addEventListener('click',function(){
+    try{ localStorage.removeItem(LS_SET); localStorage.removeItem(LS_CASE); localStorage.removeItem(LS_EMP); }catch(e){}
+    location.reload();
+  });
+  document.addEventListener('input',onInput);
+  document.addEventListener('change',onInput);
+  document.addEventListener('click',function(e){
+    var lb=e.target.closest?e.target.closest('[data-lock]'):null;
+    if(lb){ e.preventDefault(); toast(MSG[lb.getAttribute('data-lock')]||MSG.lock||''); }
+  });
+}
+
+function init(){
+  S.settings=mergeSettings(loadLS(LS_SET,{}));
+  S.case=normalizeCase(loadLS(LS_CASE,{}));
+  var emps=loadLS(LS_EMP,[]);
+  S.employees=Array.isArray(emps)?emps.filter(function(e){ return e&&e.fields&&e.sum; }).map(function(e){ return {id:String(e.id||('e'+Math.random().toString(36).slice(2))),name:String(e.name||'직원'),fields:e.fields,sum:normalizeSum(e.sum)}; }):[];
+  if(DEMO&&S.employees.length>LIM) S.employees=S.employees.slice(0,LIM);
+  initDateDefaults();
+  stateToInputs();
+  bind();
+  renderAll();
+}
+
+window.__WR__={
+  isDemo:function(){ return DEMO; },
+  computeWith:function(c,st){ return computeCase(normalizeCase(Object.assign(defaultCase(),c||{})),Object.assign(clone(DEFAULTS),st||{})); },
+  compute:function(c){ return computeCase(normalizeCase(Object.assign({},S.case,c||{})),S.settings); },
+  reverse:reverseGross,calcInsurance:calcInsurance,calcLeave:calcLeave,calcSeverance:calcSeverance,calcSeverTax:calcSeverTax,calcProrate:calcProrate,
+  state:function(){ return S; },last:function(){ return LAST; },csvText:buildCsv,
+  loadSample:loadSample,saveCurrentEmp:saveCurrentEmp
+};
+
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
+})();
+
+</script>
+<!--TB-FUNNEL-->
+<section class="tbf" id="tbFunnel" aria-label="정식판 구매 안내">
+<style>
+.tbf{max-width:1120px;margin:18px auto 0;padding:0 12px 8px;font-family:inherit;color:#0f1b2d;line-height:1.6;text-align:left}
+.tbf *{box-sizing:border-box}
+.tbf-card{border:1px solid #d9e3ee;border-radius:16px;background:#ffffff;padding:18px 16px;box-shadow:0 8px 22px rgba(15,27,45,.06)}
+.tbf-kicker{display:inline-block;font-size:12px;font-weight:800;color:#0e5b48;background:#e8f7f0;border:1px solid #bfe3d4;border-radius:999px;padding:4px 10px;margin:0 0 10px}
+.tbf h2{font-size:20px;line-height:1.3;margin:0 0 6px;letter-spacing:-.02em;color:#0f1b2d}
+.tbf-sub{font-size:13.5px;color:#475569;margin:0 0 12px}
+.tbf-trust{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:0;margin:0 0 14px}
+.tbf-trust li{font-size:12.5px;font-weight:700;color:#0f1b2d;background:#f3f7fb;border:1px solid #dbe5f0;border-radius:10px;padding:8px 10px;min-width:0;word-break:keep-all}
+.tbf-cmp{width:100%;border-collapse:collapse;margin:0 0 14px;font-size:12.5px;table-layout:fixed}
+.tbf-cmp th,.tbf-cmp td{border:1px solid #dbe5f0;padding:8px 8px;text-align:left;vertical-align:top;word-break:keep-all;overflow-wrap:anywhere}
+.tbf-cmp thead th{background:#f3f7fb;font-size:12px}
+.tbf-cmp th:first-child{width:24%}
+.tbf-cmp .win{background:#f1fbf6;font-weight:800;color:#0e5b48}
+.tbf-btns{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 8px}
+.tbf-btns a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 18px;border-radius:12px;font-size:14.5px;font-weight:900;text-decoration:none;text-align:center;line-height:1.35}
+.tbf-buy{flex:1 1 260px;background:#0e5b48;color:#ffffff !important}
+.tbf-alt{flex:1 1 160px;border:1px solid #c2d0dd;background:#ffffff;color:#0f1b2d !important}
+.tbf-note{font-size:11.5px;color:#64748b;margin:0}
+.tbf-faq{margin:14px 0 0;border-top:1px dashed #d9e3ee;padding-top:12px}
+.tbf-faq h3{font-size:15px;margin:0 0 6px;color:#0f1b2d}
+.tbf-faq details{border:1px solid #dbe5f0;border-radius:10px;padding:10px 12px;margin:6px 0;background:#fbfdff}
+.tbf-faq summary{font-size:13px;font-weight:800;cursor:pointer;color:#0f1b2d}
+.tbf-faq details p{font-size:12.5px;color:#475569;margin:6px 0 0}
+@media(max-width:600px){.tbf-trust{grid-template-columns:1fr}.tbf h2{font-size:18px}.tbf-cmp{font-size:11.5px}.tbf-cmp th,.tbf-cmp td{padding:6px 6px}}
+#tbSticky{position:fixed;left:0;right:0;bottom:0;z-index:9999;display:none;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid #d9e3ee;box-shadow:0 -6px 18px rgba(15,27,45,.12);font-family:inherit;text-align:left}
+#tbSticky.on{display:block}
+#tbSticky .in{max-width:1120px;margin:0 auto;display:flex;align-items:center;gap:8px}
+#tbSticky .tx{flex:1 1 auto;min-width:0;font-size:12px;line-height:1.35;color:#0f1b2d;font-weight:700;overflow:hidden;text-overflow:ellipsis}
+#tbSticky .tx b{display:block;font-size:13px;color:#0e5b48}
+#tbSticky a.go{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:10px;background:#0e5b48;color:#ffffff !important;font-size:13.5px;font-weight:900;text-decoration:none;white-space:nowrap}
+#tbSticky button.x{flex:0 0 auto;width:36px;height:44px;border:0;background:transparent;color:#64748b;font-size:18px;cursor:pointer}
+@media print{#tbSticky{display:none !important}}
+</style>
+<div class="tbf-card">
+  <span class="tbf-kicker">정식판 7,000원 · 1회 결제 · 평생 사용</span>
+  <h2>인건비역산킷 정식판 — 체험판에서 확인하셨다면, 이제 제한 없이 쓰세요.</h2>
+  <p class="tbf-sub">설치·회원가입 없이 파일 하나로 동작합니다. 체험판의 모든 제한이 풀리고, 결제 후 바로 내려받아 지금부터 계속 씁니다.</p>
+  <ul class="tbf-trust">
+    <li>✓ 결제 즉시 다운로드 (크티)</li>
+    <li>✓ 1회 결제 · 평생 사용</li>
+    <li>✓ 설치·회원가입 없음</li>
+    <li>✓ 입력 자료 서버 전송 0</li>
+  </ul>
+  <table class="tbf-cmp">
+    <thead><tr><th>비교</th><th>체험판 (무료)</th><th class="win">정식판 (7,000원)</th></tr></thead>
+    <tbody>
+      <tr><td>가격</td><td>0원</td><td class="win">7,000원 · 1회 결제</td></tr>
+      <tr><td>사용 기간</td><td>무제한</td><td class="win">평생 소장 (파일 1개)</td></tr>
+      <tr><td>기능 제한</td><td>일부 제한·체험판 표시</td><td class="win">모든 제한 해제</td></tr>
+      <tr><td>받는 방법</td><td>지금 이 페이지</td><td class="win">크티 결제 즉시 다운로드 · 코드마켓 평일 24시간 이내 전달</td></tr>
+      <tr><td>설치·회원가입</td><td>없음</td><td class="win">없음 (동일)</td></tr>
+    </tbody>
+  </table>
+  <div class="tbf-btns">
+    <a class="tbf-buy" href="https://ctee.kr/item/store/130804" target="_blank" rel="noopener">크티에서 구매 — 7,000원 (즉시 다운로드) →</a>
+    <a class="tbf-alt" href="https://code-market.kr/resources/인건비역산킷-세후-실수령액으로-세전-월급-사업주-4대보험-퇴직충당금-역산-계산기-aop6" target="_blank" rel="noopener">코드마켓에서 보기</a>
+  </div>
+  <p class="tbf-note">크티: 결제 즉시 다운로드 · 코드마켓: 결제 확인 후 평일 24시간 이내 판매자 전달 · 문의·환불은 판매처 규정 기준입니다.</p>
+  <div class="tbf-faq"><h3>구매 전 자주 묻는 질문</h3><details><summary>정식판은 어떻게 받나요?</summary><p>크티에서는 결제 즉시 다운로드로 받고, 코드마켓에서는 결제 확인 후 평일 24시간 이내에 판매자가 전달합니다. 받은 파일 하나를 브라우저에서 열면 바로 씁니다.</p></details><details><summary>설치나 회원가입이 필요한가요?</summary><p>아니요. 설치·회원가입·로그인 없이 브라우저에서 파일 하나만 열면 됩니다.</p></details><details><summary>어떤 기기에서 쓸 수 있나요?</summary><p>PC·태블릿·휴대폰의 최신 브라우저에서 동작합니다. 현장에서 휴대폰으로 열어 바로 쓸 수 있습니다.</p></details><details><summary>입력한 자료는 서버로 전송되나요?</summary><p>아니요. 모든 계산과 처리는 지금 쓰는 브라우저 안에서만 이루어지고 서버로 전송되지 않습니다.</p></details><details><summary>결제 후 환불·문의는 어떻게 하나요?</summary><p>결제·환불은 판매처(크티·코드마켓)의 규정에 따르며, 상품 문의는 판매처 메시지로 남겨 주세요.</p></details></div>
+</div>
+</section>
+<!--/TB-FUNNEL-->
+
+<!--TB-SIBLINGS-->
+<section class="tbsib" id="siblings" aria-label="함께 쓰는 무료 도구">
+  <h2>함께 쓰는 무료 도구</h2>
+  <p class="tbsib-lead">같이 쓰면 좋은 도구입니다. 모두 설치·회원가입 없이 브라우저에서만 동작하고, 입력 내용은 서버로 전송되지 않습니다.</p>
+  <div class="tbsib-grid">
+    <a class="tbsib-item" href="https://ellootools.com/quotekit-demo/" target="_blank" rel="noopener"><b>견적킷 QuoteKit</b><span>시공·인테리어 견적서 — 원가·마진·부가세·한글 금액과 A4 견적서 PDF</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/launchcheck/" target="_blank" rel="noopener"><b>LaunchCheck</b><span>출시 전 개인정보 처리방침·AI 고지 초안과 점검 결과</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/receiptkit/" target="_blank" rel="noopener"><b>영수증킷 ReceiptKit</b><span>영수증·카드내역을 경비 CSV로 — 계약서 위험 조항도 표시</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/fieldlog/" target="_blank" rel="noopener"><b>현장로그 FieldLog</b><span>현장 사진을 넣으면 사진+설명이 정리된 A4 작업일지 PDF</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/shiftcheck/" target="_blank" rel="noopener"><b>ShiftCheck</b><span>3교대 근무표의 중복·최소 휴식·주휴 위반을 브라우저에서 검사</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/yearend-kit/" target="_blank" rel="noopener"><b>연말정산 서류 취합</b><span>직원별 제출 현황과 독촉 문구 — 주민등록번호·금액 저장 없음</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/bidmargin/" target="_blank" rel="noopener"><b>낙찰계산킷 BidMargin Kit</b><span>경매 입찰 전 실질 총매입원가·취득세·최대 입찰가 계산</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/sellerpick/" target="_blank" rel="noopener"><b>셀러픽킷 SellerPick Kit</b><span>상품명 SEO·썸네일 규격·마진·손익분기 ROAS·상품 CSV 정리</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/datapick/" target="_blank" rel="noopener"><b>데이터픽킷 DataPick Kit</b><span>SEO 점검·표 추출·CSV 병합·PDF 병합과 텍스트 추출</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/orderkit/" target="_blank" rel="noopener"><b>발주변환킷 OrderKit</b><span>의뢰사 주문 표를 5대 택배사 CSV로 — 합포장·수식 방어</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/sessionkit/" target="_blank" rel="noopener"><b>회차킷 SessionKit</b><span>학원·필라테스 수강권 회차·출결·홀딩·미납 관리</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/subtitlekit/" target="_blank" rel="noopener"><b>자막픽킷 SubtitlePick Kit</b><span>SRT·VTT 자막 오류 진단·싱크·줄바꿈·용어 일괄 치환</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/adcheck/" target="_blank" rel="noopener"><b>협찬검수킷 AdCheckKit</b><span>공정위 표시 문구·위험 표현 87종·UTM/QR·해시태그 검수</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/rentkit/" target="_blank" rel="noopener"><b>임대정산킷 RentKit</b><span>호실 계약·관리비 안분·월세 수납·퇴실 정산 — 개인 임대인</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/laborcheck/" target="_blank" rel="noopener"><b>노무계약킷 LaborCheckKit</b><span>주휴·연차·퇴직금·4대보험 실수령·표준근로계약서 A4 인쇄</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/detailcut/" target="_blank" rel="noopener"><b>상세컷킷 DetailCutKit</b><span>상세페이지 긴 이미지 자동 분할·여백 트리밍·용량 최적화</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/clubsplit/" target="_blank" rel="noopener"><b>총무정산킷 ClubSplitKit</b><span>동호회·모임 회비·지출 더치페이·미납 독촉문·A4 정산표</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/lessonroll/" target="_blank" rel="noopener"><b>회차출결킷 LessonRollKit</b><span>공부방·PT·미용실 회차권 차감·보강·재등록 문자</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/freebill/" target="_blank" rel="noopener"><b>프리랜서정산킷 FreeBillKit</b><span>3.3% 원천징수·분할 입금·미수금 독촉·A4 견적서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/sitedoc/" target="_blank" rel="noopener"><b>현장공무킷 SiteDocKit</b><span>작업일보·일용직 노무비(15만 원 공제)·자재검수·A4 사진대지</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/menumargin/" target="_blank" rel="noopener"><b>메뉴마진킷 MenuMarginKit</b><span>카페·음식점 메뉴 원가·배달 수수료 반영 실마진과 목표 마진 역산</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/shiftroster/" target="_blank" rel="noopener"><b>교대근무킷 ShiftRosterKit</b><span>3교대 근무표·주휴·야간·연장수당·4대보험·A4 급여명세서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/receipt2csv/" target="_blank" rel="noopener"><b>Receipt2CSV (EN)</b><span>영수증 사진을 QuickBooks·Xero용 CSV로 바꾸는 글로벌 도구</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/importmargin/" target="_blank" rel="noopener"><b>직구마진킷 ImportMarginKit</b><span>해외구매대행 원가·관세·부가세·마켓 수수료·마진 계산</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/docform/" target="_blank" rel="noopener"><b>서식문서킷 DocFormKit</b><span>재직·경력·퇴직증명서·위임장·차용증·합의서 12종 A4 문서 즉시 인쇄</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/aptadmin/" target="_blank" rel="noopener"><b>단지관리킷 AptAdminKit</b><span>아파트 시설점검·하자보수·장기수선충당금·비교견적·A4 보고서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/revisit/" target="_blank" rel="noopener"><b>예약리콜킷 RevisitKit</b><span>미용실·네일 1인샵 시술 주기 리콜·정액권 잔액·카톡 문구 관리</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/localpdf/" target="_blank" rel="noopener"><b>로컬PDF킷 LocalPDFKit</b><span>PDF 합치기·나누기·회전·워터마크·이미지 PDF — 서버 업로드 0</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/cardnews/" target="_blank" rel="noopener"><b>카드뉴스킷 CardNewsKit</b><span>1080×1080·1080×1350 인스타·블로그 카드뉴스 제작과 PNG·ZIP 저장</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/biztrip/" target="_blank" rel="noopener"><b>출장경비킷 BizTripKit</b><span>출장 유류비·통행료·숙박·식대 정산과 A4 지출결의서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/giftledger/" target="_blank" rel="noopener"><b>경조사맞교환킷 GiftLedgerKit</b><span>축의금·부의금 장부, 사람별 주고받은 내역 검색과 내 행사 정산</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/propbrief/" target="_blank" rel="noopener"><b>부동산브리핑킷 PropBriefKit</b><span>매물 비교·취득세·중개보수·대출 한도·수익률 계산과 A4 매물 브리핑서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/seatplan/" target="_blank" rel="noopener"><b>행사좌석킷 SeatPlanKit</b><span>결혼식·세미나 하객 좌석 배치·정원 초과 경고·A4 좌석 배치도·안내 명단표 인쇄</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/blurkit/" target="_blank" rel="noopener"><b>사진가림킷 PhotoBlurKit</b><span>얼굴·번호판·주소·계좌번호 가림 + EXIF 위치정보 자동 삭제</span></a>
+  </div>
+  <style>
+.tbsib{max-width:1120px;margin:22px auto 0;padding:0 12px 40px;font-family:inherit;color:#14212b}
+.tbsib h2{font-size:15px;margin:0 0 6px;color:#14212b}
+.tbsib .tbsib-lead{font-size:12.5px;color:#67788a;line-height:1.6;margin:0 0 10px}
+.tbsib .tbsib-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tbsib a.tbsib-item{display:block;min-width:0;border:1px solid #dce4ec;border-radius:12px;background:#fff;padding:11px 13px;text-decoration:none;color:inherit}
+.tbsib a.tbsib-item:hover,.tbsib a.tbsib-item:focus-visible{border-color:#0f766e}
+.tbsib a.tbsib-item b{display:block;font-size:13.5px;line-height:1.35;color:#14212b}
+.tbsib a.tbsib-item span{display:block;font-size:12px;line-height:1.55;color:#67788a;margin-top:2px}
+@media(max-width:560px){.tbsib .tbsib-grid{grid-template-columns:1fr}}
+</style>
+</section>
+<!--/TB-SIBLINGS-->
+
+
+<div id="tbSticky" role="complementary" aria-label="정식판 구매">
+  <div class="in">
+    <div class="tx">인건비역산킷 정식판<b>7,000원 · 결제 즉시 다운로드</b></div>
+    <a class="go" href="https://ctee.kr/item/store/130804" target="_blank" rel="noopener">정식판 구매 →</a>
+    <button class="x" type="button" aria-label="닫기">×</button>
+  </div>
+</div>
+<script>
+(function(){
+  try{
+    var bar=document.getElementById('tbSticky'); if(!bar) return;
+    var closed=false;
+    var xb=bar.querySelector('.x'); if(xb) xb.addEventListener('click',function(){closed=true;bar.classList.remove('on');});
+    function vis(el){ if(!el) return false; var r=el.getBoundingClientRect(); return r.top < window.innerHeight && r.bottom > 0; }
+    function upd(){
+      if(closed){return;}
+      var y=window.scrollY||document.documentElement.scrollTop||0;
+      var show=(y>420) && !vis(document.getElementById('tbFunnel')) && !vis(document.getElementById('notify'));
+      if(show) bar.classList.add('on'); else bar.classList.remove('on');
+    }
+    window.addEventListener('scroll',upd,{passive:true});
+    window.addEventListener('resize',upd);
+    upd();
+  }catch(e){}
+})();
+</script>
+<!--/TB-STICKY-->
+
+<!--ELLOO-BRAND-FOOTER-->
+<style>@media print{#ellooBrandFooter{display:none!important}}</style>
+<div id="ellooBrandFooter" style="max-width:1120px;margin:18px auto 0;padding:14px 14px 20px;border-top:1px solid #e2e8f0;color:#64748b;font-family:system-ui,-apple-system,'Malgun Gothic','Apple SD Gothic Neo',sans-serif;font-size:12.5px;line-height:1.7;text-align:center">
+  <b style="color:#0f172a">엘루툴즈 (Elloo Tools)</b> · 공식 사이트 <a href="https://ellootools.com" style="color:#0e5b48;font-weight:700;text-decoration:underline">ellootools.com</a> · 문의 <a href="mailto:ellootools@gmail.com" style="color:#0e5b48;text-decoration:underline">ellootools@gmail.com</a>
+</div>
+<!--/ELLOO-BRAND-FOOTER-->
+</body>
+</html>

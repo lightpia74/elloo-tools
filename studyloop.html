@@ -1,0 +1,1949 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>회독오답킷 StudyLoopKit — 에빙하우스 복습(D+1·3·7·14·30)·교재 회독 진도·오답 원인 분석·A4 오답 시험지</title>
+<meta name="description" content="수능·공무원·자격증·고시 준비생을 위한 회독·오답노트 스케줄러. 교재별 회독 진도와 시험 D-day로 일일 권장량을 자동 산출하고, 오답·핵심 개념을 등록하면 에빙하우스 망각곡선(D+1·3·7·14·30) 복습일을 자동 예약하며, 맞힘/틀림에 따라 복습 단계를 승급·강등합니다. 오답 이유 태깅과 취약 단원 TOP 3 분석, 정답 숨김/포함을 고르는 A4 오답 복습 시험지 인쇄, CSV(UTF-8 BOM)·JSON 백업까지 단일 HTML에서 끝냅니다. 설치 0·서버 전송 0·외부 CDN 0.">
+<link rel="icon" type="image/webp" href="data:image/webp;base64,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">
+<style>
+:root{--ink:#10231f;--ink2:#2f4a44;--muted:#5f7a74;--line:#dbe7e3;--line2:#b9cfc8;--bg:#eef5f2;--card:#fff;--accent:#0f766e;--accent2:#115e59;--accent3:#14b8a6;--ok:#0f7b4f;--okbg:#e6f6ee;--warn:#8a5a05;--warnbg:#fdf1e1;--bad:#b42318;--badbg:#fdecea;--info:#1d4f91;--infobg:#e8f1fb;--shadow:0 1px 2px rgba(10,40,36,.05),0 10px 26px rgba(10,40,36,.08)}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-text-size-adjust:100%;overflow-wrap:anywhere}
+[hidden]{display:none !important}
+.wrap{max-width:1180px;margin:0 auto;padding:0 12px 60px}
+header.top{background:linear-gradient(135deg,#0b2624 0%,#0f5049 52%,#12857a 100%);color:#fff;padding:16px 12px}
+header.top .wrap{padding:0;max-width:1156px}
+.brandline{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.brandlogo{display:inline-flex;align-items:center;justify-content:center;border-radius:10px;background:#fff;padding:2px;line-height:0;flex:0 0 auto}
+.elloo{display:block;flex:0 0 auto;width:36px;height:36px;aspect-ratio:1/1;border-radius:8px;object-fit:contain}
+.brand{display:inline-block;font-size:13px;font-weight:900;color:#0f5049;background:#fff;border-radius:7px;padding:3px 9px;letter-spacing:.02em}
+.branden{font-size:11.5px;font-weight:800;color:#b6ede4;letter-spacing:.05em}
+.ver{font-size:10.5px;font-weight:800;color:#e6fbf6;background:rgba(255,255,255,.14);border-radius:999px;padding:2px 8px}
+.tag-demo{font-size:10.5px;font-weight:900;color:#7a4b00;background:#ffe6a8;border-radius:999px;padding:2px 9px}
+header.top h1{font-size:21px;margin:8px 0 5px;letter-spacing:-.02em;line-height:1.32}
+.lead{font-size:13px;color:#cdeee7;margin:0;line-height:1.68;max-width:1060px}
+.lead b{color:#fff}
+.toprow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:11px}
+.privacy{display:inline-block;font-size:12px;font-weight:800;color:#d4f7ea;background:rgba(255,255,255,.12);border-radius:999px;padding:4px 10px}
+.toprow button.ghost{background:rgba(255,255,255,.92);border-color:transparent;color:#0f5049}
+.why{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+.why div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:10px;padding:8px 10px;min-width:0}
+.why b{display:block;font-size:12.5px;color:#fff;font-weight:900}
+.why span{display:block;font-size:11px;color:#cdeee7;line-height:1.5;margin-top:2px}
+.demo-banner{margin-top:12px;border:1px solid #efd48a;background:#fff8e6;color:#7a5a12;border-radius:11px;padding:10px 13px;font-size:12.5px;line-height:1.65}
+.demo-banner b{color:#5c4306}
+.demo-banner button{margin-left:6px}
+.card{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0;box-shadow:var(--shadow)}
+h2{font-size:15px;margin:0 0 8px;letter-spacing:-.01em;line-height:1.4}
+h3{font-size:13px;margin:0 0 6px;color:var(--ink2)}
+.sub{font-size:12px;color:var(--muted);line-height:1.65;margin:0 0 8px}
+.sub b{color:var(--ink2)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}
+.row+.row{margin-top:8px}
+label{display:block;font-size:12px;font-weight:700;color:var(--ink2);margin-bottom:4px}
+.field{flex:1 1 140px;min-width:0}
+input[type=text],input[type=email],input[type=number],input[type=date],input[type=month],input[type=search],select,textarea{width:100%;font:inherit;font-size:14px;padding:9px 10px;border:1px solid var(--line2);border-radius:9px;background:#fff;color:var(--ink);min-width:0}
+textarea{resize:vertical;min-height:64px;line-height:1.55}
+input:focus-visible,button:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,.btnlike:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button{font:inherit;font-weight:800;border-radius:10px;border:1px solid var(--line2);background:#fff;color:var(--ink);padding:9px 13px;cursor:pointer;min-height:42px}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+button.primary:hover{background:var(--accent2)}
+button.ghost{background:#fff}
+button.danger{background:var(--bad);border-color:var(--bad);color:#fff}
+button.sm{min-height:32px;padding:4px 9px;font-size:12px;font-weight:800;border-radius:8px}
+button:active{transform:translateY(1px)}
+button:disabled{opacity:.5;cursor:not-allowed}
+.btnlike{display:inline-flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;border-radius:10px;border:1px solid var(--line2);background:#fff;color:var(--ink);padding:9px 13px;min-height:42px;cursor:pointer;position:relative}
+.hint{font-size:11.5px;color:var(--muted);line-height:1.6;margin:7px 0 0}
+.hint b{color:var(--ink2)}
+.okbox{margin-top:8px;border:1px solid #bfe3d0;background:var(--okbg);color:#0b5e3c;border-radius:10px;padding:8px 11px;font-size:12px;line-height:1.6;font-weight:700}
+.warn{margin-top:8px;border:1px solid #f1c2bc;background:var(--badbg);color:#8f1d14;border-radius:10px;padding:9px 12px;font-size:12.5px;line-height:1.65;font-weight:700}
+.warn ul{margin:4px 0 0;padding-left:18px;font-weight:600}
+.note{margin-top:8px;border:1px solid #f3d79a;background:var(--warnbg);color:#6d4a08;border-radius:10px;padding:8px 11px;font-size:12px;line-height:1.6}
+.note ul{margin:3px 0 0;padding-left:18px}
+.visually-hidden{position:absolute !important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;opacity:0}
+.tblwrap{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}
+table.tbl{width:100%;border-collapse:collapse;font-size:12px;min-width:0}
+table.tbl th,table.tbl td{border-bottom:1px solid var(--line);padding:6px 6px;text-align:left;vertical-align:middle}
+table.tbl th{font-size:11px;color:var(--muted);font-weight:800;white-space:nowrap;background:#f4faf8}
+table.tbl td.num,table.tbl th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+table.tbl td.mid{text-align:center}
+table.tbl td.acts{white-space:nowrap}
+table.tbl td.acts button{margin-right:4px}
+table.tbl td.qcell{min-width:160px;max-width:360px;line-height:1.5;font-weight:700;word-break:break-word}
+.emptyPv{font-size:12.5px;color:var(--muted);line-height:1.6;padding:10px 4px;margin:0}
+.confirm{margin-top:10px;border:1px solid #f1c2bc;background:var(--badbg);border-radius:11px;padding:10px 12px;font-size:12.5px;line-height:1.7}
+.confirm .row{margin-top:8px}
+details{border:1px solid var(--line);border-radius:11px;padding:8px 12px;background:#f8fbfa}
+summary{cursor:pointer;font-size:13px;font-weight:800;line-height:1.5}
+details[open] summary{margin-bottom:6px}
+details ul{margin:4px 0 0;padding-left:18px;font-size:12px;line-height:1.7;color:var(--ink2)}
+details ul code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px;background:#eef1ee;border-radius:4px;padding:0 4px}
+.disc{font-size:11.5px;color:#4f6a64;background:#f6faf9;border:1px solid var(--line);border-radius:9px;padding:8px 11px;line-height:1.65;margin:12px 0 0}
+.lockcard{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;border:1px dashed #c9d8d3;border-radius:11px;background:#f7fbfa;padding:9px 12px;margin-top:8px}
+.lk-t{flex:1 1 260px;min-width:0}
+.lk-t b{display:block;font-size:12.5px}
+.lk-d{display:block;font-size:11.5px;color:var(--muted);line-height:1.55;margin-top:2px}
+#toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:#10231f;color:#fff;font-size:12.5px;font-weight:700;padding:10px 16px;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;z-index:50;max-width:92vw;text-align:center;line-height:1.5}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ---- KPI ---- */
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:11px 13px;min-width:0;box-shadow:var(--shadow)}
+.kpi .kl{display:block;font-size:11.5px;font-weight:800;color:var(--muted);letter-spacing:.01em}
+.kpi .kv{display:block;font-size:22px;font-weight:900;letter-spacing:-.02em;margin-top:2px;line-height:1.2;word-break:keep-all}
+.kpi .ks{display:block;font-size:11.5px;font-weight:700;color:var(--ink2);margin-top:2px;line-height:1.45;word-break:keep-all}
+.kpi.hot{background:#0f5049;border-color:#0f5049;color:#fff}
+.kpi.hot .kl{color:#9fe3d8}
+.kpi.hot .ks{color:#d6f4ef}
+
+/* ---- 교재·회독 ---- */
+.bookitem{border:1px solid var(--line);border-radius:12px;padding:11px 13px;background:#fbfefd;margin-top:9px;min-width:0}
+.bk-top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start;flex-wrap:wrap}
+.bk-title{min-width:0;flex:1 1 220px}
+.bk-title b{font-size:14.5px;font-weight:900;letter-spacing:-.01em;word-break:break-word}
+.bk-meta{display:block;font-size:11.5px;color:var(--muted);font-weight:700;margin-top:2px;line-height:1.5}
+.bk-actions{display:flex;gap:5px;flex:0 0 auto}
+.bk-line{font-size:12px;font-weight:700;color:var(--ink2);line-height:1.6;margin-top:7px}
+.bk-line b{font-weight:900}
+.dday{display:inline-block;font-size:11px;font-weight:900;border-radius:999px;padding:1px 8px;background:#e3f4f0;color:#0f5049;border:1px solid #b5ded6;white-space:nowrap}
+.dday.soon{background:#fdecea;color:#8f1d14;border-color:#f1c2bc}
+.dday.past{background:#eceff0;color:#586a67;border-color:#cdd7d4}
+.dday.none{background:#f1f4f4;color:#6b7f7a;border-color:#d6dfdd}
+.bar{height:9px;border-radius:999px;background:#e3ecea;overflow:hidden;margin-top:6px}
+.bar>div{height:100%;background:linear-gradient(90deg,#12857a,#14b8a6);border-radius:999px;min-width:0}
+.bar.ok>div{background:linear-gradient(90deg,#128a5d,#22c58b)}
+.ahead{color:#0b6b45;font-weight:800}
+.behind{color:#a3361f;font-weight:800}
+.rounds{margin-top:8px;display:flex;flex-direction:column;gap:5px}
+.rrow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px;font-weight:700;color:var(--ink2)}
+.rlab{flex:0 0 44px;font-weight:900;color:#0f5049}
+.rin{width:86px !important;padding:5px 7px !important;font-size:13px !important;text-align:right;border-radius:7px !important;min-height:32px}
+.rsep{font-size:11.5px;color:var(--muted)}
+.rpct{flex:0 0 44px;font-size:11.5px;font-weight:800;color:var(--muted);text-align:right}
+.rrow.done .rpct{color:#0b6b45}
+.rrow .rmini{flex:1 1 90px;min-width:60px;height:7px}
+.rrow button.sm{padding:2px 8px;min-height:28px}
+
+/* ---- 오늘 복습 ---- */
+.rvitem{border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:11px;padding:10px 12px;background:#fff;margin-top:8px;min-width:0}
+.rvitem.late{border-left-color:#d97706}
+.rvitem.missed{border-left-color:var(--bad)}
+.rvhead{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px;font-weight:800;color:var(--ink2)}
+.rvno{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;border-radius:999px;background:#0f5049;color:#fff;font-size:12px;font-weight:900;padding:0 6px;flex:0 0 auto}
+.chip{display:inline-block;font-size:11px;font-weight:800;border-radius:999px;padding:1px 8px;border:1px solid var(--line2);background:#f2f7f6;color:var(--ink2);white-space:nowrap}
+.chip.r-concept{background:#e8f1fb;color:#1d4f91;border-color:#c4d7f0}
+.chip.r-calc{background:#fdf1e1;color:#8a5a05;border-color:#f1d6a8}
+.chip.r-trap{background:#f3e8ff;color:#6b21a8;border-color:#dcc4f3}
+.chip.r-time{background:#fdecea;color:#9f1f15;border-color:#f1c2bc}
+.chip.r-memory{background:#e6f6ee;color:#0b6b45;border-color:#bfe3d0}
+.chip.k-wrong{background:#fff1f0;color:#9f1f15;border-color:#f1c2bc}
+.chip.k-concept{background:#e6f6ee;color:#0b6b45;border-color:#bfe3d0}
+.chip.st-late{background:#fdecea;color:#9f1f15;border-color:#f1c2bc}
+.chip.st-today{background:#e3f4f0;color:#0f5049;border-color:#b5ded6}
+.chip.st-done{background:#eef1f1;color:#586a67;border-color:#cdd7d4}
+.rvq{font-size:14px;font-weight:700;line-height:1.6;margin-top:7px;white-space:pre-wrap;word-break:break-word}
+.rvans{margin-top:7px;background:#f8fbfa}
+.rvans .rva,.rvans .rve{font-size:12.5px;line-height:1.65;margin-top:3px;white-space:pre-wrap;word-break:break-word}
+.rvans b{display:inline-block;font-size:11px;font-weight:900;color:#0f5049;background:#e3f4f0;border-radius:5px;padding:1px 6px;margin-right:5px}
+.rvact{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:8px}
+.rvact .hint{margin:0}
+.uprow{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+.upday{font-size:11.5px;font-weight:800;border:1px solid var(--line2);border-radius:9px;padding:4px 8px;background:#fff;color:var(--ink2);line-height:1.4;text-align:center;min-width:64px}
+.upday b{display:block;font-size:14px;font-weight:900;color:#0f5049}
+.upday.zero{opacity:.55}
+.upday.today{border-color:var(--accent);background:#e3f4f0;color:#0f5049}
+
+/* ---- 대시보드 ---- */
+.dashgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:4px}
+.dashbox{border:1px solid var(--line);border-radius:12px;padding:11px 12px;background:#fbfefd;min-width:0}
+.dashbox h3{margin:0 0 6px;font-size:13px;font-weight:900;color:#0f5049}
+.weakitem{display:flex;gap:9px;align-items:flex-start;border:1px solid var(--line);border-radius:11px;padding:8px 10px;background:#fff;margin-top:6px;min-width:0}
+.weakrank{flex:0 0 26px;height:26px;border-radius:8px;background:#0f5049;color:#fff;font-weight:900;font-size:13px;display:flex;align-items:center;justify-content:center}
+.weakitem.top1 .weakrank{background:#b42318}
+.weakbody{min-width:0;flex:1 1 0}
+.weakbody b{font-size:13.5px;font-weight:900;line-height:1.4;word-break:break-word}
+.weakmeta{display:block;font-size:11.5px;color:var(--muted);font-weight:700;line-height:1.55;margin-top:1px}
+.weakscore{flex:0 0 auto;font-size:12px;font-weight:900;color:#9f1f15;background:#fdecea;border:1px solid #f1c2bc;border-radius:999px;padding:2px 8px;white-space:nowrap}
+.rrowbar{display:grid;grid-template-columns:104px 1fr 78px;gap:7px;align-items:center;font-size:12px;font-weight:800;color:var(--ink2);margin-top:6px}
+.rrowbar .rb{height:12px;border-radius:999px;background:#e6eeec;overflow:hidden}
+.rrowbar .rb>div{height:100%;border-radius:999px;background:#12857a}
+.rrowbar .rbnum{text-align:right;font-size:11.5px;font-weight:800;color:var(--muted);white-space:nowrap}
+.rrowbar.c-calc .rb>div{background:#d98a0b}
+.rrowbar.c-trap .rb>div{background:#8e44c9}
+.rrowbar.c-time .rb>div{background:#c2412f}
+.rrowbar.c-memory .rb>div{background:#14915f}
+.rrowbar.c-concept .rb>div{background:#2f6bb5}
+
+/* ---- 인쇄 미리보기 & A4 오답 복습 시험지 ---- */
+#printRoot{max-width:920px;margin:0 auto;padding:0 12px 60px}
+.previewHead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:6px 0 8px}
+.previewHead h2{margin:0}
+#printPreview{display:flex;flex-direction:column;gap:14px;align-items:center}
+.psheetWrap{width:100%;max-width:794px;margin:0 auto;overflow:hidden;position:relative}
+.psheet{width:210mm;height:297mm;background:#fff;transform-origin:top left;padding:12mm 13mm 10mm;display:flex;flex-direction:column;box-sizing:border-box;box-shadow:0 1px 2px rgba(10,36,32,.08),0 10px 26px rgba(10,36,32,.12);color:#111;position:relative;overflow:hidden}
+.psheet .phead{display:flex;justify-content:space-between;align-items:flex-end;gap:4mm;border-bottom:.5mm solid #10231f;padding-bottom:2mm;flex:0 0 auto}
+.psheet .ptitle{font-size:14.5pt;font-weight:900;letter-spacing:-.01em;line-height:1.25}
+.psheet .psub{font-size:7.8pt;font-weight:700;color:#3e5350;line-height:1.45;margin-top:.8mm}
+.psheet .phr{font-size:8pt;font-weight:700;color:#2c3e3b;text-align:right;line-height:1.7;white-space:nowrap}
+.psheet .phr b{font-size:9.5pt;color:#111}
+.psheet .phr .blank{display:inline-block;width:24mm;border-bottom:.3mm solid #111;height:3.2mm}
+.psheet .phr .blank.sm{width:14mm}
+.psheet .pblocks{flex:1 1 auto;min-height:0;padding-top:1mm}
+.psheet .pfoot{flex:0 0 auto;display:flex;justify-content:space-between;gap:4mm;border-top:.25mm solid #9fb1ad;padding-top:1.4mm;font-size:7pt;font-weight:700;color:#4c615d;line-height:1.4}
+.qblock{padding:1.2mm 0 2.6mm;border-bottom:.2mm dashed #a9bab6;position:relative}
+.qblock .qh{display:flex;align-items:center;gap:2mm;flex-wrap:wrap;font-size:7.6pt;font-weight:800;color:#2c3e3b;line-height:1.4}
+.qblock .qno{display:inline-flex;align-items:center;justify-content:center;min-width:6.4mm;height:5.6mm;border-radius:5mm;background:#10231f;color:#fff;font-size:8.4pt;font-weight:900;padding:0 1.6mm}
+.qblock .qmeta{font-weight:800;color:#3e5350}
+.qblock .qtag{font-weight:800;color:#8f1d14;background:#fdecea;border:.2mm solid #f1c2bc;border-radius:3mm;padding:0 1.8mm;font-size:7pt}
+.qblock .qtext{font-size:10.4pt;font-weight:700;line-height:1.62;color:#111;margin-top:1.6mm;white-space:pre-wrap;word-break:break-word}
+.qblock .qspace{height:24mm;margin-top:1.6mm;background:repeating-linear-gradient(to bottom,transparent 0,transparent 7.6mm,#b9c7c4 7.6mm,#b9c7c4 7.9mm);border-radius:.6mm}
+.qblock .qans,.qblock .qexp,.ablock .aans,.ablock .aexp{font-size:9pt;font-weight:600;line-height:1.58;color:#1a2a27;margin-top:1.4mm;white-space:pre-wrap;word-break:break-word}
+.qblock .qans b,.qblock .qexp b,.ablock .aans b,.ablock .aexp b{display:inline-block;font-size:7.4pt;font-weight:900;color:#0f5049;background:#e3f4f0;border-radius:1.2mm;padding:0 1.4mm;margin-right:1.4mm;vertical-align:1px}
+.qblock.inl .qexp{border-top:.2mm dotted #b9c7c4;padding-top:1.2mm}
+.ablock{display:flex;gap:2.2mm;align-items:flex-start;padding:1.2mm 0 2.4mm;border-bottom:.2mm dashed #a9bab6}
+.ablock .ano{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-width:6.4mm;height:5.6mm;border-radius:5mm;background:#0f5049;color:#fff;font-size:8.4pt;font-weight:900;padding:0 1.6mm}
+.ablock .abody{min-width:0;flex:1 1 0}
+.ablock .ameta{font-size:7.4pt;font-weight:800;color:#3e5350;line-height:1.4}
+.ablock .aans,.ablock .aexp{margin-top:.8mm}
+.pempty{font-size:10pt;font-weight:700;color:#586a67;text-align:center;padding:60mm 0;line-height:1.8}
+.pw-wm{position:absolute;left:0;right:0;text-align:center;font-size:22pt;font-weight:900;color:rgba(180,35,24,.22);transform:rotate(-24deg);pointer-events:none;white-space:nowrap;letter-spacing:.02em;line-height:1.1;z-index:2}
+.pw-wm.w1{top:30%}
+.pw-wm.w2{top:66%}
+.pwmeasure{position:absolute;left:-9999px;top:0;width:184mm;visibility:hidden;pointer-events:none}
+
+@media screen and (max-width:760px){
+  .why{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dashgrid{grid-template-columns:1fr}
+  .rrowbar{grid-template-columns:88px 1fr 70px}
+}
+@media screen and (max-width:480px){
+  header.top h1{font-size:18px}
+  .why{grid-template-columns:1fr}
+  .kpis{grid-template-columns:1fr 1fr}
+}
+@media print{
+  @page{size:A4;margin:0}
+  html,body{background:#fff}
+  body > *:not(#printRoot){display:none !important}
+  #printRoot{display:block !important;max-width:none;margin:0;padding:0}
+  #printRoot .no-print{display:none !important}
+  #printPreview{display:block}
+  .psheetWrap{width:auto;max-width:none;height:auto !important;overflow:visible;margin:0}
+  .psheet{transform:none !important;margin:0;box-shadow:none;border:0;border-radius:0;break-inside:avoid;page-break-inside:avoid}
+  .psheet + .psheet{break-before:page;page-break-before:always}
+}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="wrap">
+    <div class="brandline">
+      <span class="brandlogo" id="ellooBadge"><img class="elloo" id="ellooImg" src="data:image/webp;base64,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" width="36" height="36" alt="엘루 Elloo 로고"></span>
+      <span class="brand">회독오답킷</span>
+      <span class="branden">StudyLoopKit</span>
+      <span class="ver">v1.0 · 에빙하우스 D+1·3·7·14·30 · A4 오답 시험지</span>
+      <!--DEMO-ONLY--><span class="tag-demo">체험판</span><!--/DEMO-ONLY-->
+    </div>
+    <h1>회독 진도·에빙하우스 복습·오답 시험지 — 수험생의 반복 학습을 한 화면에서</h1>
+    <p class="lead">수능·공무원·자격증·고시 준비생을 위한 <b>회독 스케줄러 + 오답노트</b>입니다. 교재·과목을 등록하면 <b>회독률·시험 D-day·하루 권장량</b>을 자동으로 계산하고, 오답이나 핵심 개념을 넣으면 <b>에빙하우스 망각곡선(D+1·3·7·14·30)</b>에 맞춰 복습일을 예약합니다. <b>맞힘/틀림</b> 체크로 다음 복습 단계가 승급·강등되고, <b>오답 이유·취약 단원 TOP 3</b>를 분석해 <b>A4 오답 복습 시험지</b>로 바로 뽑습니다.</p>
+    <div class="toprow">
+      <span class="privacy">설치 0 · 서버 전송 0 · 이 브라우저에서만 생성·저장</span>
+      <button class="ghost sm" id="sampleBtn" type="button">예시로 채워 보기</button>
+    </div>
+    <div class="why">
+      <div><b>에빙하우스 복습 예약</b><span>D+1·3·7·14·30 자동 · 맞힘/틀림 승급·강등</span></div>
+      <div><b>회독 진도 · 일일 권장량</b><span>교재별 회독률 · 시험 D-day · 하루 몇 단원</span></div>
+      <div><b>취약 단원 TOP 3</b><span>과목·오답 이유별 정답률과 빈도 분석</span></div>
+      <div><b>A4 오답 복습 시험지</b><span>정답 숨김/포함 · 1쪽~다쪽 인쇄 · CSV·JSON</span></div>
+    </div>
+    <!--DEMO-ONLY-->
+    <div class="demo-banner" id="demoBanner"><b>체험판 안내</b> — 체험판은 교재·과목 2개, 오답·개념 카드 6건까지 저장할 수 있고, 인쇄물에 <b>체험판 워터마크가</b> 표시되며 CSV·JSON 저장이 잠깁니다. <b>정식판(크티 7,000원 · 1회 결제)</b>은 과목·카드 무제한·워터마크 0·CSV·JSON을 제공합니다. <button class="sm ghost" id="demoReset" type="button">처음부터 시작</button><a href="https://ctee.kr/item/store/130821" target="_blank" rel="noopener" style="display:inline-block;margin-left:8px;font-weight:800;text-decoration:underline;white-space:nowrap;color:#0e5b48">정식판 구매 — 7,000원 →</a></div>
+    <!--/DEMO-ONLY-->
+  </div>
+</header>
+
+<div class="kpis" id="kpiRow" aria-label="오늘의 요약">
+  <div class="kpi hot"><span class="kl">오늘 복습할 카드</span><span class="kv" id="kToday">0건</span><span class="ks" id="kTodaySub">오늘 예정 0 · 밀린 복습 0</span></div>
+  <div class="kpi"><span class="kl">등록 카드</span><span class="kv" id="kCards">0건</span><span class="ks" id="kCardsSub">오답 0 · 핵심 개념 0</span></div>
+  <div class="kpi"><span class="kl">취약 단원 1순위</span><span class="kv" id="kWeak">—</span><span class="ks" id="kWeakSub">카드를 등록하면 자동으로 계산됩니다</span></div>
+  <div class="kpi"><span class="kl">가장 가까운 시험</span><span class="kv" id="kExam">—</span><span class="ks" id="kExamSub">교재·과목에 시험일을 넣으세요</span></div>
+</div>
+
+<section class="card" id="bookFormCard">
+  <h2 id="bookFormTitle">① 교재·과목 등록 — 회독 진도와 시험 D-day</h2>
+  <p class="sub">회독할 <b>교재나 과목</b>을 등록하세요. 총량(단원·페이지·문항·강)과 <b>목표 회독 횟수</b>, <b>시험일</b>을 넣으면 전체 회독률과 <b>일일 권장량</b>(남은 양 ÷ 남은 날)을 자동으로 계산합니다. 같은 교재를 수정할 때는 목록에서 [수정]을 누르세요.</p>
+  <div class="row">
+    <div class="field" style="flex:1.6 1 220px">
+      <label for="bkName">교재·과목 이름 (필수)</label>
+      <input type="text" id="bkName" autocomplete="off" maxlength="60" placeholder="예: 수능 국어 기출 500제">
+    </div>
+    <div class="field" style="flex:0 1 110px">
+      <label for="bkUnit">진도 단위</label>
+      <select id="bkUnit">
+        <option value="단원">단원</option>
+        <option value="페이지">페이지</option>
+        <option value="문항">문항</option>
+        <option value="강">강</option>
+        <option value="주제">주제</option>
+      </select>
+    </div>
+    <div class="field" style="flex:0 1 120px">
+      <label for="bkTotal">총 단원/페이지/문항 수</label>
+      <input type="number" id="bkTotal" min="1" max="20000" step="1" inputmode="numeric" placeholder="예: 500">
+    </div>
+    <div class="field" style="flex:0 1 110px">
+      <label for="bkTarget">목표 회독</label>
+      <select id="bkTarget">
+        <option value="1">1회독</option>
+        <option value="2">2회독</option>
+        <option value="3" selected>3회독</option>
+        <option value="4">4회독</option>
+        <option value="5">5회독</option>
+        <option value="6">6회독</option>
+      </select>
+    </div>
+    <div class="field" style="flex:0 1 160px">
+      <label for="bkExam">시험일 (선택 · D-day)</label>
+      <input type="date" id="bkExam">
+    </div>
+    <div class="field" style="flex:0 0 auto">
+      <button type="button" class="primary" id="bkSaveBtn">교재 등록</button>
+      <button type="button" class="ghost" id="bkCancelBtn" hidden>수정 취소</button>
+    </div>
+  </div>
+  <div class="warn" id="bookWarn" hidden></div>
+  <p class="hint" id="bookCount" style="font-weight:700;color:#2f4a44">등록된 교재·과목이 없습니다.</p>
+  <div id="bookList"><p class="emptyPv">아직 등록한 교재·과목이 없습니다. 위에서 첫 교재를 등록하거나 [예시로 채워 보기]를 눌러 보세요.</p></div>
+  <details style="margin-top:10px">
+    <summary>회독률·일일 권장량 계산 방법 — 어떤 숫자가 나오나요?</summary>
+    <ul>
+      <li><b>전체 진행률</b> = 모든 회독의 완료 수량 합 ÷ (총량 × 목표 회독). 예: 500문항 × 3회독 = 1,500문항 중 180문항 했으면 12%.</li>
+      <li><b>일일 권장량</b> = 남은 수량 ÷ 남은 일수(오늘부터 시험일 전날까지, 올림). 예: 남은 1,320문항, 시험까지 45일이면 하루 30문항.</li>
+      <li><b>권장 대비</b> = 등록일부터 시험일까지 기간 중 오늘까지 지난 비율만큼은 했어야 한다는 기준과 실제 완료 수량을 비교합니다. 앞서면 <b>+N 앞섬</b>, 모자라면 <b>−N 뒤처짐</b>으로 표시합니다.</li>
+      <li><b>D-day</b> = 시험일 − 오늘. 시험일 당일은 D-day, 지난 날은 D+N(지남)으로 표시합니다.</li>
+      <li>회독마다 [완료 체크]를 누르면 그 회독이 100%로 채워지고, 숫자 칸에 직접 진행량을 적어 중간 진도도 기록할 수 있습니다.</li>
+    </ul>
+  </details>
+</section>
+
+<section class="card" id="todayCard">
+  <h2>② 오늘의 복습 — 에빙하우스 망각곡선 (D+1 · 3 · 7 · 14 · 30)</h2>
+  <p class="sub">오늘 복습할 때가 된 카드가 여기에 모입니다. 카드를 등록하면 <b>D+1</b>에 첫 복습이 잡히고, <b>[✓ 맞힘]</b>을 누르면 다음 간격(<b>D+3 → D+7 → D+14 → D+30</b>)으로 <b>승급</b>하며, <b>[✗ 틀림]</b>을 누르면 한 단계 <b>강등</b>되어 짧은 간격으로 다시 예약됩니다. 5단계를 맞히면 <b>숙달 완료</b>가 됩니다.</p>
+  <p class="hint" id="todaySummary" style="font-weight:700;color:#2f4a44"></p>
+  <div id="todayList"><p class="emptyPv">오늘 복습할 카드가 없습니다. 오답이나 핵심 개념을 등록하면 복습일이 자동으로 잡힙니다.</p></div>
+  <div id="upcomingWrap" hidden>
+    <p class="hint" style="margin-top:10px;font-weight:700;color:#2f4a44">앞으로 7일 복습 예정 (오늘은 밀린 복습 포함)</p>
+    <div class="uprow" id="upcomingRow"></div>
+  </div>
+</section>
+
+<section class="card" id="cardFormCard">
+  <h2 id="cardFormTitle">③ 오답·핵심 개념 등록</h2>
+  <p class="sub">틀린 문제나 꼭 외울 <b>핵심 개념</b>을 넣으세요. <b>오답 이유</b>(개념 부족·계산 실수·함정·시간 부족·암기 부족)를 태그하면 취약 단원 분석에 반영되고, 저장하는 순간 <b>D+1 복습</b>이 예약됩니다. 문제·정답·해설은 모두 이 브라우저에만 저장됩니다.</p>
+  <div class="row">
+    <div class="field" style="flex:0 1 130px">
+      <label for="cdKind">종류</label>
+      <select id="cdKind">
+        <option value="wrong">오답</option>
+        <option value="concept">핵심 개념</option>
+      </select>
+    </div>
+    <div class="field" style="flex:1 1 180px">
+      <label for="cdBook">교재·과목</label>
+      <select id="cdBook"><option value="">과목 미지정</option></select>
+    </div>
+    <div class="field" style="flex:1 1 150px">
+      <label for="cdUnit">단원·페이지 (취약 단원 분석에 사용)</label>
+      <input type="text" id="cdUnit" autocomplete="off" maxlength="60" placeholder="예: 문법 3단원 · p.42">
+    </div>
+    <div class="field" style="flex:0 1 150px">
+      <label for="cdReason">오답 이유</label>
+      <select id="cdReason">
+        <option value="concept">개념 부족</option>
+        <option value="calc">계산 실수</option>
+        <option value="trap">함정(매력적 오답)</option>
+        <option value="time">시간 부족</option>
+        <option value="memory">암기 부족</option>
+      </select>
+    </div>
+  </div>
+  <div class="row">
+    <div class="field" style="flex:2 1 320px">
+      <label for="cdQuestion">문제 (필수) — 정답 숨김 시험지에는 이 내용만 인쇄됩니다</label>
+      <textarea id="cdQuestion" rows="3" maxlength="2000" placeholder="예: 다음 중 높임 표현이 바르게 쓰인 문장은?"></textarea>
+    </div>
+  </div>
+  <div class="row">
+    <div class="field" style="flex:1 1 240px">
+      <label for="cdAnswer">정답</label>
+      <textarea id="cdAnswer" rows="2" maxlength="2000" placeholder="예: ③ 할머니께서 진지를 드신다."></textarea>
+    </div>
+    <div class="field" style="flex:1.4 1 280px">
+      <label for="cdExplanation">해설 · 풀이 (선택)</label>
+      <textarea id="cdExplanation" rows="2" maxlength="4000" placeholder="예: ‘드시다’는 ‘먹다’의 높임말이며 ‘진지’도 높임 표현입니다."></textarea>
+    </div>
+  </div>
+  <div class="row" style="margin-top:8px">
+    <button type="button" class="primary" id="cdSaveBtn">카드 등록 — D+1 복습 예약</button>
+    <button type="button" class="ghost" id="cdCancelBtn" hidden>수정 취소</button>
+    <span class="hint" id="cardFormHint" style="margin:0">등록일 기준 D+1(내일)이 첫 복습일입니다.</span>
+  </div>
+  <div class="warn" id="cardWarn" hidden></div>
+</section>
+
+<section class="card" id="cardListCard">
+  <h2>④ 오답노트 카드함 — 복습 단계·정답률</h2>
+  <p class="sub">등록한 카드를 과목·종류·오답 이유·복습 상태로 걸러 봅니다. <b>다음 복습</b>은 오늘 기준으로 <b>오늘</b>·<b>D-N</b>·<b>N일 밀림</b>·<b>숙달 완료</b>로 표시됩니다. [수정]은 내용을 고치고 복습 단계는 유지하며, [삭제]는 카드를 지웁니다.</p>
+  <div class="row">
+    <div class="field" style="flex:0 1 170px">
+      <label for="fltBook">과목</label>
+      <select id="fltBook"><option value="all">전체 과목</option></select>
+    </div>
+    <div class="field" style="flex:0 1 120px">
+      <label for="fltKind">종류</label>
+      <select id="fltKind">
+        <option value="all">전체</option>
+        <option value="wrong">오답</option>
+        <option value="concept">핵심 개념</option>
+      </select>
+    </div>
+    <div class="field" style="flex:0 1 150px">
+      <label for="fltReason">오답 이유</label>
+      <select id="fltReason">
+        <option value="all">전체 이유</option>
+        <option value="concept">개념 부족</option>
+        <option value="calc">계산 실수</option>
+        <option value="trap">함정(매력적 오답)</option>
+        <option value="time">시간 부족</option>
+        <option value="memory">암기 부족</option>
+      </select>
+    </div>
+    <div class="field" style="flex:0 1 130px">
+      <label for="fltStage">복습 상태</label>
+      <select id="fltStage">
+        <option value="all">전체</option>
+        <option value="active">복습 중</option>
+        <option value="due">오늘 복습 대상</option>
+        <option value="done">숙달 완료</option>
+      </select>
+    </div>
+    <div class="field" style="flex:1 1 160px">
+      <label for="fltSearch">검색 (문제·단원)</label>
+      <input type="search" id="fltSearch" autocomplete="off" maxlength="60" placeholder="예: 문법">
+    </div>
+  </div>
+  <p class="hint" id="cardListSummary" style="font-weight:700;color:#2f4a44"></p>
+  <div class="tblwrap"><table class="tbl" id="cardTable">
+    <thead><tr><th>번호</th><th>종류</th><th>과목 · 단원</th><th>문제</th><th>오답 이유</th><th>복습 단계</th><th>다음 복습</th><th>맞힘 / 틀림</th><th>작업</th></tr></thead>
+    <tbody id="cardList"><tr><td colspan="9" class="hint">등록한 카드가 없습니다.</td></tr></tbody>
+  </table></div>
+</section>
+
+<section class="card" id="dashCard">
+  <h2>⑤ 취약 단원 · 오답 원인 분석 대시보드</h2>
+  <p class="sub">카드에 적은 <b>과목·단원</b>과 <b>오답 이유</b>, 그리고 맞힘/틀림 기록을 모아 <b>시험 직전 집중 공략 TOP 3 단원</b>을 자동으로 뽑습니다. <b>취약 점수 = 복습 중인 카드 × 2 + 틀린 횟수</b>(등록한 오답 1회 + 복습에서 틀린 횟수)이며, 높은 순서로 정렬합니다.</p>
+  <p class="hint" id="dashSummary" style="font-weight:700;color:#2f4a44"></p>
+  <div class="dashgrid">
+    <div class="dashbox">
+      <h3>집중 공략 TOP 3 단원</h3>
+      <div id="dashTop3"><p class="emptyPv">카드를 등록하면 취약 단원이 자동으로 표시됩니다.</p></div>
+    </div>
+    <div class="dashbox">
+      <h3>오답 이유 비율</h3>
+      <div id="reasonBars"><p class="emptyPv">카드가 없습니다.</p></div>
+    </div>
+    <div class="dashbox">
+      <h3>과목별 현황</h3>
+      <div class="tblwrap"><table class="tbl" id="subjectTable">
+        <thead><tr><th>과목</th><th class="num">카드</th><th class="num">복습 중</th><th class="num">완료</th><th class="num">맞힘 / 틀림</th><th class="num">정답률</th></tr></thead>
+        <tbody id="subjectStats"><tr><td colspan="6" class="hint">과목이 없습니다.</td></tr></tbody>
+      </table></div>
+    </div>
+    <div class="dashbox">
+      <h3>단원별 취약 점수 (전체)</h3>
+      <div class="tblwrap"><table class="tbl" id="unitTable">
+        <thead><tr><th>과목</th><th>단원</th><th class="num">카드</th><th class="num">복습 중</th><th class="num">틀린 횟수</th><th class="num">정답률</th><th class="num">취약 점수</th></tr></thead>
+        <tbody id="unitList"><tr><td colspan="7" class="hint">단원이 없습니다.</td></tr></tbody>
+      </table></div>
+    </div>
+  </div>
+</section>
+
+<section class="card" id="printCard">
+  <h2>⑥ A4 오답 복습 시험지 인쇄 — 정답 숨김 / 포함 선택</h2>
+  <p class="sub">등록한 카드를 <b>A4 시험지</b>로 뽑습니다. <b>문제만(정답·해설 숨김)</b>으로 인쇄하면 문제와 <b>답 쓰는 칸</b>만 나오고, <b>문제 + 정답·해설</b>은 문제 아래에 정답과 해설을 함께, <b>정답·해설은 마지막 장</b>은 문제를 앞쪽에·정답과 해설을 뒤쪽 페이지에 따로 인쇄합니다. 내용이 많으면 <b>자동으로 여러 쪽</b>으로 나뉘며 쪽 번호가 붙습니다. 미리보기는 페이지 맨 아래에 있습니다. [A4 시험지 인쇄 / PDF 저장]을 누르고 인쇄 창에서 용지 A4, 대상을 “PDF로 저장”으로 고르면 PDF 파일이 됩니다.</p>
+  <div class="row">
+    <div class="field" style="flex:1.3 1 210px">
+      <label for="pwMode">인쇄 방식</label>
+      <select id="pwMode">
+        <option value="only" selected>문제만 — 정답·해설 숨김 (+ 답 쓰는 칸)</option>
+        <option value="inline">문제 + 정답·해설 함께</option>
+        <option value="end">문제 먼저 · 정답·해설은 마지막 장</option>
+      </select>
+    </div>
+    <div class="field" style="flex:0 1 170px">
+      <label for="pwScope">문제 범위</label>
+      <select id="pwScope">
+        <option value="due" selected>오늘 복습 대상 (밀린 것 포함)</option>
+        <option value="weak">취약 단원 TOP 3</option>
+        <option value="all">전체 카드</option>
+      </select>
+    </div>
+    <div class="field" style="flex:0 1 170px">
+      <label for="pwBook">과목 필터</label>
+      <select id="pwBook"><option value="all">전체 과목</option></select>
+    </div>
+    <div class="field" style="flex:1 1 180px">
+      <label for="pwTitle">시험지 제목 (선택)</label>
+      <input type="text" id="pwTitle" autocomplete="off" maxlength="50" placeholder="기본: 회독오답킷 오답 복습 시험지">
+    </div>
+  </div>
+  <div class="row" style="margin-top:8px">
+    <button type="button" class="primary" id="printBtn">A4 시험지 인쇄 / PDF 저장</button>
+    <button type="button" class="ghost" id="printTopBtn">미리보기로 이동</button>
+  </div>
+  <p class="hint" id="printInfo" style="font-weight:700;color:#2f4a44"></p>
+  <div class="note" id="printWarn" hidden></div>
+</section>
+
+<section class="card" id="dataCard">
+  <h2>⑦ 저장 · 백업 · 초기화</h2>
+  <p class="sub">모든 자료는 이 브라우저(localStorage)에만 있습니다. 다른 기기로 옮기거나 브라우저 기록을 지우기 전에 백업하세요.</p>
+  
+
+  <!--DEMO-ONLY-->
+  <div class="lockcard" id="csvCard"><div class="lk-t"><b>CSV 저장 — 오답노트 · 회독 현황</b><span class="lk-d">CSV 저장은 정식판 기능입니다(크티 7,000원). UTF-8 BOM과 수식 주입 방어가 들어간 엑셀용 CSV 2종을 내려받습니다.</span></div><button type="button" class="ghost sm" data-lock="csv">CSV 저장</button></div>
+  <div class="lockcard" id="jsonCard"><div class="lk-t"><b>JSON 백업 · 복원</b><span class="lk-d">JSON 백업·복원은 정식판 기능입니다(크티 7,000원).</span></div><button type="button" class="ghost sm" data-lock="json">JSON 백업</button></div>
+  <!--/DEMO-ONLY-->
+  <div class="row" style="margin-top:8px">
+    <button type="button" class="ghost" id="resetBtn">전체 초기화</button>
+    <span class="hint" style="margin:0">두 번 확인합니다.</span>
+  </div>
+  <div class="confirm" id="resetConfirm" hidden>
+    <b>정말 모든 데이터를 지울까요?</b> 등록한 교재·과목, 오답 카드, 복습 기록과 인쇄 설정이 모두 삭제됩니다.
+    <div class="row"><button type="button" class="danger" id="resetYes">삭제</button><button type="button" class="ghost" id="resetNo">취소</button></div>
+  </div>
+</section>
+
+<p class="disc" id="discBottom"><b>이 도구는 개인 학습 관리 도우미이며, 성적 향상을 보장하지 않습니다.</b> 복습 간격(D+1·3·7·14·30)은 에빙하우스 망각곡선을 바탕으로 한 일반적인 반복 학습 간격입니다. 시험 일정·학습 계획은 각자의 상황에 맞게 조정하세요. 입력한 교재·문제·정답·해설은 이 브라우저(localStorage)에만 저장되며 서버로 전송되지 않습니다.</p>
+</div>
+
+<div id="printRoot">
+  <div class="previewHead no-print"><h2>인쇄 미리보기 (A4 오답 복습 시험지)</h2><button type="button" class="primary sm" id="printBtn2">A4 시험지 인쇄 / PDF 저장</button></div>
+  <div id="printPreview" aria-label="A4 오답 복습 시험지 미리보기"></div>
+</div>
+
+<!--DEMO-ONLY-->
+<section id="notify" style="max-width:1156px;margin:18px auto 0;padding:0 12px 44px;font-family:inherit">
+  <div style="border:1px solid #d9e3ee;border-radius:14px;background:#f7fafd;padding:16px;font-family:inherit">
+    <h2 style="font-size:16px;margin:0 0 6px;color:#0f172a">정식판 구매 — 7,000원</h2>
+    <p style="font-size:13px;color:#475569;line-height:1.6;margin:0 0 12px">지금 바로 구매할 수 있습니다. <b>1회 결제 · 평생 사용</b> — 체험판의 모든 제한과 워터마크가 사라집니다.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <a href="https://ctee.kr/item/store/130821" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:10px;background:#0e5b48;color:#fff;font-size:14px;font-weight:800;text-decoration:none">크티에서 구매 — 7,000원 (즉시 다운로드) →</a>
+      <a href="https://code-market.kr/resources/회독오답킷-회독-스케줄러-오답노트-취약-단원-top-3-a4-오답-시험지-출력기-6p7o" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid #c2d0dd;background:#fff;color:#0f172a;font-size:13.5px;font-weight:700;text-decoration:none">코드마켓에서 보기</a>
+    </div>
+    <p style="font-size:12px;color:#64748b;line-height:1.5;margin:10px 0 0">크티: 결제 즉시 다운로드 · 코드마켓: 결제 확인 후 평일 24시간 이내 판매자 전달 · 문의·환불은 판매처 규정 기준입니다.</p>
+  </div>
+</section>
+<script>
+window.__SLLIMIT__ = {
+  maxBooks: 2,
+  maxCards: 6,
+  msg: {
+    wm: '체험판 — 회독오답킷 정식판 아님',
+    book: '체험판은 교재·과목을 2개까지 등록할 수 있습니다. 정식판(9,000원)은 무제한입니다.',
+    card: '체험판은 오답·개념 카드를 6건까지 저장할 수 있습니다. 정식판(9,000원)은 무제한입니다.',
+    csv: 'CSV 저장은 정식판입니다(크티 7,000원). 체험판에서는 잠겨 있습니다.',
+    json: 'JSON 백업·복원은 정식판입니다(크티 7,000원).',
+    lock: '정식판 기능입니다(크티 7,000원).'
+  }
+};
+document.querySelectorAll('[data-lock]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var k = b.getAttribute('data-lock');
+    if (window.__SL__ && window.__SL__.toast) window.__SL__.toast(window.__SLLIMIT__.msg[k] || window.__SLLIMIT__.msg.lock);
+  });
+});
+var _dr = document.getElementById('demoReset');
+if (_dr) _dr.addEventListener('click', function () { if (window.__SL__) window.__SL__.resetAll(); });
+</script>
+<!--/DEMO-ONLY-->
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* =====================================================================
+   회독오답킷 StudyLoopKit v1.0 — 단일 HTML 앱 (외부 요청 0 · localStorage)
+   var DEMO 플래그(true/false)로 한 소스에서 두 빌드를 만든다.
+   ===================================================================== */
+var DEMO = true;
+var LS_BOOKS = 'studyloop_v1_books';
+var LS_CARDS = 'studyloop_v1_cards';
+var LS_SET = 'studyloop_v1_settings';
+var INTERVALS = [1, 3, 7, 14, 30];
+var MAX_STAGE = 5;
+var REASONS = [
+  { id: 'concept', label: '개념 부족', tip: '강의·교재 개념부터 다시 정리' },
+  { id: 'calc', label: '계산 실수', tip: '풀이 과정을 단계별로 검산' },
+  { id: 'trap', label: '함정(매력적 오답)', tip: '선지·보기 표현의 함정 표시' },
+  { id: 'time', label: '시간 부족', tip: '시간 배분과 풀이 순서 조정' },
+  { id: 'memory', label: '암기 부족', tip: '반복 암기·핵심 카드로 회독' }
+];
+var KIND_LABEL = { wrong: '오답', concept: '핵심 개념' };
+var UNIT_OPTS = ['단원', '페이지', '문항', '강', '주제'];
+var NO_BOOK = '과목 미지정';
+var NO_UNIT = '(단원 미기재)';
+
+var S = { books: [], cards: [], settings: { pwMode: 'only', pwScope: 'due', pwBook: 'all', pwTitle: '' } };
+var editingBookId = null;
+var editingCardId = null;
+var sampleArmed = false;
+var sampleTimer = null;
+var PRINT = { pages: 0, questions: 0, mode: 'only', scope: 'due', title: '', keyPages: 0 };
+
+/* ---------- 기본 도우미 ---------- */
+function $(id) { return document.getElementById(id); }
+function pad2(n) { return (n < 10 ? '0' : '') + n; }
+function pad3(n) { return n < 10 ? '00' + n : (n < 100 ? '0' + n : '' + n); }
+function escHtml(s) {
+  return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+function fmtNum(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+function clampInt(v, lo, hi, def) {
+  var n = (typeof v === 'number') ? v : parseInt(v, 10);
+  if (isNaN(n) || !isFinite(n)) n = def;
+  n = Math.floor(n);
+  if (n < lo) n = lo;
+  if (n > hi) n = hi;
+  return n;
+}
+function todayStr() { var d = new Date(); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+function nowStamp() { var d = new Date(); return todayStr() + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes()); }
+function isYmd(s) {
+  if (typeof s !== 'string') return false;
+  var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s);
+  if (!m) return false;
+  var y = +m[1], mo = +m[2], d = +m[3];
+  if (mo < 1 || mo > 12 || d < 1 || d > 31) return false;
+  var dt = new Date(Date.UTC(y, mo - 1, d));
+  return dt.getUTCFullYear() === y && dt.getUTCMonth() === mo - 1 && dt.getUTCDate() === d;
+}
+function ymdToUTC(s) { var p = s.split('-'); return Date.UTC(+p[0], +p[1] - 1, +p[2]); }
+function utcToYmd(ms) { var d = new Date(ms); return d.getUTCFullYear() + '-' + pad2(d.getUTCMonth() + 1) + '-' + pad2(d.getUTCDate()); }
+function addDays(s, n) { return utcToYmd(ymdToUTC(s) + n * 86400000); }
+function daysBetween(a, b) { return Math.round((ymdToUTC(b) - ymdToUTC(a)) / 86400000); }
+
+var toastTimer = null;
+function toast(msg) {
+  var el = $('toast'); if (!el) return;
+  el.textContent = String(msg == null ? '' : msg);
+  el.classList.add('on');
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () { el.classList.remove('on'); }, 2800);
+}
+
+function lim() { return window['__SLLIMIT' + '__'] || null; }
+
+/* ---------- 목록 조회 ---------- */
+function reasonById(id) { for (var i = 0; i < REASONS.length; i++) { if (REASONS[i].id === id) return REASONS[i]; } return null; }
+function reasonLabel(id) { var r = reasonById(id); return r ? r.label : String(id || ''); }
+function kindLabel(k) { return KIND_LABEL[k] || KIND_LABEL.wrong; }
+function bookById(id) { for (var i = 0; i < S.books.length; i++) { if (S.books[i].id === id) return S.books[i]; } return null; }
+function bookName(id) { var b = bookById(id); return b ? b.name : NO_BOOK; }
+function bookNameCsv(id) { var b = bookById(id); return b ? b.name : ''; }
+function cardById(id) { for (var i = 0; i < S.cards.length; i++) { if (S.cards[i].id === id) return S.cards[i]; } return null; }
+function stageText(c) { return c.stage >= MAX_STAGE ? '숙달 완료' : (c.stage + 1) + '단계'; }
+
+/* ---------- 다음 복습일 (에빙하우스 D+1·3·7·14·30) ---------- */
+function nextAfterHit(stage, dateStr) {
+  var ns = Math.min(MAX_STAGE, stage + 1);
+  return { stage: ns, nextReview: ns >= MAX_STAGE ? null : addDays(dateStr, INTERVALS[ns]) };
+}
+function nextAfterMiss(stage, dateStr) {
+  var ns = Math.max(0, stage - 1);
+  return { stage: ns, nextReview: addDays(dateStr, INTERVALS[ns]) };
+}
+function schedule(dateStr, stage, result) {
+  return result === 'hit' ? nextAfterHit(stage, dateStr) : nextAfterMiss(stage, dateStr);
+}
+
+/* ---------- 정규화 · 저장 ---------- */
+function nextBookIdFrom(list) {
+  var mx = 0;
+  (list || []).forEach(function (b) { var m = /^B-(\d+)$/.exec(b && b.id || ''); if (m) mx = Math.max(mx, +m[1]); });
+  return 'B-' + pad3(mx + 1);
+}
+function nextCardIdFrom(list, dateStr) {
+  var d = String(dateStr || todayStr()).replace(/-/g, '');
+  var pre = 'C-' + d + '-';
+  var mx = 0;
+  (list || []).forEach(function (c) {
+    var id = (c && c.id) || '';
+    if (id.indexOf(pre) === 0) { var n = parseInt(id.slice(pre.length), 10); if (!isNaN(n) && n > mx) mx = n; }
+  });
+  return pre + pad3(mx + 1);
+}
+
+function normBook(raw) {
+  if (!raw || typeof raw !== 'object') return null;
+  var name = String(raw.name == null ? '' : raw.name).trim().slice(0, 60);
+  if (!name) return null;
+  var unit = UNIT_OPTS.indexOf(raw.unit) >= 0 ? raw.unit : '단원';
+  var total = clampInt(raw.total, 1, 20000, 100);
+  var target = clampInt(raw.target, 1, 10, 1);
+  var rr = Array.isArray(raw.rounds) ? raw.rounds : [];
+  var rounds = [];
+  for (var i = 0; i < target; i++) {
+    var d = 0;
+    if (rr[i] && typeof rr[i] === 'object') d = clampInt(rr[i].done, 0, total, 0);
+    else if (rr[i] !== undefined) d = clampInt(rr[i], 0, total, 0);
+    rounds.push({ done: d });
+  }
+  var examDate = isYmd(raw.examDate) ? raw.examDate : '';
+  var created = isYmd(raw.created) ? raw.created : todayStr();
+  var id = (typeof raw.id === 'string' && raw.id.trim()) ? raw.id.trim().slice(0, 40) : '';
+  return { id: id, name: name, unit: unit, total: total, target: target, examDate: examDate, created: created, rounds: rounds };
+}
+
+function normCard(raw) {
+  if (!raw || typeof raw !== 'object') return null;
+  var q = String(raw.question == null ? '' : raw.question).trim().slice(0, 2000);
+  if (!q) return null;
+  var kind = raw.kind === 'concept' ? 'concept' : 'wrong';
+  var reason = reasonById(raw.reason) ? raw.reason : 'concept';
+  var stage = clampInt(raw.stage, 0, MAX_STAGE, 0);
+  var st = (raw.stats && typeof raw.stats === 'object') ? raw.stats : {};
+  var hit = clampInt(st.hit, 0, 1000000, 0);
+  var miss = clampInt(st.miss, 0, 1000000, 0);
+  var created = isYmd(raw.created) ? raw.created : todayStr();
+  var nextReview = null;
+  if (stage < MAX_STAGE) {
+    nextReview = isYmd(raw.nextReview) ? raw.nextReview : addDays(created, INTERVALS[0]);
+  }
+  var id = (typeof raw.id === 'string' && raw.id.trim()) ? raw.id.trim().slice(0, 40) : '';
+  var bookId = (typeof raw.bookId === 'string') ? raw.bookId.trim().slice(0, 40) : '';
+  return {
+    id: id, kind: kind, bookId: bookId,
+    unit: String(raw.unit == null ? '' : raw.unit).trim().slice(0, 60),
+    question: q,
+    answer: String(raw.answer == null ? '' : raw.answer).trim().slice(0, 2000),
+    explanation: String(raw.explanation == null ? '' : raw.explanation).trim().slice(0, 4000),
+    reason: reason, stage: stage, nextReview: nextReview, created: created,
+    stats: { hit: hit, miss: miss }
+  };
+}
+
+function normalizeData(booksRaw, cardsRaw) {
+  var books = [], cards = [], bset = {}, cset = {};
+  (Array.isArray(booksRaw) ? booksRaw : []).forEach(function (raw) {
+    var b = normBook(raw); if (!b) return;
+    if (!b.id || bset[b.id]) b.id = nextBookIdFrom(books);
+    while (bset[b.id]) b.id = nextBookIdFrom(books.concat([{ id: b.id }]));
+    bset[b.id] = 1; books.push(b);
+  });
+  (Array.isArray(cardsRaw) ? cardsRaw : []).forEach(function (raw) {
+    var c = normCard(raw); if (!c) return;
+    if (!c.id || cset[c.id]) c.id = nextCardIdFrom(cards, c.created);
+    while (cset[c.id]) c.id = nextCardIdFrom(cards.concat([{ id: c.id }]), c.created);
+    if (c.bookId && !bset[c.bookId]) c.bookId = '';
+    cset[c.id] = 1; cards.push(c);
+  });
+  return { books: books, cards: cards };
+}
+
+function readLS(key) { try { return JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) { return null; } }
+function saveAll() {
+  try {
+    localStorage.setItem(LS_BOOKS, JSON.stringify(S.books));
+    localStorage.setItem(LS_CARDS, JSON.stringify(S.cards));
+    localStorage.setItem(LS_SET, JSON.stringify(S.settings));
+  } catch (e) { /* 저장 공간 부족 등은 조용히 무시 */ }
+}
+function loadSettings() {
+  var raw = readLS(LS_SET);
+  var d = { pwMode: 'only', pwScope: 'due', pwBook: 'all', pwTitle: '' };
+  if (raw && typeof raw === 'object') {
+    if (['only', 'inline', 'end'].indexOf(raw.pwMode) >= 0) d.pwMode = raw.pwMode;
+    if (['due', 'weak', 'all'].indexOf(raw.pwScope) >= 0) d.pwScope = raw.pwScope;
+    if (typeof raw.pwBook === 'string') d.pwBook = raw.pwBook;
+    if (typeof raw.pwTitle === 'string') d.pwTitle = raw.pwTitle.slice(0, 50);
+  }
+  return d;
+}
+function applyLimits() {
+  var L = lim(); if (!L) return { books: 0, cards: 0 };
+  var cutB = Math.max(0, S.books.length - L.maxBooks);
+  var cutC = Math.max(0, S.cards.length - L.maxCards);
+  if (cutB) S.books = S.books.slice(0, L.maxBooks);
+  if (cutC) S.cards = S.cards.slice(0, L.maxCards);
+  var set = {}; S.books.forEach(function (b) { set[b.id] = 1; });
+  S.cards.forEach(function (c) { if (c.bookId && !set[c.bookId]) c.bookId = ''; });
+  return { books: cutB, cards: cutC };
+}
+function loadState() {
+  var norm = normalizeData(readLS(LS_BOOKS), readLS(LS_CARDS));
+  S.books = norm.books; S.cards = norm.cards;
+  S.settings = loadSettings();
+  var cut = applyLimits();
+  if (cut.books || cut.cards) saveAll();
+}
+
+/* ---------- 회독 계산 ---------- */
+function roundDone(b, i) { var r = b.rounds[i]; return r ? Math.max(0, Math.min(b.total, r.done || 0)) : 0; }
+function bookStat(b) {
+  var t = todayStr();
+  var tgt = b.rounds.length || 1;
+  var doneTotal = 0;
+  for (var i = 0; i < tgt; i++) doneTotal += roundDone(b, i);
+  var targetTotal = b.total * tgt;
+  var remaining = Math.max(0, targetTotal - doneTotal);
+  var pct = targetTotal > 0 ? Math.round(doneTotal / targetTotal * 1000) / 10 : 0;
+  var daysLeft = b.examDate ? daysBetween(t, b.examDate) : null;
+  var daily = null;
+  if (remaining === 0) daily = 0;
+  else if (daysLeft !== null) daily = Math.ceil(remaining / Math.max(1, daysLeft));
+  var curRound = tgt;
+  for (var j = 0; j < tgt; j++) { if (roundDone(b, j) < b.total) { curRound = j; break; } }
+  var expected = null, delta = null;
+  if (b.examDate && daysBetween(b.created, b.examDate) > 0) {
+    var span = daysBetween(b.created, b.examDate);
+    var elapsed = Math.min(span, Math.max(1, daysBetween(b.created, t) + 1));
+    expected = targetTotal * elapsed / span;
+    delta = Math.round(doneTotal - expected);
+  }
+  return {
+    id: b.id, name: b.name, unit: b.unit, total: b.total, target: tgt,
+    doneTotal: doneTotal, targetTotal: targetTotal, remaining: remaining, pct: pct,
+    daysLeft: daysLeft, daily: daily, curRound: curRound,
+    expected: expected, delta: delta, examPassed: daysLeft !== null && daysLeft < 0, done: remaining === 0
+  };
+}
+
+/* ---------- 복습 대상 · 통계 ---------- */
+function dueCards(dateStr) {
+  var t = isYmd(dateStr) ? dateStr : todayStr();
+  var arr = S.cards.filter(function (c) { return c.stage < MAX_STAGE && c.nextReview && c.nextReview <= t; });
+  arr.sort(function (a, b) {
+    if (a.nextReview !== b.nextReview) return a.nextReview < b.nextReview ? -1 : 1;
+    return a.id < b.id ? -1 : (a.id > b.id ? 1 : 0);
+  });
+  return arr;
+}
+function unitStats() {
+  var map = {}, keys = [];
+  S.cards.forEach(function (c) {
+    var u = (c.unit || '').trim();
+    var k = c.bookId + '|' + u;
+    if (!map[k]) {
+      map[k] = { key: k, bookId: c.bookId, bookName: bookName(c.bookId), unit: u || NO_UNIT, cards: 0, active: 0, mastered: 0, hit: 0, miss: 0, missTotal: 0 };
+      keys.push(k);
+    }
+    var g = map[k];
+    g.cards++;
+    if (c.stage >= MAX_STAGE) g.mastered++; else g.active++;
+    g.hit += c.stats.hit; g.miss += c.stats.miss;
+    g.missTotal += c.stats.miss + (c.kind === 'wrong' ? 1 : 0);
+  });
+  var arr = keys.map(function (k) {
+    var g = map[k];
+    g.score = g.active * 2 + g.missTotal;
+    var rev = g.hit + g.miss;
+    g.accuracy = rev ? Math.round(g.hit / rev * 1000) / 10 : null;
+    return g;
+  });
+  arr.sort(function (a, b) {
+    if (b.score !== a.score) return b.score - a.score;
+    if (b.missTotal !== a.missTotal) return b.missTotal - a.missTotal;
+    if (b.cards !== a.cards) return b.cards - a.cards;
+    if (a.bookName !== b.bookName) return a.bookName < b.bookName ? -1 : 1;
+    return a.unit < b.unit ? -1 : (a.unit > b.unit ? 1 : 0);
+  });
+  return arr;
+}
+function top3() { return unitStats().filter(function (u) { return u.score > 0; }).slice(0, 3); }
+function accText(hit, miss) { var r = hit + miss; return r ? Math.round(hit / r * 1000) / 10 + '%' : '—'; }
+
+function stats() {
+  var t = todayStr();
+  var active = 0, mastered = 0, dueToday = 0, overdue = 0, hit = 0, miss = 0, wrong = 0, concept = 0;
+  var forecast = [0, 0, 0, 0, 0, 0, 0];
+  S.cards.forEach(function (c) {
+    if (c.stage >= MAX_STAGE) mastered++;
+    else {
+      active++;
+      if (c.nextReview && c.nextReview < t) overdue++;
+      else if (c.nextReview === t) dueToday++;
+      if (c.nextReview) {
+        var d = daysBetween(t, c.nextReview);
+        if (d <= 0) forecast[0]++;
+        else if (d >= 1 && d <= 6) forecast[d]++;
+      }
+    }
+    hit += c.stats.hit; miss += c.stats.miss;
+    if (c.kind === 'concept') concept++; else wrong++;
+  });
+  var reasons = REASONS.map(function (r) {
+    var n = 0; S.cards.forEach(function (c) { if (c.reason === r.id) n++; });
+    return { id: r.id, label: r.label, count: n, pct: S.cards.length ? Math.round(n / S.cards.length * 100) : 0 };
+  });
+  var bstats = S.books.map(bookStat);
+  var exam = null;
+  bstats.forEach(function (b) {
+    if (b.daysLeft !== null && b.daysLeft >= 0) {
+      if (!exam || b.daysLeft < exam.daysLeft) exam = { bookId: b.id, bookName: b.name, examDate: bookById(b.id).examDate, daysLeft: b.daysLeft };
+    }
+  });
+  return {
+    today: t, books: bstats, cardsTotal: S.cards.length, active: active, mastered: mastered,
+    dueToday: dueToday, overdue: overdue, hit: hit, miss: miss,
+    kinds: { wrong: wrong, concept: concept }, reasons: reasons,
+    units: unitStats(), top3: top3(), forecast: forecast, exam: exam,
+    dueIds: dueCards().map(function (c) { return c.id; })
+  };
+}
+
+function reviewCard(id, result, dateStr) {
+  var c = cardById(id);
+  if (!c) return { ok: false, error: '카드를 찾을 수 없습니다.' };
+  if (c.stage >= MAX_STAGE) return { ok: false, error: '이미 숙달 완료된 카드입니다.' };
+  var t = isYmd(dateStr) ? dateStr : todayStr();
+  if (result === 'hit') {
+    c.stats.hit++;
+    var r = nextAfterHit(c.stage, t);
+    c.stage = r.stage; c.nextReview = r.nextReview;
+  } else {
+    c.stats.miss++;
+    var r2 = nextAfterMiss(c.stage, t);
+    c.stage = r2.stage; c.nextReview = r2.nextReview;
+  }
+  c.lastReview = t;
+  saveAll();
+  return { ok: true, id: c.id, stage: c.stage, nextReview: c.nextReview, stats: { hit: c.stats.hit, miss: c.stats.miss } };
+}
+
+/* ---------- 렌더: 셀렉트 ---------- */
+function fillSelect(sel, firstLabel, firstVal, items) {
+  if (!sel) return;
+  var cur = sel.value;
+  var html = '<option value="' + escHtml(firstVal) + '">' + escHtml(firstLabel) + '</option>';
+  items.forEach(function (it) { html += '<option value="' + escHtml(it.value) + '">' + escHtml(it.label) + '</option>'; });
+  sel.innerHTML = html;
+  var ok = false;
+  for (var i = 0; i < sel.options.length; i++) { if (sel.options[i].value === cur) { ok = true; break; } }
+  sel.value = ok ? cur : firstVal;
+}
+function fillSelects() {
+  var items = S.books.map(function (b) { return { value: b.id, label: b.name }; });
+  fillSelect($('cdBook'), NO_BOOK, '', items);
+  fillSelect($('fltBook'), '전체 과목', 'all', items);
+  fillSelect($('pwBook'), '전체 과목', 'all', items);
+}
+
+/* ---------- 렌더: KPI ---------- */
+function renderKpi(st) {
+  var due = st.dueToday + st.overdue;
+  $('kToday').textContent = due + '건';
+  $('kTodaySub').textContent = '오늘 예정 ' + st.dueToday + ' · 밀린 복습 ' + st.overdue;
+  $('kCards').textContent = st.cardsTotal + '건';
+  $('kCardsSub').textContent = '오답 ' + st.kinds.wrong + ' · 핵심 개념 ' + st.kinds.concept;
+  if (st.top3.length) {
+    var w = st.top3[0];
+    $('kWeak').textContent = w.unit;
+    $('kWeakSub').textContent = w.bookName + ' · 취약 점수 ' + w.score + '점';
+  } else {
+    $('kWeak').textContent = '—';
+    $('kWeakSub').textContent = '카드를 등록하면 자동으로 계산됩니다';
+  }
+  if (st.exam) {
+    $('kExam').textContent = st.exam.daysLeft === 0 ? 'D-day' : 'D-' + st.exam.daysLeft;
+    $('kExamSub').textContent = st.exam.bookName + ' · ' + st.exam.examDate;
+  } else {
+    $('kExam').textContent = '—';
+    $('kExamSub').textContent = '교재·과목에 시험일을 넣으세요';
+  }
+}
+
+/* ---------- 렌더: 교재·회독 ---------- */
+function ddayHtml(daysLeft) {
+  if (daysLeft === null) return '<span class="dday none">시험일 미정</span>';
+  if (daysLeft < 0) return '<span class="dday past">D+' + (-daysLeft) + ' 지남</span>';
+  if (daysLeft === 0) return '<span class="dday soon">D-day</span>';
+  return '<span class="dday' + (daysLeft <= 7 ? ' soon' : '') + '">D-' + daysLeft + '</span>';
+}
+function renderBooks(st) {
+  var L = lim();
+  var cnt = '등록 교재·과목 ' + S.books.length + '개' + (L ? ' (최대 ' + L.maxBooks + '개)' : '');
+  $('bookCount').textContent = cnt;
+  var host = $('bookList');
+  if (!S.books.length) {
+    host.innerHTML = '<p class="emptyPv">아직 등록한 교재·과목이 없습니다. 위에서 첫 교재를 등록하거나 [예시로 채워 보세요] 버튼을 누르면 예시가 채워집니다.</p>';
+    return;
+  }
+  var out = '';
+  S.books.forEach(function (b, bi) {
+    var bs = st.books[bi];
+    var roundHtml = '';
+    b.rounds.forEach(function (r, ri) {
+      var done = roundDone(b, ri);
+      var rp = Math.round(done / b.total * 100);
+      var isDone = done >= b.total;
+      roundHtml += '<div class="rrow' + (isDone ? ' done' : '') + '">'
+        + '<span class="rlab">' + (ri + 1) + '회독</span>'
+        + '<input type="number" class="rin" data-act="roundInput" data-id="' + escHtml(b.id) + '" data-r="' + ri + '" min="0" max="' + b.total + '" step="1" value="' + done + '" aria-label="' + (ri + 1) + '회독 완료 수량">'
+        + '<span class="rsep">/ ' + fmtNum(b.total) + '</span>'
+        + '<div class="bar rmini' + (isDone ? ' ok' : '') + '"><div style="width:' + rp + '%"></div></div>'
+        + '<span class="rpct">' + rp + '%</span>'
+        + '<button type="button" class="sm ghost" data-act="roundDone" data-id="' + escHtml(b.id) + '" data-r="' + ri + '">' + (isDone ? '완료됨 ✓' : '완료 체크') + '</button>'
+        + '</div>';
+    });
+    var examLine;
+    if (!b.examDate) {
+      examLine = '시험일 미정 — 시험일을 넣으면 남은 일수와 <b>하루 권장량</b>이 계산됩니다.';
+    } else if (bs.daysLeft < 0) {
+      examLine = '시험일 ' + b.examDate + ' ' + ddayHtml(bs.daysLeft) + ' — 시험일이 지났습니다. 남은 ' + fmtNum(bs.remaining) + b.unit;
+    } else {
+      examLine = '시험일 ' + b.examDate + ' ' + ddayHtml(bs.daysLeft) + ' · 남은 ' + fmtNum(bs.daysLeft) + '일 · 하루 권장 <b>' + fmtNum(bs.daily) + b.unit + '</b>';
+    }
+    if (bs.done) examLine = '모든 회독 완료 ✓ — 목표 ' + bs.target + '회독을 끝냈습니다.';
+    var progLine = '전체 진행률 <b>' + bs.pct + '%</b> (' + fmtNum(bs.doneTotal) + ' / ' + fmtNum(bs.targetTotal) + b.unit + ') · '
+      + (bs.done ? '완료' : '<b>' + (bs.curRound + 1) + '회독</b> 진행 중')
+      + (bs.delta === null ? '' : ' · 권장 대비 ' + (bs.delta >= 0 ? '<span class="ahead">+' + bs.delta + ' 앞섬</span>' : '<span class="behind">-' + (-bs.delta) + ' 뒤처짐</span>'));
+    out += '<div class="bookitem" data-id="' + escHtml(b.id) + '">'
+      + '<div class="bk-top"><div class="bk-title"><b>' + escHtml(b.name) + '</b>'
+      + '<span class="bk-meta">' + escHtml(b.unit) + ' ' + fmtNum(b.total) + ' · 목표 ' + bs.target + '회독 · 등록 ' + escHtml(b.created) + '</span></div>'
+      + '<div class="bk-actions"><button type="button" class="sm ghost" data-act="editBook" data-id="' + escHtml(b.id) + '">수정</button>'
+      + '<button type="button" class="sm ghost" data-act="delBook" data-id="' + escHtml(b.id) + '">삭제</button></div></div>'
+      + '<div class="bk-line">' + examLine + '</div>'
+      + '<div class="bar' + (bs.pct >= 100 ? ' ok' : '') + '"><div style="width:' + Math.min(100, bs.pct) + '%"></div></div>'
+      + '<div class="bk-line">' + progLine + '</div>'
+      + '<div class="rounds">' + roundHtml + '</div>'
+      + '</div>';
+  });
+  host.innerHTML = out;
+}
+
+/* ---------- 렌더: 오늘의 복습 ---------- */
+function nextPreview(c) {
+  var hs = nextAfterHit(c.stage, todayStr());
+  var ms = nextAfterMiss(c.stage, todayStr());
+  var ht = hs.stage >= MAX_STAGE ? '숙달 완료' : 'D+' + INTERVALS[hs.stage];
+  return '✓ 맞힘 → ' + ht + ' 승급 · ✗ 틀림 → D+' + INTERVALS[ms.stage] + ' 강등';
+}
+function renderToday(st) {
+  var t = st.today;
+  $('todaySummary').textContent = '오늘 ' + t + ' · 복습 대상 ' + (st.dueToday + st.overdue) + '건 (오늘 예정 ' + st.dueToday + ' · 밀린 복습 ' + st.overdue + ')';
+  var list = dueCards();
+  var host = $('todayList');
+  if (!list.length) {
+    host.innerHTML = '<p class="emptyPv">오늘 복습할 카드가 없습니다. 오답이나 핵심 개념을 등록하면 복습일이 자동으로 잡힙니다.</p>';
+  } else {
+    var out = '';
+    list.forEach(function (c, i) {
+      var late = daysBetween(c.nextReview, t);
+      var sc = late > 0 ? '<span class="chip st-late">' + late + '일 밀림 (' + c.nextReview + ')</span>' : '<span class="chip st-today">오늘 복습 예정</span>';
+      var ansHtml = '';
+      if (c.answer || c.explanation) {
+        ansHtml = '<details class="rvans"><summary>정답·해설 보기</summary>'
+          + '<div class="rva"><b>정답</b>' + escHtml(c.answer || '정답 미입력') + '</div>'
+          + (c.explanation ? '<div class="rve"><b>해설</b>' + escHtml(c.explanation) + '</div>' : '')
+          + '</details>';
+      }
+      out += '<div class="rvitem' + (late > 0 ? ' late' : '') + '" data-id="' + escHtml(c.id) + '">'
+        + '<div class="rvhead"><span class="rvno">' + (i + 1) + '</span><b>' + escHtml(bookName(c.bookId)) + '</b>'
+        + (c.unit ? '<span>· ' + escHtml(c.unit) + '</span>' : '')
+        + '<span class="chip k-' + c.kind + '">' + escHtml(kindLabel(c.kind)) + '</span>'
+        + '<span class="chip r-' + c.reason + '">' + escHtml(reasonLabel(c.reason)) + '</span>'
+        + '<span class="chip">' + stageText(c) + '</span>' + sc + '</div>'
+        + '<div class="rvq">' + escHtml(c.question) + '</div>' + ansHtml
+        + '<div class="rvact"><button type="button" class="primary sm" data-act="hit" data-id="' + escHtml(c.id) + '">✓ 맞힘</button>'
+        + '<button type="button" class="ghost sm" data-act="miss" data-id="' + escHtml(c.id) + '">✗ 틀림</button>'
+        + '<span class="hint">' + nextPreview(c) + '</span></div></div>';
+    });
+    host.innerHTML = out;
+  }
+  var upWrap = $('upcomingWrap');
+  if (!S.cards.length) { upWrap.hidden = true; }
+  else {
+    upWrap.hidden = false;
+    var u = '';
+    for (var d = 0; d < 7; d++) {
+      var ds = addDays(t, d);
+      var lab = d === 0 ? '오늘' : (d === 1 ? '내일' : ds.slice(5, 7).replace(/^0/, '') + '/' + ds.slice(8, 10).replace(/^0/, ''));
+      var n = st.forecast[d] || 0;
+      u += '<div class="upday' + (n === 0 ? ' zero' : '') + (d === 0 ? ' today' : '') + '"><span>' + lab + '</span><b>' + n + '건</b></div>';
+    }
+    $('upcomingRow').innerHTML = u;
+  }
+}
+
+/* ---------- 렌더: 카드함 ---------- */
+function nextInfo(c, today) {
+  if (c.stage >= MAX_STAGE) return { text: '숙달 완료', cls: 'st-done' };
+  if (!c.nextReview) return { text: '—', cls: 'st-done' };
+  var d = daysBetween(today, c.nextReview);
+  if (d > 0) return { text: 'D-' + d + ' (' + c.nextReview + ')', cls: '' };
+  if (d === 0) return { text: '오늘 (' + c.nextReview + ')', cls: 'st-today' };
+  return { text: (-d) + '일 밀림 (' + c.nextReview + ')', cls: 'st-late' };
+}
+function filteredCards(st) {
+  var fb = $('fltBook').value, fk = $('fltKind').value, fr = $('fltReason').value, fs = $('fltStage').value;
+  var q = ($('fltSearch').value || '').trim().toLowerCase();
+  return S.cards.filter(function (c) {
+    if (fb !== 'all' && c.bookId !== fb) return false;
+    if (fk !== 'all' && c.kind !== fk) return false;
+    if (fr !== 'all' && c.reason !== fr) return false;
+    if (fs === 'active' && c.stage >= MAX_STAGE) return false;
+    if (fs === 'done' && c.stage < MAX_STAGE) return false;
+    if (fs === 'due' && !(c.stage < MAX_STAGE && c.nextReview && c.nextReview <= st.today)) return false;
+    if (q && (c.question + ' ' + c.unit + ' ' + bookName(c.bookId)).toLowerCase().indexOf(q) < 0) return false;
+    return true;
+  });
+}
+function renderCardList(st) {
+  var list = filteredCards(st);
+  $('cardListSummary').textContent = '표시 ' + list.length + '건 / 전체 ' + S.cards.length + '건 · 맞힘 ' + st.hit + ' · 틀림 ' + st.miss + ' · 정답률 ' + accText(st.hit, st.miss);
+  var host = $('cardList');
+  if (!list.length) {
+    host.innerHTML = '<tr><td colspan="9" class="hint">' + (S.cards.length ? '조건에 맞는 카드가 없습니다. 필터를 바꿔 보세요.' : '등록한 카드가 없습니다.') + '</td></tr>';
+    return;
+  }
+  var out = '';
+  list.forEach(function (c) {
+    var ni = nextInfo(c, st.today);
+    var qShort = c.question.replace(/\s+/g, ' ');
+    if (qShort.length > 70) qShort = qShort.slice(0, 70) + '…';
+    var rev = c.stats.hit + c.stats.miss;
+    out += '<tr data-id="' + escHtml(c.id) + '">'
+      + '<td class="num" style="font-size:11px">' + escHtml(c.id) + '</td>'
+      + '<td><span class="chip k-' + c.kind + '">' + escHtml(kindLabel(c.kind)) + '</span></td>'
+      + '<td>' + escHtml(bookName(c.bookId)) + (c.unit ? '<br><span class="hint" style="margin:0">' + escHtml(c.unit) + '</span>' : '') + '</td>'
+      + '<td class="qcell" title="' + escHtml(c.question) + '">' + escHtml(qShort) + '</td>'
+      + '<td><span class="chip r-' + c.reason + '">' + escHtml(reasonLabel(c.reason)) + '</span></td>'
+      + '<td class="mid">' + stageText(c) + '</td>'
+      + '<td>' + (ni.cls ? '<span class="chip ' + ni.cls + '">' + escHtml(ni.text) + '</span>' : escHtml(ni.text)) + '</td>'
+      + '<td class="num">' + c.stats.hit + ' / ' + c.stats.miss + (rev ? '<br><span class="hint" style="margin:0">' + Math.round(c.stats.hit / rev * 100) + '%</span>' : '') + '</td>'
+      + '<td class="acts"><button type="button" class="sm ghost" data-act="editCard" data-id="' + escHtml(c.id) + '">수정</button>'
+      + '<button type="button" class="sm ghost" data-act="delCard" data-id="' + escHtml(c.id) + '">삭제</button>'
+      + (c.stage >= MAX_STAGE ? '<button type="button" class="sm ghost" data-act="againCard" data-id="' + escHtml(c.id) + '">다시 도전</button>' : '')
+      + '</td></tr>';
+  });
+  host.innerHTML = out;
+}
+
+/* ---------- 렌더: 대시보드 ---------- */
+function renderDash(st) {
+  $('dashSummary').textContent = '전체 정답률 ' + accText(st.hit, st.miss) + ' (맞힘 ' + st.hit + ' · 틀림 ' + st.miss + ') · 복습 중 ' + st.active + ' · 숙달 완료 ' + st.mastered + ' · 오늘 복습 대상 ' + (st.dueToday + st.overdue) + '건';
+  var t3 = st.top3;
+  if (!t3.length) {
+    $('dashTop3').innerHTML = '<p class="emptyPv">카드를 등록하면 취약 단원이 자동으로 표시됩니다.</p>';
+  } else {
+    var out = '';
+    t3.forEach(function (u, i) {
+      out += '<div class="weakitem' + (i === 0 ? ' top1' : '') + '"><span class="weakrank">' + (i + 1) + '</span>'
+        + '<div class="weakbody"><b>' + escHtml(u.unit) + '</b>'
+        + '<span class="weakmeta">' + escHtml(u.bookName) + ' · 카드 ' + u.cards + ' · 복습 중 ' + u.active + ' · 틀린 횟수 ' + u.missTotal + ' · 정답률 ' + (u.accuracy === null ? '—' : u.accuracy + '%') + '</span></div>'
+        + '<span class="weakscore">취약 ' + u.score + '점</span></div>';
+    });
+    $('dashTop3').innerHTML = out;
+  }
+  if (!S.cards.length) {
+    $('reasonBars').innerHTML = '<p class="emptyPv">카드가 없습니다.</p>';
+  } else {
+    var rb = '';
+    st.reasons.forEach(function (r) {
+      rb += '<div class="rrowbar c-' + r.id + '"><span>' + escHtml(r.label) + '</span><div class="rb"><div style="width:' + r.pct + '%"></div></div><span class="rbnum">' + r.count + '건 · ' + r.pct + '%</span></div>';
+    });
+    $('reasonBars').innerHTML = rb;
+  }
+  if (!S.books.length) {
+    $('subjectStats').innerHTML = '<tr><td colspan="6" class="hint">과목이 없습니다.</td></tr>';
+  } else {
+    var sh = '';
+    st.books.forEach(function (b) {
+      var mine = S.cards.filter(function (c) { return c.bookId === b.id; });
+      var act = 0, done = 0, h = 0, m = 0;
+      mine.forEach(function (c) { if (c.stage >= MAX_STAGE) done++; else act++; h += c.stats.hit; m += c.stats.miss; });
+      sh += '<tr><td>' + escHtml(b.name) + '</td><td class="num">' + mine.length + '</td><td class="num">' + act + '</td><td class="num">' + done + '</td><td class="num">' + h + ' / ' + m + '</td><td class="num">' + accText(h, m) + '</td></tr>';
+    });
+    var un = S.cards.filter(function (c) { return !c.bookId || !bookById(c.bookId); });
+    if (un.length) {
+      var uh = 0, um = 0, ua = 0, ud = 0;
+      un.forEach(function (c) { if (c.stage >= MAX_STAGE) ud++; else ua++; uh += c.stats.hit; um += c.stats.miss; });
+      sh += '<tr><td>' + NO_BOOK + '</td><td class="num">' + un.length + '</td><td class="num">' + ua + '</td><td class="num">' + ud + '</td><td class="num">' + uh + ' / ' + um + '</td><td class="num">' + accText(uh, um) + '</td></tr>';
+    }
+    $('subjectStats').innerHTML = sh;
+  }
+  if (!st.units.length) {
+    $('unitList').innerHTML = '<tr><td colspan="7" class="hint">단원이 없습니다.</td></tr>';
+  } else {
+    var ul = '';
+    st.units.forEach(function (u) {
+      ul += '<tr><td>' + escHtml(u.bookName) + '</td><td>' + escHtml(u.unit) + '</td><td class="num">' + u.cards + '</td><td class="num">' + u.active + '</td><td class="num">' + u.missTotal + '</td><td class="num">' + (u.accuracy === null ? '—' : u.accuracy + '%') + '</td><td class="num"><b>' + u.score + '</b></td></tr>';
+    });
+    $('unitList').innerHTML = ul;
+  }
+}
+
+/* ---------- 인쇄: A4 오답 복습 시험지 ---------- */
+function printSelection() {
+  var mode = $('pwMode').value, scope = $('pwScope').value, bk = $('pwBook').value;
+  var list = S.cards.slice();
+  if (bk && bk !== 'all') list = list.filter(function (c) { return c.bookId === bk; });
+  var t = todayStr();
+  if (scope === 'due') list = list.filter(function (c) { return c.stage < MAX_STAGE && c.nextReview && c.nextReview <= t; });
+  else if (scope === 'weak') {
+    var keys = {}; top3().forEach(function (u) { keys[u.key] = 1; });
+    list = list.filter(function (c) { return keys[c.bookId + '|' + (c.unit || '').trim()] === 1; });
+  }
+  return { list: list, mode: mode, scope: scope, book: bk };
+}
+function qBlockHtml(c, no, mode) {
+  var meta = escHtml(bookName(c.bookId)) + (c.unit ? ' · ' + escHtml(c.unit) : '');
+  var tag = escHtml(kindLabel(c.kind)) + ' · ' + escHtml(reasonLabel(c.reason));
+  var h = '<div class="qblock' + (mode === 'inline' ? ' inl' : '') + '">'
+    + '<div class="qh"><span class="qno">' + no + '</span><span class="qmeta">' + meta + '</span><span class="qtag">' + tag + '</span></div>'
+    + '<div class="qtext">' + escHtml(c.question) + '</div>';
+  if (mode === 'only') h += '<div class="qspace"></div>';
+  if (mode === 'inline') {
+    h += '<div class="qans"><b>정답</b>' + escHtml(c.answer || '정답 미입력') + '</div>';
+    if (c.explanation) h += '<div class="qexp"><b>해설</b>' + escHtml(c.explanation) + '</div>';
+  }
+  return h + '</div>';
+}
+function aBlockHtml(c, no) {
+  var meta = escHtml(bookName(c.bookId)) + (c.unit ? ' · ' + escHtml(c.unit) : '');
+  var h = '<div class="ablock"><span class="ano">' + no + '</span><div class="abody"><div class="ameta">' + meta + '</div>'
+    + '<div class="aans"><b>정답</b>' + escHtml(c.answer || '정답 미입력') + '</div>';
+  if (c.explanation) h += '<div class="aexp"><b>해설</b>' + escHtml(c.explanation) + '</div>';
+  return h + '</div></div>';
+}
+function pheadHtml(title, sub, pageNo, pageCount, scoreBox, total) {
+  var right = scoreBox
+    ? '이름 <span class="blank"></span> 점수 <span class="blank sm"></span> / ' + total + '<br><b>' + pageNo + ' / ' + pageCount + '쪽</b>'
+    : '<b>' + pageNo + ' / ' + pageCount + '쪽</b>';
+  return '<div class="phead"><div class="phl"><div class="ptitle">' + escHtml(title) + '</div><div class="psub">' + escHtml(sub) + '</div></div><div class="phr">' + right + '</div></div>';
+}
+function measureBlocks(htmls) {
+  var m = document.createElement('div');
+  m.className = 'pwmeasure';
+  m.innerHTML = htmls.join('');
+  document.body.appendChild(m);
+  var hs = [], ch = m.children, pxmm = 96 / 25.4;
+  for (var i = 0; i < ch.length; i++) hs.push(ch[i].getBoundingClientRect().height / pxmm);
+  document.body.removeChild(m);
+  return hs;
+}
+function paginateIndices(heights, cap, gap) {
+  var pages = [], cur = [], used = 0, tooLong = 0;
+  for (var i = 0; i < heights.length; i++) {
+    var h = heights[i];
+    if (h > cap) tooLong++;
+    var add = cur.length ? gap + h : h;
+    if (cur.length && used + add > cap) { pages.push(cur); cur = []; used = 0; add = h; }
+    cur.push(i); used += add;
+  }
+  if (cur.length) pages.push(cur);
+  return { pages: pages, tooLong: tooLong };
+}
+function renderPrint() {
+  var host = $('printPreview'); if (!host) return;
+  var sel = printSelection();
+  var mode = sel.mode, list = sel.list;
+  var today = todayStr();
+  var title = ($('pwTitle').value || '').trim() || '회독오답킷 오답 복습 시험지';
+  var info = $('printInfo'), warn = $('printWarn');
+  info.textContent = ''; warn.hidden = true; warn.textContent = '';
+  if (!list.length) {
+    var why = sel.scope === 'due' ? '오늘 복습 대상이 없습니다. 문제 범위를 [전체 카드]로 바꾸거나 오늘 복습할 카드를 등록하세요.'
+      : (sel.scope === 'weak' ? '취약 단원이 아직 없습니다. 카드를 등록하고 오답 이유를 태그하세요.' : '오답·핵심 개념 카드를 먼저 등록하세요.');
+    host.innerHTML = '<div class="psheetWrap"><div class="psheet"><div class="pempty">인쇄할 카드가 없습니다.<br>' + escHtml(why) + '</div></div></div>';
+    PRINT = { pages: 1, questions: 0, mode: mode, scope: sel.scope, title: title, keyPages: 0 };
+    info.textContent = '0문항 — 인쇄할 카드가 없습니다.';
+    fitSheets();
+    return;
+  }
+  var HEAD = 15.5, FOOT = 6, SAFE = 3, GAP = 2.6, GAPK = 2.0;
+  var cap = 273 - HEAD - FOOT - SAFE;
+  var scopeText = { due: '오늘 복습 대상', weak: '취약 단원 TOP 3', all: '전체 카드' }[sel.scope];
+  var bookText = (sel.book && sel.book !== 'all') ? bookName(sel.book) : '전체 과목';
+  var modeText = { only: '문제만 · 정답·해설 숨김', inline: '문제 + 정답·해설 함께', end: '문제 먼저 · 정답·해설은 마지막 장' }[mode];
+  var subBase = '대상: ' + scopeText + ' · ' + bookText + ' · ' + list.length + '문항 · ' + modeText + ' · ' + today;
+  var qHtmls = list.map(function (c, i) { return qBlockHtml(c, i + 1, mode); });
+  var qHeights = measureBlocks(qHtmls);
+  var qp = paginateIndices(qHeights, cap, GAP);
+  var totalPages = qp.pages.length, aPages = [], ap = null, aHtmls = [];
+  if (mode === 'end') {
+    aHtmls = list.map(function (c, i) { return aBlockHtml(c, i + 1); });
+    ap = paginateIndices(measureBlocks(aHtmls), cap, GAPK);
+    aPages = ap.pages;
+    totalPages += aPages.length;
+  }
+  var L = lim();
+  var wm = L ? '<div class="pw-wm w1">' + escHtml(L.msg.wm) + '</div><div class="pw-wm w2">' + escHtml(L.msg.wm) + '</div>' : '';
+  var footL = '회독오답킷 StudyLoopKit · 오답 복습 시험지 · ' + today;
+  var out = '', pageNo = 0;
+  qp.pages.forEach(function (pg) {
+    pageNo++;
+    var bodyHtml = '';
+    pg.forEach(function (idx) { bodyHtml += qHtmls[idx]; });
+    var sub = subBase + (mode === 'end' ? ' · 문제' : '');
+    out += '<div class="psheetWrap"><div class="psheet">'
+      + pheadHtml(title, sub, pageNo, totalPages, true, list.length)
+      + '<div class="pblocks">' + bodyHtml + '</div>'
+      + '<div class="pfoot"><span>' + escHtml(footL) + '</span><span>' + pageNo + ' / ' + totalPages + '쪽</span></div>'
+      + wm + '</div></div>';
+  });
+  if (mode === 'end') {
+    var aSub = '대상: ' + scopeText + ' · ' + bookText + ' · ' + list.length + '문항 정답·해설 · ' + today;
+    aPages.forEach(function (pg) {
+      pageNo++;
+      var bodyHtml = '';
+      pg.forEach(function (idx) { bodyHtml += aHtmls[idx]; });
+      out += '<div class="psheetWrap"><div class="psheet">'
+        + pheadHtml('정답·해설 — ' + title, aSub, pageNo, totalPages, false, list.length)
+        + '<div class="pblocks">' + bodyHtml + '</div>'
+        + '<div class="pfoot"><span>' + escHtml(footL) + '</span><span>' + pageNo + ' / ' + totalPages + '쪽</span></div>'
+        + wm + '</div></div>';
+    });
+  }
+  host.innerHTML = out;
+  PRINT = { pages: totalPages, questions: list.length, mode: mode, scope: sel.scope, title: title, keyPages: aPages.length };
+  var inf = totalPages + '쪽 · ' + list.length + '문항 · ' + modeText + ' · ' + scopeText + ' / ' + bookText;
+  if (mode === 'end') inf += ' (문제 ' + qp.pages.length + '쪽 + 정답·해설 ' + aPages.length + '쪽)';
+  info.textContent = inf;
+  var tooLong = qp.tooLong + (ap ? ap.tooLong : 0);
+  if (tooLong > 0) {
+    warn.hidden = false;
+    warn.textContent = '내용이 아주 긴 카드 ' + tooLong + '건은 한 쪽에 다 들어가지 않아 일부가 잘릴 수 있습니다. [수정]에서 문제·해설을 줄이거나 나눠 주세요.';
+  }
+  fitSheets();
+}
+function fitSheets() {
+  var wraps = document.querySelectorAll('#printPreview .psheetWrap');
+  for (var i = 0; i < wraps.length; i++) {
+    var w = wraps[i], sh = w.querySelector('.psheet'); if (!sh) continue;
+    var W = w.clientWidth; if (!W) continue;
+    var s = Math.min(1, W / (210 * 96 / 25.4));
+    w.style.height = (297 * 96 / 25.4 * s) + 'px';
+    sh.style.transform = 'scale(' + s + ')';
+  }
+}
+function doPrint() { window.print(); }
+
+/* ---------- CSV · JSON ---------- */
+function csvSafe(v) {
+  var s = (v == null ? '' : String(v));
+  if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+  return s;
+}
+function csvCell(v) {
+  var s = csvSafe(v);
+  if (/[",\r\n]/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
+  return s;
+}
+function csvLine(arr) { return arr.map(csvCell).join(','); }
+
+function buildCardsCsv() {
+  var rows = [];
+  rows.push(['번호', '종류', '과목', '단원', '문제', '정답', '해설', '오답이유', '복습단계', '다음복습일', '맞힘', '틀림', '정답률(%)', '등록일']);
+  S.cards.forEach(function (c) {
+    var rev = c.stats.hit + c.stats.miss;
+    rows.push([c.id, kindLabel(c.kind), bookNameCsv(c.bookId), c.unit, c.question, c.answer, c.explanation, reasonLabel(c.reason),
+      stageText(c), c.stage >= MAX_STAGE ? '' : (c.nextReview || ''), c.stats.hit, c.stats.miss,
+      rev ? Math.round(c.stats.hit / rev * 100) : '', c.created]);
+  });
+  var st = stats();
+  rows.push([]);
+  rows.push(['[요약]', '']);
+  rows.push(['전체 카드', st.cardsTotal]);
+  rows.push(['복습 중', st.active]);
+  rows.push(['숙달 완료', st.mastered]);
+  rows.push(['오늘 복습 대상', st.dueToday + st.overdue]);
+  st.reasons.forEach(function (r) { rows.push(['오답 이유 · ' + r.label, r.count]); });
+  return '\ufeff' + rows.map(csvLine).join('\r\n') + '\r\n';
+}
+function buildBooksCsv() {
+  var rows = [];
+  rows.push(['교재·과목', '단위', '회독', '완료', '총량', '회독률(%)', '시험일', 'D-day', '전체 진행률(%)', '남은 수량', '일일 권장량']);
+  S.books.forEach(function (b) {
+    var bs = bookStat(b);
+    var dd = bs.daysLeft === null ? '' : (bs.daysLeft > 0 ? 'D-' + bs.daysLeft : (bs.daysLeft === 0 ? 'D-day' : 'D+' + (-bs.daysLeft)));
+    b.rounds.forEach(function (r, i) {
+      var done = roundDone(b, i);
+      rows.push([b.name, b.unit, (i + 1) + '회독', done, b.total, Math.round(done / b.total * 100), b.examDate || '', dd, bs.pct, bs.remaining, bs.daily === null ? '' : bs.daily]);
+    });
+  });
+  return '\ufeff' + rows.map(csvLine).join('\r\n') + '\r\n';
+}
+function downloadText(filename, text, mime) {
+  var blob = new Blob([text], { type: mime || 'text/csv;charset=utf-8' });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click();
+  setTimeout(function () { if (a.parentNode) a.parentNode.removeChild(a); URL.revokeObjectURL(url); }, 500);
+}
+function downloadCardsCsv() {
+  try { downloadText('StudyLoopKit_오답노트_' + todayStr() + '.csv', buildCardsCsv(), 'text/csv;charset=utf-8'); toast('CSV를 저장했습니다 — 카드 ' + S.cards.length + '건'); }
+  catch (e) { toast('CSV 저장에 실패했습니다.'); }
+}
+function downloadBooksCsv() {
+  try { downloadText('StudyLoopKit_회독현황_' + todayStr() + '.csv', buildBooksCsv(), 'text/csv;charset=utf-8'); toast('CSV를 저장했습니다 — 교재 ' + S.books.length + '개'); }
+  catch (e) { toast('CSV 저장에 실패했습니다.'); }
+}
+function backupObj() { return { app: 'studyloop', v: 1, exportedAt: nowStamp(), books: S.books, cards: S.cards }; }
+function downloadJson() {
+  try { downloadText('StudyLoopKit_백업_' + todayStr() + '.json', JSON.stringify(backupObj(), null, 2), 'application/json'); toast('JSON 백업을 저장했습니다 — 과목 ' + S.books.length + ' · 카드 ' + S.cards.length); }
+  catch (e) { toast('JSON 백업 저장에 실패했습니다.'); }
+}
+function restoreObj(obj) {
+  if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return { ok: false, error: '백업 파일 형식이 올바르지 않습니다.' };
+  if (obj.app !== 'studyloop' || obj.v !== 1) return { ok: false, error: '회독오답킷(StudyLoopKit) JSON 백업 파일이 아닙니다.' };
+  if (!Array.isArray(obj.books) || !Array.isArray(obj.cards)) return { ok: false, error: '백업 파일 형식이 올바르지 않습니다(books·cards 배열 없음).' };
+  var rawB = obj.books.length, rawC = obj.cards.length;
+  var norm = normalizeData(obj.books, obj.cards);
+  if (!norm.books.length && !norm.cards.length && (rawB || rawC)) return { ok: false, error: '백업 파일에 불러올 수 있는 교재·카드가 없습니다.' };
+  S.books = norm.books; S.cards = norm.cards;
+  var cut = applyLimits();
+  saveAll();
+  return { ok: true, count: S.cards.length, books: S.books.length, cut: cut };
+}
+function handleJsonFile(file) {
+  if (!file) return;
+  var fr = new FileReader();
+  fr.onload = function () {
+    var obj;
+    try { obj = JSON.parse(String(fr.result)); }
+    catch (e) { toast('JSON 파일을 읽을 수 없습니다 — 파일이 손상되었거나 JSON이 아닙니다.'); return; }
+    var r = restoreObj(obj);
+    if (r.ok) toast('백업을 복원했습니다 — 과목 ' + S.books.length + ' · 카드 ' + S.cards.length + ((r.cut && (r.cut.books || r.cut.cards)) ? ' (일부 제한으로 잘림)' : ''));
+    else toast(r.error);
+    renderAll();
+  };
+  fr.onerror = function () { toast('JSON 파일을 읽을 수 없습니다.'); };
+  fr.readAsText(file);
+}
+
+/* ---------- 폼: 교재 ---------- */
+function resetBookForm() {
+  editingBookId = null;
+  $('bkName').value = ''; $('bkUnit').value = '단원'; $('bkTotal').value = ''; $('bkTarget').value = '3'; $('bkExam').value = '';
+  $('bookFormTitle').textContent = '① 교재·과목 등록 — 회독 진도와 시험 D-day';
+  $('bkSaveBtn').textContent = '교재 등록';
+  $('bkCancelBtn').hidden = true;
+  var w = $('bookWarn'); w.hidden = true; w.textContent = '';
+}
+function saveBookFromForm() {
+  var warn = $('bookWarn'); warn.hidden = true; warn.textContent = '';
+  var name = $('bkName').value.trim();
+  var unit = $('bkUnit').value;
+  var totalRaw = $('bkTotal').value.trim();
+  var target = parseInt($('bkTarget').value, 10) || 1;
+  var exam = $('bkExam').value.trim();
+  var errs = [];
+  if (!name) errs.push('교재·과목 이름을 입력하세요.');
+  if (!/^\d+$/.test(totalRaw)) errs.push('총 단원/페이지/문항 수는 1~20000 사이의 숫자로 입력하세요.');
+  else { var tv = parseInt(totalRaw, 10); if (tv < 1 || tv > 20000) errs.push('총 단원/페이지/문항 수는 1~20000 사이로 입력하세요.'); }
+  if (target < 1 || target > 10) errs.push('목표 회독은 1~10회 사이로 선택하세요.');
+  if (exam && !isYmd(exam)) errs.push('시험일 형식이 올바르지 않습니다 (YYYY-MM-DD).');
+  for (var i = 0; i < S.books.length; i++) {
+    if (S.books[i].id !== editingBookId && S.books[i].name === name) errs.push('같은 이름의 교재·과목이 이미 있습니다.');
+  }
+  if (!editingBookId) { var L = lim(); if (L && S.books.length >= L.maxBooks) errs.push(L.msg.book); }
+  if (errs.length) {
+    warn.innerHTML = errs.map(function (e) { return '<div>• ' + escHtml(e) + '</div>'; }).join('');
+    warn.hidden = false; toast(errs[0]); return false;
+  }
+  var tv2 = parseInt(totalRaw, 10);
+  if (editingBookId) {
+    var b = bookById(editingBookId);
+    if (!b) { resetBookForm(); return false; }
+    b.name = name; b.unit = unit; b.total = tv2; b.examDate = exam;
+    var nr = [];
+    for (var r = 0; r < target; r++) nr.push({ done: r < b.rounds.length ? Math.min(tv2, roundDone(b, r)) : 0 });
+    b.rounds = nr; b.target = target;
+    toast('교재·과목을 수정했습니다.');
+  } else {
+    var rounds = [];
+    for (var k = 0; k < target; k++) rounds.push({ done: 0 });
+    S.books.push({ id: nextBookIdFrom(S.books), name: name, unit: unit, total: tv2, target: target, examDate: exam, created: todayStr(), rounds: rounds });
+    toast('교재·과목을 등록했습니다 — ' + name);
+  }
+  saveAll(); resetBookForm(); renderAll();
+  return true;
+}
+function editBook(id) {
+  var b = bookById(id); if (!b) return;
+  editingBookId = b.id;
+  $('bkName').value = b.name; $('bkUnit').value = b.unit; $('bkTotal').value = b.total; $('bkTarget').value = String(b.rounds.length); $('bkExam').value = b.examDate || '';
+  $('bookFormTitle').textContent = '① 교재·과목 수정 — ' + b.name;
+  $('bkSaveBtn').textContent = '수정 저장';
+  $('bkCancelBtn').hidden = false;
+  $('bookWarn').hidden = true;
+  if ($('bookFormCard').scrollIntoView) $('bookFormCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+function deleteBook(id) {
+  var b = bookById(id); if (!b) return;
+  var n = S.cards.filter(function (c) { return c.bookId === id; }).length;
+  if (n > 0) {
+    var m = '오답·개념 카드 ' + n + '건이 연결된 과목은 삭제할 수 없습니다. 먼저 카드를 삭제하거나 수정에서 과목을 바꾸세요.';
+    toast(m);
+    var w = $('bookWarn'); w.textContent = m; w.hidden = false;
+    return;
+  }
+  if (!window.confirm('‘' + b.name + '’ 교재·과목을 삭제할까요? 회독 기록도 함께 지워집니다.')) return;
+  S.books = S.books.filter(function (x) { return x.id !== id; });
+  if (editingBookId === id) resetBookForm();
+  saveAll(); renderAll(); toast('교재·과목을 삭제했습니다.');
+}
+
+/* ---------- 폼: 카드 ---------- */
+function resetCardForm() {
+  editingCardId = null;
+  $('cdKind').value = 'wrong'; $('cdUnit').value = ''; $('cdReason').value = 'concept';
+  $('cdQuestion').value = ''; $('cdAnswer').value = ''; $('cdExplanation').value = '';
+  $('cardFormTitle').textContent = '③ 오답·핵심 개념 등록';
+  $('cdSaveBtn').textContent = '카드 등록 — D+1 복습 예약';
+  $('cdCancelBtn').hidden = true;
+  $('cardFormHint').textContent = '등록일 기준 D+1(내일)이 첫 복습일입니다.';
+  var w = $('cardWarn'); w.hidden = true; w.textContent = '';
+}
+function saveCardFromForm() {
+  var warn = $('cardWarn'); warn.hidden = true; warn.textContent = '';
+  var kind = $('cdKind').value === 'concept' ? 'concept' : 'wrong';
+  var bookId = $('cdBook').value;
+  var unit = $('cdUnit').value.trim();
+  var reason = $('cdReason').value;
+  var q = $('cdQuestion').value.trim();
+  var ans = $('cdAnswer').value.trim();
+  var exp = $('cdExplanation').value.trim();
+  var errs = [];
+  if (!q) errs.push('문제를 입력하세요.');
+  if (q.length > 2000) errs.push('문제는 2000자 이하로 입력하세요.');
+  if (!reasonById(reason)) errs.push('오답 이유를 선택하세요.');
+  if (bookId && !bookById(bookId)) bookId = '';
+  if (!editingCardId) { var L = lim(); if (L && S.cards.length >= L.maxCards) errs.push(L.msg.card); }
+  if (errs.length) {
+    warn.innerHTML = errs.map(function (e) { return '<div>• ' + escHtml(e) + '</div>'; }).join('');
+    warn.hidden = false; toast(errs[0]); return false;
+  }
+  if (editingCardId) {
+    var c = cardById(editingCardId);
+    if (!c) { resetCardForm(); return false; }
+    c.kind = kind; c.bookId = bookId; c.unit = unit; c.reason = reason; c.question = q; c.answer = ans; c.explanation = exp;
+    toast('카드를 수정했습니다 — 복습 단계는 그대로입니다.');
+  } else {
+    var t = todayStr();
+    var nc = { id: nextCardIdFrom(S.cards, t), kind: kind, bookId: bookId, unit: unit, question: q, answer: ans, explanation: exp, reason: reason,
+      stage: 0, nextReview: addDays(t, 1), created: t, stats: { hit: 0, miss: 0 } };
+    S.cards.push(nc);
+    toast('카드를 등록했습니다 — 첫 복습 ' + nc.nextReview + ' (D+1)');
+  }
+  saveAll(); resetCardForm(); renderAll();
+  return true;
+}
+function editCard(id) {
+  var c = cardById(id); if (!c) return;
+  editingCardId = c.id;
+  $('cdKind').value = c.kind; $('cdBook').value = c.bookId || ''; $('cdUnit').value = c.unit; $('cdReason').value = c.reason;
+  $('cdQuestion').value = c.question; $('cdAnswer').value = c.answer; $('cdExplanation').value = c.explanation;
+  $('cardFormTitle').textContent = '③ 오답·핵심 개념 수정 — ' + c.id;
+  $('cdSaveBtn').textContent = '수정 저장';
+  $('cdCancelBtn').hidden = false;
+  $('cardFormHint').textContent = '수정해도 복습 단계(현재 ' + stageText(c) + ')와 다음 복습일은 유지됩니다.';
+  $('cardWarn').hidden = true;
+  if ($('cardFormCard').scrollIntoView) $('cardFormCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+function deleteCard(id) {
+  var c = cardById(id); if (!c) return;
+  if (!window.confirm('이 카드를 삭제할까요? 복습 기록도 함께 지워집니다.\n\n' + c.question.slice(0, 60))) return;
+  S.cards = S.cards.filter(function (x) { return x.id !== id; });
+  if (editingCardId === id) resetCardForm();
+  saveAll(); renderAll(); toast('카드를 삭제했습니다.');
+}
+
+/* ---------- 예시 · 초기화 ---------- */
+function loadSample(force) {
+  if (!force && (S.books.length || S.cards.length) && !sampleArmed) {
+    sampleArmed = true;
+    toast('이미 자료가 있습니다. 한 번 더 누르면 기존 자료를 덮어쓰고 예시로 채웁니다.');
+    if (sampleTimer) clearTimeout(sampleTimer);
+    sampleTimer = setTimeout(function () { sampleArmed = false; }, 5000);
+    return false;
+  }
+  sampleArmed = false;
+  var t = todayStr();
+  var ymd = function (n) { return addDays(t, n); };
+  S.books = [
+    { id: 'B-001', name: '수능 국어 기출 500제', unit: '문항', total: 500, target: 3, examDate: ymd(45), created: ymd(-10), rounds: [{ done: 180 }, { done: 0 }, { done: 0 }] },
+    { id: 'B-002', name: '공무원 헌법 판례 300', unit: '페이지', total: 300, target: 2, examDate: ymd(30), created: ymd(-5), rounds: [{ done: 120 }, { done: 0 }] }
+  ];
+  var raw = [
+    { kind: 'wrong', bookId: 'B-001', unit: '문법 3단원', question: '다음 중 높임 표현이 바르게 쓰인 문장은?', answer: '③ 할머니께서 진지를 드신다.', explanation: '‘드시다’는 ‘먹다’의 높임말이고 ‘진지’도 높임 표현입니다. ‘어머니께서 진지를 잡수신다’처럼 주체와 어휘가 함께 맞아야 합니다.', reason: 'concept', stage: 2, nextReview: t, created: ymd(-11), stats: { hit: 2, miss: 0 } },
+    { kind: 'wrong', bookId: 'B-001', unit: '문학 5단원', question: '다음 시에서 화자의 정서로 가장 알맞은 것은?', answer: '① 그리움과 체념', explanation: '떠나간 임을 그리워하면서도 돌아오지 않음을 받아들이는 체념의 정서가 드러납니다. 시간이 없어 마지막 두 문제를 못 푼 채 넘긴 유형입니다.', reason: 'time', stage: 1, nextReview: ymd(-1), created: ymd(-7), stats: { hit: 1, miss: 1 } },
+    { kind: 'wrong', bookId: 'B-001', unit: '비문학 2단원', question: '지난해 매출 400억 원에서 올해 매출 500억 원으로 늘었다. 증가율은? (계산 실수 주의)', answer: '25%', explanation: '(500 − 400) ÷ 400 × 100 = 25%. 분모를 올해 매출로 잘못 잡으면 20%가 되어 함정 선지에 걸립니다.', reason: 'calc', stage: 0, nextReview: ymd(-2), created: ymd(-3), stats: { hit: 0, miss: 0 } },
+    { kind: 'wrong', bookId: 'B-001', unit: '문법 3단원', question: '‘밟다’의 활용형으로 옳은 것은?', answer: '① 밟고, 밟아', explanation: '‘밟다’는 받침이 ㄼ이지만 ‘밟-’은 [밥]으로 발음하고, 활용하면 ‘밟고[밥꼬] · 밟아[발바]’가 됩니다.', reason: 'concept', stage: 3, nextReview: ymd(2), created: ymd(-21), stats: { hit: 3, miss: 0 } },
+    { kind: 'concept', bookId: 'B-002', unit: '기본권 2단원', question: '헌법 제37조 제2항의 기본권 제한 요건 네 가지를 쓰시오.', answer: '법률에 의한 제한 · 국가안전보장 · 질서유지 · 공공복리를 위하여 필요한 경우', explanation: '기본권 제한은 과잉금지원칙으로 통제되며, 본질적인 내용은 침해할 수 없습니다.', reason: 'memory', stage: 1, nextReview: ymd(1), created: ymd(-4), stats: { hit: 1, miss: 0 } },
+    { kind: 'wrong', bookId: 'B-002', unit: '기본권 2단원', question: '위헌법률심판의 제청권자에 해당하지 않는 것은?', answer: '② 대법원장', explanation: '대법원장은 제청권자가 아닙니다. 법원·당사자·법령 제정 기관 등이 제청을 신청하고, 대법원은 위헌 여부만 판단합니다.', reason: 'trap', stage: 0, nextReview: t, created: ymd(-1), stats: { hit: 0, miss: 0 } }
+  ];
+  S.cards = [];
+  raw.forEach(function (r) {
+    var c = normCard(r);
+    c.id = nextCardIdFrom(S.cards, t);
+    S.cards.push(c);
+  });
+  saveAll(); resetBookForm(); resetCardForm(); renderAll();
+  toast('예시를 채웠습니다 — 오늘 복습 4건 · 취약 단원 TOP 3를 확인해 보세요.');
+  return true;
+}
+function resetAll() {
+  S.books = []; S.cards = [];
+  S.settings = { pwMode: 'only', pwScope: 'due', pwBook: 'all', pwTitle: '' };
+  try { localStorage.removeItem(LS_BOOKS); localStorage.removeItem(LS_CARDS); localStorage.removeItem(LS_SET); } catch (e) { /* ignore */ }
+  resetBookForm(); resetCardForm();
+  applySettingsToInputs();
+  $('resetConfirm').hidden = true;
+  renderAll();
+  toast('모든 데이터를 초기화했습니다.');
+}
+
+/* ---------- 설정 반영 ---------- */
+function applySettingsToInputs() {
+  fillSelects();
+  $('pwMode').value = S.settings.pwMode; $('pwScope').value = S.settings.pwScope;
+  $('pwTitle').value = S.settings.pwTitle || '';
+  var sel = $('pwBook'), ok = false;
+  for (var i = 0; i < sel.options.length; i++) if (sel.options[i].value === S.settings.pwBook) ok = true;
+  sel.value = ok ? S.settings.pwBook : 'all';
+}
+function readPrintSettings() {
+  S.settings.pwMode = $('pwMode').value; S.settings.pwScope = $('pwScope').value;
+  S.settings.pwBook = $('pwBook').value; S.settings.pwTitle = ($('pwTitle').value || '').slice(0, 50);
+  saveAll();
+}
+
+/* ---------- 전체 렌더 ---------- */
+function renderAll() {
+  fillSelects();
+  var st = stats();
+  renderKpi(st); renderBooks(st); renderToday(st); renderCardList(st); renderDash(st); renderPrint();
+}
+
+/* ---------- 이벤트 ---------- */
+function onClick(e) {
+  var el = e.target && e.target.closest ? e.target.closest('[data-act]') : null;
+  if (!el) return;
+  var act = el.getAttribute('data-act');
+  var id = el.getAttribute('data-id') || '';
+  var r = parseInt(el.getAttribute('data-r') || '', 10);
+  if (act === 'editBook') { editBook(id); return; }
+  if (act === 'delBook') { deleteBook(id); return; }
+  if (act === 'roundDone') {
+    var b = bookById(id); if (!b || isNaN(r) || r < 0 || r >= b.rounds.length) return;
+    b.rounds[r].done = b.total; saveAll(); renderAll();
+    toast((r + 1) + '회독 완료 체크 — 전체 진행률 ' + bookStat(b).pct + '%');
+    return;
+  }
+  if (act === 'hit' || act === 'miss') {
+    var res = reviewCard(id, act, todayStr());
+    if (res.ok) {
+      var days = res.nextReview ? daysBetween(todayStr(), res.nextReview) : 0;
+      if (act === 'hit') toast(res.stage >= MAX_STAGE ? '맞힘 — 숙달 완료! 이 카드의 복습을 마쳤습니다.' : '맞힘 — ' + (res.stage + 1) + '단계로 승급, 다음 복습 ' + res.nextReview + ' (D+' + days + ')');
+      else toast('틀림 — ' + (res.stage + 1) + '단계로 강등, 다음 복습 ' + res.nextReview + ' (D+' + days + ') 다시 예약');
+    } else toast(res.error);
+    renderAll();
+    return;
+  }
+  if (act === 'editCard') { editCard(id); return; }
+  if (act === 'delCard') { deleteCard(id); return; }
+  if (act === 'againCard') {
+    var c = cardById(id); if (!c) return;
+    c.stage = 0; c.nextReview = addDays(todayStr(), 1); saveAll(); renderAll();
+    toast('다시 도전 — 1단계, D+1 복습으로 되돌렸습니다.');
+    return;
+  }
+}
+function onChange(e) {
+  var t = e.target; if (!t) return;
+  if (t.getAttribute && t.getAttribute('data-act') === 'roundInput') {
+    var bid = t.getAttribute('data-id'), r = parseInt(t.getAttribute('data-r'), 10), b = bookById(bid);
+    if (b && r >= 0 && r < b.rounds.length) {
+      var v = parseInt(t.value, 10); if (isNaN(v) || v < 0) v = 0; if (v > b.total) v = b.total;
+      b.rounds[r].done = v; saveAll();
+      setTimeout(renderAll, 0);
+    }
+    return;
+  }
+  var id = t.id || '';
+  if (id === 'jsonFile') { var f = t.files && t.files[0]; if (f) handleJsonFile(f); t.value = ''; return; }
+  if (id === 'fltBook' || id === 'fltKind' || id === 'fltReason' || id === 'fltStage') { renderCardList(stats()); return; }
+  if (id === 'pwMode' || id === 'pwScope' || id === 'pwBook' || id === 'pwTitle') { readPrintSettings(); renderPrint(); return; }
+}
+function onInput(e) {
+  var t = e.target; if (!t) return;
+  if (t.id === 'fltSearch') { renderCardList(stats()); return; }
+  if (t.id === 'pwTitle') { readPrintSettings(); renderPrint(); return; }
+}
+
+function bind() {
+  document.addEventListener('click', onClick);
+  document.addEventListener('change', onChange);
+  document.addEventListener('input', onInput);
+  $('sampleBtn').addEventListener('click', function () { loadSample(false); });
+  $('bkSaveBtn').addEventListener('click', saveBookFromForm);
+  $('bkCancelBtn').addEventListener('click', function () { resetBookForm(); });
+  $('cdSaveBtn').addEventListener('click', saveCardFromForm);
+  $('cdCancelBtn').addEventListener('click', function () { resetCardForm(); });
+  $('printBtn').addEventListener('click', doPrint);
+  $('printBtn2').addEventListener('click', doPrint);
+  $('printTopBtn').addEventListener('click', function () {
+    var pr = $('printRoot');
+    if (pr && pr.scrollIntoView) pr.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  var cc = $('csvCardsBtn'); if (cc) cc.addEventListener('click', downloadCardsCsv);
+  var cb = $('csvBooksBtn'); if (cb) cb.addEventListener('click', downloadBooksCsv);
+  var jb = $('jsonBtn'); if (jb) jb.addEventListener('click', downloadJson);
+  $('resetBtn').addEventListener('click', function () { $('resetConfirm').hidden = false; });
+  $('resetNo').addEventListener('click', function () { $('resetConfirm').hidden = true; });
+  $('resetYes').addEventListener('click', resetAll);
+  window.addEventListener('resize', fitSheets);
+}
+
+/* ---------- 프로그램용 API ---------- */
+function apiAddBook(o) {
+  o = o || {};
+  var L = lim();
+  if (L && S.books.length >= L.maxBooks) return { ok: false, error: L.msg.book };
+  var name = String(o.name == null ? '' : o.name).trim().slice(0, 60);
+  if (!name) return { ok: false, error: '교재·과목 이름을 입력하세요.' };
+  for (var i = 0; i < S.books.length; i++) if (S.books[i].name === name) return { ok: false, error: '같은 이름의 교재·과목이 이미 있습니다.' };
+  var target = o.target === undefined ? 1 : o.target;
+  var raw = { id: nextBookIdFrom(S.books), name: name, unit: o.unit, total: o.total, target: target, examDate: o.examDate, created: o.created, rounds: o.rounds };
+  var b = normBook(raw);
+  if (!b) return { ok: false, error: '교재를 만들 수 없습니다.' };
+  S.books.push(b); saveAll(); renderAll();
+  return { ok: true, id: b.id };
+}
+function apiAddCard(o) {
+  o = o || {};
+  var L = lim();
+  if (L && S.cards.length >= L.maxCards) return { ok: false, error: L.msg.card };
+  var raw = {
+    kind: o.kind, bookId: o.bookId, unit: o.unit, question: o.question, answer: o.answer, explanation: o.explanation,
+    reason: o.reason, stage: o.stage === undefined ? 0 : o.stage, nextReview: o.nextReview,
+    created: o.created || todayStr(), stats: o.stats, id: o.id
+  };
+  var c = normCard(raw);
+  if (!c) return { ok: false, error: '문제를 입력하세요.' };
+  if (!c.id) c.id = nextCardIdFrom(S.cards, c.created);
+  var used = {}; S.cards.forEach(function (x) { used[x.id] = 1; });
+  while (used[c.id]) c.id = nextCardIdFrom(S.cards.concat([{ id: c.id }]), c.created);
+  if (c.bookId && !bookById(c.bookId)) c.bookId = '';
+  S.cards.push(c); saveAll(); renderAll();
+  return { ok: true, id: c.id };
+}
+
+window.__SL__ = {
+  isDemo: function () { return DEMO; },
+  state: function () { return JSON.parse(JSON.stringify({ books: S.books, cards: S.cards, settings: S.settings })); },
+  stats: stats,
+  bookStat: function (id) { var b = bookById(id); return b ? bookStat(b) : null; },
+  addDays: addDays, daysBetween: daysBetween, isYmd: isYmd, today: todayStr,
+  schedule: schedule,
+  review: function (id, result, dateStr) { var r = reviewCard(id, result, dateStr); renderAll(); return r; },
+  resetCard: function (id) {
+    var c = cardById(id); if (!c) return false;
+    c.stage = 0; c.nextReview = addDays(todayStr(), 1); saveAll(); renderAll(); return true;
+  },
+  addBook: apiAddBook, addCard: apiAddCard,
+  restoreObj: function (obj) { var r = restoreObj(obj); renderAll(); return r; },
+  buildCardsCsv: buildCardsCsv, buildBooksCsv: buildBooksCsv,
+  csvSafe: csvSafe, csvLine: csvLine,
+  printSelection: printSelection,
+  printInfo: function () { return JSON.parse(JSON.stringify(PRINT)); },
+  renderPrint: renderPrint,
+  dueCards: function (d) { return dueCards(d).map(function (c) { return c.id; }); },
+  top3: top3, unitStats: unitStats,
+  loadSample: function () { return loadSample(true); },
+  resetAll: resetAll,
+  exportBackup: backupObj,
+  toast: toast
+};
+
+/* ---------- 시작 ---------- */
+loadState();
+bind();
+applySettingsToInputs();
+renderAll();
+
+</script>
+<!--TB-FUNNEL-->
+<section class="tbf" id="tbFunnel" aria-label="정식판 구매 안내">
+<style>
+.tbf{max-width:1120px;margin:18px auto 0;padding:0 12px 8px;font-family:inherit;color:#0f1b2d;line-height:1.6;text-align:left}
+.tbf *{box-sizing:border-box}
+.tbf-card{border:1px solid #d9e3ee;border-radius:16px;background:#ffffff;padding:18px 16px;box-shadow:0 8px 22px rgba(15,27,45,.06)}
+.tbf-kicker{display:inline-block;font-size:12px;font-weight:800;color:#0e5b48;background:#e8f7f0;border:1px solid #bfe3d4;border-radius:999px;padding:4px 10px;margin:0 0 10px}
+.tbf h2{font-size:20px;line-height:1.3;margin:0 0 6px;letter-spacing:-.02em;color:#0f1b2d}
+.tbf-sub{font-size:13.5px;color:#475569;margin:0 0 12px}
+.tbf-trust{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:0;margin:0 0 14px}
+.tbf-trust li{font-size:12.5px;font-weight:700;color:#0f1b2d;background:#f3f7fb;border:1px solid #dbe5f0;border-radius:10px;padding:8px 10px;min-width:0;word-break:keep-all}
+.tbf-cmp{width:100%;border-collapse:collapse;margin:0 0 14px;font-size:12.5px;table-layout:fixed}
+.tbf-cmp th,.tbf-cmp td{border:1px solid #dbe5f0;padding:8px 8px;text-align:left;vertical-align:top;word-break:keep-all;overflow-wrap:anywhere}
+.tbf-cmp thead th{background:#f3f7fb;font-size:12px}
+.tbf-cmp th:first-child{width:24%}
+.tbf-cmp .win{background:#f1fbf6;font-weight:800;color:#0e5b48}
+.tbf-btns{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 8px}
+.tbf-btns a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 18px;border-radius:12px;font-size:14.5px;font-weight:900;text-decoration:none;text-align:center;line-height:1.35}
+.tbf-buy{flex:1 1 260px;background:#0e5b48;color:#ffffff !important}
+.tbf-alt{flex:1 1 160px;border:1px solid #c2d0dd;background:#ffffff;color:#0f1b2d !important}
+.tbf-note{font-size:11.5px;color:#64748b;margin:0}
+.tbf-faq{margin:14px 0 0;border-top:1px dashed #d9e3ee;padding-top:12px}
+.tbf-faq h3{font-size:15px;margin:0 0 6px;color:#0f1b2d}
+.tbf-faq details{border:1px solid #dbe5f0;border-radius:10px;padding:10px 12px;margin:6px 0;background:#fbfdff}
+.tbf-faq summary{font-size:13px;font-weight:800;cursor:pointer;color:#0f1b2d}
+.tbf-faq details p{font-size:12.5px;color:#475569;margin:6px 0 0}
+@media(max-width:600px){.tbf-trust{grid-template-columns:1fr}.tbf h2{font-size:18px}.tbf-cmp{font-size:11.5px}.tbf-cmp th,.tbf-cmp td{padding:6px 6px}}
+#tbSticky{position:fixed;left:0;right:0;bottom:0;z-index:9999;display:none;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid #d9e3ee;box-shadow:0 -6px 18px rgba(15,27,45,.12);font-family:inherit;text-align:left}
+#tbSticky.on{display:block}
+#tbSticky .in{max-width:1120px;margin:0 auto;display:flex;align-items:center;gap:8px}
+#tbSticky .tx{flex:1 1 auto;min-width:0;font-size:12px;line-height:1.35;color:#0f1b2d;font-weight:700;overflow:hidden;text-overflow:ellipsis}
+#tbSticky .tx b{display:block;font-size:13px;color:#0e5b48}
+#tbSticky a.go{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:10px;background:#0e5b48;color:#ffffff !important;font-size:13.5px;font-weight:900;text-decoration:none;white-space:nowrap}
+#tbSticky button.x{flex:0 0 auto;width:36px;height:44px;border:0;background:transparent;color:#64748b;font-size:18px;cursor:pointer}
+@media print{#tbSticky{display:none !important}}
+</style>
+<div class="tbf-card">
+  <span class="tbf-kicker">정식판 7,000원 · 1회 결제 · 평생 사용</span>
+  <h2>회독오답킷 정식판 — 체험판에서 확인하셨다면, 이제 제한 없이 쓰세요.</h2>
+  <p class="tbf-sub">설치·회원가입 없이 파일 하나로 동작합니다. 체험판의 모든 제한이 풀리고, 결제 후 바로 내려받아 지금부터 계속 씁니다.</p>
+  <ul class="tbf-trust">
+    <li>✓ 결제 즉시 다운로드 (크티)</li>
+    <li>✓ 1회 결제 · 평생 사용</li>
+    <li>✓ 설치·회원가입 없음</li>
+    <li>✓ 입력 자료 서버 전송 0</li>
+  </ul>
+  <table class="tbf-cmp">
+    <thead><tr><th>비교</th><th>체험판 (무료)</th><th class="win">정식판 (7,000원)</th></tr></thead>
+    <tbody>
+      <tr><td>가격</td><td>0원</td><td class="win">7,000원 · 1회 결제</td></tr>
+      <tr><td>사용 기간</td><td>무제한</td><td class="win">평생 소장 (파일 1개)</td></tr>
+      <tr><td>기능 제한</td><td>일부 제한·체험판 표시</td><td class="win">모든 제한 해제</td></tr>
+      <tr><td>받는 방법</td><td>지금 이 페이지</td><td class="win">크티 결제 즉시 다운로드 · 코드마켓 평일 24시간 이내 전달</td></tr>
+      <tr><td>설치·회원가입</td><td>없음</td><td class="win">없음 (동일)</td></tr>
+    </tbody>
+  </table>
+  <div class="tbf-btns">
+    <a class="tbf-buy" href="https://ctee.kr/item/store/130821" target="_blank" rel="noopener">크티에서 구매 — 7,000원 (즉시 다운로드) →</a>
+    <a class="tbf-alt" href="https://code-market.kr/resources/회독오답킷-회독-스케줄러-오답노트-취약-단원-top-3-a4-오답-시험지-출력기-6p7o" target="_blank" rel="noopener">코드마켓에서 보기</a>
+  </div>
+  <p class="tbf-note">크티: 결제 즉시 다운로드 · 코드마켓: 결제 확인 후 평일 24시간 이내 판매자 전달 · 문의·환불은 판매처 규정 기준입니다.</p>
+  
+</div>
+</section>
+<!--/TB-FUNNEL-->
+
+<!--TB-SIBLINGS-->
+<section class="tbsib" id="siblings" aria-label="함께 쓰는 무료 도구">
+  <h2>함께 쓰는 무료 도구</h2>
+  <p class="tbsib-lead">같이 쓰면 좋은 도구입니다. 모두 설치·회원가입 없이 브라우저에서만 동작하고, 입력 내용은 서버로 전송되지 않습니다.</p>
+  <div class="tbsib-grid">
+    <a class="tbsib-item" href="https://ellootools.com/quotekit-demo/" target="_blank" rel="noopener"><b>견적킷 QuoteKit</b><span>시공·인테리어 견적서 — 원가·마진·부가세·한글 금액과 A4 견적서 PDF</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/launchcheck/" target="_blank" rel="noopener"><b>LaunchCheck</b><span>출시 전 개인정보 처리방침·AI 고지 초안과 점검 결과</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/receiptkit/" target="_blank" rel="noopener"><b>영수증킷 ReceiptKit</b><span>영수증·카드내역을 경비 CSV로 — 계약서 위험 조항도 표시</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/fieldlog/" target="_blank" rel="noopener"><b>현장로그 FieldLog</b><span>현장 사진을 넣으면 사진+설명이 정리된 A4 작업일지 PDF</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/shiftcheck/" target="_blank" rel="noopener"><b>ShiftCheck</b><span>3교대 근무표의 중복·최소 휴식·주휴 위반을 브라우저에서 검사</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/yearend-kit/" target="_blank" rel="noopener"><b>연말정산 서류 취합</b><span>직원별 제출 현황과 독촉 문구 — 주민등록번호·금액 저장 없음</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/bidmargin/" target="_blank" rel="noopener"><b>낙찰계산킷 BidMargin Kit</b><span>경매 입찰 전 실질 총매입원가·취득세·최대 입찰가 계산</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/sellerpick/" target="_blank" rel="noopener"><b>셀러픽킷 SellerPick Kit</b><span>상품명 SEO·썸네일 규격·마진·손익분기 ROAS·상품 CSV 정리</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/datapick/" target="_blank" rel="noopener"><b>데이터픽킷 DataPick Kit</b><span>SEO 점검·표 추출·CSV 병합·PDF 병합과 텍스트 추출</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/orderkit/" target="_blank" rel="noopener"><b>발주변환킷 OrderKit</b><span>의뢰사 주문 표를 5대 택배사 CSV로 — 합포장·수식 방어</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/sessionkit/" target="_blank" rel="noopener"><b>회차킷 SessionKit</b><span>학원·필라테스 수강권 회차·출결·홀딩·미납 관리</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/subtitlekit/" target="_blank" rel="noopener"><b>자막픽킷 SubtitlePick Kit</b><span>SRT·VTT 자막 오류 진단·싱크·줄바꿈·용어 일괄 치환</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/adcheck/" target="_blank" rel="noopener"><b>협찬검수킷 AdCheckKit</b><span>공정위 표시 문구·위험 표현 87종·UTM/QR·해시태그 검수</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/rentkit/" target="_blank" rel="noopener"><b>임대정산킷 RentKit</b><span>호실 계약·관리비 안분·월세 수납·퇴실 정산 — 개인 임대인</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/laborcheck/" target="_blank" rel="noopener"><b>노무계약킷 LaborCheckKit</b><span>주휴·연차·퇴직금·4대보험 실수령·표준근로계약서 A4 인쇄</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/detailcut/" target="_blank" rel="noopener"><b>상세컷킷 DetailCutKit</b><span>상세페이지 긴 이미지 자동 분할·여백 트리밍·용량 최적화</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/clubsplit/" target="_blank" rel="noopener"><b>총무정산킷 ClubSplitKit</b><span>동호회·모임 회비·지출 더치페이·미납 독촉문·A4 정산표</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/lessonroll/" target="_blank" rel="noopener"><b>회차출결킷 LessonRollKit</b><span>공부방·PT·미용실 회차권 차감·보강·재등록 문자</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/freebill/" target="_blank" rel="noopener"><b>프리랜서정산킷 FreeBillKit</b><span>3.3% 원천징수·분할 입금·미수금 독촉·A4 견적서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/sitedoc/" target="_blank" rel="noopener"><b>현장공무킷 SiteDocKit</b><span>작업일보·일용직 노무비(15만 원 공제)·자재검수·A4 사진대지</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/menumargin/" target="_blank" rel="noopener"><b>메뉴마진킷 MenuMarginKit</b><span>카페·음식점 메뉴 원가·배달 수수료 반영 실마진과 목표 마진 역산</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/shiftroster/" target="_blank" rel="noopener"><b>교대근무킷 ShiftRosterKit</b><span>3교대 근무표·주휴·야간·연장수당·4대보험·A4 급여명세서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/receipt2csv/" target="_blank" rel="noopener"><b>Receipt2CSV (EN)</b><span>영수증 사진을 QuickBooks·Xero용 CSV로 바꾸는 글로벌 도구</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/importmargin/" target="_blank" rel="noopener"><b>직구마진킷 ImportMarginKit</b><span>해외구매대행 원가·관세·부가세·마켓 수수료·마진 계산</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/docform/" target="_blank" rel="noopener"><b>서식문서킷 DocFormKit</b><span>재직·경력·퇴직증명서·위임장·차용증·합의서 12종 A4 문서 즉시 인쇄</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/aptadmin/" target="_blank" rel="noopener"><b>단지관리킷 AptAdminKit</b><span>아파트 시설점검·하자보수·장기수선충당금·비교견적·A4 보고서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/revisit/" target="_blank" rel="noopener"><b>예약리콜킷 RevisitKit</b><span>미용실·네일 1인샵 시술 주기 리콜·정액권 잔액·카톡 문구 관리</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/localpdf/" target="_blank" rel="noopener"><b>로컬PDF킷 LocalPDFKit</b><span>PDF 합치기·나누기·회전·워터마크·이미지 PDF — 서버 업로드 0</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/cardnews/" target="_blank" rel="noopener"><b>카드뉴스킷 CardNewsKit</b><span>1080×1080·1080×1350 인스타·블로그 카드뉴스 제작과 PNG·ZIP 저장</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/biztrip/" target="_blank" rel="noopener"><b>출장경비킷 BizTripKit</b><span>출장 유류비·통행료·숙박·식대 정산과 A4 지출결의서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/giftledger/" target="_blank" rel="noopener"><b>경조사맞교환킷 GiftLedgerKit</b><span>축의금·부의금 장부, 사람별 주고받은 내역 검색과 내 행사 정산</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/propbrief/" target="_blank" rel="noopener"><b>부동산브리핑킷 PropBriefKit</b><span>매물 비교·취득세·중개보수·대출 한도·수익률 계산과 A4 매물 브리핑서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/seatplan/" target="_blank" rel="noopener"><b>행사좌석킷 SeatPlanKit</b><span>결혼식·세미나 하객 좌석 배치·정원 초과 경고·A4 좌석 배치도·안내 명단표 인쇄</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/blurkit/" target="_blank" rel="noopener"><b>사진가림킷 PhotoBlurKit</b><span>얼굴·번호판·주소·계좌번호 가림 + EXIF 위치정보 자동 삭제</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/wagereverse/" target="_blank" rel="noopener"><b>인건비역산킷 WageReverseKit</b><span>실수령액에서 세전 월급·사업주 4대보험·퇴직충당금 역산과 A4 인건비 내역서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/careguide/" target="_blank" rel="noopener"><b>시술안내킷 CareGuideKit</b><span>피부·네일·헤어·필라테스 시술 후 주의사항과 재방문 안내문·A4 안내지</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/freightrate/" target="_blank" rel="noopener"><b>운임단가킷 FreightRateKit</b><span>화물·용달·택배 운임·부피중량·팔레트 적재 계산과 A4 운임 견적서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/tripsplit/" target="_blank" rel="noopener"><b>여행정산킷 TripSplitKit</b><span>다통화 여행 경비·멤버 가중치·최소 송금 경로와 A4 정산서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/foodlabel/" target="_blank" rel="noopener"><b>식자재라벨킷 FoodLabelKit</b><span>식품 표시사항·알레르기 19종·소비기한·영양성분 A4 라벨지 인쇄</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/utmkit/" target="_blank" rel="noopener"><b>마케팅링크킷 UTMKit</b><span>인스타·블로그·유튜브·카톡 UTM 링크 8채널 일괄 생성·규칙 검증·QR 코드</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/legalnotice/" target="_blank" rel="noopener"><b>내용증명킷 LegalNoticeKit</b><span>상황별 8대 내용증명 자동 작성·지연이자 계산·우체국 A4 3통 인쇄</span></a>
+  </div>
+  <style>
+.tbsib{max-width:1120px;margin:22px auto 0;padding:0 12px 40px;font-family:inherit;color:#14212b}
+.tbsib h2{font-size:15px;margin:0 0 6px;color:#14212b}
+.tbsib .tbsib-lead{font-size:12.5px;color:#67788a;line-height:1.6;margin:0 0 10px}
+.tbsib .tbsib-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tbsib a.tbsib-item{display:block;min-width:0;border:1px solid #dce4ec;border-radius:12px;background:#fff;padding:11px 13px;text-decoration:none;color:inherit}
+.tbsib a.tbsib-item:hover,.tbsib a.tbsib-item:focus-visible{border-color:#0f766e}
+.tbsib a.tbsib-item b{display:block;font-size:13.5px;line-height:1.35;color:#14212b}
+.tbsib a.tbsib-item span{display:block;font-size:12px;line-height:1.55;color:#67788a;margin-top:2px}
+@media(max-width:560px){.tbsib .tbsib-grid{grid-template-columns:1fr}}
+</style>
+</section>
+<!--/TB-SIBLINGS-->
+
+
+<div id="tbSticky" role="complementary" aria-label="정식판 구매">
+  <div class="in">
+    <div class="tx">회독오답킷 정식판<b>7,000원 · 결제 즉시 다운로드</b></div>
+    <a class="go" href="https://ctee.kr/item/store/130821" target="_blank" rel="noopener">정식판 구매 →</a>
+    <button class="x" type="button" aria-label="닫기">×</button>
+  </div>
+</div>
+<script>
+(function(){
+  try{
+    var bar=document.getElementById('tbSticky'); if(!bar) return;
+    var closed=false;
+    var xb=bar.querySelector('.x'); if(xb) xb.addEventListener('click',function(){closed=true;bar.classList.remove('on');});
+    function vis(el){ if(!el) return false; var r=el.getBoundingClientRect(); return r.top < window.innerHeight && r.bottom > 0; }
+    function upd(){
+      if(closed){return;}
+      var y=window.scrollY||document.documentElement.scrollTop||0;
+      var show=(y>420) && !vis(document.getElementById('tbFunnel')) && !vis(document.getElementById('notify'));
+      if(show) bar.classList.add('on'); else bar.classList.remove('on');
+    }
+    window.addEventListener('scroll',upd,{passive:true});
+    window.addEventListener('resize',upd);
+    upd();
+  }catch(e){}
+})();
+</script>
+<!--/TB-STICKY-->
+
+<!--ELLOO-BRAND-FOOTER-->
+<style>@media print{#ellooBrandFooter{display:none!important}}</style>
+<div id="ellooBrandFooter" style="max-width:1120px;margin:18px auto 0;padding:14px 14px 20px;border-top:1px solid #e2e8f0;color:#64748b;font-family:system-ui,-apple-system,'Malgun Gothic','Apple SD Gothic Neo',sans-serif;font-size:12.5px;line-height:1.7;text-align:center">
+  <b style="color:#0f172a">엘루툴즈 (Elloo Tools)</b> · 공식 사이트 <a href="https://ellootools.com" style="color:#0e5b48;font-weight:700;text-decoration:underline">ellootools.com</a> · 문의 <a href="mailto:ellootools@gmail.com" style="color:#0e5b48;text-decoration:underline">ellootools@gmail.com</a>
+</div>
+<!--/ELLOO-BRAND-FOOTER-->
+</body>
+</html>

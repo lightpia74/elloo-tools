@@ -1,0 +1,2081 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CraftCost Studio — Costing, Batch BOM, Pricing &amp; Order OS for Etsy &amp; Handmade Makers (One HTML File, 100% Offline)</title>
+<meta name="description" content="All-in-one craft business costing OS in one HTML file: a material library with automatic unit conversion (kg/g, L/mL, m/cm, pack/pcs) and cost per unit plus low-stock alerts, recipes and batch BOMs that add materials, waste, packaging, studio labor at your target hourly rate and overhead into true unit COGS, a per-market margin and suggested-price reverse calculator for Etsy, Shopify, Amazon Handmade, Local Market and Wholesale with listing, transaction, payment and ad fees deducted, an order ledger with monthly studio P&L and net profit, a printable A4/Letter one-page production and margin report, two CSV exports and JSON backup. No install, no sign-up, no cloud.">
+<link rel="icon" type="image/webp" href="data:image/webp;base64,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">
+<style>:root{--ink:#141c2f;--ink2:#42506b;--muted:#68758b;--line:#dde3ee;--line2:#c5cfdf;--bg:#f3f5fa;--card:#fff;--accent:#1456b8;--accent2:#0e3f8a;--gold:#b97a0a;--goldbg:#fdf3df;--ok:#0f7b4f;--okbg:#e6f6ee;--bad:#b42318;--badbg:#fdecea;--warn:#a35a05;--warnbg:#fdf1de;--info:#0b5cad;--infobg:#e8f1fb;--purple:#5b33a8;--purplebg:#f1eafd;--shadow:0 1px 2px rgba(20,35,60,.05),0 10px 26px rgba(20,35,60,.07)}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-text-size-adjust:100%;overflow-wrap:anywhere}
+[hidden]{display:none !important}
+.wrap{max-width:1140px;margin:0 auto;padding:0 12px 40px}
+header.top{background:linear-gradient(135deg,#0a1433 0%,#132c68 55%,#1456b8 100%);color:#fff;padding:16px 12px}
+header.top .wrap{padding:0;max-width:1116px}
+.brandline{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.brandlogo{display:inline-flex;align-items:center;justify-content:center;background:#fff;border-radius:10px;padding:2px;line-height:0;flex:0 0 auto;width:40px;height:40px}
+img.elloo{display:block;flex:0 0 auto;aspect-ratio:1/1;object-fit:contain;border-radius:9px;background:#fff;padding:2px;box-shadow:0 1px 2px rgba(0,0,0,.18)}
+.brandlogo img.elloo{width:36px;height:36px}
+.sublogo{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:12.5px;font-weight:800;color:var(--ink2);line-height:1.5}
+.sublogo img.elloo{background:#fff;border-radius:10px;padding:2px}
+.brand{display:inline-block;font-size:12.5px;font-weight:900;color:#0c2a63;background:#fff;border-radius:7px;padding:3px 9px;letter-spacing:.02em}
+.branden{font-size:11.5px;font-weight:800;color:#bcd6f7;letter-spacing:.05em}
+.ver{font-size:10.5px;font-weight:800;color:#e3efff;background:rgba(255,255,255,.14);border-radius:999px;padding:2px 8px}
+header.top h1{font-size:21px;margin:8px 0 5px;letter-spacing:-.02em;line-height:1.3}
+.lead{font-size:13px;color:#d3e2f5;margin:0;line-height:1.68;max-width:980px}
+.lead b{color:#fff}
+.toprow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:11px}
+header.top button.primary{background:#fff;border-color:#fff;color:#0c2a63}
+header.top button.primary:hover{background:#eef5ff}
+.privacy{display:inline-block;font-size:12px;font-weight:800;color:#c5edd8;background:rgba(255,255,255,.12);border-radius:999px;padding:4px 10px}
+.privacy.net{color:#ffe9b8}
+.quickstart{margin-top:10px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#e2ecf7;border-radius:10px;padding:8px 12px;font-size:12.5px;line-height:1.65}
+.quickstart b{color:#fff;margin-right:6px}
+.why{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+.why div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:8px 10px;min-width:0}
+.why b{display:block;font-size:12.5px;color:#fff;font-weight:900}
+.why span{display:block;font-size:11px;color:#cfe0f2;line-height:1.5;margin-top:2px}
+.disc{font-size:11.5px;color:#7a5a12;background:#fff8e6;border:1px solid #efd48a;border-radius:8px;padding:7px 10px;line-height:1.6;margin:10px 0 0}
+header.top .disc{color:#ffe9b8;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18)}
+.demo-banner{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between;margin-top:12px;background:#fff8e6;border:1px solid #efd48a;color:#6b4a05;border-radius:12px;padding:10px 12px;font-size:12.5px;line-height:1.55}
+.demo-banner b{color:#3f2c00}
+.card{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0;box-shadow:var(--shadow)}
+.cardhead{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.cardhead h2{margin:0}
+h2{font-size:15px;margin:0 0 8px;letter-spacing:-.01em}
+h3{font-size:13px;margin:13px 0 6px}
+.sub{font-size:12px;color:var(--muted);line-height:1.6;margin:0 0 8px}
+.sub b{color:var(--ink2)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}
+label{display:block;font-size:12px;font-weight:700;color:var(--ink2);margin-bottom:4px}
+.field{flex:1 1 140px;min-width:0}
+.field.sm{flex:1 1 112px}
+.field.wide{flex:2 1 220px}
+.srlabel{position:absolute !important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+input[type=text],input[type=email],input[type=number],input[type=date],input[type=month],select,textarea{width:100%;font:inherit;font-size:14px;padding:9px 10px;border:1px solid var(--line2);border-radius:9px;background:#fff;color:var(--ink);min-width:0}
+input:focus-visible,button:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button{font:inherit;font-weight:800;border-radius:10px;border:1px solid var(--line2);background:#fff;color:var(--ink);padding:9px 13px;cursor:pointer;min-height:42px}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+button.primary:hover{background:var(--accent2)}
+button.ghost{background:#fff}
+button.ghost.danger{color:var(--bad);border-color:#e9b4ae}
+button.sm{min-height:32px;padding:4px 9px;font-size:12px;font-weight:800;border-radius:8px}
+button.big{min-height:46px;padding:11px 18px;font-size:14.5px}
+button:active{transform:translateY(1px)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.hint{font-size:11.5px;color:var(--muted);line-height:1.6;margin:7px 0 0}
+.hint b{color:var(--ink2)}
+code{font-size:.95em;background:#eef2f8;border-radius:5px;padding:1px 5px}
+.checkline{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:800;color:var(--ink2);margin:0 0 2px;cursor:pointer;flex:1 1 200px;min-height:42px}
+.checkline input{width:18px;height:18px;accent-color:var(--accent)}
+.monthnav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.monthnav select{width:auto;min-width:160px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.kpi{border:1px solid var(--line);border-radius:11px;padding:9px 10px;min-width:0;background:#fff}
+.kpi span{display:block;font-size:11px;color:var(--muted);font-weight:800}
+.kpi b{display:block;font-size:19px;font-variant-numeric:tabular-nums;letter-spacing:-.02em;margin-top:1px}
+.kpi i{display:block;font-style:normal;font-size:10.5px;color:var(--muted);line-height:1.4;margin-top:2px}
+.kpi.hero{background:#0c1f4a;border-color:#0c1f4a;color:#fff}
+.kpi.hero span,.kpi.hero i{color:#a9c4e8}
+.kpi.hero b{color:#fff}
+.kpi.small b{font-size:16px}
+.kpi.warnk{border-color:#f0c98a;background:#fffaf0}
+.alertbox{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.alert{font-size:12.5px;line-height:1.55;border-radius:10px;padding:8px 11px;border:1px solid}
+.alert b{font-weight:900}
+.alert.bad{background:var(--badbg);border-color:#f2b8b0;color:#7a1a12}
+.alert.warn{background:var(--warnbg);border-color:#efd08a;color:#6b4a05}
+.alert.ok{background:var(--okbg);border-color:#bfe3cf;color:#0c5a3b}
+.alert.info{background:var(--infobg);border-color:#bfd7f2;color:#0b4a8a}
+.listhead{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;margin-top:12px}
+.listhead b{font-size:13px;align-self:center}
+.txsum{font-size:12.5px;font-weight:700;color:var(--ink2);background:#f4f7fc;border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-top:8px;line-height:1.6}
+.txList{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.titem{display:flex;gap:8px;align-items:center;flex-wrap:wrap;border:1px solid var(--line);border-radius:11px;background:#fbfcff;padding:8px 10px;min-width:0}
+.titem .badge{flex:0 0 auto}
+.tmain{flex:1 1 220px;min-width:0}
+.tcat{font-size:13.5px;font-weight:800;line-height:1.4}
+.tnote{font-weight:600;color:var(--ink2)}
+.tmeta{font-size:11.5px;color:var(--muted);font-weight:600;margin-top:2px}
+.tamt{font-size:14px;font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tbase{display:block;font-size:11px;font-weight:700;color:var(--muted);text-align:right}
+.empty{padding:16px 10px;color:var(--muted);font-size:12.5px;line-height:1.7;text-align:center;border:1.5px dashed var(--line2);border-radius:12px;margin-top:8px;background:#fbfaf7}
+.empty b{color:var(--ink2)}
+.badge{display:inline-block;font-size:10.5px;font-weight:900;border-radius:999px;padding:2px 7px;white-space:nowrap}
+.badge.ok{background:var(--okbg);color:var(--ok)}
+.badge.warn{background:var(--warnbg);color:var(--warn)}
+.badge.bad{background:var(--badbg);color:var(--bad)}
+.badge.info{background:var(--infobg);color:var(--info)}
+.badge.mute{background:#eef2f7;color:var(--muted)}
+.badge.purple{background:var(--purplebg);color:var(--purple)}
+.badge.t-fixed{background:var(--purplebg);color:var(--purple)}
+.badge.t-hourly{background:var(--infobg);color:var(--info)}
+.badge.t-retainer{background:var(--goldbg);color:var(--gold)}
+.badge.ms-todo{background:#eef2f7;color:var(--muted)}
+.badge.ms-doing{background:var(--infobg);color:var(--info)}
+.badge.ms-review{background:var(--warnbg);color:var(--warn)}
+.badge.ms-done{background:var(--okbg);color:var(--ok)}
+.rates{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+.ratebox{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:10px;background:#fbfcff;padding:6px 8px;min-width:0;flex-wrap:wrap}
+.ratebox .rcode{font-size:12px;font-weight:900;flex:0 0 auto}
+.ratebox input{width:88px;flex:1 1 70px;min-width:0;padding:6px 7px;font-size:13px}
+.ratebox .rname{font-size:11px;color:var(--muted);flex:1 1 100%;line-height:1.3}
+.ratebox .rfixed{font-size:12.5px;font-weight:800;color:var(--muted)}
+.tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:11px;background:#fff;margin-top:8px}
+table.cmp{width:100%;border-collapse:collapse;font-size:12px}
+table.cmp th,table.cmp td{padding:6px 7px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+table.cmp th{font-size:11px;color:var(--muted);font-weight:800;background:#f7f9fc}
+table.cmp tr:last-child td{border-bottom:0}
+table.cmp td.num,table.cmp th.num{text-align:right;font-variant-numeric:tabular-nums}
+table.cmp td.c,table.cmp th.c{text-align:center}
+.sitem{display:flex;gap:8px;align-items:center;flex-wrap:wrap;border:1px solid var(--line);border-radius:11px;background:#fbfcff;padding:8px 10px;min-width:0}
+.smain{flex:1 1 300px;min-width:0}
+.sname{font-size:13.5px;font-weight:800;line-height:1.7}
+.smeta{font-size:11.5px;color:var(--muted);font-weight:600;margin-top:2px;line-height:1.55}
+.sacts{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.clientchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.cchip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;background:#fbfcff;padding:3px 5px 3px 10px;font-size:12px;font-weight:700;color:var(--ink2);min-width:0;max-width:100%}
+.cchip button.sm{min-height:26px;padding:2px 8px;font-size:12px;border-radius:999px}
+.mslist{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.mschip{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);border-radius:999px;background:#fff;padding:3px 6px 3px 8px;font-size:11.5px;font-weight:700;color:var(--ink2);min-width:0;max-width:100%}
+.mschip button.sm{min-height:26px;padding:2px 7px;font-size:11px;border-radius:999px}
+.payrow{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:6px}
+.payrow input{width:130px;flex:0 1 130px;padding:6px 8px;font-size:12.5px;min-height:32px}
+.paylist{font-size:11.5px;color:var(--muted);font-weight:600;margin-top:3px;line-height:1.5}
+.alloc{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.allocrow{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:var(--ink2)}
+.allocrow .alname{flex:0 0 170px;min-width:0}
+.allocrow .bar{flex:1 1 120px;height:9px;border-radius:999px;background:#e9edf5;overflow:hidden}
+.allocrow .bar i{display:block;height:100%;background:linear-gradient(90deg,#1456b8,#3f8be8);border-radius:999px}
+.allocrow .alval{flex:0 0 auto;font-variant-numeric:tabular-nums;color:var(--ink);min-width:120px;text-align:right}
+.printbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:6px;padding-top:4px}
+.databtns{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.filechip{display:inline-flex;align-items:center;cursor:pointer;margin:0;background:#fff;border:1px solid var(--line2);border-radius:10px;padding:9px 13px;font-size:13.5px;font-weight:800;min-height:42px;color:var(--ink)}
+.filechip input{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+.faq dl{margin:0}
+.faq dt{font-size:13px;font-weight:900;margin-top:10px}
+.faq dd{margin:3px 0 0;font-size:12px;color:var(--ink2);line-height:1.65}
+.buycard{border-color:#b9d0ee;background:#f7fbff}
+.buycard ul{margin:0 0 10px;padding-left:18px;font-size:12.5px;line-height:1.75;color:var(--ink2)}
+.buybtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:#1d4ed8;border:1px solid #1d4ed8;color:#fff !important;font-weight:900;font-size:13px;text-decoration:none;border-radius:10px;padding:9px 14px;min-height:42px;white-space:nowrap}
+.buybtn:hover{background:#1e3a8a}
+.buybtn.big{min-height:48px;padding:12px 20px;font-size:15px}
+.buycard .hint{margin-top:6px}
+.wlform{display:flex;gap:8px;flex-wrap:wrap}
+.wlform input{flex:1 1 220px;min-width:0}
+#toast{position:fixed;left:50%;bottom:18px;transform:translate(-50%,20px);background:#0c1f4a;color:#fff;font-size:13px;font-weight:700;padding:11px 15px;border-radius:11px;opacity:0;pointer-events:none;transition:.22s;max-width:92vw;text-align:center;z-index:99;line-height:1.5}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+#printArea{max-width:900px;margin:14px auto 0;padding:0 12px}
+.sheet{position:relative;overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 24px;box-shadow:var(--shadow);font-size:12.5px;color:#111}
+.sheet .pwm{position:absolute;left:-10%;right:-10%;top:44%;text-align:center;transform:rotate(-22deg);font-size:26px;font-weight:900;color:rgba(180,20,20,.13);letter-spacing:1px;pointer-events:none;white-space:nowrap;line-height:1.1}
+.sheet .pwm .pwmsub{display:block;font-size:.5em;letter-spacing:.6px}
+.shead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border-bottom:2px solid #1456b8;padding-bottom:8px}
+.sbrandrow{display:flex;align-items:center;gap:8px}
+.sbrandrow b{display:block;font-size:14px}
+.sbrandrow span{display:block;font-size:11.5px;color:#556}
+.sdate{font-size:12px;color:#556;font-weight:700}
+.sheet h1{font-size:20px;margin:10px 0 4px}
+.sheet h2{font-size:12.5px;margin:12px 0 4px;padding-bottom:2px;border-bottom:1px solid #bbb}
+.smeta{font-size:11px;color:#556;font-weight:700;line-height:1.55}
+.sstats{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin:9px 0 2px}
+.sstats div{border:1px solid #ccc;border-radius:8px;padding:5px 7px;min-width:0}
+.sstats b{display:block;font-size:12.5px;font-variant-numeric:tabular-nums}
+.sstats span{font-size:9.5px;color:#556;font-weight:700}
+.snote{font-size:11px;color:#556;line-height:1.5;margin-top:3px}
+.snone{font-size:11.5px;color:#667}
+table.stbl{width:100%;border-collapse:collapse;font-size:11.5px}
+table.stbl th,table.stbl td{border:1px solid #999;padding:3px 5px;text-align:left;vertical-align:top}
+table.stbl th{background:#eef2f8;font-size:10.5px}
+table.stbl td.num,table.stbl th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+table.stbl tr.total td{font-weight:900;background:#f5f7fb}
+.sfoot{margin-top:10px;padding-top:5px;border-top:1px solid #999;font-size:10px;color:#556;line-height:1.5}
+.unitline{font-size:12px;font-weight:700;color:var(--ink2);background:#f4f7fc;border:1px solid var(--line);border-radius:9px;padding:6px 9px;line-height:1.55;margin-top:6px}
+.unitline b{color:var(--ink);font-weight:900}
+.unitline .u{color:var(--muted);font-weight:600}
+.matrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;border:1px solid var(--line);border-radius:11px;background:#fbfcff;padding:8px 10px;min-width:0}
+.matrow .mmain{flex:1 1 260px;min-width:0}
+.matrow .mname{font-size:13.5px;font-weight:800;line-height:1.45}
+.matrow .mmeta{font-size:11.5px;color:var(--muted);font-weight:600;line-height:1.55;margin-top:2px}
+.matrow .mstock{flex:0 0 auto;font-size:12px;font-weight:800;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.matrow .macts{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.matrow .macts input{width:84px;padding:6px 7px;font-size:12.5px;min-height:32px}
+.recipeitem{border:1px solid var(--line);border-radius:12px;background:#fbfcff;padding:10px 11px;min-width:0}
+.recipehead{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.recipename{font-size:14px;font-weight:900;line-height:1.4}
+.recipemeta{font-size:11.5px;color:var(--muted);font-weight:700;margin-top:2px;line-height:1.55}
+.cogsbig{font-size:17px;font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cogsbig span{display:block;font-size:10.5px;color:var(--muted);font-weight:800;text-align:right}
+.recipebody{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.chgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:10px}
+.chbox{border:1px solid var(--line);border-radius:10px;background:#fbfcff;padding:7px 8px;min-width:0}
+.chbox b{display:block;font-size:12px;font-weight:900;margin-bottom:4px}
+.chbox label{font-size:10.5px;margin:4px 0 1px;font-weight:800;color:var(--muted)}
+.chbox input{width:100%;padding:5px 6px;font-size:12.5px;min-height:30px}
+.priceres{font-size:12.5px;font-weight:700;line-height:1.65;background:#f4f7fc;border:1px solid var(--line);border-radius:10px;padding:9px 11px;margin-top:8px}
+.priceres b{font-weight:900}
+.pcitem{display:flex;gap:8px;align-items:center;flex-wrap:wrap;border:1px solid var(--line);border-radius:11px;background:#fbfcff;padding:8px 10px;min-width:0}
+.pcmain{flex:1 1 240px;min-width:0}
+.pcnum{font-size:13px;font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pcmeta{font-size:11.5px;color:var(--muted);font-weight:600;line-height:1.5}
+select.inline{width:auto;min-width:124px;padding:4px 6px;font-size:12px;min-height:30px;border-radius:8px}
+@media(max-width:860px){
+  .chgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .why{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kpis.kpis2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rates{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:700px){
+  header.top h1{font-size:18px}
+  .why{grid-template-columns:1fr}
+  .kpis,.kpis.kpis2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kpi b{font-size:17px}
+  .allocrow .alname{flex:0 0 112px}
+}
+@media print{
+  @page{size:A4;margin:9mm}
+  html,body{background:#fff !important;color:#111 !important}
+  body > *:not(#printArea){display:none !important}
+  #printArea{display:block !important;max-width:none !important;margin:0 !important;padding:0 !important}
+  .sheet{border:0 !important;border-radius:0 !important;padding:0 !important;box-shadow:none !important;font-size:7.9pt;line-height:1.3;max-width:none !important;overflow:visible !important}
+  .sheet h1{font-size:14.5pt;margin:1.4mm 0 .8mm}
+  .sheet h2{font-size:9.4pt;margin:2.4mm 0 .7mm;padding-bottom:.5mm;border-bottom:1pt solid #333}
+  .sheet .shead{padding-bottom:1.4mm;border-bottom:1.4pt solid #1456b8}
+  .sheet .sbrandrow b{font-size:10.5pt}
+  .sheet .sbrandrow span,.sheet .sdate{font-size:7.6pt}
+  .sheet .smeta{font-size:7.4pt}
+  .sheet .sstats{gap:1.2mm;margin:1.8mm 0 .6mm}
+  .sheet .sstats div{padding:.8mm 1.3mm;border-radius:1.2mm}
+  .sheet .sstats b{font-size:8.6pt}
+  .sheet .sstats span{font-size:6.2pt}
+  .sheet table.stbl{font-size:7.3pt}
+  .sheet table.stbl th,.sheet table.stbl td{padding:.5mm .9mm}
+  .sheet table.stbl th{font-size:6.7pt}
+  .sheet .snote,.sheet .snone{font-size:6.9pt;margin-top:.7mm}
+  .sheet .sfoot{font-size:6.5pt;margin-top:1.8mm;padding-top:.8mm}
+  .sheet tr,.sheet td,.sheet th,.sheet h2{page-break-inside:avoid}
+  .sheet .pwm{position:fixed;left:0;right:0;top:40%;transform:rotate(-24deg);font-size:24pt;font-weight:900;color:rgba(180,20,20,.18);letter-spacing:1.2pt;z-index:999;pointer-events:none;white-space:nowrap;line-height:1.15}
+  .sheet .pwm .pwmsub{display:block;font-size:.5em;letter-spacing:.6pt}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="brandline"><span class="brandlogo"><img id="ellooImg" class="elloo" src="data:image/webp;base64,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" width="36" height="36" alt="Elloo mascot"></span><span class="brand">CraftCost Studio</span><span class="branden">UNIT COSTS · BATCH BOM · MARKET MARGINS · ORDERS · 100% LOCAL</span><span class="ver">v1.0</span></div>
+  <h1>Every material, batch, market fee and order — costed to the cent in one file.</h1>
+  <p class="lead">Spreadsheet templates break their formulas, mix up grams and kilograms, forget the Etsy or payment fees, and never show what a batch really costs per piece once your time is paid. CraftCost Studio is <b>one HTML file</b> you double-click: a <b>material library</b> with automatic unit conversion (kg/g, L/mL, m/cm, pack/pcs) and cost per unit, <b>recipes &amp; batch BOMs</b> that add materials, waste, packaging, studio labor at your target hourly rate and overhead into true <b>unit COGS</b>, a <b>per-market margin &amp; suggested-price calculator</b> for Etsy, Shopify, Amazon Handmade, Local Market and Wholesale (listing, transaction, payment and ad fees deducted), an <b>order ledger</b> with monthly studio P&amp;L, and a printable <b>A4/Letter one-page production &amp; margin report</b> — plus CSV exports and JSON backup. No install, no sign-up, no cloud, no ads. <b>Not one byte leaves your computer.</b></p>
+  <div class="toprow">
+    <button class="primary big" id="sample" type="button">Load a sample studio</button>
+    <span class="privacy">100% browser-local · 0 accounts · 0 ads</span>
+    <span class="privacy net" id="netBadge">External requests: 0</span>
+  </div>
+  <div class="quickstart"><b>60-second tour</b>① [Load a sample studio] → ② check the <b>Dashboard</b> (revenue, net profit, margin, low-stock alerts) → ③ open <b>Materials</b> (unit cost per kg / g / pack / pc) → ④ see each <b>recipe&rsquo;s</b> true unit COGS and what to charge on every market → ⑤ test a price in the <b>price checker</b> → ⑥ add an <b>order</b> and print the <b>A4 monthly report</b>.</div>
+  <div class="why" aria-label="Four promises of CraftCost Studio">
+    <div><b>Material library &amp; unit converter</b><span>Buy wax by the kg, cord by the metre, wicks by the pack — the cost per gram, mL, cm or piece is worked out for you, with low-stock alerts.</span></div>
+    <div><b>Recipes, batch BOM &amp; true COGS</b><span>Materials per batch ÷ yield, plus waste, packaging, labor (minutes × your hourly rate) and overhead/depreciation = unit COGS.</span></div>
+    <div><b>Market fees &amp; suggested price</b><span>Etsy, Shopify, Amazon Handmade, Local Market and Wholesale: listing, transaction, payment and ad fees deducted → net profit, margin, break-even and the price that hits your target margin.</span></div>
+    <div><b>Orders, P&amp;L &amp; clean report PDF</b><span>An order ledger with real profit per order, monthly studio P&amp;L, a one-page A4/Letter report, two CSVs (formula-safe) and JSON backup &amp; restore.</span></div>
+  </div>
+  <p class="disc" id="discTop">CraftCost Studio is a costing and bookkeeping aid for makers and small studios, not tax, legal or financial advice. Everything you type stays in this browser&rsquo;s localStorage — there are no accounts, servers, ads or trackers.</p>
+</div></header>
+
+<div class="wrap">
+<!--DEMO-ONLY-->
+  <script>
+  window.__CC_DEMO_MSG__={
+    materialLimit:"Trial version holds up to 6 materials (full version: unlimited \u00b7 $12 one-time)",
+    recipeLimit:"Trial version holds up to 3 recipes (full version: unlimited \u00b7 $12 one-time)",
+    orderLimit:"Trial version holds up to 5 orders (full version: unlimited \u00b7 $12 one-time)",
+    csv:"CSV export is a Pro feature \u2014 $12 one-time unlocks both CSV exports and JSON backup",
+    json:"JSON backup & restore is a Pro feature \u2014 $12 one-time unlocks backup and restore",
+    sample:"Sample studio loaded \u2014 trial shows 6 of 10 materials, 3 of 6 recipes and up to 5 of 10 orders. Try the unit converter, BOM costs, market margins and orders"
+  };
+  </script>
+  <div class="demo-banner" id="demoBanner">
+    <span><b>Trial version</b> — up to <b>6 materials</b> · <b>3 recipes</b> · <b>5 orders</b> · the printed report carries a <b>trial watermark</b> · CSV &amp; JSON are locked. <b>CraftCost Studio</b> is <b>$12 one-time</b>: unlimited materials, recipes, BOM lines and orders, clean prints, CSV &amp; JSON.</span>
+    <a class="buybtn" id="buyLink" href="https://buy.polar.sh/polar_cl_WtdMeSmsoSiYSNESUKki2H6XdHbpoZapodX3M3jXI5L" target="_blank" rel="noopener">Buy CraftCost Studio — $12 →</a>
+  </div>
+
+<div id="bundleBar" style="margin-top:8px;padding:10px 12px;border:1px solid #bfe3d4;background:#f1fbf6;color:#0f3d33;border-radius:10px;font-size:12.5px;line-height:1.65"><b>Runs right in your browser — no install. One-time payment, yours for life.</b><span style="display:block;margin-top:3px">Save with a bundle: <a href="https://buy.polar.sh/polar_cl_jP7HaB1ShwvK5AHg51olHJEXlbRv0GqgiQFe12wY1bP" target="_blank" rel="noopener" style="font-weight:800;color:#0e5b48">Creator &amp; Maker Pack (G6–G10) — $35</a> (save $19) · <a href="https://buy.polar.sh/polar_cl_hwjOWjnWm9XqFWCxZoffIaKJJTDVMaNfP0ITd0QUhzO" target="_blank" rel="noopener" style="font-weight:800;color:#0e5b48">Solo Founder Pack (G1–G5) — $39</a> (save $30)</span></div>
+<!--/DEMO-ONLY-->
+
+  <!-- ================= 1 · SETTINGS ================= -->
+  <section class="card" id="settingsCard">
+    <h2>1 · Studio, hourly rate, target margin &amp; market fees</h2>
+    <p class="sub">Shown on your report. The <b>labor rate</b> is what your workshop time is worth per hour — every recipe prices your minutes at this rate. The <b>target net margin</b> is what you want left after materials, labor, overhead and market fees; suggested prices are solved backwards from it. Edit any <b>market fee</b> to match your own statements.</p>
+    <div class="row">
+      <div class="field wide"><label for="setName">Your name</label><input id="setName" type="text" maxlength="60" placeholder="e.g. Elena Brooks" autocomplete="off"></div>
+      <div class="field wide"><label for="setBusiness">Business / studio name</label><input id="setBusiness" type="text" maxlength="60" placeholder="e.g. Moss &amp; Maple Studio" autocomplete="off"></div>
+      <div class="field"><label for="setEmail">Email (on report)</label><input id="setEmail" type="email" maxlength="80" placeholder="you@studio.example" autocomplete="off"></div>
+      <div class="field sm"><label for="setCur">Currency (display only)</label><select id="setCur"></select></div>
+      <div class="field sm"><label for="setHourly">Labor rate / hour</label><input id="setHourly" type="number" inputmode="decimal" min="0" max="1000" step="1" value="28"></div>
+      <div class="field sm"><label for="setMargin">Target net margin %</label><input id="setMargin" type="number" inputmode="decimal" min="0" max="95" step="1" value="40"></div>
+      <button type="button" class="ghost" id="feesReset">Reset fees to defaults</button>
+    </div>
+    <div class="chgrid" id="chGrid" aria-label="Market fees"></div>
+    <p class="hint" id="feesHint">Fees per <b>unit sold</b>: a flat listing fee, transaction % of the sale price, payment processing % + flat, and ads %. The currency selector only changes the symbol shown — all numbers are in that one currency (no exchange-rate conversion is applied).</p>
+  </section>
+
+  <!-- ================= 2 · DASHBOARD ================= -->
+  <section class="card" id="dashCard">
+    <div class="cardhead">
+      <h2>2 · Dashboard — revenue, net profit, margin &amp; stock alerts</h2>
+      <div class="monthnav">
+        <button type="button" class="sm ghost" id="monthPrev" aria-label="Previous month">◀</button>
+        <select id="monthPick" aria-label="Month"></select>
+        <button type="button" class="sm ghost" id="monthNext" aria-label="Next month">▶</button>
+      </div>
+    </div>
+    <p class="sub" id="dashSub">All totals roll up into your currency. Cancelled orders are left out of revenue, fees, COGS and stock use.</p>
+    <div class="kpis">
+      <div class="kpi hero"><span>Revenue · <span id="kpiMonth1">this month</span></span><b id="kpiRevenue">$0.00</b><i id="kpiRevenueSub">0 orders</i></div>
+      <div class="kpi"><span>Net profit</span><b id="kpiProfit">$0.00</b><i id="kpiProfitSub">target margin 40%</i></div>
+      <div class="kpi"><span>Net margin</span><b id="kpiMargin">0.0%</b><i id="kpiMarginSub">avg profit $0.00 / order</i></div>
+      <div class="kpi"><span>Units sold</span><b id="kpiUnits">0</b><i id="kpiUnitsSub">0 recipes</i></div>
+    </div>
+    <div class="kpis kpis2">
+      <div class="kpi small"><span>Orders</span><b id="kpiOrders">0</b><i id="kpiOrdersSub">avg order $0.00</i></div>
+      <div class="kpi small"><span>Market fees</span><b id="kpiFees">$0.00</b><i id="kpiFeesSub">0% of revenue</i></div>
+      <div class="kpi small"><span>Production COGS</span><b id="kpiCogs">$0.00</b><i id="kpiCogsSub">0% of revenue</i></div>
+      <div class="kpi small warnk"><span>Low-stock alerts</span><b id="kpiLow">0</b><i id="kpiLowSub">0 of 0 materials</i></div>
+    </div>
+    <h3>Revenue by market · <span id="chMonth">—</span></h3>
+    <div class="alloc" id="chBars"></div>
+    <div class="alertbox" id="dashAlerts"></div>
+    <p class="hint" id="dashNote"></p>
+  </section>
+
+  <!-- ================= 3 · MATERIALS ================= -->
+  <section class="card" id="materialCard">
+    <h2>3 · Material library &amp; unit converter — kg/g, L/mL, m/cm, pack/pcs</h2>
+    <p class="sub">Enter a material the way you bought it (price and quantity in any one unit). CraftCost converts it automatically: a 10 kg bag of wax at $48 is <b>$4.80 per kg = $0.48 per 100 g = $0.0048 per g</b>. A <b>pack</b> of 100 wicks at $12 is <b>$0.12 per pc</b>. Recipes can then use any unit in the same family (g or kg, mL or L, cm or m, pcs or pack) and the cost is converted for you. Stock left is worked out from your orders against the <b>low-stock alert</b> level.</p>
+    <div class="row">
+      <div class="field wide"><label for="matName">Material name</label><input id="matName" type="text" maxlength="60" placeholder="e.g. Soy wax flakes" autocomplete="off"></div>
+      <div class="field sm"><label for="matPrice">Price paid (total)</label><input id="matPrice" type="number" inputmode="decimal" min="0" step="0.01" placeholder="e.g. 48"></div>
+      <div class="field sm"><label for="matQty">Purchase qty</label><input id="matQty" type="number" inputmode="decimal" min="0" step="0.01" placeholder="e.g. 10"></div>
+      <div class="field sm"><label for="matUnit">Purchase unit</label><select id="matUnit"></select></div>
+      <div class="field sm"><label for="matPack">Pack = pcs</label><input id="matPack" type="number" inputmode="numeric" min="1" step="1" placeholder="100" value="1"></div>
+      <div class="field sm"><label for="matStock">Stock on hand</label><input id="matStock" type="number" inputmode="decimal" min="0" step="0.01" placeholder="same unit"></div>
+      <div class="field sm"><label for="matLow">Alert below</label><input id="matLow" type="number" inputmode="decimal" min="0" step="0.01" placeholder="same unit"></div>
+      <button type="button" class="primary big" id="matAddBtn">Add material</button>
+    </div>
+    <p class="hint">Use <b>Pack = pcs</b> only when the unit or a recipe line is <code>pack</code> (e.g. wicks: 1 pack = 100 pcs). Stock and alert levels are in the purchase unit you chose.</p>
+    <div class="listhead"><b id="matCount">0 materials</b><span class="hint" style="margin:0">Every card shows the cost per purchase unit and per base unit (g, mL, cm or pcs).</span></div>
+    <div class="txList" id="matList"></div>
+    <div class="empty" id="matEmpty">No materials yet. Add one above (or press <b>Load a sample studio</b> at the top).</div>
+  </section>
+
+  <!-- ================= 4 · RECIPES & BOM ================= -->
+  <section class="card" id="recipeCard">
+    <h2>4 · Recipes, batch BOM &amp; true unit COGS</h2>
+    <p class="sub">A recipe is one <b>batch</b>: how many pieces one batch makes, the materials it uses (the BOM), minutes of labor per piece, packaging, overhead/depreciation per piece and a <b>waste %</b> for spills and rejects. <b>Unit COGS = materials per piece + waste + packaging + labor minutes ÷ 60 × your hourly rate + overhead</b>.</p>
+    <h3>Add a recipe</h3>
+    <div class="row">
+      <div class="field wide"><label for="recName">Recipe / product name</label><input id="recName" type="text" maxlength="70" placeholder="e.g. Amber Soy Candle — 8 oz" autocomplete="off"></div>
+      <div class="field sm"><label for="recYield">Pieces per batch</label><input id="recYield" type="number" inputmode="numeric" min="1" max="100000" step="1" placeholder="12" value="1"></div>
+      <div class="field sm"><label for="recLabor">Labor min / piece</label><input id="recLabor" type="number" inputmode="decimal" min="0" max="1440" step="0.5" placeholder="8"></div>
+      <div class="field sm"><label for="recPack">Packaging $ / piece</label><input id="recPack" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0.15"></div>
+      <div class="field sm"><label for="recOver">Overhead $ / piece</label><input id="recOver" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0.25"></div>
+      <div class="field sm"><label for="recWaste">Waste %</label><input id="recWaste" type="number" inputmode="decimal" min="0" max="100" step="0.5" placeholder="4"></div>
+      <button type="button" class="primary big" id="recAddBtn">Add recipe</button>
+    </div>
+    <h3>Add a BOM line — materials used per batch</h3>
+    <div class="row">
+      <div class="field"><label for="bomRecipe">Recipe</label><select id="bomRecipe"></select></div>
+      <div class="field wide"><label for="bomMat">Material</label><select id="bomMat"></select></div>
+      <div class="field sm"><label for="bomQty">Qty per batch</label><input id="bomQty" type="number" inputmode="decimal" min="0" step="0.01" placeholder="e.g. 2.7"></div>
+      <div class="field sm"><label for="bomUnit">Unit</label><select id="bomUnit"></select></div>
+      <button type="button" class="primary" id="bomAddBtn">Add BOM line</button>
+    </div>
+    <p class="hint" id="bomSummary"></p>
+    <div class="listhead"><b id="recipeCount">0 recipes</b><span class="hint" style="margin:0">Unit COGS is per finished piece. Suggested prices are solved for your target net margin on each market.</span></div>
+    <div class="txList" id="recipeList"></div>
+    <div class="empty" id="recipeEmpty">No recipes yet. Add one above, then add its BOM lines (or press <b>Load a sample studio</b> at the top).</div>
+  </section>
+
+  <!-- ================= 5 · PRICE CHECKER ================= -->
+  <section class="card" id="priceCard">
+    <h2>5 · Price checker — net profit &amp; margin on every market</h2>
+    <p class="sub">Pick a recipe and a sale price. Every market&rsquo;s listing, transaction, payment and ad fees are deducted from your price, then COGS, leaving <b>net profit</b> and <b>net margin</b>. Fees = listing fee + payment flat + price × (transaction % + payment % + ads %). <b>Break-even</b> is the price where profit is 0; <b>suggested</b> is the price that hits your target net margin. Rows under target are flagged.</p>
+    <div class="row">
+      <div class="field wide"><label for="pcRecipe">Recipe</label><select id="pcRecipe"></select></div>
+      <div class="field sm"><label for="pcPrice">Sale price per piece</label><input id="pcPrice" type="number" inputmode="decimal" min="0" step="0.01" placeholder="e.g. 29"></div>
+      <button type="button" class="ghost" id="pcSuggestBtn" type="button">Use Etsy suggested price</button>
+    </div>
+    <div class="priceres" id="pcRes"></div>
+    <div class="txList" id="pcList"></div>
+  </section>
+
+  <!-- ================= 6 · ORDERS ================= -->
+  <section class="card" id="orderCard">
+    <h2>6 · Orders &amp; monthly studio P&amp;L</h2>
+    <p class="sub">Record each sale or wholesale order. Profit per order = <b>qty × sale price − market fees − qty × unit COGS</b>. Orders also draw down your material stock. A <b>Cancelled</b> order stays in the ledger but is left out of revenue, profit and stock use.</p>
+    <div class="row">
+      <div class="field sm"><label for="ordDate">Date</label><input id="ordDate" type="date"></div>
+      <div class="field"><label for="ordRecipe">Recipe</label><select id="ordRecipe"></select></div>
+      <div class="field sm"><label for="ordQty">Qty</label><input id="ordQty" type="number" inputmode="numeric" min="1" max="100000" step="1" placeholder="e.g. 12"></div>
+      <div class="field"><label for="ordChannel">Market</label><select id="ordChannel"></select></div>
+      <div class="field sm"><label for="ordPrice">Price per piece</label><input id="ordPrice" type="number" inputmode="decimal" min="0" step="0.01" placeholder="e.g. 29"></div>
+      <div class="field"><label for="ordStatus">Status</label><select id="ordStatus"></select></div>
+      <div class="field wide"><label for="ordCustomer">Customer / order note</label><input id="ordCustomer" type="text" maxlength="70" placeholder="e.g. Hannah P." autocomplete="off"></div>
+      <button type="button" class="primary big" id="ordAddBtn">Add order</button>
+    </div>
+    <div class="txsum" id="ordMonthSum"></div>
+    <div class="listhead"><b id="ordCount">0 orders</b><span class="hint" style="margin:0">Profit per order uses the recipe&rsquo;s current unit COGS and the market&rsquo;s current fees.</span></div>
+    <div class="txList" id="ordList"></div>
+    <div class="empty" id="ordEmpty">No orders yet. Add one above (or press <b>Load a sample studio</b> at the top).</div>
+  </section>
+
+  <!-- ================= 7 · REPORT ================= -->
+  <section class="card" id="reportCard">
+    <h2>7 · Print — monthly production &amp; margin report (A4/Letter, one page)</h2>
+    <p class="sub">The preview below is the report for the month selected on the dashboard. Print it or choose &ldquo;Save as PDF&rdquo; in the print dialog — the preview is exactly what prints.</p>
+    <div class="printbar">
+      <button type="button" class="ghost big" id="printReportBtn">🖨 Print monthly report (A4)</button>
+      <span class="hint" id="printMeta">Clean A4 print — no watermark. Choose &ldquo;Save as PDF&rdquo; in the print dialog.</span>
+    </div>
+  </section>
+
+  <!-- ================= 8 · DATA ================= -->
+  <section class="card" id="dataCard">
+    <h2>8 · Your data — CSV, JSON backup, reset</h2>
+    <p class="sub">Everything lives in this browser only (localStorage key <code>craftcost_v1_state</code>). Export CSV for a spreadsheet, back up JSON to move devices, or wipe it all. Nothing is ever uploaded.</p>
+    <div class="databtns">
+      
+
+      <!--DEMO-ONLY--><button type="button" class="ghost" id="csvBomBtn" data-lock="csv">Export BOM &amp; cost CSV</button><!--/DEMO-ONLY-->
+      
+
+      <!--DEMO-ONLY--><button type="button" class="ghost" id="csvOrdersBtn" data-lock="csv">Export orders CSV</button><!--/DEMO-ONLY-->
+      
+
+      <!--DEMO-ONLY--><button type="button" class="ghost" id="jsonBackupBtn" data-lock="json">Backup JSON</button><!--/DEMO-ONLY-->
+      
+
+      <!--DEMO-ONLY--><button type="button" class="ghost" id="restoreBtn" data-lock="json">Restore JSON backup</button><!--/DEMO-ONLY-->
+      <button type="button" class="ghost danger" id="resetBtn">Reset everything (click twice)</button>
+    </div>
+    <p class="hint" id="dataSummary"></p>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="card faq" id="faqCard">
+    <h2>FAQ · using it safely</h2>
+    <dl>
+      <dt>Q. Is my data really private?</dt>
+      <dd>Yes. This file contains <b>no code that sends data out — no fetch, no XHR, no beacon, no external script, font, CDN or analytics.</b> Everything is stored only in this browser&rsquo;s localStorage (<code>craftcost_v1_state</code>). The <b>External requests: 0</b> badge counts real network resource requests. It keeps working with the internet unplugged.</dd>
+      <dt>Q. How does the unit converter work?</dt>
+      <dd>Materials are grouped into four families: <b>weight</b> (kg = 1,000 g), <b>volume</b> (L = 1,000 mL), <b>length</b> (m = 100 cm) and <b>count</b> (1 pack = the number of pcs you set for that material). Enter a purchase price and quantity in any unit — the card shows the cost per purchase unit and per base unit (g, mL, cm or pcs). A recipe line can use any unit of the same family: 0.2 kg of wax and 200 g of wax cost exactly the same. A unit from a different family cannot be added to that material.</dd>
+      <dt>Q. How is unit COGS calculated?</dt>
+      <dd><b>Materials per batch</b> = sum of every BOM line (qty converted to base unit × cost per base unit). <b>Materials per piece</b> = materials per batch ÷ pieces per batch. <b>Waste</b> = materials per piece × waste %. <b>Labor</b> = labor minutes per piece ÷ 60 × your labor rate. Then <b>unit COGS = materials per piece + waste + packaging per piece + overhead per piece + labor</b> (each part rounded to the cent). Overhead covers depreciation of your printer, laser, kiln or tools, electricity and similar — enter it per piece.</dd>
+      <dt>Q. How are market fees and the suggested price worked out?</dt>
+      <dd>Per piece sold: <b>fee = listing fee + payment flat fee + price × (transaction % + payment % + ads %)</b>. <b>Net profit = price − unit COGS − fee</b> and <b>net margin = net profit ÷ price</b>. <b>Break-even price = (COGS + listing + payment flat) ÷ (1 − variable %)</b>. <b>Suggested price</b> solves the same equation for your target net margin: <b>(COGS + listing + payment flat) ÷ (1 − variable % − target margin %)</b>. If fees plus your target margin add up to 100% or more, no price can reach the target and the tool tells you so. Every market&rsquo;s fees are editable in section 1 — defaults are typical published rates, not a quote from the platform.</dd>
+      <dt>Q. Why does my Etsy order show a listing fee per piece?</dt>
+      <dd>Etsy charges a $0.20 listing/renewal fee each time a listing sells a unit, so the default listing fee applies per piece (qty × $0.20). If you would rather treat it per order, set the listing fee to 0 and add it yourself in your price — the fees are yours to edit.</dd>
+      <dt>Q. How is stock left calculated?</dt>
+      <dd>For every material, CraftCost adds up what all <b>non-cancelled orders</b> have used (qty × BOM usage per piece), converts it to the material&rsquo;s purchase unit and subtracts it from <b>Stock on hand</b>. When what is left falls to the <b>Alert below</b> level (or goes negative) the material shows a <b>Low stock</b> badge and an alert on the dashboard. Use <b>Add stock</b> on a material card when a delivery arrives; nothing (recipes, orders, history) is lost when you reload it.</dd>
+      <dt>Q. What is in the monthly report?</dt>
+      <dd>One A4/Letter page: revenue, market fees, production COGS, net profit, net margin and units sold for the selected month; sales by market; a suggested retail price table per recipe for your target margin; every order of the month with fees, COGS and profit; and the materials that are low on stock. Cancelled orders are excluded.</dd>
+      <dt>Q. What do the CSV and JSON exports contain?</dt>
+      <dd>CSV 1 — <code>craftcost_bom_YYYYMMDD.csv</code>: every BOM line with recipe, batch yield, material, quantity, unit, base quantity, cost per base unit, line cost per batch, line cost per piece and the recipe&rsquo;s unit COGS. CSV 2 — <code>craftcost_orders_YYYYMMDD.csv</code>: every order with date, recipe, qty, market, price, revenue, fees, COGS, net profit, margin %, status and customer. Both start with a UTF-8 BOM and defuse spreadsheet formulas (a leading apostrophe is added to any text starting with = + − @). JSON — a full backup (settings, market fees, materials, recipes, BOM lines and orders) that restores in one click.</dd>
+      <dt>Q. Is this tax or legal advice?</dt>
+      <dd>No. CraftCost Studio is a costing and bookkeeping aid for makers and small studios. It does not give tax, legal, financial or investment advice. Fee rates, labor rate, overhead and target margin are starting points you edit yourself.</dd>
+    </dl>
+  </section>
+
+<!--DEMO-ONLY-->
+  <section class="card" id="compareCard">
+    <h2>Trial vs full version</h2>
+    <div class="tblwrap">
+      <table class="cmp">
+        <thead><tr><th>Feature</th><th>Trial (this page)</th><th>Full version — $12 one-time</th></tr></thead>
+        <tbody>
+          <tr><td>Materials in the library</td><td>Up to 6</td><td>Unlimited</td></tr>
+          <tr><td>Recipes / products</td><td>Up to 3</td><td>Unlimited</td></tr>
+          <tr><td>Orders in the ledger</td><td>Up to 5</td><td>Unlimited</td></tr>
+          <tr><td>Unit converter (kg/g, L/mL, m/cm, pack/pcs) &amp; low-stock alerts</td><td>Yes</td><td>Yes</td></tr>
+          <tr><td>Batch BOM, waste, labor at your rate, overhead → unit COGS</td><td>Yes</td><td>Yes</td></tr>
+          <tr><td>Etsy, Shopify, Amazon Handmade, Local Market &amp; Wholesale fees, margin &amp; suggested price</td><td>Yes</td><td>Yes</td></tr>
+          <tr><td>Order ledger &amp; monthly studio P&amp;L</td><td>Yes</td><td>Yes</td></tr>
+          <tr><td>A4/Letter monthly production &amp; margin report print</td><td>With trial watermark</td><td>Clean — no watermark</td></tr>
+          <tr><td>CSV exports (BOM &amp; cost + orders)</td><td>Locked</td><td>Included</td></tr>
+          <tr><td>JSON backup &amp; restore</td><td>Locked</td><td>Included</td></tr>
+          <tr><td>Data storage</td><td>This browser only · 0 uploads</td><td>This browser only · 0 uploads</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="hint" style="margin-top:8px">Full version is a <b>$12 one-time</b> purchase with lifetime updates to v1.0 — no subscription. <a href="#buy" style="color:var(--accent);font-weight:900">Get the full version →</a></p>
+  </section>
+
+  <section class="card buycard" id="buy">
+    <h2>CraftCost Studio — $12 one-time</h2>
+    <p class="sublogo"><img class="elloo" src="data:image/webp;base64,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" width="52" height="52" alt="Elloo mascot"> <span>Elloo says: price every candle, plaque and print with real costs and real fees — and keep every number on your own computer.</span></p>
+    <ul>
+      <li>Unlimited materials, recipes, BOM lines and orders — unit converter (kg/g, L/mL, m/cm, pack/pcs), cost per gram / mL / cm / pc and low-stock alerts.</li>
+      <li>Batch BOM → true unit COGS: materials per batch ÷ yield, waste %, packaging, labor minutes × your hourly rate, overhead/depreciation.</li>
+      <li>Etsy, Shopify, Amazon Handmade, Local Market and Wholesale: editable fees, net profit, margin, break-even and suggested price for your target margin.</li>
+      <li>Order ledger with profit per order, monthly studio P&amp;L, clean A4/Letter one-page production &amp; margin report PDF, two CSV exports and JSON backup &amp; restore.</li>
+      <li>One single HTML file — no install, no account, no ads, no internet connection. Works offline forever.</li>
+    </ul>
+    <a class="buybtn big" id="buyCta" href="https://buy.polar.sh/polar_cl_WtdMeSmsoSiYSNESUKki2H6XdHbpoZapodX3M3jXI5L" target="_blank" rel="noopener">Buy CraftCost Studio — $12 →</a>
+    <p class="hint">Secure checkout and instant download via Polar. After payment Polar shows your download link and emails a copy — save <b>index.html</b> and open it in any browser (double-click it).</p>
+  </section>
+
+  <section class="card" id="waitlist">
+    <h2>Get notified about updates &amp; new tools</h2>
+    <p class="sub">Leave your email to hear when CraftCost Studio gets a major update or when new Elloo Tools launch. Only the email address is sent — nothing you entered in this tool leaves your browser.</p>
+    <form class="wlform" action="https://docs.google.com/forms/d/e/1FAIpQLSfe7_yPEbS0BcstMWW1rj_3cm5A-BcM7YhglV_HrN8o5bDCvA/formResponse" method="POST" target="_blank" rel="noopener">
+      <label class="srlabel" for="ccWlEmail">Email address</label>
+      <input id="ccWlEmail" type="email" name="entry.1834814202" required placeholder="you@example.com" autocomplete="email">
+      <button type="submit" class="primary">Notify me</button>
+    </form>
+  </section>
+<!--/DEMO-ONLY-->
+
+  <p class="disc" id="discBottom">Every calculation runs <b>inside this browser only</b>; nothing you type is sent to a server. Closing the browser tab keeps your data (it is saved in this browser&rsquo;s localStorage) — use <b>Backup JSON</b> to move it to another device. CraftCost Studio is not tax, legal or financial advice.</p>
+</div>
+
+<div id="printArea" aria-live="off"></div>
+
+<!--TB-FUNNEL-->
+<section class="tbf" id="tbFunnel" aria-label="Full version">
+<style>
+.tbf{max-width:1120px;margin:18px auto 0;padding:0 12px 8px;font-family:inherit;color:#0f1b2d;line-height:1.6;text-align:left}
+.tbf *{box-sizing:border-box}
+.tbf-card{border:1px solid #d9e3ee;border-radius:16px;background:#ffffff;padding:18px 16px;box-shadow:0 8px 22px rgba(15,27,45,.06)}
+.tbf-kicker{display:inline-block;font-size:12px;font-weight:800;color:#0e5b48;background:#e8f7f0;border:1px solid #bfe3d4;border-radius:999px;padding:4px 10px;margin:0 0 10px}
+.tbf h2{font-size:20px;line-height:1.3;margin:0 0 6px;letter-spacing:-.02em;color:#0f1b2d}
+.tbf-sub{font-size:13.5px;color:#475569;margin:0 0 12px}
+.tbf-trust{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:0;margin:0 0 14px}
+.tbf-trust li{font-size:12.5px;font-weight:700;color:#0f1b2d;background:#f3f7fb;border:1px solid #dbe5f0;border-radius:10px;padding:8px 10px;min-width:0;word-break:keep-all}
+.tbf-cmp{width:100%;border-collapse:collapse;margin:0 0 14px;font-size:12.5px;table-layout:fixed}
+.tbf-cmp th,.tbf-cmp td{border:1px solid #dbe5f0;padding:8px 8px;text-align:left;vertical-align:top;word-break:keep-all;overflow-wrap:anywhere}
+.tbf-cmp thead th{background:#f3f7fb;font-size:12px}
+.tbf-cmp th:first-child{width:24%}
+.tbf-cmp .win{background:#f1fbf6;font-weight:800;color:#0e5b48}
+.tbf-btns{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 8px}
+.tbf-btns a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 18px;border-radius:12px;font-size:14.5px;font-weight:900;text-decoration:none;text-align:center;line-height:1.35}
+.tbf-buy{flex:1 1 260px;background:#0e5b48;color:#ffffff !important}
+.tbf-alt{flex:1 1 160px;border:1px solid #c2d0dd;background:#ffffff;color:#0f1b2d !important}
+.tbf-note{font-size:11.5px;color:#64748b;margin:0}
+.tbf-faq{margin:14px 0 0;border-top:1px dashed #d9e3ee;padding-top:12px}
+.tbf-faq h3{font-size:15px;margin:0 0 6px;color:#0f1b2d}
+.tbf-faq details{border:1px solid #dbe5f0;border-radius:10px;padding:10px 12px;margin:6px 0;background:#fbfdff}
+.tbf-faq summary{font-size:13px;font-weight:800;cursor:pointer;color:#0f1b2d}
+.tbf-faq details p{font-size:12.5px;color:#475569;margin:6px 0 0}
+@media(max-width:600px){.tbf-trust{grid-template-columns:1fr}.tbf h2{font-size:18px}.tbf-cmp{font-size:11.5px}.tbf-cmp th,.tbf-cmp td{padding:6px 6px}}
+#tbSticky{position:fixed;left:0;right:0;bottom:0;z-index:9999;display:none;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid #d9e3ee;box-shadow:0 -6px 18px rgba(15,27,45,.12);font-family:inherit;text-align:left}
+#tbSticky.on{display:block}
+#tbSticky .in{max-width:1120px;margin:0 auto;display:flex;align-items:center;gap:8px}
+#tbSticky .tx{flex:1 1 auto;min-width:0;font-size:12px;line-height:1.35;color:#0f1b2d;font-weight:700;overflow:hidden;text-overflow:ellipsis}
+#tbSticky .tx b{display:block;font-size:13px;color:#0e5b48}
+#tbSticky a.go{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:10px;background:#0e5b48;color:#ffffff !important;font-size:13.5px;font-weight:900;text-decoration:none;white-space:nowrap}
+#tbSticky button.x{flex:0 0 auto;width:36px;height:44px;border:0;background:transparent;color:#64748b;font-size:18px;cursor:pointer}
+@media print{#tbSticky{display:none !important}}
+</style>
+<div class="tbf-card">
+  <span class="tbf-kicker">Full version — $12 · one-time payment · yours for life</span>
+  <h2>CraftCost Studio — you have tried the demo. Now use it without limits.</h2>
+  <p class="tbf-sub">One HTML file, 100% in your browser. No install, no account, no cloud, no subscription — your data never leaves your device.</p>
+  <ul class="tbf-trust">
+    <li>✓ Instant download after checkout (Polar)</li>
+    <li>✓ One-time payment · lifetime use</li>
+    <li>✓ 100% browser-local · zero upload</li>
+    <li>✓ No install · no sign-up</li>
+  </ul>
+  <table class="tbf-cmp">
+    <thead><tr><th>Compare</th><th>Free demo</th><th class="win">Full version ($12)</th></tr></thead>
+    <tbody>
+      <tr><td>Price</td><td>$0</td><td class="win">$12 one-time</td></tr>
+      <tr><td>Limits</td><td>Demo limits &amp; trial watermark</td><td class="win">All limits removed</td></tr>
+      <tr><td>Delivery</td><td>This page</td><td class="win">Polar checkout — instant download</td></tr>
+      <tr><td>Data</td><td>Stays on your device</td><td class="win">Stays on your device (same)</td></tr>
+      <tr><td>Bundles</td><td>—</td><td class="win">Solo Founder Pack (G1–G5) $39 (save $30) · Creator &amp; Maker Pack (G6–G10) $35 (save $19)</td></tr>
+    </tbody>
+  </table>
+  <div class="tbf-btns">
+    <a class="tbf-buy" href="https://buy.polar.sh/polar_cl_WtdMeSmsoSiYSNESUKki2H6XdHbpoZapodX3M3jXI5L" target="_blank" rel="noopener">Get the full version — $12 →</a>
+    <a class="tbf-alt" href="https://buy.polar.sh/polar_cl_hwjOWjnWm9XqFWCxZoffIaKJJTDVMaNfP0ITd0QUhzO" target="_blank" rel="noopener">Solo Founder Pack — $39</a>
+    <a class="tbf-alt" href="https://buy.polar.sh/polar_cl_jP7HaB1ShwvK5AHg51olHJEXlbRv0GqgiQFe12wY1bP" target="_blank" rel="noopener">Creator &amp; Maker Pack — $35</a>
+  </div>
+  <p class="tbf-note">Secure checkout and instant download via Polar (Elloo Tools). VAT excluded. Bundles save $30 / $19 versus buying separately.</p>
+  
+</div>
+</section>
+<!--/TB-FUNNEL-->
+
+<!--TB-SIBLINGS-->
+<section class="tbsib" id="siblings" aria-label="More free browser tools">
+  <style>*{box-sizing:border-box}
+.tbsib{max-width:1176px;margin:22px auto 0;padding:0 12px 40px;color:#141c2f}
+.tbsib h2{font-size:15px;margin:0 0 6px}
+.tbsib .tbsib-lead{font-size:12.5px;color:#68758b;line-height:1.6;margin:0 0 10px}
+.tbsib .tbsib-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tbsib a.tbsib-item{display:block;min-width:0;border:1px solid #dde3ee;border-radius:12px;background:#fff;padding:11px 13px;text-decoration:none;color:inherit}
+.tbsib a.tbsib-item:hover,.tbsib a.tbsib-item:focus-visible{border-color:#1456b8}
+.tbsib a.tbsib-item b{display:block;font-size:13.5px;line-height:1.35;color:#141c2f}
+.tbsib a.tbsib-item span{display:block;font-size:12px;line-height:1.55;color:#68758b;margin-top:2px}
+@media(max-width:620px){.tbsib .tbsib-grid{grid-template-columns:1fr}}
+</style>
+  <h2>More free browser tools</h2>
+  <p class="tbsib-lead">Other single-file tools that run only in your browser — no sign-up, nothing uploaded.</p>
+  <div class="tbsib-grid">
+    <a class="tbsib-item" href="https://ellootools.com/receipt2csv/" target="_blank" rel="noopener"><b>Receipt2CSV (EN)</b><span>Paste receipts, get a clean expense CSV for QuickBooks &amp; Xero</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/solobizos/" target="_blank" rel="noopener"><b>SoloBiz OS (EN)</b><span>Freelancer CRM, projects, invoices &amp; estimated tax in one file</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/sellerprofit/" target="_blank" rel="noopener"><b>SellerProfit Pro (EN)</b><span>Amazon, Shopify, Etsy &amp; eBay fees, margins and break-even price</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/propadmin/" target="_blank" rel="noopener"><b>PropAdmin Pro (EN)</b><span>Landlord &amp; rental property manager: rent ledger, Schedule E, PDF statements</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/localpdf/" target="_blank" rel="noopener"><b>LocalPDF Studio (EN)</b><span>Merge, split, rotate, watermark &amp; sanitize PDFs in your browser</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/focusblock/" target="_blank" rel="noopener"><b>FocusBlock ADHD OS (EN)</b><span>Brain dump, Pick ONE next step, visual timer &amp; micro-steps</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/moneyflowone/" target="_blank" rel="noopener"><b>MoneyFlow One (EN)</b><span>Multi-currency budget, subscription &amp; net worth tracker</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/creatorprofit/" target="_blank" rel="noopener"><b>CreatorProfit OS (EN)</b><span>Multi-channel creator income, brand deals, content ROI &amp; tax reserve</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/freelancepm/" target="_blank" rel="noopener"><b>FreelancePM Pro (EN)</b><span>Client, project, time &amp; invoice OS for freelancers in one HTML file</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/quotekit-demo/" target="_blank" rel="noopener"><b>QuoteKit (KR)</b><span>Estimates &amp; quotes with cost, margin and tax — A4 quote PDF</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/launchcheck/" target="_blank" rel="noopener"><b>LaunchCheck (KR)</b><span>Privacy policy &amp; AI notice checklist before you launch</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/yearend-kit/" target="_blank" rel="noopener"><b>YearEnd Kit (KR)</b><span>Track year-end document collection per employee</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/seatplan/" target="_blank" rel="noopener"><b>SeatPlan Kit (KR)</b><span>Wedding &amp; event seating chart with A4 layout sheets</span></a>
+  </div>
+</section>
+<!--/TB-SIBLINGS-->
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+var DEMO=true;
+var DM=window['__CC_DEMO'+'_MSG__']||{};
+var STORE_KEY='craftcost_v1_state';
+var UNITS=['kg','g','L','mL','m','cm','pack','pcs'];
+var UNIT_LABEL={kg:'kg (weight)',g:'g (weight)',L:'L (volume)',mL:'mL (volume)',m:'m (length)',cm:'cm (length)',pack:'pack (count)',pcs:'pcs (count)'};
+var UNIT_FAMILY={kg:'weight',g:'weight',L:'volume',mL:'volume',m:'length',cm:'length',pack:'count',pcs:'count'};
+var BASE_UNIT={weight:'g',volume:'mL',length:'cm',count:'pcs'};
+var FAMILY_UNITS={weight:['kg','g'],volume:['L','mL'],length:['m','cm'],count:['pack','pcs']};
+var FAMILY_LABEL={weight:'weight',volume:'volume',length:'length',count:'count'};
+var FEE_FIELDS=['listing','txn','payPct','payFlat','ads'];
+var FEE_FIELD_LABEL={listing:'Listing $ / unit',txn:'Transaction %',payPct:'Payment %',payFlat:'Payment $ / unit',ads:'Ads %'};
+var PCT_FIELDS={txn:true,payPct:true,ads:true};
+var CH_IDS=['etsy','shopify','amazon','local','wholesale'];
+var CH_NAME={etsy:'Etsy',shopify:'Shopify',amazon:'Amazon Handmade',local:'Local Market',wholesale:'Wholesale'};
+var CH_DEFAULT_FEES={
+  etsy:{listing:0.20,txn:6.5,payPct:3,payFlat:0.25,ads:0},
+  shopify:{listing:0,txn:0,payPct:2.9,payFlat:0.30,ads:0},
+  amazon:{listing:0,txn:15,payPct:0,payFlat:0,ads:0},
+  local:{listing:0,txn:0,payPct:0,payFlat:0,ads:0},
+  wholesale:{listing:0,txn:0,payPct:0,payFlat:0,ads:0}
+};
+var STATUS=['new','making','shipped','cancelled'];
+var STATUS_LABEL={new:'New',making:'In production',shipped:'Shipped',cancelled:'Cancelled'};
+var STATUS_BADGE={new:'info',making:'warn',shipped:'ok',cancelled:'mute'};
+var CURRENCIES=[
+  {code:'USD',symbol:'$',dec:2,name:'US Dollar'},
+  {code:'EUR',symbol:'\u20ac',dec:2,name:'Euro'},
+  {code:'GBP',symbol:'\u00a3',dec:2,name:'British Pound'},
+  {code:'CAD',symbol:'C$',dec:2,name:'Canadian Dollar'},
+  {code:'AUD',symbol:'A$',dec:2,name:'Australian Dollar'},
+  {code:'KRW',symbol:'\u20a9',dec:0,name:'South Korean Won'}
+];
+var CUR_CODES=CURRENCIES.map(function(c){ return c.code; });
+var CUR_MAP={}; CURRENCIES.forEach(function(c){ CUR_MAP[c.code]=c; });
+
+var DEMO_MAX_MATERIALS=6, PRO_MAX_MATERIALS=100000;
+var DEMO_MAX_RECIPES=3, PRO_MAX_RECIPES=100000;
+var DEMO_MAX_ORDERS=5, PRO_MAX_ORDERS=100000;
+var MAX_MATERIALS=DEMO?DEMO_MAX_MATERIALS:PRO_MAX_MATERIALS;
+var MAX_RECIPES=DEMO?DEMO_MAX_RECIPES:PRO_MAX_RECIPES;
+var MAX_ORDERS=DEMO?DEMO_MAX_ORDERS:PRO_MAX_ORDERS;
+
+var TODAY_OVERRIDE=null;
+var state=null;
+var resetArmed=false, resetArmTimer=null, toastTimer=null, idSeq=0, lastDownload='';
+
+/* ================= utilities ================= */
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function pad2(n){ return n<10?'0'+n:''+n; }
+function pad4(n){ var s=''+n; while(s.length<4) s='0'+s; return s; }
+function uid(p){ idSeq++; return p+Date.now().toString(36).slice(-4)+idSeq; }
+function num(v){
+  if(typeof v==='number') return isFinite(v)? v : NaN;
+  var s=String(v==null?'':v).replace(/[,\s]/g,''); if(s==='') return NaN;
+  return Number(s);
+}
+function r2(x){ var v=Number(x)||0; return Math.round((v+(v>=0?1e-9:-1e-9))*100)/100; }
+function r3(x){ var v=Number(x)||0; return Math.round((v+(v>=0?1e-9:-1e-9))*1000)/1000; }
+function r4(x){ var v=Number(x)||0; return Math.round((v+(v>=0?1e-9:-1e-9))*10000)/10000; }
+function intOr(v, def){ var n=num(v); if(!isFinite(n)) return def; return Math.round(n); }
+function toast(msg,ms){
+  var el=$('toast'); if(!el) return;
+  el.textContent=msg; el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(function(){ el.classList.remove('show'); }, ms||3200);
+}
+function todayStr(){
+  if(TODAY_OVERRIDE) return TODAY_OVERRIDE;
+  var d=new Date(); return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate());
+}
+function validDate(ds){ return typeof ds==='string' && /^\d{4}-\d{2}-\d{2}$/.test(ds) && !isNaN(new Date(ds+'T00:00:00Z').getTime()); }
+function validYM(m){ return typeof m==='string' && /^\d{4}-\d{2}$/.test(m) && +m.slice(5)>=1 && +m.slice(5)<=12; }
+function ymOf(ds){ return String(ds||'').slice(0,7); }
+function monthLabel(ym){
+  var p=String(ym).split('-'); if(p.length!==2) return String(ym);
+  var d=new Date(+p[0], +p[1]-1, 1);
+  try{ return d.toLocaleDateString('en-US',{month:'long',year:'numeric'}); }catch(e){ return ym; }
+}
+function fmtNum(n,dec){
+  var v=Number(n)||0; var neg=v<0; var s=Math.abs(v).toFixed(dec);
+  var parts=s.split('.'); var ip=parts[0], op=parts.length>1? '.'+parts[1]:'';
+  ip=ip.replace(/\B(?=(\d{3})+(?!\d))/g,',');
+  return (neg?'-':'')+ip+op;
+}
+function curObj(){
+  var code=(state && state.settings && state.settings.currency) || 'USD';
+  return CUR_MAP[code]||CURRENCIES[0];
+}
+function fmtMoney(amount, decOverride){
+  var c=curObj(); var d=(decOverride==null)? c.dec : decOverride;
+  var n=Number(amount)||0;
+  if(n<0) return '-'+c.symbol+fmtNum(Math.abs(n), d);
+  return c.symbol+fmtNum(n, d);
+}
+function fmtQty(n){
+  var v=Number(n)||0;
+  if(v===Math.round(v)) return String(v);
+  return String(r4(v));
+}
+function pctTxt(x){
+  var v=Math.round((Number(x)||0)*10)/10;
+  return (v===Math.round(v)? String(Math.round(v)) : v.toFixed(1))+'%';
+}
+function todayTag(){ return todayStr().replace(/-/g,''); }
+
+/* ================= state ================= */
+function defaultChannels(){
+  return CH_IDS.map(function(id){
+    var f=CH_DEFAULT_FEES[id];
+    return {id:id, name:CH_NAME[id], listing:f.listing, txn:f.txn, payPct:f.payPct, payFlat:f.payFlat, ads:f.ads};
+  });
+}
+function defaultState(){
+  return { app:'craftcost', v:1,
+           settings:{ name:'', business:'', email:'', currency:'USD', hourly:28, targetMargin:40 },
+           channels:defaultChannels(),
+           month:todayStr().slice(0,7),
+           materials:[], recipes:[], orders:[] };
+}
+function normText(v, max){ return String(v==null?'':v).replace(/\s+/g,' ').trim().slice(0,max); }
+function normUnit(u){ return UNITS.indexOf(u)>=0? u : 'pcs'; }
+function normMaterial(m,i){
+  if(!m || typeof m!=='object') return null;
+  var name=normText(m.name,60); if(!name) return null;
+  var unit=normUnit(m.unit);
+  var price=num(m.price); if(!isFinite(price) || price<0) price=0; price=r4(price);
+  var qty=num(m.qty); if(!isFinite(qty) || qty<=0) qty=1; qty=r4(qty);
+  var packPcs=intOr(m.packPcs,1); if(packPcs<1) packPcs=1; if(packPcs>1000000) packPcs=1000000;
+  var stock=num(m.stock); if(!isFinite(stock) || stock<0) stock=0; stock=r4(stock);
+  var low=num(m.low); if(!isFinite(low) || low<0) low=0; low=r4(low);
+  return { id:String(m.id||('m'+(i+1))), name:name, unit:unit, price:price, qty:qty, packPcs:packPcs, stock:stock, low:low, createdAt:(typeof m.createdAt==='number')? m.createdAt : Date.now() };
+}
+function normLine(l,i,matIds){
+  if(!l || typeof l!=='object') return null;
+  var matId=String(l.matId||''); if(!matIds[matId]) return null;
+  var qty=num(l.qty); if(!isFinite(qty) || qty<=0) return null; qty=r4(qty);
+  var unit=UNITS.indexOf(l.unit)>=0? l.unit : null;
+  if(!unit) unit=materialUnitById(matIds, matId);
+  return { id:String(l.id||('ln'+(i+1))), matId:matId, qty:qty, unit:unit };
+}
+function materialUnitById(matIds, id){ var m=matIds[id]; return (m && UNITS.indexOf(m.unit)>=0)? m.unit : 'pcs'; }
+function normRecipe(r,i,matIds){
+  if(!r || typeof r!=='object') return null;
+  var name=normText(r.name,70); if(!name) return null;
+  var y=intOr(r.yield,1); if(y<1) y=1; if(y>100000) y=100000;
+  var laborMin=num(r.laborMin); if(!isFinite(laborMin) || laborMin<0) laborMin=0; if(laborMin>1440) laborMin=1440; laborMin=r4(laborMin);
+  var packaging=num(r.packaging); if(!isFinite(packaging) || packaging<0) packaging=0; packaging=r4(packaging);
+  var overhead=num(r.overhead); if(!isFinite(overhead) || overhead<0) overhead=0; overhead=r4(overhead);
+  var waste=num(r.waste); if(!isFinite(waste) || waste<0) waste=0; if(waste>100) waste=100; waste=r4(waste);
+  var lines=[];
+  if(Array.isArray(r.lines)) r.lines.forEach(function(l,li){ var nl=normLine(l,li,matIds); if(nl){ var m=matIds[nl.matId]; if(UNIT_FAMILY[nl.unit]!==UNIT_FAMILY[m.unit]) nl.unit=m.unit; lines.push(nl); } });
+  return { id:String(r.id||('r'+(i+1))), name:name, yield:y, laborMin:laborMin, packaging:packaging, overhead:overhead, waste:waste, lines:lines, createdAt:(typeof r.createdAt==='number')? r.createdAt : Date.now() };
+}
+function normOrder(o,i,recipeIds){
+  if(!o || typeof o!=='object') return null;
+  var recipeId=String(o.recipeId||''); if(!recipeIds[recipeId]) return null;
+  var channelId=CH_IDS.indexOf(o.channelId)>=0? o.channelId : 'local';
+  var q=intOr(o.qty,1); if(q<1) q=1; if(q>100000) q=100000;
+  var price=num(o.unitPrice); if(!isFinite(price) || price<0) price=0; price=r2(price);
+  var status=STATUS.indexOf(o.status)>=0? o.status : 'new';
+  var d=validDate(o.date)? o.date : todayStr();
+  return { id:String(o.id||('o'+(i+1))), number:normText(o.number,20), date:d, recipeId:recipeId, qty:q, channelId:channelId,
+           unitPrice:price, customer:normText(o.customer,70), status:status, createdAt:(typeof o.createdAt==='number')? o.createdAt : Date.now() };
+}
+function dedupeIds(arr, prefix){
+  var seen={};
+  arr.forEach(function(x,i){
+    var id=String(x.id||'');
+    if(!id || seen[id]) id=(prefix||'x')+(i+1)+'_'+Math.floor(Math.random()*1000);
+    seen[id]=true; x.id=id;
+  });
+}
+function normalizeState(raw){
+  if(!raw || typeof raw!=='object') return null;
+  var S=defaultState();
+  var st=(raw.settings && typeof raw.settings==='object')? raw.settings : {};
+  S.settings.name=normText(st.name,60);
+  S.settings.business=normText(st.business,60);
+  S.settings.email=normText(st.email,80);
+  S.settings.currency=(CUR_CODES.indexOf(st.currency)>=0)? st.currency : 'USD';
+  var h=num(st.hourly); if(!isFinite(h) || h<0 || h>1000) h=28; S.settings.hourly=r2(h);
+  var tm=num(st.targetMargin); if(!isFinite(tm) || tm<0 || tm>95) tm=40; S.settings.targetMargin=r2(tm);
+  S.month=validYM(raw.month)? raw.month : todayStr().slice(0,7);
+  if(Array.isArray(raw.channels)){
+    raw.channels.forEach(function(c){
+      if(!c || typeof c!=='object') return;
+      var id=String(c.id||''); if(CH_IDS.indexOf(id)<0) return;
+      var box=null; S.channels.forEach(function(x){ if(x.id===id) box=x; });
+      if(!box) return;
+      FEE_FIELDS.forEach(function(f){
+        var n=num(c[f]); if(!isFinite(n) || n<0) return;
+        if(PCT_FIELDS[f] && n>100) n=100;
+        box[f]=r4(n);
+      });
+    });
+  }
+  var matIds={};
+  if(Array.isArray(raw.materials)) raw.materials.forEach(function(m,i){ var nm=normMaterial(m,i); if(nm){ S.materials.push(nm); matIds[nm.id]=nm; } });
+  dedupeIds(S.materials,'m'); matIds={}; S.materials.forEach(function(m){ matIds[m.id]=m; });
+  var recipeIds={};
+  if(Array.isArray(raw.recipes)) raw.recipes.forEach(function(r,i){ var nr=normRecipe(r,i,matIds); if(nr){ S.recipes.push(nr); recipeIds[nr.id]=nr; } });
+  dedupeIds(S.recipes,'r'); recipeIds={}; S.recipes.forEach(function(r){ recipeIds[r.id]=r; });
+  S.recipes.forEach(function(r){ dedupeIds(r.lines,'ln'); });
+  if(Array.isArray(raw.orders)) raw.orders.forEach(function(o,i){ var no=normOrder(o,i,recipeIds); if(no) S.orders.push(no); });
+  dedupeIds(S.orders,'o');
+  /* order numbers: fill missing or duplicate with the next free ORD-#### */
+  var used={}, maxN=0;
+  S.orders.forEach(function(o){
+    var m=/^ORD-(\d+)$/.exec(o.number||'');
+    if(m){ var n=+m[1]; if(n>maxN) maxN=n; }
+  });
+  S.orders.forEach(function(o){
+    var m=/^ORD-(\d+)$/.exec(o.number||'');
+    if(!o.number || !m || used[o.number]){
+      maxN++; o.number='ORD-'+pad4(maxN);
+    }
+    used[o.number]=true;
+  });
+  return S;
+}
+function loadState(){
+  try{
+    var raw=localStorage.getItem(STORE_KEY);
+    if(raw){ var ns=normalizeState(JSON.parse(raw)); if(ns){ state=ns; return; } }
+  }catch(e){}
+  state=defaultState();
+}
+function save(){ try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }catch(e){} }
+function enforceLimits(){
+  if(!DEMO) return;
+  if(state.materials.length>MAX_MATERIALS) state.materials=state.materials.slice(0,MAX_MATERIALS);
+  var mids={}; state.materials.forEach(function(m){ mids[m.id]=true; });
+  state.recipes.forEach(function(r){ r.lines=r.lines.filter(function(l){ return mids[l.matId]; }); });
+  if(state.recipes.length>MAX_RECIPES) state.recipes=state.recipes.slice(0,MAX_RECIPES);
+  var rids={}; state.recipes.forEach(function(r){ rids[r.id]=true; });
+  state.orders=state.orders.filter(function(o){ return rids[o.recipeId]; });
+  if(state.orders.length>MAX_ORDERS) state.orders=state.orders.slice(0,MAX_ORDERS);
+}
+function ensureState(){
+  if(!validYM(state.month)) state.month=todayStr().slice(0,7);
+  if(!state.channels || state.channels.length!==5) state.channels=defaultChannels();
+  if(typeof state.settings.hourly!=='number' || !isFinite(state.settings.hourly)) state.settings.hourly=28;
+  if(typeof state.settings.targetMargin!=='number' || !isFinite(state.settings.targetMargin)) state.settings.targetMargin=40;
+  if(CUR_CODES.indexOf(state.settings.currency)<0) state.settings.currency='USD';
+}
+function findMaterial(id){ for(var i=0;i<state.materials.length;i++) if(state.materials[i].id===id) return state.materials[i]; return null; }
+function findRecipe(id){ for(var i=0;i<state.recipes.length;i++) if(state.recipes[i].id===id) return state.recipes[i]; return null; }
+function findChannel(id){ for(var i=0;i<state.channels.length;i++) if(state.channels[i].id===id) return state.channels[i]; return null; }
+function findOrder(id){ for(var i=0;i<state.orders.length;i++) if(state.orders[i].id===id) return state.orders[i]; return null; }
+
+/* ================= units & cost model ================= */
+function unitFactor(unit, mat){
+  if(unit==='kg') return 1000;
+  if(unit==='L') return 1000;
+  if(unit==='m') return 100;
+  if(unit==='pack') return (mat && mat.packPcs>0)? mat.packPcs : 1;
+  return 1;
+}
+function toBaseQty(qty, unit, mat){ return (Number(qty)||0) * unitFactor(unit, mat); }
+function matBaseQty(m){ return m.qty * unitFactor(m.unit, m); }
+function matPerBase(m){ var bq=matBaseQty(m); return bq>0? m.price/bq : 0; }
+function matPerPurchase(m){ return (m.qty>0)? m.price/m.qty : 0; }
+function baseUnitOf(m){ return BASE_UNIT[UNIT_FAMILY[m.unit]]||'pcs'; }
+function sameFamily(unit, mat){ return UNIT_FAMILY[unit]===UNIT_FAMILY[mat.unit]; }
+function lineCost(m, qty, unit){ if(!m) return 0; return toBaseQty(qty, unit, m) * matPerBase(m); }
+function recipeCost(id){
+  var r=findRecipe(id); if(!r) return null;
+  var matBatch=0;
+  r.lines.forEach(function(l){ var m=findMaterial(l.matId); if(m) matBatch+=lineCost(m, l.qty, l.unit); });
+  var y=(r.yield>0)? r.yield : 1;
+  var matUnitRaw=matBatch/y;
+  var wasteRaw=matUnitRaw*(r.waste||0)/100;
+  var laborRaw=(r.laborMin||0)/60*(state.settings.hourly||0);
+  var matUnit=r2(matUnitRaw), waste=r2(wasteRaw), labor=r2(laborRaw), packaging=r2(r.packaging), overhead=r2(r.overhead);
+  var cogs=r2(matUnit+waste+labor+packaging+overhead);
+  return { matBatch:r2(matBatch), matUnit:matUnit, waste:waste, labor:labor, packaging:packaging, overhead:overhead, cogs:cogs, yield:y, lines:r.lines.length };
+}
+function chVarRate(ch){ return ((ch.txn||0)+(ch.payPct||0)+(ch.ads||0))/100; }
+function breakEvenPrice(ch, cogs){
+  var vr=chVarRate(ch); var d=1-vr;
+  if(d<=0.0000001) return null;
+  return r2((cogs + ch.listing + ch.payFlat)/d);
+}
+function suggestedPrice(ch, cogs){
+  var vr=chVarRate(ch); var d=1-vr-(state.settings.targetMargin||0)/100;
+  if(d<=0.0000001) return null;
+  return r2((cogs + ch.listing + ch.payFlat)/d);
+}
+function channelCalc(channelId, price, cogs){
+  var ch=findChannel(channelId); if(!ch) return null;
+  price=Number(price)||0; cogs=Number(cogs)||0;
+  var vr=chVarRate(ch);
+  var fees=r2(ch.listing + ch.payFlat + price*vr);
+  var profit=r2(price - cogs - fees);
+  var margin= price>0? r2(profit/price*100) : 0;
+  var be=breakEvenPrice(ch, cogs);
+  var sug=suggestedPrice(ch, cogs);
+  var below= margin < (state.settings.targetMargin||0);
+  return { channelId:ch.id, name:ch.name, price:r2(price), fees:fees, profit:profit, margin:margin, breakEven:be, suggested:sug, belowTarget:below, varPct:r2(vr*100) };
+}
+function recipeChannels(id){
+  var rc=recipeCost(id); if(!rc) return [];
+  return state.channels.map(function(ch){
+    var sug=suggestedPrice(ch, rc.cogs);
+    var be=breakEvenPrice(ch, rc.cogs);
+    if(sug===null) return { channelId:ch.id, name:ch.name, suggested:null, breakEven:be, fees:null, profit:null, margin:null };
+    var c=channelCalc(ch.id, sug, rc.cogs);
+    return { channelId:ch.id, name:ch.name, suggested:sug, breakEven:be, fees:c.fees, profit:c.profit, margin:c.margin };
+  });
+}
+function materialUsageBase(matId){
+  var total=0; var m=findMaterial(matId); if(!m) return 0;
+  state.orders.forEach(function(o){
+    if(o.status==='cancelled') return;
+    var r=findRecipe(o.recipeId); if(!r) return;
+    r.lines.forEach(function(l){
+      if(l.matId!==matId) return;
+      total += toBaseQty(l.qty, l.unit, m)/(r.yield>0? r.yield:1)*o.qty;
+    });
+  });
+  return total;
+}
+function materialStats(m){
+  var usedBase=materialUsageBase(m.id);
+  var f=unitFactor(m.unit, m);
+  var usedPurchase=usedBase/f;
+  var remaining=r3(m.stock - usedPurchase);
+  var lowFlag= remaining <= m.low + 1e-9;
+  return { usedBase:usedBase, usedBaseQty:r3(usedBase), usedPurchase:r3(usedPurchase), remaining:remaining, low:lowFlag,
+           perBase:matPerBase(m), perPurchase:matPerPurchase(m), factor:f };
+}
+function lowStockList(){
+  var out=[];
+  state.materials.forEach(function(m){ var s=materialStats(m); if(s.low) out.push({mat:m, stats:s}); });
+  return out;
+}
+function orderCalc(o){
+  var rc=recipeCost(o.recipeId);
+  var cogsUnit=rc? rc.cogs : 0;
+  var ch=findChannel(o.channelId);
+  var qty=Number(o.qty)||0, price=Number(o.unitPrice)||0;
+  var vr=ch? chVarRate(ch) : 0;
+  var feeUnit= ch? (ch.listing + ch.payFlat + price*vr) : 0;
+  var revenue=r2(qty*price);
+  var fees=r2(qty*feeUnit);
+  var cogs=r2(qty*cogsUnit);
+  var profit=r2(revenue - fees - cogs);
+  var margin= revenue>0? r2(profit/revenue*100) : 0;
+  return { revenue:revenue, fees:fees, cogs:cogs, profit:profit, margin:margin, unitPrice:r2(price), feePerUnit:r2(feeUnit), cogsPerUnit:cogsUnit };
+}
+function orderSort(a,b){
+  if(a.date!==b.date) return a.date<b.date? -1 : 1;
+  if((a.createdAt||0)!==(b.createdAt||0)) return (a.createdAt||0)-(b.createdAt||0);
+  return a.id<b.id? -1 : (a.id>b.id? 1 : 0);
+}
+function nextOrderNumber(){
+  var maxN=0;
+  state.orders.forEach(function(o){ var m=/^ORD-(\d+)$/.exec(o.number||''); if(m && +m[1]>maxN) maxN=+m[1]; });
+  return 'ORD-'+pad4(maxN+1);
+}
+function monthStats(ym){
+  var list=state.orders.filter(function(o){ return ymOf(o.date)===ym && o.status!=='cancelled'; });
+  var channelIdx={}; CH_IDS.forEach(function(id,i){ channelIdx[id]=i; });
+  var chMap={};
+  state.channels.forEach(function(ch){ chMap[ch.id]={ channelId:ch.id, name:ch.name, orders:0, units:0, revenue:0, fees:0, cogs:0, profit:0, margin:0 }; });
+  var recMap={};
+  var revenue=0, fees=0, cogs=0, units=0;
+  list.forEach(function(o){
+    var c=orderCalc(o); var r=findRecipe(o.recipeId);
+    revenue+=c.revenue; fees+=c.fees; cogs+=c.cogs; units+=o.qty;
+    if(!chMap[o.channelId]) chMap[o.channelId]={ channelId:o.channelId, name:CH_NAME[o.channelId]||o.channelId, orders:0, units:0, revenue:0, fees:0, cogs:0, profit:0, margin:0 };
+    var b=chMap[o.channelId];
+    b.orders++; b.units+=o.qty; b.revenue+=c.revenue; b.fees+=c.fees; b.cogs+=c.cogs; b.profit+=c.profit;
+    if(r){
+      if(!recMap[r.id]) recMap[r.id]={ recipeId:r.id, name:r.name, orders:0, units:0, revenue:0, fees:0, cogs:0, profit:0, margin:0, cogsUnit:c.cogsPerUnit };
+      var rb=recMap[r.id]; rb.orders++; rb.units+=o.qty; rb.revenue+=c.revenue; rb.fees+=c.fees; rb.cogs+=c.cogs; rb.profit+=c.profit;
+    }
+  });
+  revenue=r2(revenue); fees=r2(fees); cogs=r2(cogs);
+  var profit=r2(revenue-fees-cogs);
+  var margin= revenue>0? r2(profit/revenue*100) : 0;
+  var byChannel=state.channels.map(function(ch){
+    var b=chMap[ch.id];
+    b.revenue=r2(b.revenue); b.fees=r2(b.fees); b.cogs=r2(b.cogs); b.profit=r2(b.profit);
+    b.margin= b.revenue>0? r2(b.profit/b.revenue*100) : 0;
+    return b;
+  });
+  var byRecipe=[]; for(var k in recMap){ if(!Object.prototype.hasOwnProperty.call(recMap,k)) continue;
+    var rb=recMap[k]; rb.revenue=r2(rb.revenue); rb.fees=r2(rb.fees); rb.cogs=r2(rb.cogs); rb.profit=r2(rb.profit);
+    rb.margin= rb.revenue>0? r2(rb.profit/rb.revenue*100) : 0; byRecipe.push(rb);
+  }
+  byRecipe.sort(function(a,b){ return (b.units-a.units) || (b.revenue-a.revenue) || (a.name<b.name? -1 : 1); });
+  var cancelled=state.orders.filter(function(o){ return ymOf(o.date)===ym && o.status==='cancelled'; }).length;
+  return { ym:ym, revenue:revenue, fees:fees, cogs:cogs, profit:profit, margin:margin, units:units,
+           orderCount:list.length, avgOrder: list.length? r2(revenue/list.length) : 0, avgProfit: list.length? r2(profit/list.length) : 0,
+           byChannel:byChannel, byRecipe:byRecipe, cancelled:cancelled };
+}
+
+/* ================= settings & channels ================= */
+function setField(name, val){
+  if(name==='name') state.settings.name=normText(val,60);
+  else if(name==='business') state.settings.business=normText(val,60);
+  else if(name==='email') state.settings.email=normText(val,80);
+  save(); setTimeout(function(){ renderAll(); }, 0); return true;
+}
+function setCurrency(code){
+  if(CUR_CODES.indexOf(code)<0) return false;
+  state.settings.currency=code; save(); renderAll();
+  toast('Currency set to '+code+' \u2014 display symbol updated.', 2200);
+  return true;
+}
+function setHourly(v){
+  var n=num(v); if(!isFinite(n) || n<0 || n>1000){ toast('Labor rate must be between 0 and 1000.'); renderSettings(); return false; }
+  state.settings.hourly=r2(n); save(); setTimeout(function(){ renderAll(); }, 0);
+  toast('Labor rate set to '+fmtMoney(state.settings.hourly)+'/h.', 2200);
+  return true;
+}
+function setTargetMargin(v){
+  var n=num(v); if(!isFinite(n) || n<0 || n>95){ toast('Target net margin must be between 0 and 95.'); renderSettings(); return false; }
+  state.settings.targetMargin=r2(n); save(); setTimeout(function(){ renderAll(); }, 0);
+  toast('Target net margin set to '+pctTxt(state.settings.targetMargin)+'.', 2200);
+  return true;
+}
+function setChannelFee(id, field, val){
+  var ch=findChannel(id); if(!ch || FEE_FIELDS.indexOf(field)<0) return false;
+  var n=num(val);
+  if(!isFinite(n) || n<0){ toast('Fees must be a number of 0 or more.'); renderChannels(); return false; }
+  if(PCT_FIELDS[field] && n>100){ toast('Percentage fees must be between 0 and 100.'); renderChannels(); return false; }
+  ch[field]=r4(n); save(); setTimeout(function(){ renderAll(); }, 0);
+  toast(ch.name+' '+FEE_FIELD_LABEL[field]+' set to '+n+'.', 2200);
+  return true;
+}
+function resetChannels(){
+  state.channels=defaultChannels(); save(); renderAll();
+  toast('Market fees reset to defaults.', 2200);
+  return true;
+}
+
+/* ================= materials ================= */
+function addMaterial(obj){
+  obj=obj||{};
+  var name=normText(obj.name,60);
+  if(!name){ toast('Give the material a name first.'); return null; }
+  if(state.materials.length>=MAX_MATERIALS){ toast(DEMO? DM.materialLimit : 'Material limit reached.'); return null; }
+  var unit=UNITS.indexOf(obj.unit)>=0? obj.unit : null;
+  if(!unit){ toast('Choose a purchase unit (kg, g, L, mL, m, cm, pack or pcs).'); return null; }
+  var price=num(obj.price);
+  if(!isFinite(price) || price<0){ toast('Purchase price must be a number of 0 or more.'); return null; }
+  var qty=num(obj.qty);
+  if(!isFinite(qty) || qty<=0){ toast('Purchase quantity must be greater than 0.'); return null; }
+  var packPcs=1;
+  if(obj.packPcs!==undefined && obj.packPcs!==null && String(obj.packPcs).trim()!==''){
+    packPcs=intOr(obj.packPcs,1); if(packPcs<1){ toast('Pack = pcs must be a whole number of at least 1.'); return null; }
+  }
+  var stock = (obj.stock===undefined || obj.stock===null || String(obj.stock).trim()==='')? qty : num(obj.stock);
+  if(!isFinite(stock) || stock<0){ toast('Stock on hand must be a number of 0 or more.'); return null; }
+  var low = (obj.low===undefined || obj.low===null || String(obj.low).trim()==='')? 0 : num(obj.low);
+  if(!isFinite(low) || low<0){ toast('Alert level must be a number of 0 or more.'); return null; }
+  var m={ id:uid('m'), name:name, unit:unit, price:r4(price), qty:r4(qty), packPcs:packPcs, stock:r4(stock), low:r4(low), createdAt:Date.now() };
+  state.materials.push(m); save(); renderAll();
+  toast('Material added \u2014 '+name+' ('+fmtMoney(matPerPurchase(m), 4)+' / '+unit+').', 2600);
+  return m;
+}
+function addMaterialFromUI(){
+  var m=addMaterial({ name:$('matName').value, price:$('matPrice').value, qty:$('matQty').value, unit:$('matUnit').value,
+                      packPcs:$('matPack').value, stock:$('matStock').value, low:$('matLow').value });
+  if(m){ $('matName').value=''; $('matPrice').value=''; $('matQty').value=''; $('matStock').value=''; $('matLow').value=''; $('matName').focus(); }
+  return m;
+}
+function deleteMaterial(id){
+  var m=findMaterial(id); if(!m) return false;
+  var used=state.recipes.some(function(r){ return r.lines.some(function(l){ return l.matId===id; }); });
+  if(used){ toast('This material is used in a recipe. Remove it from the recipe BOM first.'); return false; }
+  state.materials=state.materials.filter(function(x){ return x.id!==id; });
+  save(); renderAll(); toast('Material removed.', 2200);
+  return true;
+}
+function restockMaterial(id, qty){
+  var m=findMaterial(id); if(!m) return false;
+  var n=num(qty);
+  if(!isFinite(n) || n<=0){ toast('Enter how much stock is arriving (greater than 0) in '+m.unit+'.'); return false; }
+  m.stock=r4(m.stock+n); save(); renderAll();
+  toast('Added '+fmtQty(r4(n))+' '+m.unit+' to '+m.name+' \u2014 '+fmtQty(r4(m.stock))+' '+m.unit+' on hand.', 2600);
+  return true;
+}
+
+/* ================= recipes & BOM ================= */
+function addRecipe(obj){
+  obj=obj||{};
+  var name=normText(obj.name,70);
+  if(!name){ toast('Give the recipe a name first.'); return null; }
+  if(state.recipes.length>=MAX_RECIPES){ toast(DEMO? DM.recipeLimit : 'Recipe limit reached.'); return null; }
+  var y=intOr(obj.yield,1);
+  if(obj.yield===undefined || obj.yield===null || String(obj.yield).trim()==='') y=1;
+  else if(!isFinite(num(obj.yield)) || y<1 || y>100000){ toast('Pieces per batch must be a whole number of at least 1.'); return null; }
+  var labor=num(obj.laborMin); if(obj.laborMin===undefined || String(obj.laborMin).trim()==='') labor=0;
+  if(!isFinite(labor) || labor<0 || labor>1440){ toast('Labor minutes per piece must be between 0 and 1440.'); return null; }
+  var pack=num(obj.packaging); if(obj.packaging===undefined || String(obj.packaging).trim()==='') pack=0;
+  if(!isFinite(pack) || pack<0){ toast('Packaging cost must be 0 or more.'); return null; }
+  var over=num(obj.overhead); if(obj.overhead===undefined || String(obj.overhead).trim()==='') over=0;
+  if(!isFinite(over) || over<0){ toast('Overhead must be 0 or more.'); return null; }
+  var waste=num(obj.waste); if(obj.waste===undefined || String(obj.waste).trim()==='') waste=0;
+  if(!isFinite(waste) || waste<0 || waste>100){ toast('Waste % must be between 0 and 100.'); return null; }
+  var r={ id:uid('r'), name:name, yield:y, laborMin:r4(labor), packaging:r4(pack), overhead:r4(over), waste:r4(waste), lines:[], createdAt:Date.now() };
+  state.recipes.push(r); save(); renderAll();
+  toast('Recipe added \u2014 '+name+'. Now add its BOM lines below.', 2600);
+  return r;
+}
+function addRecipeFromUI(){
+  var r=addRecipe({ name:$('recName').value, yield:$('recYield').value, laborMin:$('recLabor').value,
+                    packaging:$('recPack').value, overhead:$('recOver').value, waste:$('recWaste').value });
+  if(r){ $('recName').value=''; $('recYield').value='1'; $('recLabor').value=''; $('recPack').value=''; $('recOver').value=''; $('recWaste').value=''; $('recName').focus(); }
+  return r;
+}
+function addBomLine(recipeId, matId, qty, unit){
+  var r=findRecipe(recipeId);
+  if(!r){ toast('Add a recipe first, then choose it for the BOM line.'); return null; }
+  var m=findMaterial(matId);
+  if(!m){ toast('Add a material first, then choose it for the BOM line.'); return null; }
+  var q=num(qty);
+  if(!isFinite(q) || q<=0){ toast('Enter how much of the material one batch uses (greater than 0).'); return null; }
+  var u=UNITS.indexOf(unit)>=0? unit : null;
+  if(!u){ toast('Choose a unit for the BOM line.'); return null; }
+  if(!sameFamily(u, m)){
+    var fam=UNIT_FAMILY[m.unit];
+    toast('Unit mismatch: '+m.name+' is measured by '+FAMILY_LABEL[fam]+'. Use '+FAMILY_UNITS[fam].join(' or ')+'.');
+    return null;
+  }
+  var l={ id:uid('ln'), matId:matId, qty:r4(q), unit:u };
+  r.lines.push(l); save(); renderAll();
+  toast('BOM line added \u2014 '+fmtQty(r4(q))+' '+u+' of '+m.name+' per batch.', 2600);
+  return l;
+}
+function addBomLineFromUI(){
+  var l=addBomLine($('bomRecipe').value, $('bomMat').value, $('bomQty').value, $('bomUnit').value);
+  if(l) $('bomQty').value='';
+  return l;
+}
+function deleteBomLine(recipeId, lineId){
+  var r=findRecipe(recipeId); if(!r) return false;
+  var before=r.lines.length;
+  r.lines=r.lines.filter(function(l){ return l.id!==lineId; });
+  if(r.lines.length===before) return false;
+  save(); renderAll(); toast('BOM line removed.', 2200);
+  return true;
+}
+function deleteRecipe(id){
+  if(state.orders.some(function(o){ return o.recipeId===id; })){ toast('This recipe has orders in the ledger. Delete those orders first.'); return false; }
+  var before=state.recipes.length;
+  state.recipes=state.recipes.filter(function(x){ return x.id!==id; });
+  if(state.recipes.length===before) return false;
+  save(); renderAll(); toast('Recipe removed.', 2200);
+  return true;
+}
+
+/* ================= orders ================= */
+function addOrder(obj){
+  obj=obj||{};
+  var r=findRecipe(obj.recipeId);
+  if(!r){ toast('Add a recipe first, then choose it for the order.'); return null; }
+  if(state.orders.length>=MAX_ORDERS){ toast(DEMO? DM.orderLimit : 'Order limit reached.'); return null; }
+  var ch=findChannel(obj.channelId);
+  if(!ch){ toast('Choose a market for the order.'); return null; }
+  var q=intOr(obj.qty,0);
+  if(!isFinite(num(obj.qty)) || q<1 || q>100000){ toast('Quantity must be a whole number of at least 1.'); return null; }
+  var price=num(obj.unitPrice);
+  if(!isFinite(price) || price<0){ toast('Enter the price per piece (0 or more).'); return null; }
+  var d=validDate(obj.date)? obj.date : todayStr();
+  var st=STATUS.indexOf(obj.status)>=0? obj.status : 'new';
+  var o={ id:uid('o'), number:nextOrderNumber(), date:d, recipeId:r.id, qty:q, channelId:ch.id, unitPrice:r2(price),
+          customer:normText(obj.customer,70), status:st, createdAt:Date.now() };
+  state.orders.push(o); save(); renderAll();
+  toast('Order '+o.number+' added \u2014 '+r.name+' \u00d7 '+q+' on '+ch.name+'.', 2600);
+  return o;
+}
+function addOrderFromUI(){
+  var o=addOrder({ date:$('ordDate').value, recipeId:$('ordRecipe').value, qty:$('ordQty').value,
+                   channelId:$('ordChannel').value, unitPrice:$('ordPrice').value, status:$('ordStatus').value,
+                   customer:$('ordCustomer').value });
+  if(o){ $('ordQty').value=''; $('ordPrice').value=''; $('ordCustomer').value=''; $('ordCustomer').focus(); }
+  return o;
+}
+function setOrderStatus(id, status){
+  var o=findOrder(id); if(!o) return false;
+  if(STATUS.indexOf(status)<0) return false;
+  o.status=status; save(); renderAll();
+  toast(o.number+' \u2192 '+STATUS_LABEL[status]+'.', 2200);
+  return true;
+}
+function deleteOrder(id){
+  var before=state.orders.length;
+  state.orders=state.orders.filter(function(o){ return o.id!==id; });
+  if(state.orders.length===before) return false;
+  save(); renderAll(); toast('Order removed.', 2200);
+  return true;
+}
+
+/* ================= month ================= */
+function setMonth(ym){
+  if(!validYM(ym)) return false;
+  state.month=ym; save(); renderAll(); return true;
+}
+function shiftMonth(n){
+  var p=String(state.month).split('-'); var total=(+p[0])*12+(+p[1])-1+n;
+  var y=Math.floor(total/12), m=total-y*12+1;
+  return setMonth(y+'-'+pad2(m));
+}
+function monthOptions(){
+  var set={}; set[state.month]=true; set[todayStr().slice(0,7)]=true;
+  state.orders.forEach(function(o){ set[ymOf(o.date)]=true; });
+  return Object.keys(set).filter(validYM).sort().reverse();
+}
+
+/* ================= rendering: settings & channels ================= */
+function setVal(id, v){
+  var el=$(id); if(!el) return;
+  if(document.activeElement===el) return;
+  if(el.value!==String(v)) el.value=v;
+}
+function fillCurrencySelects(){
+  var sel=$('setCur'); if(!sel) return;
+  sel.innerHTML='';
+  CURRENCIES.forEach(function(c){
+    var o=document.createElement('option'); o.value=c.code; o.textContent=c.code+' ('+c.symbol+') '+c.name; sel.appendChild(o);
+  });
+}
+function fillUnitSelect(){
+  var sel=$('matUnit'); if(!sel) return;
+  sel.innerHTML='';
+  UNITS.forEach(function(u){
+    var o=document.createElement('option'); o.value=u; o.textContent=UNIT_LABEL[u]; sel.appendChild(o);
+  });
+  sel.value='kg';
+}
+function fillChannelGrid(){
+  var g=$('chGrid'); if(!g) return;
+  var h='';
+  state.channels.forEach(function(ch){
+    h+='<div class="chbox"><b>'+esc(CH_NAME[ch.id]||ch.name)+'</b>';
+    FEE_FIELDS.forEach(function(f){
+      h+='<label for="fee_'+ch.id+'_'+f+'">'+esc(FEE_FIELD_LABEL[f])+'</label>'+
+         '<input id="fee_'+ch.id+'_'+f+'" type="number" inputmode="decimal" min="0" step="0.01" data-ch="'+ch.id+'" data-f="'+f+'">';
+    });
+    h+='</div>';
+  });
+  g.innerHTML=h;
+}
+function renderChannels(){
+  state.channels.forEach(function(ch){
+    FEE_FIELDS.forEach(function(f){
+      var el=$('fee_'+ch.id+'_'+f); if(!el) return;
+      if(document.activeElement===el) return;
+      var v=String(ch[f]);
+      if(el.value!==v) el.value=v;
+    });
+  });
+}
+function renderSettings(){
+  var s=state.settings;
+  setVal('setName', s.name);
+  setVal('setBusiness', s.business);
+  setVal('setEmail', s.email);
+  setVal('setCur', s.currency);
+  setVal('setHourly', s.hourly);
+  setVal('setMargin', s.targetMargin);
+  renderChannels();
+}
+
+/* ================= rendering: dashboard ================= */
+function renderMonthPick(){
+  var sel=$('monthPick'); if(!sel) return;
+  var months=monthOptions();
+  sel.innerHTML='';
+  months.forEach(function(ym){
+    var o=document.createElement('option'); o.value=ym; o.textContent=monthLabel(ym); sel.appendChild(o);
+  });
+  sel.value=state.month;
+}
+function renderDash(){
+  var m=monthStats(state.month);
+  var target=state.settings.targetMargin;
+  $('kpiMonth1').textContent=monthLabel(state.month);
+  $('chMonth').textContent=monthLabel(state.month);
+  $('kpiRevenue').textContent=fmtMoney(m.revenue);
+  $('kpiRevenueSub').textContent=m.orderCount+' order'+(m.orderCount===1?'':'s')+' \u00b7 '+m.units+' unit'+(m.units===1?'':'s');
+  $('kpiProfit').textContent=fmtMoney(m.profit);
+  $('kpiProfitSub').textContent='target margin '+pctTxt(target)+' \u00b7 '+(m.orderCount? (m.margin>=target? 'met' : 'short') : 'no sales yet');
+  $('kpiMargin').textContent=m.margin.toFixed(1)+'%';
+  $('kpiMarginSub').textContent='avg profit '+fmtMoney(m.avgProfit)+' / order';
+  $('kpiUnits').textContent=String(m.units);
+  $('kpiUnitsSub').textContent=m.byRecipe.length+' recipe'+(m.byRecipe.length===1?'':'s')+' sold';
+  $('kpiOrders').textContent=String(m.orderCount);
+  $('kpiOrdersSub').textContent='avg order '+fmtMoney(m.avgOrder);
+  $('kpiFees').textContent=fmtMoney(m.fees);
+  $('kpiFeesSub').textContent=(m.revenue>0? (m.fees/m.revenue*100).toFixed(1) : '0.0')+'% of revenue';
+  $('kpiCogs').textContent=fmtMoney(m.cogs);
+  $('kpiCogsSub').textContent=(m.revenue>0? (m.cogs/m.revenue*100).toFixed(1) : '0.0')+'% of revenue';
+  var lows=lowStockList();
+  $('kpiLow').textContent=String(lows.length);
+  $('kpiLowSub').textContent=lows.length+' of '+state.materials.length+' material'+(state.materials.length===1?'':'s');
+
+  /* revenue by market bars */
+  var maxRev=0; m.byChannel.forEach(function(b){ if(b.revenue>maxRev) maxRev=b.revenue; });
+  var h='';
+  if(m.revenue>0){
+    m.byChannel.forEach(function(b){
+      if(b.revenue<=0) return;
+      var w= maxRev>0? Math.max(2, Math.round(b.revenue/maxRev*100)) : 0;
+      h+='<div class="allocrow"><span class="alname">'+esc(b.name)+'</span><span class="bar"><i style="width:'+w+'%"></i></span>'+
+         '<span class="alval">'+fmtMoney(b.revenue)+' \u00b7 '+b.orders+' order'+(b.orders===1?'':'s')+'</span></div>';
+    });
+  } else {
+    h='<div class="allocrow"><span class="alname">No sales</span><span class="bar"><i style="width:0%"></i></span><span class="alval">'+fmtMoney(0)+' \u00b7 0 orders</span></div>';
+  }
+  $('chBars').innerHTML=h;
+
+  /* alerts */
+  var al='';
+  if(lows.length){
+    var parts=lows.map(function(x){ return esc(x.mat.name)+' \u2014 '+fmtQty(x.stats.remaining)+' '+x.mat.unit+' left (alert at '+fmtQty(x.mat.low)+' '+x.mat.unit+')'; });
+    var anyNeg=lows.some(function(x){ return x.stats.remaining<0; });
+    al+='<div class="alert '+(anyNeg?'bad':'warn')+'"><b>Low stock ('+lows.length+'):</b> '+parts.join(' \u00b7 ')+'</div>';
+  }
+  if(m.orderCount>0){
+    if(m.margin<target) al+='<div class="alert warn"><b>Net margin '+m.margin.toFixed(1)+'% is below your target '+pctTxt(target)+'.</b> Check market fees and prices in the Price checker (section 5) \u2014 '+fmtMoney(m.profit)+' profit on '+fmtMoney(m.revenue)+' revenue.</div>';
+    else al+='<div class="alert ok"><b>Net margin '+m.margin.toFixed(1)+'% meets your '+pctTxt(target)+' target.</b> '+fmtMoney(m.profit)+' net profit on '+fmtMoney(m.revenue)+' revenue across '+m.orderCount+' order'+(m.orderCount===1?'':'s')+'.</div>';
+    if(m.cancelled) al+='<div class="alert info"><b>'+m.cancelled+' cancelled order'+(m.cancelled===1?'':'s')+'</b> in '+esc(monthLabel(state.month))+' \u2014 kept in the ledger but excluded from revenue, profit and stock use.</div>';
+  } else {
+    al+='<div class="alert info"><b>No orders recorded for '+esc(monthLabel(state.month))+'.</b> Add orders in section 6 or switch month above.</div>';
+  }
+  $('dashAlerts').innerHTML=al;
+  $('dashNote').textContent='COGS uses each recipe\u2019s current unit COGS; fees use the market fee rates in section 1. Stock use counts every non-cancelled order against each material\u2019s BOM usage.';
+}
+
+/* ================= rendering: materials ================= */
+function fmtCostPerBase(n){
+  var c=curObj(); var d = n<1 ? (c.dec===0? 0 : 4) : c.dec;
+  return c.symbol+fmtNum(n, d);
+}
+function renderMaterials(){
+  $('matCount').textContent=state.materials.length+' material'+(state.materials.length===1?'':'s');
+  var h='';
+  state.materials.forEach(function(m){
+    var s=materialStats(m);
+    var fam=UNIT_FAMILY[m.unit];
+    var badge = s.remaining<0 ? '<span class="badge bad">Out of stock</span>' : (s.low ? '<span class="badge warn">Low stock</span>' : '<span class="badge ok">In stock</span>');
+    h+='<div class="matrow" data-id="'+esc(m.id)+'">'+
+       '<div class="mmain"><div class="mname">'+esc(m.name)+' '+badge+'</div>'+
+       '<div class="mmeta">'+fmtMoney(m.price)+' for '+fmtQty(m.qty)+' '+esc(m.unit)+' \u00b7 <b>'+fmtMoney(s.perPurchase, s.perPurchase<1?4:null)+' / '+esc(m.unit)+' \u00b7 '+fmtCostPerBase(s.perBase)+' / '+esc(baseUnitOf(m))+'</b> \u00b7 '+esc(FAMILY_LABEL[fam])+(fam==='count' && m.packPcs>1? ' \u00b7 1 pack = '+fmtQty(m.packPcs)+' pcs' : '')+'</div>'+
+       '<div class="mmeta">Used by orders '+fmtQty(s.usedPurchase)+' '+esc(m.unit)+' \u00b7 stock '+fmtQty(m.stock)+' '+esc(m.unit)+' \u00b7 <b>'+fmtQty(s.remaining)+' '+esc(m.unit)+' left</b> (alert at '+fmtQty(m.low)+' '+esc(m.unit)+')</div></div>'+
+       '<div class="macts"><input type="number" inputmode="decimal" min="0" step="0.01" data-restock="'+esc(m.id)+'" aria-label="Add stock for '+esc(m.name)+'" placeholder="Add '+esc(m.unit)+'"><button type="button" class="sm ghost" data-act="restock" data-id="'+esc(m.id)+'">Add stock</button>'+
+       '<button type="button" class="sm ghost" data-act="delmat" data-id="'+esc(m.id)+'">Delete</button></div></div>';
+  });
+  $('matList').innerHTML=h;
+  $('matEmpty').hidden=state.materials.length>0;
+}
+
+/* ================= rendering: recipes & BOM ================= */
+function fillSelect(sel, list, prefer){
+  if(!sel) return;
+  var cur=(prefer!==undefined && prefer!==null)? String(prefer) : sel.value;
+  sel.innerHTML='';
+  list.forEach(function(x){
+    var o=document.createElement('option');
+    if(typeof x==='object'){ o.value=x.value; o.textContent=x.label; }
+    else { o.value=x; o.textContent=x; }
+    sel.appendChild(o);
+  });
+  if(cur && list.some(function(x){ return String(typeof x==='object'? x.value : x)===cur; })) sel.value=cur;
+  else if(list.length) sel.value=(typeof list[0]==='object')? list[0].value : list[0];
+}
+function fillBomUnits(){
+  var m=findMaterial($('bomMat').value);
+  var units=m? FAMILY_UNITS[UNIT_FAMILY[m.unit]] : UNITS;
+  var prefer=m? ((units.indexOf(m.unit)>=0)? m.unit : units[0]) : null;
+  fillSelect($('bomUnit'), units.map(function(u){ return {value:u, label:u}; }), prefer);
+}
+function fillMaterialSelects(){
+  var mats=state.materials.map(function(m){ return {value:m.id, label:m.name+' ('+m.unit+')'}; });
+  fillSelect($('bomMat'), mats, $('bomMat').value);
+  fillBomUnits();
+}
+function fillRecipeSelects(){
+  var recs=state.recipes.map(function(r){ return {value:r.id, label:r.name}; });
+  ['bomRecipe','pcRecipe','ordRecipe'].forEach(function(id){
+    var sel=$(id); var cur=sel? sel.value : '';
+    fillSelect(sel, recs, cur);
+  });
+  var or=$('ordRecipe');
+  if(or){
+    var r=findRecipe(or.value);
+    var ch=findChannel('etsy');
+    var rc=r? recipeCost(r.id) : null;
+    var sug=(rc && ch)? suggestedPrice(ch, rc.cogs) : null;
+    if($('ordPrice')) $('ordPrice').placeholder = (sug!==null)? ('Suggested Etsy: '+fmtMoney(sug)) : 'e.g. 29';
+  }
+}
+function renderRecipes(){
+  fillMaterialSelects();
+  fillRecipeSelects();
+  var target=state.settings.targetMargin;
+  var lineCount=0; state.recipes.forEach(function(r){ lineCount+=r.lines.length; });
+  $('bomSummary').textContent=state.recipes.length+' recipe'+(state.recipes.length===1?'':'s')+' \u00b7 '+lineCount+' BOM line'+(lineCount===1?'':'s')+' \u00b7 BOM lines are per batch \u00b7 suggested prices solve for target net margin '+pctTxt(target)+'.';
+  $('recipeCount').textContent=state.recipes.length+' recipe'+(state.recipes.length===1?'':'s');
+  var h='';
+  state.recipes.forEach(function(r){
+    var rc=recipeCost(r.id);
+    var matLabel=(rc.matBatch>0? rc.matBatch : 0);
+    h+='<div class="recipeitem" data-id="'+esc(r.id)+'">'+
+       '<div class="recipehead"><div><div class="recipename">'+esc(r.name)+'</div>'+
+       '<div class="recipemeta">Batch '+r.yield+' pc'+(r.yield===1?'':'s')+' \u00b7 labor '+fmtQty(r.laborMin)+' min/pc \u00b7 packaging '+fmtMoney(r.packaging)+' \u00b7 overhead '+fmtMoney(r.overhead)+' \u00b7 waste '+fmtQty(r.waste)+'% \u00b7 '+r.lines.length+' BOM line'+(r.lines.length===1?'':'s')+' \u00b7 materials '+fmtMoney(rc.matBatch)+'/batch</div></div>'+
+       '<div class="cogsbig">'+fmtMoney(rc.cogs)+'<span>unit COGS</span></div></div>';
+    /* cost breakdown bars */
+    h+='<div class="alloc">';
+    var parts=[['Materials',rc.matUnit],['Waste '+fmtQty(r.waste)+'%',rc.waste],['Labor '+fmtQty(r.laborMin)+' min',rc.labor],['Packaging',rc.packaging],['Overhead',rc.overhead]];
+    parts.forEach(function(p){
+      var w= rc.cogs>0? Math.max(1, Math.round(p[1]/rc.cogs*100)) : 0;
+      h+='<div class="allocrow"><span class="alname">'+esc(p[0])+'</span><span class="bar"><i style="width:'+w+'%"></i></span><span class="alval">'+fmtMoney(p[1])+'</span></div>';
+    });
+    h+='</div>';
+    /* BOM table */
+    if(r.lines.length){
+      h+='<div class="tblwrap"><table class="cmp"><thead><tr><th>Material (BOM)</th><th class="num">Qty / batch</th><th class="num">Base qty</th><th class="num">Cost / batch</th><th class="num">Cost / piece</th><th></th></tr></thead><tbody>';
+      r.lines.forEach(function(l){
+        var m=findMaterial(l.matId); if(!m) return;
+        var bq=toBaseQty(l.qty, l.unit, m);
+        var bc=lineCost(m, l.qty, l.unit);
+        h+='<tr><td>'+esc(m.name)+'</td><td class="num">'+fmtQty(l.qty)+' '+esc(l.unit)+'</td><td class="num">'+fmtNum(bq, bq%1===0?0:3)+' '+esc(baseUnitOf(m))+'</td><td class="num">'+fmtMoney(bc)+'</td><td class="num">'+fmtMoney(bc/(r.yield||1))+'</td>'+
+           '<td class="c"><button type="button" class="sm ghost" data-act="delline" data-id="'+esc(l.id)+'" data-r="'+esc(r.id)+'" aria-label="Remove BOM line">\u00d7</button></td></tr>';
+      });
+      h+='</tbody></table></div>';
+    } else {
+      h+='<div class="snone" style="font-size:12px;color:var(--muted)">No BOM lines yet \u2014 add them in &ldquo;Add a BOM line&rdquo; above.</div>';
+    }
+    /* channel margins at suggested price */
+    h+='<div class="tblwrap"><table class="cmp"><thead><tr><th>Market</th><th class="num">Break-even</th><th class="num">Suggested price</th><th class="num">Fees @ suggested</th><th class="num">Profit @ suggested</th><th class="num">Margin</th></tr></thead><tbody>';
+    recipeChannels(r.id).forEach(function(c){
+      if(c.suggested===null){
+        h+='<tr><td>'+esc(c.name)+'</td><td class="num">'+(c.breakEven===null? '\u2014' : fmtMoney(c.breakEven))+'</td><td class="num" colspan="4">Target margin not reachable at this fee level</td></tr>';
+      } else {
+        h+='<tr><td>'+esc(c.name)+'</td><td class="num">'+fmtMoney(c.breakEven)+'</td><td class="num"><b>'+fmtMoney(c.suggested)+'</b></td><td class="num">'+fmtMoney(c.fees)+'</td><td class="num">'+fmtMoney(c.profit)+'</td><td class="num">'+c.margin.toFixed(1)+'%</td></tr>';
+      }
+    });
+    h+='</tbody></table></div>';
+    h+='<div class="sacts" style="margin-top:6px"><button type="button" class="sm ghost" data-act="delrec" data-id="'+esc(r.id)+'">Delete recipe</button></div></div>';
+  });
+  $('recipeList').innerHTML=h;
+  $('recipeEmpty').hidden=state.recipes.length>0;
+}
+
+/* ================= rendering: price checker ================= */
+function pcPriceValue(){
+  var raw=$('pcPrice')? $('pcPrice').value : '';
+  var n=num(raw);
+  if(raw!=='' && isFinite(n) && n>=0) return { price:r2(n), usedSuggestion:false };
+  var rid=$('pcRecipe')? $('pcRecipe').value : '';
+  var rc=recipeCost(rid); var ch=findChannel('etsy');
+  var sug=(rc && ch)? suggestedPrice(ch, rc.cogs) : null;
+  return { price: sug, usedSuggestion:true };
+}
+function renderPriceChecker(){
+  var rid=$('pcRecipe')? $('pcRecipe').value : '';
+  var r=findRecipe(rid); var rc=r? recipeCost(rid):null;
+  var out=$('pcRes'), list=$('pcList');
+  if(!r || !rc){
+    out.textContent='Add a recipe first (section 4) to check prices across markets.';
+    list.innerHTML='';
+    return;
+  }
+  var pv=pcPriceValue();
+  var etsy=findChannel('etsy');
+  var sugEtsy=etsy? suggestedPrice(etsy, rc.cogs) : null;
+  if($('pcPrice') && document.activeElement!==$('pcPrice')) $('pcPrice').placeholder=(sugEtsy!==null? 'e.g. '+sugEtsy : 'e.g. 29');
+  if(pv.price===null || pv.price===undefined){
+    out.textContent=r.name+' \u00b7 unit COGS '+fmtMoney(rc.cogs)+' \u2014 your fees plus target margin reach 100%, so no price can hit the target. Lower the target margin or the fees.';
+    list.innerHTML='';
+    return;
+  }
+  var target=state.settings.targetMargin;
+  var rows=state.channels.map(function(ch){ return channelCalc(ch.id, pv.price, rc.cogs); });
+  var met=rows.filter(function(x){ return !x.belowTarget; }).length;
+  out.innerHTML='<b>'+esc(r.name)+'</b> \u00b7 unit COGS <b>'+fmtMoney(rc.cogs)+'</b> \u00b7 price <b>'+fmtMoney(pv.price)+'</b>'+(pv.usedSuggestion? ' <span class="u">(Etsy suggested)</span>' : '')+' \u00b7 target net margin <b>'+pctTxt(target)+'</b> \u2192 <b>'+met+' of '+rows.length+' markets</b> meet it.';
+  var h='';
+  rows.forEach(function(c){
+    var badge= c.belowTarget? '<span class="badge warn">Below target</span>' : '<span class="badge ok">Meets target</span>';
+    h+='<div class="pcitem"><div class="pcmain"><div class="mname">'+esc(c.name)+' '+badge+'</div>'+
+       '<div class="pcmeta">Fees '+fmtMoney(c.fees)+' \u00b7 fees '+c.varPct.toFixed(1)+'% + '+fmtMoney((findChannel(c.channelId).listing||0)+(findChannel(c.channelId).payFlat||0))+' \u00b7 profit '+fmtMoney(c.profit)+' \u00b7 margin '+c.margin.toFixed(1)+'% \u00b7 break-even '+(c.breakEven===null?'\u2014':fmtMoney(c.breakEven))+' \u00b7 suggested '+(c.suggested===null?'not reachable':fmtMoney(c.suggested))+'</div></div>'+
+       '<div class="pcnum" style="color:'+(c.profit<0?'var(--bad)':'var(--ink)')+'">'+fmtMoney(c.profit)+'</div></div>';
+  });
+  list.innerHTML=h;
+}
+
+/* ================= rendering: orders ================= */
+function renderOrders(){
+  fillRecipeSelects();
+  fillSelect($('ordChannel'), state.channels.map(function(ch){ return {value:ch.id, label:ch.name}; }), $('ordChannel').value);
+  var total=state.orders.length;
+  $('ordCount').textContent=total+' order'+(total===1?'':'s');
+  var list=state.orders.slice().sort(orderSort);
+  var h='';
+  list.forEach(function(o){
+    var c=orderCalc(o); var r=findRecipe(o.recipeId); var ch=findChannel(o.channelId);
+    var bt=STATUS_BADGE[o.status]||'mute';
+    h+='<div class="pcitem" data-id="'+esc(o.id)+'"><div class="pcmain">'+
+       '<div class="mname">'+esc(o.number)+' <span class="badge '+bt+'">'+esc(STATUS_LABEL[o.status])+'</span> <span class="badge info">'+esc(ch? ch.name:o.channelId)+'</span></div>'+
+       '<div class="pcmeta">'+esc(o.date)+' \u00b7 '+esc(r? r.name:'(recipe removed)')+' \u00d7 '+o.qty+' @ '+fmtMoney(o.unitPrice)+(o.customer? ' \u00b7 '+esc(o.customer):'')+'</div>'+
+       '<div class="pcmeta">Revenue '+fmtMoney(c.revenue)+' \u00b7 fees '+fmtMoney(c.fees)+' \u00b7 COGS '+fmtMoney(c.cogs)+' \u00b7 profit '+fmtMoney(c.profit)+' \u00b7 margin '+c.margin.toFixed(1)+'%</div></div>'+
+       '<div class="pcnum" style="color:'+(c.profit<0?'var(--bad)':'var(--ink)')+'">'+(c.profit>=0?'+':'')+fmtMoney(c.profit)+'</div>'+
+       '<div class="macts"><select class="inline" data-ordstatus="'+esc(o.id)+'" aria-label="Status for '+esc(o.number)+'">'+
+       STATUS.map(function(s){ return '<option value="'+s+'"'+(s===o.status?' selected':'')+'>'+STATUS_LABEL[s]+'</option>'; }).join('')+
+       '</select><button type="button" class="sm ghost" data-act="delord" data-id="'+esc(o.id)+'">Delete</button></div></div>';
+  });
+  $('ordList').innerHTML=h;
+  $('ordEmpty').hidden=total>0;
+  var m=monthStats(state.month);
+  $('ordMonthSum').textContent=monthLabel(state.month)+': '+m.orderCount+' order'+(m.orderCount===1?'':'s')+' \u00b7 '+m.units+' unit'+(m.units===1?'':'s')+' \u00b7 revenue '+fmtMoney(m.revenue)+' \u00b7 fees '+fmtMoney(m.fees)+' \u00b7 COGS '+fmtMoney(m.cogs)+' \u00b7 net profit '+fmtMoney(m.profit)+' \u00b7 margin '+m.margin.toFixed(1)+'%'+(m.cancelled? ' \u00b7 '+m.cancelled+' cancelled excluded':'')+'.';
+}
+
+/* ================= print: monthly production & margin report ================= */
+var ELLOO_ICON='<img class="elloo" src="data:image/webp;base64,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" width="34" height="34" alt="Elloo mascot">';
+function watermarkHTML(){
+  var wm='';
+//<DEMO-ONLY>
+  if(DEMO){ wm='<div class="pwm">TRIAL VERSION \u2014 CraftCost Studio<span class="pwmsub">not for commercial use</span></div>'; }
+//</DEMO-ONLY>
+  return wm;
+}
+function shareTxt(part, whole){ return (whole>0)? (part/whole*100).toFixed(1) : '0.0'; }
+function buildReportHTML(){
+  var st=state.settings, ym=state.month, ml=monthLabel(ym), ms=monthStats(ym);
+  var target=st.targetMargin;
+  var h='<div class="sheet">'+watermarkHTML();
+  h+='<div class="shead"><div class="sbrandrow">'+ELLOO_ICON+'<div><b>'+esc(st.business||'CraftCost Studio')+'</b><span>'+esc(st.name||'Studio owner')+(st.email? ' \u00b7 '+esc(st.email):'')+'</span></div></div>'+
+     '<div class="sdate">'+esc(ml)+' \u00b7 '+esc(st.currency)+' \u00b7 Generated '+esc(todayStr())+'</div></div>';
+  h+='<h1>Monthly Production &amp; Margin Report \u2014 '+esc(ml)+'</h1>';
+  h+='<div class="smeta">Labor rate '+fmtMoney(st.hourly)+'/h \u00b7 Target net margin '+pctTxt(target)+' \u00b7 '+ms.orderCount+' order'+(ms.orderCount===1?'':'s')+' (excl. cancelled'+(ms.cancelled? ' \u00b7 '+ms.cancelled+' cancelled':'')+') \u00b7 '+state.materials.length+' materials \u00b7 '+state.recipes.length+' recipes</div>';
+  h+='<div class="sstats">'+
+     '<div><b>'+fmtMoney(ms.revenue)+'</b><span>REVENUE</span></div>'+
+     '<div><b>'+fmtMoney(ms.fees)+'</b><span>MARKET FEES \u00b7 '+shareTxt(ms.fees, ms.revenue)+'%</span></div>'+
+     '<div><b>'+fmtMoney(ms.cogs)+'</b><span>PRODUCTION COGS \u00b7 '+shareTxt(ms.cogs, ms.revenue)+'%</span></div>'+
+     '<div><b>'+fmtMoney(ms.profit)+'</b><span>NET PROFIT</span></div>'+
+     '<div><b>'+ms.margin.toFixed(1)+'%</b><span>NET MARGIN \u00b7 TARGET '+pctTxt(target)+'</span></div>'+
+     '<div><b>'+ms.units+'</b><span>UNITS SOLD \u00b7 '+ms.orderCount+' ORDERS</span></div>'+
+     '</div>';
+
+  /* 1. sales by market */
+  h+='<h2>1. Sales by market \u2014 '+esc(ml)+'</h2>';
+  var chRows=ms.byChannel.filter(function(b){ return b.orders>0; });
+  if(chRows.length){
+    h+='<table class="stbl"><thead><tr><th>Market</th><th class="num">Orders</th><th class="num">Units</th><th class="num">Revenue</th><th class="num">Fees</th><th class="num">COGS</th><th class="num">Net profit</th><th class="num">Margin</th></tr></thead><tbody>';
+    chRows.forEach(function(b){
+      h+='<tr><td>'+esc(b.name)+'</td><td class="num">'+b.orders+'</td><td class="num">'+b.units+'</td><td class="num">'+fmtMoney(b.revenue)+'</td><td class="num">'+fmtMoney(b.fees)+'</td><td class="num">'+fmtMoney(b.cogs)+'</td><td class="num">'+fmtMoney(b.profit)+'</td><td class="num">'+b.margin.toFixed(1)+'%</td></tr>';
+    });
+    h+='<tr class="total"><td>Total ('+ms.orderCount+' order'+(ms.orderCount===1?'':'s')+')</td><td class="num">'+ms.orderCount+'</td><td class="num">'+ms.units+'</td><td class="num">'+fmtMoney(ms.revenue)+'</td><td class="num">'+fmtMoney(ms.fees)+'</td><td class="num">'+fmtMoney(ms.cogs)+'</td><td class="num">'+fmtMoney(ms.profit)+'</td><td class="num">'+ms.margin.toFixed(1)+'%</td></tr>';
+    h+='</tbody></table>';
+  } else h+='<div class="snone">No orders in '+esc(ml)+'.</div>';
+
+  /* 2. recipes: unit COGS & suggested retail */
+  h+='<h2>2. Recipes \u2014 unit COGS &amp; suggested retail for target net margin '+pctTxt(target)+'</h2>';
+  if(state.recipes.length){
+    h+='<table class="stbl"><thead><tr><th>Recipe</th><th class="num">Yield</th><th class="num">Unit COGS</th><th class="num">Etsy</th><th class="num">Shopify</th><th class="num">Amazon</th><th class="num">Local</th><th class="num">Wholesale</th><th class="num">Sold</th></tr></thead><tbody>';
+    state.recipes.forEach(function(r){
+      var rc=recipeCost(r.id);
+      var chs=recipeChannels(r.id); var byId={}; chs.forEach(function(c){ byId[c.channelId]=c; });
+      var sold=0; ms.byRecipe.forEach(function(b){ if(b.recipeId===r.id) sold=b.units; });
+      function sugCell(id){ var c=byId[id]; return (c && c.suggested!==null)? fmtMoney(c.suggested) : 'n/a'; }
+      h+='<tr><td>'+esc(r.name)+'</td><td class="num">'+r.yield+'</td><td class="num">'+fmtMoney(rc.cogs)+'</td>'+
+         '<td class="num">'+sugCell('etsy')+'</td><td class="num">'+sugCell('shopify')+'</td><td class="num">'+sugCell('amazon')+'</td><td class="num">'+sugCell('local')+'</td><td class="num">'+sugCell('wholesale')+'</td><td class="num">'+sold+'</td></tr>';
+    });
+    h+='</tbody></table>';
+    if(ms.byRecipe.length){
+      h+='<div class="snote"><b>Sold this month:</b> '+ms.byRecipe.map(function(b){ return esc(b.name)+' '+b.units+' pc'+(b.units===1?'':'s')+' \u00b7 '+fmtMoney(b.profit)+' profit ('+b.margin.toFixed(1)+'%)'; }).join(' \u00b7 ')+'</div>';
+    }
+  } else h+='<div class="snone">No recipes recorded.</div>';
+
+  /* 3. orders */
+  h+='<h2>3. Orders \u2014 '+esc(ml)+'</h2>';
+  var ords=state.orders.filter(function(o){ return ymOf(o.date)===ym && o.status!=='cancelled'; }).sort(orderSort);
+  if(ords.length){
+    h+='<table class="stbl"><thead><tr><th>Order</th><th>Date</th><th>Recipe</th><th class="num">Qty</th><th>Market</th><th>Status</th><th class="num">Revenue</th><th class="num">Fees</th><th class="num">COGS</th><th class="num">Net profit</th></tr></thead><tbody>';
+    ords.forEach(function(o){
+      var c=orderCalc(o); var r=findRecipe(o.recipeId); var ch=findChannel(o.channelId);
+      h+='<tr><td>'+esc(o.number)+'</td><td>'+esc(o.date)+'</td><td>'+esc(r? r.name:'')+'</td><td class="num">'+o.qty+'</td><td>'+esc(ch? ch.name:'')+'</td><td>'+esc(STATUS_LABEL[o.status])+'</td>'+
+         '<td class="num">'+fmtMoney(c.revenue)+'</td><td class="num">'+fmtMoney(c.fees)+'</td><td class="num">'+fmtMoney(c.cogs)+'</td><td class="num">'+fmtMoney(c.profit)+'</td></tr>';
+    });
+    h+='</tbody></table>';
+  } else h+='<div class="snone">No orders in '+esc(ml)+'.</div>';
+
+  /* 4. low stock */
+  h+='<h2>4. Low stock \u2014 reorder soon</h2>';
+  var lows=lowStockList();
+  if(lows.length){
+    h+='<table class="stbl"><thead><tr><th>Material</th><th class="num">Left</th><th class="num">Alert below</th><th>Status</th></tr></thead><tbody>';
+    lows.forEach(function(x){
+      h+='<tr><td>'+esc(x.mat.name)+'</td><td class="num">'+fmtQty(x.stats.remaining)+' '+esc(x.mat.unit)+'</td><td class="num">'+fmtQty(x.mat.low)+' '+esc(x.mat.unit)+'</td><td>'+(x.stats.remaining<0? 'Out of stock' : 'Low stock')+'</td></tr>';
+    });
+    h+='</tbody></table>';
+  } else h+='<div class="snone">No materials at or below their low-stock level.</div>';
+
+  h+='<div class="sfoot"><b>CraftCost Studio v1.0</b> \u00b7 100% browser-local \u2014 nothing in this file leaves your computer. \u00b7 Production &amp; margin report for '+esc(ml)+' \u00b7 Currency '+esc(st.currency)+' \u00b7 Fee rates, labor rate, overhead and target margin are entered by you and are not tax advice.</div>';
+  h+='</div>';
+  return h;
+}
+function renderPrint(){
+  var pa=$('printArea'); if(!pa) return;
+  pa.innerHTML=buildReportHTML();
+  var pm=$('printMeta');
+  if(pm){
+//<DEMO-ONLY>
+    pm.textContent='Trial prints carry a watermark on every page. Print or \u201cSave as PDF\u201d \u2014 the preview below is exactly what prints.';
+//</DEMO-ONLY>
+
+  }
+}
+function printReport(){
+  renderPrint();
+  try{ window.print(); }catch(e){}
+  return true;
+}
+
+/* ================= data: CSV / JSON / reset ================= */
+function csvCell(v){
+  var s=String(v==null?'':v);
+  var isNum=/^-?\d+(\.\d+)?$/.test(s);
+  if(!isNum && /^[=+\-@\t\r]/.test(s)) s="'"+s;
+  if(/[",\n\r]/.test(s)) s='"'+s.replace(/"/g,'""')+'"';
+  return s;
+}
+function csvJoin(rows){ return '\ufeff'+rows.map(function(r){ return r.map(csvCell).join(','); }).join('\r\n')+'\r\n'; }
+function trimNum(x){ return String(Math.round((Number(x)||0)*1e6)/1e6); }
+function buildBOMCSV(){
+  var rows=[['Recipe','Batch yield','Material','Qty','Unit','Base qty','Base unit','Cost per base unit','Line cost (batch)','Line cost (piece)','Recipe COGS per piece']];
+  state.recipes.forEach(function(r){
+    var rc=recipeCost(r.id); var y=(r.yield>0)? r.yield : 1;
+    if(!r.lines.length){ rows.push([r.name, String(r.yield), '', '', '', '', '', '', '', '', rc.cogs.toFixed(2)]); return; }
+    r.lines.forEach(function(l){
+      var m=findMaterial(l.matId); if(!m) return;
+      var bq=toBaseQty(l.qty, l.unit, m);
+      var pb=matPerBase(m);
+      var bc=lineCost(m, l.qty, l.unit);
+      rows.push([r.name, String(r.yield), m.name, trimNum(l.qty), l.unit, trimNum(bq), baseUnitOf(m), pb.toFixed(6), r2(bc).toFixed(2), r2(bc/y).toFixed(2), rc.cogs.toFixed(2)]);
+    });
+  });
+  return csvJoin(rows);
+}
+function buildOrdersCSV(){
+  var rows=[['Order #','Date','Recipe','Qty','Market','Price per piece','Revenue','Market fees','COGS','Net profit','Margin %','Status','Customer','ID']];
+  state.orders.slice().sort(orderSort).forEach(function(o){
+    var c=orderCalc(o); var r=findRecipe(o.recipeId); var ch=findChannel(o.channelId);
+    rows.push([o.number, o.date, r? r.name:'', String(o.qty), ch? ch.name:'', c.unitPrice.toFixed(2), c.revenue.toFixed(2), c.fees.toFixed(2), c.cogs.toFixed(2), c.profit.toFixed(2), c.margin.toFixed(2), STATUS_LABEL[o.status], o.customer, o.id]);
+  });
+  return csvJoin(rows);
+}
+function buildBackupJSON(){ return JSON.stringify({ app:'craftcost', v:1, exportedAt:new Date().toISOString(), today:todayStr(), state:state }, null, 2); }
+function downloadText(name, text, mime){
+  lastDownload=name;
+  try{
+    var blob=new Blob([text], {type:mime||'text/plain;charset=utf-8'});
+    var url=URL.createObjectURL(blob);
+    var a=document.createElement('a'); a.href=url; a.download=name; a.style.display='none';
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ try{ document.body.removeChild(a); URL.revokeObjectURL(url); }catch(e){} }, 600);
+    return true;
+  }catch(e){ toast('Download was blocked by the browser.'); return false; }
+}
+function exportBOMCSV(){
+  if(DEMO){ toast(DM.csv); return false; }
+  var ok=downloadText('craftcost_bom_'+todayTag()+'.csv', buildBOMCSV(), 'text/csv;charset=utf-8');
+  if(ok) toast('BOM & cost CSV exported ('+state.recipes.length+' recipes).');
+  return ok;
+}
+function exportOrdersCSV(){
+  if(DEMO){ toast(DM.csv); return false; }
+  var ok=downloadText('craftcost_orders_'+todayTag()+'.csv', buildOrdersCSV(), 'text/csv;charset=utf-8');
+  if(ok) toast('Orders CSV exported ('+state.orders.length+' rows).');
+  return ok;
+}
+function backupJSON(){
+  if(DEMO){ toast(DM.json); return false; }
+  var ok=downloadText('craftcost_backup_'+todayTag()+'.json', buildBackupJSON(), 'application/json;charset=utf-8');
+  if(ok) toast('JSON backup downloaded \u2014 keep it somewhere safe.');
+  return ok;
+}
+function restoreFromText(txt){
+  if(DEMO){ toast(DM.json); return false; }
+  try{
+    var obj=JSON.parse(txt);
+    if(!obj || obj.app!=='craftcost' || !obj.state || typeof obj.state!=='object'){ toast('That file is not a CraftCost Studio backup.'); return false; }
+    if(obj.v!==undefined && obj.v!==1){ toast('That backup is from a different version of CraftCost Studio.'); return false; }
+    var ns=normalizeState(obj.state);
+    if(!ns){ toast('That file is not a CraftCost Studio backup.'); return false; }
+    state=ns; ensureState(); enforceLimits(); save(); renderAll();
+    toast('Backup restored \u2014 '+state.materials.length+' materials, '+state.recipes.length+' recipes, '+state.orders.length+' orders.');
+    return true;
+  }catch(e){ toast('Could not read that backup file.'); return false; }
+}
+function doReset(){
+  try{ localStorage.removeItem(STORE_KEY); }catch(e){}
+  state=defaultState();
+  disarmReset();
+  if($('matName')){ $('matName').value=''; $('matPrice').value=''; $('matQty').value=''; $('matStock').value=''; $('matLow').value=''; $('matPack').value='1'; $('matUnit').value='kg'; }
+  if($('recName')){ $('recName').value=''; $('recYield').value='1'; $('recLabor').value=''; $('recPack').value=''; $('recOver').value=''; $('recWaste').value=''; }
+  if($('bomQty')) $('bomQty').value='';
+  if($('pcPrice')) $('pcPrice').value='';
+  if($('ordQty')){ $('ordQty').value=''; $('ordPrice').value=''; $('ordCustomer').value=''; $('ordDate').value=todayStr(); }
+  save(); renderAll();
+  toast('All clear \u2014 fresh start.', 2200);
+  return true;
+}
+function armReset(){
+  resetArmed=true;
+  $('resetBtn').textContent='Click again to erase everything';
+  $('resetBtn').classList.add('primary');
+  $('resetBtn').classList.remove('danger');
+  toast('Click again within 8 seconds to erase all CraftCost Studio data.', 3500);
+  clearTimeout(resetArmTimer);
+  resetArmTimer=setTimeout(function(){ disarmReset(); }, 8000);
+}
+function disarmReset(){
+  resetArmed=false; clearTimeout(resetArmTimer);
+  var b=$('resetBtn'); if(b){ b.textContent='Reset everything (click twice)'; b.classList.remove('primary'); b.classList.add('danger'); }
+}
+function renderData(){
+  var txt='Stored only in this browser (localStorage \u00b7 craftcost_v1_state) \u00b7 '+state.materials.length+' materials \u00b7 '+state.recipes.length+' recipes \u00b7 '+state.orders.length+' orders \u00b7 '+state.settings.currency;
+//<DEMO-ONLY>
+  if(DEMO) txt+=' \u00b7 Trial: CSV exports and JSON backup are unlocked in the full version ($12 one-time).';
+//</DEMO-ONLY>
+  $('dataSummary').textContent=txt;
+}
+
+/* ================= net badge ================= */
+function updateNet(){
+  var es=performance.getEntriesByType('resource')||[], c=0;
+  for(var i=0;i<es.length;i++){ if(!/^(data|blob):/i.test(es[i].name)) c++; }
+  window.__CC_NET__=c;
+  var el=$('netBadge'); if(el){ el.textContent='External requests: '+c; el.className='privacy net'; }
+}
+
+/* ================= render all ================= */
+function renderAll(){
+  renderSettings(); renderMonthPick(); renderDash(); renderMaterials(); renderRecipes(); renderPriceChecker(); renderOrders(); renderPrint(); renderData(); updateNet();
+}
+
+/* ================= sample ================= */
+function sampleState(){
+  var S=defaultState();
+  S.settings={ name:'Elena Brooks', business:'Moss & Maple Studio', email:'hello@mossmaple.example', currency:'USD', hourly:28, targetMargin:40 };
+  S.month=todayStr().slice(0,7);
+  S.materials=[
+    {id:'m1', name:'Soy wax flakes', unit:'kg', price:48, qty:10, packPcs:1, stock:15, low:3},
+    {id:'m2', name:'Cotton wicks', unit:'pack', price:12, qty:1, packPcs:100, stock:3, low:1},
+    {id:'m3', name:'Amber glass jar 8 oz', unit:'pcs', price:43.20, qty:48, packPcs:1, stock:72, low:12},
+    {id:'m4', name:'Lavender fragrance oil', unit:'mL', price:36, qty:500, packPcs:1, stock:1200, low:250},
+    {id:'m5', name:'Kraft gift box', unit:'pcs', price:18.75, qty:25, packPcs:1, stock:120, low:10},
+    {id:'m6', name:'Product label sticker', unit:'pcs', price:14, qty:200, packPcs:1, stock:150, low:50},
+    {id:'m7', name:'Macrame cord 4 mm', unit:'m', price:22, qty:100, packPcs:1, stock:150, low:20},
+    {id:'m8', name:'Walnut blank 15 cm', unit:'pcs', price:60, qty:20, packPcs:1, stock:40, low:6},
+    {id:'m9', name:'Wood finish oil', unit:'mL', price:19.50, qty:250, packPcs:1, stock:600, low:60},
+    {id:'m10', name:'PLA filament', unit:'kg', price:24, qty:1, packPcs:1, stock:2.5, low:0.5}
+  ];
+  S.recipes=[
+    {id:'r1', name:'Amber Soy Candle \u2014 8 oz', yield:12, laborMin:8, packaging:0.15, overhead:0.25, waste:4, lines:[
+      {id:'l1', matId:'m1', qty:2.7, unit:'kg'},
+      {id:'l2', matId:'m2', qty:12, unit:'pcs'},
+      {id:'l3', matId:'m3', qty:12, unit:'pcs'},
+      {id:'l4', matId:'m4', qty:180, unit:'mL'},
+      {id:'l5', matId:'m5', qty:12, unit:'pcs'},
+      {id:'l6', matId:'m6', qty:12, unit:'pcs'}
+    ]},
+    {id:'r2', name:'Lavender Soy Candle \u2014 8 oz', yield:12, laborMin:9, packaging:0.15, overhead:0.25, waste:4, lines:[
+      {id:'l7', matId:'m1', qty:2.7, unit:'kg'},
+      {id:'l8', matId:'m2', qty:12, unit:'pcs'},
+      {id:'l9', matId:'m3', qty:12, unit:'pcs'},
+      {id:'l10', matId:'m4', qty:240, unit:'mL'},
+      {id:'l11', matId:'m5', qty:12, unit:'pcs'},
+      {id:'l12', matId:'m6', qty:12, unit:'pcs'}
+    ]},
+    {id:'r3', name:'Soy Wax Melts \u2014 2.5 oz Pack', yield:10, laborMin:5, packaging:0.10, overhead:0.20, waste:4, lines:[
+      {id:'l13', matId:'m1', qty:1.6, unit:'kg'},
+      {id:'l14', matId:'m4', qty:120, unit:'mL'},
+      {id:'l15', matId:'m5', qty:10, unit:'pcs'},
+      {id:'l16', matId:'m6', qty:10, unit:'pcs'}
+    ]},
+    {id:'r4', name:'Walnut Name Plaque', yield:4, laborMin:14, packaging:0.10, overhead:0.35, waste:6, lines:[
+      {id:'l17', matId:'m8', qty:4, unit:'pcs'},
+      {id:'l18', matId:'m9', qty:60, unit:'mL'},
+      {id:'l19', matId:'m5', qty:4, unit:'pcs'},
+      {id:'l20', matId:'m6', qty:4, unit:'pcs'}
+    ]},
+    {id:'r5', name:'Macrame Jar Hanger', yield:5, laborMin:34, packaging:0.35, overhead:0.30, waste:5, lines:[
+      {id:'l21', matId:'m7', qty:75, unit:'m'},
+      {id:'l22', matId:'m3', qty:5, unit:'pcs'},
+      {id:'l23', matId:'m5', qty:5, unit:'pcs'},
+      {id:'l24', matId:'m6', qty:5, unit:'pcs'}
+    ]},
+    {id:'r6', name:'3D-Printed Phone Stand', yield:4, laborMin:16, packaging:0.20, overhead:0.55, waste:3, lines:[
+      {id:'l25', matId:'m10', qty:320, unit:'g'},
+      {id:'l26', matId:'m5', qty:4, unit:'pcs'},
+      {id:'l27', matId:'m6', qty:4, unit:'pcs'}
+    ]}
+  ];
+  S.orders=[
+    {id:'o1', number:'ORD-0001', date:'2026-11-14', recipeId:'r1', qty:12, channelId:'etsy', unitPrice:29, customer:'Hannah P.', status:'shipped'},
+    {id:'o2', number:'ORD-0002', date:'2026-11-22', recipeId:'r2', qty:6, channelId:'local', unitPrice:31, customer:'Holiday Makers Market', status:'shipped'},
+    {id:'o3', number:'ORD-0003', date:'2026-12-02', recipeId:'r1', qty:24, channelId:'etsy', unitPrice:29, customer:'Hannah P.', status:'shipped'},
+    {id:'o4', number:'ORD-0004', date:'2026-12-04', recipeId:'r3', qty:8, channelId:'shopify', unitPrice:16, customer:'Daniel R.', status:'shipped'},
+    {id:'o5', number:'ORD-0005', date:'2026-12-07', recipeId:'r2', qty:8, channelId:'amazon', unitPrice:31, customer:'Megan L.', status:'shipped'},
+    {id:'o6', number:'ORD-0006', date:'2026-12-09', recipeId:'r5', qty:4, channelId:'etsy', unitPrice:39, customer:'Sofia K.', status:'shipped'},
+    {id:'o7', number:'ORD-0007', date:'2026-12-11', recipeId:'r4', qty:10, channelId:'amazon', unitPrice:24, customer:'Chris T.', status:'shipped'},
+    {id:'o8', number:'ORD-0008', date:'2026-12-15', recipeId:'r1', qty:6, channelId:'local', unitPrice:28, customer:'Winter Makers Market', status:'new'},
+    {id:'o9', number:'ORD-0009', date:'2026-12-17', recipeId:'r4', qty:20, channelId:'wholesale', unitPrice:19, customer:'Riverbend Gifts (wholesale)', status:'new'},
+    {id:'o10', number:'ORD-0010', date:'2026-12-19', recipeId:'r6', qty:2, channelId:'shopify', unitPrice:24, customer:'Sample order', status:'cancelled'}
+  ];
+  return S;
+}
+function loadSample(){
+  state=sampleState(); enforceLimits();
+  disarmReset(); save(); renderAll();
+  toast(DEMO? DM.sample : ('Sample studio loaded \u2014 '+state.materials.length+' materials, '+state.recipes.length+' recipes, '+state.orders.length+' orders for '+monthLabel(state.month)+'.'), 4000);
+}
+
+/* ================= events ================= */
+function on(id, ev, fn){ var el=$(id); if(el) el.addEventListener(ev, fn); }
+function bind(){
+  on('sample','click', loadSample);
+  on('setName','change', function(){ setField('name', $('setName').value); });
+  on('setBusiness','change', function(){ setField('business', $('setBusiness').value); });
+  on('setEmail','change', function(){ setField('email', $('setEmail').value); });
+  on('setCur','change', function(){ setCurrency($('setCur').value); });
+  on('setHourly','change', function(){ setHourly($('setHourly').value); });
+  on('setMargin','change', function(){ setTargetMargin($('setMargin').value); });
+  on('feesReset','click', resetChannels);
+  on('chGrid','change', function(e){
+    var inp=e.target && e.target.closest? e.target.closest('input[data-ch]') : null;
+    if(inp) setChannelFee(inp.getAttribute('data-ch'), inp.getAttribute('data-f'), inp.value);
+  });
+  on('monthPick','change', function(){ setMonth($('monthPick').value); });
+  on('monthPrev','click', function(){ shiftMonth(-1); });
+  on('monthNext','click', function(){ shiftMonth(1); });
+  /* materials */
+  on('matAddBtn','click', addMaterialFromUI);
+  ['matName','matPrice','matQty','matStock','matLow','matPack'].forEach(function(id){
+    on(id,'keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); addMaterialFromUI(); } });
+  });
+  on('matList','click', function(e){
+    var b=e.target.closest('[data-act]'); if(!b) return;
+    var act=b.getAttribute('data-act'), id=b.getAttribute('data-id');
+    if(act==='delmat') deleteMaterial(id);
+    else if(act==='restock'){
+      var inp=document.querySelector('[data-restock="'+id+'"]');
+      if(restockMaterial(id, inp? inp.value : '')) { if(inp) inp.value=''; }
+    }
+  });
+  /* recipes & BOM */
+  on('recAddBtn','click', addRecipeFromUI);
+  ['recName','recYield','recLabor','recPack','recOver','recWaste'].forEach(function(id){
+    on(id,'keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); addRecipeFromUI(); } });
+  });
+  on('bomMat','change', fillBomUnits);
+  on('bomAddBtn','click', addBomLineFromUI);
+  on('bomQty','keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); addBomLineFromUI(); } });
+  on('recipeList','click', function(e){
+    var b=e.target.closest('[data-act]'); if(!b) return;
+    var act=b.getAttribute('data-act'), id=b.getAttribute('data-id');
+    if(act==='delline') deleteBomLine(b.getAttribute('data-r'), id);
+    else if(act==='delrec') deleteRecipe(id);
+  });
+  /* price checker */
+  on('pcRecipe','change', renderPriceChecker);
+  on('pcPrice','input', renderPriceChecker);
+  on('pcPrice','change', renderPriceChecker);
+  on('pcSuggestBtn','click', function(){
+    var rid=$('pcRecipe').value; var rc=recipeCost(rid); var ch=findChannel('etsy');
+    var sug=(rc && ch)? suggestedPrice(ch, rc.cogs) : null;
+    if(sug===null){ toast('Target margin is not reachable on Etsy at this fee level.'); return; }
+    $('pcPrice').value=sug; renderPriceChecker();
+  });
+  /* orders */
+  on('ordAddBtn','click', addOrderFromUI);
+  ['ordQty','ordPrice','ordCustomer'].forEach(function(id){
+    on(id,'keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); addOrderFromUI(); } });
+  });
+  on('ordRecipe','change', function(){
+    var r=findRecipe($('ordRecipe').value); var rc=r? recipeCost(r.id):null; var ch=findChannel('etsy');
+    var sug=(rc && ch)? suggestedPrice(ch, rc.cogs) : null;
+    if($('ordPrice')) $('ordPrice').placeholder=(sug!==null)? ('Suggested Etsy: '+fmtMoney(sug)) : 'e.g. 29';
+  });
+  on('ordList','click', function(e){
+    var b=e.target.closest('[data-act]'); if(!b) return;
+    var act=b.getAttribute('data-act'), id=b.getAttribute('data-id');
+    if(act==='delord') deleteOrder(id);
+  });
+  on('ordList','change', function(e){
+    var sel=e.target && e.target.closest? e.target.closest('select[data-ordstatus]') : null;
+    if(sel) setOrderStatus(sel.getAttribute('data-ordstatus'), sel.value);
+  });
+  /* report & data */
+  on('printReportBtn','click', printReport);
+  on('csvBomBtn','click', exportBOMCSV);
+  on('csvOrdersBtn','click', exportOrdersCSV);
+  on('jsonBackupBtn','click', backupJSON);
+  on('restoreInput','change', function(e){
+    var f=e.target.files && e.target.files[0]; if(!f) return;
+    var r=new FileReader();
+    r.onload=function(){ restoreFromText(String(r.result||'')); };
+    r.onerror=function(){ toast('Could not read that backup file.'); };
+    r.readAsText(f);
+    e.target.value='';
+  });
+//<DEMO-ONLY>
+  on('restoreBtn','click', function(){ toast(DM.json); });
+//</DEMO-ONLY>
+  on('resetBtn','click', function(){ if(resetArmed) doReset(); else armReset(); });
+//<DEMO-ONLY>
+  document.addEventListener('click', function(e){
+    var b=e.target && e.target.closest? e.target.closest('[data-lock]') : null;
+    if(!b) return;
+    e.preventDefault();
+    var lock=b.getAttribute('data-lock');
+    toast(lock==='csv'? DM.csv : DM.json);
+  });
+//</DEMO-ONLY>
+}
+
+/* ================= init ================= */
+function init(){
+  loadState();
+  ensureState();
+  enforceLimits();
+  fillCurrencySelects();
+  fillUnitSelect();
+  fillChannelGrid();
+  fillSelect($('ordStatus'), STATUS.map(function(s){ return {value:s, label:STATUS_LABEL[s]}; }), 'new');
+  $('ordDate').value=todayStr();
+  bind();
+  renderAll();
+  updateNet();
+}
+
+window.__CC__={
+  isDemo:function(){ return DEMO; },
+  state:function(){ return state; },
+  setToday:function(d){ TODAY_OVERRIDE=d||null; if(d){ ensureState(); save(); renderAll(); } },
+  todayStr:todayStr,
+  loadSample:loadSample,
+  sampleState:sampleState,
+  setField:setField,
+  setCurrency:setCurrency,
+  setHourly:setHourly,
+  setTargetMargin:setTargetMargin,
+  setChannelFee:setChannelFee,
+  resetChannels:resetChannels,
+  addMaterial:addMaterial,
+  deleteMaterial:deleteMaterial,
+  restockMaterial:restockMaterial,
+  addRecipe:addRecipe,
+  deleteRecipe:deleteRecipe,
+  addBomLine:addBomLine,
+  deleteBomLine:deleteBomLine,
+  addOrder:addOrder,
+  setOrderStatus:setOrderStatus,
+  deleteOrder:deleteOrder,
+  setMonth:setMonth,
+  shiftMonth:shiftMonth,
+  unitFactor:unitFactor,
+  toBaseQty:toBaseQty,
+  matPerBase:matPerBase,
+  matPerPurchase:matPerPurchase,
+  lineCost:lineCost,
+  recipeCost:recipeCost,
+  channelCalc:channelCalc,
+  suggestedPrice:suggestedPrice,
+  breakEvenPrice:breakEvenPrice,
+  recipeChannels:recipeChannels,
+  materialUsageBase:materialUsageBase,
+  materialStats:materialStats,
+  lowStockList:lowStockList,
+  orderCalc:orderCalc,
+  orderSort:orderSort,
+  monthStats:monthStats,
+  buildReportHTML:buildReportHTML,
+  buildBOMCSV:buildBOMCSV,
+  buildOrdersCSV:buildOrdersCSV,
+  backupJSON:buildBackupJSON,
+  restoreFromText:restoreFromText,
+  resetAll:doReset,
+  enforceLimits:enforceLimits,
+  normalizeState:normalizeState,
+  printReport:printReport,
+  lastDownload:function(){ return lastDownload; },
+  netCount:function(){ return window.__CC_NET__||0; },
+  toastText:function(){ return document.getElementById('toast').textContent; }
+};
+
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', init);
+else init();
+})();
+</script>
+
+<div id="tbSticky" role="complementary" aria-label="Full version">
+  <div class="in">
+    <div class="tx">CraftCost Studio — full version<b>$12 · instant download</b></div>
+    <a class="go" href="https://buy.polar.sh/polar_cl_WtdMeSmsoSiYSNESUKki2H6XdHbpoZapodX3M3jXI5L" target="_blank" rel="noopener">Get full version →</a>
+    <button class="x" type="button" aria-label="Close">×</button>
+  </div>
+</div>
+<script>
+(function(){
+  try{
+    var bar=document.getElementById('tbSticky'); if(!bar) return;
+    var closed=false;
+    var xb=bar.querySelector('.x'); if(xb) xb.addEventListener('click',function(){closed=true;bar.classList.remove('on');});
+    function vis(el){ if(!el) return false; var r=el.getBoundingClientRect(); return r.top < window.innerHeight && r.bottom > 0; }
+    function upd(){
+      if(closed){return;}
+      var y=window.scrollY||document.documentElement.scrollTop||0;
+      var show=(y>420) && !vis(document.getElementById('tbFunnel'));
+      if(show) bar.classList.add('on'); else bar.classList.remove('on');
+    }
+    window.addEventListener('scroll',upd,{passive:true});
+    window.addEventListener('resize',upd);
+    upd();
+  }catch(e){}
+})();
+</script>
+<!--/TB-STICKY-->
+
+<!--ELLOO-BRAND-FOOTER-->
+<style>@media print{#ellooBrandFooter{display:none!important}}</style>
+<div id="ellooBrandFooter" style="max-width:1120px;margin:18px auto 0;padding:14px 14px 20px;border-top:1px solid #e2e8f0;color:#64748b;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;font-size:12.5px;line-height:1.7;text-align:center">
+  <b style="color:#0f172a">Elloo Tools</b> · Official site <a href="https://ellootools.com/en/" style="color:#0e5b48;font-weight:700;text-decoration:underline">ellootools.com/en</a> · Contact <a href="mailto:ellootools@gmail.com" style="color:#0e5b48;text-decoration:underline">ellootools@gmail.com</a>
+</div>
+<!--/ELLOO-BRAND-FOOTER-->
+</body>
+</html>

@@ -1,0 +1,2389 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>단지관리킷 — 하자·보수 대장·장충금 집행·외주 3사 비교견적·월간 점검·A4 입대의 보고서 (AptAdminKit)</title>
+<meta name="description" content="아파트·빌딩·상가 관리사무소용 단지 관리 웹앱. 월간 시설점검 체크리스트(소방·전기·승강기·급수·기계), 하자·보수 접수 대장, 장기수선충당금 집행·잔액 관리, 외주 3사 비교견적표와 A4 입주자대표회의 보고서 인쇄를 한 파일에서. 설치·회원가입·서버 전송 없이 브라우저에서만 동작합니다.">
+<style>
+
+  :root{--ink:#0f1b2d;--ink2:#3a4b61;--muted:#66788c;--line:#dbe2ec;--line2:#c3cedd;--bg:#f1f4f9;--card:#fff;--accent:#1d4f91;--accent2:#173e73;--ok:#0f7b4f;--okbg:#e6f6ee;--warn:#9a5405;--warnbg:#fdf1e1;--bad:#b42318;--badbg:#fdecea;--info:#0b5cad;--infobg:#e8f1fb;--shadow:0 1px 2px rgba(16,32,46,.05),0 10px 26px rgba(16,32,46,.06)}
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-text-size-adjust:100%;overflow-wrap:anywhere}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 12px 90px}
+  header.top{background:linear-gradient(135deg,#0d1a33 0%,#1b3765 56%,#1d4f91 100%);color:#fff;padding:16px 12px}
+  header.top .wrap{padding:0;max-width:1116px}
+  .brandline{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .brand{display:inline-block;font-size:12.5px;font-weight:900;color:#12305c;background:#fff;border-radius:7px;padding:3px 9px;letter-spacing:.02em}
+  .branden{font-size:11.5px;font-weight:800;color:#bcd3f3;letter-spacing:.05em}
+  .ver{font-size:10.5px;font-weight:800;color:#dbe8fb;background:rgba(255,255,255,.14);border-radius:999px;padding:2px 8px}
+  header.top h1{font-size:21px;margin:8px 0 5px;letter-spacing:-.02em;line-height:1.3}
+  .lead{font-size:13px;color:#d2e0f3;margin:0;line-height:1.68;max-width:940px}
+  .lead b{color:#fff}
+  .toprow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:11px}
+  header.top button.primary{background:#fff;border-color:#fff;color:#12305c}
+  header.top button.primary:hover{background:#eef4fc}
+  .privacy{display:inline-block;font-size:12px;font-weight:800;color:#c5f3dd;background:rgba(255,255,255,.12);border-radius:999px;padding:4px 10px}
+  .quickstart{margin-top:10px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#e2ebf5;border-radius:10px;padding:8px 12px;font-size:12.5px;line-height:1.65}
+  .quickstart b{color:#fff;margin-right:6px}
+  .why{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+  .why div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:8px 10px;min-width:0}
+  .why b{display:block;font-size:12.5px;color:#fff;font-weight:900}
+  .why span{display:block;font-size:11px;color:#cfe0f3;line-height:1.5;margin-top:2px}
+  .disc{font-size:11.5px;color:#7a5a12;background:#fff8e6;border:1px solid #efd48a;border-radius:8px;padding:7px 10px;line-height:1.6;margin:10px 0 0}
+  header.top .disc{color:#ffe9b8;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18)}
+  .card{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0;box-shadow:var(--shadow)}
+  h2{font-size:15px;margin:0 0 8px;letter-spacing:-.01em}
+  h3{font-size:13px;margin:12px 0 6px}
+  .sub{font-size:12px;color:var(--muted);line-height:1.6;margin:0 0 8px}
+  .sub b{color:var(--ink2)}
+  .layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 14px;align-items:start}
+  .col-l,.col-r{min-width:0}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}
+  label{display:block;font-size:12px;font-weight:700;color:var(--ink2);margin-bottom:4px}
+  .field{flex:1 1 140px;min-width:0}
+  .field.wide{flex:2 1 220px}
+  input[type=text],input[type=email],input[type=number],input[type=month],input[type=date],select,textarea{width:100%;font:inherit;font-size:14px;padding:9px 10px;border:1px solid var(--line2);border-radius:9px;background:#fff;color:var(--ink);min-width:0}
+  textarea{min-height:74px;resize:vertical;line-height:1.55}
+  input:focus-visible,button:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  button{font:inherit;font-weight:800;border-radius:10px;border:1px solid var(--line2);background:#fff;color:var(--ink);padding:9px 13px;cursor:pointer;min-height:42px}
+  button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  button.primary:hover{background:var(--accent2)}
+  button.ghost{background:#fff}
+  button.sm{min-height:32px;padding:4px 9px;font-size:12px;font-weight:800;border-radius:8px}
+  button.big{min-height:46px;padding:11px 18px;font-size:14.5px}
+  button:active{transform:translateY(1px)}
+  button:disabled{opacity:.45;cursor:not-allowed}
+  .hint{font-size:11.5px;color:var(--muted);line-height:1.6;margin:7px 0 0}
+  .hint b{color:var(--ink2)}
+  .tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:12px 0 0}
+  .tab{display:flex;flex-direction:column;align-items:flex-start;gap:1px;border:1px solid var(--line2);background:#fff;border-radius:13px;padding:10px 12px;text-align:left;cursor:pointer;min-height:62px;font:inherit;color:var(--ink);position:relative}
+  .tab i{font-style:normal;font-size:11px;font-weight:900;color:var(--accent);background:#e9f1fb;border-radius:6px;padding:1px 6px;position:absolute;right:9px;top:9px}
+  .tab b{font-size:13.5px;font-weight:900;letter-spacing:-.02em;padding-right:26px}
+  .tab span{font-size:11px;color:var(--muted);font-weight:700}
+  .tab.on{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 8px 18px rgba(29,79,145,.26)}
+  .tab.on span{color:#d6e2f7}
+  .tab.on i{background:rgba(255,255,255,.22);color:#fff}
+  .tabpane{display:none}
+  .tabpane.on{display:block}
+  .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+  .chip{font:inherit;font-size:12.5px;font-weight:800;border:1px solid var(--line2);background:#fff;border-radius:999px;padding:7px 12px;cursor:pointer;min-height:36px;color:var(--ink)}
+  .chip:hover{border-color:var(--accent)}
+  .chip.on{background:#eaf1fc;border-color:var(--accent);color:var(--accent)}
+  .filechip{display:inline-flex;align-items:center;cursor:pointer;margin:0;background:#fff;border:1px solid var(--line2);border-radius:999px;padding:7px 12px;font-size:12.5px;font-weight:800;min-height:36px}
+  .filechip input{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+  .tblwrap{overflow-x:auto;max-width:100%}
+  table.data{width:100%;border-collapse:collapse;font-size:12.5px}
+  table.data th,table.data td{padding:6px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+  table.data th{font-size:11px;color:var(--muted);font-weight:800;white-space:nowrap;background:#f7fafd}
+  table.data td.num,table.data th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  table.data td.nw,table.data th.nw{white-space:nowrap}
+  table.data.sites{min-width:980px}
+  table.data.daily{min-width:920px}
+  table.data.labor{min-width:1040px}
+  table.data.mat{min-width:940px}
+  table.data tr.total td{border-top:2px solid #9fb3c6;font-weight:900;background:#f3f8fd}
+  table.data td .sub2{display:block;font-size:10.5px;color:var(--muted);font-weight:700;margin-top:1px}
+  table.data tr.cur td{background:#f3f8fd}
+  .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+  .kpis.five{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .kpi{border:1px solid var(--line);border-radius:11px;padding:9px 10px;min-width:0;background:#fff}
+  .kpi span{display:block;font-size:11px;color:var(--muted);font-weight:800}
+  .kpi b{display:block;font-size:16.5px;font-variant-numeric:tabular-nums;letter-spacing:-.02em;margin-top:1px}
+  .kpi i{display:block;font-style:normal;font-size:10.5px;color:var(--muted);line-height:1.4;margin-top:2px}
+  .kpi.hero{background:#17315a;border-color:#17315a;color:#fff}
+  .kpi.hero span,.kpi.hero i{color:#b9cdea}
+  .kpi.hero b{color:#fff}
+  .kpi.bad{border-color:#f0a39a;background:#fff7f6}
+  .kpi.bad b{color:var(--bad)}
+  .kpi.warn{border-color:#efd48a;background:#fffaf0}
+  .kpi.warn b{color:var(--warn)}
+  .kpi.ok{border-color:#9fd8bd;background:#f4fdf8}
+  .kpi.ok b{color:var(--ok)}
+  .badge{display:inline-block;font-size:10.5px;font-weight:900;border-radius:999px;padding:2px 7px;white-space:nowrap}
+  .badge.ok{background:var(--okbg);color:var(--ok)}
+  .badge.warn{background:var(--warnbg);color:var(--warn)}
+  .badge.bad{background:var(--badbg);color:var(--bad)}
+  .badge.info{background:var(--infobg);color:var(--info)}
+  .badge.mute{background:#eef2f7;color:var(--muted)}
+  .undobar{margin-top:10px;background:#eef4fc;border:1px solid #bdd3ee;border-radius:10px;padding:8px 11px;font-size:12.5px;font-weight:700;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .lockcard{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border:1px dashed #c2d0dd;border-radius:11px;padding:10px 12px;margin-top:10px;background:#f9fbfd}
+  .lockcard .lk-t{flex:1 1 220px;min-width:0}
+  .lockcard b{display:block;font-size:13px}
+  .lockcard .lk-d{display:block;font-size:11.5px;color:var(--muted);line-height:1.5;margin-top:2px}
+  .empty{padding:12px 6px;color:var(--muted);font-size:12.5px;line-height:1.7}
+  .outbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+  .preview{margin-top:10px;background:#f3f8fd;border:1px solid #bdd3ee;border-radius:11px;padding:11px 13px;font-size:13px;line-height:1.7;color:var(--ink2)}
+  .preview b{color:var(--ink)}
+  .preview .rv-big{font-size:17px;color:#12305c;letter-spacing:-.02em}
+  .duncard{border:1px solid var(--line);border-radius:11px;padding:10px 11px;background:#fbfdff;min-width:0}
+  .duncard .dc-top{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:13px}
+  .duncard .dc-top b{font-weight:900}
+  .duncard .dc-mid{font-size:12px;color:var(--ink2);line-height:1.55;margin:4px 0 7px}
+  .dunlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+  .boardcard.sel{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+  .bthumbs{display:flex;gap:4px;margin:4px 0 2px;flex-wrap:wrap}
+  .bthumbs img{width:74px;height:52px;object-fit:cover;border-radius:6px;border:1px solid var(--line);display:block}
+  .bthumbs .bnoimg{font-size:11.5px;color:var(--muted)}
+  .pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+  .pcell{border:1px solid var(--line);border-radius:11px;padding:7px;background:#fbfdff;min-width:0}
+  .pthumb{width:100%;aspect-ratio:4/3;overflow:hidden;border-radius:8px;background:#eef2f7;border:1px solid var(--line)}
+  .pthumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .pctl{display:flex;gap:5px;align-items:center;margin-top:6px}
+  .pctl select{flex:1 1 80px;min-width:0;padding:5px 6px;font-size:12px}
+  .pctl button{width:34px;padding:3px 0;min-height:30px;flex:0 0 auto}
+  .ph-cap{width:100%;margin-top:6px;font-size:13px !important;padding:7px 8px !important}
+  #toast{position:fixed;left:50%;bottom:18px;transform:translate(-50%,20px);background:#0f1b2d;color:#fff;font-size:13px;font-weight:700;padding:11px 15px;border-radius:11px;opacity:0;pointer-events:none;transition:.22s;max-width:92vw;text-align:center;z-index:99;line-height:1.5}
+  #toast.on{opacity:1;transform:translate(-50%,0)}
+  .demo-banner{display:none;background:#fff7e6;border:1px solid #e8b04a;color:#7a4b00;border-radius:12px;padding:11px 14px;font-size:13px;font-weight:700;line-height:1.6;margin:14px 0 0}
+  body.demo .demo-banner{display:block}
+  #printHost{display:none}
+  .sheet{background:#fff;border:0;padding:0;color:#111;font-size:11.5px;line-height:1.5}
+  .sheet .sheet-head{border-bottom:2px solid #222;padding-bottom:8px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap}
+  .sheet .sheet-head h1{font-size:22px;margin:0;letter-spacing:.14em}
+  .sheet .sheet-head h1.sm{font-size:18px;letter-spacing:.05em}
+  .sheet .sheet-sub{font-size:12px;color:#333;font-weight:700;text-align:right;line-height:1.5}
+  .sheet h2.sheet-h{font-size:12.5px;margin:11px 0 5px;padding-left:7px;border-left:4px solid #1d4f91}
+  .sheet table.sheet-tbl{width:100%;border-collapse:collapse;font-size:11px;table-layout:fixed}
+  .sheet table.sheet-tbl th,.sheet table.sheet-tbl td{border:1px solid #999;padding:4px 5px;word-break:break-word;vertical-align:middle}
+  .sheet table.sheet-tbl th{background:#f1f4f9;font-weight:800;text-align:left}
+  .sheet table.sheet-tbl th.num,.sheet table.sheet-tbl td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .sheet table.sheet-tbl tr.sum td{font-weight:900;background:#f7f9fc}
+  .sheet .sbox{border:1px solid #999;border-radius:3px;padding:6px 7px;min-height:44px;white-space:pre-wrap;font-size:11.5px;line-height:1.55;margin-bottom:4px}
+  .sheet .sheet-note{font-size:9.5px;color:#444;line-height:1.5;margin:7px 0 0}
+  .sheet .signrow{display:flex;gap:22px;margin-top:14px;flex-wrap:wrap}
+  .sheet .signcol{flex:1 1 200px;min-width:0}
+  .sheet .signlabel{font-weight:800;font-size:11.5px}
+  .sheet .signname{font-weight:600;color:#444;font-size:10.5px;min-height:14px}
+  .sheet .signline{display:block;border-bottom:1.3px solid #222;height:26px;margin-top:2px}
+  .sheet .wm{display:block;text-align:center;font-size:11.5px;font-weight:900;color:#b42318;border:1.5px dashed #b42318;border-radius:6px;padding:4px 8px;margin:0 0 8px;letter-spacing:.02em}
+  .sheet .pp-head{display:flex;justify-content:space-between;gap:10px;border-bottom:2px solid #222;padding-bottom:6px;margin-bottom:8px;align-items:flex-end}
+  .sheet .pp-title{font-size:17px;font-weight:900;letter-spacing:.14em}
+  .sheet .pp-sub{font-size:12.5px;font-weight:800;margin-top:2px}
+  .sheet .pp-meta{font-size:10px;text-align:right;line-height:1.55;white-space:nowrap;flex:0 0 auto}
+  .sheet .p-grid{display:grid;gap:6px}
+  .sheet .p-grid.lay-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sheet .p-grid.lay-4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sheet .p-grid.lay-6{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .sheet figure.pc{margin:0;border:1px solid #999;border-radius:3px;overflow:hidden;break-inside:avoid;page-break-inside:avoid;display:flex;flex-direction:column;min-width:0}
+  .sheet .pc-img{display:flex;align-items:center;justify-content:center;background:#f1f3f6;overflow:hidden}
+  .sheet .p-grid.lay-2 .pc-img{height:100mm}
+  .sheet .p-grid.lay-4 .pc-img{height:64mm}
+  .sheet .p-grid.lay-6 .pc-img{height:50mm}
+  .sheet .pc-img img{width:100%;height:100%;object-fit:cover;display:block}
+  .sheet figcaption{padding:4px 6px;font-size:10.5px;line-height:1.45;min-height:13mm;background:#fff}
+  .sheet .ph-tag{display:inline-block;font-size:9px;font-weight:900;border-radius:999px;padding:1px 6px;margin-right:4px;border:1px solid #888;vertical-align:1px}
+  .sheet .ph-tag.ph-before{background:#eef2f7}
+  .sheet .ph-tag.ph-during{background:#fff4e5}
+  .sheet .ph-tag.ph-after{background:#e6f6ee}
+  .sheet .pc-cap{font-weight:700;color:#111}
+  .sheet .photo-page{page-break-after:always;break-after:page}
+  .sheet .photo-page:last-child{page-break-after:auto;break-after:auto}
+  .sheet .pp-empty{padding:30px 10px;text-align:center;border:1px dashed #999;font-size:12px;color:#555}
+  .sheet .pp-foot{font-size:9px;color:#555;margin-top:6px;text-align:right}
+  @media(max-width:980px){
+    .layout{grid-template-columns:minmax(0,1fr)}
+    .kpis,.kpis.five{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media(max-width:640px){
+    .tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .tabs .tab:last-child{grid-column:1/-1}
+    .why{display:none}
+    .quickstart{display:none}
+    .dunlist{grid-template-columns:minmax(0,1fr)}
+    header.top{padding:12px 12px 10px}
+    header.top h1{font-size:17px;margin:6px 0 4px}
+    .lead{font-size:12px;line-height:1.55}
+    .disc{font-size:11px}
+    .toprow{margin-top:8px}
+    .kpi b{font-size:15px}
+    .tab{min-height:56px;padding:8px 10px}
+    .tab b{font-size:12.5px}
+  }
+  @media(max-width:430px){
+    .pgrid{grid-template-columns:minmax(0,1fr)}
+  }
+  @page{size:A4;margin:10mm}
+  @media print{
+    html,body{background:#fff !important;margin:0 !important;padding:0 !important}
+    body > header.top, body > .wrap > *:not(#printHost), body > #toast, body > #notify, body > .tbsib, body > script{display:none !important}
+    .wrap{display:block !important;max-width:none !important;width:auto !important;margin:0 !important;padding:0 !important}
+    #printHost{display:block !important;margin:0 !important;padding:0 !important}
+    #sheet{display:block !important;width:auto !important;max-width:none !important;border:0 !important;border-radius:0 !important;padding:0 !important;box-shadow:none !important;background:#fff !important}
+    .sheet table.sheet-tbl th{background:#f1f4f9 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .sheet table.sheet-tbl tr.sum td{background:#f7f9fc !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .sheet .wm,.sheet .ph-tag{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    tr,td,th,figure{page-break-inside:avoid;break-inside:avoid}
+  }
+
+  /* ===== 단지관리킷 추가 스타일 ===== */
+  table.data.defect{min-width:1060px}
+  table.data.insp{min-width:720px}
+  table.data.res{min-width:960px}
+  table.data.spend{min-width:860px}
+  table.data.years{min-width:900px}
+  table.data.compare{min-width:840px}
+  .bar{height:6px;border-radius:999px;background:#e6edf6;overflow:hidden;margin-top:4px;min-width:64px}
+  .bar i{display:block;height:100%;background:var(--accent);border-radius:999px}
+  .bar.over i{background:var(--bad)}
+  .qlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+  .qcard{border:1px solid var(--line);border-radius:11px;padding:10px 11px;background:#fbfdff;min-width:0}
+  .qcard.sel{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+  .qcard .qc-top{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:13px}
+  .qcard .qc-top b{font-weight:900}
+  .qcard .qc-mid{font-size:12px;color:var(--ink2);line-height:1.55;margin:4px 0 7px}
+  .vgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+  .vcard{border:1px solid var(--line);border-radius:12px;padding:10px;background:#fbfdff;min-width:0}
+  .vcard.rec{border-color:var(--accent);background:#f3f8fd}
+  .vcard.low{border-color:#0f7b4f}
+  .vcard h4{margin:0 0 4px;font-size:13px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+  .vcard .field{margin-top:6px}
+  .badge.low{background:#e6f6ee;color:var(--ok);border:1px solid #9fd8bd}
+  .badge.rec{background:#e8f1fb;color:var(--accent);border:1px solid #bdd3ee}
+  .phbox{margin-top:8px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .phbox img{width:120px;height:90px;object-fit:cover;border-radius:8px;border:1px solid var(--line);display:block}
+  .phbox .ph-none{font-size:12px;color:var(--muted)}
+  table.data .thumb{width:46px;height:36px;object-fit:cover;border-radius:5px;border:1px solid var(--line);display:block}
+  select.istat.st-ok{border-color:#7ac9a3;background:#f2fbf7}
+  select.istat.st-warn{border-color:#e8c16b;background:#fffaf0}
+  select.istat.st-bad{border-color:#ec9a90;background:#fff5f4}
+  .inspnote{font-size:11.5px;color:var(--muted);line-height:1.6;margin:7px 0 0}
+  .inspnote b{color:var(--ink2)}
+  .sheet table.sheet-tbl tr.low td{background:#f1faf5}
+  .sheet table.sheet-tbl tr.rec td{background:#eef5fd;font-weight:800}
+  .sheet .tag{display:inline-block;font-size:9px;font-weight:900;border-radius:999px;padding:1px 6px;border:1px solid #888;margin-left:4px;vertical-align:1px;white-space:nowrap}
+  .sheet .tag.low{background:#e6f6ee;border-color:#0f7b4f;color:#0f7b4f}
+  .sheet .tag.rec{background:#e8f1fb;border-color:#1d4f91;color:#1d4f91}
+  .sheet .kv{font-size:11.5px;line-height:1.6;margin:3px 0}
+  .sheet table.sheet-tbl td.c,.sheet table.sheet-tbl th.c{text-align:center}
+  @media(max-width:980px){
+    .vgrid,.qlist{grid-template-columns:minmax(0,1fr)}
+  }
+  @media print{
+    .sheet table.sheet-tbl tr.low td,.sheet table.sheet-tbl tr.rec td,.sheet .tag{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+</style>
+<link rel="icon" type="image/webp" href="data:image/webp;base64,UklGRmAJAABXRUJQVlA4IFQJAACQMgCdASqgAKAAPjEWiUMiISEU2vVcIAMEsYBqCQm/iO4dKD5TzmrD/d/xHzC5nuz2eJ5gH6jdPnzLebL6W/QA/aXrWfQe8uH2TP7t/1P279pTVO1LemY9++1ugV9fv3P5Vcpuwz8wFjMK99ADxTtDr1b/5PcJ/XL/jdi30cv2ZOI0V0iKxePDonU7WH5YG12IbB9qqEU4T3+EmtXL5oM2mgyyCuNsG2wW3ExllTN9uEwVBfhbJbeoWCnvBEvTbbfmnsWA0c6gzh+/0VyxO6Xjl0sXuyI9uJM2RMf8Uaamqj9OHNWChc7OgILsqKeFfuXe++wv6D52WyV2Ye5DqqXyxJDCv+JOIpl9C6TyBOTRBod/iNKHEk/xoKIXSN6d1QOalUxgYu9vWhf5v83/AsUMsglIcVD+ypszKY8wBxez9w8t3kdkT5bUxGsEX4Ewqd2YgXoA+xKCRe+/UGw43jwHGuSg2OsBcl9/cJBBkUja266Vo2sofw+4ywSel0dbtYCz5fvkHAiqQm6PTj9reESTy3noPnRnAVi36gHWIAD+/t14AAB5FiWDW6cGRls6VBJS9PsLY8xntJR2OI51z/mMyHYZ4qDvDN8xlxleqKmwtbhqBcDzxWEqZ50BxVrO4dgYvefWunqOBQ4di/Dfz7sBrt/8xmQ7DPFRWyaXlV2cQ1n+rtRAqBlDjRrtogQTPks+Nkr0Kmo1a1w0qzSCo8lRLris/CNAqoUEJII63AGypYKXPS2w9SbQjPEWaQxNG8ulBTtqHKvdcx4tEhesT/K64MHTJ2BfeMnvi8m7flTL02smZOQuRNyXfl7Nt2p01wh8dLsfZ8F+3p7FtazoZu2ZUNbF8vIjXgLGOVjnpqTnRS8v+P29Myr9PEXGozuHnyp5cAbF4R6m7Nci10kbvHQnsIhSQcP59N1ceVplh9SfBRenM+V2MnIyDQoafISKLqmfXh4NAVaxa2aHg0Qm19krobE3Q5/zSE6eVhYqjnAy60iAGD7B5KDdckLqftH88Ys24KMAHgNqA+meSoXYtcLkWaqFjIyV8hyyItLwnrTEL9AOYwwGTQUk4a+ntLX1ufii52wbY4UOxhNjhVb/6INwXLLQY9+MSGqBvNO6T6eM6qj0vcwjC3KCCRYa8nV2OrtdO7DQ4ZoJ/RuWOu7tKIeVLFBAKJ1HxSq+a5MptIsCZX1yyUIAealIPL/GSK4UqR1KBvdOILI48N+91jF2Vaes6xVmABzfByIXcgJAAL5l7vWVM+a6t6sKZ/SYhpuUoqPLJUdyosXxjsoh/96BlHgsvHepjITfLbWWLZ/n8Z/xeXQrhDPZb7riJV02d0crQWZIARSOhBsq18mItTTGx0B6fO8OWu6qFwSWrVMnI2eoNCfUxeCAzBHLCaWb/c5cUKtH7X+z5hkz9n0HvMSQncDK8YaJb2yc3dzAH5/Qppek8B9dkbmFvj5Labf8hKYr1mgAtn3yOAXazqe+vOISVVLzhk9Z5ME7J41D/zcV9JpUSy3sKDaacxJ6lgHS9VZXfh4IICjo41I86haLJxsm7eL/fuLdrr6uMKEtugR/sanV2ftfV2kYdbFb7NWC0QfScVThuk3duxaQiEuL4jC3ntg3P4rtstzjY3THMnC5R/jgNP2lSd/RN3nzWepm7+CtVzDgzVgR1PbcjxwgW0dJ/BunbVDHR9HzpjrZSDSKY6JCG+NiYG35mx/IqrM7MYdmD2HrusmSUhTsy11sxPSWZ0H90j8wv1i47t7JaT8pYQy/BfyQxCsawZsnq6vV/vGjFepG09heakic+nGjY6wYvxLQXsDGuZVWAyVXtpuGi+Lv81559EnMeserwJlH9slq47RuFc9IlR1lz8nk/4Y/192tkdXi5eiRFZEicKKP9Q2W226059Zf/bLKARdVNLy1UK0W0wf108qmNJeOC6O8t9PCbJ0mcwEkFVLsyi8ivMw/Dp8yH51rTAoQogTfD72tJpkC7AMALmWI2eE3790kdSP+ffR5KkqqRpiodjM/oYyMDJwtGqypLuhQH6neXKT83WyTyfhVWfMGtUv5aHi3pjAeEKLwZUvCA3m23Q4mneGXCYmswZWgq9utyRqS+wiAGqRFw1Z/8JYCPTMNEtA5ZE3RKAlrVzBfe1UKEEQSPuamgHD+7P29O4I0+jP6sUNUADmHmwwodM62oemzCs39oP7tTis+rMv7ianA9g/l6L/9A6q4fiY+YF1naPkUX04nyqxglYuP2xA4oEAqnPCzKPxdRQuvz8CgBPYpAcyyouvZajMC0zON+QtyQjckjmf/kt9QjAPikuGneCkrpxZZyyfApm56aXXBZLmsa+PqSqWVnUW+AeAYQ2EhJD8tj4IyjBAGWqFe/Ig6NBeJIu5sYPfQZHtfmk7asE1UF1aWeLWPc032sZSrEl989sODQSTQ00DkLPFJ9YeJB0TULK8Nj1IyZ/sx0FCg0TePISwWTljR+OC/Ly7AxLODurrrpy1PfUZjFLbdvp7hJEXqWfSystLy1whvaqmbzMaBP/fi0eF37k8Y1p/9DAq3FisVvYYmjfsEQuWY0dKaUoNTPNHR3Az5KdB4mWSd89QNqNGyEj+diqafuNYN26qRXuNhh2Cd6aEKY5HhtZn688ToQICTblyU+eGesesyrVFngx3TgiOGCQx6JvWUbzJE27U5ynrPgOAuJzln5ynQi/4fsSIKsaFu9l2X9APZZb9h+cWlWYETgPlj7WkAZz9OByLvj/TfzaKu3UDJijM/K7fHXVsQoORfTSH3d/QmeKnZE+6b/o5zK0mlj2mGugslvrhIXtBF5L+tnVXL4DWbg+yrH/Ab5FVk/xQ5SxUsM7UbtLfLSVEUBgs57u+XliDdKetSv+zbBhw8kLD1QSoN8Epi//vDjM3vuagtZtqYIP9xKoYzShyenFzBl4NgJPZR5xn8JN9EXNbqO0lvL1+GbVF/y5Ui+W+n/RKl6J3nXfLIJUJVmbkosVYC4WDIHU3d5gTvzXLm3Xu9FMpN6KoIllnLwuYY5Rvz78vqgXPDG7ZnInLVI6BYyMq+FCA/OtvOgaKnAjaoP73/M0WD+4HwXyxKAa/Z/OAyr1nY7TSwDnvQIE7gw3CgCBF0Fm/OuhYc1RxfeTuoNp2fvfpwKIjPq/uA5+k2fe4gYHa9dpsuU7r9bZWDo5U6T3jAAAA=">
+<style id="ellooLogoStyle">
+.ellooBadge{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:40px;height:40px;padding:2px;border-radius:10px;background:#fff;box-sizing:border-box;line-height:0;vertical-align:middle;overflow:hidden;margin-right:2px}
+.ellooBadge img.elloo{display:block;width:36px;height:36px;aspect-ratio:1/1;object-fit:contain;border-radius:8px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="brandline"><span class="ellooBadge" id="ellooBadge"><img class="elloo" id="ellooImg" src="data:image/webp;base64,UklGRmAJAABXRUJQVlA4IFQJAACQMgCdASqgAKAAPjEWiUMiISEU2vVcIAMEsYBqCQm/iO4dKD5TzmrD/d/xHzC5nuz2eJ5gH6jdPnzLebL6W/QA/aXrWfQe8uH2TP7t/1P279pTVO1LemY9++1ugV9fv3P5Vcpuwz8wFjMK99ADxTtDr1b/5PcJ/XL/jdi30cv2ZOI0V0iKxePDonU7WH5YG12IbB9qqEU4T3+EmtXL5oM2mgyyCuNsG2wW3ExllTN9uEwVBfhbJbeoWCnvBEvTbbfmnsWA0c6gzh+/0VyxO6Xjl0sXuyI9uJM2RMf8Uaamqj9OHNWChc7OgILsqKeFfuXe++wv6D52WyV2Ye5DqqXyxJDCv+JOIpl9C6TyBOTRBod/iNKHEk/xoKIXSN6d1QOalUxgYu9vWhf5v83/AsUMsglIcVD+ypszKY8wBxez9w8t3kdkT5bUxGsEX4Ewqd2YgXoA+xKCRe+/UGw43jwHGuSg2OsBcl9/cJBBkUja266Vo2sofw+4ywSel0dbtYCz5fvkHAiqQm6PTj9reESTy3noPnRnAVi36gHWIAD+/t14AAB5FiWDW6cGRls6VBJS9PsLY8xntJR2OI51z/mMyHYZ4qDvDN8xlxleqKmwtbhqBcDzxWEqZ50BxVrO4dgYvefWunqOBQ4di/Dfz7sBrt/8xmQ7DPFRWyaXlV2cQ1n+rtRAqBlDjRrtogQTPks+Nkr0Kmo1a1w0qzSCo8lRLris/CNAqoUEJII63AGypYKXPS2w9SbQjPEWaQxNG8ulBTtqHKvdcx4tEhesT/K64MHTJ2BfeMnvi8m7flTL02smZOQuRNyXfl7Nt2p01wh8dLsfZ8F+3p7FtazoZu2ZUNbF8vIjXgLGOVjnpqTnRS8v+P29Myr9PEXGozuHnyp5cAbF4R6m7Nci10kbvHQnsIhSQcP59N1ceVplh9SfBRenM+V2MnIyDQoafISKLqmfXh4NAVaxa2aHg0Qm19krobE3Q5/zSE6eVhYqjnAy60iAGD7B5KDdckLqftH88Ys24KMAHgNqA+meSoXYtcLkWaqFjIyV8hyyItLwnrTEL9AOYwwGTQUk4a+ntLX1ufii52wbY4UOxhNjhVb/6INwXLLQY9+MSGqBvNO6T6eM6qj0vcwjC3KCCRYa8nV2OrtdO7DQ4ZoJ/RuWOu7tKIeVLFBAKJ1HxSq+a5MptIsCZX1yyUIAealIPL/GSK4UqR1KBvdOILI48N+91jF2Vaes6xVmABzfByIXcgJAAL5l7vWVM+a6t6sKZ/SYhpuUoqPLJUdyosXxjsoh/96BlHgsvHepjITfLbWWLZ/n8Z/xeXQrhDPZb7riJV02d0crQWZIARSOhBsq18mItTTGx0B6fO8OWu6qFwSWrVMnI2eoNCfUxeCAzBHLCaWb/c5cUKtH7X+z5hkz9n0HvMSQncDK8YaJb2yc3dzAH5/Qppek8B9dkbmFvj5Labf8hKYr1mgAtn3yOAXazqe+vOISVVLzhk9Z5ME7J41D/zcV9JpUSy3sKDaacxJ6lgHS9VZXfh4IICjo41I86haLJxsm7eL/fuLdrr6uMKEtugR/sanV2ftfV2kYdbFb7NWC0QfScVThuk3duxaQiEuL4jC3ntg3P4rtstzjY3THMnC5R/jgNP2lSd/RN3nzWepm7+CtVzDgzVgR1PbcjxwgW0dJ/BunbVDHR9HzpjrZSDSKY6JCG+NiYG35mx/IqrM7MYdmD2HrusmSUhTsy11sxPSWZ0H90j8wv1i47t7JaT8pYQy/BfyQxCsawZsnq6vV/vGjFepG09heakic+nGjY6wYvxLQXsDGuZVWAyVXtpuGi+Lv81559EnMeserwJlH9slq47RuFc9IlR1lz8nk/4Y/192tkdXi5eiRFZEicKKP9Q2W226059Zf/bLKARdVNLy1UK0W0wf108qmNJeOC6O8t9PCbJ0mcwEkFVLsyi8ivMw/Dp8yH51rTAoQogTfD72tJpkC7AMALmWI2eE3790kdSP+ffR5KkqqRpiodjM/oYyMDJwtGqypLuhQH6neXKT83WyTyfhVWfMGtUv5aHi3pjAeEKLwZUvCA3m23Q4mneGXCYmswZWgq9utyRqS+wiAGqRFw1Z/8JYCPTMNEtA5ZE3RKAlrVzBfe1UKEEQSPuamgHD+7P29O4I0+jP6sUNUADmHmwwodM62oemzCs39oP7tTis+rMv7ianA9g/l6L/9A6q4fiY+YF1naPkUX04nyqxglYuP2xA4oEAqnPCzKPxdRQuvz8CgBPYpAcyyouvZajMC0zON+QtyQjckjmf/kt9QjAPikuGneCkrpxZZyyfApm56aXXBZLmsa+PqSqWVnUW+AeAYQ2EhJD8tj4IyjBAGWqFe/Ig6NBeJIu5sYPfQZHtfmk7asE1UF1aWeLWPc032sZSrEl989sODQSTQ00DkLPFJ9YeJB0TULK8Nj1IyZ/sx0FCg0TePISwWTljR+OC/Ly7AxLODurrrpy1PfUZjFLbdvp7hJEXqWfSystLy1whvaqmbzMaBP/fi0eF37k8Y1p/9DAq3FisVvYYmjfsEQuWY0dKaUoNTPNHR3Az5KdB4mWSd89QNqNGyEj+diqafuNYN26qRXuNhh2Cd6aEKY5HhtZn688ToQICTblyU+eGesesyrVFngx3TgiOGCQx6JvWUbzJE27U5ynrPgOAuJzln5ynQi/4fsSIKsaFu9l2X9APZZb9h+cWlWYETgPlj7WkAZz9OByLvj/TfzaKu3UDJijM/K7fHXVsQoORfTSH3d/QmeKnZE+6b/o5zK0mlj2mGugslvrhIXtBF5L+tnVXL4DWbg+yrH/Ab5FVk/xQ5SxUsM7UbtLfLSVEUBgs57u+XliDdKetSv+zbBhw8kLD1QSoN8Epi//vDjM3vuagtZtqYIP9xKoYzShyenFzBl4NgJPZR5xn8JN9EXNbqO0lvL1+GbVF/y5Ui+W+n/RKl6J3nXfLIJUJVmbkosVYC4WDIHU3d5gTvzXLm3Xu9FMpN6KoIllnLwuYY5Rvz78vqgXPDG7ZnInLVI6BYyMq+FCA/OtvOgaKnAjaoP73/M0WD+4HwXyxKAa/Z/OAyr1nY7TSwDnvQIE7gw3CgCBF0Fm/OuhYc1RxfeTuoNp2fvfpwKIjPq/uA5+k2fe4gYHa9dpsuU7r9bZWDo5U6T3jAAAA=" width="36" height="36" alt="엘루 Elloo 로고"></span><span class="brand">단지관리킷</span><span class="branden">AptAdminKit</span><span class="ver">v1.0</span></div>
+  <h1>하자·보수 대장 · 장충금 집행·잔액 · 외주 3사 비교견적 · A4 입대의 보고서 — 한 파일에</h1>
+  <p class="lead">아파트·빌딩·상가 <b>관리소장·시설과장·관리인</b>용 단지 관리 도구입니다. <b>월간 시설점검 체크리스트</b>(소방·전기·승강기·급수·기계), <b>하자·보수 접수·처리 대장</b>(사진·담당업체·상태·비용 자동 합산), <b>장기수선충당금(장충금) 적립·집행·잔액</b>, <b>외주 3사 비교견적표</b>(최저가·권장업체 자동 강조), <b>A4 기안·입주자대표회의 보고서 인쇄</b>, CSV·JSON 백업을 브라우저 한 곳에서 끝냅니다. <b>설치·회원가입 없이</b> HTML 파일 하나로 동작하며, 입력한 자료는 <b>이 브라우저에만 저장</b>되고 서버로 전송되지 않습니다.</p>
+  <div class="toprow">
+    <button class="primary big" id="sample" type="button">예시로 채워 보기 (단지 예시)</button>
+    <span class="privacy">100% 브라우저 로컬 · 서버 전송 0</span>
+  </div>
+  <div class="quickstart"><b>10초 사용법</b>① [예시로 채워 보기] → ② [단지·점검]에서 단지 기본정보와 월간 점검 상태 → ③ [하자·보수]에서 접수 등록·사진·비용 합산 → ④ [장충금]에서 적립 계획·항목별 집행률 → ⑤ [비교견적]에서 3사 비교·A4 보고서 인쇄 → ⑥ [데이터]에서 CSV·JSON 백업.</div>
+  <div class="why" aria-label="단지관리킷의 4가지 약속">
+    <div><b>월간 점검 체크리스트</b><span>소방·전기·승강기·급수·기계 — 정상·주의·조치필요와 메모를 월별로</span></div>
+    <div><b>하자·보수 접수 대장</b><span>동호수/공용부·공종·사진·담당업체·상태 — 비용 자동 합산</span></div>
+    <div><b>장충금 집행·잔액</b><span>연도별 적립 계획 vs 집행 — 항목별 집행률·남은 예산 실시간</span></div>
+    <div><b>3사 비교견적 + A4 보고서</b><span>금액·공기·보증 비교 → 최저가·권장업체 강조 → 입대의 보고서 PDF</span></div>
+  </div>
+  <p class="disc" id="discTop">참고용 문서·계산 보조 도구이며 법률·회계·세무 자문이 아닙니다. 장기수선충당금의 적립·집행 기준과 한도는 공동주택관리법령·관리규약·단지별 장기수선계획에 따라 다르므로, 실제 의결·계약·회계 처리는 단지 규정과 전문가 확인을 거쳐 주세요.</p>
+</div></header>
+
+<div class="wrap">
+<!--DEMO-ONLY-->
+  <script>
+  window.__AA_DEMO_MSG__={
+    wm:"체험판 — 단지관리킷 정식판 아님",
+    defects:"체험판은 하자·보수 접수 5건까지 등록할 수 있습니다 (정식판은 제한 없음 · 크티 12,000원)",
+    items:"체험판은 장충금 항목 3건까지 등록할 수 있습니다 (정식판은 제한 없음 · 크티 12,000원)",
+    csv:"CSV 내보내기는 정식판 기능입니다 (크티 12,000원)",
+    backup:"JSON 백업·복원은 정식판 기능입니다 (크티 12,000원)",
+    quota:"저장 공간이 부족해 사진을 저장하지 못했습니다 — 사진 수를 줄여 주세요",
+    sample:"예시 데이터를 채웠습니다 — 단지 1곳·점검 5항목·하자 5건·장충금 항목 3건·비교견적 1건을 둘러보세요 (체험판: 하자 5건·장충금 항목 3건 제한)"
+  };
+  </script>
+  <div class="demo-banner" id="demoBanner">체험판 — <b>하자·보수 5건</b>, <b>장충금 항목 3건</b>까지 등록할 수 있습니다. <b>CSV 내보내기 · JSON 백업·복원</b>은 잠겨 있고, 인쇄물에는 워터마크가 표시됩니다. 정식판(지금 판매 중, <b>12,000원 · 1회 결제</b>)은 제한 없이 모든 기능을 사용합니다. 아래 <a href="https://ctee.kr/item/store/130489" target="_blank" rel="noopener" style="color:#7a4b00;font-weight:900">정식판 구매 — 12,000원 →</a></div>
+<!--/DEMO-ONLY-->
+
+  <div class="card" id="settingsBar">
+    <h2 style="margin-bottom:6px">관리사무소 정보 <span class="badge mute" style="vertical-align:1px">인쇄물 머리말·서명란에 표시</span></h2>
+    <div class="row">
+      <div class="field"><label for="setOffice">관리사무소명</label><input id="setOffice" type="text" placeholder="예: ○○아파트 관리사무소" autocomplete="off"></div>
+      <div class="field"><label for="setManager">관리소장(작성자)</label><input id="setManager" type="text" placeholder="예: 박정호 소장" autocomplete="off"></div>
+      <div class="field"><label for="setContact">연락처 (선택)</label><input id="setContact" type="text" placeholder="예: 02-0000-0000" autocomplete="off"></div>
+    </div>
+    <p class="hint">관리사무소 정보는 <b>이 브라우저에만</b> 저장되며 점검표·대장·보고서의 머리말과 서명란에만 쓰입니다.</p>
+  </div>
+
+  <div id="undoBar"></div>
+
+  <div class="tabs" id="mainTabs" role="tablist" aria-label="단계">
+    <button class="tab on" id="tab-info" type="button" role="tab" aria-selected="true" aria-controls="pane-info"><i>1</i><b>단지·점검</b><span>기본정보·월간 체크리스트</span></button>
+    <button class="tab" id="tab-defect" type="button" role="tab" aria-selected="false" aria-controls="pane-defect"><i>2</i><b>하자·보수</b><span>접수 대장·비용 합산</span></button>
+    <button class="tab" id="tab-reserve" type="button" role="tab" aria-selected="false" aria-controls="pane-reserve"><i>3</i><b>장충금</b><span>적립 계획·집행률·잔액</span></button>
+    <button class="tab" id="tab-quote" type="button" role="tab" aria-selected="false" aria-controls="pane-quote"><i>4</i><b>비교견적</b><span>3사 비교·A4 보고서</span></button>
+    <button class="tab" id="tab-data" type="button" role="tab" aria-selected="false" aria-controls="pane-data"><i>5</i><b>데이터·백업</b><span>CSV·JSON 복원</span></button>
+  </div>
+
+  <!-- ================= 1. 단지·점검 ================= -->
+  <section class="tabpane on" id="pane-info" role="tabpanel" aria-labelledby="tab-info">
+    <div class="card" id="complexCard">
+      <h2>단지 기본정보</h2>
+      <p class="sub">단지명·세대수·동수·준공연도를 등록하면 모든 인쇄물(점검표·대장·보고서)의 머리말과 경과연수에 적용됩니다.</p>
+      <div class="kpis" id="cxKpis"></div>
+      <p class="hint" id="cxInfo" style="margin-top:8px"></p>
+      <div class="row" style="margin-top:8px">
+        <div class="field wide"><label for="cxName">단지명 *</label><input id="cxName" type="text" placeholder="예: 한빛아파트" autocomplete="off"></div>
+        <div class="field"><label for="cxHouseholds">세대수</label><input id="cxHouseholds" type="number" min="0" step="1" inputmode="numeric" placeholder="예: 480"></div>
+        <div class="field"><label for="cxBuildings">동수</label><input id="cxBuildings" type="number" min="0" step="1" inputmode="numeric" placeholder="예: 5"></div>
+        <div class="field"><label for="cxBuilt">준공연도</label><input id="cxBuilt" type="number" min="1900" max="2100" step="1" inputmode="numeric" placeholder="예: 2008"></div>
+      </div>
+      <div class="row" style="margin-top:8px">
+        <div class="field wide"><label for="cxAddr">단지 주소 (선택)</label><input id="cxAddr" type="text" placeholder="예: 서울시 ○○구 ○○로 00" autocomplete="off"></div>
+        <div class="field wide"><label for="cxMemo">메모 (선택)</label><input id="cxMemo" type="text" placeholder="예: 지하 2층~지상 15층" autocomplete="off"></div>
+      </div>
+      <div class="outbar">
+        <button type="button" class="primary big" id="cxSave">단지 정보 저장</button>
+      </div>
+      <p class="hint">준공연도는 4자리 연도(예: 2008)로 입력합니다. 저장하면 경과연수가 자동 계산됩니다.</p>
+    </div>
+
+    <div class="card" id="inspCard">
+      <h2>월간 시설점검 체크리스트</h2>
+      <p class="sub">월별로 <b>소방·전기·승강기·급수·기계</b> 5개 항목의 점검 상태(<b>정상·주의·조치필요</b>)와 메모를 기록합니다. 상태를 바꾸면 즉시 이 브라우저에 저장됩니다.</p>
+      <div class="row">
+        <div class="field"><label for="inspMonth">점검 월</label><input id="inspMonth" type="month"></div>
+        <div class="field" style="flex:0 0 auto"><label>&nbsp;</label><button type="button" class="primary" id="inspPrint">월간 점검표 A4 인쇄 / PDF</button></div>
+      </div>
+      <div class="kpis" id="inspKpis" style="margin-top:10px"></div>
+      <div class="tblwrap" id="inspTable" style="margin-top:8px"></div>
+      <p class="inspnote" id="inspNote"></p>
+    </div>
+  </section>
+
+  <!-- ================= 2. 하자·보수 ================= -->
+  <section class="tabpane" id="pane-defect" role="tabpanel" aria-labelledby="tab-defect">
+    <div class="card">
+      <h2>하자·보수 접수 및 처리 대장</h2>
+      <p class="sub">동호수·공용부에서 접수된 하자와 보수 요청을 기록하고 <b>담당업체·상태(접수/진행/완료)·비용</b>을 관리합니다. 사진은 <b>이 브라우저 안에서만</b> 줄여 저장되며 서버로 전송되지 않습니다.</p>
+      <div class="kpis five" id="defectKpis"></div>
+      <div class="tblwrap" id="defectTable" style="margin-top:8px"></div>
+      <div class="outbar">
+        <button type="button" class="primary" id="defectPrint">하자·보수 대장 A4 인쇄 / PDF</button>
+      </div>
+      <p class="hint">상태를 [완료]로 바꾸면 완료일이 자동으로 오늘 날짜로 채워집니다(직접 수정 가능). 비용은 상태와 관계없이 전체 합계에 더해지고, 완료·미완료 비용을 나눠 보여 줍니다.</p>
+    </div>
+
+    <div class="card" id="defectFormCard">
+      <h2 id="defectFormTitle">하자·보수 접수 입력</h2>
+      <p class="sub">접수일·위치·내용은 필수입니다. 위치는 [세대]면 동호수(예: 102동 503호), [공용부]면 장소(예: 지하주차장 B구역)를 적습니다.</p>
+      <div class="row">
+        <div class="field"><label for="dfDate">접수일 *</label><input id="dfDate" type="date"></div>
+        <div class="field"><label for="dfKind">구분 *</label><select id="dfKind"><option value="세대">세대</option><option value="공용부">공용부</option></select></div>
+        <div class="field wide"><label for="dfLoc">동호수 / 공용부 위치 *</label><input id="dfLoc" type="text" placeholder="예: 102동 503호 / 지하주차장 B구역" autocomplete="off"></div>
+        <div class="field"><label for="dfTrade">공종</label><input id="dfTrade" type="text" list="tradeList" placeholder="예: 설비" autocomplete="off"></div>
+      </div>
+      <div class="row" style="margin-top:8px">
+        <div class="field wide"><label for="dfContent">하자·보수 내용 *</label><textarea id="dfContent" placeholder="예: 욕실 천장 누수 — 윗집 배관 이음부 누수 의심"></textarea></div>
+      </div>
+      <div class="row" style="margin-top:8px">
+        <div class="field"><label for="dfVendor">담당업체</label><input id="dfVendor" type="text" placeholder="예: 대성설비" autocomplete="off"></div>
+        <div class="field"><label for="dfStatus">상태</label><select id="dfStatus"><option value="open">접수</option><option value="progress">진행</option><option value="done">완료</option></select></div>
+        <div class="field"><label for="dfCost">비용 (원)</label><input id="dfCost" type="number" min="0" step="100" inputmode="numeric" placeholder="예: 180000"></div>
+        <div class="field"><label for="dfDone">완료일</label><input id="dfDone" type="date"></div>
+        <div class="field wide"><label for="dfMemo">메모 (선택)</label><input id="dfMemo" type="text" placeholder="예: 배관 이음부 재시공" autocomplete="off"></div>
+      </div>
+      <div class="phbox">
+        <label class="filechip" for="dfFiles">사진 첨부 (1장 · 로컬 축소 저장)<input id="dfFiles" type="file" accept="image/*"></label>
+        <div id="dfPhotoBox"><span class="ph-none">첨부된 사진이 없습니다</span></div>
+        <button type="button" class="sm ghost" id="dfPhotoDel" style="display:none">사진 빼기</button>
+      </div>
+      <div class="preview" id="dfPreview" aria-live="polite">접수일·위치·내용을 입력하고 비용을 넣으면 합계 반영 예상 금액이 표시됩니다.</div>
+      <div class="outbar">
+        <button type="button" class="primary big" id="dfSave">접수 저장</button>
+        <button type="button" class="ghost" id="dfNew">새 접수</button>
+        <button type="button" class="ghost" id="dfCancel">입력 취소</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 3. 장충금 ================= -->
+  <section class="tabpane" id="pane-reserve" role="tabpanel" aria-labelledby="tab-reserve">
+    <div class="card">
+      <h2>장기수선충당금 집행·잔액 관리</h2>
+      <p class="sub">연도별 <b>적립 계획(연간 적립액·이월금)</b>과 <b>항목별 계획 예산</b>, <b>집행 내역</b>을 기록하면 항목별 <b>집행률(%)·남은 예산</b>과 <b>재원 잔액</b>이 바로 계산됩니다.</p>
+      <div class="row">
+        <div class="field"><label for="resYear">기준 연도</label><select id="resYear"></select></div>
+        <div class="field" style="flex:0 0 auto"><label>&nbsp;</label><button type="button" class="primary" id="resPrint">장충금 집행·잔액 현황 A4 인쇄 / PDF</button></div>
+      </div>
+      <div class="row" style="margin-top:8px">
+        <div class="field"><label for="resPlanDeposit">연간 적립 계획 (원)</label><input id="resPlanDeposit" type="number" min="0" step="1000" inputmode="numeric" placeholder="예: 46080000"></div>
+        <div class="field"><label for="resPlanCarry">전년도 이월금 (원)</label><input id="resPlanCarry" type="number" min="0" step="1000" inputmode="numeric" placeholder="예: 62500000"></div>
+        <div class="field wide"><label for="resPlanMemo">적립 메모 (선택)</label><input id="resPlanMemo" type="text" placeholder="예: 480세대 × 월 8,000원 × 12개월" autocomplete="off"></div>
+        <div class="field" style="flex:0 0 auto"><label>&nbsp;</label><button type="button" class="ghost" id="resPlanSave">적립 계획 저장</button></div>
+      </div>
+      <p class="hint" id="resPlanHint"></p>
+      <div class="kpis five" id="resKpis" style="margin-top:10px"></div>
+      <h3 style="margin-top:14px">항목별 계획 예산 · 집행률 · 남은 예산</h3>
+      <div class="tblwrap" id="resTable"></div>
+      <h3 style="margin-top:14px">집행 내역</h3>
+      <div class="tblwrap" id="resSpendTable"></div>
+      <p class="inspnote" id="resNote"></p>
+      <h3 style="margin-top:14px">연도별 적립 계획 vs 집행 비교</h3>
+      <div class="tblwrap" id="resYearTable"></div>
+    </div>
+
+    <div class="card" id="resItemFormCard">
+      <h2 id="resItemFormTitle">장충금 항목 추가 (기준 연도 <span id="riYearLabel"></span>)</h2>
+      <p class="sub">항목명과 계획 예산을 입력합니다. 예: 옥상 방수 보수 · 승강기 부품 교체 · 소방 설비 보수.</p>
+      <div class="row">
+        <div class="field wide"><label for="riName">항목명 *</label><input id="riName" type="text" placeholder="예: 옥상 방수 보수" autocomplete="off"></div>
+        <div class="field"><label for="riBudget">계획 예산 (원) *</label><input id="riBudget" type="number" min="0" step="10000" inputmode="numeric" placeholder="예: 28000000"></div>
+        <div class="field wide"><label for="riMemo">메모 (선택)</label><input id="riMemo" type="text" placeholder="예: 2027년 상반기 시공 목표" autocomplete="off"></div>
+      </div>
+      <div class="outbar">
+        <button type="button" class="primary big" id="riSave">항목 저장</button>
+        <button type="button" class="ghost" id="riNew">새 항목</button>
+        <button type="button" class="ghost" id="riCancel">입력 취소</button>
+      </div>
+    </div>
+
+    <div class="card" id="resSpendFormCard">
+      <h2 id="resSpendFormTitle">집행 내역 입력</h2>
+      <p class="sub">어느 항목의 예산을 얼마 집행했는지 기록합니다. 같은 항목에 여러 번 나눠 집행해도 합산되어 집행률에 반영됩니다.</p>
+      <div class="row">
+        <div class="field wide"><label for="rsItem">항목 *</label><select id="rsItem"></select></div>
+        <div class="field"><label for="rsDate">집행일 *</label><input id="rsDate" type="date"></div>
+        <div class="field"><label for="rsAmount">집행 금액 (원) *</label><input id="rsAmount" type="number" min="0" step="1000" inputmode="numeric" placeholder="예: 4000000"></div>
+        <div class="field"><label for="rsVendor">업체 (선택)</label><input id="rsVendor" type="text" placeholder="예: 한성방수" autocomplete="off"></div>
+        <div class="field wide"><label for="rsMemo">내용 (선택)</label><input id="rsMemo" type="text" placeholder="예: 옥상 B동 구역 방수 보수" autocomplete="off"></div>
+      </div>
+      <div class="preview" id="rsPreview" aria-live="polite">항목과 금액을 고르면 집행 후 남은 예산이 바로 표시됩니다.</div>
+      <div class="outbar">
+        <button type="button" class="primary big" id="rsSave">집행 저장</button>
+        <button type="button" class="ghost" id="rsNew">새 집행</button>
+        <button type="button" class="ghost" id="rsCancel">입력 취소</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 4. 비교견적·보고서 ================= -->
+  <section class="tabpane" id="pane-quote" role="tabpanel" aria-labelledby="tab-quote">
+    <div class="card">
+      <h2>외주 3사 비교견적 · 입주자대표회의 보고서</h2>
+      <p class="sub">업체 A/B/C의 <b>견적금액·공기(일)·보증기간(개월)</b>을 넣으면 <b>최저가 업체</b>와 <b>권장업체</b>가 자동으로 강조되고, <b>A4 기안·입주자대표회의 보고서</b>로 인쇄됩니다. 권장업체는 <b>가격 50% · 공기 25% · 보증기간 25%</b> 가중 점수 1위로 정해집니다.</p>
+      <div class="outbar" style="margin-top:0">
+        <button type="button" class="primary" id="quoteNew">+ 새 비교견적</button>
+      </div>
+      <div class="qlist" id="quoteList"></div>
+    </div>
+
+    <div class="card" id="quoteFormCard">
+      <h2 id="qFormTitle">비교견적 작성</h2>
+      <div class="row">
+        <div class="field wide"><label for="qTitle">공사·용역명 *</label><input id="qTitle" type="text" placeholder="예: 옥상 방수 보수공사" autocomplete="off"></div>
+        <div class="field"><label for="qDocNo">문서번호</label><input id="qDocNo" type="text" placeholder="예: 관리 제2026-15호" autocomplete="off"></div>
+        <div class="field"><label for="qDate">보고일 *</label><input id="qDate" type="date"></div>
+        <div class="field wide"><label for="qItem">장충금 항목 연계 (선택)</label><select id="qItem"></select></div>
+      </div>
+
+      <div class="vgrid">
+        <div class="vcard" id="vcard0">
+          <h4>업체 A <span class="badge low" id="vbadge0" style="display:none">최저가</span><span class="badge rec" id="vrec0" style="display:none">권장</span></h4>
+          <div class="field"><label for="v0Name">업체명</label><input id="v0Name" type="text" placeholder="예: 한성방수" autocomplete="off"></div>
+          <div class="row" style="margin-top:2px">
+            <div class="field"><label for="v0Amount">견적금액 (원)</label><input id="v0Amount" type="number" min="0" step="10000" inputmode="numeric" placeholder="예: 27400000"></div>
+            <div class="field"><label for="v0Days">공기 (일)</label><input id="v0Days" type="number" min="0" step="1" inputmode="numeric" placeholder="예: 12"></div>
+            <div class="field"><label for="v0Warranty">보증 (개월)</label><input id="v0Warranty" type="number" min="0" step="1" inputmode="numeric" placeholder="예: 60"></div>
+          </div>
+          <div class="field"><label for="v0Note">비고</label><input id="v0Note" type="text" placeholder="예: 우레탄 2회 시공·담수시험" autocomplete="off"></div>
+        </div>
+        <div class="vcard" id="vcard1">
+          <h4>업체 B <span class="badge low" id="vbadge1" style="display:none">최저가</span><span class="badge rec" id="vrec1" style="display:none">권장</span></h4>
+          <div class="field"><label for="v1Name">업체명</label><input id="v1Name" type="text" placeholder="예: 대성건설" autocomplete="off"></div>
+          <div class="row" style="margin-top:2px">
+            <div class="field"><label for="v1Amount">견적금액 (원)</label><input id="v1Amount" type="number" min="0" step="10000" inputmode="numeric" placeholder="예: 25800000"></div>
+            <div class="field"><label for="v1Days">공기 (일)</label><input id="v1Days" type="number" min="0" step="1" inputmode="numeric" placeholder="예: 15"></div>
+            <div class="field"><label for="v1Warranty">보증 (개월)</label><input id="v1Warranty" type="number" min="0" step="1" inputmode="numeric" placeholder="예: 36"></div>
+          </div>
+          <div class="field"><label for="v1Note">비고</label><input id="v1Note" type="text" placeholder="예: 전체 방수층 덧방" autocomplete="off"></div>
+        </div>
+        <div class="vcard" id="vcard2">
+          <h4>업체 C <span class="badge low" id="vbadge2" style="display:none">최저가</span><span class="badge rec" id="vrec2" style="display:none">권장</span></h4>
+          <div class="field"><label for="v2Name">업체명</label><input id="v2Name" type="text" placeholder="예: 신영방수" autocomplete="off"></div>
+          <div class="row" style="margin-top:2px">
+            <div class="field"><label for="v2Amount">견적금액 (원)</label><input id="v2Amount" type="number" min="0" step="10000" inputmode="numeric" placeholder="예: 26500000"></div>
+            <div class="field"><label for="v2Days">공기 (일)</label><input id="v2Days" type="number" min="0" step="1" inputmode="numeric" placeholder="예: 10"></div>
+            <div class="field"><label for="v2Warranty">보증 (개월)</label><input id="v2Warranty" type="number" min="0" step="1" inputmode="numeric" placeholder="예: 60"></div>
+          </div>
+          <div class="field"><label for="v2Note">비고</label><input id="v2Note" type="text" placeholder="예: 기존 방수층 부분 철거 후 재시공" autocomplete="off"></div>
+        </div>
+      </div>
+
+      <div class="tblwrap" id="qCompare" style="margin-top:10px"></div>
+      <p class="hint" id="qHint"></p>
+
+      <div class="row" style="margin-top:8px">
+        <div class="field wide"><label for="qPurpose">제안 사유 · 내용</label><textarea id="qPurpose" placeholder="예: 옥상 방수층 노후로 인한 누수 예방 및 보수"></textarea></div>
+        <div class="field wide"><label for="qOpinion">검토 의견 (선택)</label><textarea id="qOpinion" placeholder="예: 3개 업체 모두 견적 산출 근거를 제출하였으며, 신영방수는 공기 10일·보증 60개월로 조건이 우수합니다."></textarea></div>
+      </div>
+      <div class="row" style="margin-top:8px">
+        <div class="field wide"><label for="qRequest">요청 사항 · 의결 문구 (비우면 자동 문구)</label><textarea id="qRequest" placeholder="비우면 '위 비교견적 결과를 검토하시어 ○○업체와의 공사 계약 체결을 승인하여 주시기 바랍니다.'로 자동 작성됩니다."></textarea></div>
+      </div>
+      <div class="outbar">
+        <button type="button" class="primary big" id="qSave">비교견적 저장</button>
+        <button type="button" class="ghost big" id="qPrint">A4 입대의 보고서 인쇄 / PDF</button>
+        <button type="button" class="ghost" id="qCancel">입력 취소</button>
+      </div>
+      <p class="hint">보고서에는 단지 기본정보·3사 비교견적표(최저가·권장 표시)·연계 장충금 항목의 예산·잔액·권장 사유·서명란이 함께 실립니다. 인쇄 창에서 대상을 'PDF로 저장'으로 고르면 PDF가 됩니다.</p>
+    </div>
+  </section>
+
+<!--DEMO-ONLY-->
+  <!-- ================= 5. 데이터·백업 (체험판) ================= -->
+  <section class="tabpane" id="pane-data" role="tabpanel" aria-labelledby="tab-data">
+    <div class="card">
+      <h2>CSV 내보내기 · JSON 백업</h2>
+      <p class="sub">하자·보수 대장 CSV, 장충금 항목별 집행률·집행 내역 CSV, 비교견적표 CSV, JSON 백업·복원은 정식판 기능입니다.</p>
+      <div class="lockcard"><div class="lk-t"><b>🔒 CSV 내보내기 4종</b><span class="lk-d">하자·보수 대장, 장충금 항목별 집행률, 장충금 집행 내역, 비교견적표 — UTF-8 BOM + 수식 주입 방어.</span></div><button type="button" class="ghost sm" data-lock="csv">정식판에서 사용</button></div>
+      <div class="lockcard"><div class="lk-t"><b>🔒 JSON 백업 · 복원</b><span class="lk-d">단지 정보·점검·하자(사진 포함)·장충금·비교견적을 파일 하나로 백업하고 다른 기기에서 복원합니다.</span></div><button type="button" class="ghost sm" data-lock="backup">정식판에서 사용</button></div>
+    </div>
+  </section>
+<!--/DEMO-ONLY-->
+
+  <p class="disc" id="discBottom">이 도구는 참고용 문서·계산 보조 도구이며 법률·회계·세무 자문이 아닙니다. 입력한 단지·하자·사진·견적·장충금 자료는 <b>이 브라우저에만 저장되고 서버로 전송되지 않습니다</b>. 입주민 이름·연락처·동호수 등 개인정보는 꼭 필요한 경우가 아니면 입력하지 마세요. 브라우저 데이터를 지우면 저장 내용이 사라지므로 정기적으로 [데이터·백업]에서 JSON 백업을 받아 두세요.</p>
+
+  <div id="printHost" aria-hidden="true"><div class="sheet" id="sheet"></div></div>
+</div>
+
+<!--DEMO-ONLY-->
+<!--TB-WAITLIST-->
+<section id="notify" style="max-width:1120px;margin:18px auto 0;padding:0 12px 44px;font-family:inherit">
+  <div style="border:1px solid #d9e3ee;border-radius:14px;background:#f7fafd;padding:16px;font-family:inherit">
+    <h2 style="font-size:16px;margin:0 0 6px;color:#0f172a">정식판 구매 — 12,000원</h2>
+    <p style="font-size:13px;color:#475569;line-height:1.6;margin:0 0 12px">지금 바로 구매할 수 있습니다. <b>1회 결제 · 평생 사용</b> — 체험판의 모든 제한과 워터마크가 사라집니다.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <a href="https://ctee.kr/item/store/130489" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:10px;background:#0e5b48;color:#fff;font-size:14px;font-weight:800;text-decoration:none">크티에서 구매 — 12,000원 (즉시 다운로드) →</a>
+      <a href="https://code-market.kr/resources/단지관리킷-월간-점검-하자-보수-대장-장충금-집행-3사-비교견적-a4-입대의-보고서-웹앱-7xkn" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid #c2d0dd;background:#fff;color:#0f172a;font-size:13.5px;font-weight:700;text-decoration:none">코드마켓에서 보기</a>
+    </div>
+    <p style="font-size:12px;color:#64748b;line-height:1.5;margin:10px 0 0">크티: 결제 즉시 다운로드 · 코드마켓: 결제 확인 후 평일 24시간 이내 판매자 전달 · 문의·환불은 판매처 규정 기준입니다.</p>
+  </div>
+</section>
+<!--/TB-WAITLIST-->
+<!--/DEMO-ONLY-->
+
+<datalist id="tradeList">
+  <option value="전기"></option><option value="조명"></option><option value="설비"></option><option value="도장·방수"></option>
+  <option value="소방"></option><option value="승강기"></option><option value="급수"></option><option value="기계"></option>
+  <option value="통신"></option><option value="기타"></option>
+</datalist>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+var DEMO=true;
+var DM=window['__AA_DEMO'+'_MSG__']||{};
+/* ================= 공통 상수 · 유틸 ================= */
+var DEMO_MAX_DEFECTS=5, DEMO_MAX_ITEMS=3;
+var LS_COMPLEX='aptadmin_v1_complex', LS_INSP='aptadmin_v1_inspections', LS_DEFECT='aptadmin_v1_defects',
+    LS_PLANS='aptadmin_v1_reserve_plans', LS_ITEMS='aptadmin_v1_reserve_items', LS_SPENDS='aptadmin_v1_reserve_spends',
+    LS_QUOTES='aptadmin_v1_quotes', LS_SET='aptadmin_v1_settings';
+var INSP_CATS=['소방','전기','승강기','급수','기계'];
+var INSP_CAT_DESC={'소방':'소화기·소화전·유도등·비상조명','전기':'수배전반·분전반·누전경보','승강기':'운행·정기검사·비상통화','급수':'저수조·가압펌프·급수관','기계':'배수펌프·환기·보일러'};
+var INSP_LABEL={none:'미점검',ok:'정상',warn:'주의',bad:'조치필요'};
+var INSP_BADGE={none:'mute',ok:'ok',warn:'warn',bad:'bad'};
+var DEFECT_KINDS=['세대','공용부'];
+var STATUS_LABEL={open:'접수',progress:'진행',done:'완료'};
+var STATUS_BADGE={open:'bad',progress:'warn',done:'ok'};
+var VENDOR_KEYS=['A','B','C'];
+var DEFAULT_SETTINGS={office:'○○아파트 관리사무소', manager:'', contact:''};
+var EMPTY_COMPLEX={name:'', households:0, buildings:0, built:'', addr:'', memo:''};
+
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function num(v){var s=String(v==null?'':v).replace(/[^0-9.\-]/g,'');var n=parseFloat(s);return isFinite(n)?n:0}
+function comma(n){return (n==null?'':Math.round(n)).toString().replace(/\B(?=(\d{3})+(?!\d))/g,',')}
+function won(n){return comma(Math.round(num(n)))+'원'}
+function round1(n){return Math.round(n*10)/10}
+function pad2(n){return (n<10?'0':'')+n}
+function newId(p){return p+Date.now().toString(36)+Math.floor(Math.random()*46656).toString(36)}
+function cut(s,n){s=String(s||''); return s.length>n?s.slice(0,n)+'…':s}
+var toastTimer=null;
+function toast(msg){var t=$('toast'); if(!t) return; t.textContent=msg; t.className='on'; clearTimeout(toastTimer); toastTimer=setTimeout(function(){t.className=''},2800)}
+
+/* ---------------- 날짜 ---------------- */
+function parseDate(s){
+  var m=/^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(String(s==null?'':s).trim());
+  if(!m) return null;
+  var d=new Date(Date.UTC(+m[1],+m[2]-1,+m[3]));
+  if(isNaN(d.getTime())) return null;
+  if(d.getUTCMonth()!==+m[2]-1||d.getUTCDate()!==+m[3]) return null;
+  return d;
+}
+function iso(d){return d.getUTCFullYear()+'-'+pad2(d.getUTCMonth()+1)+'-'+pad2(d.getUTCDate())}
+function todayDate(){
+  if(S.todayOverride){var o=parseDate(S.todayOverride); if(o) return o}
+  var d=new Date();
+  return new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));
+}
+function todayIso(){return iso(todayDate())}
+function currentYm(){return todayIso().slice(0,7)}
+function currentYear(){return todayIso().slice(0,4)}
+function weekdayKo(s){var d=parseDate(s); if(!d) return ''; return ['일','월','화','수','목','금','토'][d.getUTCDay()]}
+function longDate(s){var d=parseDate(s); if(!d) return String(s||''); return d.getUTCFullYear()+'년 '+(d.getUTCMonth()+1)+'월 '+d.getUTCDate()+'일'}
+function monthLabel(ym){var m=/^(\d{4})-(\d{2})$/.exec(String(ym||'')); if(!m) return '전체 기간'; return m[1]+'년 '+parseInt(m[2],10)+'월'}
+function todayTag(){return todayIso().replace(/-/g,'')}
+function normYear(y){var s=String(y==null?'':y).trim(); return /^\d{4}$/.test(s)?s:''}
+
+/* ---------------- 상태·저장 ---------------- */
+var S={complex:Object.assign({},EMPTY_COMPLEX), inspections:[], defects:[], reservePlans:[], reserveItems:[], reserveSpends:[], quotes:[],
+  settings:Object.assign({},DEFAULT_SETTINGS),
+  inspMonth:'', resYear:'',
+  defectEditId:null, itemEditId:null, spendEditId:null, quoteEditId:null,
+  dfPhoto:'',
+  lastDeleted:null, undoTimer:null, lastPrint:null, todayOverride:null,
+  _memoT:null, _resetArm:null, _resetT:null};
+function loadLS(k,def){try{var v=localStorage.getItem(k);return v?JSON.parse(v):def}catch(e){return def}}
+function saveLS(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
+function saveAll(){
+  var ok=true;
+  ok=saveLS(LS_COMPLEX,S.complex)&&ok; ok=saveLS(LS_INSP,S.inspections)&&ok; ok=saveLS(LS_DEFECT,S.defects)&&ok;
+  ok=saveLS(LS_PLANS,S.reservePlans)&&ok; ok=saveLS(LS_ITEMS,S.reserveItems)&&ok; ok=saveLS(LS_SPENDS,S.reserveSpends)&&ok;
+  ok=saveLS(LS_QUOTES,S.quotes)&&ok;
+  return ok;
+}
+function dedupeBy(arr,keyFn){var seen={},out=[]; (arr||[]).forEach(function(x){var k=keyFn(x); if(seen[k]) return; seen[k]=1; out.push(x)}); return out}
+
+/* ---------------- 단지 기본정보 ---------------- */
+function normComplex(c){
+  c=c||{};
+  var built=String(c.built==null?'':c.built).trim(); if(!/^\d{4}$/.test(built)) built='';
+  return {name:String(c.name||'').trim(), households:Math.max(0,Math.round(num(c.households))), buildings:Math.max(0,Math.round(num(c.buildings))),
+    built:built, addr:String(c.addr||'').trim(), memo:String(c.memo||'').trim()};
+}
+function saveComplex(data){
+  var raw=data||{}; var bs=String(raw.built==null?'':raw.built).trim();
+  if(bs){
+    if(!/^\d{4}$/.test(bs)) return {ok:false,msg:'준공연도는 4자리 연도로 입력해 주세요 (예: 2008)'};
+    if(+bs<1900||+bs>2100) return {ok:false,msg:'준공연도는 1900~2100 사이로 입력해 주세요'};
+  }
+  var c=normComplex(raw);
+  if(!c.name) return {ok:false,msg:'단지명을 입력해 주세요'};
+  S.complex=c; saveLS(LS_COMPLEX,S.complex);
+  return {ok:true,complex:c};
+}
+function complexStats(){
+  var c=S.complex||{}; var cy=+currentYear();
+  return {name:c.name||'', households:c.households||0, buildings:c.buildings||0, built:c.built||'', ageYears:(c.built?cy-(+c.built):null)};
+}
+
+/* ---------------- 월간 시설점검 ---------------- */
+function normInsp(r){
+  r=r||{};
+  var st=(r.status==='ok'||r.status==='warn'||r.status==='bad')?r.status:'none';
+  return {id:r.id||newId('in'), month:/^\d{4}-\d{2}$/.test(r.month||'')?r.month:'', cat:String(r.cat||''), status:st, memo:String(r.memo||'').trim()};
+}
+function inspRec(month,cat){
+  var f=null; S.inspections.forEach(function(r){if(r.month===month && r.cat===cat) f=r}); return f;
+}
+function setInspection(month, cat, status, memo){
+  if(!/^\d{4}-\d{2}$/.test(month||'') || INSP_CATS.indexOf(cat)<0) return null;
+  var st=(status==='ok'||status==='warn'||status==='bad')?status:'none';
+  var idx=-1; S.inspections.forEach(function(r,i){if(r.month===month && r.cat===cat) idx=i});
+  var rec={id:(idx>=0?S.inspections[idx].id:newId('in')), month:month, cat:cat, status:st, memo:String(memo==null?'':memo).trim()};
+  if(idx>=0) S.inspections[idx]=rec; else S.inspections.push(rec);
+  saveLS(LS_INSP,S.inspections);
+  return rec;
+}
+function inspectionRows(month){
+  return INSP_CATS.map(function(cat){var r=inspRec(month,cat); return {cat:cat, status:r?r.status:'none', memo:r?r.memo:''}});
+}
+function inspectionSummary(month){
+  var rows=inspectionRows(month);
+  var o={month:month, total:INSP_CATS.length, checked:0, ok:0, warn:0, bad:0, none:0, badCats:[], warnCats:[]};
+  rows.forEach(function(r){
+    if(r.status==='none'){o.none++; return;}
+    o.checked++; o[r.status]=(o[r.status]||0)+1;
+    if(r.status==='bad') o.badCats.push(r.cat);
+    if(r.status==='warn') o.warnCats.push(r.cat);
+  });
+  return o;
+}
+
+/* ---------------- 하자·보수 대장 ---------------- */
+function normDefect(d){
+  d=d||{};
+  var kind=(DEFECT_KINDS.indexOf(d.kind)>=0)?d.kind:'공용부';
+  var status=(['open','progress','done'].indexOf(d.status)>=0)?d.status:'open';
+  var date=parseDate(d.date)?String(d.date):'';
+  var done=parseDate(d.done)?String(d.done):'';
+  if(status==='done' && !done) done=todayIso();
+  if(status!=='done') done='';
+  return {id:d.id||newId('df'), date:date, kind:kind, loc:String(d.loc||'').trim(), trade:String(d.trade||'').trim(),
+    content:String(d.content||'').trim(), vendor:String(d.vendor||'').trim(), status:status,
+    cost:Math.max(0,Math.round(num(d.cost))), done:done, memo:String(d.memo||'').trim(),
+    photo:(typeof d.photo==='string' && d.photo.indexOf('data:image/')===0)?d.photo:''};
+}
+function defectById(id){var f=null; S.defects.forEach(function(x){if(x.id===id) f=x}); return f}
+function addDefect(data){
+  var d=normDefect(data);
+  if(!d.date) return {ok:false,msg:'접수일을 입력해 주세요'};
+  if(!d.loc) return {ok:false,msg:'동호수 또는 공용부 위치를 입력해 주세요'};
+  if(!d.content) return {ok:false,msg:'하자·보수 내용을 입력해 주세요'};
+  if(S.defects.some(function(x){return x.date===d.date && x.loc===d.loc && x.content===d.content})) return {ok:false,msg:'같은 날짜·위치·내용의 접수가 이미 있습니다'};
+  if(DEMO && S.defects.length>=DEMO_MAX_DEFECTS) return {ok:false,msg:DM.defects||'하자 접수 등록 한도에 도달했습니다'};
+  S.defects.push(d); saveLS(LS_DEFECT,S.defects);
+  return {ok:true,defect:d};
+}
+function updateDefect(id,data){
+  var idx=-1; S.defects.forEach(function(x,i){if(x.id===id) idx=i});
+  if(idx<0) return {ok:false,msg:'하자·보수 접수를 찾을 수 없습니다'};
+  var d=normDefect(Object.assign({},S.defects[idx],data,{id:id}));
+  if(!d.date) return {ok:false,msg:'접수일을 입력해 주세요'};
+  if(!d.loc) return {ok:false,msg:'동호수 또는 공용부 위치를 입력해 주세요'};
+  if(!d.content) return {ok:false,msg:'하자·보수 내용을 입력해 주세요'};
+  if(S.defects.some(function(x){return x.id!==id && x.date===d.date && x.loc===d.loc && x.content===d.content})) return {ok:false,msg:'같은 날짜·위치·내용의 접수가 이미 있습니다'};
+  S.defects[idx]=d; saveLS(LS_DEFECT,S.defects);
+  return {ok:true,defect:d};
+}
+function deleteDefect(id){
+  var idx=-1; S.defects.forEach(function(x,i){if(x.id===id) idx=i});
+  if(idx<0) return null;
+  var rec=S.defects[idx]; S.defects.splice(idx,1); saveLS(LS_DEFECT,S.defects);
+  if(S.defectEditId===id){ S.defectEditId=null; }
+  pushUndo({type:'defect', item:rec, index:idx});
+  return rec;
+}
+function defectRows(){
+  return S.defects.slice().sort(function(a,b){ if(a.date!==b.date) return a.date<b.date?1:-1; return a.id<b.id?1:(a.id>b.id?-1:0) });
+}
+function defectSummary(){
+  var o={count:0, open:0, progress:0, done:0, totalCost:0, doneCost:0, pendingCost:0, doneRate:0, month:0, monthCost:0, photos:0};
+  var ym=currentYm();
+  S.defects.forEach(function(d){
+    o.count++; o[d.status]=(o[d.status]||0)+1;
+    o.totalCost+=d.cost;
+    if(d.status==='done') o.doneCost+=d.cost; else o.pendingCost+=d.cost;
+    if((d.date||'').slice(0,7)===ym){o.month++; o.monthCost+=d.cost;}
+    if(d.photo) o.photos++;
+  });
+  o.doneRate=o.count?Math.round(o.done/o.count*100):0;
+  return o;
+}
+
+/* ---------------- 장기수선충당금 ---------------- */
+function normPlan(p){
+  p=p||{};
+  return {id:p.id||newId('rp'), year:normYear(p.year), deposit:Math.max(0,Math.round(num(p.deposit))), carryover:Math.max(0,Math.round(num(p.carryover))), memo:String(p.memo||'').trim()};
+}
+function getReservePlan(year){
+  year=normYear(year); var f=null;
+  S.reservePlans.forEach(function(p){if(p.year===year) f=p});
+  return f;
+}
+function setReservePlan(year,data){
+  year=normYear(year);
+  if(!year) return {ok:false,msg:'연도를 먼저 선택해 주세요'};
+  data=data||{};
+  var idx=-1; S.reservePlans.forEach(function(p,i){if(p.year===year) idx=i});
+  var rec=normPlan(Object.assign({}, data, {year:year, id:(idx>=0?S.reservePlans[idx].id:undefined)}));
+  if(idx>=0) S.reservePlans[idx]=rec; else S.reservePlans.push(rec);
+  saveLS(LS_PLANS,S.reservePlans);
+  return {ok:true,plan:rec};
+}
+function normItem(it){
+  it=it||{};
+  return {id:it.id||newId('ri'), year:normYear(it.year), name:String(it.name||'').trim(), budget:Math.max(0,Math.round(num(it.budget))), memo:String(it.memo||'').trim()};
+}
+function reserveItemById(id){var f=null; S.reserveItems.forEach(function(x){if(x.id===id) f=x}); return f}
+function addReserveItem(data){
+  var it=normItem(data);
+  if(!it.year) return {ok:false,msg:'연도를 먼저 선택해 주세요'};
+  if(!it.name) return {ok:false,msg:'항목명을 입력해 주세요'};
+  if(S.reserveItems.some(function(x){return x.year===it.year && x.name===it.name})) return {ok:false,msg:'같은 연도에 같은 항목이 이미 있습니다'};
+  if(DEMO && S.reserveItems.length>=DEMO_MAX_ITEMS) return {ok:false,msg:DM.items||'장충금 항목 등록 한도에 도달했습니다'};
+  S.reserveItems.push(it); saveLS(LS_ITEMS,S.reserveItems);
+  return {ok:true,item:it};
+}
+function updateReserveItem(id,data){
+  var idx=-1; S.reserveItems.forEach(function(x,i){if(x.id===id) idx=i});
+  if(idx<0) return {ok:false,msg:'장충금 항목을 찾을 수 없습니다'};
+  var it=normItem(Object.assign({},S.reserveItems[idx],data,{id:id}));
+  if(!it.name) return {ok:false,msg:'항목명을 입력해 주세요'};
+  if(S.reserveItems.some(function(x){return x.id!==id && x.year===it.year && x.name===it.name})) return {ok:false,msg:'같은 연도에 같은 항목이 이미 있습니다'};
+  S.reserveItems[idx]=it; saveLS(LS_ITEMS,S.reserveItems);
+  return {ok:true,item:it};
+}
+function deleteReserveItem(id){
+  var idx=-1; S.reserveItems.forEach(function(x,i){if(x.id===id) idx=i});
+  if(idx<0) return null;
+  var it=S.reserveItems[idx];
+  var spends=S.reserveSpends.filter(function(sp){return sp.itemId===id});
+  S.reserveItems.splice(idx,1);
+  S.reserveSpends=S.reserveSpends.filter(function(sp){return sp.itemId!==id});
+  saveLS(LS_ITEMS,S.reserveItems); saveLS(LS_SPENDS,S.reserveSpends);
+  if(S.itemEditId===id) S.itemEditId=null;
+  pushUndo({type:'item', item:it, index:idx, spends:spends});
+  return it;
+}
+function normSpend(sp){
+  sp=sp||{};
+  return {id:sp.id||newId('rs'), itemId:String(sp.itemId||''), date:parseDate(sp.date)?String(sp.date):'', amount:Math.max(0,Math.round(num(sp.amount))),
+    vendor:String(sp.vendor||'').trim(), memo:String(sp.memo||'').trim()};
+}
+function reserveSpendById(id){var f=null; S.reserveSpends.forEach(function(x){if(x.id===id) f=x}); return f}
+function addReserveSpend(data){
+  var sp=normSpend(data);
+  if(!reserveItemById(sp.itemId)) return {ok:false,msg:'집행할 항목을 먼저 선택하세요'};
+  if(!sp.date) return {ok:false,msg:'집행일을 입력해 주세요'};
+  if(!(sp.amount>0)) return {ok:false,msg:'집행 금액을 입력해 주세요'};
+  S.reserveSpends.push(sp); saveLS(LS_SPENDS,S.reserveSpends);
+  return {ok:true,spend:sp};
+}
+function updateReserveSpend(id,data){
+  var idx=-1; S.reserveSpends.forEach(function(x,i){if(x.id===id) idx=i});
+  if(idx<0) return {ok:false,msg:'집행 내역을 찾을 수 없습니다'};
+  var sp=normSpend(Object.assign({},S.reserveSpends[idx],data,{id:id}));
+  if(!reserveItemById(sp.itemId)) return {ok:false,msg:'집행할 항목을 선택하세요'};
+  if(!sp.date) return {ok:false,msg:'집행일을 입력해 주세요'};
+  if(!(sp.amount>0)) return {ok:false,msg:'집행 금액을 입력해 주세요'};
+  S.reserveSpends[idx]=sp; saveLS(LS_SPENDS,S.reserveSpends);
+  return {ok:true,spend:sp};
+}
+function deleteReserveSpend(id){
+  var idx=-1; S.reserveSpends.forEach(function(x,i){if(x.id===id) idx=i});
+  if(idx<0) return null;
+  var rec=S.reserveSpends[idx]; S.reserveSpends.splice(idx,1); saveLS(LS_SPENDS,S.reserveSpends);
+  if(S.spendEditId===id) S.spendEditId=null;
+  pushUndo({type:'spend', item:rec, index:idx});
+  return rec;
+}
+function reserveItemRows(year){
+  year=normYear(year);
+  return S.reserveItems.filter(function(it){return it.year===year}).map(function(it){
+    var spent=0; S.reserveSpends.forEach(function(sp){if(sp.itemId===it.id) spent+=sp.amount});
+    var rate=it.budget>0?Math.round(spent/it.budget*1000)/10:0;
+    return Object.assign({}, it, {spent:spent, remaining:it.budget-spent, rate:rate, over:(spent>it.budget)});
+  });
+}
+function reserveSpendRows(year){
+  year=normYear(year);
+  var items={}; S.reserveItems.forEach(function(it){items[it.id]=it});
+  return S.reserveSpends.filter(function(sp){var it=items[sp.itemId]; return it && it.year===year})
+    .map(function(sp){return Object.assign({}, sp, {itemName:items[sp.itemId].name})})
+    .sort(function(a,b){ if(a.date!==b.date) return a.date<b.date?1:-1; return a.id<b.id?1:(a.id>b.id?-1:0) });
+}
+function reserveSummary(year){
+  year=normYear(year);
+  var plan=getReservePlan(year)||{deposit:0, carryover:0, memo:''};
+  var items=reserveItemRows(year);
+  var o={year:year, deposit:plan.deposit, carryover:plan.carryover, totalFund:plan.deposit+plan.carryover,
+    itemCount:items.length, budgetTotal:0, spentTotal:0, remaining:0, fundBalance:0, rate:0, overCount:0, items:items};
+  items.forEach(function(it){ o.budgetTotal+=it.budget; o.spentTotal+=it.spent; o.remaining+=it.remaining; if(it.over) o.overCount++; });
+  o.fundBalance=o.totalFund-o.spentTotal;
+  o.rate=o.budgetTotal>0?Math.round(o.spentTotal/o.budgetTotal*1000)/10:0;
+  return o;
+}
+function reserveYears(){
+  var map={};
+  S.reservePlans.forEach(function(p){if(p.year) map[p.year]=1});
+  S.reserveItems.forEach(function(it){if(it.year) map[it.year]=1});
+  var ys=Object.keys(map).sort();
+  if(!ys.length) ys=[currentYear()];
+  return ys;
+}
+function reserveYearRows(){
+  return reserveYears().map(function(y){
+    var s=reserveSummary(y);
+    return {year:y, deposit:s.deposit, carryover:s.carryover, totalFund:s.totalFund, budgetTotal:s.budgetTotal,
+      spentTotal:s.spentTotal, remaining:s.remaining, fundBalance:s.fundBalance, rate:s.rate, itemCount:s.itemCount};
+  });
+}
+
+/* ---------------- 외주 3사 비교견적 ---------------- */
+function normVendor(v){
+  v=v||{};
+  return {name:String(v.name||'').trim(), amount:Math.max(0,Math.round(num(v.amount))), days:Math.max(0,Math.round(num(v.days))),
+    warranty:Math.max(0,Math.round(num(v.warranty))), note:String(v.note||'').trim()};
+}
+function normQuote(q){
+  q=q||{};
+  var vs=Array.isArray(q.vendors)?q.vendors:[];
+  var vendors=[0,1,2].map(function(i){return normVendor(vs[i]||{})});
+  return {id:q.id||newId('qt'), title:String(q.title||'').trim(), docNo:String(q.docNo||'').trim(),
+    date:parseDate(q.date)?String(q.date):'', itemId:String(q.itemId||''), purpose:String(q.purpose||'').trim(),
+    opinion:String(q.opinion||'').trim(), request:String(q.request||'').trim(), vendors:vendors};
+}
+function quoteById(id){var f=null; S.quotes.forEach(function(x){if(x.id===id) f=x}); return f}
+function validateQuote(q){
+  if(!q.title) return '공사·용역명을 입력해 주세요';
+  if(!q.date) return '보고일을 입력해 주세요';
+  var any=false;
+  for(var i=0;i<3;i++){
+    var v=q.vendors[i];
+    if(!v.name && !(v.amount>0)) continue;
+    if(!v.name) return '업체 '+VENDOR_KEYS[i]+'의 업체명을 입력해 주세요';
+    if(!(v.amount>0)) return '업체 '+VENDOR_KEYS[i]+'('+v.name+')의 견적금액을 입력해 주세요';
+    any=true;
+  }
+  if(!any) return '업체 1곳 이상의 업체명과 견적금액을 입력해 주세요';
+  return '';
+}
+function addQuote(data){
+  var q=normQuote(data);
+  var v=validateQuote(q); if(v) return {ok:false,msg:v};
+  if(S.quotes.some(function(x){return x.title===q.title})) return {ok:false,msg:'같은 공사·용역명의 비교견적이 이미 있습니다'};
+  S.quotes.push(q); saveLS(LS_QUOTES,S.quotes);
+  return {ok:true,quote:q};
+}
+function updateQuote(id,data){
+  var idx=-1; S.quotes.forEach(function(x,i){if(x.id===id) idx=i});
+  if(idx<0) return {ok:false,msg:'비교견적을 찾을 수 없습니다'};
+  var q=normQuote(Object.assign({},S.quotes[idx],data,{id:id}));
+  var v=validateQuote(q); if(v) return {ok:false,msg:v};
+  if(S.quotes.some(function(x){return x.id!==id && x.title===q.title})) return {ok:false,msg:'같은 공사·용역명의 비교견적이 이미 있습니다'};
+  S.quotes[idx]=q; saveLS(LS_QUOTES,S.quotes);
+  return {ok:true,quote:q};
+}
+function deleteQuote(id){
+  var idx=-1; S.quotes.forEach(function(x,i){if(x.id===id) idx=i});
+  if(idx<0) return null;
+  var rec=S.quotes[idx]; S.quotes.splice(idx,1); saveLS(LS_QUOTES,S.quotes);
+  if(S.quoteEditId===id){ S.quoteEditId=S.quotes.length?S.quotes[0].id:null; }
+  pushUndo({type:'quote', item:rec, index:idx});
+  return rec;
+}
+/* 가격 50% + 공기 25% + 보증기간 25% 가중 점수 — 최저가·권장업체 자동 */
+function compareVendors(vendors){
+  var vs=[0,1,2].map(function(i){
+    var v=normVendor((vendors||[])[i]||{});
+    return {index:i, key:VENDOR_KEYS[i], name:v.name, amount:v.amount, days:v.days, warranty:v.warranty, note:v.note,
+      score:0, isLowest:false, isRecommended:false, valid:v.amount>0};
+  });
+  var valid=vs.filter(function(v){return v.amount>0});
+  var out={vendors:vs, count:valid.length, minAmount:0, minDays:0, maxWarranty:0, lowestIndex:-1, recommendedIndex:-1, recommended:null, lowest:null, diff:0};
+  if(!valid.length) return out;
+  out.minAmount=Math.min.apply(null, valid.map(function(v){return v.amount}));
+  var dv=valid.filter(function(v){return v.days>0}).map(function(v){return v.days});
+  out.minDays=dv.length?Math.min.apply(null,dv):0;
+  var wv=valid.filter(function(v){return v.warranty>0}).map(function(v){return v.warranty});
+  out.maxWarranty=wv.length?Math.max.apply(null,wv):0;
+  valid.forEach(function(v){
+    var price=(out.minAmount/v.amount)*50;
+    var period=(out.minDays>0 && v.days>0)?(out.minDays/v.days)*25:0;
+    var war=(out.maxWarranty>0 && v.warranty>0)?(v.warranty/out.maxWarranty)*25:0;
+    v.score=Math.round((price+period+war)*10)/10;
+    v.isLowest=(v.amount===out.minAmount);
+  });
+  var best=valid[0];
+  valid.forEach(function(v){
+    if(v.score>best.score){best=v; return;}
+    if(v.score===best.score){
+      if(v.amount<best.amount){best=v; return;}
+      if(v.amount===best.amount){
+        var vd=v.days>0?v.days:Infinity, bd=best.days>0?best.days:Infinity;
+        if(vd<bd) best=v;
+      }
+    }
+  });
+  best.isRecommended=true;
+  out.recommendedIndex=best.index;
+  out.lowestIndex=vs.filter(function(v){return v.isLowest})[0].index;
+  out.recommended=best; out.lowest=vs[out.lowestIndex];
+  out.diff=best.amount-out.minAmount;
+  return out;
+}
+function quoteSummary(q){
+  if(!q) return compareVendors([]);
+  return compareVendors(q.vendors);
+}
+function recommendText(q, cmp){
+  cmp=cmp||compareVendors(q&&q.vendors);
+  if(!cmp || cmp.recommendedIndex<0) return '비교할 견적 금액이 입력되지 않았습니다.';
+  var r=cmp.recommended;
+  var s='3개 업체 비교견적 결과, 가격(50%)·공기(25%)·보증기간(25%) 가중 점수 1위인 '+(r.name||('업체 '+r.key))+'('+r.score+'점, 견적금액 '+won(r.amount)+')를 권장업체로 선정하였습니다.';
+  if(cmp.diff>0) s+=' 최저가 업체('+(cmp.lowest.name||('업체 '+cmp.lowest.key))+' '+won(cmp.lowest.amount)+') 대비 '+won(cmp.diff)+' 높습니다.';
+  else if(r.isLowest) s+=' 최저가 업체에 해당합니다.';
+  return s;
+}
+function defaultRequestText(q, cmp){
+  cmp=cmp||compareVendors(q&&q.vendors);
+  var nm=(cmp && cmp.recommended)?(cmp.recommended.name||('업체 '+cmp.recommended.key)):'';
+  return '위 비교견적 결과를 검토하시어 '+(nm?nm+'와의':'권장업체와의')+' 공사 계약 체결을 승인하여 주시기 바랍니다.';
+}
+
+
+/* ---------------- CSV · 백업 ---------------- */
+function sanitizeCell(v){
+  var s=String(v==null?'':v);
+  if(/^[\s]*[=+\-@]/.test(s)||/^[\t\r]/.test(s)) return "'"+s;
+  return s;
+}
+function toCsv(rows){
+  return '\ufeff'+rows.map(function(r){
+    return r.map(function(c){
+      var s=String(c==null?'':c);
+      if(/[",\r\n]/.test(s)) return '"'+s.replace(/"/g,'""')+'"';
+      return s;
+    }).join(',');
+  }).join('\r\n')+'\r\n';
+}
+function csvDefectText(){
+  var sum=defectSummary(); var rows=defectRows();
+  var out=[['접수일','구분','위치','공종','내용','담당업체','상태','비용','완료일','메모']];
+  rows.forEach(function(d){
+    out.push([d.date, sanitizeCell(d.kind), sanitizeCell(d.loc), sanitizeCell(d.trade), sanitizeCell(d.content), sanitizeCell(d.vendor),
+      STATUS_LABEL[d.status], d.cost, d.done||'', sanitizeCell(d.memo)]);
+  });
+  out.push(['합계','','','','','','',sum.totalCost,'','']);
+  out.push([]);
+  out.push(['[요약]','전체',sum.count+'건','접수',sum.open+'건','진행',sum.progress+'건','완료',sum.done+'건','완료율',sum.doneRate+'%']);
+  out.push(['[요약]','비용 합계',sum.totalCost,'완료 비용',sum.doneCost,'미완료 비용',sum.pendingCost,'사진 첨부',sum.photos+'건']);
+  return toCsv(out);
+}
+function csvReserveText(year){
+  year=normYear(year)||currentYear(); var sum=reserveSummary(year); var cx=S.complex||{};
+  var out=[['연도','단지명','항목','계획 예산','집행액','집행률(%)','남은 예산','메모']];
+  sum.items.forEach(function(it){
+    out.push([year, sanitizeCell(cx.name||''), sanitizeCell(it.name), it.budget, it.spent, it.rate, it.remaining, sanitizeCell(it.memo)]);
+  });
+  out.push(['합계','','',sum.budgetTotal,sum.spentTotal,sum.rate,sum.remaining,'']);
+  out.push([]);
+  out.push(['[요약]','연간 적립 계획',sum.deposit,'전년도 이월금',sum.carryover,'가용 재원',sum.totalFund]);
+  out.push(['[요약]','집행 합계',sum.spentTotal,'예산 잔액',sum.remaining,'재원 잔액',sum.fundBalance,'집행률(%)',sum.rate,'초과 항목',sum.overCount]);
+  return toCsv(out);
+}
+function csvSpendText(year){
+  year=normYear(year)||currentYear(); var sum=reserveSummary(year); var rows=reserveSpendRows(year);
+  var out=[['집행일','연도','항목','금액','업체','내용']];
+  rows.forEach(function(sp){
+    out.push([sp.date, year, sanitizeCell(sp.itemName), sp.amount, sanitizeCell(sp.vendor), sanitizeCell(sp.memo)]);
+  });
+  out.push(['합계','','',sum.spentTotal,'','']);
+  out.push([]);
+  out.push(['[요약]', year+'년', '집행 '+rows.length+'건', '집행 합계', sum.spentTotal, '예산 집행률', sum.rate+'%']);
+  return toCsv(out);
+}
+function csvQuoteText(qid){
+  var q=quoteById(qid); if(!q) return null;
+  var cmp=compareVendors(q.vendors);
+  var out=[['구분','업체명','견적금액','공기(일)','보증기간(개월)','가중점수','최저가','권장','비고']];
+  cmp.vendors.forEach(function(v){
+    out.push(['업체 '+v.key, sanitizeCell(v.name), v.amount, v.days, v.warranty, v.amount>0?v.score:'',
+      (v.amount>0 && v.isLowest)?'Y':'N', v.isRecommended?'Y':'N', sanitizeCell(v.note)]);
+  });
+  out.push([]);
+  out.push(['[요약]','공사·용역명', sanitizeCell(q.title), '문서번호', sanitizeCell(q.docNo), '보고일', q.date]);
+  out.push(['[요약]','최저가 업체', sanitizeCell(cmp.lowest?(cmp.lowest.name||('업체 '+cmp.lowest.key)):''), '최저가', cmp.minAmount,
+    '권장업체', sanitizeCell(cmp.recommended?(cmp.recommended.name||('업체 '+cmp.recommended.key)):''), '권장 견적가', cmp.recommended?cmp.recommended.amount:'', '최저가 대비', cmp.diff]);
+  return toCsv(out);
+}
+function download(name, text, mime){
+  var blob=new Blob([text],{type:mime||'text/csv;charset=utf-8'});
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement('a'); a.href=url; a.download=name;
+  document.body.appendChild(a); a.click();
+  setTimeout(function(){ document.body.removeChild(a); URL.revokeObjectURL(url); }, 1200);
+}
+function backupObj(){
+  return {app:'AptAdminKit', version:1, exportedAt:new Date().toISOString(),
+    complex:S.complex, inspections:S.inspections, defects:S.defects,
+    reservePlans:S.reservePlans, reserveItems:S.reserveItems, reserveSpends:S.reserveSpends, quotes:S.quotes,
+    settings:{office:S.settings.office, manager:S.settings.manager, contact:S.settings.contact}};
+}
+function restoreBackup(text){
+  try{
+    var o=JSON.parse(text);
+    if(!o || typeof o!=='object' || !Array.isArray(o.defects)) return {ok:false,msg:'백업 파일 형식이 아닙니다'};
+    S.complex=normComplex(o.complex||{});
+    S.inspections=(Array.isArray(o.inspections)?o.inspections:[]).map(normInsp).filter(function(r){return r.month && INSP_CATS.indexOf(r.cat)>=0});
+    S.defects=(Array.isArray(o.defects)?o.defects:[]).map(normDefect);
+    S.reservePlans=(Array.isArray(o.reservePlans)?o.reservePlans:[]).map(normPlan).filter(function(p){return p.year});
+    S.reserveItems=(Array.isArray(o.reserveItems)?o.reserveItems:[]).map(normItem).filter(function(it){return it.year});
+    S.reserveSpends=(Array.isArray(o.reserveSpends)?o.reserveSpends:[]).map(normSpend);
+    S.quotes=(Array.isArray(o.quotes)?o.quotes:[]).map(normQuote);
+    S.reservePlans=dedupeBy(S.reservePlans,function(p){return p.year});
+    S.reserveItems=dedupeBy(S.reserveItems,function(it){return it.year+'|'+it.name});
+    S.defects=dedupeBy(S.defects,function(d){return d.id});
+    S.reserveSpends=dedupeBy(S.reserveSpends,function(sp){return sp.id});
+    S.quotes=dedupeBy(S.quotes,function(q){return q.id});
+    if(DEMO){ S.defects=S.defects.slice(0,DEMO_MAX_DEFECTS); S.reserveItems=S.reserveItems.slice(0,DEMO_MAX_ITEMS); }
+    var ids={}; S.reserveItems.forEach(function(it){ids[it.id]=1});
+    S.reserveSpends=S.reserveSpends.filter(function(sp){return ids[sp.itemId]});
+    var st=o.settings||{};
+    S.settings={office:String(st.office||DEFAULT_SETTINGS.office), manager:String(st.manager||''), contact:String(st.contact||'')};
+    S.defectEditId=null; S.itemEditId=null; S.spendEditId=null;
+    S.quoteEditId=S.quotes.length?S.quotes[0].id:null;
+    S.resYear=normYear(S.resYear)||currentYear();
+    S.inspMonth=S.inspMonth||currentYm();
+    S.dfPhoto=''; S.lastDeleted=null;
+    var ok=saveAll() && saveLS(LS_SET,S.settings);
+    fillSettings(); fillComplexForm(); resetDefectForm(); resetItemForm(); resetSpendForm();
+    if(S.quoteEditId) fillQuoteForm(quoteById(S.quoteEditId)); else resetQuoteForm();
+    renderAll();
+    if(!ok) return {ok:false,msg:'저장 공간이 부족해 일부만 저장했습니다'};
+    return {ok:true, complex:S.complex.name||'', inspections:S.inspections.length, defects:S.defects.length,
+      reservePlans:S.reservePlans.length, reserveItems:S.reserveItems.length, reserveSpends:S.reserveSpends.length, quotes:S.quotes.length};
+  }catch(e){ return {ok:false,msg:'백업 파일을 읽지 못했습니다'} }
+}
+function resetAll(){
+  S.complex=Object.assign({},EMPTY_COMPLEX); S.inspections=[]; S.defects=[]; S.reservePlans=[]; S.reserveItems=[]; S.reserveSpends=[]; S.quotes=[];
+  S.settings=Object.assign({},DEFAULT_SETTINGS);
+  S.inspMonth=currentYm(); S.resYear=currentYear();
+  S.defectEditId=null; S.itemEditId=null; S.spendEditId=null; S.quoteEditId=null; S.dfPhoto=''; S.lastDeleted=null;
+  saveAll(); saveLS(LS_SET,S.settings);
+  fillSettings(); fillComplexForm(); resetDefectForm(); resetItemForm(); resetSpendForm(); resetQuoteForm();
+  renderAll();
+}
+
+/* ---------------- 인쇄 문서 ---------------- */
+function wmHtml(){ return DEMO ? '<div class="wm">'+esc(DM.wm||'')+'</div>' : ''; }
+function officeLine(){
+  var st=S.settings||{}; var a=[st.office||''];
+  if(st.manager) a.push(st.manager);
+  if(st.contact) a.push(st.contact);
+  return a.filter(Boolean).join(' · ');
+}
+function complexLine(){
+  var c=S.complex||{}; var a=[c.name||''];
+  if(c.households) a.push(comma(c.households)+'세대');
+  if(c.buildings) a.push(c.buildings+'개동');
+  if(c.built) a.push(c.built+'년 준공');
+  return a.filter(Boolean).join(' · ');
+}
+function sheetHead(title, subs){
+  return '<div class="sheet-head"><h1>'+esc(title)+'</h1><div class="sheet-sub">'+(subs||[]).map(esc).join('<br>')+'</div></div>';
+}
+function signRow(a,b){
+  return '<div class="signrow"><div class="signcol"><div class="signlabel">'+esc(a[0])+'</div><div class="signname">'+esc(a[1]||'')+'</div><span class="signline"></span></div>'+
+    '<div class="signcol"><div class="signlabel">'+esc(b[0])+'</div><div class="signname">'+esc(b[1]||'')+'</div><span class="signline"></span></div></div>';
+}
+function inspSheetHtml(){
+  var month=S.inspMonth||currentYm(); var c=S.complex||{}; var sum=inspectionSummary(month); var rows=inspectionRows(month);
+  var H=[]; H.push(wmHtml());
+  H.push(sheetHead('월 간 시 설 점 검 표', [c.name||'', monthLabel(month)]));
+  H.push('<table class="sheet-tbl"><colgroup><col style="width:15%"><col style="width:35%"><col style="width:15%"><col style="width:35%"></colgroup><tbody>');
+  H.push('<tr><th>단지명</th><td>'+esc(c.name||'')+'</td><th>세대수 · 동수</th><td>'+esc((c.households?comma(c.households)+'세대':'')+(c.buildings?' · '+c.buildings+'개동':''))+'</td></tr>');
+  H.push('<tr><th>준공연도</th><td>'+esc(c.built?c.built+'년':'')+'</td><th>점검 월</th><td>'+esc(monthLabel(month))+'</td></tr>');
+  H.push('<tr><th>관리사무소</th><td colspan="3">'+esc(officeLine())+'</td></tr>');
+  H.push('</tbody></table>');
+  H.push('<h2 class="sheet-h">항목별 점검 결과</h2>');
+  H.push('<table class="sheet-tbl"><colgroup><col style="width:14%"><col style="width:13%"><col style="width:57%"><col style="width:16%"></colgroup><thead><tr><th>점검 항목</th><th class="c">상태</th><th>메모 · 조치 내용</th><th class="c">확인(서명)</th></tr></thead><tbody>');
+  rows.forEach(function(r){
+    H.push('<tr><td><b>'+esc(r.cat)+'</b></td><td class="c">'+esc(INSP_LABEL[r.status])+'</td><td>'+esc(r.memo)+'</td><td></td></tr>');
+  });
+  H.push('</tbody></table>');
+  H.push('<h2 class="sheet-h">점검 요약</h2>');
+  H.push('<div class="kv">점검 완료 <b>'+sum.checked+' / '+sum.total+'</b> · 정상 '+sum.ok+' · 주의 '+sum.warn+' · 조치필요 '+sum.bad+(sum.badCats.length?' ('+esc(sum.badCats.join(', '))+')':'')+'</div>');
+  H.push('<div class="kv">조치필요 항목은 하자·보수 대장에 접수하여 처리 상태와 비용을 관리하세요.</div>');
+  H.push(signRow(['점검자', S.settings.manager||''], ['입주자대표회의 확인', '']));
+  H.push('<p class="sheet-note">이 점검표는 관리사무소 내부 기록용이며, 법정 정기검사·전문업체 점검 결과를 대신하지 않습니다.</p>');
+  return H.join('');
+}
+function defectSheetHtml(){
+  var c=S.complex||{}; var sum=defectSummary(); var rows=defectRows();
+  var H=[]; H.push(wmHtml());
+  H.push(sheetHead('하 자 · 보 수 접 수 처 리 대 장', [c.name||'', '기준일 '+longDate(todayIso())]));
+  H.push('<table class="sheet-tbl"><colgroup><col style="width:15%"><col style="width:35%"><col style="width:15%"><col style="width:35%"></colgroup><tbody>');
+  H.push('<tr><th>단지명</th><td>'+esc(c.name||'')+'</td><th>세대수 · 동수</th><td>'+esc((c.households?comma(c.households)+'세대':'')+(c.buildings?' · '+c.buildings+'개동':''))+'</td></tr>');
+  H.push('<tr><th>준공연도</th><td>'+esc(c.built?c.built+'년':'')+'</td><th>관리사무소</th><td>'+esc(officeLine())+'</td></tr>');
+  H.push('</tbody></table>');
+  H.push('<h2 class="sheet-h">접수 · 처리 내역 ('+rows.length+'건)</h2>');
+  H.push('<table class="sheet-tbl"><colgroup><col style="width:4%"><col style="width:9%"><col style="width:6%"><col style="width:13%"><col style="width:7%"><col style="width:22%"><col style="width:9%"><col style="width:7%"><col style="width:11%"><col style="width:12%"></colgroup><thead><tr><th class="c">No</th><th>접수일</th><th>구분</th><th>위치</th><th>공종</th><th>내용</th><th>담당업체</th><th class="c">상태</th><th class="num">비용</th><th>완료일</th></tr></thead><tbody>');
+  if(!rows.length) H.push('<tr><td colspan="10" class="c">등록된 하자·보수 접수가 없습니다.</td></tr>');
+  rows.forEach(function(d,i){
+    H.push('<tr><td class="c">'+(i+1)+'</td><td>'+esc(d.date)+'</td><td>'+esc(d.kind)+'</td><td>'+esc(d.loc)+'</td><td>'+esc(d.trade)+'</td><td>'+esc(d.content)+'</td><td>'+esc(d.vendor)+'</td><td class="c">'+esc(STATUS_LABEL[d.status])+'</td><td class="num">'+(d.cost?comma(d.cost):'')+'</td><td>'+esc(d.done||'')+'</td></tr>');
+  });
+  H.push('<tr class="sum"><td colspan="8">합계 ('+sum.count+'건 — 접수 '+sum.open+' · 진행 '+sum.progress+' · 완료 '+sum.done+')</td><td class="num">'+comma(sum.totalCost)+'</td><td></td></tr>');
+  H.push('</tbody></table>');
+  H.push('<h2 class="sheet-h">요약</h2>');
+  H.push('<div class="kv">완료율 <b>'+sum.doneRate+'%</b> ('+sum.done+'/'+sum.count+') · 비용 합계 <b>'+won(sum.totalCost)+'</b> (완료 '+won(sum.doneCost)+' · 미완료 '+won(sum.pendingCost)+')</div>');
+  H.push('<div class="kv">이번 달('+esc(monthLabel(currentYm()))+') 접수 '+sum.month+'건 · '+won(sum.monthCost)+' · 사진 첨부 '+sum.photos+'건</div>');
+  H.push(signRow(['작성자(관리소장)', S.settings.manager||''], ['확인자(입주자대표회의)', '']));
+  H.push('<p class="sheet-note">본 대장은 관리사무소 내부 기록용이며, 첨부 사진은 브라우저에만 저장됩니다.</p>');
+  return H.join('');
+}
+function reserveSheetHtml(){
+  var year=normYear(S.resYear)||currentYear(); var c=S.complex||{}; var sum=reserveSummary(year); var spends=reserveSpendRows(year); var items=sum.items;
+  var H=[]; H.push(wmHtml());
+  H.push(sheetHead('장 기 수 선 충 당 금 집 행 · 잔 액 현 황', [c.name||'', year+'년']));
+  H.push('<table class="sheet-tbl"><colgroup><col style="width:16%"><col style="width:34%"><col style="width:16%"><col style="width:34%"></colgroup><tbody>');
+  H.push('<tr><th>단지명</th><td>'+esc(c.name||'')+'</td><th>세대수 · 동수</th><td>'+esc((c.households?comma(c.households)+'세대':'')+(c.buildings?' · '+c.buildings+'개동':''))+'</td></tr>');
+  H.push('<tr><th>준공연도</th><td>'+esc(c.built?c.built+'년':'')+'</td><th>관리사무소</th><td>'+esc(officeLine())+'</td></tr>');
+  H.push('<tr><th>연간 적립 계획</th><td class="num">'+comma(sum.deposit)+'</td><th>전년도 이월금</th><td class="num">'+comma(sum.carryover)+'</td></tr>');
+  H.push('<tr><th>가용 재원</th><td class="num"><b>'+comma(sum.totalFund)+'</b></td><th>계획 예산 합계</th><td class="num">'+comma(sum.budgetTotal)+'</td></tr>');
+  H.push('<tr><th>집행 합계</th><td class="num"><b>'+comma(sum.spentTotal)+'</b></td><th>예산 집행률</th><td class="num">'+sum.rate+'%</td></tr>');
+  H.push('<tr><th>예산 잔액</th><td class="num">'+comma(sum.remaining)+'</td><th>재원 잔액</th><td class="num"><b>'+comma(sum.fundBalance)+'</b></td></tr>');
+  H.push('</tbody></table>');
+  H.push('<h2 class="sheet-h">항목별 집행 현황</h2>');
+  H.push('<table class="sheet-tbl"><colgroup><col style="width:34%"><col style="width:16%"><col style="width:16%"><col style="width:12%"><col style="width:22%"></colgroup><thead><tr><th>항목</th><th class="num">계획 예산</th><th class="num">집행액</th><th class="num">집행률</th><th class="num">남은 예산</th></tr></thead><tbody>');
+  if(!items.length) H.push('<tr><td colspan="5" class="c">등록된 장충금 항목이 없습니다.</td></tr>');
+  items.forEach(function(it){
+    H.push('<tr><td>'+esc(it.name)+(it.over?' <span class="tag rec">초과</span>':'')+'</td><td class="num">'+comma(it.budget)+'</td><td class="num">'+comma(it.spent)+'</td><td class="num">'+it.rate+'%</td><td class="num">'+comma(it.remaining)+'</td></tr>');
+  });
+  H.push('<tr class="sum"><td>합계 ('+items.length+'개 항목)</td><td class="num">'+comma(sum.budgetTotal)+'</td><td class="num">'+comma(sum.spentTotal)+'</td><td class="num">'+sum.rate+'%</td><td class="num">'+comma(sum.remaining)+'</td></tr>');
+  H.push('</tbody></table>');
+  H.push('<h2 class="sheet-h">집행 내역</h2>');
+  H.push('<table class="sheet-tbl"><colgroup><col style="width:13%"><col style="width:29%"><col style="width:17%"><col style="width:16%"><col style="width:25%"></colgroup><thead><tr><th>집행일</th><th>항목</th><th class="num">금액</th><th>업체</th><th>내용</th></tr></thead><tbody>');
+  if(!spends.length) H.push('<tr><td colspan="5" class="c">집행 내역이 없습니다.</td></tr>');
+  spends.forEach(function(sp){
+    H.push('<tr><td>'+esc(sp.date)+'</td><td>'+esc(sp.itemName)+'</td><td class="num">'+comma(sp.amount)+'</td><td>'+esc(sp.vendor)+'</td><td>'+esc(sp.memo)+'</td></tr>');
+  });
+  if(spends.length) H.push('<tr class="sum"><td colspan="2">집행 합계 ('+spends.length+'건)</td><td class="num">'+comma(sum.spentTotal)+'</td><td colspan="2"></td></tr>');
+  H.push('</tbody></table>');
+  H.push('<h2 class="sheet-h">확인</h2>');
+  H.push('<div class="kv">적립 계획 '+won(sum.deposit)+' + 이월금 '+won(sum.carryover)+' = 가용 재원 <b>'+won(sum.totalFund)+'</b> · 집행 합계 '+won(sum.spentTotal)+' → 재원 잔액 <b>'+won(sum.fundBalance)+'</b> · 예산 집행률 <b>'+sum.rate+'%</b>'+(sum.overCount?' · 초과 항목 '+sum.overCount+'건':'')+'</div>');
+  H.push(signRow(['작성자(관리소장)', S.settings.manager||''], ['확인(입주자대표회의 회장)', '']));
+  H.push('<p class="sheet-note">이 현황은 입력한 계획·집행 내역을 기준으로 한 참고 자료이며, 실제 장기수선충당금 회계·의결은 관리규약과 관계 법령에 따라 처리하세요.</p>');
+  return H.join('');
+}
+function reportSheetHtml(qid){
+  var q=quoteById(qid); if(!q) return null;
+  var c=S.complex||{}; var cmp=compareVendors(q.vendors);
+  var H=[]; H.push(wmHtml());
+  H.push(sheetHead('입 주 자 대 표 회 의  보 고 서', [q.docNo||'', '보고일 '+longDate(q.date||todayIso())]));
+  H.push('<table class="sheet-tbl"><colgroup><col style="width:15%"><col style="width:35%"><col style="width:15%"><col style="width:35%"></colgroup><tbody>');
+  H.push('<tr><th>단지명</th><td>'+esc(c.name||'')+'</td><th>세대수 · 동수</th><td>'+esc((c.households?comma(c.households)+'세대':'')+(c.buildings?' · '+c.buildings+'개동':''))+'</td></tr>');
+  H.push('<tr><th>준공연도</th><td>'+esc(c.built?c.built+'년':'')+'</td><th>문서번호</th><td>'+esc(q.docNo||'')+'</td></tr>');
+  H.push('<tr><th>보고일</th><td>'+esc(q.date||'')+'</td><th>보고자</th><td>'+esc([S.settings.office||'', S.settings.manager||''].filter(Boolean).join(' '))+'</td></tr>');
+  H.push('</tbody></table>');
+  H.push('<h2 class="sheet-h">1. 안건명</h2><div class="sbox">'+esc(q.title||'')+'</div>');
+  H.push('<h2 class="sheet-h">2. 제안 사유 및 내용</h2><div class="sbox">'+esc(q.purpose||'(작성된 내용 없음)')+'</div>');
+  H.push('<h2 class="sheet-h">3. 3사 비교견적 현황</h2>');
+  H.push('<table class="sheet-tbl"><colgroup><col style="width:8%"><col style="width:26%"><col style="width:16%"><col style="width:9%"><col style="width:10%"><col style="width:9%"><col style="width:22%"></colgroup><thead><tr><th class="c">구분</th><th>업체명</th><th class="num">견적금액</th><th class="num">공기</th><th class="num">보증기간</th><th class="num">가중점수</th><th>비고</th></tr></thead><tbody>');
+  cmp.vendors.forEach(function(v){
+    var cls=v.isRecommended?'rec':(v.isLowest?'low':'');
+    var tags=(v.isRecommended?'<span class="tag rec">권장</span>':'')+(v.isLowest?'<span class="tag low">최저가</span>':'');
+    var amt=v.amount>0?comma(v.amount)+'원':'—';
+    var days=v.days>0?v.days+'일':'—';
+    var war=v.warranty>0?v.warranty+'개월':'—';
+    H.push('<tr'+(cls?' class="'+cls+'"':'')+'><td class="c">업체 '+v.key+'</td><td>'+(esc(v.name)||'—')+tags+'</td><td class="num">'+amt+'</td><td class="num">'+days+'</td><td class="num">'+war+'</td><td class="num">'+(v.amount>0?v.score+'점':'—')+'</td><td>'+esc(v.note)+'</td></tr>');
+  });
+  H.push('</tbody></table>');
+  if(cmp.recommendedIndex>=0){
+    var r=cmp.recommended, l=cmp.lowest;
+    H.push('<div class="kv">최저가: <b>'+esc(l.name||('업체 '+l.key))+' '+won(l.amount)+'</b> · 권장업체: <b>'+esc(r.name||('업체 '+r.key))+' '+won(r.amount)+'</b>'+(cmp.diff>0?' (최저가 대비 +'+won(cmp.diff)+')':'')+'</div>');
+    H.push('<div class="kv">가중 점수 = 가격 50%(최저가/견적가) + 공기 25%(최단공기/공기) + 보증기간 25%(보증/최장보증) · 100점 만점</div>');
+  }
+  H.push('<h2 class="sheet-h">4. 소요 예산 및 장충금 현황</h2>');
+  var item=q.itemId?reserveItemById(q.itemId):null;
+  if(item && cmp.recommendedIndex>=0){
+    var ir=reserveItemRows(item.year).filter(function(x){return x.id===item.id})[0]||Object.assign({}, item, {spent:0, remaining:item.budget, rate:0});
+    var after=ir.remaining-cmp.recommended.amount;
+    H.push('<table class="sheet-tbl"><colgroup><col style="width:16%"><col style="width:17%"><col style="width:16%"><col style="width:17%"><col style="width:17%"><col style="width:17%"></colgroup><tbody>');
+    H.push('<tr><th>연계 항목</th><td colspan="5">'+esc(item.year+'년 · '+item.name)+'</td></tr>');
+    H.push('<tr><th>계획 예산</th><td class="num">'+comma(ir.budget)+'</td><th>기집행액</th><td class="num">'+comma(ir.spent)+'</td><th>잔여 예산</th><td class="num">'+comma(ir.remaining)+'</td></tr>');
+    H.push('<tr><th>이번 견적액</th><td class="num">'+comma(cmp.recommended.amount)+'</td><th>집행 후 잔여</th><td class="num"><b>'+comma(after)+'</b></td><th>기존 집행률</th><td class="num">'+ir.rate+'%</td></tr>');
+    H.push('</tbody></table>');
+    if(after<0) H.push('<div class="kv"><b>주의: 이번 견적액이 잔여 예산을 '+won(-after)+' 초과합니다 — 추가 예산 편성 또는 입대의 별도 의결이 필요합니다.</b></div>');
+  } else {
+    H.push('<div class="sbox">장기수선충당금 항목 연계 없음'+(item?' — 견적금액을 입력하면 잔여 예산이 계산됩니다.':' — 일반 관리비·별도 예산 집행 건입니다.')+'</div>');
+  }
+  H.push('<h2 class="sheet-h">5. 검토 의견</h2><div class="sbox">'+esc(recommendText(q,cmp))+(q.opinion?'\n\n'+esc(q.opinion):'')+'</div>');
+  H.push('<h2 class="sheet-h">6. 요청 사항 (의결 요청)</h2><div class="sbox">'+esc(q.request||defaultRequestText(q,cmp))+'</div>');
+  H.push('<div class="kv" style="margin-top:6px">붙임 : 비교견적서 사본 '+(cmp.count?cmp.count+'부':'')+'. 끝.</div>');
+  H.push(signRow(['작성자(관리소장)', S.settings.manager||''], ['의장(입주자대표회의)', '']));
+  H.push('<p class="sheet-note">본 보고서는 관리사무소에서 작성한 안건 기안으로, 계약 체결 여부는 입주자대표회의의 심의·의결로 정해집니다.</p>');
+  return H.join('');
+}
+function sheetHtml(kind, id){
+  if(kind==='insp') return inspSheetHtml();
+  if(kind==='defect') return defectSheetHtml();
+  if(kind==='reserve') return reserveSheetHtml();
+  if(kind==='report'){
+    var q=quoteById(id||S.quoteEditId); if(!q) return null;
+    return reportSheetHtml(q.id);
+  }
+  return null;
+}
+function renderPrint(kind, id){
+  var html=sheetHtml(kind, id);
+  if(html==null) return false;
+  var sh=$('sheet'); if(sh) sh.innerHTML=html;
+  S.lastPrint={kind:kind, id:id||S.quoteEditId||'', html:html};
+  return true;
+}
+function printDoc(kind, id){
+  if(!renderPrint(kind, id)) return false;
+  try{ window.print(); }catch(e){}
+  return true;
+}
+
+/* ---------------- 예시 데이터 ---------------- */
+function samplePhoto(kind){
+  var c={leak:['#dfe9f5','#9db8d6','#34557a'], pump:['#e3e8ee','#9aa7b6','#3b4a5c']}[kind]||['#e5e7eb','#9ca3af','#374151'];
+  var svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">'+
+    '<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+c[0]+'"/><stop offset="1" stop-color="'+c[1]+'"/></linearGradient></defs>'+
+    '<rect width="800" height="600" fill="url(#g)"/>';
+  if(kind==='leak'){
+    svg+='<rect x="60" y="70" width="680" height="460" rx="8" fill="#ffffff" opacity=".38"/>'+
+      '<circle cx="330" cy="270" r="95" fill="'+c[2]+'" opacity=".22"/><circle cx="330" cy="270" r="58" fill="'+c[2]+'" opacity=".28"/>'+
+      '<rect x="520" y="150" width="150" height="22" rx="11" fill="'+c[2]+'" opacity=".42"/>'+
+      '<rect x="520" y="200" width="110" height="22" rx="11" fill="'+c[2]+'" opacity=".3"/>'+
+      '<path d="M330 365 q14 34 0 58 q-14 -24 0 -58z" fill="'+c[2]+'" opacity=".5"/>';
+  } else {
+    svg+='<rect x="120" y="150" width="560" height="330" rx="14" fill="'+c[2]+'" opacity=".3"/>'+
+      '<circle cx="260" cy="310" r="86" fill="'+c[0]+'" opacity=".65"/><circle cx="260" cy="310" r="38" fill="'+c[2]+'" opacity=".4"/>'+
+      '<rect x="420" y="210" width="200" height="220" rx="12" fill="'+c[0]+'" opacity=".65"/>'+
+      '<rect x="450" y="240" width="140" height="26" rx="8" fill="'+c[2]+'" opacity=".42"/>'+
+      '<rect x="450" y="290" width="140" height="26" rx="8" fill="'+c[2]+'" opacity=".3"/>';
+  }
+  svg+='</svg>';
+  return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+}
+function sampleData(){
+  var imgLeak=samplePhoto('leak'), imgPump=samplePhoto('pump');
+  var complex={name:'한빛아파트', households:480, buildings:5, built:'2008', addr:'서울시 ○○구 ○○로 00', memo:'지하 2층~지상 15층 · 5개동'};
+  var settings={office:'한빛아파트 관리사무소', manager:'박정호 소장', contact:'02-0000-0000'};
+  var inspections=[
+    {id:'in1', month:'2026-12', cat:'소방', status:'ok', memo:'소화기·유도등·비상조명 이상 없음'},
+    {id:'in2', month:'2026-12', cat:'전기', status:'warn', memo:'지하 분전반 누전경보 1건 — 12/22 점검 예정'},
+    {id:'in3', month:'2026-12', cat:'승강기', status:'ok', memo:'5대 정기검사 완료 · 비상통화 정상'},
+    {id:'in4', month:'2026-12', cat:'급수', status:'ok', memo:'저수조 청소 완료 · 가압펌프 정상'},
+    {id:'in5', month:'2026-12', cat:'기계', status:'bad', memo:'지하주차장 배수펌프 2호 이상 — 교체 견적 필요'}
+  ];
+  var defects=[
+    {id:'d1', date:'2026-12-02', kind:'세대', loc:'102동 503호', trade:'설비', content:'욕실 천장 누수 — 윗집 배관 이음부 누수 의심', vendor:'대성설비', status:'done', cost:180000, done:'2026-12-04', memo:'배관 이음부 재시공', photo:imgLeak},
+    {id:'d2', date:'2026-12-05', kind:'공용부', loc:'지하주차장 B구역', trade:'조명', content:'LED 등기구 2개 점등 불량', vendor:'한빛전기', status:'done', cost:120000, done:'2026-12-08', memo:'등기구 2개 교체', photo:''},
+    {id:'d3', date:'2026-12-08', kind:'공용부', loc:'3동 계단실', trade:'도장·방수', content:'벽면 곰팡이 및 도장 박리', vendor:'', status:'open', cost:0, done:'', memo:'옥상 누수 확인 후 조치', photo:''},
+    {id:'d4', date:'2026-12-10', kind:'세대', loc:'204동 1201호', trade:'설비', content:'주방 싱크대 배수구 역류', vendor:'대성설비', status:'progress', cost:150000, done:'', memo:'배관 약품 청소 후 경과 확인', photo:''},
+    {id:'d5', date:'2026-12-12', kind:'공용부', loc:'지하 1층 기계실', trade:'기계', content:'배수펌프 2호 모터 이상음 — 교체 필요', vendor:'', status:'open', cost:0, done:'', memo:'외주 3사 견적 예정', photo:imgPump},
+    {id:'d6', date:'2026-12-14', kind:'세대', loc:'101동 302호', trade:'전기', content:'현관 인터폰 화면 무신호', vendor:'한빛전기', status:'done', cost:90000, done:'2026-12-15', memo:'인터폰 단자 재결선', photo:''},
+    {id:'d7', date:'2026-12-15', kind:'공용부', loc:'옥상', trade:'도장·방수', content:'옥상 방수층 일부 들뜸 — 우천 시 누수 우려', vendor:'한성방수', status:'progress', cost:750000, done:'', memo:'부분 보수 진행 중', photo:''},
+    {id:'d8', date:'2026-12-16', kind:'세대', loc:'105동 801호', trade:'소방', content:'세대 내 연기감지기 점검 요청', vendor:'한빛소방', status:'progress', cost:60000, done:'', memo:'점검 일정 조율 중', photo:''}
+  ];
+  var reservePlans=[
+    {year:'2026', deposit:46080000, carryover:62500000, memo:'480세대 × 월 8,000원 × 12개월'},
+    {year:'2025', deposit:43200000, carryover:48000000, memo:'480세대 × 월 7,500원 × 12개월'}
+  ];
+  var reserveItems=[
+    {id:'i1', year:'2026', name:'옥상 방수 보수', budget:45000000, memo:'A동·B동 구역 방수 보수'},
+    {id:'i2', year:'2026', name:'승강기 부품 교체', budget:15000000, memo:'도어롤러·와이어로프·비상통화'},
+    {id:'i3', year:'2026', name:'소방 설비 보수', budget:9000000, memo:'유도등·비상조명 교체'},
+    {id:'i4', year:'2026', name:'공용부 LED 조명 교체', budget:12000000, memo:'지하주차장 평판등'},
+    {id:'i5', year:'2026', name:'지하주차장 배수펌프 교체', budget:8000000, memo:'2호 펌프 모터 교체'},
+    {id:'i6', year:'2025', name:'승강기 예비품 구매', budget:6000000, memo:'인버터·도어 센서'}
+  ];
+  var reserveSpends=[
+    {id:'s1', itemId:'i1', date:'2026-04-10', amount:8500000, vendor:'한성방수', memo:'옥상 A동 구역 방수 보수'},
+    {id:'s2', itemId:'i1', date:'2026-10-22', amount:4000000, vendor:'한성방수', memo:'옥상 B동 구역 방수 보수'},
+    {id:'s3', itemId:'i2', date:'2026-03-14', amount:5400000, vendor:'동양엘리베이터', memo:'도어롤러·와이어로프 교체'},
+    {id:'s4', itemId:'i2', date:'2026-08-19', amount:3000000, vendor:'동양엘리베이터', memo:'비상통화장치 교체'},
+    {id:'s5', itemId:'i3', date:'2026-05-06', amount:3200000, vendor:'한빛소방', memo:'유도등·비상조명 일괄 교체'},
+    {id:'s6', itemId:'i4', date:'2026-06-30', amount:4800000, vendor:'한빛전기', memo:'지하주차장 LED 평판등 60개'},
+    {id:'s7', itemId:'i6', date:'2025-09-12', amount:2600000, vendor:'동양엘리베이터', memo:'인버터 예비품 구매'}
+  ];
+  var quotes=[
+    {id:'q1', title:'옥상 방수 보수공사', docNo:'관리 제2026-15호', date:'2026-12-18', itemId:'i1',
+      purpose:'옥상 방수층 노후로 인한 누수 예방 및 보수',
+      opinion:'3개 업체 모두 견적 산출 근거를 제출하였으며, 신영방수는 공기 10일·보증 60개월로 조건이 가장 우수합니다.',
+      request:'',
+      vendors:[
+        {name:'한성방수', amount:27400000, days:12, warranty:60, note:'기존 방수층 부분 철거 후 재시공'},
+        {name:'대성건설', amount:25800000, days:15, warranty:36, note:'전체 방수층 덧방'},
+        {name:'신영방수', amount:26500000, days:10, warranty:60, note:'우레탄 2회 시공·담수시험 포함'}
+      ]},
+    {id:'q2', title:'지하주차장 배수펌프 교체', docNo:'관리 제2026-16호', date:'2026-12-19', itemId:'i5',
+      purpose:'배수펌프 2호 모터 이상음으로 교체 필요',
+      opinion:'정우설비가 공기 4일·보증 24개월로 조건이 우수하며, 최저가 대비 차액이 300,000원입니다.',
+      request:'',
+      vendors:[
+        {name:'대성설비', amount:7800000, days:5, warranty:24, note:'펌프·제어반 일괄 교체'},
+        {name:'한빛기계', amount:6900000, days:7, warranty:12, note:'모터 단품 교체'},
+        {name:'정우설비', amount:7200000, days:4, warranty:24, note:'펌프·모터·배관 플랜지 포함'}
+      ]}
+  ];
+  if(DEMO){
+    defects=defects.slice(0,5);
+    reserveItems=reserveItems.filter(function(it){return it.year==='2026'}).slice(0,3);
+    var ids={}; reserveItems.forEach(function(it){ids[it.id]=1});
+    reserveSpends=reserveSpends.filter(function(sp){return ids[sp.itemId]});
+    quotes=quotes.slice(0,1);
+  }
+  return {complex:complex, settings:settings, inspections:inspections, defects:defects, reservePlans:reservePlans, reserveItems:reserveItems, reserveSpends:reserveSpends, quotes:quotes};
+}
+function loadSample(){
+  var d=sampleData();
+  S.complex=normComplex(d.complex);
+  S.settings={office:d.settings.office, manager:d.settings.manager, contact:d.settings.contact};
+  S.inspections=d.inspections.map(normInsp);
+  S.defects=d.defects.map(normDefect);
+  S.reservePlans=d.reservePlans.map(normPlan);
+  S.reserveItems=d.reserveItems.map(normItem);
+  S.reserveSpends=d.reserveSpends.map(normSpend);
+  S.quotes=d.quotes.map(normQuote);
+  S.inspMonth='2026-12'; S.resYear='2026';
+  S.defectEditId=null; S.itemEditId=null; S.spendEditId=null; S.dfPhoto='';
+  S.quoteEditId=S.quotes.length?S.quotes[0].id:null;
+  S.lastDeleted=null;
+  saveAll(); saveLS(LS_SET,S.settings);
+  fillSettings(); fillComplexForm(); resetDefectForm(); resetItemForm(); resetSpendForm();
+  if(S.quoteEditId) fillQuoteForm(quoteById(S.quoteEditId)); else resetQuoteForm();
+  renderAll();
+  toast(DEMO?(DM.sample||'예시 데이터를 채웠습니다'):'예시 데이터를 채웠습니다 — 단지 1곳·점검 5항목·하자 8건·장충금 항목 5건·비교견적 2건을 확인해 보세요');
+  return {complex:S.complex.name, inspections:S.inspections.length, defects:S.defects.length, reservePlans:S.reservePlans.length,
+    reserveItems:S.reserveItems.length, reserveSpends:S.reserveSpends.length, quotes:S.quotes.length};
+}
+
+/* ---------------- 렌더: 관리사무소 · 단지 ---------------- */
+function fillSettings(){
+  var st=S.settings||{};
+  if($('setOffice')) $('setOffice').value=st.office||'';
+  if($('setManager')) $('setManager').value=st.manager||'';
+  if($('setContact')) $('setContact').value=st.contact||'';
+}
+function fillComplexForm(){
+  var c=S.complex||{};
+  if($('cxName')) $('cxName').value=c.name||'';
+  if($('cxHouseholds')) $('cxHouseholds').value=c.households?c.households:'';
+  if($('cxBuildings')) $('cxBuildings').value=c.buildings?c.buildings:'';
+  if($('cxBuilt')) $('cxBuilt').value=c.built||'';
+  if($('cxAddr')) $('cxAddr').value=c.addr||'';
+  if($('cxMemo')) $('cxMemo').value=c.memo||'';
+}
+function saveComplexFromForm(){
+  var r=saveComplex({
+    name:$('cxName')?$('cxName').value:'', households:$('cxHouseholds')?$('cxHouseholds').value:'',
+    buildings:$('cxBuildings')?$('cxBuildings').value:'', built:$('cxBuilt')?$('cxBuilt').value:'',
+    addr:$('cxAddr')?$('cxAddr').value:'', memo:$('cxMemo')?$('cxMemo').value:''
+  });
+  if(!r.ok){ toast(r.msg); return r; }
+  fillComplexForm(); renderComplex(); renderData();
+  toast('단지 정보를 저장했습니다 — '+complexLine());
+  return r;
+}
+function renderComplex(){
+  var c=S.complex||{}; var st=complexStats();
+  if($('cxKpis')){
+    $('cxKpis').innerHTML=
+      '<div class="kpi"><span>세대수</span><b>'+(c.households?comma(c.households)+'세대':'—')+'</b><i>'+(c.name?'등록된 단지':'단지명을 등록하세요')+'</i></div>'+
+      '<div class="kpi"><span>동수</span><b>'+(c.buildings?c.buildings+'개동':'—')+'</b><i>아파트·빌딩·상가</i></div>'+
+      '<div class="kpi"><span>준공연도</span><b>'+(c.built?c.built+'년':'—')+'</b><i>'+(c.built?'준공':'4자리 연도')+'</i></div>'+
+      '<div class="kpi ok"><span>경과연수</span><b>'+(st.ageYears==null?'—':st.ageYears+'년')+'</b><i>'+(c.built?c.built+'년 준공 기준':'준공연도 입력 시 자동')+'</i></div>';
+  }
+  if($('cxInfo')){
+    $('cxInfo').innerHTML=c.name?('<b>'+esc(c.name)+'</b> · '+esc(complexLine())+(c.addr?' · '+esc(c.addr):'')):'아직 단지 정보가 없습니다 — 아래에서 단지명·세대수·동수·준공연도를 입력해 저장하세요.';
+  }
+}
+
+/* ---------------- 렌더: 월간 시설점검 ---------------- */
+function setInspMonth(v){
+  if(!/^\d{4}-\d{2}$/.test(v||'')) return false;
+  S.inspMonth=v; renderInspections(); return true;
+}
+/* 메모 입력은 그 행이 그려질 때의 월(tr[data-month])과 그 행의 상태 셀렉트를 기준으로 저장한다
+   — 다른 달로 바뀌는 순간 blur/change 가 늦게 와도 원래 달에 저장되게 */
+function saveInspMemo(el){
+  if(!el) return;
+  var tr=el.closest?el.closest('tr'):null;
+  var selEl=tr?tr.querySelector('.istat'):null;
+  var month=(tr&&tr.getAttribute('data-month'))||S.inspMonth||currentYm();
+  var cat=el.getAttribute('data-cat');
+  if(!cat || INSP_CATS.indexOf(cat)<0) return;
+  setInspection(month, cat, selEl?selEl.value:'none', el.value);
+}
+function renderInspections(){
+  var month=S.inspMonth||currentYm();
+  if($('inspMonth')) $('inspMonth').value=month;
+  var rows=inspectionRows(month); var sum=inspectionSummary(month);
+  if($('inspKpis')){
+    $('inspKpis').innerHTML=
+      '<div class="kpi"><span>점검 완료</span><b>'+sum.checked+' / '+sum.total+'</b><i>'+esc(monthLabel(month))+'</i></div>'+
+      '<div class="kpi ok"><span>정상</span><b>'+sum.ok+'개</b><i>이상 없음</i></div>'+
+      '<div class="kpi warn"><span>주의</span><b>'+sum.warn+'개</b><i>'+(sum.warnCats.length?esc(sum.warnCats.join(', ')):'없음')+'</i></div>'+
+      '<div class="kpi bad"><span>조치필요</span><b>'+sum.bad+'개</b><i>'+(sum.badCats.length?esc(sum.badCats.join(', ')):'없음')+'</i></div>';
+  }
+  if($('inspTable')){
+    var body=rows.map(function(r){
+      var opts=['none','ok','warn','bad'].map(function(k){return '<option value="'+k+'"'+(r.status===k?' selected':'')+'>'+esc(INSP_LABEL[k])+'</option>'}).join('');
+      return '<tr data-month="'+esc(month)+'" data-cat="'+esc(r.cat)+'">'+
+        '<td class="nw"><b>'+esc(r.cat)+'</b><span class="sub2">'+esc(INSP_CAT_DESC[r.cat]||'')+'</span></td>'+
+        '<td class="nw"><select class="istat st-'+r.status+'" data-cat="'+esc(r.cat)+'" aria-label="'+esc(r.cat)+' 점검 상태">'+opts+'</select></td>'+
+        '<td><input class="imemo" type="text" data-cat="'+esc(r.cat)+'" value="'+esc(r.memo)+'" placeholder="예: 이상 없음 / 조치 내용" aria-label="'+esc(r.cat)+' 메모"></td>'+
+        '<td class="nw"><span class="badge '+INSP_BADGE[r.status]+'">'+esc(INSP_LABEL[r.status])+'</span></td>'+
+      '</tr>';
+    }).join('');
+    $('inspTable').innerHTML='<table class="data insp"><thead><tr><th>점검 항목</th><th>점검 상태</th><th>메모 · 조치 내용</th><th>판정</th></tr></thead><tbody>'+body+'</tbody></table>';
+  }
+  if($('inspNote')){
+    var msg;
+    if(sum.checked===0) msg='이 달('+esc(monthLabel(month))+') 점검 기록이 없습니다 — 항목별 상태를 [정상·주의·조치필요]로 골라 주세요.';
+    else if(sum.bad>0) msg='<b>조치필요 '+sum.bad+'건('+esc(sum.badCats.join(', '))+')</b> — [하자·보수] 탭에 접수해 담당업체·비용·처리 상태를 관리하세요.';
+    else if(sum.warn>0) msg='<b>주의 '+sum.warn+'건('+esc(sum.warnCats.join(', '))+')</b> — 다음 달 점검 때 재확인하세요.';
+    else if(sum.checked===sum.total) msg='이번 달 5개 항목이 모두 <b>정상</b>입니다.';
+    else msg='점검 완료 '+sum.checked+' / 5 — 나머지 항목을 마저 기록하세요.';
+    $('inspNote').innerHTML=msg;
+  }
+}
+
+/* ---------------- 렌더: 하자·보수 ---------------- */
+function updateDefectPhotoBox(){
+  var box=$('dfPhotoBox'); var del=$('dfPhotoDel'); if(!box) return;
+  if(S.dfPhoto){
+    box.innerHTML='<img src="'+S.dfPhoto+'" alt="첨부 사진 미리보기">';
+    if(del) del.style.display='';
+  } else {
+    box.innerHTML='<span class="ph-none">첨부된 사진이 없습니다</span>';
+    if(del) del.style.display='none';
+  }
+}
+function updateDefectPreview(){
+  var el=$('dfPreview'); if(!el) return;
+  var cost=Math.round(num($('dfCost')?$('dfCost').value:''));
+  var status=$('dfStatus')?$('dfStatus').value:'open';
+  var sum=defectSummary();
+  var cur=S.defectEditId?defectById(S.defectEditId):null;
+  var after=sum.totalCost-(cur?cur.cost:0)+cost;
+  var stLabel=STATUS_LABEL[status]||'접수';
+  var doneNote=(status==='done')?(($('dfDone')&&$('dfDone').value)||'저장 시 오늘 날짜 자동 입력'):'';
+  el.innerHTML='상태 <b>'+esc(stLabel)+'</b>'+(status==='done'?' · 완료일 <b>'+esc(doneNote)+'</b>':'')+' · 이 접수 비용 <b>'+won(cost)+'</b> → 전체 비용 합계 <b class="rv-big">'+won(after)+'</b>'+(S.defectEditId?' (수정 반영)':'');
+}
+function renderDefects(){
+  var sum=defectSummary();
+  if($('defectKpis')){
+    $('defectKpis').innerHTML=
+      '<div class="kpi"><span>전체 접수</span><b>'+sum.count+'건</b><i>사진 '+sum.photos+'건</i></div>'+
+      '<div class="kpi bad"><span>접수</span><b>'+sum.open+'건</b><i>담당·일정 미정</i></div>'+
+      '<div class="kpi warn"><span>진행</span><b>'+sum.progress+'건</b><i>처리 중</i></div>'+
+      '<div class="kpi ok"><span>완료</span><b>'+sum.done+'건</b><i>완료율 '+sum.doneRate+'%</i></div>'+
+      '<div class="kpi hero"><span>누계 비용</span><b>'+won(sum.totalCost)+'</b><i>완료 '+won(sum.doneCost)+' · 미완료 '+won(sum.pendingCost)+'</i></div>';
+  }
+  var el=$('defectTable'); if(!el) return;
+  var rows=defectRows();
+  if(!rows.length){
+    el.innerHTML='<div class="empty">등록된 하자·보수 접수가 없습니다 — 아래 [하자·보수 접수 입력]에서 첫 접수를 등록하세요.</div>';
+  } else {
+    var body=rows.map(function(d){
+      return '<tr'+(d.id===S.defectEditId?' class="cur"':'')+'>'+
+        '<td class="nw"><b>'+esc(d.date)+'</b><span class="sub2">'+esc(weekdayKo(d.date))+'</span></td>'+
+        '<td class="nw">'+esc(d.kind)+'</td>'+
+        '<td class="nw"><b>'+esc(d.loc)+'</b></td>'+
+        '<td class="nw">'+esc(d.trade||'')+'</td>'+
+        '<td>'+esc(cut(d.content,32))+(d.memo?'<span class="sub2">'+esc(cut(d.memo,28))+'</span>':'')+'</td>'+
+        '<td class="nw">'+esc(d.vendor||'')+'</td>'+
+        '<td class="nw"><span class="badge '+STATUS_BADGE[d.status]+'">'+esc(STATUS_LABEL[d.status])+'</span>'+(d.done?'<span class="sub2">'+esc(d.done)+'</span>':'')+'</td>'+
+        '<td class="num">'+won(d.cost)+'</td>'+
+        '<td class="nw">'+(d.photo?'<img class="thumb" src="'+d.photo+'" alt="첨부 사진">':'<span class="sub2" style="display:inline">—</span>')+'</td>'+
+        '<td class="nw"><button type="button" class="sm ghost" data-dedit="'+esc(d.id)+'">수정</button> <button type="button" class="sm ghost" data-ddel="'+esc(d.id)+'">삭제</button></td>'+
+      '</tr>';
+    }).join('');
+    el.innerHTML='<table class="data defect"><thead><tr><th>접수일</th><th>구분</th><th>위치</th><th>공종</th><th>내용</th><th>담당업체</th><th>상태</th><th class="num">비용</th><th>사진</th><th>관리</th></tr></thead><tbody>'+body+'</tbody></table>';
+  }
+  updateDefectPreview();
+}
+function fillDefectForm(d){
+  if(!d) return;
+  S.defectEditId=d.id; S.dfPhoto=d.photo||'';
+  if($('dfDate')) $('dfDate').value=d.date||'';
+  if($('dfKind')) $('dfKind').value=d.kind||'공용부';
+  if($('dfLoc')) $('dfLoc').value=d.loc||'';
+  if($('dfTrade')) $('dfTrade').value=d.trade||'';
+  if($('dfContent')) $('dfContent').value=d.content||'';
+  if($('dfVendor')) $('dfVendor').value=d.vendor||'';
+  if($('dfStatus')) $('dfStatus').value=d.status||'open';
+  if($('dfCost')) $('dfCost').value=d.cost?d.cost:'';
+  if($('dfDone')) $('dfDone').value=d.done||'';
+  if($('dfMemo')) $('dfMemo').value=d.memo||'';
+  if($('defectFormTitle')) $('defectFormTitle').textContent='하자·보수 접수 수정 — '+d.loc;
+  updateDefectPhotoBox(); updateDefectPreview();
+}
+function resetDefectForm(){
+  S.defectEditId=null; S.dfPhoto='';
+  if($('dfDate')) $('dfDate').value=todayIso();
+  if($('dfKind')) $('dfKind').value='세대';
+  if($('dfLoc')) $('dfLoc').value='';
+  if($('dfTrade')) $('dfTrade').value='';
+  if($('dfContent')) $('dfContent').value='';
+  if($('dfVendor')) $('dfVendor').value='';
+  if($('dfStatus')) $('dfStatus').value='open';
+  if($('dfCost')) $('dfCost').value='';
+  if($('dfDone')) $('dfDone').value='';
+  if($('dfMemo')) $('dfMemo').value='';
+  if($('defectFormTitle')) $('defectFormTitle').textContent='하자·보수 접수 입력';
+  updateDefectPhotoBox(); updateDefectPreview();
+}
+function saveDefectFromForm(){
+  var status=$('dfStatus')?$('dfStatus').value:'open';
+  var done=$('dfDone')?$('dfDone').value:'';
+  if(status==='done' && !done) done=todayIso();
+  var data={date:$('dfDate')?$('dfDate').value:'', kind:$('dfKind')?$('dfKind').value:'세대', loc:$('dfLoc')?$('dfLoc').value:'',
+    trade:$('dfTrade')?$('dfTrade').value:'', content:$('dfContent')?$('dfContent').value:'', vendor:$('dfVendor')?$('dfVendor').value:'',
+    status:status, cost:$('dfCost')?$('dfCost').value:'', done:done, memo:$('dfMemo')?$('dfMemo').value:'', photo:S.dfPhoto};
+  var isEdit=!!S.defectEditId;
+  var res=isEdit?updateDefect(S.defectEditId,data):addDefect(data);
+  if(!res.ok){ toast(res.msg); return res; }
+  S.defectEditId=null; S.dfPhoto='';
+  resetDefectForm(); renderDefects(); renderData();
+  toast(isEdit?'하자·보수 접수를 수정했습니다':'하자·보수 접수를 등록했습니다 — 비용 합계 '+won(defectSummary().totalCost));
+  return res;
+}
+function fileToDataUrl(file){
+  return new Promise(function(resolve,reject){
+    var fr=new FileReader();
+    fr.onload=function(){
+      var img=new Image();
+      img.onload=function(){
+        try{
+          var max=1000; var w=img.width||max, h=img.height||max;
+          var sc=Math.min(1, max/Math.max(w,h));
+          var cw=Math.max(1,Math.round(w*sc)), ch=Math.max(1,Math.round(h*sc));
+          var cv=document.createElement('canvas'); cv.width=cw; cv.height=ch;
+          var cx=cv.getContext('2d'); cx.fillStyle='#fff'; cx.fillRect(0,0,cw,ch); cx.drawImage(img,0,0,cw,ch);
+          resolve(cv.toDataURL('image/jpeg',0.72));
+        }catch(e){ reject(e); }
+      };
+      img.onerror=function(){ reject(new Error('image')); };
+      img.src=String(fr.result||'');
+    };
+    fr.onerror=function(){ reject(new Error('read')); };
+    fr.readAsDataURL(file);
+  });
+}
+function addDefectPhoto(file){
+  if(!file) return Promise.resolve(false);
+  if(!/^image\//i.test(file.type||'')){ toast('이미지 파일만 첨부할 수 있습니다'); return Promise.resolve(false); }
+  return fileToDataUrl(file).then(function(data){
+    S.dfPhoto=data; updateDefectPhotoBox(); updateDefectPreview();
+    toast('사진을 첨부했습니다 — 이 브라우저 안에서만 저장됩니다');
+    return true;
+  }).catch(function(){ toast('사진을 읽지 못했습니다'); return false; });
+}
+function removeDefectPhoto(){ S.dfPhoto=''; updateDefectPhotoBox(); updateDefectPreview(); }
+
+/* ---------------- 렌더: 장충금 ---------------- */
+function setResYear(v){
+  v=normYear(v); if(!v) return false;
+  S.resYear=v; renderReserve(); return true;
+}
+function setItemFormTitle(edit){
+  var el=$('resItemFormTitle'); if(!el) return;
+  el.innerHTML=(edit?'장충금 항목 수정':'장충금 항목 추가')+' (기준 연도 <span id="riYearLabel">'+esc(S.resYear||currentYear())+'</span>)';
+}
+function fillItemForm(it){
+  if(!it) return;
+  S.itemEditId=it.id;
+  if($('riName')) $('riName').value=it.name||'';
+  if($('riBudget')) $('riBudget').value=it.budget?it.budget:'';
+  if($('riMemo')) $('riMemo').value=it.memo||'';
+  setItemFormTitle(true);
+}
+function resetItemForm(){
+  S.itemEditId=null;
+  if($('riName')) $('riName').value='';
+  if($('riBudget')) $('riBudget').value='';
+  if($('riMemo')) $('riMemo').value='';
+  setItemFormTitle(false);
+}
+function saveItemFromForm(){
+  var year=S.resYear||currentYear();
+  var data={year:year, name:$('riName')?$('riName').value:'', budget:$('riBudget')?$('riBudget').value:'', memo:$('riMemo')?$('riMemo').value:''};
+  var isEdit=!!S.itemEditId;
+  var res=isEdit?updateReserveItem(S.itemEditId,data):addReserveItem(data);
+  if(!res.ok){ toast(res.msg); return res; }
+  S.itemEditId=null; resetItemForm(); renderReserve();
+  toast(isEdit?'장충금 항목을 수정했습니다':'장충금 항목을 추가했습니다 — '+res.item.name+' '+won(res.item.budget));
+  return res;
+}
+function fillSpendForm(sp){
+  if(!sp) return;
+  S.spendEditId=sp.id;
+  if($('rsItem')) $('rsItem').value=sp.itemId||'';
+  if($('rsDate')) $('rsDate').value=sp.date||'';
+  if($('rsAmount')) $('rsAmount').value=sp.amount?sp.amount:'';
+  if($('rsVendor')) $('rsVendor').value=sp.vendor||'';
+  if($('rsMemo')) $('rsMemo').value=sp.memo||'';
+  if($('resSpendFormTitle')) $('resSpendFormTitle').textContent='집행 내역 수정';
+  updateSpendPreview();
+}
+function resetSpendForm(){
+  S.spendEditId=null;
+  if($('rsDate')) $('rsDate').value=todayIso();
+  if($('rsAmount')) $('rsAmount').value='';
+  if($('rsVendor')) $('rsVendor').value='';
+  if($('rsMemo')) $('rsMemo').value='';
+  if($('resSpendFormTitle')) $('resSpendFormTitle').textContent='집행 내역 입력';
+  updateSpendPreview();
+}
+function updateSpendPreview(){
+  var el=$('rsPreview'); if(!el) return;
+  var itemId=$('rsItem')?$('rsItem').value:'';
+  var amt=Math.round(num($('rsAmount')?$('rsAmount').value:''));
+  var it=reserveItemById(itemId);
+  if(!it){ el.textContent='항목을 먼저 추가하세요 — [장충금 항목 추가]에서 항목명과 계획 예산을 저장합니다.'; return; }
+  var row=reserveItemRows(it.year).filter(function(x){return x.id===it.id})[0]||{budget:it.budget, spent:0, rate:0};
+  var cur=S.spendEditId?reserveSpendById(S.spendEditId):null;
+  var excl=(cur && cur.itemId===it.id)?cur.amount:0;
+  if(!(amt>0)){
+    el.innerHTML='항목 <b>'+esc(it.name)+'</b> — 계획 예산 '+won(it.budget)+' · 집행 '+won(row.spent)+' · 집행률 <b>'+row.rate+'%</b> · 남은 예산 '+won(it.budget-row.spent);
+    return;
+  }
+  var newSpent=row.spent-excl+amt;
+  var rate=it.budget>0?Math.round(newSpent/it.budget*1000)/10:0;
+  var remain=it.budget-newSpent;
+  el.innerHTML='<b>'+esc(it.name)+'</b> 집행 <b>'+won(amt)+'</b> → 누적 집행 <b>'+won(newSpent)+'</b> · 집행률 <b class="rv-big">'+rate+'%</b> · 남은 예산 <b>'+won(remain)+'</b>'+(remain<0?' <span class="badge bad">예산 초과</span>':'');
+}
+function saveSpendFromForm(){
+  var data={itemId:$('rsItem')?$('rsItem').value:'', date:$('rsDate')?$('rsDate').value:'', amount:$('rsAmount')?$('rsAmount').value:'',
+    vendor:$('rsVendor')?$('rsVendor').value:'', memo:$('rsMemo')?$('rsMemo').value:''};
+  var isEdit=!!S.spendEditId;
+  var res=isEdit?updateReserveSpend(S.spendEditId,data):addReserveSpend(data);
+  if(!res.ok){ toast(res.msg); return res; }
+  var sp=res.spend; S.spendEditId=null;
+  resetSpendForm(); renderReserve();
+  var it=reserveItemById(sp.itemId);
+  toast((isEdit?'집행 내역을 수정했습니다':'집행 내역을 저장했습니다')+' — '+(it?it.name+' '+won(sp.amount):''));
+  return res;
+}
+function saveReservePlanFromForm(){
+  var year=S.resYear||currentYear();
+  var res=setReservePlan(year,{deposit:$('resPlanDeposit')?$('resPlanDeposit').value:'', carryover:$('resPlanCarry')?$('resPlanCarry').value:'', memo:$('resPlanMemo')?$('resPlanMemo').value:''});
+  if(!res.ok){ toast(res.msg); return res; }
+  renderReserve();
+  var sm=reserveSummary(year);
+  toast(year+'년 적립 계획을 저장했습니다 — 가용 재원 '+won(sm.totalFund));
+  return res;
+}
+function renderReserve(){
+  var years=reserveYears(); var year=normYear(S.resYear)||currentYear();
+  if(years.indexOf(year)<0) years=years.concat([year]).sort();
+  S.resYear=year;
+  if($('resYear')){
+    $('resYear').innerHTML=years.map(function(y){return '<option value="'+esc(y)+'"'+(y===year?' selected':'')+'>'+esc(y)+'년</option>'}).join('');
+    $('resYear').value=year;
+  }
+  var plan=getReservePlan(year);
+  if($('resPlanDeposit')) $('resPlanDeposit').value=(plan&&plan.deposit)?plan.deposit:'';
+  if($('resPlanCarry')) $('resPlanCarry').value=(plan&&plan.carryover)?plan.carryover:'';
+  if($('resPlanMemo')) $('resPlanMemo').value=plan?(plan.memo||''):'';
+  if($('resPlanHint')) $('resPlanHint').innerHTML='<b>'+esc(year)+'년</b> 적립 계획 '+(plan?'저장됨':'미입력')+' — 적립 계획을 입력·저장하면 가용 재원과 재원 잔액이 바로 바뀝니다.';
+  var sum=reserveSummary(year);
+  if($('resKpis')){
+    $('resKpis').innerHTML=
+      '<div class="kpi"><span>연간 적립 계획</span><b>'+won(sum.deposit)+'</b><i>'+esc(year)+'년</i></div>'+
+      '<div class="kpi"><span>전년도 이월금</span><b>'+won(sum.carryover)+'</b><i>가용 재원 '+won(sum.totalFund)+'</i></div>'+
+      '<div class="kpi warn"><span>집행 합계</span><b>'+won(sum.spentTotal)+'</b><i>'+sum.itemCount+'개 항목</i></div>'+
+      '<div class="kpi '+(sum.overCount?'bad':'ok')+'"><span>예산 집행률</span><b>'+sum.rate+'%</b><i>계획 예산 '+won(sum.budgetTotal)+'</i></div>'+
+      '<div class="kpi hero"><span>재원 잔액</span><b>'+won(sum.fundBalance)+'</b><i>예산 잔액 '+won(sum.remaining)+'</i></div>';
+  }
+  var items=reserveItemRows(year);
+  if($('resTable')){
+    if(!items.length){
+      $('resTable').innerHTML='<div class="empty">'+esc(year)+'년 장충금 항목이 없습니다 — 아래 [장충금 항목 추가]에서 항목명과 계획 예산을 등록하세요.</div>';
+    } else {
+      var body=items.map(function(it){
+        var w=Math.min(100, Math.max(0, it.rate));
+        return '<tr'+(it.id===S.itemEditId?' class="cur"':'')+'>'+
+          '<td><b>'+esc(it.name)+'</b>'+(it.memo?'<span class="sub2">'+esc(it.memo)+'</span>':'')+'</td>'+
+          '<td class="num">'+comma(it.budget)+'</td>'+
+          '<td class="num">'+comma(it.spent)+'</td>'+
+          '<td class="num">'+it.rate+'%'+(it.over?' <span class="badge bad">초과</span>':'')+'<div class="bar'+(it.over?' over':'')+'"><i style="width:'+w+'%"></i></div></td>'+
+          '<td class="num">'+comma(it.remaining)+'</td>'+
+          '<td class="nw"><button type="button" class="sm ghost" data-iedit="'+esc(it.id)+'">수정</button> <button type="button" class="sm ghost" data-idel="'+esc(it.id)+'">삭제</button></td>'+
+        '</tr>';
+      }).join('');
+      $('resTable').innerHTML='<table class="data res"><thead><tr><th>항목</th><th class="num">계획 예산</th><th class="num">집행액</th><th class="num">집행률</th><th class="num">남은 예산</th><th>관리</th></tr></thead><tbody>'+body+
+        '<tr class="total"><td>합계 ('+items.length+'개 항목)</td><td class="num">'+comma(sum.budgetTotal)+'</td><td class="num">'+comma(sum.spentTotal)+'</td><td class="num">'+sum.rate+'%</td><td class="num">'+comma(sum.remaining)+'</td><td></td></tr></tbody></table>';
+    }
+  }
+  var spends=reserveSpendRows(year);
+  if($('resSpendTable')){
+    if(!spends.length){
+      $('resSpendTable').innerHTML='<div class="empty">'+esc(year)+'년 집행 내역이 없습니다 — 아래 [집행 내역 입력]에서 항목별 집행액을 기록하세요.</div>';
+    } else {
+      var sbody=spends.map(function(sp){
+        return '<tr'+(sp.id===S.spendEditId?' class="cur"':'')+'>'+
+          '<td class="nw">'+esc(sp.date)+'</td><td class="nw">'+esc(sp.itemName)+'</td><td class="num">'+comma(sp.amount)+'</td>'+
+          '<td class="nw">'+esc(sp.vendor||'')+'</td><td>'+esc(sp.memo||'')+'</td>'+
+          '<td class="nw"><button type="button" class="sm ghost" data-spedit="'+esc(sp.id)+'">수정</button> <button type="button" class="sm ghost" data-spdel="'+esc(sp.id)+'">삭제</button></td></tr>';
+      }).join('');
+      $('resSpendTable').innerHTML='<table class="data spend"><thead><tr><th>집행일</th><th>항목</th><th class="num">금액</th><th>업체</th><th>내용</th><th>관리</th></tr></thead><tbody>'+sbody+
+        '<tr class="total"><td colspan="2">집행 합계 ('+spends.length+'건)</td><td class="num">'+comma(sum.spentTotal)+'</td><td colspan="3"></td></tr></tbody></table>';
+    }
+  }
+  if($('resNote')){
+    $('resNote').innerHTML='<b>'+esc(year)+'년</b> 예산 잔액 '+won(sum.remaining)+' · 재원 잔액 '+won(sum.fundBalance)+' · 집행률 '+sum.rate+'%'+(sum.overCount?' · <b>초과 항목 '+sum.overCount+'건</b>':'');
+  }
+  var yr=reserveYearRows();
+  if($('resYearTable')){
+    var ybody=yr.map(function(y){
+      return '<tr'+(y.year===year?' class="cur"':'')+'><td class="nw"><b>'+esc(y.year)+'년</b></td><td class="num">'+comma(y.deposit)+'</td><td class="num">'+comma(y.carryover)+'</td><td class="num">'+comma(y.totalFund)+'</td><td class="num">'+comma(y.budgetTotal)+'</td><td class="num">'+comma(y.spentTotal)+'</td><td class="num">'+y.rate+'%</td><td class="num">'+comma(y.fundBalance)+'</td></tr>';
+    }).join('');
+    $('resYearTable').innerHTML='<table class="data years"><thead><tr><th>연도</th><th class="num">적립 계획</th><th class="num">이월금</th><th class="num">가용 재원</th><th class="num">계획 예산</th><th class="num">집행액</th><th class="num">집행률</th><th class="num">재원 잔액</th></tr></thead><tbody>'+ybody+'</tbody></table>';
+  }
+  if($('rsItem')){
+    var its=S.reserveItems.slice().sort(function(a,b){ if(a.year!==b.year) return a.year<b.year?-1:1; return a.name<b.name?-1:(a.name>b.name?1:0) });
+    var editing=S.spendEditId?reserveSpendById(S.spendEditId):null;
+    var curVal=editing?editing.itemId:($('rsItem').value||'');
+    if(!its.length) $('rsItem').innerHTML='<option value="">항목 없음 — 먼저 항목을 추가하세요</option>';
+    else $('rsItem').innerHTML=its.map(function(it){return '<option value="'+esc(it.id)+'">'+esc(it.year+'년 · '+it.name)+'</option>'}).join('');
+    if(curVal && its.some(function(it){return it.id===curVal})) $('rsItem').value=curVal;
+  }
+  var lbl=$('riYearLabel'); if(lbl) lbl.textContent=year;
+  updateSpendPreview();
+}
+
+/* ---------------- 렌더: 비교견적 ---------------- */
+function nextDocNo(){
+  var y=currentYear(); var max=0;
+  S.quotes.forEach(function(q){
+    var m=new RegExp('^관리 제'+y+'-(\\d+)호$').exec(q.docNo||'');
+    if(m) max=Math.max(max, +m[1]);
+  });
+  var n=max+1;
+  return '관리 제'+y+'-'+(n<10?'0':'')+n+'호';
+}
+function renderQuoteItemSelect(){
+  var sel=$('qItem'); if(!sel) return;
+  var cur=sel.value||'';
+  if(S.quoteEditId && quoteById(S.quoteEditId)) cur=cur||quoteById(S.quoteEditId).itemId||'';
+  var its=S.reserveItems.slice().sort(function(a,b){ if(a.year!==b.year) return a.year<b.year?1:-1; return a.name<b.name?-1:(a.name>b.name?1:0) });
+  sel.innerHTML='<option value="">(연계 없음 — 일반 관리비·별도 예산)</option>'+its.map(function(it){
+    return '<option value="'+esc(it.id)+'">'+esc(it.year+'년 · '+it.name)+' ('+won(it.budget)+')</option>';
+  }).join('');
+  if(cur && (cur==='' || its.some(function(it){return it.id===cur}))) sel.value=cur;
+}
+function readQuoteForm(){
+  return {
+    title:$('qTitle')?$('qTitle').value:'', docNo:$('qDocNo')?$('qDocNo').value:'', date:$('qDate')?$('qDate').value:'',
+    itemId:$('qItem')?$('qItem').value:'', purpose:$('qPurpose')?$('qPurpose').value:'', opinion:$('qOpinion')?$('qOpinion').value:'',
+    request:$('qRequest')?$('qRequest').value:'',
+    vendors:[0,1,2].map(function(i){
+      return {name:$('v'+i+'Name')?$('v'+i+'Name').value:'', amount:$('v'+i+'Amount')?$('v'+i+'Amount').value:'',
+        days:$('v'+i+'Days')?$('v'+i+'Days').value:'', warranty:$('v'+i+'Warranty')?$('v'+i+'Warranty').value:'',
+        note:$('v'+i+'Note')?$('v'+i+'Note').value:''};
+    })
+  };
+}
+function fillQuoteForm(q){
+  if(!q) return;
+  S.quoteEditId=q.id;
+  renderQuoteItemSelect();
+  if($('qTitle')) $('qTitle').value=q.title||'';
+  if($('qDocNo')) $('qDocNo').value=q.docNo||'';
+  if($('qDate')) $('qDate').value=q.date||'';
+  if($('qItem')) $('qItem').value=q.itemId||'';
+  if($('qPurpose')) $('qPurpose').value=q.purpose||'';
+  if($('qOpinion')) $('qOpinion').value=q.opinion||'';
+  if($('qRequest')) $('qRequest').value=q.request||'';
+  for(var i=0;i<3;i++){
+    var v=(q.vendors&&q.vendors[i])||{};
+    if($('v'+i+'Name')) $('v'+i+'Name').value=v.name||'';
+    if($('v'+i+'Amount')) $('v'+i+'Amount').value=v.amount?v.amount:'';
+    if($('v'+i+'Days')) $('v'+i+'Days').value=v.days?v.days:'';
+    if($('v'+i+'Warranty')) $('v'+i+'Warranty').value=v.warranty?v.warranty:'';
+    if($('v'+i+'Note')) $('v'+i+'Note').value=v.note||'';
+  }
+  if($('qFormTitle')) $('qFormTitle').textContent='비교견적 수정 — '+(q.title||'');
+  updateQuotePreview();
+}
+function resetQuoteForm(){
+  S.quoteEditId=null;
+  renderQuoteItemSelect();
+  if($('qTitle')) $('qTitle').value='';
+  if($('qDocNo')) $('qDocNo').value=nextDocNo();
+  if($('qDate')) $('qDate').value=todayIso();
+  if($('qItem')) $('qItem').value='';
+  if($('qPurpose')) $('qPurpose').value='';
+  if($('qOpinion')) $('qOpinion').value='';
+  if($('qRequest')) $('qRequest').value='';
+  for(var i=0;i<3;i++){
+    ['Name','Amount','Days','Warranty','Note'].forEach(function(k){ var el=$('v'+i+k); if(el) el.value=''; });
+  }
+  if($('qFormTitle')) $('qFormTitle').textContent='비교견적 작성';
+  updateQuotePreview();
+}
+function updateQuotePreview(){
+  var data=readQuoteForm(); var cmp=compareVendors(data.vendors);
+  for(var i=0;i<3;i++){
+    var v=cmp.vendors[i];
+    var card=$('vcard'+i), b=$('vbadge'+i), rc=$('vrec'+i);
+    if(card) card.className='vcard'+(v.isRecommended?' rec':(v.isLowest?' low':''));
+    if(b) b.style.display=(v.amount>0 && v.isLowest)?'':'none';
+    if(rc) rc.style.display=v.isRecommended?'':'none';
+  }
+  var el=$('qCompare');
+  if(el){
+    if(!cmp.count){
+      el.innerHTML='<div class="empty">업체별 견적금액을 입력하면 최저가·권장업체와 가중 점수가 자동으로 계산됩니다.</div>';
+    } else {
+      var rows=cmp.vendors.map(function(v){
+        if(v.amount<=0) return '<tr><td class="c">업체 '+v.key+'</td><td>'+esc(v.name||'—')+'</td><td class="num">—</td><td class="num">'+(v.days?v.days+'일':'—')+'</td><td class="num">'+(v.warranty?v.warranty+'개월':'—')+'</td><td class="num">—</td><td>'+esc(cut(v.note,24))+'</td></tr>';
+        var tags=(v.isRecommended?'<span class="badge rec">권장</span> ':'')+(v.isLowest?'<span class="badge low">최저가</span>':'');
+        return '<tr'+(v.isRecommended?' class="cur"':'')+'><td class="c">업체 '+v.key+'</td><td><b>'+esc(v.name)+'</b> '+tags+'</td><td class="num">'+comma(v.amount)+'</td><td class="num">'+(v.days?v.days+'일':'—')+'</td><td class="num">'+(v.warranty?v.warranty+'개월':'—')+'</td><td class="num"><b>'+v.score+'점</b></td><td>'+esc(cut(v.note,24))+'</td></tr>';
+      }).join('');
+      el.innerHTML='<table class="data compare"><thead><tr><th class="c">구분</th><th>업체명</th><th class="num">견적금액</th><th class="num">공기</th><th class="num">보증기간</th><th class="num">가중점수</th><th>비고</th></tr></thead><tbody>'+rows+'</tbody></table>';
+    }
+  }
+  if($('qHint')){
+    if(!cmp.count) $('qHint').innerHTML='업체 1곳 이상의 업체명과 견적금액을 입력하세요. 가중 점수 = <b>가격 50%</b>(최저가/견적가) + <b>공기 25%</b>(최단공기/공기) + <b>보증기간 25%</b>(보증/최장보증).';
+    else $('qHint').innerHTML='<b>최저가</b> '+esc(cmp.lowest.name||('업체 '+cmp.lowest.key))+' '+won(cmp.lowest.amount)+' · <b>권장업체</b> '+esc(cmp.recommended.name||('업체 '+cmp.recommended.key))+' '+won(cmp.recommended.amount)+(cmp.diff>0?' (최저가 대비 +'+won(cmp.diff)+')':'')+' — 가격 50%·공기 25%·보증 25% 가중 점수 1위';
+  }
+}
+function renderQuotes(){
+  renderQuoteItemSelect();
+  var el=$('quoteList');
+  if(el){
+    if(!S.quotes.length){
+      el.innerHTML='<div class="empty">등록된 비교견적이 없습니다 — [+ 새 비교견적]을 눌러 업체 A/B/C의 견적을 입력하세요.</div>';
+    } else {
+      el.innerHTML=S.quotes.map(function(q){
+        var cmp=compareVendors(q.vendors); var sel=(q.id===S.quoteEditId);
+        var recTxt=cmp.recommended?('권장 <b>'+esc(cmp.recommended.name||('업체 '+cmp.recommended.key))+'</b> '+won(cmp.recommended.amount)+' · 최저가 '+won(cmp.minAmount)+(cmp.diff>0?' · 차액 +'+won(cmp.diff):'')):'견적금액 미입력';
+        return '<div class="qcard'+(sel?' sel':'')+'" data-qcard="'+esc(q.id)+'">'+
+          '<div class="qc-top"><b>'+esc(q.title)+'</b>'+(sel?'<span class="badge info">편집 중</span>':'')+'<span class="badge mute">'+esc(q.date||'')+'</span></div>'+
+          '<div class="qc-mid">'+esc(q.docNo||'문서번호 없음')+' · '+recTxt+'</div>'+
+          '<button type="button" class="sm ghost" data-qedit="'+esc(q.id)+'">편집</button> <button type="button" class="sm ghost" data-qprint="'+esc(q.id)+'">보고서 인쇄</button> <button type="button" class="sm ghost" data-qdel="'+esc(q.id)+'">삭제</button>'+
+        '</div>';
+      }).join('');
+    }
+  }
+  updateQuotePreview();
+}
+function saveQuoteFromForm(silent){
+  var data=readQuoteForm(); var isEdit=!!S.quoteEditId;
+  var res=isEdit?updateQuote(S.quoteEditId,data):addQuote(data);
+  if(!res.ok){ toast(res.msg); return res; }
+  S.quoteEditId=res.quote.id;
+  fillQuoteForm(res.quote); renderQuotes();
+  if(!silent) toast('비교견적을 저장했습니다 — '+res.quote.title+' ('+compareVendors(res.quote.vendors).count+'개 업체)');
+  return res;
+}
+
+/* ---------------- 렌더: 공통 · 데이터 ---------------- */
+function pushUndo(rec){
+  S.lastDeleted=rec;
+  if(S.undoTimer) clearTimeout(S.undoTimer);
+  S.undoTimer=setTimeout(function(){ if(S.lastDeleted){S.lastDeleted=null; renderUndo();} }, 9000);
+  renderUndo();
+}
+function renderUndo(){
+  var el=$('undoBar'); if(!el) return;
+  var ld=S.lastDeleted; if(!ld){ el.innerHTML=''; return; }
+  var labels={defect:'하자·보수 접수', item:'장충금 항목', spend:'집행 내역', quote:'비교견적'};
+  var label=labels[ld.type]||'항목';
+  var name=ld.item.loc||ld.item.name||ld.item.title||('금액 '+won(ld.item.amount||0));
+  if(ld.type==='defect') name=ld.item.loc+' — '+cut(ld.item.content,18);
+  el.innerHTML='<div class="undobar"><span>「'+esc(name)+'」 '+esc(label)+' 삭제됨</span><button type="button" class="sm ghost" data-undo="1">되돌리기</button></div>';
+}
+function undoDelete(){
+  var ld=S.lastDeleted; if(!ld) return false;
+  if(ld.type==='defect'){
+    if(!S.defects.some(function(x){return x.id===ld.item.id})) S.defects.splice(Math.min(ld.index,S.defects.length),0,ld.item);
+    saveLS(LS_DEFECT,S.defects);
+  } else if(ld.type==='item'){
+    if(!S.reserveItems.some(function(x){return x.id===ld.item.id})) S.reserveItems.splice(Math.min(ld.index,S.reserveItems.length),0,ld.item);
+    (ld.spends||[]).forEach(function(sp){ if(!S.reserveSpends.some(function(x){return x.id===sp.id})) S.reserveSpends.push(sp); });
+    saveLS(LS_ITEMS,S.reserveItems); saveLS(LS_SPENDS,S.reserveSpends);
+    S.resYear=ld.item.year||S.resYear;
+  } else if(ld.type==='spend'){
+    if(!S.reserveSpends.some(function(x){return x.id===ld.item.id})) S.reserveSpends.splice(Math.min(ld.index,S.reserveSpends.length),0,ld.item);
+    saveLS(LS_SPENDS,S.reserveSpends);
+    var it=reserveItemById(ld.item.itemId); if(it) S.resYear=it.year;
+  } else if(ld.type==='quote'){
+    if(!S.quotes.some(function(x){return x.id===ld.item.id})) S.quotes.splice(Math.min(ld.index,S.quotes.length),0,ld.item);
+    saveLS(LS_QUOTES,S.quotes);
+    if(!S.quoteEditId) S.quoteEditId=ld.item.id;
+  }
+  S.lastDeleted=null; renderUndo();
+  return true;
+}
+function renderData(){
+  var sel=$('dataYear'); if(!sel) return;
+  var years=reserveYears(); var y=normYear(S.dataYear||S.resYear)||currentYear();
+  if(years.indexOf(y)<0) years=years.concat([y]).sort();
+  sel.innerHTML=years.map(function(x){return '<option value="'+esc(x)+'"'+(x===y?' selected':'')+'>'+esc(x)+'년</option>'}).join('');
+  sel.value=y; S.dataYear=y;
+  var qsel=$('dataQuote');
+  if(qsel){
+    var qid=S.dataQuote||(S.quotes[0]&&S.quotes[0].id)||'';
+    if(!S.quotes.length) qsel.innerHTML='<option value="">비교견적 없음</option>';
+    else qsel.innerHTML=S.quotes.map(function(q){return '<option value="'+esc(q.id)+'"'+(q.id===qid?' selected':'')+'>'+esc(q.title)+'</option>'}).join('');
+    if(S.quotes.length && !S.quotes.some(function(q){return q.id===qid})){ qid=S.quotes[0].id; qsel.value=qid; }
+    S.dataQuote=qid;
+  }
+  var sum=defectSummary(); var rsum=reserveSummary(y);
+  if($('dataInfo')) $('dataInfo').innerHTML='저장된 자료: <b>하자·보수 '+sum.count+'건</b> · <b>'+esc(y)+'년 장충금 항목 '+rsum.itemCount+'건</b>(집행률 '+rsum.rate+'%) · <b>비교견적 '+S.quotes.length+'건</b> · 점검 기록 '+S.inspections.length+'개 — 모두 이 브라우저에만 저장됩니다.';
+}
+function renderAll(){
+  renderUndo(); renderComplex(); renderInspections(); renderDefects(); renderReserve(); renderQuotes(); renderData();
+}
+function showTab(name){
+  var names=['info','defect','reserve','quote','data'];
+  if(names.indexOf(name)<0) name='info';
+  names.forEach(function(n){
+    var t=$('tab-'+n), p=$('pane-'+n);
+    if(t){ var on=(n===name); t.classList.toggle('on',on); t.setAttribute('aria-selected',on?'true':'false'); }
+    if(p){ p.classList.toggle('on',n===name); }
+  });
+  if(name==='data') renderData();
+  if(name==='quote') renderQuotes();
+}
+
+/* ---------------- 이벤트 ---------------- */
+function bind(){
+  document.querySelectorAll('#mainTabs .tab').forEach(function(t){
+    t.addEventListener('click',function(){ showTab(t.id.replace('tab-','')); });
+  });
+  if($('sample')) $('sample').addEventListener('click',function(){ loadSample(); });
+
+  [['setOffice','office'],['setManager','manager'],['setContact','contact']].forEach(function(pair){
+    var el=$(pair[0]); if(!el) return;
+    el.addEventListener('input',function(){ S.settings[pair[1]]=el.value.trim(); saveLS(LS_SET,S.settings); });
+    el.addEventListener('change',function(){ S.settings[pair[1]]=el.value.trim(); saveLS(LS_SET,S.settings); });
+  });
+
+  if($('undoBar')) $('undoBar').addEventListener('click',function(e){
+    if(e.target.closest('[data-undo]')){ if(undoDelete()){ renderAll(); toast('삭제를 되돌렸습니다'); } }
+  });
+
+  /* 단지·점검 */
+  if($('cxSave')) $('cxSave').addEventListener('click',function(){ saveComplexFromForm(); });
+  if($('inspMonth')) $('inspMonth').addEventListener('change',function(){ if(!setInspMonth(this.value)) toast('점검 월을 선택해 주세요'); });
+  if($('inspPrint')) $('inspPrint').addEventListener('click',function(){ printDoc('insp'); });
+  if($('inspTable')){
+    $('inspTable').addEventListener('change',function(e){
+      var el=e.target;
+      if(el.classList && el.classList.contains('istat')){
+        var tr=el.closest('tr');
+        var month=(tr&&tr.getAttribute('data-month'))||S.inspMonth||currentYm();
+        var cat=el.getAttribute('data-cat');
+        var memoEl=tr?tr.querySelector('.imemo'):null;
+        setInspection(month, cat, el.value, memoEl?memoEl.value:'');
+        renderInspections();
+        return;
+      }
+      if(el.classList && el.classList.contains('imemo')) saveInspMemo(el);
+    });
+    $('inspTable').addEventListener('input',function(e){
+      var el=e.target;
+      if(!(el.classList && el.classList.contains('imemo'))) return;
+      clearTimeout(S._memoT);
+      S._memoT=setTimeout(function(){ saveInspMemo(el); },220);
+    });
+  }
+
+  /* 하자·보수 */
+  if($('dfSave')) $('dfSave').addEventListener('click',function(){ saveDefectFromForm(); });
+  if($('dfNew')) $('dfNew').addEventListener('click',function(){ resetDefectForm(); toast('새 접수 입력'); if($('dfLoc')) $('dfLoc').focus(); });
+  if($('dfCancel')) $('dfCancel').addEventListener('click',function(){ resetDefectForm(); renderDefects(); toast('입력을 취소했습니다'); });
+  if($('dfFiles')) $('dfFiles').addEventListener('change',function(e){ var f=(e.target.files||[])[0]; e.target.value=''; if(f) addDefectPhoto(f); });
+  if($('dfPhotoDel')) $('dfPhotoDel').addEventListener('click',function(){ removeDefectPhoto(); toast('첨부 사진을 뺐습니다'); });
+  ['dfCost','dfStatus','dfDone'].forEach(function(id){
+    var el=$(id); if(!el) return;
+    el.addEventListener('input',updateDefectPreview); el.addEventListener('change',updateDefectPreview);
+  });
+  if($('defectPrint')) $('defectPrint').addEventListener('click',function(){ printDoc('defect'); });
+  if($('defectTable')) $('defectTable').addEventListener('click',function(e){
+    var ed=e.target.closest('[data-dedit]');
+    if(ed){ var d=defectById(ed.getAttribute('data-dedit')); if(d){ fillDefectForm(d); renderDefects(); toast(d.loc+' 접수 수정 중'); if($('defectFormCard')) $('defectFormCard').scrollIntoView({behavior:'smooth',block:'start'}); } return; }
+    var dl=e.target.closest('[data-ddel]');
+    if(dl){ var dd=deleteDefect(dl.getAttribute('data-ddel')); if(dd){ resetDefectForm(); renderAll(); toast('「'+dd.loc+'」 접수 삭제 — [되돌리기] 가능'); } }
+  });
+
+  /* 장충금 */
+  if($('resYear')) $('resYear').addEventListener('change',function(){ setResYear(this.value); });
+  if($('resPlanSave')) $('resPlanSave').addEventListener('click',function(){ saveReservePlanFromForm(); });
+  if($('resPrint')) $('resPrint').addEventListener('click',function(){ printDoc('reserve'); });
+  if($('riSave')) $('riSave').addEventListener('click',function(){ saveItemFromForm(); });
+  if($('riNew')) $('riNew').addEventListener('click',function(){ resetItemForm(); toast('새 장충금 항목 입력'); if($('riName')) $('riName').focus(); });
+  if($('riCancel')) $('riCancel').addEventListener('click',function(){ resetItemForm(); renderReserve(); toast('입력을 취소했습니다'); });
+  if($('rsSave')) $('rsSave').addEventListener('click',function(){ saveSpendFromForm(); });
+  if($('rsNew')) $('rsNew').addEventListener('click',function(){ resetSpendForm(); toast('새 집행 내역 입력'); if($('rsAmount')) $('rsAmount').focus(); });
+  if($('rsCancel')) $('rsCancel').addEventListener('click',function(){ resetSpendForm(); renderReserve(); toast('입력을 취소했습니다'); });
+  ['rsItem','rsAmount'].forEach(function(id){
+    var el=$(id); if(!el) return;
+    el.addEventListener('input',updateSpendPreview); el.addEventListener('change',updateSpendPreview);
+  });
+  if($('resTable')) $('resTable').addEventListener('click',function(e){
+    var ed=e.target.closest('[data-iedit]');
+    if(ed){ var it=reserveItemById(ed.getAttribute('data-iedit')); if(it){ fillItemForm(it); renderReserve(); toast(it.name+' 수정 중'); if($('resItemFormCard')) $('resItemFormCard').scrollIntoView({behavior:'smooth',block:'start'}); } return; }
+    var dl=e.target.closest('[data-idel]');
+    if(dl){ var ii=deleteReserveItem(dl.getAttribute('data-idel')); if(ii){ resetItemForm(); renderAll(); toast('「'+ii.name+'」 항목 삭제 — 집행 내역도 함께 삭제, [되돌리기] 가능'); } }
+  });
+  if($('resSpendTable')) $('resSpendTable').addEventListener('click',function(e){
+    var ed=e.target.closest('[data-spedit]');
+    if(ed){ var sp=reserveSpendById(ed.getAttribute('data-spedit')); if(sp){ fillSpendForm(sp); renderReserve(); toast((sp.vendor||'집행 내역')+' 수정 중'); if($('resSpendFormCard')) $('resSpendFormCard').scrollIntoView({behavior:'smooth',block:'start'}); } return; }
+    var dl=e.target.closest('[data-spdel]');
+    if(dl){ var ss=deleteReserveSpend(dl.getAttribute('data-spdel')); if(ss){ resetSpendForm(); renderAll(); toast('집행 내역 삭제 — [되돌리기] 가능'); } }
+  });
+
+  /* 비교견적 */
+  if($('quoteNew')) $('quoteNew').addEventListener('click',function(){ resetQuoteForm(); renderQuotes(); toast('새 비교견적 입력 — 업체 A/B/C 견적을 넣어 주세요'); if($('quoteFormCard')) $('quoteFormCard').scrollIntoView({behavior:'smooth',block:'start'}); });
+  if($('quoteList')) $('quoteList').addEventListener('click',function(e){
+    var ed=e.target.closest('[data-qedit]');
+    if(ed){ var q=quoteById(ed.getAttribute('data-qedit')); if(q){ fillQuoteForm(q); renderQuotes(); toast(q.title+' 편집 중'); if($('quoteFormCard')) $('quoteFormCard').scrollIntoView({behavior:'smooth',block:'start'}); } return; }
+    var pr=e.target.closest('[data-qprint]');
+    if(pr){ var q2=quoteById(pr.getAttribute('data-qprint')); if(q2){ fillQuoteForm(q2); renderQuotes(); printDoc('report', q2.id); } return; }
+    var dl=e.target.closest('[data-qdel]');
+    if(dl){ var qq=deleteQuote(dl.getAttribute('data-qdel')); if(qq){ if(S.quoteEditId) fillQuoteForm(quoteById(S.quoteEditId)); else resetQuoteForm(); renderAll(); toast('「'+qq.title+'」 비교견적 삭제 — [되돌리기] 가능'); } }
+  });
+  if($('qSave')) $('qSave').addEventListener('click',function(){ saveQuoteFromForm(false); });
+  if($('qPrint')) $('qPrint').addEventListener('click',function(){ var r=saveQuoteFromForm(true); if(r.ok) printDoc('report', r.quote.id); });
+  if($('qCancel')) $('qCancel').addEventListener('click',function(){ if(S.quoteEditId){ fillQuoteForm(quoteById(S.quoteEditId)); } else { resetQuoteForm(); } renderQuotes(); toast('입력을 취소했습니다'); });
+  for(var vi=0;vi<3;vi++){
+    ['Name','Amount','Days','Warranty','Note'].forEach(function(k){
+      var el=$('v'+vi+k); if(el) el.addEventListener('input',updateQuotePreview);
+    });
+  }
+
+  /* 데이터·백업 (CSV·JSON) */
+  if($('dataYear')) $('dataYear').addEventListener('change',function(){ S.dataYear=this.value; renderData(); });
+  if($('dataQuote')) $('dataQuote').addEventListener('change',function(){ S.dataQuote=this.value; renderData(); });
+  if($('csvDefect')) $('csvDefect').addEventListener('click',function(){
+    download('하자보수대장_'+(S.complex.name||'단지')+'_'+todayTag()+'.csv', csvDefectText());
+    toast('하자·보수 대장 CSV를 내려받았습니다 ('+defectSummary().count+'건)');
+  });
+  if($('csvReserve')) $('csvReserve').addEventListener('click',function(){
+    var y=normYear(S.dataYear||S.resYear)||currentYear();
+    download('장충금_항목별집행률_'+(S.complex.name||'단지')+'_'+y+'.csv', csvReserveText(y));
+    toast(y+'년 장충금 항목별 집행률 CSV를 내려받았습니다');
+  });
+  if($('csvSpend')) $('csvSpend').addEventListener('click',function(){
+    var y=normYear(S.dataYear||S.resYear)||currentYear();
+    download('장충금_집행내역_'+(S.complex.name||'단지')+'_'+y+'.csv', csvSpendText(y));
+    toast(y+'년 장충금 집행 내역 CSV를 내려받았습니다');
+  });
+  if($('csvQuote')) $('csvQuote').addEventListener('click',function(){
+    var qid=S.dataQuote||(S.quotes[0]&&S.quotes[0].id);
+    if(!qid){ toast('내보낼 비교견적이 없습니다'); return; }
+    var q=quoteById(qid); if(!q) return;
+    download('비교견적표_'+(S.complex.name||'단지')+'_'+q.title+'.csv', csvQuoteText(qid));
+    toast('비교견적표 CSV를 내려받았습니다 — '+q.title);
+  });
+  if($('bkExport')) $('bkExport').addEventListener('click',function(){
+    download('단지관리킷_백업_'+todayTag()+'.json', JSON.stringify(backupObj(),null,2), 'application/json;charset=utf-8');
+    toast('JSON 백업을 내려받았습니다');
+  });
+  if($('bkFile')) $('bkFile').addEventListener('change',function(e){
+    var f=(e.target.files||[])[0]; e.target.value='';
+    if(!f) return;
+    var fr=new FileReader();
+    fr.onload=function(){
+      var res=restoreBackup(String(fr.result||''));
+      toast(res.ok?('백업을 복원했습니다 — 하자 '+res.defects+'건 · 장충금 항목 '+res.reserveItems+'건 · 비교견적 '+res.quotes+'건'):res.msg);
+    };
+    fr.onerror=function(){ toast('백업 파일을 읽지 못했습니다'); };
+    fr.readAsText(f);
+  });
+  if($('dataReset')) $('dataReset').addEventListener('click',function(){
+    var btn=this;
+    if(!S._resetArm){
+      S._resetArm=true; btn.textContent='정말 초기화? 한 번 더 누르세요';
+      clearTimeout(S._resetT);
+      S._resetT=setTimeout(function(){ S._resetArm=false; if($('dataReset')) $('dataReset').textContent='전체 데이터 초기화'; },4000);
+      return;
+    }
+    S._resetArm=false; clearTimeout(S._resetT); btn.textContent='전체 데이터 초기화';
+    resetAll(); toast('모든 데이터를 초기화했습니다');
+  });
+  document.addEventListener('click',function(e){
+    var lk=e.target.closest('[data-lock]'); if(!lk) return;
+    var k=lk.getAttribute('data-lock');
+    toast(k==='csv'?(DM.csv||'CSV 내보내기는 잠긴 기능입니다'):(DM.backup||'JSON 백업·복원은 잠긴 기능입니다'));
+  });
+}
+
+/* ---------------- 초기화 ---------------- */
+function init(){
+  S.complex=normComplex(loadLS(LS_COMPLEX,{})||{});
+  S.inspections=(loadLS(LS_INSP,[])||[]).map(normInsp);
+  S.defects=(loadLS(LS_DEFECT,[])||[]).map(normDefect);
+  S.reservePlans=(loadLS(LS_PLANS,[])||[]).map(normPlan);
+  S.reserveItems=(loadLS(LS_ITEMS,[])||[]).map(normItem);
+  S.reserveSpends=(loadLS(LS_SPENDS,[])||[]).map(normSpend);
+  S.quotes=(loadLS(LS_QUOTES,[])||[]).map(normQuote);
+  S.settings=Object.assign({}, DEFAULT_SETTINGS, loadLS(LS_SET,{})||{});
+  S.inspMonth=currentYm(); S.resYear=currentYear();
+  S.quoteEditId=S.quotes.length?S.quotes[0].id:null;
+  fillSettings(); fillComplexForm();
+  bind();
+  resetDefectForm(); resetItemForm(); resetSpendForm();
+  if(S.quoteEditId) fillQuoteForm(quoteById(S.quoteEditId)); else resetQuoteForm();
+  renderAll();
+  if(DEMO) document.body.classList.add('demo');
+}
+
+window.__AA__={
+  isDemo:function(){return DEMO},
+  state:function(){return S},
+  setToday:function(s){S.todayOverride=s||null; S.resYear=S.resYear||currentYear(); renderAll(); return todayIso()},
+  today:todayIso, currentYm:currentYm, currentYear:currentYear,
+  parseDate:parseDate, iso:iso, longDate:longDate, weekdayKo:weekdayKo, monthLabel:monthLabel, todayTag:todayTag, normYear:normYear,
+  normComplex:normComplex, saveComplex:saveComplex, complexStats:complexStats,
+  INSP_CATS:INSP_CATS, INSP_LABEL:INSP_LABEL,
+  inspRec:inspRec, setInspection:setInspection, inspectionRows:inspectionRows, inspectionSummary:inspectionSummary, setInspMonth:setInspMonth,
+  normDefect:normDefect, addDefect:addDefect, updateDefect:updateDefect, deleteDefect:deleteDefect, defectById:defectById, defectRows:defectRows, defectSummary:defectSummary,
+  normPlan:normPlan, getReservePlan:getReservePlan, setReservePlan:setReservePlan,
+  normItem:normItem, addReserveItem:addReserveItem, updateReserveItem:updateReserveItem, deleteReserveItem:deleteReserveItem, reserveItemById:reserveItemById,
+  normSpend:normSpend, addReserveSpend:addReserveSpend, updateReserveSpend:updateReserveSpend, deleteReserveSpend:deleteReserveSpend, reserveSpendById:reserveSpendById,
+  reserveItemRows:reserveItemRows, reserveSpendRows:reserveSpendRows, reserveSummary:reserveSummary, reserveYears:reserveYears, reserveYearRows:reserveYearRows, setResYear:setResYear,
+  normVendor:normVendor, normQuote:normQuote, addQuote:addQuote, updateQuote:updateQuote, deleteQuote:deleteQuote, quoteById:quoteById, validateQuote:validateQuote,
+  compareVendors:compareVendors, quoteSummary:quoteSummary, recommendText:recommendText, defaultRequestText:defaultRequestText,
+  sanitizeCell:sanitizeCell, toCsv:toCsv, csvDefectText:csvDefectText, csvReserveText:csvReserveText, csvSpendText:csvSpendText, csvQuoteText:csvQuoteText, download:download,
+  backupObj:backupObj, restoreBackup:restoreBackup, resetAll:resetAll,
+  inspSheetHtml:inspSheetHtml, defectSheetHtml:defectSheetHtml, reserveSheetHtml:reserveSheetHtml, reportSheetHtml:reportSheetHtml, sheetHtml:sheetHtml, renderPrint:renderPrint, printDoc:printDoc,
+  loadSample:loadSample, sampleData:sampleData, samplePhoto:samplePhoto, showTab:showTab, renderAll:renderAll, renderUndo:renderUndo,
+  renderComplex:renderComplex, renderInspections:renderInspections, renderDefects:renderDefects, renderReserve:renderReserve, renderQuotes:renderQuotes, renderData:renderData,
+  fillSettings:fillSettings, fillComplexForm:fillComplexForm, saveComplexFromForm:saveComplexFromForm,
+  fillDefectForm:fillDefectForm, resetDefectForm:resetDefectForm, saveDefectFromForm:saveDefectFromForm, addDefectPhoto:addDefectPhoto, removeDefectPhoto:removeDefectPhoto, updateDefectPreview:updateDefectPreview,
+  fillItemForm:fillItemForm, resetItemForm:resetItemForm, saveItemFromForm:saveItemFromForm, fillSpendForm:fillSpendForm, resetSpendForm:resetSpendForm, saveSpendFromForm:saveSpendFromForm,
+  updateSpendPreview:updateSpendPreview, saveReservePlanFromForm:saveReservePlanFromForm,
+  readQuoteForm:readQuoteForm, fillQuoteForm:fillQuoteForm, resetQuoteForm:resetQuoteForm, saveQuoteFromForm:saveQuoteFromForm, updateQuotePreview:updateQuotePreview, nextDocNo:nextDocNo,
+  undoDelete:undoDelete, lastPrint:function(){return S.lastPrint}
+};
+
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init);
+else init();
+})();
+</script>
+<!--TB-FUNNEL-->
+<section class="tbf" id="tbFunnel" aria-label="정식판 구매 안내">
+<style>
+.tbf{max-width:1120px;margin:18px auto 0;padding:0 12px 8px;font-family:inherit;color:#0f1b2d;line-height:1.6;text-align:left}
+.tbf *{box-sizing:border-box}
+.tbf-card{border:1px solid #d9e3ee;border-radius:16px;background:#ffffff;padding:18px 16px;box-shadow:0 8px 22px rgba(15,27,45,.06)}
+.tbf-kicker{display:inline-block;font-size:12px;font-weight:800;color:#0e5b48;background:#e8f7f0;border:1px solid #bfe3d4;border-radius:999px;padding:4px 10px;margin:0 0 10px}
+.tbf h2{font-size:20px;line-height:1.3;margin:0 0 6px;letter-spacing:-.02em;color:#0f1b2d}
+.tbf-sub{font-size:13.5px;color:#475569;margin:0 0 12px}
+.tbf-trust{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:0;margin:0 0 14px}
+.tbf-trust li{font-size:12.5px;font-weight:700;color:#0f1b2d;background:#f3f7fb;border:1px solid #dbe5f0;border-radius:10px;padding:8px 10px;min-width:0;word-break:keep-all}
+.tbf-cmp{width:100%;border-collapse:collapse;margin:0 0 14px;font-size:12.5px;table-layout:fixed}
+.tbf-cmp th,.tbf-cmp td{border:1px solid #dbe5f0;padding:8px 8px;text-align:left;vertical-align:top;word-break:keep-all;overflow-wrap:anywhere}
+.tbf-cmp thead th{background:#f3f7fb;font-size:12px}
+.tbf-cmp th:first-child{width:24%}
+.tbf-cmp .win{background:#f1fbf6;font-weight:800;color:#0e5b48}
+.tbf-btns{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 8px}
+.tbf-btns a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 18px;border-radius:12px;font-size:14.5px;font-weight:900;text-decoration:none;text-align:center;line-height:1.35}
+.tbf-buy{flex:1 1 260px;background:#0e5b48;color:#ffffff !important}
+.tbf-alt{flex:1 1 160px;border:1px solid #c2d0dd;background:#ffffff;color:#0f1b2d !important}
+.tbf-note{font-size:11.5px;color:#64748b;margin:0}
+.tbf-faq{margin:14px 0 0;border-top:1px dashed #d9e3ee;padding-top:12px}
+.tbf-faq h3{font-size:15px;margin:0 0 6px;color:#0f1b2d}
+.tbf-faq details{border:1px solid #dbe5f0;border-radius:10px;padding:10px 12px;margin:6px 0;background:#fbfdff}
+.tbf-faq summary{font-size:13px;font-weight:800;cursor:pointer;color:#0f1b2d}
+.tbf-faq details p{font-size:12.5px;color:#475569;margin:6px 0 0}
+@media(max-width:600px){.tbf-trust{grid-template-columns:1fr}.tbf h2{font-size:18px}.tbf-cmp{font-size:11.5px}.tbf-cmp th,.tbf-cmp td{padding:6px 6px}}
+#tbSticky{position:fixed;left:0;right:0;bottom:0;z-index:9999;display:none;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid #d9e3ee;box-shadow:0 -6px 18px rgba(15,27,45,.12);font-family:inherit;text-align:left}
+#tbSticky.on{display:block}
+#tbSticky .in{max-width:1120px;margin:0 auto;display:flex;align-items:center;gap:8px}
+#tbSticky .tx{flex:1 1 auto;min-width:0;font-size:12px;line-height:1.35;color:#0f1b2d;font-weight:700;overflow:hidden;text-overflow:ellipsis}
+#tbSticky .tx b{display:block;font-size:13px;color:#0e5b48}
+#tbSticky a.go{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:10px;background:#0e5b48;color:#ffffff !important;font-size:13.5px;font-weight:900;text-decoration:none;white-space:nowrap}
+#tbSticky button.x{flex:0 0 auto;width:36px;height:44px;border:0;background:transparent;color:#64748b;font-size:18px;cursor:pointer}
+@media print{#tbSticky{display:none !important}}
+</style>
+<div class="tbf-card">
+  <span class="tbf-kicker">정식판 12,000원 · 1회 결제 · 평생 사용</span>
+  <h2>단지관리킷 정식판 — 체험판에서 확인하셨다면, 이제 제한 없이 쓰세요.</h2>
+  <p class="tbf-sub">설치·회원가입 없이 파일 하나로 동작합니다. 체험판의 모든 제한이 풀리고, 결제 후 바로 내려받아 지금부터 계속 씁니다.</p>
+  <ul class="tbf-trust">
+    <li>✓ 결제 즉시 다운로드 (크티)</li>
+    <li>✓ 1회 결제 · 평생 사용</li>
+    <li>✓ 설치·회원가입 없음</li>
+    <li>✓ 입력 자료 서버 전송 0</li>
+  </ul>
+  <table class="tbf-cmp">
+    <thead><tr><th>비교</th><th>체험판 (무료)</th><th class="win">정식판 (12,000원)</th></tr></thead>
+    <tbody>
+      <tr><td>가격</td><td>0원</td><td class="win">12,000원 · 1회 결제</td></tr>
+      <tr><td>사용 기간</td><td>무제한</td><td class="win">평생 소장 (파일 1개)</td></tr>
+      <tr><td>기능 제한</td><td>일부 제한·체험판 표시</td><td class="win">모든 제한 해제</td></tr>
+      <tr><td>받는 방법</td><td>지금 이 페이지</td><td class="win">크티 결제 즉시 다운로드 · 코드마켓 평일 24시간 이내 전달</td></tr>
+      <tr><td>설치·회원가입</td><td>없음</td><td class="win">없음 (동일)</td></tr>
+    </tbody>
+  </table>
+  <div class="tbf-btns">
+    <a class="tbf-buy" href="https://ctee.kr/item/store/130489" target="_blank" rel="noopener">크티에서 구매 — 12,000원 (즉시 다운로드) →</a>
+    <a class="tbf-alt" href="https://code-market.kr/resources/단지관리킷-월간-점검-하자-보수-대장-장충금-집행-3사-비교견적-a4-입대의-보고서-웹앱-7xkn" target="_blank" rel="noopener">코드마켓에서 보기</a>
+  </div>
+  <p class="tbf-note">크티: 결제 즉시 다운로드 · 코드마켓: 결제 확인 후 평일 24시간 이내 판매자 전달 · 문의·환불은 판매처 규정 기준입니다.</p>
+  <div class="tbf-faq"><h3>구매 전 자주 묻는 질문</h3><details><summary>정식판은 어떻게 받나요?</summary><p>크티에서는 결제 즉시 다운로드로 받고, 코드마켓에서는 결제 확인 후 평일 24시간 이내에 판매자가 전달합니다. 받은 파일 하나를 브라우저에서 열면 바로 씁니다.</p></details><details><summary>설치나 회원가입이 필요한가요?</summary><p>아니요. 설치·회원가입·로그인 없이 브라우저에서 파일 하나만 열면 됩니다.</p></details><details><summary>어떤 기기에서 쓸 수 있나요?</summary><p>PC·태블릿·휴대폰의 최신 브라우저에서 동작합니다. 현장에서 휴대폰으로 열어 바로 쓸 수 있습니다.</p></details><details><summary>입력한 자료는 서버로 전송되나요?</summary><p>아니요. 모든 계산과 처리는 지금 쓰는 브라우저 안에서만 이루어지고 서버로 전송되지 않습니다.</p></details><details><summary>결제 후 환불·문의는 어떻게 하나요?</summary><p>결제·환불은 판매처(크티·코드마켓)의 규정에 따르며, 상품 문의는 판매처 메시지로 남겨 주세요.</p></details></div>
+</div>
+</section>
+<!--/TB-FUNNEL-->
+
+<!--TB-SIBLINGS-->
+<section class="tbsib" id="siblings" aria-label="함께 쓰는 무료 도구">
+  <h2>함께 쓰는 무료 도구</h2>
+  <p class="tbsib-lead">같이 쓰면 좋은 업무 도구입니다. 모두 설치·회원가입 없이 브라우저에서만 동작하고, 입력한 내용은 서버로 전송되지 않습니다.</p>
+  <div class="tbsib-grid">
+    <a class="tbsib-item" href="https://ellootools.com/quotekit-demo/" target="_blank" rel="noopener"><b>견적킷 QuoteKit</b><span>시공·인테리어 견적서 — 원가·마진·부가세·한글 금액과 A4 견적서 PDF</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/launchcheck/" target="_blank" rel="noopener"><b>LaunchCheck</b><span>출시 전 개인정보 처리방침·AI 고지 초안과 점검 결과</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/receiptkit/" target="_blank" rel="noopener"><b>영수증킷 ReceiptKit</b><span>영수증·카드내역을 경비 CSV로 — 계약서 위험 조항도 표시</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/fieldlog/" target="_blank" rel="noopener"><b>현장로그 FieldLog</b><span>현장 사진을 넣으면 사진+설명이 정리된 A4 작업일지 PDF</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/shiftcheck/" target="_blank" rel="noopener"><b>ShiftCheck</b><span>3교대 근무표의 중복·최소 휴식·주휴 위반을 브라우저에서 검사</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/yearend-kit/" target="_blank" rel="noopener"><b>연말정산 서류 취합</b><span>직원별 제출 현황과 독촉 문구 — 주민등록번호·금액 저장 없음</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/bidmargin/" target="_blank" rel="noopener"><b>낙찰계산킷 BidMargin Kit</b><span>경매 입찰 전 실질 총매입원가·취득세·최대 입찰가 계산</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/sellerpick/" target="_blank" rel="noopener"><b>셀러픽킷 SellerPick Kit</b><span>상품명 SEO·썸네일 규격·마진·손익분기 ROAS·상품 CSV 정리</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/datapick/" target="_blank" rel="noopener"><b>데이터픽킷 DataPick Kit</b><span>SEO 점검·표 추출·CSV 병합·PDF 병합과 텍스트 추출</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/orderkit/" target="_blank" rel="noopener"><b>발주변환킷 OrderKit</b><span>의뢰사 주문 표를 5대 택배사 CSV로 — 합포장·수식 방어</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/sessionkit/" target="_blank" rel="noopener"><b>회차킷 SessionKit</b><span>학원·필라테스 수강권 회차·출결·홀딩·미납 관리</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/subtitlekit/" target="_blank" rel="noopener"><b>자막픽킷 SubtitlePick Kit</b><span>SRT·VTT 자막 오류 진단·싱크·줄바꿈·용어 일괄 치환</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/adcheck/" target="_blank" rel="noopener"><b>협찬검수킷 AdCheckKit</b><span>공정위 표시 문구·위험 표현 87종·UTM/QR·해시태그 검수</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/rentkit/" target="_blank" rel="noopener"><b>임대정산킷 RentKit</b><span>호실 계약·관리비 안분·월세 수납·퇴실 정산 — 개인 임대인</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/laborcheck/" target="_blank" rel="noopener"><b>노무계약킷 LaborCheckKit</b><span>주휴·연차·퇴직금·4대보험 실수령·표준근로계약서 A4 인쇄</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/detailcut/" target="_blank" rel="noopener"><b>상세컷킷 DetailCutKit</b><span>상세페이지 긴 이미지 자동 분할·여백 트리밍·용량 최적화</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/clubsplit/" target="_blank" rel="noopener"><b>총무정산킷 ClubSplitKit</b><span>동호회·모임 회비·지출 더치페이·미납 독촉문·A4 정산표</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/lessonroll/" target="_blank" rel="noopener"><b>회차출결킷 LessonRollKit</b><span>공부방·PT·미용실 회차권 차감·보강·재등록 문자</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/freebill/" target="_blank" rel="noopener"><b>프리랜서정산킷 FreeBillKit</b><span>3.3% 원천징수·분할 입금·미수금 독촉·A4 견적서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/sitedoc/" target="_blank" rel="noopener"><b>현장공무킷 SiteDocKit</b><span>작업일보·일용직 노무비(15만 원 공제)·자재검수·A4 사진대지</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/menumargin/" target="_blank" rel="noopener"><b>메뉴마진킷 MenuMarginKit</b><span>카페·음식점 메뉴 원가·배달 수수료 반영 실마진과 목표 마진 역산</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/shiftroster/" target="_blank" rel="noopener"><b>교대근무킷 ShiftRosterKit</b><span>3교대 근무표·주휴·야간·연장수당·4대보험·A4 급여명세서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/receipt2csv/" target="_blank" rel="noopener"><b>Receipt2CSV (EN)</b><span>영수증 사진을 QuickBooks·Xero용 CSV로 바꾸는 글로벌 도구</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/importmargin/" target="_blank" rel="noopener"><b>직구마진킷 ImportMarginKit</b><span>해외구매대행 원가·관세·부가세·마켓 수수료·마진 계산</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/docform/" target="_blank" rel="noopener"><b>서식문서킷 DocFormKit</b><span>재직·경력·퇴직증명서·위임장·차용증·합의서 12종 A4 문서 즉시 인쇄</span></a>
+  </div>
+  <style>
+.tbsib{max-width:1120px;margin:22px auto 0;padding:0 12px 40px;font-family:inherit;color:#0f1b2d}
+.tbsib h2{font-size:15px;margin:0 0 6px;color:#0f1b2d}
+.tbsib .tbsib-lead{font-size:12.5px;color:#51637a;line-height:1.6;margin:0 0 10px}
+.tbsib .tbsib-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tbsib a.tbsib-item{display:block;min-width:0;border:1px solid #d9e3ee;border-radius:12px;background:#fff;padding:11px 13px;text-decoration:none;color:inherit}
+.tbsib a.tbsib-item:hover,.tbsib a.tbsib-item:focus-visible{border-color:#1d4f91}
+.tbsib a.tbsib-item b{display:block;font-size:13.5px;line-height:1.35;color:#0f1b2d}
+.tbsib a.tbsib-item span{display:block;font-size:12px;line-height:1.55;color:#51637a;margin-top:2px}
+@media(max-width:560px){.tbsib .tbsib-grid{grid-template-columns:1fr}}
+</style>
+</section>
+<!--/TB-SIBLINGS-->
+
+
+<div id="tbSticky" role="complementary" aria-label="정식판 구매">
+  <div class="in">
+    <div class="tx">단지관리킷 정식판<b>12,000원 · 결제 즉시 다운로드</b></div>
+    <a class="go" href="https://ctee.kr/item/store/130489" target="_blank" rel="noopener">정식판 구매 →</a>
+    <button class="x" type="button" aria-label="닫기">×</button>
+  </div>
+</div>
+<script>
+(function(){
+  try{
+    var bar=document.getElementById('tbSticky'); if(!bar) return;
+    var closed=false;
+    var xb=bar.querySelector('.x'); if(xb) xb.addEventListener('click',function(){closed=true;bar.classList.remove('on');});
+    function vis(el){ if(!el) return false; var r=el.getBoundingClientRect(); return r.top < window.innerHeight && r.bottom > 0; }
+    function upd(){
+      if(closed){return;}
+      var y=window.scrollY||document.documentElement.scrollTop||0;
+      var show=(y>420) && !vis(document.getElementById('tbFunnel')) && !vis(document.getElementById('notify'));
+      if(show) bar.classList.add('on'); else bar.classList.remove('on');
+    }
+    window.addEventListener('scroll',upd,{passive:true});
+    window.addEventListener('resize',upd);
+    upd();
+  }catch(e){}
+})();
+</script>
+<!--/TB-STICKY-->
+
+<!--ELLOO-BRAND-FOOTER-->
+<style>@media print{#ellooBrandFooter{display:none!important}}</style>
+<div id="ellooBrandFooter" style="max-width:1120px;margin:18px auto 0;padding:14px 14px 20px;border-top:1px solid #e2e8f0;color:#64748b;font-family:system-ui,-apple-system,'Malgun Gothic','Apple SD Gothic Neo',sans-serif;font-size:12.5px;line-height:1.7;text-align:center">
+  <b style="color:#0f172a">엘루툴즈 (Elloo Tools)</b> · 공식 사이트 <a href="https://ellootools.com" style="color:#0e5b48;font-weight:700;text-decoration:underline">ellootools.com</a> · 문의 <a href="mailto:ellootools@gmail.com" style="color:#0e5b48;text-decoration:underline">ellootools@gmail.com</a>
+</div>
+<!--/ELLOO-BRAND-FOOTER-->
+</body>
+</html>

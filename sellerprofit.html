@@ -1,0 +1,1351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SellerProfit Pro — Multi-Channel E-Commerce Margin &amp; Break-Even Calculator (Amazon FBA/FBM, Shopify, Etsy, eBay)</title>
+<meta name="description" content="SellerProfit Pro is a single-file, browser-local profit calculator for e-commerce sellers. Compare real net profit and margin across Amazon FBA/FBM, Shopify, Etsy, eBay and custom channels — referral fees, payment fees, ad spend (TACOS/ROAS), returns, duty, dimensional weight — then reverse-calculate break-even price and target price. No install, no signup, no network requests. CSV, JSON backup and A4/Letter margin reports.">
+<link rel="icon" type="image/webp" href="data:image/webp;base64,UklGRmwFAABXRUJQVlA4IGAFAACwJACdASqgAKAAPj0ci0OiIaEVTByoIAPEs4ULZCFhS6EcX2V5ZC1wE7MPos28fmf84P03f6r0wOqb3oxwVpANSTCia5bNJ3yv9ZiHb5YCHebEgXGBv5L9Eh4qp0KRAFfZg9kJ/1RWGiQki5ioZ82l3qeFVq7tA0go7y6RIe15pjbNUThivSFECaRoSTqmtt3zFzbvb9ztrkP1OKWDhu9/y0hUMVpQ8QHAWqgMIgPHWmBC0xujz69FnaEoiC+5pBqEjUO9mn4vWjRb+yyCiLvvZ3Qt7IxXbvDVKPT/AM4nGfpKOk2GDpXyQWsDtEJvZW2Z9bzFVn6OFmEIXntB8TnnvnprKnzDIaWm8U/j+okGoqQMQgb0FyZ07FgrGDjRCvbOwkOZejy4vDkaNDXgAAD+/79AHDDTnJy3nz5SPYcjgg+cndcdAjb+rCCjHux8gb4wn029lvnl+UFDFqjzlTmywx4Glu+HAEAfjneIaECtndlchG/nS1cULvoFEV6U89a+52nK0J+QgyJIihBmobeRqPM0BfcIOx1iuxRhYQCybqd6+U4MvUTYXZpKwoLRQjFKW7h1nTurScEyojWLhSKg9kQ7oluZQgbcxkCjtF4WE4TdgPbhGUCXoGR2j2mYfiH7odb/Og4u6L25y1nXBGac3F9YfgnlFoKv53CDaqeUxxVS1U8vWz7zDiwfHPPzHX8Tw+Gc//dIV9GH/OXeUSL/JtB1+DOdtuI/FRZq7jbwv9u7Vdm3+lh9Olsq4nXobBOrjGWg+Gb/9ZJ8rmbTGKjNbeenVLEcnBYdZZ4K2Hj5EDwr24aP0fprlATVh+3fo2ovfuVDnwI00aXdvkCRtbBLXXuBrhtKYQ5ilpVQSb5hmJnjEinVybCYrsWIL8DnrmvLhZmY0eJqauuMNKGxPSCLM2HuWiCu1jQ3YZeGVU79epbN3xqK/JW+FzxX4AdjwMI934KP1SZ+Ym6uyTm2vx72f0AzOK9hscnvWhJPM8UYoGUFlRlDuLYf4OhmrR4H2MGxfXwQ3gYl6HX+kcOrdSvFXriHEPH9io6812U1YZqgGd4b7Ek/RHgKXiNchlezrDOzinZWjnuN1VJndMREQ58gbYxJTCDDLJfTuatINWfPzYGxzCEs4UmhfcXNK1/vDA/rfKo3rQp4RbEOJUJcSYR62uPLMYCneaFDdtAWQuGdy1L0sbf7ofXy+IBhxVa3sq0Hf5z3KaFbhYeUsAnT9BP9iWdE+q6DOXu8772y/L3qvcsoY27sp3wujDuMzONAnct4SjKFeYDZ8tioyDE22D3j5Luoe8RDCcjAMxurHLgFC3JrQ5CEB4AQY0ZCL+Xo+BUbblKt2OCxPNomBtK1600+UWA9ia1KVKx0ET1sa4hb3EMnYH5fy76SLsh44KbVX39IxBkEc7ZQC09gGZbGh7EtQOY6QpQrxG3+gkvQgCf68yeHROmBTzK2N/u9YSRWArOeZsWDcri+9UU+/TZv0C5Y1iYnlLBl3+Ha+lvdcAlw6CgO/90dfPllUoOit55BtLUbKW4OdcTwJ16pahW5ds3JoKjHOBFYkn8RoJ5mDw8WaXeQONShwbEEQ0fSMOQKLrwL9F4NXOU9MZ1nNEXKxcZTq5WwOiMnQQp1JLWq2nKCMesy+av2N73bRM0qukDo9qTxfLfsjOzp5dwkYlqj4igTw4UPtNGBGMxtRiW9nAUCPxndw6AxcSzVMa6tAsETeveN3BDdtBO362JNiKuBOkf6v8eaz06pF9Wr25x6ReXAm5IDSiXb3uVT+6a9qfzuxCgiXCJR44SW3qoOaH+kSySBQjbBcsgtydsT1d1FAAAAAA==">
+<style>
+  :root{--ink:#16202e;--ink2:#3c4a5e;--muted:#68758a;--line:#dfe4ee;--line2:#c3cbdb;--bg:#eef1f7;--card:#fff;--accent:#1f5f5b;--accent2:#164743;--accent3:#2d7d77;--gold:#8a6d1f;--goldbg:#fbf3d9;--ok:#0f7b4f;--okbg:#e6f6ee;--warn:#8a5a05;--warnbg:#fdf1e1;--bad:#b42318;--badbg:#fdecea;--info:#1d4f91;--infobg:#e8f1fb;--shadow:0 1px 2px rgba(18,28,46,.05),0 10px 26px rgba(18,28,46,.07)}
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-text-size-adjust:100%;overflow-wrap:anywhere}
+  [hidden]{display:none !important}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 12px 90px}
+  header.top{background:linear-gradient(135deg,#0f1b2e 0%,#173a4a 52%,#1f5f5b 100%);color:#fff;padding:16px 12px}
+  header.top .wrap{padding:0;max-width:1216px}
+  .brandline{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .brand{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:900;color:#0f3b38;background:#fff;border-radius:8px;padding:3px 10px 3px 5px;letter-spacing:.02em}
+  .brand .bell{display:block;flex:0 0 auto;border-radius:8px;background:#fff;padding:2px;object-fit:contain}
+  .branden{font-size:11.5px;font-weight:800;color:#bfe7e2;letter-spacing:.05em}
+  .ver{font-size:10.5px;font-weight:800;color:#e3f4f2;background:rgba(255,255,255,.14);border-radius:999px;padding:2px 8px}
+  header.top h1{font-size:21px;margin:8px 0 5px;letter-spacing:-.02em;line-height:1.32}
+  .lead{font-size:13px;color:#d3e5e3;margin:0;line-height:1.68;max-width:1040px}
+  .lead b{color:#fff}
+  .toprow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:11px}
+  header.top button.primary{background:#fff;border-color:#fff;color:#164743}
+  header.top button.primary:hover{background:#eaf6f4}
+  .privacy{display:inline-block;font-size:12px;font-weight:800;color:#c5f3dd;background:rgba(255,255,255,.12);border-radius:999px;padding:4px 10px}
+  .quickstart{margin-top:10px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#e2eeed;border-radius:10px;padding:8px 12px;font-size:12.5px;line-height:1.65}
+  .quickstart b{color:#fff;margin-right:6px}
+  .why{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+  .why div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:8px 10px;min-width:0}
+  .why b{display:block;font-size:12.5px;color:#fff;font-weight:900}
+  .why span{display:block;font-size:11px;color:#d3e5e3;line-height:1.5;margin-top:2px}
+  .disc{font-size:11.5px;color:#7a5a12;background:#fff8e6;border:1px solid #efd48a;border-radius:8px;padding:7px 10px;line-height:1.6;margin:10px 0 0}
+  header.top .disc{color:#ffe9b8;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18)}
+  .card{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0;box-shadow:var(--shadow)}
+  h2{font-size:15px;margin:0 0 8px;letter-spacing:-.01em}
+  h3{font-size:13.5px;margin:0 0 6px}
+  .sub{font-size:12px;color:var(--muted);line-height:1.6;margin:0 0 8px}
+  .sub b{color:var(--ink2)}
+  .row{display:flex;gap:10px;flex-wrap:wrap}
+  .field{display:flex;flex-direction:column;gap:3px;min-width:0}
+  .field label{font-size:11.5px;font-weight:700;color:var(--ink2)}
+  .field .hint{font-size:10.5px;color:var(--muted);line-height:1.4}
+  input[type=text],input[type=number],input[type=date],select,textarea{font:inherit;font-size:13px;color:var(--ink);background:#fff;border:1px solid var(--line2);border-radius:8px;padding:7px 9px;min-width:0;width:100%}
+  input:focus,select:focus,textarea:focus{outline:2px solid #9fd3cd;outline-offset:1px;border-color:var(--accent3)}
+  textarea{resize:vertical;min-height:54px}
+  button{font:inherit;font-size:12.5px;font-weight:800;cursor:pointer;border:1px solid var(--line2);background:#fff;color:var(--ink);border-radius:8px;padding:7px 11px;line-height:1.25}
+  button:hover{background:#f3f6fa}
+  button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  button.primary:hover{background:var(--accent2)}
+  button.danger{background:#fff;border-color:#e3a8a2;color:var(--bad)}
+  button.danger:hover{background:var(--badbg)}
+  button.big{font-size:13.5px;padding:10px 16px}
+  button.mini{font-size:11.5px;padding:4px 8px;border-radius:6px}
+  button.mini.danger{padding:4px 8px}
+  button:disabled{opacity:.5;cursor:not-allowed}
+  .grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+  .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+  .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+  .kpi{border:1px solid var(--line);border-radius:12px;padding:9px 11px;background:#fbfcfe;min-width:0}
+  .kpi span{display:block;font-size:10.5px;font-weight:800;color:var(--muted);letter-spacing:.03em;text-transform:uppercase}
+  .kpi b{display:block;font-size:17px;line-height:1.25;margin-top:2px;letter-spacing:-.02em}
+  .kpi small{display:block;font-size:10.5px;color:var(--muted);line-height:1.4;margin-top:1px}
+  .kpi.profit b{color:var(--ok)}
+  .kpi.profit.neg b{color:var(--bad)}
+  .kpi.best b{font-size:12.5px;line-height:1.35}
+  .warnbox{margin-top:9px;display:flex;flex-direction:column;gap:5px}
+  .warn{font-size:12px;line-height:1.5;border-radius:8px;padding:6px 9px;border:1px solid var(--line)}
+  .warn.ok{color:var(--ok);background:var(--okbg);border-color:#b6e3cd}
+  .warn.w-loss{color:var(--bad);background:var(--badbg);border-color:#f3c1bc}
+  .warn.w-thin,.warn.w-dim,.warn.w-ad{color:var(--warn);background:var(--warnbg);border-color:#f0d5a6}
+  .demo-banner{margin-top:12px;background:#fff6df;border:1px solid #efd48a;color:#6f4d08;border-radius:12px;padding:10px 13px;font-size:12.5px;line-height:1.65}
+  .demo-banner b{color:#5a3d04}
+  .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+  .tab{border:1px solid var(--line2);background:#fff;border-radius:10px 10px 0 0;padding:9px 14px;font-size:12.5px;font-weight:800;color:var(--ink2)}
+  .tab.on{background:var(--accent);border-color:var(--accent);color:#fff}
+  .pane{display:none}
+  .pane.on{display:block}
+  .toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:9px}
+  .toolbar .field{flex:1 1 180px}
+  .toolbar .field.narrow{flex:0 1 170px}
+  .count{font-size:11.5px;color:var(--muted);margin:0 0 6px}
+  .tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+  table.tbl{width:100%;border-collapse:collapse;font-size:12px;min-width:940px}
+  table.tbl th,table.tbl td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+  table.tbl th{background:#f5f7fb;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.03em;white-space:nowrap;position:sticky;top:0}
+  table.tbl tr:last-child td{border-bottom:0}
+  table.tbl td.num,table.tbl th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .pname{font-weight:800;font-size:12.5px}
+  .pcode{font-size:10.5px;color:var(--muted);margin-top:1px}
+  .acts{white-space:nowrap}
+  .acts button{margin-right:3px}
+  .chbadge{display:inline-block;font-size:10.5px;font-weight:800;border-radius:999px;padding:2px 8px;white-space:nowrap;border:1px solid transparent}
+  .ch-amazon_fba{background:#fdf0e6;color:#9a4a0b;border-color:#f0cba9}
+  .ch-amazon_fbm{background:#fdf0e6;color:#9a4a0b;border-color:#f0cba9}
+  .ch-shopify{background:#e7f6ec;color:#166534;border-color:#b5e0c3}
+  .ch-etsy{background:#fdecee;color:#a3303d;border-color:#f2c2c7}
+  .ch-ebay{background:#e9f1fd;color:#1d4f91;border-color:#bcd4f3}
+  .ch-custom{background:#f0eefb;color:#4b3d8f;border-color:#cdc6ee}
+  .mbadge,.sbadge{display:inline-block;font-size:11px;font-weight:800;border-radius:999px;padding:2px 8px;white-space:nowrap}
+  .mbadge.healthy,.sbadge.healthy{background:var(--okbg);color:var(--ok)}
+  .mbadge.watch,.sbadge.watch{background:#f1f6e6;color:#5c7415}
+  .mbadge.thin,.sbadge.thin{background:var(--warnbg);color:var(--warn)}
+  .mbadge.loss,.sbadge.loss{background:var(--badbg);color:var(--bad)}
+  .empty{padding:18px 10px;text-align:center;font-size:12.5px;color:var(--muted);line-height:1.6}
+  .formcard{margin:0 0 12px;border:1px solid #bfe0dc;background:#f6fbfa;border-radius:12px;padding:12px}
+  .formcard h3{margin:0 0 2px}
+  .formhint{font-size:11.5px;color:var(--muted);margin:0 0 8px;line-height:1.5}
+  .formhint.err{color:var(--bad);font-weight:700}
+  .fgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+  .fgrid .f2{grid-column:span 2}
+  .fgrid .f3{grid-column:span 3}
+  .fgrid .f6{grid-column:span 6}
+  .fsection{font-size:11px;font-weight:900;color:var(--accent);letter-spacing:.05em;text-transform:uppercase;margin:6px 0 0;grid-column:span 6;border-bottom:1px solid #cfe5e2;padding-bottom:2px}
+  .formacts{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px;align-items:center}
+  .undobar{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;background:#1f2a3a;color:#fff;border-radius:12px;padding:9px 12px;font-size:12.5px;display:flex;gap:10px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.25);z-index:50;max-width:94vw}
+  .undobar button{background:#fff;color:#1f2a3a;border-color:#fff;font-size:12px;padding:4px 10px}
+  .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:70px;background:#16202e;color:#fff;padding:9px 14px;border-radius:10px;font-size:12.5px;opacity:0;pointer-events:none;transition:opacity .18s;z-index:60;max-width:92vw;text-align:center;line-height:1.45}
+  .toast.on{opacity:1}
+  .calctop{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px}
+  .rcgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+  .rc{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fbfcfe;min-width:0}
+  .rc span{display:block;font-size:10.5px;font-weight:800;color:var(--muted);letter-spacing:.03em;text-transform:uppercase}
+  .rc b{display:block;font-size:19px;line-height:1.25;margin-top:2px;letter-spacing:-.02em}
+  .rc small{display:block;font-size:10.5px;color:var(--muted);line-height:1.45;margin-top:2px}
+  .rc.hl{border-color:#bfe0dc;background:#f3faf9}
+  .rc.hl b{color:var(--accent2)}
+  .rcstat{margin-top:9px;border:1px solid #bfe0dc;background:#f3faf9;border-radius:10px;padding:9px 12px;font-size:12.5px;line-height:1.6;color:var(--ink2)}
+  .rcacts{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+  table.cmp{width:100%;border-collapse:collapse;font-size:12.5px;min-width:520px}
+  table.cmp th,table.cmp td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:left}
+  table.cmp th{background:#f5f7fb;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+  table.cmp td.num,table.cmp th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  table.cmp tr.cur td{background:#f3faf9;font-weight:800}
+  table.cmp tr.best td:first-child:after{content:" ★ best";color:var(--ok);font-size:10.5px;font-weight:900}
+  .reportbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+  .reportmeta{font-size:12px;color:var(--muted)}
+  .dgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+  .dbox{border:1px solid var(--line);border-radius:12px;padding:11px 12px;background:#fbfcfe;min-width:0;display:flex;flex-direction:column;gap:7px}
+  .dbox p{font-size:12px;color:var(--muted);line-height:1.55;margin:0}
+  .dbox button,.dbox .filelbl{width:100%}
+  .dbox.dangerbox{border-color:#f3c1bc;background:#fffaf9}
+  .confirm{border:1px solid #e3a8a2;background:#fff;border-radius:9px;padding:9px;font-size:12px;line-height:1.55}
+  .confirm p{margin:0 0 7px;color:var(--ink2)}
+  .confirm button{margin:0 4px 4px 0;width:auto}
+  .filelbl{display:inline-block;border:1px solid var(--line2);background:#fff;border-radius:8px;padding:7px 10px;font-size:12.5px;font-weight:800;cursor:pointer;text-align:center}
+  .filelbl input{display:none}
+  .buycard{border:1px solid #f0cba9;background:#fff9f2;border-radius:12px;padding:11px 12px;display:flex;flex-direction:column;gap:7px;min-width:0}
+  .buycard p{font-size:12px;color:#70400f;line-height:1.55;margin:0}
+  .buycard a.primary{display:block;text-align:center;text-decoration:none;background:var(--accent);color:#fff;border-radius:9px;padding:11px 13px;font-size:13.5px;font-weight:900}
+  .buycard a.primary:hover{background:var(--accent2)}
+  .small{font-size:11px !important}
+  footer.foot{margin-top:16px;font-size:11.5px;color:var(--muted);line-height:1.6;text-align:center}
+  .formula{font-size:11.5px;color:var(--muted);line-height:1.65;background:#f7f9fc;border:1px solid var(--line);border-radius:10px;padding:9px 11px;margin-top:10px}
+  .formula b{color:var(--ink2)}
+
+  /* ---- report preview & print ---- */
+  .rpt{position:relative;overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 18px 14px;max-width:980px;margin:0 auto;font-size:11.5px;line-height:1.45;color:#111}
+  .rpt .rpthead{display:flex;align-items:center;gap:9px;margin-bottom:2px}
+  .rpt .rpthead .rlogo{flex:0 0 auto;display:block}
+  .rpt h1{font-size:19px;margin:0 0 2px;letter-spacing:-.02em}
+  .rpt h2{font-size:13px;margin:12px 0 5px;padding-bottom:3px;border-bottom:1.5px solid #333}
+  .rpt .pmeta{font-size:11px;color:#444;margin-bottom:6px}
+  .rpt table{width:100%;border-collapse:collapse;font-size:11px;margin-bottom:4px}
+  .rpt th,.rpt td{border:.6pt solid #999;padding:3px 5px;text-align:left;vertical-align:top;word-break:break-word}
+  .rpt th{background:#eef0f3;font-weight:700}
+  .rpt td.num,.rpt th.num{text-align:right;white-space:nowrap}
+  .rpt table.psum th{width:16%;white-space:nowrap;background:#f3f4f6}
+  .rpt table.pcomp{font-size:9.6px}
+  .rpt .pfoot{margin-top:10px;font-size:9.5px;color:#555;border-top:.6pt solid #999;padding-top:5px;line-height:1.5}
+  .rpt .pempty{font-size:12px;color:#555;padding:10px 0}
+  .rpt .pwm{position:absolute;left:-10%;right:-10%;top:42%;text-align:center;transform:rotate(-22deg);font-size:34px;font-weight:900;color:rgba(180,20,20,.16);letter-spacing:1px;pointer-events:none;white-space:nowrap}
+
+  @media(max-width:1060px){
+    .kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .grid4{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .fgrid{grid-template-columns:repeat(4,minmax(0,1fr))}
+    .fgrid .f3{grid-column:span 2}
+    .fgrid .f6{grid-column:span 4}
+    .fsection{grid-column:span 4}
+    .rcgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .dgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .why{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media(max-width:700px){
+    header.top h1{font-size:18px}
+    .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .grid4,.grid3,.grid2{grid-template-columns:1fr}
+    .fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .fgrid .f2,.fgrid .f3,.fgrid .f6{grid-column:span 2}
+    .fsection{grid-column:span 2}
+    .rcgrid{grid-template-columns:1fr 1fr}
+    .dgrid{grid-template-columns:1fr}
+    .why{grid-template-columns:1fr}
+    .tab{padding:8px 10px;font-size:12px}
+  }
+  @media print{
+    @page{size:A4;margin:11mm}
+    html,body{background:#fff !important;color:#111 !important}
+    body > *:not(#printArea){display:none !important}
+    #printArea{display:block !important}
+    #printArea .rpt{border:0 !important;border-radius:0 !important;padding:0 !important;max-width:none !important;overflow:visible !important;font-size:8.2pt;line-height:1.32}
+    #printArea .rpt h1{font-size:17pt;margin:0 0 1.2mm}
+    #printArea .rpt h2{font-size:10.4pt;margin:3mm 0 1.1mm;padding-bottom:.8mm;border-bottom:1.1pt solid #333}
+    #printArea .rpt .pmeta{font-size:8.2pt;color:#444;margin-bottom:1.8mm}
+    #printArea .rpt table{font-size:7.9pt;margin-bottom:2mm}
+    #printArea .rpt th,#printArea .rpt td{border:.6pt solid #8a8a8a;padding:.75mm 1.15mm}
+    #printArea .rpt table.psum th{width:19%}
+    #printArea .rpt table.pcomp{font-size:7.1pt}
+    #printArea .rpt tr,#printArea .rpt td,#printArea .rpt th,#printArea .rpt h2{page-break-inside:avoid}
+    #printArea .rpt .pfoot{font-size:7.1pt;margin-top:2.8mm;padding-top:1.2mm;line-height:1.4}
+    #printArea .rpt .pwm{position:fixed;left:0;right:0;top:42%;transform:rotate(-24deg);font-size:38pt;font-weight:900;color:rgba(180,20,20,.20);letter-spacing:1.5pt;z-index:999;pointer-events:none}
+  }
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="brandline"><span class="brand"><img class="bell" src="data:image/webp;base64,UklGRmwFAABXRUJQVlA4IGAFAACwJACdASqgAKAAPj0ci0OiIaEVTByoIAPEs4ULZCFhS6EcX2V5ZC1wE7MPos28fmf84P03f6r0wOqb3oxwVpANSTCia5bNJ3yv9ZiHb5YCHebEgXGBv5L9Eh4qp0KRAFfZg9kJ/1RWGiQki5ioZ82l3qeFVq7tA0go7y6RIe15pjbNUThivSFECaRoSTqmtt3zFzbvb9ztrkP1OKWDhu9/y0hUMVpQ8QHAWqgMIgPHWmBC0xujz69FnaEoiC+5pBqEjUO9mn4vWjRb+yyCiLvvZ3Qt7IxXbvDVKPT/AM4nGfpKOk2GDpXyQWsDtEJvZW2Z9bzFVn6OFmEIXntB8TnnvnprKnzDIaWm8U/j+okGoqQMQgb0FyZ07FgrGDjRCvbOwkOZejy4vDkaNDXgAAD+/79AHDDTnJy3nz5SPYcjgg+cndcdAjb+rCCjHux8gb4wn029lvnl+UFDFqjzlTmywx4Glu+HAEAfjneIaECtndlchG/nS1cULvoFEV6U89a+52nK0J+QgyJIihBmobeRqPM0BfcIOx1iuxRhYQCybqd6+U4MvUTYXZpKwoLRQjFKW7h1nTurScEyojWLhSKg9kQ7oluZQgbcxkCjtF4WE4TdgPbhGUCXoGR2j2mYfiH7odb/Og4u6L25y1nXBGac3F9YfgnlFoKv53CDaqeUxxVS1U8vWz7zDiwfHPPzHX8Tw+Gc//dIV9GH/OXeUSL/JtB1+DOdtuI/FRZq7jbwv9u7Vdm3+lh9Olsq4nXobBOrjGWg+Gb/9ZJ8rmbTGKjNbeenVLEcnBYdZZ4K2Hj5EDwr24aP0fprlATVh+3fo2ovfuVDnwI00aXdvkCRtbBLXXuBrhtKYQ5ilpVQSb5hmJnjEinVybCYrsWIL8DnrmvLhZmY0eJqauuMNKGxPSCLM2HuWiCu1jQ3YZeGVU79epbN3xqK/JW+FzxX4AdjwMI934KP1SZ+Ym6uyTm2vx72f0AzOK9hscnvWhJPM8UYoGUFlRlDuLYf4OhmrR4H2MGxfXwQ3gYl6HX+kcOrdSvFXriHEPH9io6812U1YZqgGd4b7Ek/RHgKXiNchlezrDOzinZWjnuN1VJndMREQ58gbYxJTCDDLJfTuatINWfPzYGxzCEs4UmhfcXNK1/vDA/rfKo3rQp4RbEOJUJcSYR62uPLMYCneaFDdtAWQuGdy1L0sbf7ofXy+IBhxVa3sq0Hf5z3KaFbhYeUsAnT9BP9iWdE+q6DOXu8772y/L3qvcsoY27sp3wujDuMzONAnct4SjKFeYDZ8tioyDE22D3j5Luoe8RDCcjAMxurHLgFC3JrQ5CEB4AQY0ZCL+Xo+BUbblKt2OCxPNomBtK1600+UWA9ia1KVKx0ET1sa4hb3EMnYH5fy76SLsh44KbVX39IxBkEc7ZQC09gGZbGh7EtQOY6QpQrxG3+gkvQgCf68yeHROmBTzK2N/u9YSRWArOeZsWDcri+9UU+/TZv0C5Y1iYnlLBl3+Ha+lvdcAlw6CgO/90dfPllUoOit55BtLUbKW4OdcTwJ16pahW5ds3JoKjHOBFYkn8RoJ5mDw8WaXeQONShwbEEQ0fSMOQKLrwL9F4NXOU9MZ1nNEXKxcZTq5WwOiMnQQp1JLWq2nKCMesy+av2N73bRM0qukDo9qTxfLfsjOzp5dwkYlqj4igTw4UPtNGBGMxtRiW9nAUCPxndw6AxcSzVMa6tAsETeveN3BDdtBO362JNiKuBOkf6v8eaz06pF9Wr25x6ReXAm5IDSiXb3uVT+6a9qfzuxCgiXCJR44SW3qoOaH+kSySBQjbBcsgtydsT1d1FAAAAAA==" alt="Elloo" width="36" height="36" style="width:36px;height:36px;border-radius:8px;background:#fff;padding:2px;object-fit:contain;display:inline-block;vertical-align:middle;"><span>SellerProfit Pro</span></span><span class="branden">MULTI-CHANNEL MARGIN &amp; BREAK-EVEN CALCULATOR</span><span class="ver">v1.0</span></div>
+  <h1>Know your real profit per SKU on Amazon FBA/FBM, Shopify, Etsy &amp; eBay — and the exact price you need to hit your margin</h1>
+  <p class="lead">Stop fighting broken spreadsheet formulas. Add each SKU once with its <b>COGS, freight, duty, packaging, ads, returns and package dimensions</b>, pick your <b>channel</b> (Amazon FBA/FBM · Shopify · Etsy · eBay · Custom), and SellerProfit Pro applies that channel's <b>referral fee, payment processing fee, listing fee</b> and <b>dimensional-weight shipping</b> automatically. See <b>net profit, margin %, ROI, break-even price and break-even ROAS</b> for every SKU, <b>reverse-calculate</b> the price you need for a 25% or 35% margin, compare the same SKU across channels, then print an <b>A4/Letter executive margin report</b>. One HTML file · no install · no sign-up · USD/EUR/GBP/CAD · works offline and never sends your data anywhere.</p>
+  <div class="toprow">
+    <button class="primary big" id="sample" type="button">Load sample store (9 SKUs · 5 channels)</button>
+    <span class="privacy">100% browser-local · 0 network requests · 0 CDN / fonts</span>
+  </div>
+  <div class="quickstart"><b>10-second tour</b>① [Load sample store] → ② review the KPI strip and red flags → ③ open a SKU's Edit to see how fees &amp; dimensional weight are applied → ④ [Break-Even &amp; Target Price] for the price you need → ⑤ [Margin Report] → Print / Save as PDF → ⑥ [Backup &amp; Export] for CSV &amp; JSON.</div>
+  <div class="why" aria-label="Four promises of SellerProfit Pro">
+    <div><b>Multi-channel fee engine</b><span>Amazon FBA/FBM · Shopify · Etsy · eBay · Custom presets for referral, payment, listing and fulfillment fees</span></div>
+    <div><b>Break-even &amp; target price</b><span>Reverse-calculate the minimum price and the price for a 25% / 35% margin or a target ROAS</span></div>
+    <div><b>Dimensional weight &amp; duty</b><span>L×W×H ÷ divisor vs actual weight · inbound freight · duty % · returns · ad spend (TACOS)</span></div>
+    <div><b>Report, CSV, JSON</b><span>A4/Letter executive margin report · Excel-safe UTF-8 CSV ×2 · JSON backup &amp; restore · zero cloud</span></div>
+  </div>
+  <p class="disc" id="discTop">SellerProfit Pro is a profit-planning aid based on the fee rates and costs you enter. Fee schedules change — confirm current rates with each marketplace. Everything you type stays in this browser (localStorage); nothing is uploaded. Clearing browser storage deletes your data, so download a JSON backup regularly.</p>
+</div></header>
+
+<div class="wrap">
+<!--DEMO-ONLY-->
+  <script>
+  window.__SPP_DEMO_MSG__={
+    wm:"TRIAL VERSION — SellerProfit Pro (not for commercial use)",
+    limit:"Trial version: you can save up to 5 SKUs. SellerProfit Pro is unlimited — $14 one-time.",
+    csv:"CSV export is a Pro feature ($14 one-time).",
+    json:"JSON backup & restore is a Pro feature ($14 one-time).",
+    sample:"Sample data loaded — the trial version shows the first 5 SKUs.",
+    cleared:"Trial data cleared — start fresh."
+  };
+  </script>
+  <div class="demo-banner" id="demoBanner"><b>Trial version</b> — save up to <b>5 SKUs</b>, printed reports carry a <b>trial watermark</b>, and <b>CSV / JSON export</b> is locked. <b>SellerProfit Pro</b> is <b>$14 one-time</b>: unlimited SKUs, clean reports, CSV &amp; JSON export. <a href="#buy" style="color:#7a4b00;font-weight:800">Get Pro — $14</a></div>
+
+<div id="bundleBar" style="margin-top:8px;padding:10px 12px;border:1px solid #bfe3d4;background:#f1fbf6;color:#0f3d33;border-radius:10px;font-size:12.5px;line-height:1.65"><b>Runs right in your browser — no install. One-time payment, yours for life.</b><span style="display:block;margin-top:3px">Save with a bundle: <a href="https://buy.polar.sh/polar_cl_hwjOWjnWm9XqFWCxZoffIaKJJTDVMaNfP0ITd0QUhzO" target="_blank" rel="noopener" style="font-weight:800;color:#0e5b48">Solo Founder Pack (G1–G5) — $39</a> (save $30) · <a href="https://buy.polar.sh/polar_cl_jP7HaB1ShwvK5AHg51olHJEXlbRv0GqgiQFe12wY1bP" target="_blank" rel="noopener" style="font-weight:800;color:#0e5b48">Creator &amp; Maker Pack (G6–G10) — $35</a> (save $19)</span></div>
+<!--/DEMO-ONLY-->
+
+<section class="card" id="settingsCard">
+  <h2>Store settings</h2>
+  <p class="sub">These apply to every SKU. <b>Currency</b> only changes the symbol (values are not converted). <b>Unit system</b> switches weight/dimension labels and the default dimensional-weight divisor. <b>Fixed monthly costs</b> (marketplace subscriptions, apps) are allocated across SKUs by revenue share in the CSV breakdown and subtracted in "Net after fixed".</p>
+  <div class="grid4">
+    <div class="field"><label for="sStore">Store name (report header)</label><input id="sStore" type="text" maxlength="60" autocomplete="off" placeholder="e.g. Northlight Goods Co."></div>
+    <div class="field"><label for="sPeriod">Reporting period</label><input id="sPeriod" type="text" maxlength="40" autocomplete="off" placeholder="e.g. December 2026"></div>
+    <div class="field"><label for="sCurrency">Currency</label><select id="sCurrency"><option value="USD">USD — $</option><option value="EUR">EUR — €</option><option value="GBP">GBP — £</option><option value="CAD">CAD — C$</option></select></div>
+    <div class="field"><label for="sUnits">Unit system</label><select id="sUnits"><option value="imperial">Imperial — lb / in</option><option value="metric">Metric — kg / cm</option></select></div>
+    <div class="field"><label for="sDivisor">Dim-weight divisor <span class="hint">(in³/lb or cm³/kg)</span></label><input id="sDivisor" type="number" min="1" step="1" inputmode="decimal"></div>
+    <div class="field"><label for="sShipRate" id="lblShipRate">Shipping rate ($/lb)</label><input id="sShipRate" type="number" min="0" step="0.01" inputmode="decimal"></div>
+    <div class="field"><label for="sShipFlat">Flat handling per shipment ($)</label><input id="sShipFlat" type="number" min="0" step="0.01" inputmode="decimal"></div>
+    <div class="field"><label for="sFixed">Fixed monthly costs ($)</label><input id="sFixed" type="number" min="0" step="0.01" inputmode="decimal"></div>
+  </div>
+  <div class="formula"><b>Fulfillment / shipping rule:</b> Amazon FBA uses the SKU's <b>fulfillment fee</b> (you enter it per SKU). Amazon FBM, Shopify, Etsy, eBay and Custom use <b>billable weight × shipping rate + flat handling</b>, where <b>billable weight = max(actual weight, L × W × H ÷ divisor)</b>, rounded up to 0.1. <b>Duty</b> applies to (COGS + inbound freight). <b>Ad spend</b> is TACOS — a % of selling price per unit sold.</div>
+</section>
+
+<section class="card" id="kpiCard">
+  <h2>Store summary <span class="sub" style="font-weight:400">— updates as you type</span></h2>
+  <div class="kpis" id="kpiStrip">
+    <div class="kpi"><span>SKUs</span><b id="kpiSkus">0</b><small id="kpiSkusSub">in catalog</small></div>
+    <div class="kpi"><span>Units / month</span><b id="kpiUnits">0</b><small id="kpiUnitsSub">all channels</small></div>
+    <div class="kpi"><span>Net revenue / mo</span><b id="kpiRevenue">$0.00</b><small id="kpiRevenueSub">after returns</small></div>
+    <div class="kpi profit" id="kpiProfitBox"><span>Net profit / mo</span><b id="kpiProfit">$0.00</b><small id="kpiProfitSub">before fixed costs</small></div>
+    <div class="kpi"><span>Blended margin</span><b id="kpiMargin">0.0%</b><small id="kpiMarginSub">of gross sales</small></div>
+    <div class="kpi" id="kpiAfterBox"><span>After fixed costs</span><b id="kpiAfterFixed">$0.00</b><small id="kpiAfterSub">fixed $0.00 / mo</small></div>
+    <div class="kpi best"><span>Top SKU by margin</span><b id="kpiBest">—</b><small id="kpiBestSub">no SKUs yet</small></div>
+  </div>
+  <div id="warnBox" class="warnbox" aria-live="polite"></div>
+</section>
+
+<nav class="tabs" id="mainTabs" role="tablist" aria-label="SellerProfit Pro sections">
+  <button class="tab on" id="tab-catalog" type="button" role="tab" aria-selected="true" data-tab="catalog">SKU Catalog</button>
+  <button class="tab" id="tab-calc" type="button" role="tab" aria-selected="false" data-tab="calc">Break-Even &amp; Target Price</button>
+  <button class="tab" id="tab-report" type="button" role="tab" aria-selected="false" data-tab="report">Margin Report</button>
+  <button class="tab" id="tab-data" type="button" role="tab" aria-selected="false" data-tab="data">Backup &amp; Export</button>
+</nav>
+
+<!-- ============ CATALOG ============ -->
+<div class="pane on" id="pane-catalog" role="tabpanel" aria-labelledby="tab-catalog">
+  <section class="card">
+    <h2>SKU catalog <span class="sub" style="font-weight:400">— net profit, margin, ROI and break-even for every product</span></h2>
+    <div class="toolbar">
+      <div class="field"><label for="search">Search product or SKU code</label><input id="search" type="text" placeholder="e.g. candle, BAM-CUT-3" autocomplete="off"></div>
+      <div class="field narrow"><label for="filterCh">Channel</label><select id="filterCh"><option value="all">All channels</option></select></div>
+      <div class="field narrow"><label for="sortBy">Sort by</label><select id="sortBy">
+        <option value="default">Added order</option>
+        <option value="margin_desc">Margin % — high to low</option>
+        <option value="margin_asc">Margin % — low to high</option>
+        <option value="profit_desc">Monthly net profit — high to low</option>
+        <option value="profit_asc">Monthly net profit — low to high</option>
+        <option value="revenue_desc">Net revenue — high to low</option>
+        <option value="price_desc">Price — high to low</option>
+        <option value="name_asc">Product name A–Z</option>
+      </select></div>
+      <button class="primary" id="addSkuBtn" type="button">+ Add SKU</button>
+    </div>
+
+    <div class="formcard" id="skuForm" hidden>
+      <h3 id="formTitle">Add SKU</h3>
+      <p class="formhint" id="formHint">Enter one product. Fees auto-fill from the channel preset — edit them if your category differs.</p>
+      <div class="fgrid">
+        <div class="field f3"><label for="fName">Product name *</label><input id="fName" type="text" maxlength="80" autocomplete="off" placeholder="e.g. Bamboo Cutting Board Set"></div>
+        <div class="field f2"><label for="fCode">SKU code</label><input id="fCode" type="text" maxlength="30" autocomplete="off" placeholder="e.g. BAM-CUT-3"></div>
+        <div class="field f1"><label for="fChannel">Channel</label><select id="fChannel"></select></div>
+
+        <div class="fsection">Price &amp; volume</div>
+        <div class="field f2"><label for="fPrice">Selling price *</label><input id="fPrice" type="number" min="0" step="0.01" inputmode="decimal" placeholder="34.99"></div>
+        <div class="field f2"><label for="fUnits">Units sold / month</label><input id="fUnits" type="number" min="0" step="1" inputmode="decimal" placeholder="420"></div>
+        <div class="field f2"><label for="fMemo">Note (optional)</label><input id="fMemo" type="text" maxlength="200" autocomplete="off" placeholder="e.g. Q4 gift bundle"></div>
+
+        <div class="fsection">Product costs</div>
+        <div class="field f1"><label for="fCogs">COGS / unit</label><input id="fCogs" type="number" min="0" step="0.01" inputmode="decimal"></div>
+        <div class="field f1"><label for="fInbound">Inbound freight / unit</label><input id="fInbound" type="number" min="0" step="0.01" inputmode="decimal"></div>
+        <div class="field f1"><label for="fDuty">Duty / customs %</label><input id="fDuty" type="number" min="0" max="100" step="0.1" inputmode="decimal"></div>
+        <div class="field f1"><label for="fPack">Packaging / unit</label><input id="fPack" type="number" min="0" step="0.01" inputmode="decimal"></div>
+        <div class="field f1"><label for="fAd">Ad spend % of price (TACOS)</label><input id="fAd" type="number" min="0" max="100" step="0.1" inputmode="decimal"></div>
+        <div class="field f1"><label for="fReturns">Return rate %</label><input id="fReturns" type="number" min="0" max="100" step="0.1" inputmode="decimal"></div>
+
+        <div class="fsection">Package &amp; shipping (dimensional weight)</div>
+        <div class="field f1"><label for="fWeight">Actual weight (<span class="uw">lb</span>)</label><input id="fWeight" type="number" min="0" step="0.01" inputmode="decimal"></div>
+        <div class="field f1"><label for="fLen">Length (<span class="ud">in</span>)</label><input id="fLen" type="number" min="0" step="0.01" inputmode="decimal"></div>
+        <div class="field f1"><label for="fWid">Width (<span class="ud">in</span>)</label><input id="fWid" type="number" min="0" step="0.01" inputmode="decimal"></div>
+        <div class="field f1"><label for="fHgt">Height (<span class="ud">in</span>)</label><input id="fHgt" type="number" min="0" step="0.01" inputmode="decimal"></div>
+        <div class="field f2" id="fbaRow"><label for="fFulfill">Amazon FBA fulfillment fee / unit ($)</label><input id="fFulfill" type="number" min="0" step="0.01" inputmode="decimal"><span class="hint">Used only for Amazon FBA. Other channels ship by billable weight.</span></div>
+
+        <div class="fsection">Channel fees (auto-filled from the preset — editable)</div>
+        <div class="field f1"><label for="fRefPct">Referral / marketplace fee %</label><input id="fRefPct" type="number" min="0" max="100" step="0.01" inputmode="decimal"></div>
+        <div class="field f1"><label for="fPayPct">Payment processing %</label><input id="fPayPct" type="number" min="0" max="100" step="0.01" inputmode="decimal"></div>
+        <div class="field f1"><label for="fPayFixed">Payment fixed fee / order ($)</label><input id="fPayFixed" type="number" min="0" step="0.01" inputmode="decimal"></div>
+        <div class="field f1"><label for="fListing">Listing fee / unit ($)</label><input id="fListing" type="number" min="0" step="0.01" inputmode="decimal"></div>
+        <div class="field f2" style="justify-content:flex-end"><button type="button" id="fFeeReset">Reset fees to channel preset</button></div>
+      </div>
+      <div class="formacts">
+        <button class="primary" id="fSave" type="button">Save SKU</button>
+        <button id="fCancel" type="button">Cancel</button>
+        <span class="formhint" id="formErr" style="margin:0;color:var(--bad);font-weight:700"></span>
+      </div>
+    </div>
+
+    <p class="count" id="skuCount">0 SKUs</p>
+    <div class="tblwrap">
+      <table class="tbl" id="skuTable">
+        <thead><tr>
+          <th>Product</th><th>Channel</th><th class="num">Price</th><th class="num">Units/mo</th>
+          <th class="num">Net / unit</th><th class="num">Monthly net</th><th class="num">Margin</th>
+          <th class="num">ROI</th><th class="num">Break-even</th><th>Status</th><th>Actions</th>
+        </tr></thead>
+        <tbody id="skuRows"></tbody>
+      </table>
+    </div>
+    <div class="empty" id="emptyState">No SKUs yet — click <b>+ Add SKU</b> or <b>Load sample store</b>.</div>
+    <div class="undobar" id="undoBar" hidden><span id="undoText">SKU deleted</span><button id="undoBtn" type="button">Undo</button></div>
+  </section>
+</div>
+
+<!-- ============ BREAK-EVEN & TARGET PRICE ============ -->
+<div class="pane" id="pane-calc" role="tabpanel" aria-labelledby="tab-calc">
+  <section class="card">
+    <h2>Break-even price &amp; target margin reverse calculator</h2>
+    <p class="sub">Pick a SKU, then enter the <b>net margin</b> you want and the <b>ROAS</b> your ads need to return. SellerProfit Pro inverts all fees, ad spend, shipping, duty and returns to tell you the <b>lowest price that doesn't lose money</b> and the <b>price that hits your margin</b> — at your current ad rate and at the target ROAS.</p>
+    <div class="calctop">
+      <div class="field" style="flex:1 1 300px"><label for="calcSku">SKU</label><select id="calcSku"></select></div>
+      <div class="field" style="flex:0 1 170px"><label for="calcMargin">Target net margin %</label><input id="calcMargin" type="number" min="0" max="99" step="0.5" inputmode="decimal" value="25"></div>
+      <div class="field" style="flex:0 1 170px"><label for="calcRoas">Target ROAS (×)</label><input id="calcRoas" type="number" min="0.1" step="0.1" inputmode="decimal" value="4"></div>
+    </div>
+    <div class="rcgrid">
+      <div class="rc hl"><span>Break-Even Price</span><b id="rcBe">—</b><small>Lowest price at zero profit (your current ad %)</small></div>
+      <div class="rc hl"><span>Target Price</span><b id="rcTarget">—</b><small>Price that delivers your target net margin</small></div>
+      <div class="rc"><span>Break-Even Price at Target ROAS</span><b id="rcBeRoas">—</b><small>If ad spend = price ÷ target ROAS</small></div>
+      <div class="rc"><span>Target Price at Target ROAS</span><b id="rcRoasTarget">—</b><small>Target margin with ad spend at target ROAS</small></div>
+      <div class="rc"><span>Break-Even ROAS</span><b id="rcBreakEvenRoas">—</b><small>At the current price — below this ROAS you lose money</small></div>
+      <div class="rc"><span>Max Ad Spend / Unit</span><b id="rcMaxAd">—</b><small>Total ad budget per unit before profit hits $0</small></div>
+      <div class="rc"><span>Current Price Position</span><b id="rcCurrent" style="font-size:13px;line-height:1.45">—</b><small>Current price · profit per unit · margin</small></div>
+      <div class="rc"><span>Gap to Target Price</span><b id="rcGap">—</b><small>Target price minus current price</small></div>
+    </div>
+    <div class="rcstat" id="rcStatus">Add a SKU to run the calculator.</div>
+    <div class="rcacts"><button class="primary" id="rcApply" type="button" disabled>Apply target price to this SKU</button></div>
+  </section>
+
+  <section class="card">
+    <h2>Same SKU, every channel <span class="sub" style="font-weight:400">— net profit per unit if you sold this product there</span></h2>
+    <p class="sub">Uses each channel's preset referral, payment, listing and fulfillment rules with this SKU's costs. Amazon FBA uses this SKU's fulfillment fee; the other channels ship by billable weight. ★ marks the most profitable channel.</p>
+    <div class="tblwrap"><table class="cmp" id="calcCompare">
+      <thead><tr><th>Channel</th><th class="num">Net profit / unit</th><th class="num">Margin</th><th class="num">vs current channel</th></tr></thead>
+      <tbody id="calcCompareRows"></tbody>
+    </table></div>
+    <div class="formula"><b>Worksheet:</b> Contribution rate = (1 − return rate) × (1 − referral % − payment %) − ad %. Fixed per-unit costs = fixed fee × (1 − return rate) + listing fee + fulfillment/shipping + COGS + inbound freight + duty + packaging. <b>Break-even price = fixed per-unit costs ÷ contribution rate.</b> <b>Target price = fixed per-unit costs ÷ (contribution rate − target margin).</b> <b>Break-even ROAS = price ÷ (net profit + ad spend per unit).</b></div>
+  </section>
+</div>
+
+<!-- ============ MARGIN REPORT ============ -->
+<div class="pane" id="pane-report" role="tabpanel" aria-labelledby="tab-report">
+  <section class="card">
+    <h2>Executive margin report <span class="sub" style="font-weight:400">— A4 / Letter, print or save as PDF</span></h2>
+    <div class="reportbar">
+      <button class="primary big" id="printBtn" type="button">Print / Save as PDF</button>
+      <span class="reportmeta" id="reportMeta"></span>
+    </div>
+    <p class="sub">The report includes the executive summary, a SKU margin summary, break-even &amp; target prices, and a channel comparison table — formatted for A4 and US Letter. Use your browser's <b>Save as PDF</b> destination to keep a copy.</p>
+    <div id="reportPreview"></div>
+  </section>
+</div>
+
+<!-- ============ BACKUP & EXPORT ============ -->
+<div class="pane" id="pane-data" role="tabpanel" aria-labelledby="tab-data">
+  <section class="card" id="dataHeader">
+    <h2>Backup &amp; export</h2>
+    <p class="sub">Your catalog lives only in this browser. Export CSV for spreadsheets, and keep a JSON backup so you can restore on another device or browser.</p>
+  </section>
+
+<!--DEMO-ONLY-->
+  <section class="card" id="dataDemo">
+    <div class="dgrid">
+      <div class="dbox">
+        <h3>CSV export</h3>
+        <p>UTF-8 with BOM · Excel formula-injection guard · opens in Excel, Numbers and Google Sheets.</p>
+        <button class="locked" data-lock="csv" type="button">Download SKU margins CSV — Pro</button>
+        <button class="locked" data-lock="csv" type="button">Download cost breakdown CSV — Pro</button>
+      </div>
+      <div class="dbox">
+        <h3>JSON backup &amp; restore</h3>
+        <p>One file with settings and every SKU. Restore overwrites the catalog in this browser.</p>
+        <button class="locked" data-lock="json" type="button">Save JSON backup — Pro</button>
+        <button class="locked" data-lock="json" type="button">Restore from JSON — Pro</button>
+      </div>
+      <div class="dbox">
+        <h3>Trial data</h3>
+        <p>This trial keeps up to 5 SKUs in this browser only. Clear them to start over.</p>
+        <button id="demoClear" type="button">Clear trial data</button>
+      </div>
+      <div class="buycard" id="buy">
+        <h3>Get SellerProfit Pro</h3>
+        <p><b>$14 one-time</b> · lifetime access · unlimited SKUs · watermark-free A4/Letter reports · CSV &amp; JSON export.</p>
+        <a class="primary" id="buyLink" href="https://buy.polar.sh/polar_cl_Y7IlbJLU0sAB7vNwKEmK01bQZo5CHIwELjs3m3z2nIS" target="_blank" rel="noopener">Buy SellerProfit Pro — $14</a>
+        <p class="small">Secure checkout and instant download by Polar.</p>
+      </div>
+    </div>
+  </section>
+<!--/DEMO-ONLY-->
+</div>
+
+<footer class="foot">SellerProfit Pro v1.0 · single HTML file · 100% browser-local (localStorage) · no account, no CDN, no network requests.</footer>
+</div>
+
+<div id="printArea"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+var DEMO=true;
+var DM=window['__SPP_DEMO'+'_MSG__']||{};
+var DEMO_MAX_SKUS=5, PRO_MAX_SKUS=100000;
+var MAX_SKUS=DEMO?DEMO_MAX_SKUS:PRO_MAX_SKUS;
+var LS_SKUS='sellerprofit_v1_skus', LS_SET='sellerprofit_v1_settings';
+var WM=DM.wm||null;
+var CUR_SYM={USD:'$', EUR:'\u20ac', GBP:'\u00a3', CAD:'C$'};
+var CHANNELS=[
+  {key:'amazon_fba', label:'Amazon FBA', refPct:15, payPct:0, payFixed:0, listingFee:0, note:'Referral 15% \u00b7 fulfillment fee per SKU'},
+  {key:'amazon_fbm', label:'Amazon FBM', refPct:15, payPct:0, payFixed:0, listingFee:0, note:'Referral 15% \u00b7 you ship (billable weight)'},
+  {key:'shopify', label:'Shopify', refPct:0, payPct:2.9, payFixed:0.30, listingFee:0, note:'Online card 2.9% + $0.30'},
+  {key:'etsy', label:'Etsy', refPct:6.5, payPct:3.0, payFixed:0.25, listingFee:0.20, note:'Transaction 6.5% \u00b7 payment 3% + $0.25 \u00b7 listing $0.20'},
+  {key:'ebay', label:'eBay', refPct:13.25, payPct:0, payFixed:0.30, listingFee:0, note:'Final value fee 13.25% + $0.30'},
+  {key:'custom', label:'Custom', refPct:0, payPct:0, payFixed:0, listingFee:0, note:'Set your own fees'}
+];
+var CMP_KEYS=['amazon_fba','amazon_fbm','shopify','etsy','ebay'];
+var STATUS_LABEL={healthy:'Healthy', watch:'Watch', thin:'Thin', loss:'Loss'};
+
+/* (id, name, code, channel, price, units, cogs, inbound, duty%, packaging, ad%, returns%, weight, len, wid, hgt, fulfill, refPct, payPct, payFixed, listing, memo) */
+var SAMPLE_SKUS=[
+  {id:'s1', name:'Bamboo Cutting Board Set', code:'BAM-CUT-3', channel:'amazon_fba', price:34.99, units:420, cogs:6.40, inbound:1.10, duty:8, packaging:0.65, ad:12, returns:4, weight:1.4, len:12, wid:9, hgt:1.5, fulfill:4.75, refPct:15, payPct:0, payFixed:0, listing:0, memo:'Q4 gift bundle \u2014 main hero SKU'},
+  {id:'s2', name:'Ceramic Pour-Over Mug', code:'CER-MUG-1', channel:'shopify', price:28.00, units:260, cogs:5.20, inbound:0.90, duty:6, packaging:0.50, ad:15, returns:2, weight:1.1, len:6, wid:5, hgt:5, fulfill:0, refPct:0, payPct:2.9, payFixed:0.30, listing:0, memo:'DTC bestseller'},
+  {id:'s3', name:'Insulated Water Bottle 32oz', code:'BTL-32OZ', channel:'amazon_fba', price:29.99, units:640, cogs:4.90, inbound:0.85, duty:7, packaging:0.55, ad:22, returns:5, weight:1.9, len:12, wid:4, hgt:4, fulfill:5.20, refPct:15, payPct:0, payFixed:0, listing:0, memo:'Heavy ad spend \u2014 watch margin'},
+  {id:'s4', name:'Hand-Poured Soy Candle', code:'CND-SOY-1', channel:'etsy', price:22.00, units:180, cogs:3.80, inbound:0.40, duty:0, packaging:0.75, ad:20, returns:1, weight:1.0, len:4, wid:4, hgt:4, fulfill:0, refPct:6.5, payPct:3.0, payFixed:0.25, listing:0.20, memo:'Offsite ads included in 20% TACOS'},
+  {id:'s5', name:'Linen Tote Bag', code:'TOTE-LIN', channel:'shopify', price:32.00, units:140, cogs:7.50, inbound:0.60, duty:12, packaging:0.40, ad:10, returns:2, weight:0.8, len:15, wid:13, hgt:2, fulfill:0, refPct:0, payPct:2.9, payFixed:0.30, listing:0, memo:'Bulky \u2014 dimensional weight applies'},
+  {id:'s6', name:'Leather Card Wallet', code:'WLT-CRD-2', channel:'ebay', price:18.50, units:95, cogs:2.10, inbound:0.25, duty:5, packaging:0.30, ad:8, returns:3, weight:0.2, len:5, wid:4, hgt:1, fulfill:0, refPct:13.25, payPct:0, payFixed:0.30, listing:0, memo:'Refurbished leather'},
+  {id:'s7', name:'Stainless Steel Earrings', code:'EAR-SS-1', channel:'etsy', price:16.00, units:310, cogs:1.80, inbound:0.10, duty:4, packaging:0.20, ad:18, returns:2, weight:0.05, len:3, wid:2, hgt:0.5, fulfill:0, refPct:6.5, payPct:3.0, payFixed:0.25, listing:0.20, memo:'Lightweight \u2014 billed at 0.1 lb minimum step'},
+  {id:'s8', name:'Portable Blender \u2014 Wholesale', code:'BLN-PRO-8', channel:'custom', price:31.00, units:70, cogs:14.00, inbound:1.80, duty:9, packaging:1.10, ad:5, returns:1, weight:2.4, len:14, wid:10, hgt:10, fulfill:0, refPct:0, payPct:2.5, payFixed:0.20, listing:0, memo:'Custom B2B channel \u2014 thin margin, oversized box'},
+  {id:'s9', name:'Glass Food Containers 3-Pack', code:'GLF-3PK', channel:'amazon_fba', price:24.99, units:110, cogs:12.50, inbound:1.50, duty:9, packaging:0.90, ad:15, returns:4, weight:3.2, len:12, wid:10, hgt:6, fulfill:8.10, refPct:15, payPct:0, payFixed:0, listing:0, memo:'Losing money \u2014 raise price above break-even'}
+];
+
+var state={settings:defaultSettings(), skus:[]};
+var editingId=null, calcId=null;
+var undoRec=null, undoTimer=null;
+var TODAY=todayIso();
+
+function el(id){ return document.getElementById(id); }
+function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function pad2(n){ return (n<10?'0':'')+n; }
+function todayIso(){ var d=new Date(); return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate()); }
+function clamp(v,a,b){ v=Number(v); if(!isFinite(v)) v=a; return v<a?a:(v>b?b:v); }
+function numOr(v,d){ if(v===null||v===undefined||v==='') return d; var q=Number(v); return isFinite(q)?q:d; }
+function round2(n){ return Math.round((Number(n)+Number.EPSILON*Math.sign(Number(n)||1))*100)/100; }
+function fmt2(n){ var v=round2(n); if(Math.abs(v)<0.005) v=0; return v.toLocaleString('en-US',{minimumFractionDigits:2, maximumFractionDigits:2}); }
+function money(n){ n=Number(n)||0; var neg=n<-0.004999; return (neg?'-':'')+CUR_SYM[curKey()]+fmt2(Math.abs(n)); }
+function curKey(){ var c=state.settings.currency; return CUR_SYM[c]?c:'USD'; }
+function pct1(n){ var v=Math.round((Number(n)||0)*10)/10; return (v===0?0:v).toFixed(1)+'%'; }
+function fmtInt(n){ return Math.round(Number(n)||0).toLocaleString('en-US'); }
+var uidSeq=0;
+function uid(p){ uidSeq++; return (p||'s')+Date.now().toString(36)+uidSeq.toString(36)+Math.floor(Math.random()*1296).toString(36); }
+function toast(msg){ var t=el('toast'); if(!t||!msg) return; t.textContent=msg; t.classList.add('on'); clearTimeout(toast._t); toast._t=setTimeout(function(){ t.classList.remove('on'); }, 3000); }
+function on(id, evt, fn){ var n=el(id); if(n) n.addEventListener(evt, fn); }
+function chByKey(k){ for(var i=0;i<CHANNELS.length;i++){ if(CHANNELS[i].key===k) return CHANNELS[i]; } return CHANNELS[0]; }
+function chLabel(k){ return chByKey(k).label; }
+
+/* ---------- data model ---------- */
+function defaultSettings(){
+  return {storeName:'Northlight Goods Co.', period:'December 2026', currency:'USD', units:'imperial',
+    divisor:139, shipRate:0.80, shipFlat:0, fixedMonthly:39.99, targetMargin:25, targetRoas:4};
+}
+function normSettings(s){
+  s=(s&&typeof s==='object')?s:{};
+  var units=(s.units==='metric')?'metric':'imperial';
+  var defDiv=units==='metric'?5000:139;
+  var cur=(s.currency==='EUR'||s.currency==='GBP'||s.currency==='CAD')?s.currency:'USD';
+  var div=numOr(s.divisor, defDiv); if(!(div>0)) div=defDiv;
+  var sr=numOr(s.shipRate, 0.80); if(sr<0) sr=0;
+  var sf=numOr(s.shipFlat, 0); if(sf<0) sf=0;
+  var fx=numOr(s.fixedMonthly, 39.99); if(fx<0) fx=0;
+  return {storeName:String(s.storeName==null?defaultSettings().storeName:s.storeName).slice(0,60),
+    period:String(s.period==null?defaultSettings().period:s.period).slice(0,40),
+    currency:cur, units:units, divisor:div, shipRate:sr, shipFlat:sf, fixedMonthly:fx,
+    targetMargin:clamp(numOr(s.targetMargin,25),0,99),
+    targetRoas:Math.max(0.1, numOr(s.targetRoas,4))};
+}
+function normalizeSku(x){
+  x=(x&&typeof x==='object')?x:{};
+  var ch=chByKey(x.channel);
+  function nn(v,d){ var q=numOr(v,d); return q<0?0:q; }
+  var payFixed=numOr(x.payFixed==null?ch.payFixed:x.payFixed, 0);
+  var listing=numOr(x.listing==null?ch.listingFee:x.listing, 0);
+  return {id:String(x.id||uid('s')),
+    name:String(x.name==null?'':x.name).trim().slice(0,80),
+    code:String(x.code==null?'':x.code).trim().slice(0,30),
+    channel:ch.key,
+    price:round2(nn(x.price,0)), units:Math.round(nn(x.units,0)),
+    cogs:round2(nn(x.cogs,0)), inbound:round2(nn(x.inbound,0)),
+    duty:clamp(numOr(x.duty,0),0,100), packaging:round2(nn(x.packaging,0)),
+    ad:clamp(numOr(x.ad,0),0,100), returns:clamp(numOr(x.returns,0),0,100),
+    weight:round2(nn(x.weight,0)), len:round2(nn(x.len,0)), wid:round2(nn(x.wid,0)), hgt:round2(nn(x.hgt,0)),
+    fulfill:round2(nn(x.fulfill,0)),
+    refPct:clamp(numOr(x.refPct, ch.refPct),0,100),
+    payPct:clamp(numOr(x.payPct, ch.payPct),0,100),
+    payFixed:round2(payFixed<0?0:payFixed),
+    listing:round2(listing<0?0:listing),
+    memo:String(x.memo==null?'':x.memo).slice(0,200)};
+}
+function validSku(s){ return s && typeof s==='object' && String(s.name||'').trim()!==''; }
+function findSku(id){ for(var i=0;i<state.skus.length;i++){ if(state.skus[i].id===id) return state.skus[i]; } return null; }
+function skuIndex(id){ for(var i=0;i<state.skus.length;i++){ if(state.skus[i].id===id) return i; } return -1; }
+function load(){
+  var sk=[], st={};
+  try{ sk=JSON.parse(localStorage.getItem(LS_SKUS)||'[]'); }catch(err){ sk=[]; }
+  try{ st=JSON.parse(localStorage.getItem(LS_SET)||'{}'); }catch(err){ st={}; }
+  state.settings=normSettings(st);
+  state.skus=(Array.isArray(sk)?sk:[]).filter(validSku).map(normalizeSku);
+  if(DEMO && state.skus.length>MAX_SKUS) state.skus=state.skus.slice(0,MAX_SKUS);
+}
+function save(){
+  try{
+    localStorage.setItem(LS_SKUS, JSON.stringify(state.skus));
+    localStorage.setItem(LS_SET, JSON.stringify(state.settings));
+  }catch(err){ toast('Could not save to browser storage.'); }
+}
+
+/* ---------- calculation engine ---------- */
+function calcSku(s, st, chKey){
+  st=st||state.settings;
+  var key=chKey||s.channel;
+  var ch=chByKey(key);
+  var refPct=chKey?ch.refPct:Number(s.refPct)||0;
+  var payPct=chKey?ch.payPct:Number(s.payPct)||0;
+  var payFixed=chKey?ch.payFixed:Number(s.payFixed)||0;
+  var listing=chKey?ch.listingFee:Number(s.listing)||0;
+  var isFba=(key==='amazon_fba');
+  var r=clamp(numOr(s.returns,0),0,100)/100;
+  var adPct=clamp(numOr(s.ad,0),0,100);
+  var dutyPct=clamp(numOr(s.duty,0),0,100);
+  var price=Math.max(0, numOr(s.price,0));
+  var units=Math.max(0, numOr(s.units,0));
+  var cogs=numOr(s.cogs,0), inbound=numOr(s.inbound,0), pack=numOr(s.packaging,0);
+  var w=numOr(s.weight,0), L=numOr(s.len,0), W=numOr(s.wid,0), H=numOr(s.hgt,0);
+  var div=numOr(st.divisor,0); if(!(div>0)) div=(st.units==='metric'?5000:139);
+  var dimWeight=(L>0&&W>0&&H>0)?(L*W*H)/div:0;
+  var billable=Math.ceil(Math.max(w,dimWeight)*10)/10;
+  var dimApplies=dimWeight>w+1e-9;
+  var fulfill=isFba?(numOr(s.fulfill,0)):(billable*numOr(st.shipRate,0)+numOr(st.shipFlat,0));
+  var netRevUnit=price*(1-r);
+  var returnLossUnit=price*r;
+  var refFeeUnit=netRevUnit*refPct/100;
+  var payFeeUnit=netRevUnit*payPct/100+payFixed*(1-r);
+  var listingUnit=listing;
+  var adUnit=price*adPct/100;
+  var dutyUnit=(cogs+inbound)*dutyPct/100;
+  var kNoAd=(1-r)*(1-refPct/100-payPct/100);
+  var k=kNoAd-adPct/100;
+  var F=payFixed*(1-r)+listing+fulfill+cogs+inbound+dutyUnit+pack;
+  var profitUnit=k*price-F;
+  var marginPct=price>0?profitUnit/price*100:0;
+  var productCost=cogs+inbound+dutyUnit+pack;
+  var roiPct=productCost>0?profitUnit/productCost*100:0;
+  var breakEvenPrice=k>0?F/k:null;
+  var maxAdSpend=profitUnit+adUnit;
+  var breakEvenRoas=(maxAdSpend>0&&price>0)?price/maxAdSpend:null;
+  return {ch:key, chLabel:ch.label, isFba:isFba, price:price, units:units,
+    returnsPct:r*100, adPct:adPct, dutyPct:dutyPct, refPct:refPct, payPct:payPct, payFixed:payFixed, listing:listing,
+    dimWeight:dimWeight, billable:billable, dimApplies:dimApplies, fulfill:fulfill,
+    netRevUnit:netRevUnit, returnLossUnit:returnLossUnit, refFeeUnit:refFeeUnit, payFeeUnit:payFeeUnit,
+    listingUnit:listingUnit, adUnit:adUnit, dutyUnit:dutyUnit, cogsUnit:cogs, inboundUnit:inbound, packUnit:pack,
+    kNoAd:kNoAd, k:k, F:F, profitUnit:profitUnit,
+    monthlyGross:price*units, monthlyNetRev:netRevUnit*units, monthlyProfit:profitUnit*units,
+    marginPct:marginPct, roiPct:roiPct, breakEvenPrice:breakEvenPrice, maxAdSpend:maxAdSpend, breakEvenRoas:breakEvenRoas};
+}
+function statusOf(marginPct){ if(marginPct<0) return 'loss'; if(marginPct<10) return 'thin'; if(marginPct<20) return 'watch'; return 'healthy'; }
+function summary(){
+  var t={skus:state.skus.length, units:0, gross:0, netRev:0, profit:0, fixed:numOr(state.settings.fixedMonthly,0), best:null, lossCount:0};
+  state.skus.forEach(function(s){
+    var c=calcSku(s);
+    t.units+=c.units; t.gross+=c.monthlyGross; t.netRev+=c.monthlyNetRev; t.profit+=c.monthlyProfit;
+    if(!t.best || c.marginPct>t.best.marginPct) t.best={id:s.id, name:s.name, marginPct:c.marginPct};
+    if(c.profitUnit<0) t.lossCount++;
+  });
+  t.gross=round2(t.gross); t.netRev=round2(t.netRev); t.profit=round2(t.profit);
+  t.blendedMargin=t.gross>0?t.profit/t.gross*100:0;
+  t.afterFixed=round2(t.profit-t.fixed);
+  return t;
+}
+function warningsList(){
+  var out=[];
+  state.skus.forEach(function(s){
+    var c=calcSku(s); var nm=s.name||'(unnamed SKU)';
+    if(c.profitUnit<0){
+      var be=c.breakEvenPrice!=null?money(c.breakEvenPrice):'n/a';
+      out.push({cls:'w-loss', text:nm+': loses '+money(Math.abs(c.profitUnit))+' per unit. Break-even price is '+be+' (current '+money(c.price)+').'});
+    } else if(c.marginPct<10){
+      out.push({cls:'w-thin', text:nm+': margin is only '+pct1(c.marginPct)+' — below the 10% thin-margin line.'});
+    }
+    if(c.dimApplies && !c.isFba){
+      out.push({cls:'w-dim', text:nm+': dimensional weight '+fmt2(c.dimWeight)+' '+uw()+' exceeds actual weight — billed at '+c.billable.toFixed(1)+' '+uw()+'.'});
+    }
+    if(c.adUnit>0 && c.profitUnit<c.adUnit && c.profitUnit>=0){
+      out.push({cls:'w-ad', text:nm+': ad spend '+money(c.adUnit)+' per unit is larger than the '+money(c.profitUnit)+' net profit. Break-even ROAS '+(c.breakEvenRoas!=null?c.breakEvenRoas.toFixed(2)+'\u00d7':'n/a')+'.'});
+    }
+  });
+  return out;
+}
+function reverseCalc(s, marginPct, roas){
+  var c=calcSku(s, state.settings);
+  var mp=clamp(numOr(marginPct,25),0,99.9);
+  var m=mp/100;
+  var R=Math.max(0.1, numOr(roas,4));
+  var adRoasPct=100/R;
+  var kRoas=c.kNoAd-adRoasPct/100;
+  var be=c.k>0?c.F/c.k:null;
+  var target=(c.k-m)>1e-9?c.F/(c.k-m):null;
+  var beAtRoas=kRoas>0?c.F/kRoas:null;
+  var targetAtRoas=(kRoas-m)>1e-9?c.F/(kRoas-m):null;
+  var gap=(target!=null&&c.price>0)?target-c.price:null;
+  return {c:c, marginPct:mp, roas:R, adRoasPct:adRoasPct, breakEven:be, targetPrice:target, beAtRoas:beAtRoas,
+    targetAtRoas:targetAtRoas, maxAdSpend:c.maxAdSpend, breakEvenRoas:c.breakEvenRoas, gap:gap};
+}
+
+/* ---------- rendering ---------- */
+function uw(){ return state.settings.units==='metric'?'kg':'lb'; }
+function ud(){ return state.settings.units==='metric'?'cm':'in'; }
+function updateUnitLabels(){
+  var a=document.querySelectorAll('.uw'); for(var i=0;i<a.length;i++) a[i].textContent=uw();
+  var b=document.querySelectorAll('.ud'); for(var j=0;j<b.length;j++) b[j].textContent=ud();
+  var lr=el('lblShipRate'); if(lr) lr.textContent='Shipping rate ('+CUR_SYM[curKey()]+'/'+uw()+')';
+}
+function renderSettingsInputs(){
+  var st=state.settings;
+  el('sStore').value=st.storeName; el('sPeriod').value=st.period;
+  el('sCurrency').value=st.currency; el('sUnits').value=st.units;
+  el('sDivisor').value=st.divisor; el('sShipRate').value=st.shipRate;
+  el('sShipFlat').value=st.shipFlat; el('sFixed').value=st.fixedMonthly;
+  el('calcMargin').value=st.targetMargin; el('calcRoas').value=st.targetRoas;
+  updateUnitLabels();
+}
+function renderKpis(){
+  var su=summary();
+  el('kpiSkus').textContent=String(su.skus);
+  el('kpiSkusSub').textContent=(DEMO?'trial limit 5 SKUs':'in catalog');
+  el('kpiUnits').textContent=fmtInt(su.units);
+  el('kpiRevenue').textContent=money(su.netRev);
+  el('kpiProfit').textContent=money(su.profit);
+  var pb=el('kpiProfitBox'); if(pb) pb.classList.toggle('neg', su.profit<0);
+  el('kpiMargin').textContent=pct1(su.blendedMargin);
+  el('kpiAfterFixed').textContent=money(su.afterFixed);
+  var ab=el('kpiAfterBox'); if(ab) ab.classList.toggle('neg', su.afterFixed<0);
+  el('kpiAfterSub').textContent='fixed '+money(su.fixed)+' / mo';
+  el('kpiBest').textContent=su.best?su.best.name:'\u2014';
+  el('kpiBestSub').textContent=su.best?pct1(su.best.marginPct)+' margin':(state.skus.length?'\u2014':'no SKUs yet');
+  var wb=el('warnBox'); var ws=warningsList();
+  if(!state.skus.length){ wb.innerHTML=''; return; }
+  if(!ws.length){ wb.innerHTML='<div class="warn ok">No profit red flags \u2014 every SKU is profitable and above the 10% thin-margin line.</div>'; return; }
+  wb.innerHTML=ws.map(function(w){ return '<div class="warn '+w.cls+'">'+esc(w.text)+'</div>'; }).join('');
+}
+function renderFilterOptions(){
+  var fc=el('fChannel');
+  if(fc && fc.options.length===0){ fc.innerHTML=CHANNELS.map(function(c){ return '<option value="'+c.key+'">'+esc(c.label)+'</option>'; }).join(''); }
+  var f=el('filterCh'); var cur=f.value||'all';
+  var h='<option value="all">All channels</option>';
+  CHANNELS.forEach(function(c){ h+='<option value="'+c.key+'">'+esc(c.label)+'</option>'; });
+  f.innerHTML=h; f.value=cur;
+  if(f.value!==cur) f.value='all';
+  var cs=el('calcSku'); var curc=calcId;
+  if(!state.skus.length){ cs.innerHTML='<option value="">No SKUs yet</option>'; cs.value=''; }
+  else {
+    cs.innerHTML=state.skus.map(function(s){ return '<option value="'+esc(s.id)+'">'+esc(s.name||'(unnamed)')+' ('+esc(chLabel(s.channel))+')</option>'; }).join('');
+    if(!curc || !findSku(curc)) curc=state.skus[0].id;
+    cs.value=curc; calcId=curc;
+  }
+}
+function renderTable(){
+  var q=(el('search').value||'').trim().toLowerCase();
+  var fch=el('filterCh').value||'all';
+  var sort=el('sortBy').value||'default';
+  var rows=state.skus.map(function(s,i){ return {s:s, i:i, c:calcSku(s)}; });
+  var total=rows.length;
+  rows=rows.filter(function(r){
+    if(fch!=='all' && r.s.channel!==fch) return false;
+    if(q && (r.s.name+' '+r.s.code+' '+chLabel(r.s.channel)).toLowerCase().indexOf(q)<0) return false;
+    return true;
+  });
+  var cmp={
+    margin_desc:function(a,b){ return b.c.marginPct-a.c.marginPct; },
+    margin_asc:function(a,b){ return a.c.marginPct-b.c.marginPct; },
+    profit_desc:function(a,b){ return b.c.monthlyProfit-a.c.monthlyProfit; },
+    profit_asc:function(a,b){ return a.c.monthlyProfit-b.c.monthlyProfit; },
+    revenue_desc:function(a,b){ return b.c.monthlyNetRev-a.c.monthlyNetRev; },
+    price_desc:function(a,b){ return b.c.price-a.c.price; },
+    name_asc:function(a,b){ return a.s.name.localeCompare(b.s.name); },
+    'default':function(a,b){ return a.i-b.i; }
+  };
+  rows.sort(cmp[sort]||cmp['default']);
+  var html=rows.map(function(r){
+    var s=r.s, c=r.c, stt=statusOf(c.marginPct);
+    var be=c.breakEvenPrice!=null?money(c.breakEvenPrice):'\u2014';
+    return '<tr data-id="'+esc(s.id)+'">'
+      +'<td><div class="pname">'+esc(s.name)+'</div><div class="pcode">'+esc(s.code||'\u2014')+(s.memo?' \u00b7 '+esc(s.memo):'')+'</div></td>'
+      +'<td><span class="chbadge ch-'+esc(s.channel)+'">'+esc(chLabel(s.channel))+'</span></td>'
+      +'<td class="num">'+money(c.price)+'</td>'
+      +'<td class="num">'+fmtInt(c.units)+'</td>'
+      +'<td class="num">'+money(c.profitUnit)+'</td>'
+      +'<td class="num">'+money(c.monthlyProfit)+'</td>'
+      +'<td class="num"><span class="mbadge '+stt+'">'+pct1(c.marginPct)+'</span></td>'
+      +'<td class="num">'+pct1(c.roiPct)+'</td>'
+      +'<td class="num">'+be+'</td>'
+      +'<td><span class="sbadge '+stt+'">'+STATUS_LABEL[stt]+'</span></td>'
+      +'<td class="acts"><button class="mini" type="button" data-edit="'+esc(s.id)+'">Edit</button><button class="mini danger" type="button" data-del="'+esc(s.id)+'">Delete</button></td>'
+      +'</tr>';
+  }).join('');
+  el('skuRows').innerHTML=html;
+  el('skuCount').textContent='Showing '+rows.length+' of '+total+' SKU'+(total===1?'':'s');
+  var es=el('emptyState');
+  if(rows.length===0){
+    es.hidden=false;
+    es.innerHTML=total===0
+      ? 'No SKUs yet \u2014 click <b>+ Add SKU</b> or <b>Load sample store</b>.'
+      : 'No SKUs match your search or filter.';
+  } else { es.hidden=true; }
+}
+function renderCalc(){
+  var s=calcId?findSku(calcId):null;
+  var applyBtn=el('rcApply');
+  if(!s){
+    ['rcBe','rcTarget','rcBeRoas','rcRoasTarget','rcBreakEvenRoas','rcMaxAd','rcCurrent','rcGap'].forEach(function(id){ el(id).textContent='\u2014'; });
+    el('rcStatus').textContent='Add a SKU to run the calculator.';
+    applyBtn.disabled=true; applyBtn.textContent='Apply target price to this SKU';
+    el('calcCompareRows').innerHTML='<tr><td colspan="4" style="color:var(--muted)">No SKUs yet.</td></tr>';
+    return;
+  }
+  var rc=reverseCalc(s, el('calcMargin').value, el('calcRoas').value);
+  var c=rc.c;
+  el('rcBe').textContent=rc.breakEven!=null?money(rc.breakEven):'\u2014';
+  el('rcTarget').textContent=rc.targetPrice!=null?money(rc.targetPrice):'\u2014';
+  el('rcBeRoas').textContent=rc.beAtRoas!=null?money(rc.beAtRoas):'\u2014';
+  el('rcRoasTarget').textContent=rc.targetAtRoas!=null?money(rc.targetAtRoas):'\u2014';
+  el('rcBreakEvenRoas').textContent=c.breakEvenRoas!=null?(c.breakEvenRoas.toFixed(2)+'\u00d7 (max ACOS '+pct1(100/c.breakEvenRoas)+')'):'\u2014';
+  el('rcMaxAd').textContent=money(c.maxAdSpend);
+  el('rcCurrent').textContent=money(c.price)+' \u00b7 '+money(c.profitUnit)+'/unit \u00b7 '+pct1(c.marginPct);
+  var gapR=rc.gap!=null?round2(rc.gap):null;
+  el('rcGap').textContent=gapR!=null?((gapR>=0?'+':'')+money(gapR)):'\u2014';
+  var stt=statusOf(c.marginPct);
+  var msg='At the current price of '+money(c.price)+', <b>'+esc(s.name)+'</b> nets '+money(c.profitUnit)+' per unit ('+pct1(c.marginPct)+' margin, '+STATUS_LABEL[stt]+'). ';
+  if(rc.targetPrice!=null && !DEMO){ /* same wording in both builds */ }
+  if(rc.targetPrice!=null){
+    msg+='To reach a '+pct1(rc.marginPct)+' net margin, price it at <b>'+money(rc.targetPrice)+'</b>'+(gapR!=null?' ('+(gapR>=0?'+':'-')+money(Math.abs(gapR))+' vs today)':'')+'. ';
+  } else {
+    msg+='A '+pct1(rc.marginPct)+' margin is not reachable at this fee and ad level \u2014 contribution rate is too low. ';
+  }
+  if(rc.beAtRoas!=null){ msg+='If ads run at a '+rc.roas.toFixed(2)+'\u00d7 ROAS ('+pct1(rc.adRoasPct)+' of price), break-even is '+money(rc.beAtRoas)+(rc.targetAtRoas!=null?' and a '+pct1(rc.marginPct)+' margin needs '+money(rc.targetAtRoas):'')+'.'; }
+  el('rcStatus').innerHTML=msg;
+  applyBtn.disabled=(rc.targetPrice==null);
+  applyBtn.textContent=rc.targetPrice!=null?('Apply target price ('+money(rc.targetPrice)+') to this SKU'):'Apply target price to this SKU';
+
+  var baseProfit=c.profitUnit;
+  var list=CMP_KEYS.map(function(k){ return {key:k, label:chLabel(k), c:calcSku(s, state.settings, k)}; });
+  if(s.channel==='custom') list.push({key:'custom', label:'Custom (your fees)', c:calcSku(s)});
+  var best=-Infinity; list.forEach(function(x){ if(x.c.profitUnit>best) best=x.c.profitUnit; });
+  el('calcCompareRows').innerHTML=list.map(function(x){
+    var cls=[]; if(x.key===s.channel) cls.push('cur'); if(x.c.profitUnit===best && best>-Infinity) cls.push('best');
+    var delta=x.c.profitUnit-baseProfit;
+    return '<tr class="'+cls.join(' ')+'"><td>'+esc(x.label)+'</td><td class="num">'+money(x.c.profitUnit)+'</td><td class="num">'+pct1(x.c.marginPct)+'</td><td class="num">'+(x.key===s.channel?'\u2014':((delta>=0?'+':'')+money(delta)))+'</td></tr>';
+  }).join('');
+}
+var ELLOO_IMG='<img class="rlogo" src="data:image/webp;base64,UklGRmwFAABXRUJQVlA4IGAFAACwJACdASqgAKAAPj0ci0OiIaEVTByoIAPEs4ULZCFhS6EcX2V5ZC1wE7MPos28fmf84P03f6r0wOqb3oxwVpANSTCia5bNJ3yv9ZiHb5YCHebEgXGBv5L9Eh4qp0KRAFfZg9kJ/1RWGiQki5ioZ82l3qeFVq7tA0go7y6RIe15pjbNUThivSFECaRoSTqmtt3zFzbvb9ztrkP1OKWDhu9/y0hUMVpQ8QHAWqgMIgPHWmBC0xujz69FnaEoiC+5pBqEjUO9mn4vWjRb+yyCiLvvZ3Qt7IxXbvDVKPT/AM4nGfpKOk2GDpXyQWsDtEJvZW2Z9bzFVn6OFmEIXntB8TnnvnprKnzDIaWm8U/j+okGoqQMQgb0FyZ07FgrGDjRCvbOwkOZejy4vDkaNDXgAAD+/79AHDDTnJy3nz5SPYcjgg+cndcdAjb+rCCjHux8gb4wn029lvnl+UFDFqjzlTmywx4Glu+HAEAfjneIaECtndlchG/nS1cULvoFEV6U89a+52nK0J+QgyJIihBmobeRqPM0BfcIOx1iuxRhYQCybqd6+U4MvUTYXZpKwoLRQjFKW7h1nTurScEyojWLhSKg9kQ7oluZQgbcxkCjtF4WE4TdgPbhGUCXoGR2j2mYfiH7odb/Og4u6L25y1nXBGac3F9YfgnlFoKv53CDaqeUxxVS1U8vWz7zDiwfHPPzHX8Tw+Gc//dIV9GH/OXeUSL/JtB1+DOdtuI/FRZq7jbwv9u7Vdm3+lh9Olsq4nXobBOrjGWg+Gb/9ZJ8rmbTGKjNbeenVLEcnBYdZZ4K2Hj5EDwr24aP0fprlATVh+3fo2ovfuVDnwI00aXdvkCRtbBLXXuBrhtKYQ5ilpVQSb5hmJnjEinVybCYrsWIL8DnrmvLhZmY0eJqauuMNKGxPSCLM2HuWiCu1jQ3YZeGVU79epbN3xqK/JW+FzxX4AdjwMI934KP1SZ+Ym6uyTm2vx72f0AzOK9hscnvWhJPM8UYoGUFlRlDuLYf4OhmrR4H2MGxfXwQ3gYl6HX+kcOrdSvFXriHEPH9io6812U1YZqgGd4b7Ek/RHgKXiNchlezrDOzinZWjnuN1VJndMREQ58gbYxJTCDDLJfTuatINWfPzYGxzCEs4UmhfcXNK1/vDA/rfKo3rQp4RbEOJUJcSYR62uPLMYCneaFDdtAWQuGdy1L0sbf7ofXy+IBhxVa3sq0Hf5z3KaFbhYeUsAnT9BP9iWdE+q6DOXu8772y/L3qvcsoY27sp3wujDuMzONAnct4SjKFeYDZ8tioyDE22D3j5Luoe8RDCcjAMxurHLgFC3JrQ5CEB4AQY0ZCL+Xo+BUbblKt2OCxPNomBtK1600+UWA9ia1KVKx0ET1sa4hb3EMnYH5fy76SLsh44KbVX39IxBkEc7ZQC09gGZbGh7EtQOY6QpQrxG3+gkvQgCf68yeHROmBTzK2N/u9YSRWArOeZsWDcri+9UU+/TZv0C5Y1iYnlLBl3+Ha+lvdcAlw6CgO/90dfPllUoOit55BtLUbKW4OdcTwJ16pahW5ds3JoKjHOBFYkn8RoJ5mDw8WaXeQONShwbEEQ0fSMOQKLrwL9F4NXOU9MZ1nNEXKxcZTq5WwOiMnQQp1JLWq2nKCMesy+av2N73bRM0qukDo9qTxfLfsjOzp5dwkYlqj4igTw4UPtNGBGMxtRiW9nAUCPxndw6AxcSzVMa6tAsETeveN3BDdtBO362JNiKuBOkf6v8eaz06pF9Wr25x6ReXAm5IDSiXb3uVT+6a9qfzuxCgiXCJR44SW3qoOaH+kSySBQjbBcsgtydsT1d1FAAAAAA==" alt="Elloo" width="56" height="56" style="width:56px;height:56px;border-radius:10px;background:#fff;padding:2px;object-fit:contain;display:block">';
+function reportRow(label, value, num){
+  return '<tr><th>'+esc(label)+'</th><td'+(num?' class="num"':'')+'>'+esc(value)+'</td></tr>';
+}
+function buildReportHTML(){
+  var st=state.settings, su=summary();
+  var h='<div class="rpt">';
+  h+='<div class="rpthead">'+ELLOO_IMG+'<div><h1>SellerProfit Pro \u2014 Margin Report</h1>';
+  h+='<div class="pmeta">Store: '+esc(st.storeName||'\u2014')+' \u00b7 Period: '+esc(st.period||'\u2014')+' \u00b7 Currency: '+esc(st.currency)+' \u00b7 Generated: '+esc(TODAY)+'</div></div></div>';
+  h+='<h2>Executive Summary</h2>';
+  var sumRows=[
+    ['SKUs', String(su.skus)], ['Units / month', fmtInt(su.units)],
+    ['Gross sales / month', money(su.gross)], ['Net revenue / month (after returns)', money(su.netRev)],
+    ['Net profit / month', money(su.profit)], ['Blended margin', pct1(su.blendedMargin)],
+    ['Fixed costs / month', money(su.fixed)], ['Net profit after fixed costs', money(su.afterFixed)],
+    ['Top SKU by margin', su.best?(su.best.name+' ('+pct1(su.best.marginPct)+')'):'\u2014'],
+    ['Loss-making SKUs', String(su.lossCount)]
+  ];
+  h+='<table class="psum"><tbody>';
+  for(var i=0;i<sumRows.length;i+=2){
+    h+='<tr><th>'+esc(sumRows[i][0])+'</th><td>'+esc(sumRows[i][1])+'</td>';
+    if(sumRows[i+1]) h+='<th>'+esc(sumRows[i+1][0])+'</th><td>'+esc(sumRows[i+1][1])+'</td>'; else h+='<th></th><td></td>';
+    h+='</tr>';
+  }
+  h+='</tbody></table>';
+  if(!state.skus.length){
+    h+='<p class="pempty">No SKUs yet \u2014 add SKUs or load the sample store, then print this report.</p>';
+  } else {
+    h+='<h2>SKU Margin Summary</h2>';
+    h+='<table class="ptbl"><thead><tr><th>SKU</th><th>Product</th><th>Channel</th><th class="num">Price</th><th class="num">Units</th><th class="num">Net / Unit</th><th class="num">Monthly Net</th><th class="num">Margin</th><th class="num">ROI</th><th class="num">Break-Even</th><th>Status</th></tr></thead><tbody>';
+    state.skus.forEach(function(s){
+      var c=calcSku(s); var stt=statusOf(c.marginPct);
+      h+='<tr><td>'+esc(s.code||'\u2014')+'</td><td>'+esc(s.name)+'</td><td>'+esc(c.chLabel)+'</td><td class="num">'+money(c.price)+'</td><td class="num">'+fmtInt(c.units)+'</td><td class="num">'+money(c.profitUnit)+'</td><td class="num">'+money(c.monthlyProfit)+'</td><td class="num">'+pct1(c.marginPct)+'</td><td class="num">'+pct1(c.roiPct)+'</td><td class="num">'+(c.breakEvenPrice!=null?money(c.breakEvenPrice):'\u2014')+'</td><td>'+STATUS_LABEL[stt]+'</td></tr>';
+    });
+    h+='</tbody></table>';
+    h+='<h2>Break-Even &amp; Target Price (target margin '+pct1(state.settings.targetMargin)+')</h2>';
+    h+='<table class="ptbl"><thead><tr><th>SKU</th><th>Product</th><th class="num">Current Price</th><th class="num">Break-Even Price</th><th class="num">Target Price</th><th class="num">Break-Even ROAS</th><th class="num">Max Ad Spend / Unit</th></tr></thead><tbody>';
+    state.skus.forEach(function(s){
+      var rc=reverseCalc(s, state.settings.targetMargin, state.settings.targetRoas);
+      h+='<tr><td>'+esc(s.code||'\u2014')+'</td><td>'+esc(s.name)+'</td><td class="num">'+money(rc.c.price)+'</td><td class="num">'+(rc.breakEven!=null?money(rc.breakEven):'\u2014')+'</td><td class="num">'+(rc.targetPrice!=null?money(rc.targetPrice):'\u2014')+'</td><td class="num">'+(rc.c.breakEvenRoas!=null?(rc.c.breakEvenRoas.toFixed(2)+'\u00d7'):'\u2014')+'</td><td class="num">'+money(rc.maxAdSpend)+'</td></tr>';
+    });
+    h+='</tbody></table>';
+    h+='<h2>Channel Comparison \u2014 Net Profit per Unit</h2>';
+    h+='<table class="ptbl pcomp"><thead><tr><th>SKU</th><th>Product</th><th class="num">Amazon FBA</th><th class="num">Amazon FBM</th><th class="num">Shopify</th><th class="num">Etsy</th><th class="num">eBay</th><th>Best Channel</th></tr></thead><tbody>';
+    state.skus.forEach(function(s){
+      var bestKey='', bestVal=-Infinity;
+      var cells=CMP_KEYS.map(function(k){ var cp=calcSku(s, state.settings, k).profitUnit; if(cp>bestVal){ bestVal=cp; bestKey=k; } return '<td class="num">'+money(cp)+'</td>'; }).join('');
+      h+='<tr><td>'+esc(s.code||'\u2014')+'</td><td>'+esc(s.name)+'</td>'+cells+'<td>'+esc(chLabel(bestKey))+'</td></tr>';
+    });
+    h+='</tbody></table>';
+  }
+  h+='<div class="pfoot"><b>How profit is calculated.</b> Net revenue per unit = Price \u00d7 (1 \u2212 Return rate). Referral fee = Net revenue \u00d7 Referral %. Payment fee = Net revenue \u00d7 Payment % + Fixed fee \u00d7 (1 \u2212 Return rate). Ad spend = Price \u00d7 Ad % (TACOS). Duty = (COGS + Inbound freight) \u00d7 Duty %. Fulfillment = Amazon FBA fulfillment fee, or Billable weight \u00d7 Shipping rate + Flat handling. Billable weight = max(Actual weight, L \u00d7 W \u00d7 H \u00f7 Dim divisor), rounded up to 0.1. Net profit = Net revenue \u2212 Referral \u2212 Payment \u2212 Listing \u2212 Ad spend \u2212 Fulfillment \u2212 COGS \u2212 Inbound freight \u2212 Duty \u2212 Packaging. Margin % = Net profit \u00f7 Price. ROI % = Net profit \u00f7 (COGS + Inbound freight + Duty + Packaging). Break-even price = fixed per-unit costs \u00f7 contribution rate. Target price = fixed per-unit costs \u00f7 (contribution rate \u2212 target margin). <br>SellerProfit Pro v1.0 \u00b7 100% browser-local \u2014 no data leaves this device. Fee rates are user inputs; confirm current marketplace rates.</div>';
+  if(WM) h+='<div class="pwm">'+esc(WM)+'</div>';
+  h+='</div>';
+  return h;
+}
+function renderReport(){
+  el('reportPreview').innerHTML=buildReportHTML();
+  var st=state.settings;
+  el('reportMeta').textContent=state.skus.length+' SKU'+(state.skus.length===1?'':'s')+' \u00b7 '+st.currency+' \u00b7 '+st.period+' \u00b7 '+st.storeName;
+}
+function renderDataInfo(){
+  var di=el('dataInfo');
+  if(di){
+    var bytes=0;
+    try{ bytes=(localStorage.getItem(LS_SKUS)||'').length+(localStorage.getItem(LS_SET)||'').length; }catch(err){ bytes=0; }
+    di.innerHTML='<b>'+state.skus.length+'</b> SKU'+(state.skus.length===1?'':'s')+' and settings stored in this browser (localStorage keys <code>sellerprofit_v1_skus</code>, <code>sellerprofit_v1_settings</code>, about '+fmtInt(bytes)+' characters). Nothing is sent over the network.';
+  }
+}
+function renderOutputs(){
+  renderKpis(); renderFilterOptions(); renderTable(); renderCalc(); renderReport(); renderDataInfo();
+}
+function renderAll(){ renderSettingsInputs(); renderOutputs(); }
+
+/* ---------- tabs ---------- */
+function showTab(key){
+  var tabs=document.querySelectorAll('#mainTabs .tab');
+  for(var i=0;i<tabs.length;i++){
+    var t=tabs[i]; var on=(t.getAttribute('data-tab')===key);
+    t.classList.toggle('on', on); t.setAttribute('aria-selected', on?'true':'false');
+  }
+  ['catalog','calc','report','data'].forEach(function(k){ var p=el('pane-'+k); if(p) p.classList.toggle('on', k===key); });
+}
+
+/* ---------- SKU form ---------- */
+function blankSku(){
+  var ch=CHANNELS[0];
+  return {id:uid('s'), name:'', code:'', channel:ch.key, price:0, units:0, cogs:0, inbound:0, duty:0, packaging:0, ad:0, returns:0,
+    weight:0, len:0, wid:0, hgt:0, fulfill:4.50, refPct:ch.refPct, payPct:ch.payPct, payFixed:ch.payFixed, listing:ch.listingFee, memo:''};
+}
+function fillForm(s){
+  el('fName').value=s.name; el('fCode').value=s.code; el('fChannel').value=s.channel;
+  el('fPrice').value=s.price; el('fUnits').value=s.units; el('fCogs').value=s.cogs; el('fInbound').value=s.inbound;
+  el('fDuty').value=s.duty; el('fPack').value=s.packaging; el('fAd').value=s.ad; el('fReturns').value=s.returns;
+  el('fWeight').value=s.weight; el('fLen').value=s.len; el('fWid').value=s.wid; el('fHgt').value=s.hgt;
+  el('fFulfill').value=s.fulfill; el('fRefPct').value=s.refPct; el('fPayPct').value=s.payPct; el('fPayFixed').value=s.payFixed;
+  el('fListing').value=s.listing; el('fMemo').value=s.memo;
+  toggleFbaRow();
+}
+function toggleFbaRow(){ var r=el('fbaRow'); if(r) r.hidden=(el('fChannel').value!=='amazon_fba'); }
+function feesFromChannel(key){
+  var ch=chByKey(key);
+  el('fRefPct').value=ch.refPct; el('fPayPct').value=ch.payPct; el('fPayFixed').value=ch.payFixed; el('fListing').value=ch.listingFee;
+}
+function openForm(id){
+  editingId=id||null;
+  el('formErr').textContent='';
+  el('formHint').className='formhint';
+  el('formHint').textContent='Enter one product. Fees auto-fill from the channel preset \u2014 edit them if your category differs.';
+  if(id){ var s=findSku(id); if(!s) return; el('formTitle').textContent='Edit SKU'; fillForm(s); }
+  else { el('formTitle').textContent='Add SKU'; fillForm(blankSku()); }
+  el('skuForm').hidden=false;
+  try{ el('skuForm').scrollIntoView({behavior:'smooth', block:'nearest'}); }catch(err){}
+  try{ el('fName').focus(); }catch(err){}
+}
+function closeForm(){ el('skuForm').hidden=true; editingId=null; el('formErr').textContent=''; }
+function formFail(msg){ el('formErr').textContent=msg; el('formHint').className='formhint err'; el('formHint').textContent='Please fix the highlighted field and try again.'; return null; }
+function readForm(){
+  var name=el('fName').value.trim();
+  if(!name) return formFail('Product name is required.');
+  var price=numOr(el('fPrice').value, NaN);
+  if(!(price>0)) return formFail('Selling price must be greater than 0.');
+  var units=numOr(el('fUnits').value, 0);
+  if(units<0 || Math.floor(units)!==units) return formFail('Units sold per month must be a whole number (0 or more).');
+  var nums=['fCogs','fInbound','fPack','fAd','fReturns','fWeight','fLen','fWid','fHgt','fFulfill','fRefPct','fPayPct','fPayFixed','fListing','fDuty'];
+  for(var i=0;i<nums.length;i++){
+    var v=el(nums[i]).value; if(v==='') continue; var q=Number(v);
+    if(!isFinite(q) || q<0) return formFail('All cost, fee, weight and dimension fields must be numbers of 0 or more.');
+  }
+  if(numOr(el('fDuty').value,0)>100 || numOr(el('fAd').value,0)>100 || numOr(el('fReturns').value,0)>100 || numOr(el('fRefPct').value,0)>100 || numOr(el('fPayPct').value,0)>100)
+    return formFail('Percentages (duty, ad, returns, referral, payment) cannot exceed 100.');
+  var obj={ id:editingId||uid('s'), name:name, code:el('fCode').value.trim(), channel:el('fChannel').value,
+    price:price, units:units, cogs:numOr(el('fCogs').value,0), inbound:numOr(el('fInbound').value,0),
+    duty:numOr(el('fDuty').value,0), packaging:numOr(el('fPack').value,0), ad:numOr(el('fAd').value,0), returns:numOr(el('fReturns').value,0),
+    weight:numOr(el('fWeight').value,0), len:numOr(el('fLen').value,0), wid:numOr(el('fWid').value,0), hgt:numOr(el('fHgt').value,0),
+    fulfill:numOr(el('fFulfill').value,0), refPct:numOr(el('fRefPct').value,0), payPct:numOr(el('fPayPct').value,0),
+    payFixed:numOr(el('fPayFixed').value,0), listing:numOr(el('fListing').value,0), memo:el('fMemo').value.trim() };
+  return normalizeSku(obj);
+}
+function saveForm(){
+  var sku=readForm(); if(!sku) return;
+  if(editingId){
+    var idx=skuIndex(editingId);
+    if(idx>=0){ sku.id=state.skus[idx].id; state.skus[idx]=sku; }
+  } else {
+    if(DEMO && state.skus.length>=MAX_SKUS){ toast(DM.limit||'Trial limit reached.'); return; }
+    sku.id=uid('s'); state.skus.push(sku);
+  }
+  save(); closeForm(); editingId=null;
+  renderOutputs();
+  toast('SKU saved \u2014 \u201c'+sku.name+'\u201d');
+}
+function deleteSku(id){
+  var idx=skuIndex(id); if(idx<0) return;
+  var rec=state.skus.splice(idx,1)[0];
+  undoRec={sku:rec, idx:idx};
+  save(); renderOutputs();
+  var bar=el('undoBar'); el('undoText').textContent='Deleted \u201c'+(rec.name||'SKU')+'\u201d';
+  bar.hidden=false; clearTimeout(undoTimer);
+  undoTimer=setTimeout(function(){ bar.hidden=true; undoRec=null; }, 8000);
+}
+function undoDelete(){
+  if(!undoRec) return;
+  var idx=Math.min(undoRec.idx, state.skus.length);
+  if(DEMO && state.skus.length>=MAX_SKUS){ toast(DM.limit||'Trial limit reached.'); return; }
+  state.skus.splice(idx,0,undoRec.sku); undoRec=null;
+  el('undoBar').hidden=true; clearTimeout(undoTimer);
+  save(); renderOutputs(); toast('SKU restored.');
+}
+function sampleSkus(){
+  var list=SAMPLE_SKUS.map(function(x){ return normalizeSku(JSON.parse(JSON.stringify(x))); });
+  if(DEMO) list=list.slice(0,DEMO_MAX_SKUS);
+  return list;
+}
+function loadSample(){
+  state.skus=sampleSkus();
+  if(!state.settings.storeName) state.settings.storeName='Northlight Goods Co.';
+  save(); renderOutputs();
+  toast(DEMO?(DM.sample||'Sample data loaded.'):'Sample store loaded \u2014 9 SKUs across 5 channels.');
+}
+
+/* ---------- settings ---------- */
+function syncSettingsFromInputs(){
+  var st=state.settings;
+  st.storeName=el('sStore').value.slice(0,60);
+  st.period=el('sPeriod').value.slice(0,40);
+  st.currency=el('sCurrency').value;
+  st.units=el('sUnits').value;
+  st.divisor=numOr(el('sDivisor').value, st.units==='metric'?5000:139);
+  st.shipRate=numOr(el('sShipRate').value, 0);
+  st.shipFlat=numOr(el('sShipFlat').value, 0);
+  st.fixedMonthly=numOr(el('sFixed').value, 0);
+  state.settings=normSettings(st);
+  save(); updateUnitLabels(); renderOutputs();
+}
+
+/* ---------- CSV ---------- */
+function csvSafe(v){
+  var s=String(v==null?'':v);
+  if(/^[=+\-@\t\r]/.test(s)) s="'"+s;
+  return s;
+}
+function csvEsc(v){
+  var s=String(v==null?'':v);
+  if(/[",\n\r]/.test(s)) s='"'+s.replace(/"/g,'""')+'"';
+  return s;
+}
+function n2(n){ var v=round2(n); if(Math.abs(v)<0.005) v=0; return v.toFixed(2); }
+function n1(n){ var v=Math.round((Number(n)||0)*10)/10; if(v===0) v=0; return v.toFixed(1); }
+function allocFixed(monthlyGross, totalGross){
+  var fx=numOr(state.settings.fixedMonthly,0);
+  return totalGross>0 ? fx*(monthlyGross/totalGross) : 0;
+}
+function buildSkuCsv(){
+  var su=summary();
+  var head=['SKU','Product','Channel','Currency','Price','Units/Month','Gross Sales/Month','Returns Loss/Month','Net Revenue/Month','Referral Fee/Unit','Payment Fee/Unit','Listing Fee/Unit','Ad Spend/Unit','Fulfillment/Unit','COGS/Unit','Inbound Freight/Unit','Duty/Unit','Packaging/Unit','Net Profit/Unit','Net Profit/Month','Net Margin %','ROI %','Break-Even Price','Target Price','Billable Weight','Dim Weight','Status','Notes'];
+  var lines=[head.map(csvEsc).join(',')];
+  state.skus.forEach(function(s){
+    var c=calcSku(s);
+    var rc=reverseCalc(s, state.settings.targetMargin, state.settings.targetRoas);
+    var cols=[csvSafe(s.code), csvSafe(s.name), csvSafe(chLabel(s.channel)), csvSafe(state.settings.currency),
+      n2(c.price), String(Math.round(c.units)), n2(c.monthlyGross), n2(c.returnLossUnit*c.units), n2(c.monthlyNetRev),
+      n2(c.refFeeUnit), n2(c.payFeeUnit), n2(c.listingUnit), n2(c.adUnit), n2(c.fulfill), n2(c.cogsUnit), n2(c.inboundUnit),
+      n2(c.dutyUnit), n2(c.packUnit), n2(c.profitUnit), n2(c.monthlyProfit), n1(c.marginPct), n1(c.roiPct),
+      (c.breakEvenPrice!=null?n2(c.breakEvenPrice):''), (rc.targetPrice!=null?n2(rc.targetPrice):''),
+      n1(c.billable), n2(c.dimWeight), csvSafe(STATUS_LABEL[statusOf(c.marginPct)]), csvSafe(s.memo)];
+    lines.push(cols.map(function(v){ return csvEsc(v); }).join(','));
+  });
+  return '\ufeff'+lines.join('\r\n')+'\r\n';
+}
+function buildBreakdownCsv(){
+  var su=summary(); var totalGross=su.gross;
+  var head=['SKU','Product','Channel','Line Item','Per Unit','Per Month','Share of Price %'];
+  var lines=[head.map(csvEsc).join(',')];
+  state.skus.forEach(function(s){
+    var c=calcSku(s);
+    var alloc=allocFixed(c.monthlyGross, totalGross);
+    var colsText=[csvSafe(s.code), csvSafe(s.name), csvSafe(chLabel(s.channel))];
+    function row(item, per, mon){
+      var share=c.price>0?(per/c.price*100):0;
+      lines.push(colsText.concat([csvSafe(item), n2(per), n2(mon), n1(share)]).map(function(v){ return csvEsc(v); }).join(','));
+    }
+    row('Selling Price', c.price, c.monthlyGross);
+    row('Returns (lost revenue)', -c.returnLossUnit, -c.returnLossUnit*c.units);
+    row('Net Revenue', c.netRevUnit, c.monthlyNetRev);
+    row('Referral Fee', -c.refFeeUnit, -c.refFeeUnit*c.units);
+    row('Payment Fees', -c.payFeeUnit, -c.payFeeUnit*c.units);
+    row('Listing Fees', -c.listingUnit, -c.listingUnit*c.units);
+    row('Ad Spend', -c.adUnit, -c.adUnit*c.units);
+    row('Fulfillment / Shipping', -c.fulfill, -c.fulfill*c.units);
+    row('COGS', -c.cogsUnit, -c.cogsUnit*c.units);
+    row('Inbound Freight', -c.inboundUnit, -c.inboundUnit*c.units);
+    row('Duty / Customs', -c.dutyUnit, -c.dutyUnit*c.units);
+    row('Packaging', -c.packUnit, -c.packUnit*c.units);
+    row('Net Profit', c.profitUnit, c.monthlyProfit);
+    row('Fixed Cost Allocation', c.units>0?-alloc/c.units:0, -alloc);
+    row('Net After Fixed Costs', c.units>0?(c.profitUnit-alloc/c.units):c.profitUnit, c.monthlyProfit-alloc);
+  });
+  return '\ufeff'+lines.join('\r\n')+'\r\n';
+}
+function downloadText(name, text, mime){
+  try{
+    var blob=new Blob([text], {type:mime||'text/plain;charset=utf-8'});
+    var url=URL.createObjectURL(blob);
+    var a=document.createElement('a'); a.href=url; a.download=name; a.style.display='none';
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ try{ document.body.removeChild(a); URL.revokeObjectURL(url); }catch(err){} }, 500);
+    return true;
+  }catch(err){ toast('Download is not supported in this browser.'); return false; }
+}
+function dateStamp(){ return TODAY.replace(/-/g,''); }
+
+/* ---------- JSON backup ---------- */
+function backupObj(){ return {app:'sellerprofit', version:1, exportedAt:new Date().toISOString(), settings:state.settings, skus:state.skus}; }
+function saveJson(){
+  downloadText('sellerprofit_backup_'+dateStamp()+'.json', JSON.stringify(backupObj(), null, 2), 'application/json;charset=utf-8');
+  toast('JSON backup saved \u2014 '+state.skus.length+' SKU'+(state.skus.length===1?'':'s')+'.');
+}
+function restoreJSON(text){
+  var obj;
+  try{ obj=JSON.parse(text); }catch(err){ toast('That file is not valid JSON.'); return false; }
+  if(!obj || typeof obj!=='object' || obj.app!=='sellerprofit' || !Array.isArray(obj.skus)){ toast('That file is not a SellerProfit Pro backup.'); return false; }
+  var sk=obj.skus.filter(validSku).map(normalizeSku);
+  if(DEMO && sk.length>MAX_SKUS) sk=sk.slice(0,MAX_SKUS);
+  state.settings=normSettings(obj.settings||state.settings);
+  state.skus=sk;
+  save(); renderAll();
+  toast('Backup restored \u2014 '+sk.length+' SKU'+(sk.length===1?'':'s')+' loaded.');
+  return true;
+}
+function handleJsonFile(input){
+  var f=input.files && input.files[0]; if(!f) return;
+  var r=new FileReader();
+  r.onload=function(){ restoreJSON(String(r.result||'')); };
+  r.onerror=function(){ toast('Could not read that file.'); };
+  r.readAsText(f);
+  input.value='';
+}
+
+/* ---------- reset ---------- */
+function askReset(){ el('resetConfirm').hidden=false; }
+function cancelReset(){ el('resetConfirm').hidden=true; }
+function doReset(){
+  state.skus=[]; state.settings=defaultSettings(); editingId=null; calcId=null;
+  try{ localStorage.removeItem(LS_SKUS); localStorage.removeItem(LS_SET); }catch(err){}
+  el('resetConfirm').hidden=true;
+  el('search').value=''; el('filterCh').value='all'; el('sortBy').value='default';
+  closeForm(); renderAll();
+  toast('All data deleted \u2014 settings reset to defaults.');
+}
+function clearDemo(){
+  state.skus=[]; save(); renderOutputs(); toast(DM.cleared||'Cleared.');
+}
+
+/* ---------- print ---------- */
+function doPrint(){
+  el('printArea').innerHTML=buildReportHTML();
+  window.print();
+}
+
+/* ---------- events ---------- */
+function bind(){
+  on('sample','click', loadSample);
+  on('addSkuBtn','click', function(){
+    if(!editingId && DEMO && state.skus.length>=MAX_SKUS){ toast(DM.limit||'Trial limit reached.'); return; }
+    openForm(null);
+  });
+  on('fChannel','change', function(){
+    if(!editingId){ feesFromChannel(el('fChannel').value); var ch=chByKey(el('fChannel').value); if(ch.key==='amazon_fba' && numOr(el('fFulfill').value,0)===0) el('fFulfill').value='4.50'; }
+    toggleFbaRow();
+  });
+  on('fFeeReset','click', function(){ feesFromChannel(el('fChannel').value); toast('Fees reset to '+chLabel(el('fChannel').value)+' preset.'); });
+  on('fSave','click', saveForm);
+  on('fCancel','click', closeForm);
+  on('undoBtn','click', undoDelete);
+
+  on('search','input', function(){ renderTable(); });
+  on('filterCh','change', function(){ renderTable(); });
+  on('sortBy','change', function(){ renderTable(); });
+  var tb=el('skuRows');
+  if(tb) tb.addEventListener('click', function(ev){
+    var b=ev.target && ev.target.closest ? ev.target.closest('button') : null; if(!b) return;
+    var ed=b.getAttribute('data-edit'), dl=b.getAttribute('data-del');
+    if(ed){ openForm(ed); showTab('catalog'); }
+    if(dl){ deleteSku(dl); }
+  });
+
+  ['sStore','sPeriod','sDivisor','sShipRate','sShipFlat','sFixed'].forEach(function(id){ on(id,'input', syncSettingsFromInputs); });
+  on('sCurrency','change', function(){ syncSettingsFromInputs(); });
+  on('sUnits','change', function(){
+    var cur=Number(el('sDivisor').value);
+    if(!cur || cur===139 || cur===5000) el('sDivisor').value = (el('sUnits').value==='metric'?5000:139);
+    syncSettingsFromInputs();
+  });
+
+  var tabs=document.querySelectorAll('#mainTabs .tab');
+  for(var i=0;i<tabs.length;i++){
+    tabs[i].addEventListener('click', function(){ showTab(this.getAttribute('data-tab')); if(this.getAttribute('data-tab')==='report') renderReport(); });
+  }
+
+  on('calcSku','change', function(){ calcId=el('calcSku').value; renderCalc(); });
+  on('calcMargin','input', function(){ state.settings.targetMargin=clamp(numOr(el('calcMargin').value,25),0,99); save(); renderCalc(); renderReport(); });
+  on('calcRoas','input', function(){ state.settings.targetRoas=Math.max(0.1, numOr(el('calcRoas').value,4)); save(); renderCalc(); renderReport(); });
+  on('rcApply','click', function(){
+    var s=calcId?findSku(calcId):null; if(!s) return;
+    var rc=reverseCalc(s, el('calcMargin').value, el('calcRoas').value);
+    if(rc.targetPrice==null) return;
+    var newPrice=round2(rc.targetPrice);
+    s.price=newPrice; save(); renderOutputs();
+    toast('Price updated to '+money(newPrice)+' \u2014 \u201c'+s.name+'\u201d');
+  });
+
+  on('printBtn','click', doPrint);
+  on('csvSkus','click', function(){
+    if(downloadText('sellerprofit_sku_margins.csv', buildSkuCsv(), 'text/csv;charset=utf-8')) toast('SKU margins CSV downloaded.');
+  });
+  on('csvBreakdown','click', function(){
+    if(downloadText('sellerprofit_cost_breakdown.csv', buildBreakdownCsv(), 'text/csv;charset=utf-8')) toast('Cost breakdown CSV downloaded.');
+  });
+  on('jsonSave','click', saveJson);
+  on('jsonFile','change', function(){ handleJsonFile(this); });
+  on('dataReset','click', askReset);
+  on('resetCancel','click', cancelReset);
+  on('resetYes','click', doReset);
+  on('demoClear','click', clearDemo);
+  var lockers=document.querySelectorAll('[data-lock]');
+  for(var j=0;j<lockers.length;j++){
+    lockers[j].addEventListener('click', function(){
+      var k=this.getAttribute('data-lock');
+      toast(k==='csv'?(DM.csv||'Locked.'):(DM.json||'Locked.'));
+    });
+  }
+}
+
+/* ---------- init ---------- */
+function init(){
+  load(); bind(); renderAll(); showTab('catalog');
+}
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', init); else init();
+
+window.__SPP__={
+  isDemo:function(){ return !!DEMO; },
+  state:function(){ return {settings:JSON.parse(JSON.stringify(state.settings)), skus:JSON.parse(JSON.stringify(state.skus))}; },
+  channels:function(){ return CHANNELS; },
+  calc:function(s){ return calcSku(s, state.settings); },
+  calcAll:function(){ return state.skus.map(function(s){ return calcSku(s, state.settings); }); },
+  calcWithChannel:function(s, k){ return calcSku(s, state.settings, k); },
+  reverse:function(s, m, r){ return reverseCalc(s, m, r); },
+  summary:function(){ return summary(); },
+  warnings:function(){ return warningsList(); },
+  statusOf:function(m){ return statusOf(m); },
+  reportHTML:function(){ return buildReportHTML(); },
+  report:function(){ renderReport(); return document.getElementById('reportPreview').innerHTML; },
+  doPrint:function(){ doPrint(); },
+  setToday:function(iso){ TODAY=String(iso); },
+  skuCsv:function(){ return buildSkuCsv(); },
+  breakdownCsv:function(){ return buildBreakdownCsv(); },
+  backupObj:function(){ return backupObj(); },
+  restore:function(obj){ return restoreJSON(typeof obj==='string'?obj:JSON.stringify(obj)); },
+  loadSample:function(){ loadSample(); },
+  showTab:function(k){ showTab(k); },
+  calcId:function(){ return calcId; },
+  version:'1.0'
+};
+})();
+</script>
+<!--TB-FUNNEL-->
+<section class="tbf" id="tbFunnel" aria-label="Full version">
+<style>
+.tbf{max-width:1120px;margin:18px auto 0;padding:0 12px 8px;font-family:inherit;color:#0f1b2d;line-height:1.6;text-align:left}
+.tbf *{box-sizing:border-box}
+.tbf-card{border:1px solid #d9e3ee;border-radius:16px;background:#ffffff;padding:18px 16px;box-shadow:0 8px 22px rgba(15,27,45,.06)}
+.tbf-kicker{display:inline-block;font-size:12px;font-weight:800;color:#0e5b48;background:#e8f7f0;border:1px solid #bfe3d4;border-radius:999px;padding:4px 10px;margin:0 0 10px}
+.tbf h2{font-size:20px;line-height:1.3;margin:0 0 6px;letter-spacing:-.02em;color:#0f1b2d}
+.tbf-sub{font-size:13.5px;color:#475569;margin:0 0 12px}
+.tbf-trust{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:0;margin:0 0 14px}
+.tbf-trust li{font-size:12.5px;font-weight:700;color:#0f1b2d;background:#f3f7fb;border:1px solid #dbe5f0;border-radius:10px;padding:8px 10px;min-width:0;word-break:keep-all}
+.tbf-cmp{width:100%;border-collapse:collapse;margin:0 0 14px;font-size:12.5px;table-layout:fixed}
+.tbf-cmp th,.tbf-cmp td{border:1px solid #dbe5f0;padding:8px 8px;text-align:left;vertical-align:top;word-break:keep-all;overflow-wrap:anywhere}
+.tbf-cmp thead th{background:#f3f7fb;font-size:12px}
+.tbf-cmp th:first-child{width:24%}
+.tbf-cmp .win{background:#f1fbf6;font-weight:800;color:#0e5b48}
+.tbf-btns{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 8px}
+.tbf-btns a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 18px;border-radius:12px;font-size:14.5px;font-weight:900;text-decoration:none;text-align:center;line-height:1.35}
+.tbf-buy{flex:1 1 260px;background:#0e5b48;color:#ffffff !important}
+.tbf-alt{flex:1 1 160px;border:1px solid #c2d0dd;background:#ffffff;color:#0f1b2d !important}
+.tbf-note{font-size:11.5px;color:#64748b;margin:0}
+.tbf-faq{margin:14px 0 0;border-top:1px dashed #d9e3ee;padding-top:12px}
+.tbf-faq h3{font-size:15px;margin:0 0 6px;color:#0f1b2d}
+.tbf-faq details{border:1px solid #dbe5f0;border-radius:10px;padding:10px 12px;margin:6px 0;background:#fbfdff}
+.tbf-faq summary{font-size:13px;font-weight:800;cursor:pointer;color:#0f1b2d}
+.tbf-faq details p{font-size:12.5px;color:#475569;margin:6px 0 0}
+@media(max-width:600px){.tbf-trust{grid-template-columns:1fr}.tbf h2{font-size:18px}.tbf-cmp{font-size:11.5px}.tbf-cmp th,.tbf-cmp td{padding:6px 6px}}
+#tbSticky{position:fixed;left:0;right:0;bottom:0;z-index:9999;display:none;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid #d9e3ee;box-shadow:0 -6px 18px rgba(15,27,45,.12);font-family:inherit;text-align:left}
+#tbSticky.on{display:block}
+#tbSticky .in{max-width:1120px;margin:0 auto;display:flex;align-items:center;gap:8px}
+#tbSticky .tx{flex:1 1 auto;min-width:0;font-size:12px;line-height:1.35;color:#0f1b2d;font-weight:700;overflow:hidden;text-overflow:ellipsis}
+#tbSticky .tx b{display:block;font-size:13px;color:#0e5b48}
+#tbSticky a.go{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:10px;background:#0e5b48;color:#ffffff !important;font-size:13.5px;font-weight:900;text-decoration:none;white-space:nowrap}
+#tbSticky button.x{flex:0 0 auto;width:36px;height:44px;border:0;background:transparent;color:#64748b;font-size:18px;cursor:pointer}
+@media print{#tbSticky{display:none !important}}
+</style>
+<div class="tbf-card">
+  <span class="tbf-kicker">Full version — $14 · one-time payment · yours for life</span>
+  <h2>SellerProfit Pro — you have tried the demo. Now use it without limits.</h2>
+  <p class="tbf-sub">One HTML file, 100% in your browser. No install, no account, no cloud, no subscription — your data never leaves your device.</p>
+  <ul class="tbf-trust">
+    <li>✓ Instant download after checkout (Polar)</li>
+    <li>✓ One-time payment · lifetime use</li>
+    <li>✓ 100% browser-local · zero upload</li>
+    <li>✓ No install · no sign-up</li>
+  </ul>
+  <table class="tbf-cmp">
+    <thead><tr><th>Compare</th><th>Free demo</th><th class="win">Full version ($14)</th></tr></thead>
+    <tbody>
+      <tr><td>Price</td><td>$0</td><td class="win">$14 one-time</td></tr>
+      <tr><td>Limits</td><td>Demo limits &amp; trial watermark</td><td class="win">All limits removed</td></tr>
+      <tr><td>Delivery</td><td>This page</td><td class="win">Polar checkout — instant download</td></tr>
+      <tr><td>Data</td><td>Stays on your device</td><td class="win">Stays on your device (same)</td></tr>
+      <tr><td>Bundles</td><td>—</td><td class="win">Solo Founder Pack (G1–G5) $39 (save $30) · Creator &amp; Maker Pack (G6–G10) $35 (save $19)</td></tr>
+    </tbody>
+  </table>
+  <div class="tbf-btns">
+    <a class="tbf-buy" href="https://buy.polar.sh/polar_cl_Y7IlbJLU0sAB7vNwKEmK01bQZo5CHIwELjs3m3z2nIS" target="_blank" rel="noopener">Get the full version — $14 →</a>
+    <a class="tbf-alt" href="https://buy.polar.sh/polar_cl_hwjOWjnWm9XqFWCxZoffIaKJJTDVMaNfP0ITd0QUhzO" target="_blank" rel="noopener">Solo Founder Pack — $39</a>
+    <a class="tbf-alt" href="https://buy.polar.sh/polar_cl_jP7HaB1ShwvK5AHg51olHJEXlbRv0GqgiQFe12wY1bP" target="_blank" rel="noopener">Creator &amp; Maker Pack — $35</a>
+  </div>
+  <p class="tbf-note">Secure checkout and instant download via Polar (Elloo Tools). VAT excluded. Bundles save $30 / $19 versus buying separately.</p>
+  <div class="tbf-faq"><h3>Frequently asked questions</h3><details><summary>How do I get the full version?</summary><p>Checkout is on Polar (Elloo Tools). After payment you get an instant download of the single HTML file plus a short README — open it in any browser and start working.</p></details><details><summary>Do I need to install anything or create an account?</summary><p>No. No install, no sign-up, no login, no cloud. It is one HTML file that runs in your browser.</p></details><details><summary>Where is my data stored?</summary><p>Everything is processed and saved in your own browser (localStorage). Nothing is uploaded to a server, and it works offline.</p></details><details><summary>Can I use it on a laptop, tablet or phone?</summary><p>Yes. Open the file in any modern browser (Chrome, Safari, Edge, Firefox) on desktop, tablet or phone.</p></details><details><summary>What about refunds and support?</summary><p>Payment, receipts and refunds follow Polar&#x27;s policy. For product questions, reply to your Polar receipt or contact Elloo Tools.</p></details></div>
+</div>
+</section>
+<!--/TB-FUNNEL-->
+
+<div id="tbSticky" role="complementary" aria-label="Full version">
+  <div class="in">
+    <div class="tx">SellerProfit Pro — full version<b>$14 · instant download</b></div>
+    <a class="go" href="https://buy.polar.sh/polar_cl_Y7IlbJLU0sAB7vNwKEmK01bQZo5CHIwELjs3m3z2nIS" target="_blank" rel="noopener">Get full version →</a>
+    <button class="x" type="button" aria-label="Close">×</button>
+  </div>
+</div>
+<script>
+(function(){
+  try{
+    var bar=document.getElementById('tbSticky'); if(!bar) return;
+    var closed=false;
+    var xb=bar.querySelector('.x'); if(xb) xb.addEventListener('click',function(){closed=true;bar.classList.remove('on');});
+    function vis(el){ if(!el) return false; var r=el.getBoundingClientRect(); return r.top < window.innerHeight && r.bottom > 0; }
+    function upd(){
+      if(closed){return;}
+      var y=window.scrollY||document.documentElement.scrollTop||0;
+      var show=(y>420) && !vis(document.getElementById('tbFunnel'));
+      if(show) bar.classList.add('on'); else bar.classList.remove('on');
+    }
+    window.addEventListener('scroll',upd,{passive:true});
+    window.addEventListener('resize',upd);
+    upd();
+  }catch(e){}
+})();
+</script>
+<!--/TB-STICKY-->
+
+<!--ELLOO-BRAND-FOOTER-->
+<style>@media print{#ellooBrandFooter{display:none!important}}</style>
+<div id="ellooBrandFooter" style="max-width:1120px;margin:18px auto 0;padding:14px 14px 20px;border-top:1px solid #e2e8f0;color:#64748b;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;font-size:12.5px;line-height:1.7;text-align:center">
+  <b style="color:#0f172a">Elloo Tools</b> · Official site <a href="https://ellootools.com/en/" style="color:#0e5b48;font-weight:700;text-decoration:underline">ellootools.com/en</a> · Contact <a href="mailto:ellootools@gmail.com" style="color:#0e5b48;text-decoration:underline">ellootools@gmail.com</a>
+</div>
+<!--/ELLOO-BRAND-FOOTER-->
+</body>
+</html>

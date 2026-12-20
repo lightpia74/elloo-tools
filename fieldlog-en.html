@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FieldLog — Site photos to a one-page A4 work report (PDF)</title>
+<meta name="description" content="Drop in the photos you took on site, add one line per photo, and get a clean A4 work report PDF with captions. Runs entirely in your browser — photos never leave your device.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ellootools.com/fieldlog/en/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="FieldLog — Site photos to a one-page A4 work report PDF">
+<meta property="og:description" content="Photos in, a clean A4 work report out. Captions, work done, signature lines. Nothing uploaded. Free preview, no sign-up.">
+<meta property="og:url" content="https://ellootools.com/fieldlog/en/">
+<meta name="theme-color" content="#0f766e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f766e'/%3E%3Cpath d='M7 21l6-7 4 4 8-9' stroke='white' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"FieldLog","applicationCategory":"BusinessApplication","operatingSystem":"Any (browser)","url":"https://ellootools.com/fieldlog/en/","description":"Free in-browser tool that turns job-site photos and one-line captions into a clean A4 work report PDF. Nothing is uploaded.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+ {"@type":"Question","name":"Are my photos uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. Photos are resized and stored inside your browser only. Nothing is sent to a server. The only thing ever sent is the email you choose to submit to the early-access list."}},
+ {"@type":"Question","name":"How many photos can I put in one report?","acceptedAnswer":{"@type":"Answer","text":"The free preview takes up to 2 photos per report and adds a watermark on print. Pro (planned at $19 one-time) takes up to 60 photos per report with no watermark."}},
+ {"@type":"Question","name":"Does it work offline?","acceptedAnswer":{"@type":"Answer","text":"Yes. The whole tool is a single HTML page. Save it and open it without an internet connection — your reports stay in that browser."}},
+ {"@type":"Question","name":"Is the site address printed on the report?","acceptedAnswer":{"@type":"Answer","text":"No. The address field is kept for your own records only and is never shown on the printed report."}}
+]}
+</script>
+<style>
+:root{--ink:#0f172a;--mut:#64748b;--line:#dbe4ee;--acc:#0f766e;--acc2:#115e59;--soft:#f1f5f9;--warn:#b45309;--gold:#b7791f;--goldbg:#fdf3e2}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  color:var(--ink);background:#f8fafc;line-height:1.5;-webkit-text-size-adjust:100%}
+.wrap{max-width:1040px;margin:0 auto;padding:16px}
+header.top{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+header.top .wrap{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 16px}
+.brand{font-weight:900;letter-spacing:-.02em;font-size:17px}
+.brand span{color:var(--mut);font-weight:700;font-size:12px;margin-left:6px}
+.spacer{flex:1}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);
+  border-radius:10px;padding:9px 13px;font-weight:800;font-size:13px}
+button.primary{background:var(--acc);border-color:var(--acc);color:#fff}
+button.ghost{background:#fff}
+button:disabled{opacity:.5;cursor:not-allowed}
+a.lang{font-size:12.5px;font-weight:800;color:var(--acc2);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:6px 10px;white-space:nowrap}
+a.lang:hover{border-color:var(--acc)}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0}
+.card h2{font-size:13px;margin:0 0 10px;color:var(--acc2);letter-spacing:.01em}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+label.f{display:block}
+label.f span{display:block;font-size:11.5px;font-weight:800;color:var(--mut);margin-bottom:4px}
+input[type=text],input[type=email],input[type=date],textarea,select{width:100%;font:inherit;font-size:14px;padding:9px 11px;
+  border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink)}
+textarea{min-height:74px;resize:vertical}
+.drop{border:2px dashed #cbd5e1;border-radius:14px;padding:20px;text-align:center;background:#fff;color:var(--mut)}
+.drop.hot{border-color:var(--acc);background:#f0fdfa}
+.drop b{color:var(--ink)}
+.ph-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.ph{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.ph img{width:100%;height:120px;object-fit:cover;display:block;background:#e2e8f0}
+.ph .body{padding:8px;display:flex;flex-direction:column;gap:6px}
+.ph input{font-size:12.5px;padding:7px 8px}
+.ph .ops{display:flex;gap:4px}
+.ph .ops button{padding:5px 7px;font-size:11px;border-radius:8px;flex:1}
+.stat{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--mut);margin-top:8px}
+.stat b{color:var(--ink)}
+.empty{color:var(--mut);font-size:13px;padding:14px 0}
+.list .row{display:flex;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:10px 0;font-size:13px}
+.list .row:last-child{border-bottom:0}
+.list .row b{font-size:13.5px}
+.list .row .m{color:var(--mut);font-size:12px}
+.list .row .grow{flex:1;min-width:0}
+.tabs{display:flex;gap:6px;margin:10px 0 0}
+.tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.hint{font-size:12px;color:var(--mut);margin-top:8px}
+.hero{margin:4px 0 12px}
+.hero .k{font-size:12px;font-weight:800;color:var(--acc2);letter-spacing:.04em;text-transform:uppercase;margin:0 0 6px}
+.hero h1{font-size:21px;line-height:1.3;letter-spacing:-.02em;margin:0 0 6px}
+.hero p{margin:0 0 10px;font-size:13.5px;color:#334155;line-height:1.6;max-width:800px}
+.hero p b{color:var(--ink)}
+.hero-actions{display:flex;gap:8px;flex-wrap:wrap}
+.hero .primary{background:var(--acc);border-color:var(--acc);color:#fff}
+@media(max-width:640px){.hero h1{font-size:18px}}
+.demobar[hidden]{display:none !important}
+.demobar{position:fixed;left:0;right:0;bottom:0;background:#0f172a;color:#fff;padding:10px 14px;font-size:12.5px;
+  display:flex;gap:10px;align-items:center;z-index:40}
+.demobar b{color:#5eead4}
+.demobar a.demo-cta{color:#5eead4;font-weight:800;text-decoration:none;background:rgba(94,234,212,.12);border:1px solid rgba(94,234,212,.45);border-radius:8px;padding:5px 10px;white-space:nowrap}
+.demobar .spacer{flex:1}
+.toast{position:fixed;left:50%;bottom:60px;transform:translate(-50%,16px);background:#0f172a;color:#fff;
+  padding:10px 16px;border-radius:999px;font-size:13px;font-weight:700;opacity:0;pointer-events:none;transition:.2s;z-index:60;max-width:92vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- public sections: pricing, waitlist, more tools, FAQ ---------- */
+.sec{max-width:1040px;margin:0 auto;padding:0 16px}
+.sec h2{font-size:18px;letter-spacing:-.02em;margin:26px 0 6px}
+.sec .lead{font-size:13px;color:var(--mut);line-height:1.6;margin:0 0 12px}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.plan{border:1px solid var(--line);border-radius:12px;padding:13px;background:#fff;display:flex;flex-direction:column;gap:6px;min-width:0}
+.plan.hot{border-color:var(--acc);box-shadow:0 0 0 3px rgba(15,118,110,.12)}
+.plan b.tier{font-size:12px;letter-spacing:.04em;color:var(--mut)}
+.plan .price{font-size:24px;font-weight:800;letter-spacing:-.02em}
+.plan .price small{font-size:11.5px;font-weight:600;color:var(--mut)}
+.plan ul{margin:2px 0 8px;padding-left:17px;font-size:12.5px;color:#334155;flex:1}
+.plan li{margin:2px 0}
+.plan .btn{width:100%;min-height:40px;font-size:13px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.tag{display:inline-block;font-size:11px;font-weight:800;border-radius:999px;padding:2px 7px;background:var(--goldbg);color:var(--gold);border:1px solid #eed6a8}
+.wl{border:1px solid var(--line);border-radius:14px;background:#f7fafd;padding:14px 16px;margin-top:14px}
+.wl h3{font-size:15px;margin:0 0 6px}
+.wl p{font-size:12.5px;color:#51637a;line-height:1.6;margin:0 0 8px}
+.wl form{display:flex;gap:8px;flex-wrap:wrap}
+.wl input[type=email]{flex:1 1 220px;min-width:0}
+.wl button{min-height:44px}
+.wl .ok{color:#0b5d4c;font-weight:800;font-size:13px;margin-top:8px;display:none}
+.wl .ok.on{display:block}
+.more-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.more-item{display:block;text-decoration:none;color:inherit;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.more-item:hover{border-color:#bcd3f7}
+.more-item b{display:block;font-size:13.5px;color:var(--acc2);margin:0 0 3px}
+.more-item span{display:block;font-size:12px;color:#51637a;line-height:1.55}
+.faq{border-top:1px solid var(--line);margin-top:10px}
+.faq details{border-bottom:1px solid var(--line);padding:11px 0}
+.faq summary{font-weight:800;font-size:13.5px;cursor:pointer;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:before{content:"Q. ";color:var(--acc)}
+.faq p{margin:7px 0 0;padding-left:16px;font-size:12.5px;color:#334155;line-height:1.65}
+footer.foot{max-width:1040px;margin:0 auto;padding:8px 16px 90px;font-size:12px;color:var(--mut);line-height:1.7}
+footer.foot a{color:var(--ink2, #334155)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(max-width:760px){.plans{grid-template-columns:1fr}.plan.hot{order:-1}.more-grid{grid-template-columns:1fr}}
+@media print{.no-print{display:none !important}}
+
+/* ---------- print (work report) ---------- */
+#printDoc{display:none}
+@media print{
+  body{background:#fff}
+  header.top,.app,.toast,.demobar,#notify,.no-print{display:none !important}
+  #printDoc{display:block}
+  @page{size:A4;margin:14mm 12mm}
+  .pg{page-break-after:always}
+  .pg:last-child{page-break-after:auto}
+}
+#printDoc .dochead{border-bottom:2px solid #0f172a;padding-bottom:8px;margin-bottom:10px;display:flex;
+  justify-content:space-between;align-items:flex-end;gap:12px}
+#printDoc .dochead h1{font-size:19px;margin:0;letter-spacing:-.02em}
+#printDoc .dochead .meta{font-size:11.5px;color:#334155;text-align:right;line-height:1.6}
+#printDoc .fields{font-size:12px;color:#334155;margin:0 0 10px;display:flex;gap:18px;flex-wrap:wrap}
+#printDoc .fields b{color:#0f172a}
+#printDoc .shot{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+#printDoc .shot figure{margin:0;border:1px solid #cbd5e1;border-radius:6px;overflow:hidden;break-inside:avoid}
+#printDoc .shot img{width:100%;height:62mm;object-fit:cover;display:block}
+#printDoc .shot figcaption{font-size:10.5px;padding:4px 6px;color:#0f172a;border-top:1px solid #e2e8f0;background:#f8fafc}
+#printDoc .shot figcaption .tag{font-weight:800;color:#0f766e;margin-right:4px}
+#printDoc .note{margin-top:10px;font-size:11.5px;line-height:1.7;white-space:pre-wrap}
+#printDoc .note h3{font-size:12px;margin:10px 0 4px;color:#0f172a}
+#printDoc .sig{margin-top:14px;display:flex;justify-content:flex-end;gap:26px;font-size:11.5px;color:#334155}
+#printDoc .sig .line{display:inline-block;min-width:110px;border-bottom:1px solid #0f172a}
+#printDoc .disc{margin-top:9px;font-size:10px;line-height:1.55;color:#64748b}
+#printDoc .wm{position:fixed;top:42%;left:50%;transform:translate(-50%,-50%) rotate(-18deg);
+  font-size:52px;font-weight:900;color:rgba(15,23,42,.08);letter-spacing:.06em;pointer-events:none;white-space:nowrap}
+@media(max-width:640px){
+  .grid,.grid3{grid-template-columns:1fr}
+  .ph-list{grid-template-columns:1fr 1fr}
+  .ph img{height:96px}
+  .sec{padding:0 12px}
+  .wrap{padding:12px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">FieldLog<span>site photos → work report PDF</span></div>
+    <div class="spacer"></div>
+    <a class="lang" href="/fieldlog/" hreflang="ko" lang="ko">한국어</a>
+    <div class="tabs" id="tabs">
+      <button data-view="write" class="on">Write report</button>
+      <button data-view="list">Saved reports <b id="cntBadge">0</b></button>
+    </div>
+    <button class="ghost" id="btnPrint">Print / PDF</button>
+  </div>
+</header>
+
+<main class="app wrap" id="app">
+  <section id="viewWrite">
+    <section class="hero" id="hero">
+      <p class="k">Field service · no install · free preview</p>
+      <h1>A few job-site photos → a clean A4 work report PDF</h1>
+      <p>Drop in the photos you took on site, add one line for <b>location · condition · action</b>, and print or save an <b>A4 work report</b> with captioned photos. New here? Press <b>Try sample</b> to see a finished report first. Photos never leave your device.</p>
+      <div class="hero-actions">
+        <button class="primary" id="btnSample" type="button">Try sample (2 photos)</button>
+      </div>
+    </section>
+    <div class="card">
+      <h2>1. Job details</h2>
+      <div class="grid3">
+        <label class="f"><span>Site / job name</span><input type="text" id="fSite" placeholder="e.g. Maple Court · Bldg 1"></label>
+        <label class="f"><span>Job date</span><input type="date" id="fDate"></label>
+        <label class="f"><span>Technician</span><input type="text" id="fWho" placeholder="Your name"></label>
+      </div>
+      <div class="grid" style="margin-top:10px">
+        <label class="f"><span>Work type</span>
+          <select id="fKind">
+            <option>Installation</option><option>Inspection</option><option>Repair</option><option>Cleaning</option><option>Delivery</option><option>Other</option>
+          </select>
+        </label>
+        <label class="f"><span>Site address (optional — never printed)</span><input type="text" id="fAddr" placeholder="For your records only — not shown on the printed report"></label>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>2. Photos <span id="phCount" style="color:var(--mut);font-weight:700">0 photos</span></h2>
+      <div class="drop" id="drop">
+        <b>Drag photos here, or click to choose</b><br>
+        <span style="font-size:12.5px">Several at once · resized to 1,200 px on the long side · never uploaded</span>
+        <div style="margin-top:10px"><button class="primary" id="btnPick" type="button">Choose photos</button></div>
+        <input type="file" id="file" accept="image/*" multiple hidden>
+      </div>
+      <div class="ph-list" id="phList"></div>
+      <p class="hint">For each photo, write <b>location · condition · action</b> on one line — it is printed right under the photo. Use ←/→ to reorder.</p>
+      <div class="stat">
+        <span>Photos <b id="sPh">0</b></span>
+        <span>Storage <b id="sKB">0</b> KB</span>
+        <span>Slots left <b id="sLeft">—</b></span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>3. Work done</h2>
+      <div class="grid">
+        <label class="f"><span>What was done</span><textarea id="fWork" placeholder="e.g. Replaced 12 LED fixtures in the garage, checked the breaker panel"></textarea></label>
+        <label class="f"><span>Notes / requests</span><textarea id="fNote" placeholder="e.g. Two fixtures need new wiring next visit. Building manager asked for photos when done."></textarea></label>
+      </div>
+    </div>
+
+    <div class="card" style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="primary" id="btnSave">Save report</button>
+      <button class="ghost" id="btnNew">New report</button>
+      <button class="ghost" id="btnBackup">JSON backup</button>
+      <button class="ghost" id="btnRestore">Restore backup</button>
+      <input type="file" id="restoreFile" accept="application/json,.json" hidden>
+    </div>
+  </section>
+
+  <section id="viewList" hidden>
+    <div class="card">
+      <h2>Saved reports</h2>
+      <div class="list" id="list"></div>
+      <p class="hint">Tap a report to continue editing. Open it, then use Print / PDF at the top.</p>
+    </div>
+  </section>
+  <p class="hint" id="flDisclaimer" style="border-top:1px solid var(--line);padding-top:10px"><b>Note</b> — This work report is a reference document compiled from the notes you enter. Electrical, fire, structural or statutory safety inspections and work instructions must be decided by a qualified person who checks the official requirements. Everything stays in this browser and is never uploaded.</p>
+  <p class="hint" style="text-align:center;padding:4px 0 8px">Also available in Korean: <a href="/fieldlog/" hreflang="ko" lang="ko">현장로그 (한국어) →</a></p>
+</main>
+
+<section class="sec no-print" id="pricing" aria-labelledby="pricingTitle">
+  <h2 id="pricingTitle">Pricing — early access</h2>
+  <p class="lead">Payments aren’t open yet, so nothing here is a checkout button. Leave your email below and we’ll tell you the day Pro opens — no charge, no spam.</p>
+  <div class="plans">
+    <div class="plan">
+      <b class="tier">FREE PREVIEW</b>
+      <div class="price">$0</div>
+      <ul><li>Up to 2 photos per report</li><li>All report fields &amp; A4 print layout</li><li>Saved in your browser — nothing uploaded</li><li>Watermark on print</li></ul>
+      <button class="ghost" type="button" data-goto-tool="1">Use free preview</button>
+    </div>
+    <div class="plan hot">
+      <b class="tier">PRO</b>
+      <div class="price">$19<small> one-time · lifetime</small></div>
+      <ul><li>Up to 60 photos per report</li><li>No watermark</li><li>Unlimited saved reports</li><li>JSON backup &amp; restore</li><li>One file, works offline — no subscription</li></ul>
+      <button class="primary" type="button" data-focus-email="1">Join early access</button>
+    </div>
+    <div class="plan">
+      <b class="tier">AGENCY <span class="tag">Lifetime</span></b>
+      <div class="price">$39<small> one-time</small></div>
+      <ul><li>Everything in Pro</li><li>Use on unlimited client jobs in your business</li><li>All future updates included</li></ul>
+      <button type="button" data-focus-email="1">Notify me ($39 agency)</button>
+    </div>
+  </div>
+</section>
+
+<section class="sec no-print" id="notify" aria-labelledby="notifyTitle">
+  <div style="border:1px solid #d9e3ee;border-radius:14px;background:#f7fafd;padding:16px;font-family:inherit;color:#0f172a">
+    <h3 style="font-size:16px;margin:0 0 6px">Get the full version — ₩9,900</h3>
+    <p style="font-size:13px;color:#475569;line-height:1.6;margin:0 0 12px">The full version is available now. <b>Runs right in your browser — no install · One-time payment, yours for life</b> — removes every trial limit and the watermark. The checkout page is in Korean.</p>
+    <p style="margin:0"><a class="btn" href="https://ctee.kr/item/store/130096" target="_blank" rel="noopener" style="display:inline-block;min-height:44px;line-height:44px;padding:0 16px;border-radius:10px;background:#0e5b48;color:#fff;font-weight:800;font-size:14px;text-decoration:none">Buy on CTEE — ₩9,900 (instant download) →</a></p>
+  </div>
+</section>
+
+<section class="sec no-print" id="more" aria-labelledby="moreTitle">
+  <h2 id="moreTitle">More free tools</h2>
+  <p class="lead">Small, private browser tools from the same kit. No install, no sign-up, nothing uploaded.</p>
+  <div class="more-grid">
+    <a class="more-item" href="https://ellootools.com/quotekit-demo/en/" target="_blank" rel="noopener"><b>QuoteKit — quote builder</b><span>Line items, cost &amp; margin, tax and a clean A4 quote PDF for contractors.</span></a>
+    <a class="more-item" href="https://ellootools.com/yearend-kit/en/" target="_blank" rel="noopener"><b>YearEnd Kit — document tracker</b><span>See which employees sent their year-end tax forms, copy reminders, export CSV.</span></a>
+    <a class="more-item" href="https://ellootools.com/receipt2csv/" target="_blank" rel="noopener"><b>Receipt2CSV</b><span>Paste receipt lines and get a categorized expense CSV for Excel, QuickBooks or Xero.</span></a>
+  </div>
+</section>
+
+<section class="sec no-print" id="faq" aria-labelledby="faqTitle">
+  <h2 id="faqTitle">FAQ</h2>
+  <div class="faq">
+    <details><summary>Are my photos uploaded anywhere?</summary><p>No. Photos are resized and kept inside your browser only. Nothing is sent to a server. The only thing ever sent is the email you choose to submit to the early-access list.</p></details>
+    <details><summary>How many photos can I put in one report?</summary><p>The free preview takes up to 2 photos per report and adds a watermark on print. Pro (planned at $19 one-time) takes up to 60 photos per report with no watermark.</p></details>
+    <details><summary>Does it work offline?</summary><p>Yes. The whole tool is a single HTML page. Save it and open it without an internet connection — your reports stay in that browser.</p></details>
+    <details><summary>Is the site address printed on the report?</summary><p>No. The address field is kept for your own records only and is never shown on the printed report.</p></details>
+  </div>
+</section>
+
+<footer class="foot no-print">
+  <p>FieldLog is a small independent tool — not a substitute for your company’s own work-order forms. Korean version: <a href="/fieldlog/" hreflang="ko" lang="ko">현장로그 (한국어)</a>.</p>
+</footer>
+
+<div id="printDoc"></div>
+<div class="toast" id="toast"></div>
+<div class="demobar" id="demoBar"><b>Free preview</b> · up to 2 photos, watermark on print.<span class="spacer"></span><a class="demo-cta" href="#pricing">See Pro →</a></div>
+
+<iframe name="wlSink" title="waitlist submit" style="display:none" aria-hidden="true"></iframe>
+
+<script>
+(function () {
+  var DEMO = true;
+  var MAX_PH = 2;
+  var MAX_PH_MSG = "Free preview takes up to 2 photos. Pro takes up to 60.";
+  var WM_HTML = '<div class="wm">FREE PREVIEW</div>';
+  var KEY = "fieldlog_en_v1";
+  var db = { sheets: [], cur: null };
+  var cur = null;
+  var photos = [];
+  var saveTimer = null;
+
+  function $(s, r) { return (r || document).querySelector(s); }
+  function pad2(n){ return (n<10?"0":"")+n; }
+  function today() {
+    var d = new Date();
+    return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
+  }
+  function uid() { return "s" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function toast(m) {
+    var t = $("#toast"); t.textContent = m; t.classList.add("on");
+    clearTimeout(t._t); t._t = setTimeout(function () { t.classList.remove("on"); }, 2200);
+  }
+  function load() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (raw) db = JSON.parse(raw) || db;
+    } catch (e) { db = { sheets: [], cur: null }; }
+    if (!db.sheets) db.sheets = [];
+    cur = db.cur || null;
+    photos = (cur && cur.photos) || [];
+  }
+  function save() {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(function () {
+      try { localStorage.setItem(KEY, JSON.stringify({ sheets: db.sheets, cur: cur })); }
+      catch (e) { toast("Storage is full — delete old reports or make a backup"); }
+    }, 250);
+  }
+  function saveNow() {
+    clearTimeout(saveTimer);
+    try { localStorage.setItem(KEY, JSON.stringify({ sheets: db.sheets, cur: cur })); return true; }
+    catch (e) { toast("Could not save — storage is full"); return false; }
+  }
+
+  function newSheet() {
+    cur = { id: uid(), site: "", date: today(), who: "", kind: "Installation", addr: "",
+            work: "", note: "", photos: [], updated: Date.now() };
+    photos = cur.photos;
+  }
+  function commit() {
+    if (!cur) newSheet();
+    cur.site = $("#fSite").value; cur.date = $("#fDate").value; cur.who = $("#fWho").value;
+    cur.kind = $("#fKind").value; cur.addr = $("#fAddr").value;
+    cur.work = $("#fWork").value; cur.note = $("#fNote").value;
+    cur.photos = photos; cur.updated = Date.now();
+    var i = -1;
+    db.sheets.forEach(function (s, k) { if (s.id === cur.id) i = k; });
+    if (i >= 0) db.sheets[i] = cur; else db.sheets.unshift(cur);
+    save();
+  }
+  function fillForm() {
+    $("#fSite").value = cur.site || "";
+    $("#fDate").value = cur.date || today();
+    $("#fWho").value = cur.who || "";
+    $("#fKind").value = cur.kind || "Installation";
+    $("#fAddr").value = cur.addr || "";
+    $("#fWork").value = cur.work || "";
+    $("#fNote").value = cur.note || "";
+  }
+
+  /* ---- photos: resized to a data URL and kept locally (never uploaded) ---- */
+  function addFiles(files) {
+    var list = Array.prototype.slice.call(files || []).filter(function (f) { return /^image\//.test(f.type); });
+    if (!list.length) return;
+    var room = MAX_PH - photos.length;
+    if (room <= 0) { toast(MAX_PH_MSG); return; }
+    list = list.slice(0, room);
+    var done = 0;
+    list.forEach(function (f) {
+      var fr = new FileReader();
+      fr.onload = function () {
+        var img = new Image();
+        img.onload = function () {
+          var max = 1200;
+          var w = img.width, h = img.height;
+          if (w > h && w > max) { h = Math.round(h * max / w); w = max; }
+          else if (h >= w && h > max) { w = Math.round(w * max / h); h = max; }
+          var cv = document.createElement("canvas");
+          cv.width = w; cv.height = h;
+          cv.getContext("2d").drawImage(img, 0, 0, w, h);
+          var url = cv.toDataURL("image/jpeg", 0.82);
+          photos.push({ id: uid(), src: url, cap: "", tag: "" });
+          done++;
+          renderPhotos(); commit();
+        };
+        img.onerror = function () { done++; };
+        img.src = fr.result;
+      };
+      fr.readAsDataURL(f);
+    });
+  }
+
+  function renderPhotos() {
+    $("#phCount").textContent = photos.length + (photos.length === 1 ? " photo" : " photos");
+    $("#sPh").textContent = photos.length;
+    var bytes = 0;
+    photos.forEach(function (p) { bytes += p.src ? Math.round(p.src.length * 0.75) : 0; });
+    $("#sKB").textContent = Math.round(bytes / 1024);
+    $("#sLeft").textContent = Math.max(0, MAX_PH - photos.length);
+    if (!photos.length) {
+      $("#phList").innerHTML = '<div class="empty">No photos yet. Choose photos above.</div>';
+      return;
+    }
+    $("#phList").innerHTML = photos.map(function (p, i) {
+      return '<div class="ph" data-i="' + i + '">' +
+        '<img src="' + p.src + '" alt="Job-site photo ' + (i + 1) + '">' +
+        '<div class="body">' +
+        '<input type="text" data-k="tag" value="' + esc(p.tag || "") + '" placeholder="Location (e.g. Garage B1)">' +
+        '<input type="text" data-k="cap" value="' + esc(p.cap || "") + '" placeholder="Condition / action (e.g. Replaced 12 LEDs)">' +
+        '<div class="ops"><button type="button" data-op="left" aria-label="Move earlier">←</button>' +
+        '<button type="button" data-op="right" aria-label="Move later">→</button>' +
+        '<button type="button" data-op="del" aria-label="Delete">Delete</button></div>' +
+        '</div></div>';
+    }).join("");
+  }
+
+  $("#phList").addEventListener("input", function (e) {
+    var inp = e.target.closest("input[data-k]"); if (!inp) return;
+    var box = inp.closest(".ph"); var i = +box.getAttribute("data-i");
+    photos[i][inp.getAttribute("data-k")] = inp.value;
+    commit();
+  });
+  $("#phList").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-op]"); if (!b) return;
+    var box = b.closest(".ph"); var i = +box.getAttribute("data-i");
+    var op = b.getAttribute("data-op");
+    if (op === "del") photos.splice(i, 1);
+    if (op === "left" && i > 0) { var t = photos[i - 1]; photos[i - 1] = photos[i]; photos[i] = t; }
+    if (op === "right" && i < photos.length - 1) { var u = photos[i + 1]; photos[i + 1] = photos[i]; photos[i] = u; }
+    renderPhotos(); commit();
+  });
+
+  /* ---- add photos ---- */
+  $("#btnPick").addEventListener("click", function () { $("#file").click(); });
+  $("#drop").addEventListener("click", function (e) {
+    if (e.target.closest("button")) return;
+    $("#file").click();
+  });
+  $("#file").addEventListener("change", function (e) { addFiles(e.target.files); e.target.value = ""; });
+  ["dragenter", "dragover"].forEach(function (ev) {
+    $("#drop").addEventListener(ev, function (e) { e.preventDefault(); $("#drop").classList.add("hot"); });
+  });
+  ["dragleave", "drop"].forEach(function (ev) {
+    $("#drop").addEventListener(ev, function (e) { e.preventDefault(); $("#drop").classList.remove("hot"); });
+  });
+  $("#drop").addEventListener("drop", function (e) {
+    if (e.dataTransfer && e.dataTransfer.files) addFiles(e.dataTransfer.files);
+  });
+
+  /* ---- form ---- */
+  ["fSite", "fDate", "fWho", "fKind", "fAddr", "fWork", "fNote"].forEach(function (id) {
+    $("#" + id).addEventListener("input", commit);
+    $("#" + id).addEventListener("change", commit);
+  });
+  $("#btnSave").addEventListener("click", function () {
+    commit();
+    if (saveNow()) toast("Saved — you can Print / PDF right away");
+  });
+  $("#btnNew").addEventListener("click", function () {
+    if (cur && (cur.site || photos.length) && !confirm("Start a new report? The current one is already saved.")) return;
+    newSheet(); fillForm(); renderPhotos(); commit(); toast("New report");
+  });
+  $("#btnBackup").addEventListener("click", function () {
+    commit();
+    var blob = new Blob([JSON.stringify({ version: 1, sheets: db.sheets, cur: cur }, null, 1)],
+      { type: "application/json" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "fieldlog_" + (cur.date || today()) + ".json";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+    toast("Backup file downloaded");
+  });
+  $("#btnRestore").addEventListener("click", function () { $("#restoreFile").click(); });
+  $("#restoreFile").addEventListener("change", function (e) {
+    var f = e.target.files[0]; if (!f) return;
+    var fr = new FileReader();
+    fr.onload = function () {
+      try {
+        var d = JSON.parse(fr.result);
+        if (!d || !Array.isArray(d.sheets)) throw new Error("format");
+        db.sheets = d.sheets; cur = d.cur || d.sheets[0] || null; photos = (cur && cur.photos) || [];
+        fillForm(); renderPhotos(); renderList(); saveNow(); toast("Restored — " + d.sheets.length + " report(s)");
+      } catch (err) { toast("Could not read that backup file"); }
+    };
+    fr.readAsText(f); e.target.value = "";
+  });
+
+  /* ---- list ---- */
+  function renderList() {
+    $("#cntBadge").textContent = db.sheets.length;
+    if (!db.sheets.length) {
+      $("#list").innerHTML = '<div class="empty">No saved reports yet.</div>';
+      return;
+    }
+    $("#list").innerHTML = db.sheets.map(function (s) {
+      return '<div class="row"><div class="grow"><b>' + (esc(s.site) || "(no site name)") + '</b>' +
+        '<div class="m">' + esc(s.date || "") + ' · ' + esc(s.kind || "") + ' · ' + ((s.photos || []).length) + ' photo(s)</div></div>' +
+        '<button type="button" class="ghost" data-open="' + s.id + '">Open</button>' +
+        '<button type="button" class="ghost" data-del="' + s.id + '">Delete</button></div>';
+    }).join("");
+  }
+  $("#list").addEventListener("click", function (e) {
+    var o = e.target.closest("button[data-open]");
+    var d = e.target.closest("button[data-del]");
+    if (o) {
+      var id = o.getAttribute("data-open");
+      var s = db.sheets.filter(function (x) { return x.id === id; })[0];
+      if (!s) return;
+      cur = s; photos = s.photos || [];
+      fillForm(); renderPhotos(); showView("write"); save();
+      toast("Report opened");
+    }
+    if (d) {
+      var id2 = d.getAttribute("data-del");
+      if (!confirm("Delete this report? This cannot be undone.")) return;
+      db.sheets = db.sheets.filter(function (x) { return x.id !== id2; });
+      if (cur && cur.id === id2) { newSheet(); fillForm(); photos = cur.photos; renderPhotos(); }
+      renderList(); saveNow();
+    }
+  });
+
+  /* ---- views ---- */
+  function showView(v) {
+    $("#viewWrite").hidden = v !== "write";
+    $("#viewList").hidden = v !== "list";
+    Array.prototype.forEach.call($("#tabs").querySelectorAll("button"), function (b) {
+      b.classList.toggle("on", b.getAttribute("data-view") === v);
+    });
+    if (v === "list") renderList();
+  }
+  $("#tabs").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-view]"); if (!b) return;
+    showView(b.getAttribute("data-view"));
+  });
+
+  /* ---- print ---- */
+  function buildPrint() {
+    commit();
+    var per = 4;
+    var pages = [];
+    var chunks = [];
+    for (var i = 0; i < photos.length; i += per) chunks.push(photos.slice(i, i + per));
+    if (!chunks.length) chunks.push([]);
+    chunks.forEach(function (ch, pi) {
+      var shots = ch.map(function (p, k) {
+        var no = pi * per + k + 1;
+        return '<figure><img src="' + p.src + '" alt="Photo ' + no + '">' +
+          '<figcaption><span class="tag">' + no + '.</span>' +
+          (p.tag ? esc(p.tag) + ' — ' : '') + (esc(p.cap) || '') + '</figcaption></figure>';
+      }).join('');
+      var body = '<div class="pg">' +
+        '<div class="dochead"><div><h1>WORK REPORT</h1>' +
+        '<div style="font-size:12px;color:#334155;margin-top:3px">' + (esc(cur.site) || '(site)') + '</div></div>' +
+        '<div class="meta">Job date ' + esc(cur.date || '') + '<br>Technician ' + esc(cur.who || '') +
+        '<br>' + esc(cur.kind || '') + ' · Page ' + (pi + 1) + ' of ' + chunks.length + '</div></div>' +
+        '<div class="shot">' + shots + '</div>';
+      if (pi === chunks.length - 1) {
+        body += '<div class="note">' +
+          '<h3>Work done</h3>' + (esc(cur.work) || '—') +
+          '<h3>Notes / requests</h3>' + (esc(cur.note) || '—') + '</div>' +
+          '<div class="sig"><span>Checked by <span class="line"></span></span><span>Signature <span class="line"></span></span></div>' +
+          '<p class="disc">This work report is a reference document compiled from the notes entered on site. Decisions about electrical, fire, structural or statutory safety inspections must be made by a qualified person who checks the official requirements — this tool does not replace that judgement.</p>';
+      }
+      body += '</div>';
+      pages.push(body);
+    });
+    $("#printDoc").innerHTML = WM_HTML + pages.join('');
+  }
+  $("#btnPrint").addEventListener("click", function () {
+    buildPrint();
+    setTimeout(function () { window.print(); }, 60);
+  });
+  window.addEventListener("beforeprint", buildPrint);
+
+  /* ---- sample report ---- */
+  function samplePhoto(kind) {
+    var cv = document.createElement("canvas");
+    cv.width = 800; cv.height = 600;
+    var g = cv.getContext("2d");
+    if (kind === 0) {
+      var gr = g.createLinearGradient(0, 0, 0, 600);
+      gr.addColorStop(0, "#18202e"); gr.addColorStop(0.62, "#334155"); gr.addColorStop(1, "#1e293b");
+      g.fillStyle = gr; g.fillRect(0, 0, 800, 600);
+      g.fillStyle = "#475569";
+      g.fillRect(70, 250, 46, 350); g.fillRect(684, 250, 46, 350);
+      g.fillStyle = "#0f172a"; g.fillRect(0, 520, 800, 80);
+      g.fillStyle = "#fef9c3";
+      [200, 400, 600].forEach(function (x) { g.fillRect(x - 46, 118, 92, 16); });
+      g.fillStyle = "rgba(254,249,195,.18)";
+      [200, 400, 600].forEach(function (x) { g.beginPath(); g.moveTo(x - 46, 134); g.lineTo(x + 46, 134); g.lineTo(x + 120, 520); g.lineTo(x - 120, 520); g.closePath(); g.fill(); });
+      g.strokeStyle = "#64748b"; g.lineWidth = 4;
+      for (var i = 0; i < 3; i++) { g.strokeRect(150 + i * 190, 478, 120, 44); }
+    } else {
+      g.fillStyle = "#cbd5e1"; g.fillRect(0, 0, 800, 600);
+      g.fillStyle = "#94a3b8"; g.fillRect(0, 470, 800, 130);
+      g.fillStyle = "#e2e8f0"; g.fillRect(230, 110, 340, 380);
+      g.strokeStyle = "#475569"; g.lineWidth = 6; g.strokeRect(230, 110, 340, 380);
+      g.fillStyle = "#334155";
+      for (var r = 0; r < 3; r++) for (var c = 0; c < 4; c++) g.fillRect(262 + c * 72, 150 + r * 100, 52, 66);
+      g.fillStyle = "#22c55e"; g.fillRect(262, 430, 16, 16);
+      g.fillStyle = "#0f766e"; g.fillRect(500, 250, 44, 80);
+    }
+    return cv.toDataURL("image/jpeg", 0.82);
+  }
+  function loadSample() {
+    newSheet();
+    cur.site = "Maple Court · Building 1, Garage B1";
+    cur.date = today();
+    cur.who = "Alex Rivera";
+    cur.kind = "Installation";
+    cur.addr = "12 Maple Rd (kept on device, not printed)";
+    cur.work = "Replaced 12 garage LED fixtures, checked the GFCI breaker panel";
+    cur.note = "Two fixtures need new wiring on the next visit. Building manager asked for photos after the swap.";
+    photos = [
+      { id: uid(), src: samplePhoto(0), tag: "Garage B1", cap: "Replaced 12 old fixtures with LEDs" },
+      { id: uid(), src: samplePhoto(1), tag: "Breaker panel", cap: "Checked GFCI breakers · all normal" }
+    ];
+    cur.photos = photos;
+    fillForm(); renderPhotos(); commit(); saveNow();
+    toast("Sample report loaded — press Print / PDF to see the result");
+  }
+
+  /* ---- pricing / waitlist interactions ---- */
+  document.addEventListener("click", function (ev) {
+    var t = ev.target.closest("button"); if (!t) return;
+    if (t.getAttribute("data-goto-tool")) {
+      try { $("#fSite").scrollIntoView({ behavior: "smooth", block: "center" }); $("#fSite").focus(); } catch (e) {}
+      toast("You’re using the free preview — try the sample above");
+    }
+    if (t.getAttribute("data-focus-email")) {
+      try { $("#notify").scrollIntoView({ behavior: "smooth", block: "center" }); $("#wlEmail").focus(); } catch (e) {}
+    }
+  });
+  var __wf = $("#wlForm"); if (__wf) __wf.addEventListener("submit", function (ev) {
+    var em = $("#wlEmail").value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { ev.preventDefault(); toast("Please enter a valid email address"); return; }
+    try { localStorage.setItem("fieldlog_en_wl_v1", em); } catch (e) {}
+    setTimeout(function () {
+      $("#wlOk").classList.add("on");
+      toast("You’re on the early-access list");
+    }, 400);
+  });
+
+  /* ---- boot ---- */
+  load();
+  if (!cur) newSheet();
+  fillForm(); renderPhotos(); renderList();
+  $("#btnSample").addEventListener("click", loadSample);
+  window.__FL__ = {
+    get db() { return db; },
+    get photos() { return photos; },
+    buildPrint: buildPrint,
+    addFiles: addFiles,
+    saveNow: saveNow,
+    loadSample: loadSample,
+    newSheet: function () { newSheet(); fillForm(); photos = cur.photos; renderPhotos(); commit(); },
+    demo: DEMO
+  };
+})();
+</script>
+
+<!--ELLOO-BRAND-FOOTER-->
+<style>@media print{#ellooBrandFooter{display:none!important}}</style>
+<div id="ellooBrandFooter" style="max-width:1120px;margin:18px auto 0;padding:14px 14px 20px;border-top:1px solid #e2e8f0;color:#64748b;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;font-size:12.5px;line-height:1.7;text-align:center">
+  <b style="color:#0f172a">Elloo Tools</b> · Official site <a href="https://ellootools.com/en/" style="color:#0e5b48;font-weight:700;text-decoration:underline">ellootools.com/en</a> · Contact <a href="mailto:ellootools@gmail.com" style="color:#0e5b48;text-decoration:underline">ellootools@gmail.com</a>
+</div>
+<!--/ELLOO-BRAND-FOOTER-->
+</body>
+</html>

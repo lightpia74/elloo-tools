@@ -1,0 +1,1553 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>총무정산킷 — 동호회·모임 회비·지출 더치페이·미납 독촉문·A4 정산표 (ClubSplitKit)</title>
+<meta name="description" content="소모임·동호회·산악회·골프모임·친목회·학부모회 총무를 위한 모임 정산 웹앱. 차수별 지출·참석자별 차등 부담(게스트 할증, 비음주 할인, 차량 지원 면제), 입금·미납 대조와 1원 단위 검산, 카톡 정산 요약문·미납자 독촉문 원클릭 복사, A4 정산표 인쇄까지 한 파일에서 브라우저 로컬로 처리합니다.">
+<style>
+  :root{--ink:#0f1f2e;--ink2:#3d5062;--muted:#68798a;--line:#dbe4ec;--line2:#c2d0dd;--bg:#f2f5f9;--card:#fff;--accent:#0b5cad;--accent2:#0a4d8c;--ok:#0f7b4f;--okbg:#e6f6ee;--warn:#9a5405;--warnbg:#fdf1e1;--bad:#b42318;--badbg:#fdecea;--shadow:0 1px 2px rgba(16,32,46,.05),0 10px 26px rgba(16,32,46,.06)}
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-text-size-adjust:100%;overflow-wrap:anywhere}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 12px 90px}
+  header.top{background:linear-gradient(135deg,#0b2238 0%,#123b63 56%,#0b5cad 100%);color:#fff;padding:16px 12px}
+  header.top .wrap{padding:0;max-width:1116px}
+  .brandline{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .brand{display:inline-block;font-size:12.5px;font-weight:900;color:#0b2d52;background:#fff;border-radius:7px;padding:3px 9px;letter-spacing:.02em}
+  .branden{font-size:11.5px;font-weight:800;color:#bfd8f5;letter-spacing:.05em}
+  .ver{font-size:10.5px;font-weight:800;color:#dbeafe;background:rgba(255,255,255,.14);border-radius:999px;padding:2px 8px}
+  header.top h1{font-size:21px;margin:8px 0 5px;letter-spacing:-.02em;line-height:1.3}
+  .lead{font-size:13px;color:#d2e2f3;margin:0;line-height:1.68;max-width:920px}
+  .lead b{color:#fff}
+  .toprow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:11px}
+  header.top button.primary{background:#fff;border-color:#fff;color:#0b2d52}
+  header.top button.primary:hover{background:#eef6ff}
+  .privacy{display:inline-block;font-size:12px;font-weight:800;color:#c5f3dd;background:rgba(255,255,255,.12);border-radius:999px;padding:4px 10px}
+  .quickstart{margin-top:10px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#e2eef9;border-radius:10px;padding:8px 12px;font-size:12.5px;line-height:1.65}
+  .quickstart b{color:#fff;margin-right:6px}
+  .why{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+  .why div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:8px 10px;min-width:0}
+  .why b{display:block;font-size:12.5px;color:#fff;font-weight:900}
+  .why span{display:block;font-size:11px;color:#cfe2f3;line-height:1.5;margin-top:2px}
+  .disc{font-size:11.5px;color:#7a5a12;background:#fff8e6;border:1px solid #efd48a;border-radius:8px;padding:7px 10px;line-height:1.6;margin:10px 0 0}
+  header.top .disc{color:#ffe9b8;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18)}
+  .card{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0;box-shadow:var(--shadow)}
+  h2{font-size:15px;margin:0 0 8px;letter-spacing:-.01em}
+  h3{font-size:13px;margin:12px 0 6px}
+  .sub{font-size:12px;color:var(--muted);line-height:1.6;margin:0 0 8px}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}
+  label{display:block;font-size:12px;font-weight:700;color:var(--ink2);margin-bottom:4px}
+  .field{flex:1 1 140px;min-width:0}
+  .field.wide{flex:2 1 220px}
+  input[type=text],input[type=email],input[type=number],input[type=date],input[type=month],select,textarea{width:100%;font:inherit;font-size:14px;padding:9px 10px;border:1px solid var(--line2);border-radius:9px;background:#fff;color:var(--ink);min-width:0}
+  textarea{font-size:12.5px;line-height:1.55;resize:vertical}
+  input:focus-visible,button:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  button{font:inherit;font-weight:800;border-radius:10px;border:1px solid var(--line2);background:#fff;color:var(--ink);padding:9px 13px;cursor:pointer;min-height:42px}
+  button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  button.primary:hover{background:var(--accent2)}
+  button.ghost{background:#fff}
+  button.sm{min-height:32px;padding:4px 9px;font-size:12px;font-weight:800;border-radius:8px}
+  button.big{min-height:46px;padding:11px 18px;font-size:14.5px}
+  button:active{transform:translateY(1px)}
+  button:disabled{opacity:.45;cursor:not-allowed}
+  .hint{font-size:11.5px;color:var(--muted);line-height:1.6;margin:7px 0 0}
+  .hint b{color:var(--ink2)}
+  .tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0 0}
+  .tab{display:flex;flex-direction:column;align-items:flex-start;gap:1px;border:1px solid var(--line2);background:#fff;border-radius:13px;padding:10px 12px;text-align:left;cursor:pointer;min-height:62px;font:inherit;color:var(--ink);position:relative}
+  .tab i{font-style:normal;font-size:11px;font-weight:900;color:var(--accent);background:#e9f1fb;border-radius:6px;padding:1px 6px;position:absolute;right:9px;top:9px}
+  .tab b{font-size:13.5px;font-weight:900;letter-spacing:-.02em;padding-right:26px}
+  .tab span{font-size:11px;color:var(--muted);font-weight:700}
+  .tab.on{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 8px 18px rgba(11,92,173,.26)}
+  .tab.on span{color:#d6e6f7}
+  .tab.on i{background:rgba(255,255,255,.22);color:#fff}
+  .tabpane{display:none}
+  .tabpane.on{display:block}
+  .clubbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+  .clublist{display:flex;gap:6px;flex-wrap:wrap;flex:1 1 260px;min-width:0}
+  .clubchip{display:inline-flex;flex-direction:column;align-items:flex-start;border:1px solid var(--line2);background:#fff;border-radius:11px;padding:6px 11px;font:inherit;font-size:12.5px;font-weight:800;cursor:pointer;min-height:40px;color:var(--ink);max-width:100%;text-align:left;line-height:1.3}
+  .clubchip span{font-size:10.5px;color:var(--muted);font-weight:700}
+  .clubchip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+  .clubchip.on span{color:#d6e6f7}
+  .tblwrap{overflow-x:auto;max-width:100%}
+  table.data{width:100%;border-collapse:collapse;font-size:12.5px}
+  table.data th,table.data td{padding:6px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+  table.data th{font-size:11px;color:var(--muted);font-weight:800;white-space:nowrap;background:#f7fafd}
+  table.data td.num,table.data th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  table.data td.c,table.data th.c{text-align:center}
+  table.data tr.bad td{background:#fff7f6}
+  table.data tr.warn td{background:#fffdf5}
+  table.data tr.total td{border-top:2px solid #9fb3c6;font-weight:900;background:#f3f8fd}
+  table.data td input[type=text],table.data td select{font-size:12.5px;padding:5px 7px;border-radius:8px;min-width:92px}
+  table.data input[type=checkbox]{width:19px;height:19px;accent-color:var(--accent);vertical-align:middle}
+  .paytog{display:inline-flex;align-items:center;gap:5px;margin:0;cursor:pointer;font-size:11px}
+  .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+  .kpis.k5{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .kpi{border:1px solid var(--line);border-radius:11px;padding:9px 10px;min-width:0;background:#fff}
+  .kpi span{display:block;font-size:11px;color:var(--muted);font-weight:800}
+  .kpi b{display:block;font-size:17px;font-variant-numeric:tabular-nums;letter-spacing:-.02em;margin-top:1px;line-height:1.25}
+  .kpi i{display:block;font-style:normal;font-size:10.5px;color:var(--muted);line-height:1.4;margin-top:2px;font-weight:700}
+  .kpi.hero{background:#0b2d3d;border-color:#0b2d3d;color:#fff}
+  .kpi.hero span,.kpi.hero i{color:#b6d7de}
+  .kpi.hero b{color:#fff}
+  .kpi.bad{border-color:#f0a39a;background:#fff7f6}
+  .kpi.bad b{color:var(--bad)}
+  .kpi.warn{border-color:#efd48a;background:#fffaf0}
+  .kpi.warn b{color:var(--warn)}
+  .kpi.ok{border-color:#9fd8bd;background:#f4fdf8}
+  .kpi.ok b{color:var(--ok)}
+  .verdictbar{margin-top:10px;border-radius:10px;padding:10px 12px;font-size:12.5px;font-weight:800;line-height:1.65}
+  .verdictbar.ok{background:var(--okbg);color:#0b5e3c}
+  .verdictbar.warn{background:var(--warnbg);color:#7a4204}
+  .verdictbar.bad{background:var(--badbg);color:#8f1c13}
+  .verdictbar small{display:block;font-weight:700;font-size:11.5px;margin-top:3px;opacity:.92}
+  .badge{display:inline-block;font-size:10.5px;font-weight:900;border-radius:999px;padding:2px 7px;white-space:nowrap;background:#eef2f7;color:#475569}
+  .badge.ok{background:var(--okbg);color:var(--ok)}
+  .badge.warn{background:var(--warnbg);color:var(--warn)}
+  .badge.bad{background:var(--badbg);color:var(--bad)}
+  .badge.info{background:#eaf3fc;color:var(--accent)}
+  .lockcard{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border:1px dashed #c2d0dd;border-radius:11px;padding:10px 12px;margin-top:10px;background:#f9fbfd}
+  .lockcard .lk-t{flex:1 1 220px;min-width:0}
+  .lockcard b{display:block;font-size:13px}
+  .lockcard .lk-d{display:block;font-size:11.5px;color:var(--muted);line-height:1.5;margin-top:2px}
+  .empty{padding:12px 6px;color:var(--muted);font-size:12.5px;line-height:1.7}
+  .outbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+  #toast{position:fixed;left:50%;bottom:18px;transform:translate(-50%,20px);background:#0f1f2e;color:#fff;font-size:13px;font-weight:700;padding:11px 15px;border-radius:11px;opacity:0;pointer-events:none;transition:.22s;max-width:92vw;text-align:center;z-index:99;line-height:1.5}
+  #toast.on{opacity:1;transform:translate(-50%,0)}
+  .demo-banner{display:none;background:#fff7e6;border:1px solid #e8b04a;color:#7a4b00;border-radius:12px;padding:11px 14px;font-size:13px;font-weight:700;line-height:1.6;margin:14px 0 0}
+  body.demo .demo-banner{display:block}
+  .roundcard{border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin-top:10px;background:#fbfdff;min-width:0}
+  .roundhd{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .roundhd .rno{flex:0 0 24px;height:24px;border-radius:7px;background:#e9f1fb;color:var(--accent);font-weight:900;font-size:12px;display:grid;place-items:center}
+  .roundhd input.rname{flex:1 1 150px;min-width:0;font-weight:800;max-width:320px}
+  .roundhd select{flex:0 1 235px}
+  .items{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+  .itemrow{display:grid;grid-template-columns:minmax(0,1fr) 130px 36px;gap:6px;align-items:center}
+  .itemrow button{padding:0;min-height:36px}
+  .rsub{font-size:12px;color:var(--muted);font-weight:700}
+  .rsub b{color:var(--ink);font-size:13px}
+  .adjrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:7px 2px;font-size:12.5px}
+  .adjrow:last-child{border-bottom:0}
+  .adjrow .who{font-weight:900;min-width:70px}
+  .adjtags{display:flex;gap:4px;flex-wrap:wrap}
+  textarea.copybox{width:100%;font-family:inherit;font-size:12.5px;line-height:1.6;border:1px solid var(--line2);border-radius:10px;padding:9px 10px;background:#fbfdff;color:var(--ink);min-height:150px;resize:vertical}
+  .duncard{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:8px;background:#fbfdff}
+  .duncard .dh{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+  .duncard .dh b{font-size:13px}
+  .pos{color:var(--ok)} .neg{color:var(--bad)} .muted{color:var(--muted)}
+  .paper{background:#fff;border:1px solid #cfd8e3;border-radius:4px;box-shadow:0 3px 14px rgba(16,32,46,.08);padding:26px 30px;margin:14px auto 0;width:100%;max-width:800px;color:#111;font-family:"Batang","Noto Serif KR","Nanum Myeongjo","Apple SD Gothic Neo",serif;font-size:12.5px;line-height:1.65;position:relative;overflow:hidden}
+  .paper .phead{text-align:center;margin-bottom:8px}
+  .paper h3.ptitle{font-size:22px;text-align:center;letter-spacing:.18em;margin:0 0 4px;font-weight:800}
+  .paper .psub{text-align:center;font-size:11px;color:#555;margin:0 0 10px}
+  .paper .pmeta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 18px;font-size:12px;margin:0 0 6px}
+  .paper .psec{font-weight:800;font-size:13px;margin:10px 0 4px;border-bottom:1px solid #999;padding-bottom:2px}
+  .paper table{width:100%;border-collapse:collapse;font-size:11.5px;table-layout:fixed}
+  .paper th,.paper td{border:1px solid #666;padding:3px 5px;text-align:left;vertical-align:top;word-break:keep-all;overflow-wrap:anywhere}
+  .paper th{background:#f1f4f8;font-weight:800}
+  .paper td.num,.paper th.num{text-align:right;font-variant-numeric:tabular-nums}
+  .paper .pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 26px;font-size:12px}
+  .paper .foot{margin-top:10px;font-size:10.5px;color:#555;line-height:1.55}
+  @media(max-width:980px){
+    .kpis.k5{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media(max-width:760px){
+    .grid2,.grid3{grid-template-columns:minmax(0,1fr)}
+  }
+  @media(max-width:640px){
+    .tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .why{display:none}
+    .quickstart{display:none}
+    header.top{padding:12px 12px 10px}
+    header.top h1{font-size:17px;margin:6px 0 4px}
+    .lead{font-size:12px;line-height:1.55}
+    .disc{font-size:11px}
+    .toprow{margin-top:8px}
+    .kpi b{font-size:15px}
+    .tab{min-height:56px;padding:8px 10px}
+    .tab b{font-size:12.5px}
+    .paper{padding:14px 11px;font-size:11.5px}
+    .paper .pmeta,.paper .pgrid{grid-template-columns:minmax(0,1fr)}
+    .paper h3.ptitle{font-size:17px}
+    .itemrow{grid-template-columns:minmax(0,1fr) 98px 34px}
+  }
+  @media print{
+    @page{size:A4;margin:11mm}
+    html,body{background:#fff!important}
+    header.top,.clubbars,.clubbar,#mainTabs,.tabs,#demoBanner,#discBottom,#toast,#notify,.tbsib,.noprint{display:none!important}
+    .wrap{max-width:none;padding:0;margin:0}
+    .tabpane{display:none!important}
+    #pane-share{display:block!important}
+    .card{border:0;box-shadow:none;padding:0;margin:0}
+    #printCard{border:0;padding:0;margin:0;box-shadow:none;background:#fff}
+    .paper{box-shadow:none;border:0;border-radius:0;margin:0;padding:0;width:auto;max-width:none;min-height:0;overflow:visible}
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+</style>
+<link rel="icon" type="image/webp" href="data:image/webp;base64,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">
+<style id="ellooLogoStyle">
+.ellooBadge{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:40px;height:40px;padding:2px;border-radius:10px;background:#fff;box-sizing:border-box;line-height:0;vertical-align:middle;overflow:hidden;margin-right:2px}
+.ellooBadge img.elloo{display:block;width:36px;height:36px;aspect-ratio:1/1;object-fit:contain;border-radius:8px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="brandline"><span class="ellooBadge" id="ellooBadge"><img class="elloo" id="ellooImg" src="data:image/webp;base64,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" width="36" height="36" alt="엘루 Elloo 로고"></span><span class="brand">총무정산킷</span><span class="branden">ClubSplitKit</span><span class="ver">v1.0 · 설치 0초</span></div>
+  <h1>모임 회비·지출 정산, 카톡 안내문과 A4 정산표까지 한 파일로</h1>
+  <p class="lead">소모임·동호회·산악회·골프모임·친목회·학부모회 <b>총무</b>를 위한 모임 정산 도구입니다. <b>차수별 지출(1차·2차·3차·회비)</b>, <b>참석자별 차등 부담(게스트 할증·비음주 할인·차량 지원 면제)</b>, <b>입금·미납 대조와 1원 단위 검산</b>, <b>카톡 정산 요약문·미납자 독촉문 원클릭 복사</b>, <b>A4 정산표 인쇄</b>까지 — 설치·회원가입 없이 브라우저에서만 동작하고 입력값은 서버로 전송되지 않습니다.</p>
+  <div class="toprow">
+    <button class="primary big" id="sample1" type="button">예시: 산악회 송년회 (게스트·비음주·차량)</button>
+    <button class="primary big" id="sample2" type="button">예시: 골프 4인 모임 (1원 단위 반올림)</button>
+    <span class="privacy">100% 브라우저 로컬 · 서버 전송 0</span>
+  </div>
+  <div class="quickstart"><b>10초 사용법</b>① 예시 불러오기 또는 모임 정보 입력 → ② 차수·지출에서 1차·2차·3차·회비 금액 입력 → ③ 참석자 추가 + 차수별 참여 체크 + 입금 체크 → ④ 정산 탭에서 1인당 부담·잔액·1원 검산 확인 → ⑤ 공유·인쇄 탭에서 카톡 요약문·독촉문 복사, A4 정산표 인쇄.</div>
+  <div class="why" aria-label="총무정산킷의 4가지 약속">
+    <div><b>차수별 참여 체크</b><span>1차·2차·3차·회비 — 참여한 사람끼리만 나눕니다</span></div>
+    <div><b>가중치·할인·면제</b><span>게스트 +5,000 · 비음주 −10,000 · 차량 지원 면제</span></div>
+    <div><b>입금·미납 1원 검산</b><span>걷을 금액·입금·지출·잔액·부족액이 1원까지 맞는지</span></div>
+    <div><b>카톡 요약·독촉문</b><span>계좌·1인당 금액·미납자 문구 복사, A4 정산표 인쇄</span></div>
+  </div>
+  <p class="disc" id="discTop">이 도구는 모임·동호회 총무의 정산 편의를 위한 참고용 계산 도구입니다. 입력·계산은 이 브라우저에서만 처리되며 서버로 전송되지 않습니다. 세금·회계 신고용 공식 문서가 아닙니다.</p>
+</div></header>
+
+<div class="wrap">
+<!--DEMO-ONLY-->
+  <script>
+  window.__CS_DEMO_MSG__={
+    multi:"체험판은 모임 1건까지 저장됩니다 (정식판은 무제한 · 크티 7,000원)",
+    member:"체험판은 참석자 6명까지 등록됩니다 (정식판은 무제한 · 크티 7,000원)",
+    backup:"JSON 백업·복원은 정식판 기능입니다 (크티 7,000원)",
+    watermark:"체험판 인쇄물에는 워터마크가 표시됩니다 (정식판은 워터마크 없음)"
+  };
+  </script>
+  <div class="demo-banner" id="demoBanner">체험판 — <b>모임 1건 · 참석자 6명</b>까지 저장할 수 있고, 인쇄물에 <b>워터마크</b>가 표시되며, <b>JSON 백업</b>이 잠깁니다. <b>모임·참석자 무제한 · 워터마크 없는 A4 인쇄 · JSON 백업</b>은 정식판(지금 판매 중, <b>7,000원 · 1회 결제</b>) 기능입니다. 아래 <a href="https://ctee.kr/item/store/130470" target="_blank" rel="noopener" style="color:#7a4b00;font-weight:800">정식판 구매 — 7,000원 →</a></div>
+<!--/DEMO-ONLY-->
+
+  <div class="clubbar" aria-label="모임 목록">
+    <div class="clublist" id="clubList"></div>
+    <span class="badge info" id="clubCount">0건</span>
+    <button class="ghost" id="clubNew" type="button">+ 새 모임</button>
+    <button class="ghost" id="clubDel" type="button">이 모임 삭제</button>
+  </div>
+
+  <div class="tabs" id="mainTabs" role="tablist" aria-label="총무정산킷 단계">
+    <button class="tab" id="tab-rounds" role="tab" aria-selected="false" aria-controls="pane-rounds" type="button"><i>1</i><b>차수·지출</b><span>모임 정보·1차·2차·3차·회비</span></button>
+    <button class="tab" id="tab-members" role="tab" aria-selected="false" aria-controls="pane-members" type="button"><i>2</i><b>참석자</b><span>참여 체크·할증·할인·면제·입금</span></button>
+    <button class="tab on" id="tab-settle" role="tab" aria-selected="true" aria-controls="pane-settle" type="button"><i>3</i><b>정산</b><span>1인당 부담·잔액·1원 검산</span></button>
+    <button class="tab" id="tab-share" role="tab" aria-selected="false" aria-controls="pane-share" type="button"><i>4</i><b>공유·인쇄</b><span>카톡 요약·독촉문·A4 정산표</span></button>
+  </div>
+
+  <section id="pane-rounds" class="tabpane" role="tabpanel" aria-labelledby="tab-rounds">
+    <div class="card">
+      <h2>① 모임 정보</h2>
+      <p class="sub">정산 요약문과 A4 정산표에 그대로 들어갑니다. 계좌번호는 이 브라우저에만 저장됩니다.</p>
+      <div class="row">
+        <div class="field wide"><label for="cName">모임 이름</label><input id="cName" type="text" placeholder="예: 한강 산악회 12월 송년회" autocomplete="off"></div>
+        <div class="field"><label for="cDate">날짜</label><input id="cDate" type="date"></div>
+        <div class="field wide"><label for="cPlace">장소</label><input id="cPlace" type="text" placeholder="예: 잠실 석촌호수 인근 ○○식당" autocomplete="off"></div>
+      </div>
+      <div class="row" style="margin-top:8px">
+        <div class="field"><label for="cBank">은행</label><input id="cBank" type="text" placeholder="예: 국민은행" autocomplete="off"></div>
+        <div class="field wide"><label for="cAccount">입금 계좌번호</label><input id="cAccount" type="text" placeholder="예: 123-45-67890" autocomplete="off"></div>
+        <div class="field"><label for="cHolder">예금주</label><input id="cHolder" type="text" placeholder="예: 총무 홍길동" autocomplete="off"></div>
+        <div class="field wide"><label for="cMemo">메모 (선택)</label><input id="cMemo" type="text" placeholder="예: 다음 모임 1월 셋째 주" autocomplete="off"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>② 차수·지출 내역</h2>
+      <p class="sub">차수마다 지출 내역을 여러 건 넣을 수 있고, <b>1인 정액 회비</b> 차수는 인원 × 금액으로 자동 합산됩니다.</p>
+      <div class="outbar" style="margin-top:0">
+        <button class="primary" id="addRoundSplit" type="button">+ 지출 차수 추가</button>
+        <button class="ghost" id="addRoundDues" type="button">+ 회비(1인 정액) 차수 추가</button>
+      </div>
+      <div id="roundList"></div>
+      <p class="hint" id="ruleNote"><b>계산 방식</b> ① 지출 차수 금액은 그 차수에 <b>참여 체크</b>된 사람에게 균등 분담합니다(1원 단위 나머지는 부담액이 적은 사람부터 +1원). ② <b>할증(+)·할인(−)</b>은 그 사람 부담에서 더하거나 빼고, 나머지 참여자가 다시 나눠 부담하므로 <b>총액은 변하지 않습니다</b>. ③ <b>면제</b>는 그 차수 부담 0원(나머지 참여자가 나눠 부담). ④ 회비 차수는 1인 정액 × 회비 대상 인원이며 <b>면제</b>만 적용됩니다.</p>
+    </div>
+  </section>
+
+  <section id="pane-members" class="tabpane" role="tabpanel" aria-labelledby="tab-members">
+    <div class="card">
+      <h2>① 참석자 추가</h2>
+      <div class="row">
+        <div class="field wide"><label for="mName">이름</label><input id="mName" type="text" placeholder="예: 김정회" autocomplete="off"></div>
+        <div class="field"><label for="mRole">구분</label><input id="mRole" type="text" list="roleList" value="정회원" placeholder="정회원 / 신입 / 게스트" autocomplete="off">
+          <datalist id="roleList"><option value="정회원"></option><option value="신입"></option><option value="게스트"></option></datalist></div>
+        <button class="primary" id="mAdd" type="button">참석자 추가</button>
+      </div>
+      <p class="hint">추가하면 <b>지출 차수에는 참여</b>, <b>게스트가 아니면 회비 대상</b>으로 기본 체크됩니다. 아래 표에서 차수별 참여·입금을 바로 고치세요.</p>
+      <div id="memberTable" style="margin-top:8px"></div>
+<!--DEMO-ONLY-->
+      <div class="lockcard" id="memberLock"><div class="lk-t"><b>🔒 참석자 무제한 등록</b><span class="lk-d">체험판은 참석자 6명까지 등록됩니다. 정식판(크티 7,000원)은 참석자·모임 수 제한이 없습니다.</span></div><button type="button" class="ghost sm" data-lock="member">정식판에서 사용</button></div>
+<!--/DEMO-ONLY-->
+    </div>
+
+    <div class="card">
+      <h2>② 가중치 · 할인 · 면제 규칙</h2>
+      <p class="sub">예: 게스트 <b>+5,000원 할증</b>, 비음주 <b>−10,000원 할인</b>(2차 술자리), 차량 지원자 <b>면제</b>(1차). 규칙을 더하면 참여자별 부담액이 실시간으로 다시 계산됩니다.</p>
+      <div class="outbar" style="margin-top:0">
+        <button class="ghost sm" type="button" data-adjp="guest">빠른 설정: 게스트 +5,000원</button>
+        <button class="ghost sm" type="button" data-adjp="nodrink">비음주 −10,000원</button>
+        <button class="ghost sm" type="button" data-adjp="driver">차량 지원 면제</button>
+      </div>
+      <div class="row" style="margin-top:8px">
+        <div class="field"><label for="adjMember">대상 회원</label><select id="adjMember"></select></div>
+        <div class="field"><label for="adjRound">적용 차수</label><select id="adjRound"></select></div>
+        <div class="field"><label for="adjKind">유형</label><select id="adjKind"><option value="plus">할증 (+) — 더 냄</option><option value="minus">할인 (−) — 덜 냄</option><option value="exempt">면제 (0원)</option></select></div>
+        <div class="field"><label for="adjAmount">금액</label><input id="adjAmount" type="number" min="0" step="100" inputmode="numeric" placeholder="예: 5000"></div>
+        <div class="field"><label for="adjMemo">메모 (요약문에 표시)</label><input id="adjMemo" type="text" placeholder="예: 게스트 할증" autocomplete="off"></div>
+        <button class="primary" id="adjAdd" type="button">규칙 추가</button>
+      </div>
+      <div id="adjList" style="margin-top:8px"></div>
+      <p class="hint">할증·할인 금액은 <b>그 차수의 참여자 전체가 다시 나눠 부담</b>하므로 지출 합계는 그대로입니다. 면제는 그 차수 부담만 0원이 됩니다. 할증·할인은 <b>지출 차수</b>에만 적용되고 회비 차수에는 <b>면제</b>만 적용됩니다.</p>
+    </div>
+  </section>
+
+  <section id="pane-settle" class="tabpane on" role="tabpanel" aria-labelledby="tab-settle">
+    <div class="card">
+      <h2>① 정산 요약</h2>
+      <div class="kpis k5" id="settleKpis"></div>
+      <div class="verdictbar warn" id="settleVerdict"></div>
+    </div>
+
+    <div class="card">
+      <h2>② 차수별 정산 · 1원 단위 검산</h2>
+      <p class="sub">차수마다 <b>지출 합계 = 참여자 부담 합계</b>인지 1원 단위로 맞춰 보여 줍니다.</p>
+      <div class="tblwrap" id="roundTable"></div>
+    </div>
+
+    <div class="card">
+      <h2>③ 참석자별 청구액 · 입금 · 미납</h2>
+      <p class="sub">차수별 부담액 + 조정(할증·할인) + 회비 = <b>청구액</b>. 입금 체크를 끄면 미납으로 잡히고 오른쪽 <b>[복사]</b>로 그 사람 독촉문을 바로 복사합니다.</p>
+      <div class="tblwrap" id="settleTable"></div>
+    </div>
+  </section>
+
+  <section id="pane-share" class="tabpane" role="tabpanel" aria-labelledby="tab-share">
+    <div class="card noprint">
+      <h2>① 카톡 정산 요약문</h2>
+      <p class="sub">지출 내역·참석자별 청구액·입금 계좌·입금자/미납자·잔액이 들어간 전체 요약입니다. 복사해서 모임 단톡방에 붙여넣으세요.</p>
+      <textarea class="copybox" id="sumText" readonly rows="16" aria-label="카톡 정산 요약문"></textarea>
+      <div class="outbar">
+        <button class="primary big" id="sumCopy" type="button">정산 요약문 복사</button>
+        <span class="hint" style="margin:0">복사 후 카카오톡 채팅창에 붙여넣기(Ctrl+V / 길게 눌러 붙여넣기)</span>
+      </div>
+    </div>
+
+    <div class="card noprint">
+      <h2>② 미납자 독촉문 <span class="badge bad" id="dunSummary">미납자 없음</span></h2>
+      <p class="sub">미납자 한 명씩 보낼 문구와, 전체 미납자에게 한 번에 보낼 문구를 각각 복사할 수 있습니다. 청구액·차수별 내역·할인·계좌가 자동으로 들어갑니다.</p>
+      <textarea class="copybox" id="dunText" readonly rows="9" aria-label="미납자 전체 독촉문"></textarea>
+      <div class="outbar">
+        <button class="primary" id="dunCopyAll" type="button">미납자 전체 독촉문 복사</button>
+      </div>
+      <div id="dunList"></div>
+    </div>
+
+    <div class="card" id="printCard">
+      <h2 class="noprint">③ A4 정산표 인쇄 / PDF</h2>
+      <p class="sub noprint">아래 미리보기를 확인하고 인쇄하세요. 인쇄 대화상자에서 ‘PDF로 저장’을 고르면 A4 PDF가 됩니다.</p>
+      <div class="outbar noprint">
+        <button class="primary big" id="printSheet" type="button">A4 정산표 인쇄 / PDF</button>
+        <span class="hint" style="margin:0">지출 내역 · 참석자별 정산 · 요약 · 계좌가 한 장으로 정리됩니다.</span>
+      </div>
+      <div id="paperSheet" class="paper" aria-label="A4 정산표 미리보기"></div>
+    </div>
+
+<!--DEMO-ONLY-->
+    <div class="card noprint" id="backupLockCard">
+      <h2>④ 데이터 백업 · 복원 (JSON) <span class="badge warn">정식판</span></h2>
+      <p class="sub">모든 모임·참석자·지출·규칙을 JSON 파일로 내려받고 다른 기기에서 불러오는 기능은 정식판에 포함됩니다.</p>
+      <div class="lockcard"><div class="lk-t"><b>🔒 JSON 백업 · 복원</b><span class="lk-d">정식판(크티 7,000원)은 여러 모임·참석자 무제한과 JSON 백업·복원, 워터마크 없는 A4 인쇄를 제공합니다.</span></div><button type="button" class="ghost sm" data-lock="backup">정식판에서 사용</button></div>
+    </div>
+<!--/DEMO-ONLY-->
+  </section>
+
+  <p class="disc" id="discBottom"><b>모임 이름·참석자 이름·계좌번호·금액은 이 브라우저(localStorage)에만 저장되며 서버로 전송되지 않습니다.</b> 공용 PC에서는 사용 후 브라우저의 사이트 데이터를 지우고, 계좌번호·실명이 담긴 백업 파일은 안전하게 보관하세요. 이 도구는 총무의 내부 정산 참고용이며 세금·회계 신고용 공식 문서가 아닙니다. 화면이 이상하면 최신 크롬·엣지에서 파일을 다시 열어 주세요.</p>
+</div>
+
+<!--DEMO-ONLY--><!--TB-WAITLIST-->
+<section id="notify" style="max-width:1120px;margin:18px auto 0;padding:0 12px 44px;font-family:inherit">
+  <div style="border:1px solid #d9e3ee;border-radius:14px;background:#f7fafd;padding:16px;font-family:inherit">
+    <h2 style="font-size:16px;margin:0 0 6px;color:#0f172a">정식판 구매 — 7,000원</h2>
+    <p style="font-size:13px;color:#475569;line-height:1.6;margin:0 0 12px">지금 바로 구매할 수 있습니다. <b>1회 결제 · 평생 사용</b> — 체험판의 모든 제한과 워터마크가 사라집니다.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <a href="https://ctee.kr/item/store/130470" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:10px;background:#0e5b48;color:#fff;font-size:14px;font-weight:800;text-decoration:none">크티에서 구매 — 7,000원 (즉시 다운로드) →</a>
+      <a href="https://code-market.kr/resources/총무정산킷-모임-회비-지출-정산과-카톡-독촉문-a4-정산표-웹앱-ackt" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid #c2d0dd;background:#fff;color:#0f172a;font-size:13.5px;font-weight:700;text-decoration:none">코드마켓에서 보기</a>
+    </div>
+    <p style="font-size:12px;color:#64748b;line-height:1.5;margin:10px 0 0">크티: 결제 즉시 다운로드 · 코드마켓: 결제 확인 후 평일 24시간 이내 판매자 전달 · 문의·환불은 판매처 규정 기준입니다.</p>
+  </div>
+</section>
+<!--/TB-WAITLIST-->
+<style>
+.paper::after{content:"체험판 — 총무정산킷 정식판 아님";position:absolute;left:0;right:0;top:46%;text-align:center;font-size:26px;font-weight:900;color:rgba(180,35,24,.14);transform:rotate(-24deg);pointer-events:none;letter-spacing:2px;white-space:nowrap}
+</style>
+<!--/DEMO-ONLY-->
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+var DEMO=true;
+var DM=window['__CS_DEMO'+'_MSG__']||{};
+var DEMO_MAX_CLUBS=1, DEMO_MAX_MEMBERS=6;
+var LS_CLUBS='clubsplit_v1_clubs', LS_ACTIVE='clubsplit_v1_active';
+var ROLE_PRESETS=['정회원','신입','게스트'];
+var WEEKDAYS=['일','월','화','수','목','금','토'];
+var CLUB_FIELDS={cName:'name',cDate:'date',cPlace:'place',cBank:'bank',cAccount:'account',cHolder:'holder',cMemo:'memo'};
+var TABS=['rounds','members','settle','share'];
+var S={clubs:[], active:null, lastCopy:''};
+var curTab='settle';
+
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]})}
+function pad2(n){return (n<10?'0':'')+n}
+function uid(p){uid.n=(uid.n||0)+1;return p+uid.n.toString(36)+Math.floor(Math.random()*1e6).toString(36)}
+function toInt(v){var n=Number(String(v==null?'':v).replace(/[^0-9.\-]/g,''));return isFinite(n)?Math.round(n):0}
+function clamp0(n){return n>0?n:0}
+function fmt(n){n=Math.round(Number(n)||0);var neg=n<0;var s=String(Math.abs(n)).replace(/\B(?=(\d{3})+(?!\d))/g,',');return (neg?'-':'')+s}
+function won(n){return fmt(n)+'원'}
+function signWon(n){return (n>0?'+':n<0?'-':'')+fmt(Math.abs(n))+'원'}
+function todayStr(){var d=new Date();return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate())}
+function parseDate(s){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s||''));if(!m)return null;var d=new Date(Number(m[1]),Number(m[2])-1,Number(m[3]));return isNaN(d.getTime())?null:d}
+function dateLabel(s){var d=parseDate(s);return d?s+' ('+WEEKDAYS[d.getDay()]+')':String(s||'')}
+function shortDate(s){var d=parseDate(s);return d?(d.getMonth()+1)+'/'+d.getDate()+'('+WEEKDAYS[d.getDay()]+')':String(s||'')}
+function loadLS(k,def){try{var v=localStorage.getItem(k);return v?JSON.parse(v):def}catch(e){return def}}
+function saveLS(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+var toastTimer=null;
+function toast(msg){var t=$('toast');if(!t)return;t.textContent=msg;t.className='on';clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.className=''},2800)}
+function copyText(text, okMsg){
+  S.lastCopy=text;
+  var done=function(){toast(okMsg||'복사했습니다')};
+  try{
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done,function(){
+        if(fallbackCopy(text)) done(); else toast('복사 권한이 없습니다 — 미리보기에서 직접 선택해 복사해 주세요');
+      });
+      return true;
+    }
+  }catch(e){}
+  if(fallbackCopy(text)){done(); return true}
+  toast('복사 권한이 없습니다 — 미리보기에서 직접 선택해 복사해 주세요');
+  return false;
+}
+function fallbackCopy(text){
+  try{
+    var ta=document.createElement('textarea'); ta.value=text; ta.setAttribute('readonly','');
+    ta.style.position='fixed'; ta.style.left='-9999px'; ta.style.top='0';
+    document.body.appendChild(ta); ta.select(); if(ta.setSelectionRange) ta.setSelectionRange(0,text.length);
+    var ok=document.execCommand('copy'); document.body.removeChild(ta); return ok;
+  }catch(e){return false}
+}
+
+/* ---------------- 데이터 모델 ---------------- */
+function mkRound(name, kind, due){
+  return {id:uid('r'), name:name||'', kind:(kind==='dues'?'dues':'split'), due:clamp0(due||0),
+          items:(kind==='dues')?[]:[{id:uid('i'), label:'', amount:0}]};
+}
+function mkClub(name){
+  return {id:uid('c'), name:name||'새 모임', date:todayStr(), place:'', bank:'', account:'', holder:'', memo:'',
+          rounds:[mkRound('1차','split'), mkRound('2차','split'), mkRound('3차','split'), mkRound('회비','dues',0)],
+          members:[], adjustments:[]};
+}
+function normalizeClub(c){
+  c=(c&&typeof c==='object')?c:{};
+  var o={id:c.id?String(c.id):uid('c'), name:(c.name!=null?String(c.name):'새 모임'), date:String(c.date||''), place:String(c.place||''),
+         bank:String(c.bank||''), account:String(c.account||''), holder:String(c.holder||''), memo:String(c.memo||''),
+         rounds:[], members:[], adjustments:[]};
+  (Array.isArray(c.rounds)?c.rounds:[]).forEach(function(r){
+    if(!r||typeof r!=='object') return;
+    var rr={id:r.id?String(r.id):uid('r'), name:String(r.name||''), kind:(r.kind==='dues'?'dues':'split'), due:clamp0(toInt(r.due)), items:[]};
+    (Array.isArray(r.items)?r.items:[]).forEach(function(it){
+      if(it&&typeof it==='object') rr.items.push({id:it.id?String(it.id):uid('i'), label:String(it.label||''), amount:clamp0(toInt(it.amount))});
+    });
+    if(rr.kind==='split' && !rr.items.length) rr.items.push({id:uid('i'), label:'', amount:0});
+    if(rr.kind==='dues') rr.items=[];
+    o.rounds.push(rr);
+  });
+  (Array.isArray(c.members)?c.members:[]).forEach(function(m){
+    if(!m||typeof m!=='object') return;
+    var mm={id:m.id?String(m.id):uid('m'), name:String(m.name||''), role:String(m.role||'정회원'), attend:{}, paid:!!m.paid};
+    if(m.attend && typeof m.attend==='object'){ Object.keys(m.attend).forEach(function(k){ if(m.attend[k]) mm.attend[k]=true; }); }
+    o.members.push(mm);
+  });
+  (Array.isArray(c.adjustments)?c.adjustments:[]).forEach(function(a){
+    if(!a||typeof a!=='object') return;
+    var k=(a.kind==='minus'||a.kind==='exempt')?a.kind:'plus';
+    o.adjustments.push({id:a.id?String(a.id):uid('a'), memberId:String(a.memberId||''), roundId:String(a.roundId||'all'), kind:k, amount:clamp0(toInt(a.amount)), memo:String(a.memo||'')});
+  });
+  return o;
+}
+function activeClub(){for(var i=0;i<S.clubs.length;i++) if(S.clubs[i].id===S.active) return S.clubs[i]; return S.clubs[0]||null}
+function clubIdx(id){for(var i=0;i<S.clubs.length;i++) if(S.clubs[i].id===id) return i; return -1}
+function memberById(c,id){if(!c)return null;for(var i=0;i<c.members.length;i++) if(c.members[i].id===id) return c.members[i]; return null}
+function roundById(c,id){if(!c)return null;for(var i=0;i<c.rounds.length;i++) if(c.rounds[i].id===id) return c.rounds[i]; return null}
+function itemById(r,id){if(!r||!r.items)return null;for(var i=0;i<r.items.length;i++) if(r.items[i].id===id) return r.items[i]; return null}
+function roundTotal(r){ if(r.kind==='dues') return 0; var s=0; (r.items||[]).forEach(function(it){s+=clamp0(toInt(it.amount))}); return s; }
+function countParticipants(c,r){var n=0;c.members.forEach(function(m){if(m.attend&&m.attend[r.id])n++});return n}
+
+/* ---------------- 계산 엔진 ---------------- */
+function splitShares(total, payerIds, adjById){
+  total=Math.max(0,Math.round(total));
+  var shares={}, pool=payerIds.slice(), remaining=total, clamped=[], guard=0;
+  while(pool.length>0 && guard++<64){
+    var sumAdj=0; pool.forEach(function(id){sumAdj+=(adjById[id]||0)});
+    var n=pool.length;
+    var numer=remaining-sumAdj;
+    var neg=pool.filter(function(id){return numer + n*(adjById[id]||0) < 0});
+    if(neg.length){
+      neg.forEach(function(id){shares[id]=0; clamped.push(id)});
+      pool=pool.filter(function(id){return neg.indexOf(id)<0});
+      continue;
+    }
+    var floorBase=Math.floor(numer/n);
+    var assigned=0;
+    pool.forEach(function(id){var v=floorBase+(adjById[id]||0); shares[id]=v; assigned+=v;});
+    var rem=numer-floorBase*n;
+    if(rem>0){
+      var order=pool.slice().sort(function(a,b){return (shares[a]-shares[b]) || (payerIds.indexOf(a)-payerIds.indexOf(b));});
+      for(var i=0;i<rem;i++){ shares[order[i%order.length]]+=1; }
+    }
+    pool=[];
+  }
+  payerIds.forEach(function(id){ if(shares[id]==null) shares[id]=0; });
+  return {shares:shares, clamped:clamped};
+}
+
+function computeClub(club){
+  if(!club) return null;
+  var memberMap={};
+  club.members.forEach(function(m){
+    memberMap[m.id]={id:m.id, name:m.name, role:m.role, paid:!!m.paid, perRound:{}, adjSum:0, splitSum:0, duesSum:0, charge:0, paidAmt:0, unpaid:0, status:'absent', attended:0};
+  });
+  var rounds=[], totalExpense=0, totalDues=0, undistributed=0, totalAdj=0;
+  club.rounds.forEach(function(r){
+    var participants=club.members.filter(function(m){return !!(m.attend&&m.attend[r.id])}).map(function(m){return m.id});
+    var exemptSet={};
+    club.adjustments.forEach(function(a){
+      if(a.kind==='exempt' && a.memberId && (a.roundId==='all'||a.roundId===r.id) && participants.indexOf(a.memberId)>=0) exemptSet[a.memberId]=true;
+    });
+    var rr={id:r.id, name:r.name, kind:r.kind, total:0, due:0, items:[], participants:participants,
+            exempt:participants.filter(function(id){return exemptSet[id]}),
+            payers:participants.filter(function(id){return !exemptSet[id]}),
+            adjById:{}, adjTotal:0, shares:{}, clamped:[], notes:[], sumShares:0, residual:0};
+    if(r.kind==='dues'){
+      rr.due=clamp0(toInt(r.due));
+      rr.payers.forEach(function(id){ rr.shares[id]=rr.due; });
+      rr.total=rr.due*rr.payers.length;
+      rr.sumShares=rr.total; rr.residual=0;
+      totalDues+=rr.total;
+    } else {
+      rr.items=(r.items||[]).map(function(it){return {id:it.id, label:it.label||'', amount:clamp0(toInt(it.amount))}});
+      var E=0; rr.items.forEach(function(it){E+=it.amount});
+      rr.total=E; totalExpense+=E;
+      var adjById={};
+      club.adjustments.forEach(function(a){
+        if(a.kind==='exempt'||!a.memberId) return;
+        if(rr.payers.indexOf(a.memberId)<0) return;
+        if(!(a.roundId==='all'||a.roundId===r.id)) return;
+        var amt=Math.abs(toInt(a.amount)); if(!amt) return;
+        adjById[a.memberId]=(adjById[a.memberId]||0)+(a.kind==='plus'?amt:-amt);
+      });
+      rr.adjById=adjById;
+      var sumAdj=0; Object.keys(adjById).forEach(function(k){sumAdj+=adjById[k]});
+      rr.adjTotal=sumAdj; totalAdj+=sumAdj;
+      if(rr.payers.length===0){
+        if(E>0){ rr.notes.push('참여자가 없어 지출 금액을 나누지 못했습니다.'); }
+      } else {
+        var out=splitShares(E, rr.payers, adjById);
+        rr.shares=out.shares; rr.clamped=out.clamped;
+        if(out.clamped.length) rr.notes.push('조정액이 부담액보다 커 0원 처리: '+out.clamped.map(function(id){return memberMap[id]?memberMap[id].name:id}).join(', '));
+      }
+      var ss=0; Object.keys(rr.shares).forEach(function(k){ss+=rr.shares[k]});
+      rr.sumShares=ss; rr.residual=E-ss;
+      if(rr.payers.length===0 && E>0) undistributed+=E;
+    }
+    rounds.push(rr);
+  });
+
+  var members=[];
+  club.members.forEach(function(m){
+    var mr=memberMap[m.id];
+    rounds.forEach(function(rr){
+      var v=rr.shares[m.id]||0;
+      mr.perRound[rr.id]=v;
+      if(rr.kind==='dues') mr.duesSum+=v; else mr.splitSum+=v;
+      if(rr.kind!=='dues') mr.adjSum+=(rr.adjById[m.id]||0);
+      if(rr.participants.indexOf(m.id)>=0) mr.attended+=1;
+    });
+    mr.charge=mr.splitSum+mr.duesSum;
+    mr.paidAmt=mr.paid?mr.charge:0;
+    mr.unpaid=mr.paid?0:mr.charge;
+    mr.status=mr.charge>0?(mr.paid?'paid':'unpaid'):(mr.attended>0?'free':'absent');
+    members.push(mr);
+  });
+
+  var totalCharge=0, paidTotal=0, unpaidTotal=0, paidCount=0, unpaidCount=0;
+  members.forEach(function(m){
+    totalCharge+=m.charge; paidTotal+=m.paidAmt; unpaidTotal+=m.unpaid;
+    if(m.status==='paid') paidCount++;
+    if(m.status==='unpaid') unpaidCount++;
+  });
+  var allocated=0; rounds.forEach(function(rr){ if(rr.kind==='split') allocated+=rr.sumShares; });
+  var balance=paidTotal-totalExpense;
+  var everyRoundOk=rounds.every(function(rr){
+    if(rr.kind==='dues') return rr.sumShares===rr.total;
+    if(rr.payers.length===0) return rr.total===0;
+    return rr.residual===0;
+  });
+  var checks={
+    sharesEqExpense: allocated===totalExpense-undistributed,
+    chargeEq: totalCharge===(totalExpense-undistributed)+totalDues,
+    paidUnpaidEq: paidTotal+unpaidTotal===totalCharge,
+    everyRoundOk: everyRoundOk,
+    allOk: (allocated===totalExpense-undistributed) && (totalCharge===(totalExpense-undistributed)+totalDues) && (paidTotal+unpaidTotal===totalCharge) && everyRoundOk
+  };
+  return {rounds:rounds, members:members, totalExpense:totalExpense, totalDues:totalDues, totalCharge:totalCharge,
+          allocated:allocated, undistributed:undistributed, totalAdj:totalAdj, paidTotal:paidTotal, unpaidTotal:unpaidTotal,
+          balance:balance, paidCount:paidCount, unpaidCount:unpaidCount, checks:checks,
+          splitCount:rounds.filter(function(r){return r.kind==='split'}).length,
+          duesCount:rounds.filter(function(r){return r.kind==='dues'}).length};
+}
+
+/* ---------------- 문자 문구 ---------------- */
+function accountLine(club){
+  if(!club) return '';
+  var parts=[]; if(club.bank&&club.bank.trim()) parts.push(club.bank.trim());
+  if(club.account&&club.account.trim()) parts.push(club.account.trim());
+  var s=parts.join(' ');
+  if(club.holder&&club.holder.trim()) s+=(s?' ':'')+'(예금주: '+club.holder.trim()+')';
+  return s;
+}
+function effectiveAdjNotes(club, calc, m){
+  var out=[];
+  club.adjustments.forEach(function(a){
+    if(a.memberId!==m.id) return;
+    var hits=calc.rounds.filter(function(rr){
+      if(a.roundId!=='all' && rr.id!==a.roundId) return false;
+      if(a.kind==='exempt') return rr.exempt.indexOf(m.id)>=0;
+      if(rr.kind!=='split') return false;
+      return rr.payers.indexOf(m.id)>=0;
+    });
+    if(!hits.length) return;
+    if(a.kind==='exempt') out.push(a.memo||'면제');
+    else if(a.kind==='plus') out.push((a.memo||'할증')+' +'+won(a.amount));
+    else out.push((a.memo||'할인')+' -'+won(a.amount));
+  });
+  return out;
+}
+function exemptMemo(club, mid, rid){
+  var out='';
+  club.adjustments.forEach(function(a){
+    if(a.kind==='exempt' && a.memberId===mid && (a.roundId==='all'||a.roundId===rid) && !out) out=a.memo||'면제';
+  });
+  return out;
+}
+function statusLabel(m){
+  return m.status==='paid'?'입금완료':m.status==='unpaid'?'미납':m.status==='free'?'부담 없음':'불참';
+}
+function buildSummary(club, calc){
+  calc=calc||computeClub(club);
+  var L=[];
+  L.push('['+(club.name||'모임')+'] 정산 안내');
+  if(club.date) L.push('일시: '+dateLabel(club.date));
+  if(club.place) L.push('장소: '+club.place);
+  L.push('');
+  L.push('■ 지출 내역');
+  if(!calc.rounds.length) L.push('(등록된 차수 없음)');
+  calc.rounds.forEach(function(rr){
+    var nm=rr.name||'차수';
+    if(rr.kind==='dues'){
+      if(rr.total>0) L.push('· '+nm+': 1인 '+won(rr.due)+' × '+rr.payers.length+'명 = '+won(rr.total));
+      else L.push('· '+nm+': 해당 없음');
+    } else {
+      var detail=rr.items.filter(function(it){return it.amount>0||it.label}).map(function(it){return (it.label||'지출')+' '+won(it.amount)}).join(' + ');
+      L.push('· '+nm+': '+won(rr.total)+(detail&&rr.items.length>1?' ('+detail+')':''));
+    }
+  });
+  var sumLine='→ 지출 합계 '+won(calc.totalExpense);
+  if(calc.totalDues>0) sumLine+=' · 회비 '+won(calc.totalDues);
+  sumLine+=' · 청구 합계 '+won(calc.totalCharge);
+  L.push(sumLine);
+  L.push('');
+  L.push('■ 참석자별 청구액 ('+calc.members.length+'명)');
+  if(!calc.members.length) L.push('(등록된 참석자 없음)');
+  calc.members.forEach(function(m){
+    var notes=effectiveAdjNotes(club, calc, m);
+    L.push('· '+(m.name||'이름 없음')+' ('+(m.role||'')+'): '+won(m.charge)+' ['+statusLabel(m)+']'+(notes.length?' ('+notes.join(' · ')+')':''));
+  });
+  L.push('');
+  L.push('■ 입금 현황');
+  L.push('· 입금 '+calc.paidCount+'명 '+won(calc.paidTotal)+' · 미납 '+calc.unpaidCount+'명 '+won(calc.unpaidTotal));
+  var acc=accountLine(club);
+  if(acc) L.push('· 입금 계좌: '+acc);
+  L.push('· '+(calc.balance<0?'부족액 '+won(-calc.balance):'잔액 '+won(calc.balance))+' (실제 입금 '+won(calc.paidTotal)+' − 지출 '+won(calc.totalExpense)+')');
+  if(calc.undistributed>0) L.push('· ※ 참여자가 없어 분담되지 않은 지출이 '+won(calc.undistributed)+' 있습니다.');
+  L.push('');
+  L.push('※ 입금 후 성함으로 알려주세요. 미납자에게는 개별 안내 문구를 보내드립니다.');
+  return L.join('\n');
+}
+function buildDunning(club, calc, m){
+  calc=calc||computeClub(club);
+  var title=club.name||'모임';
+  var L=[];
+  L.push('['+title+'] 정산금 '+won(m.charge)+' 입금 부탁드립니다.');
+  L.push('안녕하세요, 총무입니다 :) '+(club.date?shortDate(club.date)+' ':'')+title+' 정산 내역입니다.');
+  L.push('');
+  calc.rounds.forEach(function(rr){
+    var nm=rr.name||'차수';
+    var v=m.perRound[rr.id]||0;
+    if(rr.kind==='dues'){
+      L.push('· '+nm+': '+(rr.payers.indexOf(m.id)>=0?won(v):'해당 없음'));
+      return;
+    }
+    if(rr.participants.indexOf(m.id)<0){ L.push('· '+nm+': 미참여'); return; }
+    if(rr.exempt.indexOf(m.id)>=0){
+      var em=exemptMemo(club, m.id, rr.id);
+      L.push('· '+nm+': 면제'+(em?' ('+em+')':''));
+      return;
+    }
+    var line='· '+nm+': '+won(v);
+    var adj=rr.adjById[m.id]||0;
+    if(adj) line+=' ('+fmt(Math.abs(adj))+'원 '+(adj>0?'할증':'할인')+' 반영)';
+    L.push(line);
+  });
+  var notes=effectiveAdjNotes(club, calc, m);
+  L.push('→ 청구액 '+won(m.charge)+(notes.length?' ('+notes.join(' · ')+')':''));
+  L.push('');
+  var acc=accountLine(club);
+  if(acc) L.push('입금 계좌: '+acc);
+  L.push('입금 후 이 메시지에 성함을 남겨주시면 확인하겠습니다. 감사합니다!');
+  return L.join('\n');
+}
+function buildAllDunning(club, calc){
+  calc=calc||computeClub(club);
+  var unpaid=calc.members.filter(function(m){return m.status==='unpaid'});
+  if(!unpaid.length) return '';
+  return unpaid.map(function(m){return buildDunning(club, calc, m)}).join('\n\n────────────\n\n');
+}
+function paperHTML(club, calc){
+  calc=calc||computeClub(club);
+  var h='';
+  h+='<div class="phead"><h3 class="ptitle">모 임 정 산 표</h3><div class="psub">총무정산킷 (ClubSplitKit) · 출력일 '+esc(todayStr())+'</div></div>';
+  h+='<div class="pmeta">'
+    +'<div><b>모임</b> '+esc(club.name||'')+'</div>'
+    +'<div><b>일시</b> '+esc(dateLabel(club.date)||'—')+'</div>'
+    +'<div><b>장소</b> '+esc(club.place||'—')+'</div>'
+    +'<div><b>입금 계좌</b> '+esc(accountLine(club)||'—')+'</div>'
+    +'</div>';
+  if(club.memo) h+='<p style="font-size:11.5px;margin:0 0 4px"><b>메모</b> '+esc(club.memo)+'</p>';
+  h+='<div class="psec">1. 차수별 지출 내역</div>';
+  h+='<table><colgroup><col style="width:22%"><col><col style="width:20%"></colgroup><thead><tr><th>차수</th><th>내역</th><th class="num">금액</th></tr></thead><tbody>';
+  calc.rounds.forEach(function(rr){
+    var detail;
+    if(rr.kind==='dues') detail='1인 정액 '+won(rr.due)+' × '+rr.payers.length+'명';
+    else detail=rr.items.map(function(it){return (it.label||'지출')+' '+won(it.amount)}).join(', ')||'—';
+    h+='<tr><td>'+esc(rr.name||'차수')+'</td><td>'+esc(detail)+'</td><td class="num">'+won(rr.total)+'</td></tr>';
+  });
+  h+='<tr><td colspan="2"><b>지출 합계 '+won(calc.totalExpense)+' · 회비 '+won(calc.totalDues)+' · 청구 합계</b></td><td class="num"><b>'+won(calc.totalCharge)+'</b></td></tr>';
+  h+='</tbody></table>';
+  h+='<div class="psec">2. 참석자별 정산</div>';
+  h+='<table><colgroup><col style="width:12%"><col style="width:9%"><col><col style="width:11%"><col style="width:9%"><col style="width:12%"><col style="width:9%"><col style="width:11%"></colgroup>'
+    +'<thead><tr><th>이름</th><th>구분</th><th>차수별 분담</th><th class="num">조정</th><th class="num">회비</th><th class="num">청구액</th><th>입금</th><th class="num">미납</th></tr></thead><tbody>';
+  if(!calc.members.length) h+='<tr><td colspan="8">참석자가 없습니다.</td></tr>';
+  calc.members.forEach(function(m){
+    var parts=[];
+    calc.rounds.forEach(function(rr){
+      if(rr.kind!=='split') return;
+      if(rr.participants.indexOf(m.id)<0) return;
+      parts.push((rr.name||'차수')+' '+(rr.exempt.indexOf(m.id)>=0?'면제':won(m.perRound[rr.id]||0)));
+    });
+    h+='<tr><td>'+esc(m.name||'이름 없음')+'</td><td>'+esc(m.role||'')+'</td><td>'+esc(parts.join(' · ')||'—')+'</td>'
+      +'<td class="num">'+(m.adjSum?signWon(m.adjSum):'—')+'</td>'
+      +'<td class="num">'+(m.duesSum?won(m.duesSum):'—')+'</td>'
+      +'<td class="num"><b>'+won(m.charge)+'</b></td>'
+      +'<td>'+statusLabel(m)+'</td>'
+      +'<td class="num">'+(m.unpaid>0?won(m.unpaid):'—')+'</td></tr>';
+  });
+  h+='<tr><td colspan="3"><b>합계</b></td><td class="num"><b>'+signWon(calc.totalAdj)+'</b></td><td class="num"><b>'+won(calc.totalDues)+'</b></td>'
+    +'<td class="num"><b>'+won(calc.totalCharge)+'</b></td><td>입금 '+calc.paidCount+'명</td><td class="num"><b>'+won(calc.unpaidTotal)+'</b></td></tr>';
+  h+='</tbody></table>';
+  h+='<div class="psec">3. 정산 요약</div>';
+  h+='<div class="pgrid">'
+    +'<div>총 지출: <b>'+won(calc.totalExpense)+'</b></div><div>회비 부과: <b>'+won(calc.totalDues)+'</b></div>'
+    +'<div>걷을 금액(청구 합계): <b>'+won(calc.totalCharge)+'</b></div><div>실제 입금: <b>'+won(calc.paidTotal)+'</b> (입금 '+calc.paidCount+'명)</div>'
+    +'<div>미납액: <b>'+won(calc.unpaidTotal)+'</b> (미납 '+calc.unpaidCount+'명)</div>'
+    +'<div>잔액/부족액: <b>'+(calc.balance<0?'부족액 '+won(-calc.balance):'잔액 '+won(calc.balance))+'</b></div>'
+    +'</div>';
+  var paidNames=calc.members.filter(function(m){return m.status==='paid'}).map(function(m){return m.name||'이름 없음'});
+  var unpaidNames=calc.members.filter(function(m){return m.status==='unpaid'}).map(function(m){return m.name||'이름 없음'});
+  h+='<p style="font-size:11.5px;margin:5px 0 0"><b>입금자</b> '+(paidNames.join(', ')||'—')+' · <b>미납자</b> '+(unpaidNames.join(', ')||'없음')+'</p>';
+  h+='<div class="foot">본 정산표는 모임 총무의 내부 정산 참고용으로 총무정산킷(ClubSplitKit)에서 작성했습니다. 실제 입금·지출 내역과 대조해 확인하세요.</div>';
+  return h;
+}
+
+/* ---------------- 렌더 ---------------- */
+function save(){ saveLS(LS_CLUBS, S.clubs); saveLS(LS_ACTIVE, S.active); }
+
+function renderClubBar(){
+  var box=$('clubList'); if(!box) return;
+  var h='';
+  S.clubs.forEach(function(c,i){
+    var on=(c.id===S.active);
+    h+='<button type="button" class="clubchip'+(on?' on':'')+'" data-cid="'+esc(c.id)+'" aria-pressed="'+(on?'true':'false')+'">'+esc(c.name||('모임 '+(i+1)))+'<span>'+esc(c.date||'날짜 없음')+'</span></button>';
+  });
+  box.innerHTML=h;
+  Array.prototype.forEach.call(box.querySelectorAll('[data-cid]'), function(b){
+    b.addEventListener('click', function(){ setActive(b.getAttribute('data-cid')); });
+  });
+  var cnt=$('clubCount'); if(cnt) cnt.textContent=S.clubs.length+'건';
+}
+function syncClubForm(){
+  var c=activeClub(); if(!c) return;
+  Object.keys(CLUB_FIELDS).forEach(function(id){ var el=$(id); if(el) el.value=c[CLUB_FIELDS[id]]!=null?c[CLUB_FIELDS[id]]:''; });
+}
+function duesSubText(r, nn){ return '대상 '+nn+'명 × '+won(clamp0(toInt(r.due)))+' = <b>'+won(clamp0(toInt(r.due))*nn)+'</b>'; }
+function splitSubText(r){ var n=(r.items||[]).length; return '이 차수 지출 합계 <b>'+won(roundTotal(r))+'</b> ('+n+'건)'; }
+function updateRoundSubtotals(){
+  var c=activeClub(); if(!c) return;
+  c.rounds.forEach(function(r){
+    var el=$('rsub_'+r.id); if(!el) return;
+    el.innerHTML=(r.kind==='dues')?duesSubText(r, countParticipants(c,r)):splitSubText(r);
+  });
+}
+function renderRounds(){
+  var c=activeClub(); var box=$('roundList'); if(!box) return;
+  if(!c){ box.innerHTML=''; return; }
+  if(!c.rounds.length){
+    box.innerHTML='<div class="empty">아직 차수가 없습니다. 위 <b>[+ 지출 차수 추가]</b> 또는 <b>[+ 회비(1인 정액) 차수 추가]</b>로 추가하세요.</div>';
+    return;
+  }
+  var h='';
+  c.rounds.forEach(function(r, idx){
+    h+='<div class="roundcard" data-rid="'+esc(r.id)+'">';
+    h+='<div class="roundhd"><span class="rno">'+(idx+1)+'</span>'
+      +'<input class="rname" type="text" data-r="name" aria-label="차수 이름" value="'+esc(r.name)+'" placeholder="예: 1차 저녁식사">'
+      +'<select data-r="kind" aria-label="정산 방식"><option value="split"'+(r.kind==='split'?' selected':'')+'>지출 나누기 (참여자 균등 분담)</option><option value="dues"'+(r.kind==='dues'?' selected':'')+'>1인 정액 회비</option></select>'
+      +'<button type="button" class="ghost sm" data-r="del">차수 삭제</button></div>';
+    if(r.kind==='dues'){
+      h+='<div class="row" style="margin-top:8px;align-items:flex-end">'
+        +'<div class="field" style="flex:0 1 200px"><label>1인당 회비 금액</label><input type="number" min="0" step="100" inputmode="numeric" data-r="due" value="'+(clamp0(toInt(r.due))||'')+'" placeholder="예: 10000"></div>'
+        +'<div class="field" style="flex:1 1 200px"><span class="rsub" id="rsub_'+esc(r.id)+'">'+duesSubText(r, countParticipants(c,r))+'</span></div></div>'
+        +'<p class="hint">‘참석자’ 탭 표에서 이 차수 열의 체크가 <b>회비 내는 사람</b>입니다. 게스트는 체크를 끄면 회비 없음. 이 차수에는 <b>면제</b> 규칙만 적용됩니다.</p>';
+    } else {
+      h+='<div class="items">';
+      (r.items||[]).forEach(function(it){
+        h+='<div class="itemrow" data-iid="'+esc(it.id)+'">'
+          +'<input type="text" data-i="label" aria-label="지출 내역" placeholder="예: 고기·식사" value="'+esc(it.label)+'">'
+          +'<input type="number" min="0" step="100" inputmode="numeric" data-i="amount" aria-label="지출 금액" placeholder="금액" value="'+(clamp0(toInt(it.amount))||'')+'">'
+          +'<button type="button" class="ghost sm" data-i="del" aria-label="내역 삭제">✕</button></div>';
+      });
+      h+='</div><div class="row" style="margin-top:6px;align-items:center">'
+        +'<button type="button" class="ghost sm" data-r="additem">+ 지출 내역 추가</button>'
+        +'<span class="rsub" id="rsub_'+esc(r.id)+'">'+splitSubText(r)+'</span></div>';
+    }
+    h+='</div>';
+  });
+  box.innerHTML=h;
+}
+function roleOptions(role){
+  var list=ROLE_PRESETS.slice();
+  if(role && list.indexOf(role)<0) list.push(role);
+  return list.map(function(x){return '<option value="'+esc(x)+'"'+(x===role?' selected':'')+'>'+esc(x)+'</option>'}).join('');
+}
+function adjTagsHTML(c, mid){
+  var tags=[];
+  c.adjustments.forEach(function(a){
+    if(a.memberId!==mid) return;
+    var r=roundById(c, a.roundId);
+    var scope=(a.roundId==='all')?'':' · '+(r?(r.name||'차수'):'삭제된 차수');
+    if(a.kind==='exempt') tags.push('<span class="badge info">'+(esc(a.memo)||'면제')+' · 면제'+esc(scope)+'</span>');
+    else if(a.kind==='plus') tags.push('<span class="badge warn">'+(esc(a.memo)||'할증')+' +'+won(a.amount)+esc(scope)+'</span>');
+    else tags.push('<span class="badge ok">'+(esc(a.memo)||'할인')+' -'+won(a.amount)+esc(scope)+'</span>');
+  });
+  return tags.length?('<span class="adjtags">'+tags.join('')+'</span>'):'<span class="muted">—</span>';
+}
+function renderMembers(){
+  var c=activeClub(); var box=$('memberTable'); if(!box) return;
+  if(!c){ box.innerHTML=''; return; }
+  if(!c.members.length){
+    box.innerHTML='<div class="empty">아직 참석자가 없습니다. 위에서 이름과 구분을 넣고 <b>[참석자 추가]</b>를 누르세요. 추가하면 지출 차수에는 참여, 게스트가 아니면 회비 대상으로 기본 체크됩니다.</div>';
+    return;
+  }
+  var calc=computeClub(c); var mrById={}; calc.members.forEach(function(m){mrById[m.id]=m});
+  var h='<div class="tblwrap"><table class="data" id="memberGrid"><thead><tr><th>이름</th><th>구분</th>';
+  c.rounds.forEach(function(r){
+    h+='<th class="c" title="'+esc(r.name)+'">'+esc(r.name||'차수')+(r.kind==='dues'?'<br><span style="font-weight:700">(회비)</span>':'')+'</th>';
+  });
+  h+='<th>조정</th><th class="c">입금</th><th></th></tr></thead><tbody>';
+  c.members.forEach(function(m){
+    var mr=mrById[m.id]||{charge:0,attended:0};
+    h+='<tr data-mid="'+esc(m.id)+'">';
+    h+='<td><input type="text" data-m="name" aria-label="참석자 이름" value="'+esc(m.name)+'" placeholder="이름"></td>';
+    h+='<td><select data-m="role" aria-label="구분">'+roleOptions(m.role)+'</select></td>';
+    c.rounds.forEach(function(r){
+      var on=!!(m.attend&&m.attend[r.id]);
+      h+='<td class="c"><input type="checkbox" data-m="attend" data-rid="'+esc(r.id)+'" aria-label="'+esc((m.name||'참석자')+' '+(r.name||'차수'))+'"'+(on?' checked':'')+'></td>';
+    });
+    h+='<td>'+adjTagsHTML(c, m.id)+'</td>';
+    var badge;
+    if(mr.charge<=0) badge=(mr.attended>0?'<span class="badge info">부담 없음</span>':'<span class="badge">불참</span>');
+    else badge=(m.paid?'<span class="badge ok">입금완료</span>':'<span class="badge bad">미납</span>');
+    h+='<td class="c"><label class="paytog"><input type="checkbox" data-m="paid" aria-label="'+esc((m.name||'참석자')+' 입금 완료')+'"'+(m.paid?' checked':'')+'> '+badge+'</label></td>';
+    h+='<td><button type="button" class="ghost sm" data-m="del" aria-label="참석자 삭제">✕</button></td></tr>';
+  });
+  h+='</tbody></table></div>';
+  box.innerHTML=h;
+}
+function renderAdj(){
+  var c=activeClub(); var msel=$('adjMember'), rsel=$('adjRound'), list=$('adjList');
+  if(!c||!msel||!rsel||!list) return;
+  var keepM=msel.value, keepR=rsel.value;
+  var mh='';
+  c.members.forEach(function(m){ mh+='<option value="'+esc(m.id)+'">'+esc(m.name||'이름 없음')+' ('+esc(m.role||'정회원')+')</option>'; });
+  if(!c.members.length) mh='<option value="">— 참석자 먼저 추가 —</option>';
+  msel.innerHTML=mh;
+  if(keepM && c.members.some(function(m){return m.id===keepM})) msel.value=keepM;
+  var rh='<option value="all">전체 (참여한 모든 지출 차수)</option>';
+  c.rounds.forEach(function(r){ if(r.kind==='split') rh+='<option value="'+esc(r.id)+'">'+esc(r.name||'차수')+'</option>'; });
+  rsel.innerHTML=rh;
+  if(keepR && keepR!=='all' && c.rounds.some(function(r){return r.id===keepR && r.kind==='split'})) rsel.value=keepR;
+  else rsel.value='all';
+  if(!c.adjustments.length){
+    list.innerHTML='<div class="empty">아직 가중치·할인·면제 규칙이 없습니다. 예: 게스트 +5,000원 할증 · 비음주 −10,000원 할인 · 차량 지원자 면제.</div>';
+    return;
+  }
+  var h='';
+  c.adjustments.forEach(function(a){
+    var m=memberById(c, a.memberId); if(!m) return;
+    var r=roundById(c, a.roundId);
+    var scope=(a.roundId==='all')?'전체 지출 차수':(r?(r.name||'차수'):'삭제된 차수');
+    var tag;
+    if(a.kind==='exempt') tag='<span class="badge info">'+esc(a.memo||'면제')+' · 면제(0원)</span>';
+    else if(a.kind==='plus') tag='<span class="badge warn">'+esc(a.memo||'할증')+' · +'+won(a.amount)+'</span>';
+    else tag='<span class="badge ok">'+esc(a.memo||'할인')+' · -'+won(a.amount)+'</span>';
+    h+='<div class="adjrow" data-aid="'+esc(a.id)+'"><span class="who">'+esc(m.name||'이름 없음')+'</span><span class="muted">'+esc(scope)+'</span>'+tag
+      +'<span style="flex:1"></span><button type="button" class="ghost sm" data-act="adjdel" data-aid="'+esc(a.id)+'">삭제</button></div>';
+  });
+  list.innerHTML=h||'<div class="empty">표시할 규칙이 없습니다.</div>';
+}
+function kpi(label, value, sub, cls){
+  return '<div class="kpi'+(cls?' '+cls:'')+'"><span>'+label+'</span><b>'+value+'</b><i>'+sub+'</i></div>';
+}
+function renderSettle(){
+  var c=activeClub(); var kp=$('settleKpis'), vd=$('settleVerdict'), rt=$('roundTable'), st=$('settleTable');
+  if(!c||!kp) return;
+  var calc=computeClub(c);
+  var bal=calc.balance;
+  var balKpi = bal<0 ? kpi('잔액 / 부족액', '부족액 '+won(-bal), '실제 입금 − 지출 합계', 'bad')
+                     : bal>0 ? kpi('잔액 / 부족액', '잔액 '+won(bal), '다음 모임 이월', 'ok')
+                     : kpi('잔액 / 부족액', '0원', '실제 입금 = 지출 합계', '');
+  kp.innerHTML=
+    kpi('총 지출', won(calc.totalExpense), '지출 차수 '+calc.splitCount+'개', '')+
+    kpi('걷을 금액 (청구 합계)', won(calc.totalCharge), '지출 분담 '+won(calc.allocated)+(calc.totalDues>0?' + 회비 '+won(calc.totalDues):''), 'hero')+
+    kpi('실제 입금', won(calc.paidTotal), '입금 '+calc.paidCount+'명 / '+calc.members.length+'명', calc.paidTotal>0?'ok':'')+
+    kpi('미납액', won(calc.unpaidTotal), '미납 '+calc.unpaidCount+'명', calc.unpaidTotal>0?'bad':'')+
+    balKpi;
+
+  if(!calc.members.length && calc.totalExpense===0 && calc.totalDues===0){
+    vd.className='verdictbar warn';
+    vd.innerHTML='참석자와 지출을 입력하면 <b>1원 단위 검산</b> 결과가 여기에 표시됩니다. 또는 위 <b>[예시]</b> 버튼으로 전체 흐름을 먼저 볼 수 있습니다.';
+  } else {
+    var ok=calc.checks.allOk && calc.undistributed===0;
+    vd.className='verdictbar '+(ok?'ok':'bad');
+    vd.innerHTML=(ok?'✓ 1원 단위 검산 통과 — ':'⚠ 검산 필요 — ')
+      +'차수별 분담 합계 <b>'+won(calc.allocated)+'</b> = 지출 합계 <b>'+won(calc.totalExpense)+'</b>'
+      +(calc.undistributed>0?' (미분담 '+won(calc.undistributed)+')':'')
+      +' · 청구 합계 <b>'+won(calc.totalCharge)+'</b> = 지출 분담 '+won(calc.allocated)+(calc.totalDues>0?' + 회비 '+won(calc.totalDues):'')
+      +' · 입금 '+won(calc.paidTotal)+' + 미납 '+won(calc.unpaidTotal)+' = 청구 합계 '+won(calc.totalCharge)
+      +'<small>'+(bal<0?'부족액 ':'잔액 ')+won(Math.abs(bal))+' = 실제 입금 '+won(calc.paidTotal)+' − 지출 합계 '+won(calc.totalExpense)
+      +(calc.undistributed>0?' · 참여자 없는 차수의 지출 '+won(calc.undistributed)+'은 분담되지 않았습니다.':'')
+      +'</small>';
+  }
+
+  /* 차수별 정산표 */
+  if(!calc.rounds.length){
+    rt.innerHTML='<div class="empty">등록된 차수가 없습니다. ‘차수·지출’ 탭에서 차수를 추가하세요.</div>';
+  } else {
+    var h='<table class="data" id="roundGrid"><thead><tr><th>차수</th><th>방식</th><th class="num">지출(회비)</th><th class="c">참여</th><th class="c">면제</th><th class="num">1인 기준</th><th class="num">조정 합</th><th class="num">분담 합계</th><th class="c">검산</th></tr></thead><tbody>';
+    calc.rounds.forEach(function(rr){
+      var base = rr.kind==='dues' ? rr.due : (rr.payers.length ? Math.floor((rr.total-rr.adjTotal)/rr.payers.length) : 0);
+      var chk;
+      if(rr.kind==='dues') chk='✓ 일치';
+      else if(rr.payers.length===0) chk=(rr.total===0?'✓':'⚠ 참여자 없음');
+      else chk=(rr.residual===0?'✓ 일치':'⚠ '+fmt(rr.residual)+'원');
+      h+='<tr data-rid="'+esc(rr.id)+'"><td><b>'+esc(rr.name||'차수')+'</b></td><td>'+(rr.kind==='dues'?'1인 정액':'지출 나누기')+'</td>'
+        +'<td class="num">'+won(rr.total)+'</td><td class="c">'+rr.participants.length+'명</td><td class="c">'+(rr.exempt.length?rr.exempt.length+'명':'—')+'</td>'
+        +'<td class="num">'+((rr.kind==='dues'||rr.payers.length)?won(base):'—')+'</td>'
+        +'<td class="num">'+(rr.adjTotal?signWon(rr.adjTotal):'—')+'</td>'
+        +'<td class="num"><b>'+won(rr.sumShares)+'</b></td><td class="c">'+chk+'</td></tr>';
+    });
+    h+='</tbody><tfoot><tr class="total"><td colspan="2">합계 (지출 '+won(calc.totalExpense)+' · 회비 '+won(calc.totalDues)+')</td>'
+      +'<td class="num">'+won(calc.totalExpense+calc.totalDues)+'</td><td class="c" colspan="3">—</td>'
+      +'<td class="num">'+(calc.totalAdj?signWon(calc.totalAdj):'—')+'</td>'
+      +'<td class="num">'+won(calc.allocated+calc.totalDues)+'</td><td class="c">'+(calc.checks.everyRoundOk?'✓':'⚠')+'</td></tr></tfoot></table>';
+    rt.innerHTML=h;
+  }
+
+  /* 참석자별 정산표 */
+  if(!calc.members.length){
+    st.innerHTML='<div class="empty">등록된 참석자가 없습니다. ‘참석자’ 탭에서 참석자를 추가하세요.</div>';
+    return;
+  }
+  var h2='<table class="data" id="settleGrid"><thead><tr><th>이름</th><th>구분</th>';
+  calc.rounds.forEach(function(rr){ h2+='<th class="num">'+esc(rr.name||'차수')+'</th>'; });
+  h2+='<th class="num">조정</th><th class="num">청구액</th><th class="c">입금</th><th class="num">미납</th></tr></thead><tbody>';
+  calc.members.forEach(function(m){
+    h2+='<tr data-mid="'+esc(m.id)+'"'+(m.status==='unpaid'?' class="bad"':'')+'><td><b>'+esc(m.name||'이름 없음')+'</b></td><td>'+esc(m.role||'')+'</td>';
+    calc.rounds.forEach(function(rr){
+      var v=m.perRound[rr.id]||0;
+      h2+='<td class="num">'+(v?won(v):'<span class="muted">—</span>')+'</td>';
+    });
+    h2+='<td class="num">'+(m.adjSum?signWon(m.adjSum):'<span class="muted">—</span>')+'</td>';
+    h2+='<td class="num"><b>'+won(m.charge)+'</b></td>';
+    var bdg=(m.status==='paid')?'<span class="badge ok">입금완료</span>':(m.status==='unpaid')?'<span class="badge bad">미납</span>':(m.status==='free')?'<span class="badge info">부담 없음</span>':'<span class="badge">불참</span>';
+    h2+='<td class="c">'+bdg+'</td>';
+    h2+='<td class="num">'+(m.unpaid>0?('<b class="neg">'+won(m.unpaid)+'</b> <button type="button" class="ghost sm" data-duncopy="'+esc(m.id)+'">복사</button>'):'<span class="muted">—</span>')+'</td></tr>';
+  });
+  h2+='</tbody><tfoot><tr class="total"><td colspan="2">합계</td>';
+  calc.rounds.forEach(function(rr){ h2+='<td class="num">'+won(rr.sumShares)+'</td>'; });
+  h2+='<td class="num">'+(calc.totalAdj?signWon(calc.totalAdj):'—')+'</td><td class="num">'+won(calc.totalCharge)+'</td>'
+    +'<td class="c">입금 '+calc.paidCount+'명</td><td class="num">'+won(calc.unpaidTotal)+'</td></tr></tfoot></table>';
+  st.innerHTML=h2;
+  Array.prototype.forEach.call(st.querySelectorAll('[data-duncopy]'), function(b){
+    b.addEventListener('click', function(){
+      var mid=b.getAttribute('data-duncopy');
+      var m=calc.members.filter(function(x){return x.id===mid})[0];
+      if(m) copyText(buildDunning(c, calc, m), (m.name||'미납자')+' 님 독촉문을 복사했습니다');
+    });
+  });
+}
+
+function renderShare(){
+  var c=activeClub(); if(!c) return;
+  var calc=computeClub(c);
+  var sumText=$('sumText'), dunText=$('dunText'), dunList=$('dunList'), paper=$('paperSheet');
+  if(sumText) sumText.value=buildSummary(c, calc);
+  var unpaid=calc.members.filter(function(m){return m.status==='unpaid'});
+  var all=buildAllDunning(c, calc);
+  if(dunText) dunText.value=all||'미납자가 없습니다 — 모두 입금 완료되었습니다.';
+  var ds=$('dunSummary'); if(ds) ds.textContent=unpaid.length?('미납 '+unpaid.length+'명 · '+won(calc.unpaidTotal)):'미납자 없음';
+  if(dunList){
+    if(!unpaid.length){
+      dunList.innerHTML='<div class="empty">미납자가 없습니다. 모두 입금 완료되었습니다.</div>';
+    } else {
+      var h='';
+      unpaid.forEach(function(m){
+        h+='<div class="duncard" data-mid="'+esc(m.id)+'"><div class="dh"><b>'+esc(m.name||'이름 없음')+'</b><span class="badge bad">미납 '+won(m.unpaid)+'</span><span style="flex:1"></span><button type="button" class="primary sm" data-dun="'+esc(m.id)+'">독촉문 복사</button></div>'
+          +'<textarea class="copybox" readonly rows="7" aria-label="'+esc((m.name||'미납자')+' 독촉문')+'">'+esc(buildDunning(c, calc, m))+'</textarea></div>';
+      });
+      dunList.innerHTML=h;
+      Array.prototype.forEach.call(dunList.querySelectorAll('[data-dun]'), function(b){
+        b.addEventListener('click', function(){
+          var mid=b.getAttribute('data-dun');
+          var m=unpaid.filter(function(x){return x.id===mid})[0];
+          if(m) copyText(buildDunning(c, calc, m), (m.name||'미납자')+' 님 독촉문을 복사했습니다');
+        });
+      });
+    }
+  }
+  if(paper) paper.innerHTML=paperHTML(c, calc);
+}
+
+function derivedUpdate(){ updateRoundSubtotals(); renderSettle(); renderShare(); save(); }
+function renderAll(){ renderClubBar(); syncClubForm(); renderRounds(); renderMembers(); renderAdj(); derivedUpdate(); }
+
+/* ---------------- 동작 ---------------- */
+function showTab(id){
+  if(TABS.indexOf(id)<0) id='settle';
+  curTab=id;
+  TABS.forEach(function(k){
+    var t=$('tab-'+k), p=$('pane-'+k); var on=(k===id);
+    if(t){ t.classList.toggle('on',on); t.setAttribute('aria-selected',on?'true':'false'); }
+    if(p) p.classList.toggle('on',on);
+  });
+}
+function setActive(id){
+  if(clubIdx(id)<0) return;
+  S.active=id; save(); renderAll(); showTab(curTab);
+}
+function newClub(){
+  if(DEMO && S.clubs.length>=DEMO_MAX_CLUBS){ toast(DM.multi||'정식판에서 사용할 수 있습니다'); return null; }
+  var c=mkClub('새 모임 '+(S.clubs.length+1));
+  S.clubs.push(c); S.active=c.id; save(); renderAll(); showTab('rounds');
+  toast('새 모임을 만들었습니다'); return c;
+}
+function deleteActiveClub(){
+  var c=activeClub(); if(!c) return false;
+  if(S.clubs.length<=1){ toast('모임이 하나뿐이라 삭제할 수 없습니다'); return false; }
+  if(typeof window.confirm==='function' && !window.confirm('이 모임의 참석자·지출·조정 내역을 모두 삭제할까요?')) return false;
+  S.clubs=S.clubs.filter(function(x){return x.id!==c.id});
+  S.active=S.clubs[0].id; save(); renderAll(); showTab('settle'); toast('모임을 삭제했습니다'); return true;
+}
+function addRound(kind, name){
+  var c=activeClub(); if(!c) return null;
+  kind=(kind==='dues')?'dues':'split';
+  if(!name){
+    if(kind==='dues') name='회비';
+    else name=(c.rounds.filter(function(r){return r.kind==='split'}).length+1)+'차';
+  }
+  var r=mkRound(name, kind, 0);
+  c.rounds.push(r); save(); renderRounds(); renderMembers(); renderAdj(); derivedUpdate();
+  toast('차수를 추가했습니다'); return r;
+}
+function deleteRound(rid){
+  var c=activeClub(); if(!c) return;
+  c.rounds=c.rounds.filter(function(r){return r.id!==rid});
+  c.adjustments=c.adjustments.filter(function(a){return a.roundId!==rid});
+  save(); renderRounds(); renderMembers(); renderAdj(); derivedUpdate();
+  toast('차수를 삭제했습니다');
+}
+function addMember(name, role){
+  var c=activeClub(); if(!c) return null;
+  name=String(name||'').trim();
+  if(!name){ toast('이름을 입력해 주세요'); return null; }
+  if(DEMO && c.members.length>=DEMO_MAX_MEMBERS){ toast(DM.member||'정식판에서 사용할 수 있습니다'); return null; }
+  var m={id:uid('m'), name:name, role:String(role||'').trim()||'정회원', attend:{}, paid:false};
+  c.rounds.forEach(function(r){
+    if(r.kind==='dues') m.attend[r.id]=(m.role!=='게스트');
+    else m.attend[r.id]=true;
+  });
+  c.members.push(m); save(); renderMembers(); renderAdj(); derivedUpdate();
+  toast(name+' 님을 추가했습니다'); return m;
+}
+function deleteMember(mid){
+  var c=activeClub(); if(!c) return;
+  var m=memberById(c, mid);
+  c.members=c.members.filter(function(x){return x.id!==mid});
+  c.adjustments=c.adjustments.filter(function(a){return a.memberId!==mid});
+  save(); renderMembers(); renderAdj(); derivedUpdate();
+  toast((m&&m.name?m.name+' 님을 ':'참석자를 ')+'삭제했습니다');
+}
+function pickDrinkRound(){
+  var c=activeClub(); if(!c) return null;
+  var splits=c.rounds.filter(function(r){return r.kind==='split'});
+  for(var i=0;i<splits.length;i++){ if(/술|음주|2차/.test(splits[i].name||'')) return splits[i]; }
+  return splits[1]||null;
+}
+function applyAdjPreset(k){
+  var c=activeClub(); if(!c) return;
+  if(k==='guest'){ $('adjKind').value='plus'; $('adjAmount').value='5000'; $('adjMemo').value='게스트 할증'; $('adjRound').value='all'; }
+  else if(k==='nodrink'){
+    $('adjKind').value='minus'; $('adjAmount').value='10000'; $('adjMemo').value='비음주 할인';
+    var dr=pickDrinkRound(); if(dr) $('adjRound').value=dr.id; else $('adjRound').value='all';
+  } else {
+    $('adjKind').value='exempt'; $('adjAmount').value=''; $('adjMemo').value='차량 지원 면제'; $('adjRound').value='all';
+  }
+  toast('금액·메모를 채웠습니다 — 대상 회원을 고르고 [규칙 추가]를 누르세요');
+}
+function addAdjustment(){
+  var c=activeClub(); if(!c) return null;
+  var mid=$('adjMember').value; var m=memberById(c, mid);
+  if(!m){ toast('대상 회원을 먼저 등록해 주세요'); return null; }
+  var kind=$('adjKind').value; if(['plus','minus','exempt'].indexOf(kind)<0) kind='plus';
+  var rid=$('adjRound').value||'all';
+  if(rid!=='all' && !(roundById(c, rid) && roundById(c, rid).kind==='split')) rid='all';
+  var amt=clamp0(toInt($('adjAmount').value));
+  var memo=String($('adjMemo').value||'').trim();
+  if(kind!=='exempt' && amt<=0){ toast('할증·할인 금액을 입력해 주세요'); return null; }
+  if(kind==='exempt') amt=0;
+  var a={id:uid('a'), memberId:mid, roundId:rid, kind:kind, amount:amt, memo:memo};
+  c.adjustments.push(a); save();
+  $('adjAmount').value=''; $('adjMemo').value='';
+  renderMembers(); renderAdj(); derivedUpdate();
+  toast((m.name||'참석자')+' 님 규칙을 추가했습니다'); return a;
+}
+function deleteAdjustment(aid){
+  var c=activeClub(); if(!c) return;
+  c.adjustments=c.adjustments.filter(function(a){return a.id!==aid});
+  save(); renderMembers(); renderAdj(); derivedUpdate(); toast('규칙을 삭제했습니다');
+}
+function backupObj(){ return {app:'clubsplit', version:1, exportedAt:new Date().toISOString(), clubs:JSON.parse(JSON.stringify(S.clubs))}; }
+function downloadFile(name, text, mime){
+  var blob=new Blob([text],{type:(mime||'application/json')+';charset=utf-8'});
+  var url=URL.createObjectURL(blob); var a=document.createElement('a'); a.href=url; a.download=name; a.style.display='none';
+  document.body.appendChild(a); a.click();
+  setTimeout(function(){ try{URL.revokeObjectURL(url)}catch(e){} if(a.parentNode) a.parentNode.removeChild(a); }, 800);
+}
+function exportBackup(){
+  var d=new Date(); var name='ClubSplitKit_backup_'+d.getFullYear()+pad2(d.getMonth()+1)+pad2(d.getDate())+'.json';
+  downloadFile(name, JSON.stringify(backupObj(),null,1), 'application/json');
+  toast('JSON 백업을 내려받았습니다 ('+S.clubs.length+'건)');
+  return name;
+}
+function importJsonText(text){
+  if(DEMO) return {ok:false, msg:DM.backup||'정식판에서 사용할 수 있습니다'};
+  var obj; try{ obj=JSON.parse(String(text||'')); }catch(e){ return {ok:false, msg:'JSON 파일을 읽지 못했습니다 — 이 도구에서 내려받은 백업 파일을 골라 주세요'} }
+  var arr=Array.isArray(obj)?obj:(obj&&Array.isArray(obj.clubs)?obj.clubs:null);
+  if(obj&&!Array.isArray(obj)&&obj.app&&obj.app!=='clubsplit') return {ok:false, msg:'총무정산킷 백업 파일이 아닙니다'};
+  if(!arr||!arr.length) return {ok:false, msg:'백업 파일에 모임 데이터가 없습니다'};
+  S.clubs=arr.map(normalizeClub); S.active=S.clubs[0].id; save(); renderAll(); showTab('settle');
+  return {ok:true, msg:'백업을 불러왔습니다 ('+S.clubs.length+'건)', count:S.clubs.length};
+}
+
+/* ---------------- 예시 ---------------- */
+function SAMPLE1(){
+  var c=mkClub('한강 산악회 12월 송년회');
+  c.date='2026-12-19'; c.place='잠실 석촌호수 인근 ○○식당'; c.bank='국민은행'; c.account='123-45-67890'; c.holder='총무 홍길동'; c.memo='';
+  c.rounds=[
+    {id:'r1', name:'1차 저녁식사', kind:'split', due:0, items:[{id:'i1',label:'한우·식사',amount:380000},{id:'i2',label:'음료·밥',amount:40000}]},
+    {id:'r2', name:'2차 술자리', kind:'split', due:0, items:[{id:'i3',label:'주류·안주',amount:180000}]},
+    {id:'r3', name:'3차 노래방', kind:'split', due:0, items:[{id:'i4',label:'노래방·음료',amount:60000}]},
+    {id:'r4', name:'회비', kind:'dues', due:10000, items:[]}
+  ];
+  c.members=[
+    {id:'m1',name:'김정회',role:'정회원',paid:true, attend:{r1:true,r2:true,r3:true,r4:true}},
+    {id:'m2',name:'이정회',role:'정회원',paid:true, attend:{r1:true,r2:true,r3:true,r4:true}},
+    {id:'m3',name:'박비음주',role:'정회원',paid:true, attend:{r1:true,r2:true,r4:true}},
+    {id:'m4',name:'최운전',role:'정회원',paid:false, attend:{r1:true,r2:true,r4:true}},
+    {id:'m5',name:'한신입',role:'신입',paid:true, attend:{r1:true,r3:true,r4:true}},
+    {id:'m6',name:'정게스트',role:'게스트',paid:false, attend:{r1:true,r2:true,r3:true}}
+  ];
+  c.adjustments=[
+    {id:'a1',memberId:'m6',roundId:'all',kind:'plus',amount:5000,memo:'게스트 할증'},
+    {id:'a2',memberId:'m3',roundId:'r2',kind:'minus',amount:10000,memo:'비음주 할인'},
+    {id:'a3',memberId:'m4',roundId:'r1',kind:'exempt',amount:0,memo:'차량 지원 면제'}
+  ];
+  return normalizeClub(c);
+}
+function SAMPLE2(){
+  var c=mkClub('주말 골프 4인 모임');
+  c.date='2026-12-20'; c.place='○○CC (경기 용인)'; c.bank='카카오뱅크'; c.account='3333-01-1234567'; c.holder='총무 홍길동'; c.memo='';
+  c.rounds=[
+    {id:'g1', name:'그린피·카트', kind:'split', due:0, items:[{id:'gi1',label:'그린피(4인)',amount:480000},{id:'gi2',label:'카트비',amount:80000}]},
+    {id:'g2', name:'식사·음료', kind:'split', due:0, items:[{id:'gi3',label:'클럽하우스 식사',amount:96000},{id:'gi4',label:'음료',amount:24000}]},
+    {id:'g3', name:'벌금·내기', kind:'split', due:0, items:[{id:'gi5',label:'내기 정산',amount:10000}]},
+    {id:'g4', name:'회비', kind:'dues', due:5000, items:[]}
+  ];
+  c.members=[
+    {id:'gm1',name:'김회원',role:'정회원',paid:true, attend:{g1:true,g2:true,g3:true,g4:true}},
+    {id:'gm2',name:'이회원',role:'정회원',paid:true, attend:{g1:true,g2:true,g3:true,g4:true}},
+    {id:'gm3',name:'박회원',role:'정회원',paid:false, attend:{g1:true,g2:true,g3:true,g4:true}},
+    {id:'gm4',name:'최게스트',role:'게스트',paid:true, attend:{g1:true,g2:true}}
+  ];
+  c.adjustments=[];
+  return normalizeClub(c);
+}
+function loadSample(k){
+  var data=(k==='golf')?SAMPLE2():SAMPLE1();
+  if(DEMO){
+    var cur=activeClub();
+    if(cur) data.id=cur.id;
+    S.clubs=[data]; S.active=data.id;
+  } else {
+    S.clubs.push(data); S.active=data.id;
+  }
+  save(); renderAll(); showTab('settle');
+  toast('예시를 불러왔습니다 — 숫자를 바꾸면 바로 다시 계산됩니다');
+  return data;
+}
+
+/* ---------------- 이벤트 ---------------- */
+function onRoundInput(e){
+  var t=e.target; var card=t.closest?t.closest('.roundcard'):null; if(!card) return;
+  var c=activeClub(); var r=roundById(c, card.getAttribute('data-rid')); if(!r) return;
+  var f=t.getAttribute('data-r');
+  if(f==='name'){ r.name=t.value; derivedUpdate(); return; }
+  if(f==='due'){ r.due=clamp0(toInt(t.value)); derivedUpdate(); return; }
+  var irow=t.closest('.itemrow'); if(!irow) return;
+  var it=itemById(r, irow.getAttribute('data-iid')); if(!it) return;
+  var itf=t.getAttribute('data-i');
+  if(itf==='label'){ it.label=t.value; }
+  else if(itf==='amount'){ it.amount=clamp0(toInt(t.value)); }
+  derivedUpdate();
+}
+function onRoundChange(e){
+  var t=e.target; var card=t.closest?t.closest('.roundcard'):null; if(!card) return;
+  var c=activeClub(); var r=roundById(c, card.getAttribute('data-rid')); if(!r) return;
+  if(t.getAttribute('data-r')!=='kind') return;
+  var nk=(t.value==='dues')?'dues':'split';
+  if(nk===r.kind) return;
+  r.kind=nk;
+  if(nk==='split' && (!r.items||!r.items.length)) r.items=[{id:uid('i'),label:'',amount:0}];
+  if(nk==='dues') r.items=[];
+  save(); renderRounds(); renderMembers(); renderAdj(); derivedUpdate();
+  toast(nk==='dues'?'1인 정액 회비 차수로 바꿨습니다':'지출 나누기 차수로 바꿨습니다');
+}
+function onRoundClick(e){
+  var t=e.target; var card=t.closest?t.closest('.roundcard'):null; if(!card) return;
+  var c=activeClub(); var rid=card.getAttribute('data-rid'); var r=roundById(c, rid); if(!r) return;
+  if(t.getAttribute('data-r')==='del'){ deleteRound(rid); return; }
+  if(t.getAttribute('data-r')==='additem'){ r.items.push({id:uid('i'),label:'',amount:0}); save(); renderRounds(); derivedUpdate(); return; }
+  if(t.getAttribute('data-i')==='del'){
+    var irow=t.closest('.itemrow'); var iid=irow&&irow.getAttribute('data-iid');
+    if(r.items.length<=1){ toast('지출 내역은 최소 1개가 필요합니다 — 금액을 0으로 두거나 차수를 삭제하세요'); return; }
+    r.items=r.items.filter(function(it){return it.id!==iid});
+    save(); renderRounds(); derivedUpdate();
+  }
+}
+function onMemberInput(e){
+  var t=e.target; var tr=t.closest?t.closest('tr[data-mid]'):null; if(!tr) return;
+  var c=activeClub(); var m=memberById(c, tr.getAttribute('data-mid')); if(!m) return;
+  if(t.getAttribute('data-m')==='name'){ m.name=t.value; derivedUpdate(); }
+}
+function onMemberChange(e){
+  var t=e.target; var tr=t.closest?t.closest('tr[data-mid]'):null; if(!tr) return;
+  var c=activeClub(); var m=memberById(c, tr.getAttribute('data-mid')); if(!m) return;
+  var f=t.getAttribute('data-m');
+  if(f==='attend'){
+    var rid=t.getAttribute('data-rid');
+    if(t.checked) m.attend[rid]=true; else delete m.attend[rid];
+    save(); derivedUpdate();
+  } else if(f==='paid'){
+    m.paid=!!t.checked; save(); renderMembers(); derivedUpdate();
+  } else if(f==='role'){
+    m.role=t.value; save(); derivedUpdate();
+  } else if(f==='name'){
+    save(); renderMembers(); renderAdj(); derivedUpdate();
+  }
+}
+function onMemberClick(e){
+  var t=e.target; var btn=t.closest?t.closest('[data-m="del"]'):null; if(!btn) return;
+  var tr=btn.closest('tr[data-mid]'); if(!tr) return;
+  deleteMember(tr.getAttribute('data-mid'));
+}
+function doPrint(){ showTab('share'); renderShare(); try{ window.print(); }catch(e){} }
+
+function bind(){
+  Array.prototype.forEach.call(document.querySelectorAll('#mainTabs .tab'), function(t){
+    t.addEventListener('click', function(){ showTab(t.id.replace('tab-','')); });
+  });
+  $('sample1').addEventListener('click', function(){ loadSample('mountain'); });
+  $('sample2').addEventListener('click', function(){ loadSample('golf'); });
+  $('clubNew').addEventListener('click', newClub);
+  $('clubDel').addEventListener('click', deleteActiveClub);
+  Object.keys(CLUB_FIELDS).forEach(function(id){
+    var el=$(id); if(!el) return;
+    el.addEventListener('input', function(){
+      var c=activeClub(); if(!c) return;
+      c[CLUB_FIELDS[id]]=el.value; save(); renderClubBar(); renderSettle(); renderShare();
+    });
+  });
+  $('addRoundSplit').addEventListener('click', function(){ addRound('split'); });
+  $('addRoundDues').addEventListener('click', function(){ addRound('dues'); });
+  $('roundList').addEventListener('input', onRoundInput);
+  $('roundList').addEventListener('change', onRoundChange);
+  $('roundList').addEventListener('click', onRoundClick);
+  $('mAdd').addEventListener('click', function(){
+    var inp=$('mName'); var nm=inp.value; addMember(nm, $('mRole').value);
+    if(String(nm||'').trim()){ inp.value=''; inp.focus(); }
+  });
+  $('mName').addEventListener('keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); $('mAdd').click(); } });
+  $('memberTable').addEventListener('input', onMemberInput);
+  $('memberTable').addEventListener('change', onMemberChange);
+  $('memberTable').addEventListener('click', onMemberClick);
+  $('adjAdd').addEventListener('click', addAdjustment);
+  Array.prototype.forEach.call(document.querySelectorAll('[data-adjp]'), function(b){
+    b.addEventListener('click', function(){ applyAdjPreset(b.getAttribute('data-adjp')); });
+  });
+  $('adjList').addEventListener('click', function(e){
+    var btn=e.target.closest?e.target.closest('[data-act="adjdel"]'):null; if(!btn) return;
+    deleteAdjustment(btn.getAttribute('data-aid'));
+  });
+  $('sumCopy').addEventListener('click', function(){ copyText($('sumText').value, '정산 요약문을 복사했습니다'); });
+  $('dunCopyAll').addEventListener('click', function(){
+    var c=activeClub(), calc=computeClub(c); var all=buildAllDunning(c, calc);
+    if(!all){ toast('미납자가 없습니다'); return; }
+    copyText(all, '미납자 전체 독촉문을 복사했습니다');
+  });
+  $('printSheet').addEventListener('click', doPrint);
+  if($('bkExport')) $('bkExport').addEventListener('click', exportBackup);
+  if($('bkFile')) $('bkFile').addEventListener('change', function(e){
+    var f=e.target.files&&e.target.files[0]; if(!f) return;
+    var rd=new FileReader();
+    rd.onload=function(){ var r=importJsonText(String(rd.result||'')); toast(r.msg); };
+    rd.readAsText(f,'utf-8'); e.target.value='';
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-lock]'), function(b){
+    b.addEventListener('click', function(){ toast(DM[b.getAttribute('data-lock')]||'정식판에서 사용할 수 있습니다'); });
+  });
+}
+
+function init(){
+  if(DEMO) document.body.classList.add('demo');
+  var saved=loadLS(LS_CLUBS, null);
+  if(Array.isArray(saved)) S.clubs=saved.map(normalizeClub);
+  if(DEMO){
+    if(S.clubs.length>DEMO_MAX_CLUBS) S.clubs=S.clubs.slice(0,DEMO_MAX_CLUBS);
+    S.clubs.forEach(function(c){ if(c.members.length>DEMO_MAX_MEMBERS) c.members=c.members.slice(0,DEMO_MAX_MEMBERS); });
+  }
+  if(!S.clubs.length) S.clubs=[mkClub('새 모임')];
+  var act=loadLS(LS_ACTIVE, null);
+  S.active=(act && S.clubs.some(function(c){return c.id===act}))?act:S.clubs[0].id;
+  bind();
+  renderAll();
+  showTab('settle');
+  save();
+}
+
+window.__CS__={
+  isDemo:function(){return DEMO},
+  state:function(){return S},
+  lastCopy:function(){return S.lastCopy},
+  activeClub:activeClub,
+  normalizeClub:normalizeClub,
+  compute:function(club){return computeClub(club||activeClub())},
+  splitShares:splitShares,
+  buildSummary:function(club){return buildSummary(club||activeClub(), computeClub(club||activeClub()))},
+  buildDunning:function(mid){var c=activeClub(), calc=computeClub(c); var m=calc.members.filter(function(x){return x.id===mid})[0]; return m?buildDunning(c,calc,m):''},
+  buildAllDunning:function(){var c=activeClub(); return buildAllDunning(c, computeClub(c))},
+  paperHTML:function(){var c=activeClub(); return paperHTML(c, computeClub(c))},
+  loadSample:loadSample,
+  addRound:addRound,
+  deleteRound:deleteRound,
+  addMember:addMember,
+  deleteMember:deleteMember,
+  addAdjustment:addAdjustment,
+  applyAdjPreset:applyAdjPreset,
+  newClub:newClub,
+  deleteActiveClub:deleteActiveClub,
+  setActive:setActive,
+  showTab:showTab,
+  renderAll:renderAll,
+  backupObj:backupObj,
+  importJsonText:importJsonText,
+  fmt:fmt,
+  won:won,
+  todayStr:todayStr,
+  dateLabel:dateLabel,
+  shortDate:shortDate
+};
+
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', init);
+else init();
+})();
+</script>
+<!--TB-FUNNEL-->
+<section class="tbf" id="tbFunnel" aria-label="정식판 구매 안내">
+<style>
+.tbf{max-width:1120px;margin:18px auto 0;padding:0 12px 8px;font-family:inherit;color:#0f1b2d;line-height:1.6;text-align:left}
+.tbf *{box-sizing:border-box}
+.tbf-card{border:1px solid #d9e3ee;border-radius:16px;background:#ffffff;padding:18px 16px;box-shadow:0 8px 22px rgba(15,27,45,.06)}
+.tbf-kicker{display:inline-block;font-size:12px;font-weight:800;color:#0e5b48;background:#e8f7f0;border:1px solid #bfe3d4;border-radius:999px;padding:4px 10px;margin:0 0 10px}
+.tbf h2{font-size:20px;line-height:1.3;margin:0 0 6px;letter-spacing:-.02em;color:#0f1b2d}
+.tbf-sub{font-size:13.5px;color:#475569;margin:0 0 12px}
+.tbf-trust{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:0;margin:0 0 14px}
+.tbf-trust li{font-size:12.5px;font-weight:700;color:#0f1b2d;background:#f3f7fb;border:1px solid #dbe5f0;border-radius:10px;padding:8px 10px;min-width:0;word-break:keep-all}
+.tbf-cmp{width:100%;border-collapse:collapse;margin:0 0 14px;font-size:12.5px;table-layout:fixed}
+.tbf-cmp th,.tbf-cmp td{border:1px solid #dbe5f0;padding:8px 8px;text-align:left;vertical-align:top;word-break:keep-all;overflow-wrap:anywhere}
+.tbf-cmp thead th{background:#f3f7fb;font-size:12px}
+.tbf-cmp th:first-child{width:24%}
+.tbf-cmp .win{background:#f1fbf6;font-weight:800;color:#0e5b48}
+.tbf-btns{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 8px}
+.tbf-btns a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 18px;border-radius:12px;font-size:14.5px;font-weight:900;text-decoration:none;text-align:center;line-height:1.35}
+.tbf-buy{flex:1 1 260px;background:#0e5b48;color:#ffffff !important}
+.tbf-alt{flex:1 1 160px;border:1px solid #c2d0dd;background:#ffffff;color:#0f1b2d !important}
+.tbf-note{font-size:11.5px;color:#64748b;margin:0}
+.tbf-faq{margin:14px 0 0;border-top:1px dashed #d9e3ee;padding-top:12px}
+.tbf-faq h3{font-size:15px;margin:0 0 6px;color:#0f1b2d}
+.tbf-faq details{border:1px solid #dbe5f0;border-radius:10px;padding:10px 12px;margin:6px 0;background:#fbfdff}
+.tbf-faq summary{font-size:13px;font-weight:800;cursor:pointer;color:#0f1b2d}
+.tbf-faq details p{font-size:12.5px;color:#475569;margin:6px 0 0}
+@media(max-width:600px){.tbf-trust{grid-template-columns:1fr}.tbf h2{font-size:18px}.tbf-cmp{font-size:11.5px}.tbf-cmp th,.tbf-cmp td{padding:6px 6px}}
+#tbSticky{position:fixed;left:0;right:0;bottom:0;z-index:9999;display:none;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid #d9e3ee;box-shadow:0 -6px 18px rgba(15,27,45,.12);font-family:inherit;text-align:left}
+#tbSticky.on{display:block}
+#tbSticky .in{max-width:1120px;margin:0 auto;display:flex;align-items:center;gap:8px}
+#tbSticky .tx{flex:1 1 auto;min-width:0;font-size:12px;line-height:1.35;color:#0f1b2d;font-weight:700;overflow:hidden;text-overflow:ellipsis}
+#tbSticky .tx b{display:block;font-size:13px;color:#0e5b48}
+#tbSticky a.go{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:10px;background:#0e5b48;color:#ffffff !important;font-size:13.5px;font-weight:900;text-decoration:none;white-space:nowrap}
+#tbSticky button.x{flex:0 0 auto;width:36px;height:44px;border:0;background:transparent;color:#64748b;font-size:18px;cursor:pointer}
+@media print{#tbSticky{display:none !important}}
+</style>
+<div class="tbf-card">
+  <span class="tbf-kicker">정식판 7,000원 · 1회 결제 · 평생 사용</span>
+  <h2>총무정산킷 정식판 — 체험판에서 확인하셨다면, 이제 제한 없이 쓰세요.</h2>
+  <p class="tbf-sub">설치·회원가입 없이 파일 하나로 동작합니다. 체험판의 모든 제한이 풀리고, 결제 후 바로 내려받아 지금부터 계속 씁니다.</p>
+  <ul class="tbf-trust">
+    <li>✓ 결제 즉시 다운로드 (크티)</li>
+    <li>✓ 1회 결제 · 평생 사용</li>
+    <li>✓ 설치·회원가입 없음</li>
+    <li>✓ 입력 자료 서버 전송 0</li>
+  </ul>
+  <table class="tbf-cmp">
+    <thead><tr><th>비교</th><th>체험판 (무료)</th><th class="win">정식판 (7,000원)</th></tr></thead>
+    <tbody>
+      <tr><td>가격</td><td>0원</td><td class="win">7,000원 · 1회 결제</td></tr>
+      <tr><td>사용 기간</td><td>무제한</td><td class="win">평생 소장 (파일 1개)</td></tr>
+      <tr><td>기능 제한</td><td>일부 제한·체험판 표시</td><td class="win">모든 제한 해제</td></tr>
+      <tr><td>받는 방법</td><td>지금 이 페이지</td><td class="win">크티 결제 즉시 다운로드 · 코드마켓 평일 24시간 이내 전달</td></tr>
+      <tr><td>설치·회원가입</td><td>없음</td><td class="win">없음 (동일)</td></tr>
+    </tbody>
+  </table>
+  <div class="tbf-btns">
+    <a class="tbf-buy" href="https://ctee.kr/item/store/130470" target="_blank" rel="noopener">크티에서 구매 — 7,000원 (즉시 다운로드) →</a>
+    <a class="tbf-alt" href="https://code-market.kr/resources/총무정산킷-모임-회비-지출-정산과-카톡-독촉문-a4-정산표-웹앱-ackt" target="_blank" rel="noopener">코드마켓에서 보기</a>
+  </div>
+  <p class="tbf-note">크티: 결제 즉시 다운로드 · 코드마켓: 결제 확인 후 평일 24시간 이내 판매자 전달 · 문의·환불은 판매처 규정 기준입니다.</p>
+  <div class="tbf-faq"><h3>구매 전 자주 묻는 질문</h3><details><summary>정식판은 어떻게 받나요?</summary><p>크티에서는 결제 즉시 다운로드로 받고, 코드마켓에서는 결제 확인 후 평일 24시간 이내에 판매자가 전달합니다. 받은 파일 하나를 브라우저에서 열면 바로 씁니다.</p></details><details><summary>설치나 회원가입이 필요한가요?</summary><p>아니요. 설치·회원가입·로그인 없이 브라우저에서 파일 하나만 열면 됩니다.</p></details><details><summary>어떤 기기에서 쓸 수 있나요?</summary><p>PC·태블릿·휴대폰의 최신 브라우저에서 동작합니다. 현장에서 휴대폰으로 열어 바로 쓸 수 있습니다.</p></details><details><summary>입력한 자료는 서버로 전송되나요?</summary><p>아니요. 모든 계산과 처리는 지금 쓰는 브라우저 안에서만 이루어지고 서버로 전송되지 않습니다.</p></details><details><summary>결제 후 환불·문의는 어떻게 하나요?</summary><p>결제·환불은 판매처(크티·코드마켓)의 규정에 따르며, 상품 문의는 판매처 메시지로 남겨 주세요.</p></details></div>
+</div>
+</section>
+<!--/TB-FUNNEL-->
+
+<!--TB-SIBLINGS-->
+<section class="tbsib" id="siblings" aria-label="함께 쓰는 무료 도구">
+  <h2>함께 쓰는 무료 도구</h2>
+  <p class="tbsib-lead">같이 쓰면 좋은 업무 도구입니다. 모두 설치·회원가입 없이 브라우저에서만 동작하고, 입력한 내용은 서버로 전송되지 않습니다.</p>
+  <div class="tbsib-grid">
+    <a class="tbsib-item" href="https://ellootools.com/quotekit-demo/" target="_blank" rel="noopener"><b>견적킷 QuoteKit</b><span>시공·인테리어 견적서 — 원가·마진·부가세·한글 금액과 A4 견적서 PDF</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/launchcheck/" target="_blank" rel="noopener"><b>LaunchCheck</b><span>출시 전 개인정보 처리방침·AI 고지 초안과 점검 결과</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/receiptkit/" target="_blank" rel="noopener"><b>영수증킷 ReceiptKit</b><span>영수증·카드내역을 경비 CSV로 — 계약서 위험 조항도 표시</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/fieldlog/" target="_blank" rel="noopener"><b>현장로그 FieldLog</b><span>현장 사진을 넣으면 사진+설명이 정리된 A4 작업일지 PDF</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/shiftcheck/" target="_blank" rel="noopener"><b>ShiftCheck</b><span>3교대 근무표의 중복·최소 휴식·주휴 위반을 브라우저에서 검사</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/yearend-kit/" target="_blank" rel="noopener"><b>연말정산 서류 취합</b><span>직원별 제출 현황과 독촉 문구 — 주민등록번호·금액 저장 없음</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/bidmargin/" target="_blank" rel="noopener"><b>낙찰계산킷 BidMargin Kit</b><span>경매 입찰 전 실질 총매입원가·취득세·최대 입찰가 계산</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/sellerpick/" target="_blank" rel="noopener"><b>셀러픽킷 SellerPick Kit</b><span>상품명 SEO·썸네일 규격·마진·손익분기 ROAS·상품 CSV 정리</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/datapick/" target="_blank" rel="noopener"><b>데이터픽킷 DataPick Kit</b><span>SEO 점검·표 추출·CSV 병합·PDF 병합과 텍스트 추출</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/orderkit/" target="_blank" rel="noopener"><b>발주변환킷 OrderKit</b><span>의뢰사 주문 표를 CJ·롯데·한진·우체국·로젠 접수 CSV로 변환</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/sessionkit/" target="_blank" rel="noopener"><b>회차킷 SessionKit</b><span>수강권 회차·출결·홀딩·미납 알림 — 학원·필라테스·공방</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/subtitlekit/" target="_blank" rel="noopener"><b>자막픽킷 SubtitleKit</b><span>SRT·VTT 자막 오류 진단·일괄 싱크·줄바꿈·금지어 점검</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/adcheck/" target="_blank" rel="noopener"><b>협찬검수킷 AdCheck Kit</b><span>협찬·대가성 문구 표시와 금융·의료 광고 표현 점검</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/rentkit/" target="_blank" rel="noopener"><b>임대정산킷 RentKit</b><span>임대료·관리비·공과금 분배와 월별 청구·연체 독촉문</span></a>
+  </div>
+  <style>
+.tbsib{max-width:1120px;margin:22px auto 0;padding:0 12px 40px;font-family:inherit;color:#0f1f2e}
+.tbsib h2{font-size:15px;margin:0 0 6px;color:#0f1f2e}
+.tbsib .tbsib-lead{font-size:12.5px;color:#51637a;line-height:1.6;margin:0 0 10px}
+.tbsib .tbsib-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tbsib a.tbsib-item{display:block;min-width:0;border:1px solid #d9e3ee;border-radius:12px;background:#fff;padding:11px 13px;text-decoration:none;color:inherit}
+.tbsib a.tbsib-item:hover,.tbsib a.tbsib-item:focus-visible{border-color:#0b5cad}
+.tbsib a.tbsib-item b{display:block;font-size:13.5px;line-height:1.35;color:#0f1f2e}
+.tbsib a.tbsib-item span{display:block;font-size:12px;line-height:1.55;color:#51637a;margin-top:2px}
+@media(max-width:560px){.tbsib .tbsib-grid{grid-template-columns:1fr}}
+</style>
+</section>
+<!--/TB-SIBLINGS-->
+
+
+<div id="tbSticky" role="complementary" aria-label="정식판 구매">
+  <div class="in">
+    <div class="tx">총무정산킷 정식판<b>7,000원 · 결제 즉시 다운로드</b></div>
+    <a class="go" href="https://ctee.kr/item/store/130470" target="_blank" rel="noopener">정식판 구매 →</a>
+    <button class="x" type="button" aria-label="닫기">×</button>
+  </div>
+</div>
+<script>
+(function(){
+  try{
+    var bar=document.getElementById('tbSticky'); if(!bar) return;
+    var closed=false;
+    var xb=bar.querySelector('.x'); if(xb) xb.addEventListener('click',function(){closed=true;bar.classList.remove('on');});
+    function vis(el){ if(!el) return false; var r=el.getBoundingClientRect(); return r.top < window.innerHeight && r.bottom > 0; }
+    function upd(){
+      if(closed){return;}
+      var y=window.scrollY||document.documentElement.scrollTop||0;
+      var show=(y>420) && !vis(document.getElementById('tbFunnel')) && !vis(document.getElementById('notify'));
+      if(show) bar.classList.add('on'); else bar.classList.remove('on');
+    }
+    window.addEventListener('scroll',upd,{passive:true});
+    window.addEventListener('resize',upd);
+    upd();
+  }catch(e){}
+})();
+</script>
+<!--/TB-STICKY-->
+
+<!--ELLOO-BRAND-FOOTER-->
+<style>@media print{#ellooBrandFooter{display:none!important}}</style>
+<div id="ellooBrandFooter" style="max-width:1120px;margin:18px auto 0;padding:14px 14px 20px;border-top:1px solid #e2e8f0;color:#64748b;font-family:system-ui,-apple-system,'Malgun Gothic','Apple SD Gothic Neo',sans-serif;font-size:12.5px;line-height:1.7;text-align:center">
+  <b style="color:#0f172a">엘루툴즈 (Elloo Tools)</b> · 공식 사이트 <a href="https://ellootools.com" style="color:#0e5b48;font-weight:700;text-decoration:underline">ellootools.com</a> · 문의 <a href="mailto:ellootools@gmail.com" style="color:#0e5b48;text-decoration:underline">ellootools@gmail.com</a>
+</div>
+<!--/ELLOO-BRAND-FOOTER-->
+</body>
+</html>

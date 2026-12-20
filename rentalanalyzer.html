@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Rental Deal &amp; Cashflow Analyzer v1.0 — Cap Rate, Cash-on-Cash, DSCR, after-tax cash flow &amp; 10-year projection (single HTML)</title>
+<meta name="description" content="Underwrite US and global rental deals offline: NOI, cap rate, cash-on-cash return, DSCR, GRM, break-even occupancy, after-tax cash flow with depreciation, a 10-year projection with IRR and sale analysis, and a deal comparison board — one HTML file, 100% browser-local.">
+<link rel="icon" type="image/webp" href="data:image/webp;base64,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">
+<style>:root{--ink:#0f1b2d;--ink2:#334155;--muted:#64748b;--line:#e2e8f0;--bg:#f4f7fb;--surface:#fff;--navy:#0b1b33;--brand:#2563eb;--brand-d:#1d4ed8;--brand-soft:#e8f0fe;--amber:#b45309;--amber-bg:#fef3c7;--red:#b91c1c;--red-bg:#fee2e2;--go:#047857;--go-bg:#d1fae5;--watch:#92400e;--watch-bg:#fef3c7;--radius:16px;--shadow:0 1px 2px rgba(15,27,45,.04),0 8px 24px rgba(15,27,45,.06);--font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}*{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.6;overflow-wrap:anywhere}h1,h2,h3,h4{line-height:1.3;margin:0;letter-spacing:-.02em}p{margin:0}button{font-family:inherit;cursor:pointer}img{max-width:100%}.wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 18px}.muted{color:var(--muted)}.small{font-size:12px}.pos{color:#047857;font-weight:800}.neg{color:#b91c1c;font-weight:800}.site-header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}.header-in{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:62px;padding-top:6px;padding-bottom:6px}.brand{display:flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none;min-width:0}.brand-txt{display:flex;flex-direction:column;min-width:0}.brand-name{font-weight:800;font-size:16.5px;letter-spacing:-.03em;line-height:1.15}.brand-sub{font-size:10.5px;color:var(--muted);font-weight:600;letter-spacing:.02em}.ellooBadge{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:40px;height:40px;padding:2px;border-radius:10px;background:#fff;border:1px solid var(--line);line-height:0;overflow:hidden}.ellooBadge img.elloo{display:block;width:34px;height:34px;aspect-ratio:1/1;object-fit:contain;border-radius:8px}.top-nav{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.top-nav a{color:var(--ink2);font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap}.top-nav a:hover{color:var(--brand-d)}.header-right{display:flex;align-items:center;gap:8px;min-width:0;flex-wrap:wrap;justify-content:flex-end}.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:11px;border:1px solid transparent;font-weight:700;font-size:14px;padding:10px 15px;line-height:1.25;text-decoration:none;transition:.15s ease}.btn:hover{transform:translateY(-1px)}.btn:disabled{opacity:.5;cursor:default;transform:none}.btn-primary{background:var(--brand);color:#fff;box-shadow:0 5px 14px rgba(14,159,110,.25)}.btn-primary:hover{background:var(--brand-d)}.btn-dark{background:var(--navy);color:#fff}.btn-ghost{background:#fff;border-color:#cbd5e1;color:var(--ink)}.btn-ghost:hover{border-color:#94a3b8;background:#f8fafc}.btn-danger{background:#fff;border-color:#fca5a5;color:var(--red)}.btn-sm{padding:6px 10px;font-size:12.5px;border-radius:9px}.btn-lg{padding:13px 20px;font-size:15.5px;border-radius:13px}.legal-bar{background:#fffbeb;border-bottom:1px solid #fde68a;color:#713f12;font-size:11.5px;line-height:1.6;padding:8px 0}.legal-bar strong{color:#78350f;margin-right:4px}.legal-bar a{color:#92400e;font-weight:800;text-decoration:underline;white-space:nowrap}.legal-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:6px}.legal-strip div{background:rgba(255,255,255,.55);border:1px solid #fde68a;border-radius:9px;padding:6px 9px;font-size:11px;line-height:1.5}.legal-strip b{display:block;color:#78350f;font-size:11.5px}.hero{background:radial-gradient(1000px 420px at 88% -10%,rgba(59,130,246,.26),transparent 60%),radial-gradient(760px 380px at -5% 110%,rgba(16,185,129,.16),transparent 60%),linear-gradient(160deg,#0b1b33 0,#10294a 58%,#0e3b3a 100%);color:#fff;padding:38px 0 32px}.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:28px;align-items:center}.eyebrow{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:700;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22)}.eyebrow .dot{width:7px;height:7px;border-radius:50%;background:#60a5fa;box-shadow:0 0 0 4px rgba(52,211,153,.22)}.hero h1{font-size:clamp(24px,3.3vw,35px);font-weight:800;margin:14px 0 10px;letter-spacing:-.035em}.hero h1 em{font-style:normal;color:#93c5fd}.hero-sub{color:#cbd5e1;font-size:14.5px;max-width:650px}.hero-pills{display:flex;flex-wrap:wrap;gap:6px;margin:15px 0 17px}.hero-pills span{font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#e2e8f0}.hero-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.hero-actions .btn-ghost{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.28);color:#fff}.hero-note{font-size:11.5px;color:#94a3b8;margin-top:12px;line-height:1.55}.hero-panel{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:16px}.hero-panel strong{display:block;font-size:14px;margin-bottom:8px}.hero-panel ul{margin:0;padding:0;list-style:none;display:grid;gap:7px}.hero-panel li{font-size:12.5px;color:#dbe4ee;line-height:1.45;padding-left:20px;position:relative}.hero-panel li::before{content:"\2713";position:absolute;left:0;top:0;color:#93c5fd;font-weight:900}.hero-panel .hb{margin-top:10px;padding-top:9px;border-top:1px solid rgba(255,255,255,.14);font-size:11px;color:#94a3b8}main{padding-bottom:24px}.block{padding:18px 0 0}.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px}.sec-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}.sec-head h2{font-size:19px;letter-spacing:-.025em}.sec-head .sub{font-size:12.5px;color:var(--muted);margin-top:3px;max-width:760px}.chip{display:inline-flex;align-items:center;font-size:11.5px;font-weight:800;color:var(--brand-d);background:var(--brand-soft);border:1px solid #bfe3d4;border-radius:999px;padding:4px 10px;white-space:nowrap}.chip.warn{color:#92400e;background:var(--watch-bg);border-color:#fcd34d}.sec-h{font-size:13px;font-weight:800;color:var(--ink2);margin:14px 0 7px;letter-spacing:-.01em}.sub{font-size:12.5px;color:var(--muted)}.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.kpi{border:1px solid var(--line);border-radius:13px;padding:11px 12px;background:#fbfdff;min-width:0}.kpi .k{font-size:11px;font-weight:800;color:var(--muted);letter-spacing:.02em;text-transform:uppercase}.kpi .v{font-size:21px;font-weight:900;letter-spacing:-.03em;margin-top:2px;line-height:1.2}.kpi .s{font-size:11px;color:var(--muted);margin-top:2px;line-height:1.4}.kpi.good{background:#f1fbf6;border-color:#bfe3d4}.kpi.warn{background:#fffbeb;border-color:#fde68a}.kpi.bad{background:#fef2f2;border-color:#fecaca}.progress{height:11px;border-radius:999px;background:#e6edf5;overflow:hidden;margin-top:8px}.progress>i{display:block;height:100%;background:linear-gradient(90deg,#60a5fa,#2563eb);border-radius:999px}.formgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.formgrid.three{grid-template-columns:repeat(3,minmax(0,1fr))}.fld{display:flex;flex-direction:column;gap:4px;min-width:0}.fld label{font-size:11.5px;font-weight:800;color:var(--ink2)}.fld input,.fld select{border:1px solid #cbd5e1;border-radius:10px;padding:9px 10px;font-size:13.5px;font-family:inherit;width:100%;background:#fff;color:var(--ink);min-height:40px}.fld input:focus,.fld select:focus{outline:2px solid rgba(14,159,110,.35);border-color:var(--brand)}.fld .hint{font-size:10.5px;color:var(--muted);line-height:1.4}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row.mt{margin-top:10px}.tablewrap{width:100%;overflow-x:auto;border:1px solid var(--line);border-radius:12px}table.grid{width:100%;border-collapse:collapse;font-size:12.5px;min-width:560px}table.grid th,table.grid td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:middle}table.grid thead th{background:#f3f7fb;font-size:11px;text-transform:uppercase;letter-spacing:.03em;color:var(--muted);position:sticky;top:0}table.grid tbody tr:last-child td{border-bottom:0}table.grid td.num,table.grid th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}table.grid tr.total td{font-weight:800;background:#f8fafc}table.grid input{width:100%;border:1px solid #cbd5e1;border-radius:8px;padding:5px 7px;font-size:12.5px;font-family:inherit;text-align:right}.empty{padding:18px 12px;text-align:center;color:var(--muted);font-size:12.5px;border:1px dashed #cbd5e1;border-radius:12px;margin-top:8px}.del{border:1px solid #fca5a5;background:#fff;color:var(--red);border-radius:8px;font-size:11.5px;font-weight:800;padding:4px 8px}.tag{display:inline-block;font-size:10.5px;font-weight:800;border-radius:999px;padding:2px 8px;background:#eef2f7;color:var(--ink2);white-space:nowrap}.tag.go{background:var(--go-bg);color:var(--go)}.tag.review{background:var(--watch-bg);color:var(--watch)}.tag.no{background:var(--red-bg);color:var(--red)}.result{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.res{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fbfdff;min-width:0}.res .k{font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.02em}.res .v{font-size:18px;font-weight:900;letter-spacing:-.02em}.res .s{font-size:10.5px;color:var(--muted);line-height:1.4}.callout{border:1px solid #bfe3d4;background:#f1fbf6;border-radius:12px;padding:10px 12px;font-size:12.5px;line-height:1.55;color:#0b3b2e}.callout.warn{border-color:#fde68a;background:#fffbeb;color:#713f12}.callout b{font-weight:800}.tips{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.tips li{font-size:12px;line-height:1.5;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:#fbfdff}.tips li b{display:block;font-size:12.5px;color:var(--ink)}#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(20px);z-index:2000;background:#0f1b2d;color:#fff;font-size:13px;font-weight:700;padding:10px 16px;border-radius:11px;box-shadow:0 10px 28px rgba(15,27,45,.35);opacity:0;pointer-events:none;transition:.2s ease;max-width:min(92vw,560px);text-align:center;line-height:1.45}#toast.on{opacity:1;transform:translateX(-50%) translateY(0)}.gate{position:fixed;inset:0;z-index:1000;background:rgba(8,17,31,.72);display:flex;align-items:center;justify-content:center;padding:14px}.gate[hidden]{display:none}.gate-box{width:100%;max-width:640px;background:#fff;border-radius:18px;padding:20px;box-shadow:0 24px 60px rgba(0,0,0,.35);max-height:calc(100vh - 32px);overflow:auto}.gate-head{display:flex;align-items:center;gap:11px;margin-bottom:11px}.gate-head img{width:44px;height:44px;border-radius:11px;border:1px solid var(--line);background:#fff;padding:2px;object-fit:contain;flex:0 0 auto}.gate-head strong{display:block;font-size:17px;letter-spacing:-.03em}.gate-head span{display:block;font-size:11.5px;color:var(--muted)}.gate-items{display:grid;gap:7px;margin-bottom:10px}.gate-items div{border:1px solid #fde68a;background:#fffbeb;border-radius:11px;padding:9px 11px}.gate-items b{display:block;font-size:12.5px;color:#78350f}.gate-items p{font-size:11.5px;color:#5b4300;line-height:1.55;margin-top:2px}.gate-agree{display:flex;gap:8px;align-items:flex-start;font-size:12px;line-height:1.5;color:var(--ink2);margin:6px 0 10px;cursor:pointer}.gate-agree input{margin-top:3px;width:17px;height:17px;flex:0 0 auto}.gate-note{font-size:10.5px;color:var(--muted);margin-top:7px;line-height:1.5}.disclaimer{border:1px solid var(--line);border-radius:var(--radius);background:#fff;padding:18px;box-shadow:var(--shadow)}.disclaimer h2{font-size:18px;margin-bottom:8px}.disclaimer h3{font-size:14px;margin:12px 0 4px}.disclaimer p{font-size:12.5px;color:var(--ink2);line-height:1.65}.site-footer{border-top:1px solid var(--line);margin-top:22px;padding:16px 0 30px;color:var(--muted);font-size:11.5px;line-height:1.65}.site-footer b{color:var(--ink2)}#printRoot{display:none}@media print{@page{size:A4;margin:12mm}body{background:#fff}.site-header,.legal-bar,.hero,#tbSticky,.btn,.gate,#toast,.site-footer,main>.block{display:none !important}#printRoot{display:block !important}#printArea{font-size:11px;color:#000}.pr-head{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #0f1b2d;padding-bottom:6px;margin-bottom:10px}.pr-head h1{font-size:18px;letter-spacing:-.02em}.pr-head .meta{font-size:10px;color:#475569;text-align:right;line-height:1.45}.pr-sec{margin-top:12px}.pr-sec h2{font-size:12.5px;border-left:4px solid #0e9f6e;padding-left:7px;margin-bottom:5px}.pr-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.pr-kpi{border:1px solid #cbd5e1;border-radius:6px;padding:5px 7px}.pr-kpi .k{font-size:8.5px;color:#475569}.pr-kpi .v{font-size:12.5px;font-weight:800}table.pr{width:100%;border-collapse:collapse;font-size:9.5px}table.pr th,table.pr td{border:1px solid #cbd5e1;padding:3px 5px;text-align:left;vertical-align:top}table.pr th{background:#f1f5f9}table.pr td.num,table.pr th.num{text-align:right;font-variant-numeric:tabular-nums}.pr-note{font-size:8.5px;color:#475569;margin-top:5px;line-height:1.5}.pr-wm{position:fixed;inset:0;pointer-events:none;z-index:9999;overflow:hidden}.pr-wm span{position:absolute;top:46%;left:50%;transform:translate(-50%,-50%) rotate(-28deg);font-size:42px;font-weight:900;color:rgba(190,18,60,.13);white-space:nowrap;letter-spacing:.02em}.pr-wm.pr-wm-buyer span{top:30%;font-size:15px;color:rgba(15,27,45,.16);transform:translate(-50%,-50%) rotate(-18deg)}.pr-wm.pr-wm-buyer span:nth-child(2){top:66%;transform:translate(-50%,-50%) rotate(-18deg)}}@media(max-width:980px){.hero-grid{grid-template-columns:1fr;gap:16px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.formgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.result{grid-template-columns:repeat(2,minmax(0,1fr))}.top-nav{display:none}}@media(max-width:600px){.wrap{padding:0 12px}.card{padding:14px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.kpi .v{font-size:18px}.formgrid,.formgrid.three{grid-template-columns:1fr}.result{grid-template-columns:1fr}.legal-strip{grid-template-columns:1fr}.tips{grid-template-columns:1fr}.brand-sub{display:none}.hero{padding:26px 0 22px}.hero h1{font-size:23px}table.grid{min-width:520px}}</style>
+
+</head>
+<body class="">
+
+
+<!-- Legal consent gate (shared) -->
+<div id="consentGate" class="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle" hidden>
+  <div class="gate-box">
+    <div class="gate-head">
+      <img id="gateLogo" src="data:image/webp;base64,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" alt="Elloo mascot" width="44" height="44">
+      <div><strong id="gateTitle">Rental Deal &amp; Cashflow Analyzer v1.0</strong><span>Informational underwriting calculator software — read before you start</span></div>
+    </div>
+    <div class="gate-items">
+      <div><b>1. Not brokerage, appraisal or investment advice</b><p>This tool is plain arithmetic and underwriting software. It is not a real estate broker, dealer, investment adviser, appraiser, CPA or attorney, and nothing here is an offer, solicitation, appraisal, recommendation or personalized advice.</p></div>
+      <div><b>2. Estimates only — verify with real documents</b><p>Rents, vacancy, expenses, property taxes, insurance, HOA, interest rates, growth rates, depreciation and tax treatment are assumptions you enter. Verify them with leases, county tax records, insurance quotes, a lender's Loan Estimate, an inspection and a tax professional. Projections are not guarantees of future performance.</p></div>
+      <div><b>3. Limitation of liability</b><p>LTRIP CO., LTD. is not liable for any direct or indirect loss, lost profit, financing cost, tax or decision made in reliance on this tool. Your underwriting and investment decisions are your own responsibility.</p></div>
+    </div>
+    <label class="gate-agree" for="agreeChk"><input type="checkbox" id="agreeChk"> <span>I have read all three notices (not advice / estimates only / limitation of liability) and understand this is <b>informational underwriting calculator software</b>, not real estate, investment, legal or tax advice.</span></label>
+    <button type="button" id="agreeBtn" class="btn btn-primary btn-lg" disabled>Agree &amp; start</button>
+    <p class="gate-note">You cannot use the tool without agreeing. Your consent is stored in this browser (localStorage) only and is never sent to a server.</p>
+  </div>
+</div>
+
+
+<div id="appShell">
+
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="brand" href="#top" aria-label="Rental Deal and Cashflow Analyzer home">
+      <span class="ellooBadge"><img class="elloo" id="ellooImg" src="data:image/webp;base64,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" width="34" height="34" alt="Elloo mascot"></span>
+      <span class="brand-txt">
+        <span class="brand-name">Rental Deal &amp; Cashflow Analyzer <small style="font-weight:700;color:var(--muted)">v1.0</small></span>
+        <span class="brand-sub">Cap rate · cash-on-cash · DSCR · after-tax cash flow · 10-year projection · offline HTML</span>
+      </span>
+    </a>
+    <div class="header-right">
+      
+
+      <nav class="top-nav" aria-label="Sections">
+        <a href="#dealSection">Deal inputs</a>
+        <a href="#analyzeSection">Verdict</a>
+        <a href="#breakdownSection">Income statement</a>
+        <a href="#projSection">10-year &amp; sale</a>
+        <a href="#boardSection">Deal board</a>
+        <a href="#exportSection">Export</a>
+        <a href="#disclaimer">Disclaimer</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<!-- Top legal notice -->
+<div class="legal-bar" id="legalNotice" role="note" aria-label="Legal summary">
+  <div class="wrap">
+    <strong>Legal notice</strong> This is <b>informational underwriting calculator software</b> — not a broker, investment adviser, appraiser, CPA or attorney, and nothing is an offer or recommendation. Every figure is an <b>estimate</b> based on the assumptions you enter; verify with leases, county records, insurance quotes, a Loan Estimate, an inspection and a tax professional. LTRIP CO., LTD. is not liable for any loss or decision made in reliance on this tool. <a href="#disclaimer">Full disclaimer</a>
+    <div class="legal-strip">
+      <div><b>1. Not brokerage or investment advice</b>Plain arithmetic and underwriting software — not an offer, appraisal or recommendation.</div>
+      <div><b>2. Estimates only</b>Your assumptions — verify with leases, county records, lenders and a tax professional.</div>
+      <div><b>3. Limitation of liability</b>No liability for losses, financing costs, taxes or decisions.</div>
+    </div>
+  </div>
+</div>
+
+<div id="demoBanner" style="max-width:1180px;margin:10px auto 0;padding:0 12px;box-sizing:border-box"><div style="border:1px solid #f2c65c;background:#fff8e1;color:#5b4300;border-radius:12px;padding:10px 13px;font-size:12.5px;line-height:1.65">Free trial: <b>deal board limited to 2 deals</b>, projection shown for <b>5 years</b> (sale year ≤ 5), CSV/JSON export &amp; restore locked, trial watermark on A4 prints. Full version is <b>$24 · one-time · yours forever</b> — <a href="https://buy.polar.sh/polar_cl_i8e091W2FBw06PSIvtKyEqpEypCy4w7lLo6MM1BfZm2" target="_blank" rel="noopener" style="color:#7a4b00;font-weight:800">Get the full version — $24 →</a></div></div>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow"><span class="dot"></span> Elloo Tools · Real estate investor series</span>
+        <h1>Underwrite a rental deal in <em>minutes</em> — before you make an offer.</h1>
+        <p class="hero-sub">Enter price, loan, rent and expenses to get <b>NOI, cap rate, cash-on-cash return, DSCR, GRM, the 1% rule and break-even occupancy</b>, plus <b>after-tax cash flow</b> with depreciation, a <b>10-year projection</b> with IRR and sale analysis, and a <b>deal comparison board</b>. One HTML file, zero install, 100% browser-local.</p>
+        <div class="hero-pills">
+          <span>🏠 Cap rate · CoC · DSCR · 1% rule</span>
+          <span>💸 After-tax cash flow &amp; depreciation</span>
+          <span>📈 10-year projection · IRR · sale</span>
+          <span>📋 Compare deals side by side</span>
+        </div>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-primary btn-lg" id="heroSampleBtn">Load sample deal</button>
+          <a href="#dealSection" class="btn btn-ghost btn-lg">Enter my deal</a>
+          <span class="small" id="netBadge" style="color:#94a3b8">External requests: 0 · 100% local</span>
+        </div>
+        <p class="hero-note">Every figure is an estimate from the assumptions you enter and is not real estate, investment, legal or tax advice. Verify with leases, county records, lenders and a tax professional.</p>
+      </div>
+      <aside class="hero-panel" aria-label="What is included">
+        <strong>v1.0 — what is inside</strong>
+        <ul>
+          <li><b>Deal analyzer</b> — NOI, cap rate, cash-on-cash, DSCR, GRM, 1% rule, break-even occupancy, expense ratio</li>
+          <li><b>Financing</b> — down payment, rate, term, points, monthly P&amp;I, amortization schedule</li>
+          <li><b>After-tax cash flow</b> — 27.5 / 39-year depreciation, interest deduction, tax benefit</li>
+          <li><b>10-year projection &amp; sale</b> — rent growth, equity build, depreciation recapture, capital gains, IRR, equity multiple</li>
+          <li><b>Deal board &amp; exports</b> — save and compare deals, A4 report, CSV, JSON backup</li>
+        </ul>
+        <div class="hb">Three sample deals included — try them without entering anything. Your data stays in this browser's localStorage.</div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- DEAL INPUTS -->
+  <section class="block" id="dealSection">
+    <div class="wrap">
+      <div class="card">
+        <div class="sec-head">
+          <div><h2>1 · Deal inputs</h2><p class="sub">Everything recalculates as you type. Enter your own numbers or load a sample deal; all amounts are in USD.</p></div>
+          <span class="chip" id="dealChip">Deal</span>
+        </div>
+        <h3 class="sec-h">Property</h3>
+        <div class="formgrid">
+          <div class="fld" style="grid-column:span 2"><label for="dealName">Deal name</label><input type="text" id="dealName" maxlength="80" placeholder="e.g. Duplex — Maple Grove"></div>
+          <div class="fld"><label for="dealType">Property type</label>
+            <select id="dealType">
+              <option>Single-family</option>
+              <option>Duplex–Fourplex</option>
+              <option>Condo</option>
+              <option>Apartment 5+ units</option>
+              <option>Commercial</option>
+              <option>Short-term rental</option>
+            </select>
+          </div>
+          <div class="fld"><label for="dPrice">Purchase price</label><input type="number" id="dPrice" min="0" step="1000" inputmode="decimal"></div>
+          <div class="fld"><label for="dClosingPct">Closing costs (%)</label><input type="number" id="dClosingPct" min="0" max="15" step="0.1" inputmode="decimal"></div>
+          <div class="fld"><label for="dRehab">Repairs / rehab</label><input type="number" id="dRehab" min="0" step="500" inputmode="decimal"></div>
+          <div class="fld"><label for="dArv">After-repair value (ARV)</label><input type="number" id="dArv" min="0" step="1000" inputmode="decimal"><span class="hint">Optional reference</span></div>
+        </div>
+        <h3 class="sec-h">Income</h3>
+        <div class="formgrid">
+          <div class="fld"><label for="dRent">Monthly rent</label><input type="number" id="dRent" min="0" step="50" inputmode="decimal"></div>
+          <div class="fld"><label for="dOtherIncome">Other income / month</label><input type="number" id="dOtherIncome" min="0" step="10" inputmode="decimal"><span class="hint">Laundry, parking, fees</span></div>
+          <div class="fld"><label for="dVacancyPct">Vacancy &amp; credit loss (%)</label><input type="number" id="dVacancyPct" min="0" max="50" step="0.5" inputmode="decimal"></div>
+          <div class="fld"><label for="dRentGrowth">Rent growth (% / year)</label><input type="number" id="dRentGrowth" min="0" max="15" step="0.1" inputmode="decimal"></div>
+        </div>
+        <h3 class="sec-h">Operating expenses</h3>
+        <div class="formgrid">
+          <div class="fld"><label for="dTax">Property tax (annual)</label><input type="number" id="dTax" min="0" step="100" inputmode="decimal"></div>
+          <div class="fld"><label for="dInsurance">Insurance (annual)</label><input type="number" id="dInsurance" min="0" step="50" inputmode="decimal"></div>
+          <div class="fld"><label for="dHoa">HOA / condo fees (annual)</label><input type="number" id="dHoa" min="0" step="100" inputmode="decimal"></div>
+          <div class="fld"><label for="dUtilities">Utilities paid by owner / month</label><input type="number" id="dUtilities" min="0" step="10" inputmode="decimal"></div>
+          <div class="fld"><label for="dOtherOpex">Other operating / annual</label><input type="number" id="dOtherOpex" min="0" step="50" inputmode="decimal"><span class="hint">Legal, accounting, landscaping, supplies</span></div>
+          <div class="fld"><label for="dMgmtPct">Property management (% of rent)</label><input type="number" id="dMgmtPct" min="0" max="30" step="0.5" inputmode="decimal"></div>
+          <div class="fld"><label for="dMaintPct">Maintenance &amp; repairs (%)</label><input type="number" id="dMaintPct" min="0" max="30" step="0.5" inputmode="decimal"></div>
+          <div class="fld"><label for="dCapexPct">CapEx reserve (%)</label><input type="number" id="dCapexPct" min="0" max="30" step="0.5" inputmode="decimal"><span class="hint">Roof, HVAC, turnover fund</span></div>
+          <div class="fld"><label for="dExpGrowth">Expense growth (% / year)</label><input type="number" id="dExpGrowth" min="0" max="15" step="0.1" inputmode="decimal"></div>
+          <div class="fld"><label for="dApprPct">Appreciation (% / year)</label><input type="number" id="dApprPct" min="0" max="15" step="0.1" inputmode="decimal"></div>
+        </div>
+        <h3 class="sec-h">Financing</h3>
+        <div class="formgrid">
+          <div class="fld"><label for="dDownPct">Down payment (%)</label><input type="number" id="dDownPct" min="0" max="100" step="0.5" inputmode="decimal"></div>
+          <div class="fld"><label for="dRate">Interest rate (% / year)</label><input type="number" id="dRate" min="0" max="25" step="0.01" inputmode="decimal"></div>
+          <div class="fld"><label for="dTerm">Loan term (years)</label><input type="number" id="dTerm" min="1" max="40" step="1" inputmode="decimal"></div>
+          <div class="fld"><label for="dPointsPct">Discount points (% of loan)</label><input type="number" id="dPointsPct" min="0" max="10" step="0.25" inputmode="decimal"></div>
+        </div>
+        <h3 class="sec-h">Tax &amp; exit assumptions</h3>
+        <div class="formgrid">
+          <div class="fld"><label for="dTaxBracket">Income tax bracket (%)</label><input type="number" id="dTaxBracket" min="0" max="60" step="1" inputmode="decimal"><span class="hint">Federal + state marginal rate</span></div>
+          <div class="fld"><label for="dLandPct">Land value (% of price)</label><input type="number" id="dLandPct" min="0" max="90" step="1" inputmode="decimal"><span class="hint">Non-depreciable land share</span></div>
+          <div class="fld"><label for="dSaleCostPct">Selling costs (%)</label><input type="number" id="dSaleCostPct" min="0" max="15" step="0.5" inputmode="decimal"></div>
+          <div class="fld"><label for="dSaleYear">Sale / exit year (1–10)</label><input type="number" id="dSaleYear" min="1" max="10" step="1" inputmode="decimal"></div>
+        </div>
+        <div class="row mt">
+          <button type="button" class="btn btn-primary" id="saveDealBtn">Save deal to board</button>
+          <button type="button" class="btn btn-ghost" id="sampleBtn">Load sample deal</button>
+          <button type="button" class="btn btn-ghost" id="clearDealBtn">Clear deal</button>
+          <span class="small muted" id="updatedAt"></span>
+        </div>
+        <p class="sub" id="demoLimitNote" hidden></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- VERDICT / KPIs -->
+  <section class="block" id="analyzeSection">
+    <div class="wrap">
+      <div class="card">
+        <div class="sec-head">
+          <div><h2>2 · Deal verdict &amp; return metrics</h2><p class="sub">Year-1 underwriting results from the inputs above. Thresholds are common rules of thumb, not advice.</p></div>
+          <span class="chip" id="verdictChip">Verdict</span>
+        </div>
+        <div class="kpis">
+          <div class="kpi"><div class="k">Net operating income (NOI)</div><div class="v" id="kpiNoi">$0</div><div class="s" id="kpiNoiSub">Effective income − operating expenses</div></div>
+          <div class="kpi"><div class="k">Cap rate (total cost)</div><div class="v" id="kpiCap">0%</div><div class="s" id="kpiCapSub">NOI ÷ all-in cost</div></div>
+          <div class="kpi"><div class="k">Cash-on-cash return</div><div class="v" id="kpiCoc">0%</div><div class="s" id="kpiCocSub">Pre-tax cash flow ÷ cash in</div></div>
+          <div class="kpi"><div class="k">DSCR</div><div class="v" id="kpiDscr">0.00</div><div class="s" id="kpiDscrSub">NOI ÷ annual debt service</div></div>
+          <div class="kpi"><div class="k">Monthly cash flow</div><div class="v" id="kpiCf">$0</div><div class="s" id="kpiCfSub">Pre-tax · after debt service</div></div>
+          <div class="kpi"><div class="k">Cash invested</div><div class="v" id="kpiCashIn">$0</div><div class="s" id="kpiCashInSub">Down + closing + rehab + points</div></div>
+          <div class="kpi"><div class="k">After-tax cash flow (yr 1)</div><div class="v" id="kpiAfterTax">$0</div><div class="s" id="kpiAfterTaxSub">After interest, depreciation &amp; tax</div></div>
+          <div class="kpi"><div class="k">Debt service (annual)</div><div class="v" id="kpiDebt">$0</div><div class="s" id="kpiDebtSub">Monthly P&amp;I × 12</div></div>
+        </div>
+        <div class="row mt">
+          <span class="tag" id="tagGrm">GRM 0.0</span>
+          <span class="tag" id="tagOnePct">1% rule 0.00%</span>
+          <span class="tag" id="tagBreakEven">Break-even occupancy 0%</span>
+          <span class="tag" id="tagOer">Operating expense ratio 0%</span>
+          <span class="tag" id="tagPricePerSqft">Cap rate on price 0%</span>
+        </div>
+        <div class="callout" id="verdictBox" style="margin-top:10px">
+          <b id="verdictBadge">—</b> <span id="verdictText"></span>
+          <ul class="tips" id="verdictChecks" style="margin-top:8px"></ul>
+        </div>
+        <p class="sub" style="margin-top:8px">Rule-of-thumb verdict only: GO needs positive cash flow, cash-on-cash ≥ 8%, DSCR ≥ 1.25 and cap rate ≥ 5%; REVIEW needs positive cash flow with cash-on-cash ≥ 4% and DSCR ≥ 1.05. This is not a recommendation.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- INCOME STATEMENT -->
+  <section class="block" id="breakdownSection">
+    <div class="wrap">
+      <div class="card">
+        <div class="sec-head">
+          <div><h2>3 · Year-1 income statement</h2><p class="sub">How the NOI and cash flow are built — every line recalculates from your inputs.</p></div>
+          <span class="chip">Operating → after-tax</span>
+        </div>
+        <div class="tablewrap">
+          <table class="grid">
+            <thead><tr><th>Line item</th><th class="num">Monthly</th><th class="num">Annual</th><th>Note</th></tr></thead>
+            <tbody id="breakdownBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTION & SALE -->
+  <section class="block" id="projSection">
+    <div class="wrap">
+      <div class="card">
+        <div class="sec-head">
+          <div><h2>4 · 10-year projection &amp; sale analysis</h2><p class="sub">Rent and expenses grow, the loan amortizes, equity builds. At the exit year the deal is sold and taxes on the sale are estimated.</p></div>
+          <span class="chip" id="projChip">Years 1–10</span>
+        </div>
+        <div class="tablewrap">
+          <table class="grid">
+            <thead><tr><th>Year</th><th class="num">Effective income</th><th class="num">Operating expenses</th><th class="num">NOI</th><th class="num">Debt service</th><th class="num">Pre-tax CF</th><th class="num">Principal</th><th class="num">Depreciation</th><th class="num">Taxable income</th><th class="num">Tax (benefit)</th><th class="num">After-tax CF</th><th class="num">Property value</th><th class="num">Loan balance</th><th class="num">Equity</th></tr></thead>
+            <tbody id="projBody"></tbody>
+          </table>
+        </div>
+        <p class="sub" id="projNote" style="margin-top:6px"></p>
+        <h3 class="sec-h">Exit at sale year — estimated proceeds &amp; total return</h3>
+        <div class="result">
+          <div class="res"><div class="k">Sale price (appreciated)</div><div class="v" id="kSalePrice">$0</div><div class="s" id="kSalePriceSub">At exit year</div></div>
+          <div class="res"><div class="k">Selling costs &amp; loan payoff</div><div class="v" id="kSaleCosts">$0</div><div class="s" id="kSaleCostsSub">Costs + remaining mortgage</div></div>
+          <div class="res"><div class="k">Tax on sale (est.)</div><div class="v" id="kSaleTax">$0</div><div class="s" id="kSaleTaxSub">Depreciation recapture + capital gain</div></div>
+          <div class="res"><div class="k">Net sale proceeds</div><div class="v" id="kSaleNet">$0</div><div class="s">Sale price − costs − payoff − tax</div></div>
+          <div class="res"><div class="k">Total after-tax profit</div><div class="v" id="kTotalProfit">$0</div><div class="s">Cash flow + net sale − cash in</div></div>
+          <div class="res"><div class="k">Equity multiple / IRR</div><div class="v" id="kEquityMultiple">0.00×</div><div class="s"><span id="kIrrSub">IRR</span> <b id="kIrr">—</b> · <span id="kIrrNote">—</span></div></div>
+        </div>
+        <div class="callout warn" style="margin-top:8px">Sale taxes are simplified: depreciation recapture at 25% and long-term capital gain at 15% on the gain above basis, with no 1031 exchange, installment sale, state tax, passive-loss carryover or NIIT. Check with a tax professional before selling.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEAL BOARD -->
+  <section class="block" id="boardSection">
+    <div class="wrap">
+      <div class="card">
+        <div class="sec-head">
+          <div><h2>5 · Deal comparison board</h2><p class="sub">Save deals to compare them side by side. Load one back into the analyzer to edit it.</p></div>
+          <span class="chip" id="boardCount">0 deals</span>
+        </div>
+        <div class="row">
+          <label class="small" for="boardSort" style="font-weight:800">Sort by</label>
+          <select id="boardSort" style="border:1px solid #cbd5e1;border-radius:9px;padding:7px 10px;font-size:13px;font-family:inherit">
+            <option value="coc">Cash-on-cash (high → low)</option>
+            <option value="cap">Cap rate (high → low)</option>
+            <option value="dscr">DSCR (high → low)</option>
+            <option value="cf">Monthly cash flow (high → low)</option>
+            <option value="atcf">After-tax cash flow (high → low)</option>
+            <option value="price">Purchase price (low → high)</option>
+          </select>
+          <button type="button" class="btn btn-sm btn-primary" id="saveDealBtn2">Save current deal to board</button>
+        </div>
+        <div class="tablewrap" style="margin-top:10px">
+          <table class="grid">
+            <thead><tr><th>#</th><th>Deal</th><th class="num">Price</th><th class="num">Cash in</th><th class="num">NOI</th><th class="num">Cap rate</th><th class="num">CoC</th><th class="num">DSCR</th><th class="num">Monthly CF</th><th class="num">After-tax CF</th><th>Verdict</th><th></th></tr></thead>
+            <tbody id="boardBody"></tbody>
+          </table>
+        </div>
+        <div class="empty" id="boardEmpty">No saved deals yet. Adjust the inputs above and click “Save deal to board”.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPORT -->
+  <section class="block" id="exportSection">
+    <div class="wrap">
+      <div class="card">
+        <div class="sec-head">
+          <div><h2>6 · Report, export &amp; backup</h2><p class="sub">Print an A4 underwriting report, export the projection or board as CSV, or back up everything to JSON.</p></div>
+          <span class="chip" id="dataSummary">0 deals on board</span>
+        </div>
+        <div class="row">
+          <button type="button" class="btn btn-primary" id="printReportBtn">Print A4 report</button>
+          <button type="button" class="btn btn-ghost" id="csvProjBtn" data-lock="csv">Projection CSV</button>
+          <button type="button" class="btn btn-ghost" id="csvBoardBtn" data-lock="csv">Board CSV</button>
+          <button type="button" class="btn btn-ghost" id="jsonBackupBtn" data-lock="json">JSON backup</button>
+          
+
+          <button type="button" class="btn btn-danger" id="resetAllBtn">Reset everything</button>
+        </div>
+        <div class="row mt" id="resetConfirm" hidden>
+          <span class="small">This deletes the current deal, the deal board and all settings in this browser. Continue?</span>
+          <button type="button" class="btn btn-sm btn-danger" id="resetYes">Yes, reset</button>
+          <button type="button" class="btn btn-sm btn-ghost" id="resetNo">Cancel</button>
+        </div>
+        <p class="sub" id="exportNote" style="margin-top:8px">Files download straight from this browser; nothing is uploaded. CSV uses UTF-8 BOM + CRLF and guards against formula injection.</p>
+      </div>
+    </div>
+  </section>
+
+  
+  <section class="tbf" id="tbFunnel" aria-label="Full version" style="max-width:1180px;margin:8px auto 0;padding:0 12px 12px;color:#0f1b2d">
+    <style>
+    .tbf *{box-sizing:border-box}
+    .tbf-card{border:1px solid #d9e3ee;border-radius:16px;background:#fff;padding:18px 16px;box-shadow:0 8px 22px rgba(15,27,45,.06)}
+    .tbf-kicker{display:inline-block;font-size:12px;font-weight:800;color:#1d4ed8;background:#e8f0fe;border:1px solid #bfd4fb;border-radius:999px;padding:4px 10px;margin:0 0 10px}
+    .tbf h2{font-size:20px;line-height:1.3;margin:0 0 6px;letter-spacing:-.02em;color:#0f1b2d}
+    .tbf-sub{font-size:13.5px;color:#475569;margin:0 0 12px}
+    .tbf-trust{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:0;margin:0 0 14px}
+    .tbf-trust li{font-size:12.5px;font-weight:700;color:#0f1b2d;background:#f3f7fb;border:1px solid #dbe5f0;border-radius:10px;padding:8px 10px;min-width:0;word-break:keep-all}
+    .tbf-cmp{width:100%;border-collapse:collapse;margin:0 0 14px;font-size:12.5px;table-layout:fixed}
+    .tbf-cmp th,.tbf-cmp td{border:1px solid #dbe5f0;padding:8px 8px;text-align:left;vertical-align:top;word-break:keep-all;overflow-wrap:anywhere}
+    .tbf-cmp thead th{background:#f3f7fb;font-size:12px}
+    .tbf-cmp th:first-child{width:22%}
+    .tbf-cmp .win{background:#eef4ff;font-weight:800;color:#1d4ed8}
+    .tbf-btns{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 8px}
+    .tbf-btns a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 18px;border-radius:12px;font-size:14.5px;font-weight:900;text-decoration:none;text-align:center;line-height:1.35}
+    .tbf-buy{flex:1 1 260px;background:#1d4ed8;color:#fff !important}
+    .tbf-alt{flex:1 1 160px;border:1px solid #c2d0dd;background:#fff;color:#0f1b2d !important}
+    .tbf-note{font-size:11.5px;color:#64748b;margin:0}
+    .tbf-faq{margin:14px 0 0;border-top:1px dashed #d9e3ee;padding-top:12px}
+    .tbf-faq h3{font-size:15px;margin:0 0 6px;color:#0f1b2d}
+    .tbf-faq details{border:1px solid #dbe5f0;border-radius:10px;padding:10px 12px;margin:6px 0;background:#fbfdff}
+    .tbf-faq summary{font-size:13px;font-weight:800;cursor:pointer;color:#0f1b2d}
+    .tbf-faq details p{font-size:12.5px;color:#475569;margin:6px 0 0}
+    @media(max-width:600px){.tbf-trust{grid-template-columns:1fr}.tbf h2{font-size:18px}.tbf-cmp{font-size:11.5px}.tbf-cmp th,.tbf-cmp td{padding:6px 6px}}
+    </style>
+    <div class="tbf-card">
+      <span class="tbf-kicker">Full version $24 · one-time · yours forever</span>
+      <h2>Rental Deal &amp; Cashflow Analyzer — remove every limit.</h2>
+      <p class="tbf-sub">One HTML file, no install or account. The full version unlocks the full 10-year projection and any exit year, an unlimited deal board, CSV/JSON export &amp; restore, and a watermark-free A4 report with your buyer license.</p>
+      <ul class="tbf-trust">
+        <li>✓ Instant download after checkout (ZIP)</li>
+        <li>✓ One-time $24 · lifetime v1.0 access</li>
+        <li>✓ No install · no account · no cloud</li>
+        <li>✓ Your data never leaves your browser</li>
+      </ul>
+      <table class="tbf-cmp">
+        <thead><tr><th>Compare</th><th>Free trial</th><th class="win">Full version ($24)</th></tr></thead>
+        <tbody>
+          <tr><td>Price</td><td>$0</td><td class="win">$24 · one-time</td></tr>
+          <tr><td>Deal board</td><td>2 deals</td><td class="win">Unlimited saved deals</td></tr>
+          <tr><td>Projection</td><td>5 years · sale year ≤ 5</td><td class="win">10 years · any exit year</td></tr>
+          <tr><td>CSV exports</td><td>Locked</td><td class="win">Projection CSV · board CSV</td></tr>
+          <tr><td>JSON backup &amp; restore</td><td>Locked</td><td class="win">Backup + restore JSON</td></tr>
+          <tr><td>A4 report PDF</td><td>“Trial version” watermark</td><td class="win">Clean report · buyer-only license</td></tr>
+          <tr><td>License</td><td>None (free trial)</td><td class="win">Email + order number · up to 2 devices · offline</td></tr>
+          <tr><td>Delivery</td><td>This page</td><td class="win">Instant ZIP download after checkout</td></tr>
+        </tbody>
+      </table>
+      <div class="tbf-btns">
+        <a class="tbf-buy" id="buyLink" href="https://buy.polar.sh/polar_cl_i8e091W2FBw06PSIvtKyEqpEypCy4w7lLo6MM1BfZm2" target="_blank" rel="noopener">Get the full version — $24 →</a>
+      </div>
+      <p class="tbf-note">Instant download after checkout · 100% offline after download · Not real estate, investment, legal or tax advice — estimates only.</p>
+      <div class="tbf-faq">
+        <h3>Frequently asked questions</h3>
+        <details><summary>What do I get after checkout?</summary><p>A ZIP with index.html (the full unlimited app), UserGuide.txt and UserGuide.pdf. Unzip it and double-click index.html in any modern browser — that is all.</p></details>
+        <details><summary>Do I need an account or internet?</summary><p>No account and no sign-up. Only the first license activation needs internet; after that the app opens offline and saves everything in your browser's localStorage.</p></details>
+        <details><summary>Which markets does it model?</summary><p>Any market — it is a math model: purchase price, loan terms, rent, vacancy, operating expenses, growth and exit assumptions in USD. For US tax estimates it applies 27.5-year residential / 39-year commercial depreciation, interest deduction, 25% depreciation recapture and a 15% long-term capital gains rate.</p></details>
+        <details><summary>Does it connect to Zillow, county records or lenders?</summary><p>No. It never calls an API or downloads anything. You enter the numbers from your own research; nothing is transmitted.</p></details>
+        <details><summary>Can I use it on more than one device?</summary><p>Yes — one license activates on up to 2 devices (first activation online, later offline). A 3rd device is blocked. To replace a device, email <a href="mailto:ellootools@gmail.com">ellootools@gmail.com</a> (from the email you used at checkout).</p></details>
+        <details><summary>Is my data private?</summary><p>Yes. There is no network code, no analytics, no CDN and no font request. Your deals stay in this browser's localStorage and in files you export yourself.</p></details>
+      </div>
+    </div>
+  </section>
+  <section class="block" id="notify" style="max-width:1180px;margin:0 auto;padding:0 12px 12px">
+    <div class="card">
+      <h2 style="font-size:16px">Get update notes (optional)</h2>
+      <p class="sub">Leave your email to hear about product updates. Sent through a Google Form.</p>
+      <form class="wlform" id="waitlist" action="https://docs.google.com/forms/d/e/1FAIpQLSfe7_yPEbS0BcstMWW1rj_3cm5A-BcM7YhglV_HrN8o5bDCvA/formResponse" method="post" target="_blank" style="display:flex;gap:7px;flex-wrap:wrap;margin-top:8px">
+        <input id="wlEmail" type="email" name="entry.1834814202" required autocomplete="email" placeholder="name@example.com" style="flex:1 1 220px;border:1px solid #cbd5e1;border-radius:9px;padding:9px 10px;font-size:13.5px">
+        <button type="submit" class="btn btn-sm btn-primary">Notify me</button>
+      </form>
+    </div>
+  </section>
+  
+
+  <!-- DISCLAIMER -->
+  <section class="block" id="disclaimer">
+    <div class="wrap">
+      <div class="disclaimer">
+        <h2>Legal disclaimer (full text)</h2>
+        <p>Rental Deal &amp; Cashflow Analyzer (“this tool”) is <b>informational underwriting calculator software</b> published by <b>LTRIP CO., LTD.</b> Read the four points below before using it.</p>
+        <h3>1. Not brokerage, appraisal, investment, legal or tax advice</h3>
+        <p>This tool performs arithmetic on the figures you enter. It is not a licensed real estate broker or salesperson, dealer or investment adviser, certified appraiser, certified public accountant or attorney. Nothing in this tool or its outputs is an offer to buy or sell, a solicitation, an appraisal of value, a securities or investment recommendation, or personalized legal, tax or financial advice. No agency, fiduciary or advisory relationship is created.</p>
+        <h3>2. Estimates only — verify with real documents</h3>
+        <p>Rent, other income, vacancy, property taxes, insurance, HOA dues, management, maintenance and CapEx reserves, interest rate, loan terms, points, growth rates, appreciation, depreciation (27.5-year residential / 39-year commercial), tax rates and exit timing are <b>assumptions you enter</b>. They may be inaccurate or change. Verify them with signed leases, county tax records, insurance quotes, a lender's Loan Estimate, a property inspection, HOA documents and a qualified tax professional. A projection is not a guarantee of future income, occupancy, expenses, appraised value or sale price.</p>
+        <h3>3. Limitation of liability</h3>
+        <p>To the maximum extent permitted by law, <b>LTRIP CO., LTD. disclaims all liability</b> for any direct, indirect, incidental or consequential loss, lost profit, vacancy, repair cost, financing cost, tax, penalty or investment decision arising from use of or reliance on this tool or its outputs. Your underwriting and investment decisions are your own responsibility.</p>
+        <h3>4. Copyright and no copying or redistribution</h3>
+        <p>Copyright © 2026 LTRIP CO., LTD. All rights reserved. The licensed copy is for the buyer's personal use only. Copying, distributing, selling, renting, sharing or reselling the file, code or screens is prohibited and may violate copyright law. Licensed copies display the buyer email, order number and device as a watermark on screen and on printed reports, and a license may be activated on up to 2 devices.</p>
+        <p style="margin-top:8px">This tool stores data only in your browser's localStorage and never sends it to a server. Operator: LTRIP CO., LTD. · Business Registration No. 844-88-02027.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <b>Rental Deal &amp; Cashflow Analyzer v1.0</b> · Informational underwriting calculator software · Operated by LTRIP CO., LTD. (Business Registration No. 844-88-02027) · Support: <a href="mailto:ellootools@gmail.com">ellootools@gmail.com</a> · No install, no account, no external CDN, fonts or trackers. All entries are stored only in this browser's localStorage.<br>
+      Not real estate, investment, legal or tax advice. All figures are estimates based on the assumptions you enter and may differ from actual results. Verify with leases, county records, lenders and a tax professional. LTRIP CO., LTD. is not liable for any loss arising from use of this tool. © <span id="yearNow">2026</span> LTRIP CO., LTD. Unauthorized copying, distribution or resale is prohibited.
+      
+
+    </div>
+  </footer>
+</main>
+</div>
+
+<!-- Print area -->
+<div id="printRoot"><div id="printArea"></div></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+
+<div id="tbSticky" role="complementary" aria-label="Get the full version">
+  <div class="in">
+    <div class="tx">Rental Deal &amp; Cashflow Analyzer<b>$24 · one-time · instant download</b></div>
+    <a class="go" id="buyCta" href="https://buy.polar.sh/polar_cl_i8e091W2FBw06PSIvtKyEqpEypCy4w7lLo6MM1BfZm2" target="_blank" rel="noopener">Get full version →</a>
+    <button class="x" type="button" aria-label="Close">×</button>
+  </div>
+</div>
+<style>
+#tbSticky{position:fixed;left:0;right:0;bottom:0;z-index:9999;display:none;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid #d9e3ee;box-shadow:0 -6px 18px rgba(15,27,45,.12);text-align:left}
+#tbSticky.on{display:block}
+#tbSticky .in{max-width:1120px;margin:0 auto;display:flex;align-items:center;gap:8px}
+#tbSticky .tx{flex:1 1 auto;min-width:0;font-size:12px;line-height:1.35;color:#0f1b2d;font-weight:700;overflow:hidden;text-overflow:ellipsis}
+#tbSticky .tx b{display:block;font-size:13px;color:#1d4ed8}
+#tbSticky a.go{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:10px;background:#1d4ed8;color:#fff !important;font-size:13.5px;font-weight:900;text-decoration:none;white-space:nowrap}
+#tbSticky button.x{flex:0 0 auto;width:36px;height:44px;border:0;background:transparent;color:#64748b;font-size:18px;cursor:pointer}
+@media print{#tbSticky{display:none !important}}
+</style>
+<script>
+(function(){
+  try{
+    var bar=document.getElementById('tbSticky'); if(!bar) return;
+    var closed=false;
+    var xb=bar.querySelector('.x'); if(xb) xb.addEventListener('click',function(){closed=true;bar.classList.remove('on');});
+    function vis(el){ if(!el) return false; var r=el.getBoundingClientRect(); return r.top < window.innerHeight && r.bottom > 0; }
+    function upd(){
+      if(closed){return;}
+      var y=window.scrollY||document.documentElement.scrollTop||0;
+      var show=(y>420) && !vis(document.getElementById('tbFunnel')) && !vis(document.getElementById('notify'));
+      if(show) bar.classList.add('on'); else bar.classList.remove('on');
+    }
+    window.addEventListener('scroll',upd,{passive:true});
+    window.addEventListener('resize',upd);
+    upd();
+  }catch(e){}
+})();
+</script>
+<script>
+window['__RA_DEMO'+'_LIMITS__']={maxBoard:2,maxYears:5};
+window['__RA_DEMO'+'_MSG__']={
+  boardLimit:'The free trial saves up to 2 deals on the board. The full version ($24) unlocks unlimited deals.',
+  years:'The free trial shows years 1–5 and allows exit years up to 5. The full version ($24) unlocks the full 10-year projection and any exit year.',
+  csv:'CSV export is locked in the trial. Unlock it in the full version ($24).',
+  json:'JSON backup is locked in the trial. Unlock it in the full version ($24).',
+  restore:'JSON restore is locked in the trial. Unlock it in the full version ($24).',
+  extra:'Trial limit — the full version ($24) removes every limit.'
+};
+</script>
+
+
+<script>var DEMO_FLAG=true;</script>
+<script>window.__RA_SAMPLE__={
+  "deals": [
+    {
+      "name": "Duplex — Maple Grove (sample)",
+      "type": "Duplex–Fourplex",
+      "price": 280000,
+      "closingPct": 2,
+      "rehab": 12000,
+      "arv": 305000,
+      "rent": 3100,
+      "otherIncome": 150,
+      "vacancyPct": 5,
+      "tax": 3400,
+      "insurance": 1800,
+      "hoa": 0,
+      "mgmtPct": 8,
+      "maintPct": 5,
+      "capexPct": 5,
+      "utilities": 0,
+      "otherOpex": 300,
+      "downPct": 25,
+      "rate": 6.5,
+      "term": 30,
+      "pointsPct": 1,
+      "rentGrowth": 3,
+      "expGrowth": 2.5,
+      "apprPct": 3,
+      "taxBracket": 24,
+      "landPct": 20,
+      "saleCostPct": 6,
+      "saleYear": 5
+    },
+    {
+      "name": "Condo — Riverfront (sample)",
+      "type": "Condo",
+      "price": 245000,
+      "closingPct": 2.5,
+      "rehab": 5000,
+      "arv": 255000,
+      "rent": 2850,
+      "otherIncome": 0,
+      "vacancyPct": 5,
+      "tax": 2600,
+      "insurance": 900,
+      "hoa": 4200,
+      "mgmtPct": 8,
+      "maintPct": 5,
+      "capexPct": 5,
+      "utilities": 0,
+      "otherOpex": 250,
+      "downPct": 25,
+      "rate": 7.0,
+      "term": 30,
+      "pointsPct": 0,
+      "rentGrowth": 3,
+      "expGrowth": 3,
+      "apprPct": 2.5,
+      "taxBracket": 24,
+      "landPct": 15,
+      "saleCostPct": 6,
+      "saleYear": 5
+    },
+    {
+      "name": "6-Unit Apartment — Oak Street (sample)",
+      "type": "Apartment 5+ units",
+      "price": 780000,
+      "closingPct": 2,
+      "rehab": 30000,
+      "arv": 840000,
+      "rent": 7800,
+      "otherIncome": 600,
+      "vacancyPct": 7,
+      "tax": 9800,
+      "insurance": 4800,
+      "hoa": 0,
+      "mgmtPct": 8,
+      "maintPct": 6,
+      "capexPct": 6,
+      "utilities": 2400,
+      "otherOpex": 900,
+      "downPct": 30,
+      "rate": 7.25,
+      "term": 30,
+      "pointsPct": 1,
+      "rentGrowth": 3,
+      "expGrowth": 2.5,
+      "apprPct": 3,
+      "taxBracket": 24,
+      "landPct": 25,
+      "saleCostPct": 6,
+      "saleYear": 5
+    }
+  ]
+};</script>
+<script>(function(){'use strict';var DEMO=(typeof DEMO_FLAG!=='undefined')?!!DEMO_FLAG:false;var LS={state:'rentalanalyzer_v1_state',agreed:'rentalanalyzer_v1_agreed'};var DEMO_LIMITS=window['__RA_DEMO'+'_LIMITS__']||null;var DEMO_MSG=window['__RA_DEMO'+'_MSG__']||null;var DEAL_FIELDS=[['dealName','name','text'],['dealType','type','select'],['dPrice','price'],['dClosingPct','closingPct'],['dRehab','rehab'],['dArv','arv'],['dRent','rent'],['dOtherIncome','otherIncome'],['dVacancyPct','vacancyPct'],['dRentGrowth','rentGrowth'],['dTax','tax'],['dInsurance','insurance'],['dHoa','hoa'],['dUtilities','utilities'],['dOtherOpex','otherOpex'],['dMgmtPct','mgmtPct'],['dMaintPct','maintPct'],['dCapexPct','capexPct'],['dExpGrowth','expGrowth'],['dApprPct','apprPct'],['dDownPct','downPct'],['dRate','rate'],['dTerm','term'],['dPointsPct','pointsPct'],['dTaxBracket','taxBracket'],['dLandPct','landPct'],['dSaleCostPct','saleCostPct'],['dSaleYear','saleYear']];var TYPES=['Single-family','Duplex–Fourplex','Condo','Apartment 5+ units','Commercial','Short-term rental'];var DEFAULT_DEAL={name:'New deal',type:'Single-family',price:300000,closingPct:2,rehab:10000,arv:0,rent:2400,otherIncome:0,vacancyPct:5,tax:3600,insurance:1500,hoa:0,mgmtPct:8,maintPct:5,capexPct:5,utilities:0,otherOpex:300,downPct:25,rate:6.75,term:30,pointsPct:0,rentGrowth:3,expGrowth:2.5,apprPct:3,taxBracket:24,landPct:20,saleCostPct:6,saleYear:5};var LIMITS_NUM={closingPct:[0,15],vacancyPct:[0,50],mgmtPct:[0,30],maintPct:[0,30],capexPct:[0,30],downPct:[0,100],rate:[0,25],term:[1,40],pointsPct:[0,10],rentGrowth:[0,15],expGrowth:[0,15],apprPct:[0,15],taxBracket:[0,60],landPct:[0,90],saleCostPct:[0,15],saleYear:[1,10]};var state=null;var lastAnalysis=null;var sampleIdx=0;function el(id){return document.getElementById(id);}
+function val(id){var e=el(id);return e?String(e.value==null?'':e.value):'';}
+function num(v){var n=parseFloat(String(v==null?'':v).replace(/[$,\s%]/g,''));return isFinite(n)?n:0;}
+function round2(x){return Math.round((Number(x)+1e-9)*100)/100;}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
+function fmtMoney(n){n=Math.round((Number(n)||0)*100)/100;var neg=n<0;var total=Math.round(Math.abs(n)*100);var whole=Math.floor(total/100);var cents=total%100;var ws=String(whole).replace(/\B(?=(\d{3})+(?!\d))/g,',');var out='$'+ws;if(cents)out+='.'+(cents<10?'0':'')+cents;return(neg?'-':'')+out;}
+function fmtPct(n,d){return(Number(n)||0).toFixed(d==null?1:d)+'%';}
+function fmtX(n){return(Number(n)||0).toFixed(2)+'×';}
+function todayStr(){var d=new Date();var m=d.getMonth()+1,day=d.getDate();return d.getFullYear()+'-'+(m<10?'0':'')+m+'-'+(day<10?'0':'')+day;}
+function uid(prefix){return prefix+Date.now().toString(36)+Math.floor(Math.random()*46656).toString(36);}
+function toast(msg){var t=el('toast');if(!t)return;t.textContent=msg;t.classList.add('on');clearTimeout(toast._t);toast._t=setTimeout(function(){t.classList.remove('on');},2800);}
+function maxYears(){if(DEMO&&DEMO_LIMITS&&DEMO_LIMITS.maxYears)return DEMO_LIMITS.maxYears;return 10;}
+function maxBoard(){if(DEMO&&DEMO_LIMITS&&DEMO_LIMITS.maxBoard)return DEMO_LIMITS.maxBoard;return 100000;}
+function normalizeDeal(raw){var d=JSON.parse(JSON.stringify(DEFAULT_DEAL));if(!raw||typeof raw!=='object')return d;d.name=String(raw.name==null?d.name:raw.name).slice(0,80)||'Untitled deal';d.type=TYPES.indexOf(raw.type)>=0?raw.type:DEFAULT_DEAL.type;var k;for(k in DEFAULT_DEAL){if(k==='name'||k==='type')continue;var lim=LIMITS_NUM[k]||[0,1000000000];var hi=lim[1];if(k==='saleYear'&&DEMO)hi=Math.min(hi,maxYears());var v=raw[k]===undefined?DEFAULT_DEAL[k]:num(raw[k]);d[k]=Math.min(hi,Math.max(lim[0],v));}
+if(d.saleYear<1)d.saleYear=1;return d;}
+function freshState(){return{deal:normalizeDeal(DEFAULT_DEAL),board:[],boardSort:'coc',updatedAt:''};}
+function normalizeState(raw){var s=freshState();if(!raw||typeof raw!=='object')return s;if(raw.deal)s.deal=normalizeDeal(raw.deal);if(Array.isArray(raw.board)){s.board=raw.board.map(function(b){var dd=b&&b.deal?b.deal:b;return{id:String((b&&b.id)||uid('b')),savedAt:String((b&&b.savedAt)||''),deal:normalizeDeal(dd)};});if(DEMO&&DEMO_LIMITS&&s.board.length>DEMO_LIMITS.maxBoard)s.board=s.board.slice(0,DEMO_LIMITS.maxBoard);}
+if(typeof raw.boardSort==='string')s.boardSort=raw.boardSort;s.updatedAt=String(raw.updatedAt||'');return s;}
+function loadLS(){try{var raw=localStorage.getItem(LS.state);state=raw?normalizeState(JSON.parse(raw)):freshState();}catch(e){state=freshState();}
+if(el('boardSort'))el('boardSort').value=state.boardSort||'coc';}
+function saveState(){state.updatedAt=new Date().toISOString();try{var out=JSON.parse(JSON.stringify(state));if(DEMO&&DEMO_LIMITS)out.board=out.board.slice(0,DEMO_LIMITS.maxBoard);localStorage.setItem(LS.state,JSON.stringify(out));}catch(e){}
+var u=el('updatedAt');if(u)u.textContent='Saved '+state.updatedAt.slice(11,16)+' UTC';}
+function isAgreed(){try{return localStorage.getItem(LS.agreed)==='1';}catch(e){return false;}}
+function agree(){try{localStorage.setItem(LS.agreed,'1');}catch(e){}}
+function monthlyPayment(loan,ratePct,years){loan=Math.max(0,num(loan));var n=Math.round(Math.max(1,num(years))*12);var r=Math.max(0,num(ratePct))/1200;if(loan<=0)return 0;if(r<=0)return round2(loan/n);var f=Math.pow(1+r,n);return round2(loan*r*f/(f-1));}
+function amortSchedule(loan,ratePct,years,maxYears){var pmt=monthlyPayment(loan,ratePct,years);var r=Math.max(0,num(ratePct))/1200;var bal=Math.max(0,num(loan));var rows=[],y,m;for(y=1;y<=maxYears;y++){var interest=0,principal=0;for(m=0;m<12;m++){if(bal<=0.005)break;var iPart=bal*r;var pPart=pmt-iPart;if(pPart>bal)pPart=bal;interest+=iPart;principal+=pPart;bal=bal-pPart;}
+rows.push({year:y,interest:round2(interest),principal:round2(principal),balance:round2(Math.max(0,bal))});}
+return rows;}
+function irrOf(flows){function npv(rate,f){var s=0,i;for(i=0;i<f.length;i++)s+=f[i]/Math.pow(1+rate,i);return s;}
+var lo=-0.99,hi=5;var flo=npv(lo,flows),fhi=npv(hi,flows);if(!isFinite(flo)||!isFinite(fhi)||flo===0)return flo===0?lo*100:null;if(flo*fhi>0)return null;var i;for(i=0;i<240;i++){var mid=(lo+hi)/2;var fm=npv(mid,flows);if(Math.abs(fm)<1e-6)return mid*100;if(flo*fm<0){hi=mid;fhi=fm;}else{lo=mid;flo=fm;}}
+return(lo+hi)/2*100;}
+function analyzeDeal(raw){var d=normalizeDeal(raw);var price=d.price;var closing=round2(price*d.closingPct/100);var rehab=round2(d.rehab);var totalCost=round2(price+closing+rehab);var loan=round2(price*(1-d.downPct/100));var downPayment=round2(price-loan);var points=round2(loan*d.pointsPct/100);var cashIn=round2(downPayment+closing+rehab+points);var pmt=monthlyPayment(loan,d.rate,d.term);var annualDebt=round2(pmt*12);var grossRentAnnual=round2(d.rent*12);var otherAnnual=round2(d.otherIncome*12);var grossAnnual=round2(grossRentAnnual+otherAnnual);var vacancyLoss=round2(grossAnnual*d.vacancyPct/100);var eg=round2(grossAnnual-vacancyLoss);var mgmt=round2(eg*d.mgmtPct/100);var maint=round2(eg*d.maintPct/100);var capex=round2(eg*d.capexPct/100);var utilitiesAnnual=round2(d.utilities*12);var fixed=round2(d.tax+d.insurance+d.hoa+utilitiesAnnual+d.otherOpex);var opex=round2(fixed+mgmt+maint+capex);var noi=round2(eg-opex);var preTaxCF=round2(noi-annualDebt);var monthlyCF=round2(preTaxCF/12);var capRate=totalCost>0?(noi/totalCost*100):0;var capOnPrice=price>0?(noi/price*100):0;var coc=cashIn>0?(preTaxCF/cashIn*100):0;var dscr=annualDebt>0?(noi/annualDebt):(noi>0?99:0);var grm=grossAnnual>0?(price/grossAnnual):0;var onePct=price>0?(d.rent/price*100):0;var breakEven=grossAnnual>0?((opex+annualDebt)/grossAnnual*100):0;var oer=eg>0?(opex/eg*100):0;var isCommercial=(d.type==='Commercial'||d.type==='Apartment 5+ units');var life=isCommercial?39:27.5;var depBasis=round2(price*(1-d.landPct/100)+rehab);var depAnnual=round2(depBasis/life);var MAX=10;var am=amortSchedule(loan,d.rate,d.term,MAX);var rows=[],cumCF=0,y;for(y=1;y<=MAX;y++){var gR=Math.pow(1+d.rentGrowth/100,y-1);var gE=Math.pow(1+d.expGrowth/100,y-1);var egY=round2(grossAnnual*gR*(1-d.vacancyPct/100));var pctY=round2(egY*(d.mgmtPct+d.maintPct+d.capexPct)/100);var fixedY=round2(fixed*gE);var opexY=round2(pctY+fixedY);var noiY=round2(egY-opexY);var cfY=round2(noiY-annualDebt);var a=am[y-1];var taxableY=round2(noiY-a.interest-depAnnual);var taxY=round2(taxableY*d.taxBracket/100);var atcfY=round2(cfY-taxY);cumCF=round2(cumCF+atcfY);var valueY=round2(price*Math.pow(1+d.apprPct/100,y));rows.push({year:y,effectiveIncome:egY,opex:opexY,noi:noiY,debt:annualDebt,cf:cfY,interest:a.interest,principal:a.principal,balance:a.balance,dep:depAnnual,taxable:taxableY,tax:taxY,atcf:atcfY,value:valueY,equity:round2(valueY-a.balance),cumCF:cumCF});}
+var intro=amortSchedule(loan,d.rate,d.term,1)[0];var year1=rows[0];var sy=Math.min(MAX,Math.max(1,Math.round(d.saleYear)));var sr=rows[sy-1];var salePrice=sr.value;var saleCosts=round2(salePrice*d.saleCostPct/100);var accumDep=round2(depAnnual*sy);var adjBasis=Math.max(0,round2(totalCost-accumDep));var gain=round2(salePrice-saleCosts-adjBasis);var gainPos=Math.max(0,gain);var recapture=round2(Math.min(accumDep,gainPos));var capGain=round2(Math.max(0,gainPos-recapture));var recaptureTax=round2(recapture*0.25);var capGainTax=round2(capGain*0.15);var taxOnSale=round2(recaptureTax+capGainTax);var payoff=sr.balance;var netSale=round2(salePrice-saleCosts-payoff-taxOnSale);var totalReturnCash=round2(sr.cumCF+netSale);var totalProfit=round2(totalReturnCash-cashIn);var equityMultiple=cashIn>0?(totalReturnCash/cashIn):0;var flows=[-cashIn];for(y=1;y<=sy;y++)flows.push(round2(rows[y-1].atcf+(y===sy?netSale:0)));var irr=irrOf(flows);var checks=[{key:'cf',ok:preTaxCF>0,label:'Positive cash flow',detail:fmtMoney(monthlyCF)+'/mo'},{key:'coc',ok:coc>=8,label:'Cash-on-cash ≥ 8%',detail:fmtPct(coc,1)},{key:'dscr',ok:dscr>=1.25,label:'DSCR ≥ 1.25',detail:dscr.toFixed(2)},{key:'cap',ok:capRate>=5,label:'Cap rate ≥ 5%',detail:fmtPct(capRate,1)},{key:'be',ok:breakEven<=85,label:'Break-even occupancy ≤ 85%',detail:fmtPct(breakEven,0)}];var verdict='NO-GO';if(preTaxCF>0&&coc>=8&&dscr>=1.25&&capRate>=5)verdict='GO';else if(preTaxCF>0&&coc>=4&&dscr>=1.05)verdict='REVIEW';return{deal:d,price:price,closing:closing,rehab:rehab,totalCost:totalCost,loan:loan,downPayment:downPayment,points:points,cashIn:cashIn,monthlyPayment:pmt,annualDebt:annualDebt,grossRentAnnual:grossRentAnnual,otherAnnual:otherAnnual,grossAnnual:grossAnnual,vacancyLoss:vacancyLoss,effectiveGross:eg,mgmt:mgmt,maint:maint,capex:capex,utilitiesAnnual:utilitiesAnnual,fixed:fixed,opex:opex,noi:noi,preTaxCF:preTaxCF,monthlyCF:monthlyCF,capRate:capRate,capOnPrice:capOnPrice,coc:coc,dscr:dscr,grm:grm,onePct:onePct,breakEven:breakEven,oer:oer,life:life,depBasis:depBasis,depAnnual:depAnnual,interest1:intro.interest,rows:rows,saleYear:sy,salePrice:salePrice,saleCosts:saleCosts,accumDep:accumDep,adjBasis:adjBasis,gain:gain,recapture:recapture,capGain:capGain,recaptureTax:recaptureTax,capGainTax:capGainTax,taxOnSale:taxOnSale,payoff:payoff,netSale:netSale,totalReturnCash:totalReturnCash,totalProfit:totalProfit,equityMultiple:equityMultiple,irr:irr,year1AfterTax:year1.atcf,checks:checks,verdict:verdict};}
+function applyDealToUi(){var d=state.deal;if(el('dealName'))el('dealName').value=d.name;if(el('dealType'))el('dealType').value=d.type;var i;for(i=0;i<DEAL_FIELDS.length;i++){var id=DEAL_FIELDS[i][0],key=DEAL_FIELDS[i][1],kind=DEAL_FIELDS[i][2]||'num';if(kind==='num'){var e2=el(id);if(e2)e2.value=d[key];}}}
+function readDealFromUi(){var cur=state.deal;if(el('dealName'))cur.name=val('dealName').slice(0,80)||'Untitled deal';if(el('dealType'))cur.type=TYPES.indexOf(val('dealType'))>=0?val('dealType'):DEFAULT_DEAL.type;var i,raw={name:cur.name,type:cur.type};for(i=0;i<DEAL_FIELDS.length;i++){var id=DEAL_FIELDS[i][0],key=DEAL_FIELDS[i][1],kind=DEAL_FIELDS[i][2]||'num';if(kind==='num')raw[key]=num(val(id));}
+state.deal=normalizeDeal(raw);}
+function onDealInput(){readDealFromUi();if(el('dSaleYear')&&String(num(val('dSaleYear')))!==String(state.deal.saleYear))el('dSaleYear').value=state.deal.saleYear;saveState();renderAll();}
+function renderKPIs(a){if(el('dealChip'))el('dealChip').textContent=a.deal.name+' · '+a.deal.type;if(el('kpiNoi'))el('kpiNoi').textContent=fmtMoney(a.noi);if(el('kpiNoiSub'))el('kpiNoiSub').textContent=fmtMoney(a.effectiveGross)+' effective income − '+fmtMoney(a.opex)+' expenses';if(el('kpiCap'))el('kpiCap').textContent=fmtPct(a.capRate,2);if(el('kpiCapSub'))el('kpiCapSub').textContent='All-in cost '+fmtMoney(a.totalCost);if(el('kpiCoc'))el('kpiCoc').textContent=fmtPct(a.coc,2);if(el('kpiCocSub'))el('kpiCocSub').textContent=fmtMoney(a.preTaxCF)+' ÷ '+fmtMoney(a.cashIn);if(el('kpiDscr'))el('kpiDscr').textContent=a.dscr.toFixed(2);if(el('kpiDscrSub'))el('kpiDscrSub').textContent='NOI ÷ debt service '+fmtMoney(a.annualDebt);if(el('kpiCf'))el('kpiCf').textContent=fmtMoney(a.monthlyCF);if(el('kpiCfSub'))el('kpiCfSub').textContent='Pre-tax · '+fmtMoney(a.preTaxCF)+'/yr';if(el('kpiCashIn'))el('kpiCashIn').textContent=fmtMoney(a.cashIn);if(el('kpiCashInSub'))el('kpiCashInSub').textContent='Down '+fmtMoney(a.downPayment)+' + closing '+fmtMoney(a.closing)+' + rehab '+fmtMoney(a.rehab)+' + points '+fmtMoney(a.points);if(el('kpiAfterTax'))el('kpiAfterTax').textContent=fmtMoney(a.year1AfterTax);if(el('kpiAfterTaxSub'))el('kpiAfterTaxSub').textContent='Tax '+fmtMoney(a.rows[0].tax)+' on taxable '+fmtMoney(a.rows[0].taxable);if(el('kpiDebt'))el('kpiDebt').textContent=fmtMoney(a.annualDebt);if(el('kpiDebtSub'))el('kpiDebtSub').textContent='Monthly P&I '+fmtMoney(a.monthlyPayment)+' · loan '+fmtMoney(a.loan);if(el('tagGrm'))el('tagGrm').textContent='GRM '+a.grm.toFixed(2);if(el('tagOnePct'))el('tagOnePct').textContent='1% rule '+a.onePct.toFixed(2)+'%';if(el('tagBreakEven'))el('tagBreakEven').textContent='Break-even occupancy '+fmtPct(a.breakEven,1);if(el('tagOer'))el('tagOer').textContent='Operating expense ratio '+fmtPct(a.oer,1);if(el('tagPricePerSqft'))el('tagPricePerSqft').textContent='Cap rate on price '+fmtPct(a.capOnPrice,2);var cls=a.verdict==='GO'?'go':(a.verdict==='REVIEW'?'review':'no');if(el('verdictChip')){el('verdictChip').textContent=a.verdict;el('verdictChip').className='chip '+(a.verdict==='GO'?'':'warn');}
+var box=el('verdictBox');if(box)box.className='callout'+(a.verdict==='GO'?'':' warn');if(el('verdictBadge')){el('verdictBadge').innerHTML='<span class="tag '+cls+'" style="font-size:12.5px">'+esc(a.verdict)+'</span>';}
+if(el('verdictText')){el('verdictText').textContent=a.verdict==='GO'?'Positive cash flow, cash-on-cash ≥ 8%, DSCR ≥ 1.25 and cap rate ≥ 5% on the assumptions entered — keep verifying.':(a.verdict==='REVIEW'?'Positive cash flow with cash-on-cash ≥ 4% and DSCR ≥ 1.05 — thin margins; stress-test rent, vacancy and rate.':'Fails the basic cash-flow / return / DSCR screens on the assumptions entered. Change the terms or terms of the deal before proceeding.');}
+var host=el('verdictChecks');if(host){var h='',i;for(i=0;i<a.checks.length;i++){var ck=a.checks[i];h+='<li style="'+(ck.ok?'border-color:#86efac;background:#f0fdf4':'border-color:#fecaca;background:#fef2f2')+'">'+'<b>'+(ck.ok?'✓ ':'✗ ')+esc(ck.label)+'</b>'+esc(ck.detail)+'</li>';}
+host.innerHTML=h;}}
+function breakdownRow(label,monthly,annual,note,cls){return'<tr'+(cls?' class="'+cls+'"':'')+'><td>'+esc(label)+'</td><td class="num">'+esc(fmtMoney(monthly))+'</td><td class="num">'+esc(fmtMoney(annual))+'</td><td>'+esc(note||'')+'</td></tr>';}
+function renderBreakdown(a){var body=el('breakdownBody');if(!body)return;var d=a.deal;var m=function(ann){return round2(ann/12);};var y1=a.rows[0];var h='';h+=breakdownRow('Gross rent',d.rent,a.grossRentAnnual,d.rent?'Monthly rent you entered × 12':'No rent entered');h+=breakdownRow('Other income',d.otherIncome,a.otherAnnual,'Laundry, parking, fees');h+=breakdownRow('Vacancy & credit loss',-m(a.vacancyLoss),-a.vacancyLoss,d.vacancyPct+'% of gross income');h+=breakdownRow('Effective gross income',m(a.effectiveGross),a.effectiveGross,'Income actually collected','total');h+=breakdownRow('Property tax',-m(d.tax),-d.tax,'');h+=breakdownRow('Insurance',-m(d.insurance),-d.insurance,'');h+=breakdownRow('HOA / condo fees',-m(d.hoa),-d.hoa,'');h+=breakdownRow('Utilities (owner paid)',-m(a.utilitiesAnnual),-a.utilitiesAnnual,'');h+=breakdownRow('Property management',-m(a.mgmt),-a.mgmt,d.mgmtPct+'% of effective income');h+=breakdownRow('Maintenance & repairs',-m(a.maint),-a.maint,d.maintPct+'% of effective income');h+=breakdownRow('CapEx reserve',-m(a.capex),-a.capex,d.capexPct+'% of effective income');h+=breakdownRow('Other operating expenses',-m(d.otherOpex),-d.otherOpex,'');h+=breakdownRow('Total operating expenses',-m(a.opex),-a.opex,'Operating expense ratio '+fmtPct(a.oer,1),'total');h+=breakdownRow('Net operating income (NOI)',m(a.noi),a.noi,'Before debt service','total');h+=breakdownRow('Debt service (principal & interest)',-m(a.annualDebt),-a.annualDebt,'Loan '+fmtMoney(a.loan)+' at '+fmtPct(d.rate,2)+' · '+d.term+' yrs');h+=breakdownRow('Pre-tax cash flow',a.monthlyCF,a.preTaxCF,'Cash-on-cash '+fmtPct(a.coc,2),'total');h+=breakdownRow('Depreciation (non-cash)',0,-a.depAnnual,a.life+'-year · basis '+fmtMoney(a.depBasis));h+=breakdownRow('Mortgage interest (year 1)',-m(y1.interest),-y1.interest,'From the amortization schedule');h+=breakdownRow('Taxable income (year 1)',-m(y1.taxable),y1.taxable,'NOI − interest − depreciation');h+=breakdownRow('Income tax (benefit)',-m(y1.tax),-y1.tax,y1.tax<0?'Paper loss shelters other income at '+fmtPct(d.taxBracket,0):'At '+fmtPct(d.taxBracket,0)+' marginal bracket');h+=breakdownRow('After-tax cash flow (year 1)',m(a.year1AfterTax),a.year1AfterTax,'Pre-tax cash flow − income tax','total');body.innerHTML=h;}
+function renderProjection(a){var body=el('projBody');if(!body)return;var lim=Math.min(10,maxYears());var i;var h='';for(i=0;i<lim;i++){var r=a.rows[i];h+='<tr'+(r.year===a.saleYear?' class="total"':'')+'>'+'<td><b>Yr '+r.year+'</b>'+(r.year===a.saleYear?' <span class="tag go">exit</span>':'')+'</td>'+'<td class="num">'+esc(fmtMoney(r.effectiveIncome))+'</td>'+'<td class="num">'+esc(fmtMoney(r.opex))+'</td>'+'<td class="num">'+esc(fmtMoney(r.noi))+'</td>'+'<td class="num">'+esc(fmtMoney(r.debt))+'</td>'+'<td class="num">'+esc(fmtMoney(r.cf))+'</td>'+'<td class="num">'+esc(fmtMoney(r.principal))+'</td>'+'<td class="num">'+esc(fmtMoney(r.dep))+'</td>'+'<td class="num">'+esc(fmtMoney(r.taxable))+'</td>'+'<td class="num">'+esc(fmtMoney(r.tax))+'</td>'+'<td class="num"><b>'+esc(fmtMoney(r.atcf))+'</b></td>'+'<td class="num">'+esc(fmtMoney(r.value))+'</td>'+'<td class="num">'+esc(fmtMoney(r.balance))+'</td>'+'<td class="num">'+esc(fmtMoney(r.equity))+'</td>'+'</tr>';}
+body.innerHTML=h;if(el('projChip'))el('projChip').textContent='Years 1–'+lim+(DEMO&&lim<10?' (free preview)':'');if(el('projNote')){el('projNote').textContent='Rent grows '+fmtPct(a.deal.rentGrowth,1)+'/yr, fixed expenses grow '+fmtPct(a.deal.expGrowth,1)+'/yr, value grows '+fmtPct(a.deal.apprPct,1)+'/yr. Exit assumed at the end of year '+a.saleYear+'.';if(DEMO&&DEMO_LIMITS&&DEMO_LIMITS.maxYears<10){el('projNote').textContent+=' Free preview shows years 1–'+DEMO_LIMITS.maxYears+' and exit years up to '+DEMO_LIMITS.maxYears+' — the full version ($24) unlocks all 10 years and any exit year.';}}
+if(el('kSalePrice'))el('kSalePrice').textContent=fmtMoney(a.salePrice);if(el('kSalePriceSub'))el('kSalePriceSub').textContent='Year '+a.saleYear+' · '+fmtPct(a.deal.apprPct,1)+'/yr appreciation from '+fmtMoney(a.price);if(el('kSaleCosts'))el('kSaleCosts').textContent=fmtMoney(round2(a.saleCosts+a.payoff));if(el('kSaleCostsSub'))el('kSaleCostsSub').textContent='Selling '+fmtMoney(a.saleCosts)+' + loan payoff '+fmtMoney(a.payoff);if(el('kSaleTax'))el('kSaleTax').textContent=fmtMoney(a.taxOnSale);if(el('kSaleTaxSub'))el('kSaleTaxSub').textContent='Recapture '+fmtMoney(a.recaptureTax)+' (25%) + capital gain '+fmtMoney(a.capGainTax)+' (15%)';if(el('kSaleNet'))el('kSaleNet').textContent=fmtMoney(a.netSale);if(el('kTotalProfit'))el('kTotalProfit').textContent=fmtMoney(a.totalProfit);if(el('kEquityMultiple'))el('kEquityMultiple').textContent=fmtX(a.equityMultiple);if(el('kIrr'))el('kIrr').textContent=a.irr==null?'n/a':(a.irr.toFixed(1)+'%');if(el('kIrrNote'))el('kIrrNote').textContent=a.saleYear+'-yr hold · cash in '+fmtMoney(a.cashIn);}
+function verdictTag(v){var cls=v==='GO'?'go':(v==='REVIEW'?'review':'no');return'<span class="tag '+cls+'">'+esc(v)+'</span>';}
+function renderBoard(){var body=el('boardBody');var rows=state.board.map(function(b){var a=analyzeDeal(b.deal);return{id:b.id,savedAt:b.savedAt,a:a};});var sort=state.boardSort||'coc';rows.sort(function(x,y){if(sort==='cap')return y.a.capRate-x.a.capRate;if(sort==='dscr')return y.a.dscr-x.a.dscr;if(sort==='cf')return y.a.monthlyCF-x.a.monthlyCF;if(sort==='atcf')return y.a.year1AfterTax-x.a.year1AfterTax;if(sort==='price')return x.a.price-y.a.price;return y.a.coc-x.a.coc;});if(body){var h='',i;for(i=0;i<rows.length;i++){var r=rows[i],a=r.a;h+='<tr>'+'<td>'+(i+1)+'</td>'+'<td><b>'+esc(a.deal.name)+'</b><div class="small muted">'+esc(a.deal.type)+'</div></td>'+'<td class="num">'+esc(fmtMoney(a.price))+'</td>'+'<td class="num">'+esc(fmtMoney(a.cashIn))+'</td>'+'<td class="num">'+esc(fmtMoney(a.noi))+'</td>'+'<td class="num">'+esc(fmtPct(a.capRate,2))+'</td>'+'<td class="num"><b>'+esc(fmtPct(a.coc,2))+'</b></td>'+'<td class="num">'+a.dscr.toFixed(2)+'</td>'+'<td class="num">'+esc(fmtMoney(a.monthlyCF))+'</td>'+'<td class="num">'+esc(fmtMoney(a.year1AfterTax))+'</td>'+'<td>'+verdictTag(a.verdict)+'</td>'+'<td style="white-space:nowrap"><button type="button" class="del" data-load-board="'+esc(r.id)+'" style="border-color:#93c5fd;color:#1d4ed8;margin-right:4px">Load</button>'+'<button type="button" class="del" data-del-board="'+esc(r.id)+'">Delete</button></td>'+'</tr>';}
+body.innerHTML=h;if(el('boardEmpty'))el('boardEmpty').hidden=rows.length>0;if(el('boardCount'))el('boardCount').textContent=state.board.length+(state.board.length===1?' deal':' deals');if(DEMO&&DEMO_LIMITS&&el('boardCount'))el('boardCount').textContent+=' of '+DEMO_LIMITS.maxBoard+' (trial)';if(el('dataSummary'))el('dataSummary').textContent=state.board.length+' deal'+(state.board.length===1?'':'s')+' on board';var note=el('demoLimitNote');if(note){if(DEMO&&DEMO_LIMITS&&state.board.length>=DEMO_LIMITS.maxBoard){note.hidden=false;note.textContent='Trial: '+DEMO_LIMITS.maxBoard+' saved deals on the board and a '+DEMO_LIMITS.maxYears+'-year projection. '+(DEMO_MSG?DEMO_MSG.boardLimit:'');}else{note.hidden=true;note.textContent='';}}}}
+function renderAll(){var a=lastAnalysis=analyzeDeal(state.deal);renderKPIs(a);renderBreakdown(a);renderProjection(a);renderBoard();}
+function saveCurrentToBoard(){if(DEMO&&DEMO_LIMITS&&state.board.length>=DEMO_LIMITS.maxBoard){toast(DEMO_MSG?DEMO_MSG.boardLimit:'Board limit reached.');return;}
+readDealFromUi();var snap=JSON.parse(JSON.stringify(state.deal));var dup=-1,i;for(i=0;i<state.board.length;i++)if(state.board[i].deal.name===snap.name){dup=i;break;}
+if(dup>=0){state.board[dup]={id:state.board[dup].id,savedAt:new Date().toISOString(),deal:snap};toast('Updated "'+snap.name+'" on the board.');}else{state.board.push({id:uid('b'),savedAt:new Date().toISOString(),deal:snap});toast('Saved "'+snap.name+'" to the board.');}
+saveState();renderAll();}
+function loadBoardDeal(id){var found=null,i;for(i=0;i<state.board.length;i++)if(state.board[i].id===id)found=state.board[i];if(!found)return;state.deal=normalizeDeal(found.deal);saveState();applyDealToUi();renderAll();toast('Loaded "'+state.deal.name+'" into the analyzer.');}
+function deleteBoardDeal(id){state.board=state.board.filter(function(b){return b.id!==id;});saveState();renderAll();toast('Removed from the board.');}
+function loadSample(idx){var s=window.__RA_SAMPLE__;if(!s||!s.deals||!s.deals.length){toast('Sample data not available.');return;}
+if(idx==null){idx=sampleIdx;sampleIdx=(sampleIdx+1)%s.deals.length;}
+state.deal=normalizeDeal(JSON.parse(JSON.stringify(s.deals[idx%s.deals.length])));saveState();applyDealToUi();renderAll();toast('Sample deal '+((idx%s.deals.length)+1)+' of '+s.deals.length+' loaded: '+state.deal.name);}
+function clearDeal(){state.deal=normalizeDeal(DEFAULT_DEAL);saveState();applyDealToUi();renderAll();toast('Deal cleared to defaults.');}
+function resetAllData(){state=freshState();saveState();if(el('boardSort'))el('boardSort').value='coc';applyDealToUi();renderAll();toast('Everything cleared.');}
+function csvSafe(v){var s=String(v==null?'':v);if(/^[=+\-@\t\r]/.test(s))s="'"+s;if(/[",\r\n]/.test(s))s='"'+s.replace(/"/g,'""')+'"';return s;}
+function buildProjectionCsvText(){var a=lastAnalysis=analyzeDeal(state.deal);var lines=['Year,EffectiveIncome,OperatingExpenses,NOI,DebtService,PreTaxCashFlow,MortgageInterest,Principal,LoanBalance,Depreciation,TaxableIncome,Tax,AfterTaxCashFlow,PropertyValue,Equity'];var i;for(i=0;i<a.rows.length;i++){var r=a.rows[i];lines.push([r.year,r.effectiveIncome.toFixed(2),r.opex.toFixed(2),r.noi.toFixed(2),r.debt.toFixed(2),r.cf.toFixed(2),r.interest.toFixed(2),r.principal.toFixed(2),r.balance.toFixed(2),r.dep.toFixed(2),r.taxable.toFixed(2),r.tax.toFixed(2),r.atcf.toFixed(2),r.value.toFixed(2),r.equity.toFixed(2)].join(','));}
+lines.push('');lines.push('Assumptions');lines.push('DealName,'+csvSafe(a.deal.name));lines.push('PurchasePrice,'+a.price.toFixed(2));lines.push('TotalCost,'+a.totalCost.toFixed(2));lines.push('CashInvested,'+a.cashIn.toFixed(2));lines.push('NOI,'+a.noi.toFixed(2));lines.push('CapRatePct,'+a.capRate.toFixed(2));lines.push('CashOnCashPct,'+a.coc.toFixed(2));lines.push('DSCR,'+a.dscr.toFixed(2));lines.push('GRM,'+a.grm.toFixed(2));lines.push('BreakEvenOccupancyPct,'+a.breakEven.toFixed(2));lines.push('ExitYear,'+a.saleYear);lines.push('SalePrice,'+a.salePrice.toFixed(2));lines.push('NetSaleProceeds,'+a.netSale.toFixed(2));lines.push('TotalAfterTaxProfit,'+a.totalProfit.toFixed(2));lines.push('EquityMultiple,'+a.equityMultiple.toFixed(3));lines.push('IRR_Pct,'+(a.irr==null?'':a.irr.toFixed(2)));lines.push('Verdict,'+a.verdict);return'\ufeff'+lines.join('\r\n')+'\r\n';}
+function buildBoardCsvText(){var lines=['Rank,Deal,Type,Price,CashIn,NOI,CapRatePct,CashOnCashPct,DSCR,MonthlyCashFlow,AfterTaxCashFlowY1,TotalProfit,EquityMultiple,IRR_Pct,ExitYear,Verdict'];var rows=state.board.map(function(b){return analyzeDeal(b.deal);});var sort=state.boardSort||'coc';rows.sort(function(x,y){if(sort==='cap')return y.capRate-x.capRate;if(sort==='dscr')return y.dscr-x.dscr;if(sort==='cf')return y.monthlyCF-x.monthlyCF;if(sort==='atcf')return y.year1AfterTax-x.year1AfterTax;if(sort==='price')return x.price-y.price;return y.coc-x.coc;});var i;for(i=0;i<rows.length;i++){var a=rows[i];lines.push([i+1,csvSafe(a.deal.name),csvSafe(a.deal.type),a.price.toFixed(2),a.cashIn.toFixed(2),a.noi.toFixed(2),a.capRate.toFixed(2),a.coc.toFixed(2),a.dscr.toFixed(2),a.monthlyCF.toFixed(2),a.year1AfterTax.toFixed(2),a.totalProfit.toFixed(2),a.equityMultiple.toFixed(3),(a.irr==null?'':a.irr.toFixed(2)),a.saleYear,a.verdict].join(','));}
+return'\ufeff'+lines.join('\r\n')+'\r\n';}
+function exportJsonText(){return JSON.stringify({app:'rentalanalyzer',version:'1.0',exportedAt:new Date().toISOString(),deal:state.deal,board:state.board,boardSort:state.boardSort},null,1);}
+function importJsonText(text){var raw=JSON.parse(text);var src=raw&&(raw.deal||raw.board)?raw:(raw&&raw.state?raw.state:null);if(!src||typeof src!=='object'||!src.deal)throw new Error('Not a Rental Deal Analyzer backup file.');state=normalizeState(src);saveState();applyDealToUi();if(el('boardSort'))el('boardSort').value=state.boardSort||'coc';renderAll();}
+function download(filename,text,mime){try{var blob=new Blob([text],{type:mime||'text/plain;charset=utf-8'});var url=URL.createObjectURL(blob);var a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();setTimeout(function(){document.body.removeChild(a);URL.revokeObjectURL(url);},400);}catch(e){toast('Download is not available in this browser.');}}
+function printWatermarkHtml(){return'<div class="pr-wm pr-wm-trial"><span>TRIAL VERSION — not for commercial use</span></div>';}
+function buildReportHTML(){var a=lastAnalysis=analyzeDeal(state.deal);var d=a.deal;var h=printWatermarkHtml();h+='<div class="pr-head"><div><h1>Rental Deal Underwriting Report</h1><div class="meta">'+esc(d.name)+' · '+esc(d.type)+' · Year-1 estimate · not an appraisal or investment advice</div></div>'+'<div class="meta">Generated '+esc(todayStr())+'<br>LTRIP CO., LTD. · Rental Deal &amp; Cashflow Analyzer v1.0</div></div>';h+='<div class="pr-sec"><h2>Verdict &amp; return metrics</h2><div class="pr-kpis">'+'<div class="pr-kpi"><div class="k">Verdict (rule of thumb)</div><div class="v">'+esc(a.verdict)+'</div></div>'+'<div class="pr-kpi"><div class="k">NOI (year 1)</div><div class="v">'+esc(fmtMoney(a.noi))+'</div></div>'+'<div class="pr-kpi"><div class="k">Cap rate (total cost)</div><div class="v">'+esc(fmtPct(a.capRate,2))+'</div></div>'+'<div class="pr-kpi"><div class="k">Cash-on-cash</div><div class="v">'+esc(fmtPct(a.coc,2))+'</div></div>'+'<div class="pr-kpi"><div class="k">DSCR</div><div class="v">'+a.dscr.toFixed(2)+'</div></div>'+'<div class="pr-kpi"><div class="k">Monthly cash flow</div><div class="v">'+esc(fmtMoney(a.monthlyCF))+'</div></div>'+'<div class="pr-kpi"><div class="k">Cash invested</div><div class="v">'+esc(fmtMoney(a.cashIn))+'</div></div>'+'<div class="pr-kpi"><div class="k">After-tax CF (yr 1)</div><div class="v">'+esc(fmtMoney(a.year1AfterTax))+'</div></div>'+'</div></div>';h+='<div class="pr-sec"><h2>Year-1 income statement</h2><table class="pr"><thead><tr><th>Line item</th><th class="num">Monthly</th><th class="num">Annual</th></tr></thead><tbody>';var items=[['Gross rent',d.rent,a.grossRentAnnual],['Other income',d.otherIncome,a.otherAnnual],['Vacancy & credit loss',-round2(a.vacancyLoss/12),-a.vacancyLoss],['Effective gross income',round2(a.effectiveGross/12),a.effectiveGross],['Property tax',-round2(d.tax/12),-d.tax],['Insurance',-round2(d.insurance/12),-d.insurance],['HOA / condo fees',-round2(d.hoa/12),-d.hoa],['Utilities (owner)',-round2(a.utilitiesAnnual/12),-a.utilitiesAnnual],['Property management',-round2(a.mgmt/12),-a.mgmt],['Maintenance & repairs',-round2(a.maint/12),-a.maint],['CapEx reserve',-round2(a.capex/12),-a.capex],['Other operating',-round2(d.otherOpex/12),-d.otherOpex],['Total operating expenses',-round2(a.opex/12),-a.opex],['Net operating income (NOI)',round2(a.noi/12),a.noi],['Debt service (P&I)',-round2(a.annualDebt/12),-a.annualDebt],['Pre-tax cash flow',a.monthlyCF,a.preTaxCF],['Depreciation (non-cash)',0,-a.depAnnual],['Mortgage interest (yr 1)',-round2(a.interest1/12),-a.interest1],['Taxable income (yr 1)',-round2(a.rows[0].taxable/12),a.rows[0].taxable],['Income tax (benefit)',-round2(a.rows[0].tax/12),-a.rows[0].tax],['After-tax cash flow (yr 1)',round2(a.year1AfterTax/12),a.year1AfterTax]];for(var i=0;i<items.length;i++){h+='<tr><td>'+esc(items[i][0])+'</td><td class="num">'+esc(fmtMoney(items[i][1]))+'</td><td class="num">'+esc(fmtMoney(items[i][2]))+'</td></tr>';}
+h+='</tbody></table></div>';h+='<div class="pr-sec"><h2>Assumptions</h2><table class="pr"><tbody>'+'<tr><th>Purchase price</th><td class="num">'+esc(fmtMoney(d.price))+'</td><th>Closing costs / rehab</th><td class="num">'+esc(fmtMoney(a.closing)+' / '+fmtMoney(a.rehab))+'</td></tr>'+'<tr><th>Loan / rate / term</th><td class="num">'+esc(fmtMoney(a.loan)+' · '+fmtPct(d.rate,2)+' · '+d.term+' yrs')+'</td><th>Down payment / points</th><td class="num">'+esc(fmtPct(d.downPct,1)+' / '+fmtPct(d.pointsPct,2))+'</td></tr>'+'<tr><th>Vacancy / growth</th><td class="num">'+esc(fmtPct(d.vacancyPct,1)+' · rent '+fmtPct(d.rentGrowth,1)+' · exp '+fmtPct(d.expGrowth,1))+'</td><th>Appreciation / tax bracket</th><td class="num">'+esc(fmtPct(d.apprPct,1)+' / '+fmtPct(d.taxBracket,0))+'</td></tr>'+'<tr><th>GRM / 1% rule</th><td class="num">'+a.grm.toFixed(2)+' · '+a.onePct.toFixed(2)+'%</td><th>Break-even / OER</th><td class="num">'+esc(fmtPct(a.breakEven,1)+' / '+fmtPct(a.oer,1))+'</td></tr>'+'</tbody></table></div>';h+='<div class="pr-sec"><h2>10-year projection</h2><table class="pr"><thead><tr><th>Yr</th><th class="num">Effective inc.</th><th class="num">OpEx</th><th class="num">NOI</th><th class="num">Debt svc</th><th class="num">Pre-tax CF</th><th class="num">Principal</th><th class="num">Tax</th><th class="num">After-tax CF</th><th class="num">Value</th><th class="num">Equity</th></tr></thead><tbody>';for(i=0;i<10;i++){var r=a.rows[i];h+='<tr'+(r.year===a.saleYear?' style="background:#eff6ff;font-weight:700"':'')+'><td>'+r.year+'</td><td class="num">'+esc(fmtMoney(r.effectiveIncome))+'</td><td class="num">'+esc(fmtMoney(r.opex))+'</td><td class="num">'+esc(fmtMoney(r.noi))+'</td><td class="num">'+esc(fmtMoney(r.debt))+'</td><td class="num">'+esc(fmtMoney(r.cf))+'</td><td class="num">'+esc(fmtMoney(r.principal))+'</td><td class="num">'+esc(fmtMoney(r.tax))+'</td><td class="num">'+esc(fmtMoney(r.atcf))+'</td><td class="num">'+esc(fmtMoney(r.value))+'</td><td class="num">'+esc(fmtMoney(r.equity))+'</td></tr>';}
+h+='</tbody></table></div>';h+='<div class="pr-sec"><h2>Exit at year '+a.saleYear+'</h2><table class="pr"><tbody>'+'<tr><th>Sale price</th><td class="num">'+esc(fmtMoney(a.salePrice))+'</td><th>Selling costs</th><td class="num">'+esc(fmtMoney(a.saleCosts))+'</td></tr>'+'<tr><th>Loan payoff</th><td class="num">'+esc(fmtMoney(a.payoff))+'</td><th>Adjusted basis</th><td class="num">'+esc(fmtMoney(a.adjBasis))+'</td></tr>'+'<tr><th>Depreciation recapture (25%)</th><td class="num">'+esc(fmtMoney(a.recaptureTax))+'</td><th>Capital gains (15%)</th><td class="num">'+esc(fmtMoney(a.capGainTax))+'</td></tr>'+'<tr><th>Tax on sale</th><td class="num">'+esc(fmtMoney(a.taxOnSale))+'</td><th>Net sale proceeds</th><td class="num">'+esc(fmtMoney(a.netSale))+'</td></tr>'+'<tr><th>Total after-tax profit</th><td class="num">'+esc(fmtMoney(a.totalProfit))+'</td><th>Equity multiple / IRR</th><td class="num">'+esc(fmtX(a.equityMultiple)+' / '+(a.irr==null?'n/a':a.irr.toFixed(1)+'%'))+'</td></tr>'+'</tbody></table></div>';h+='<p class="pr-note">Estimate only — not brokerage, appraisal, investment, legal or tax advice. All rents, expenses, rates, growth and tax figures are assumptions entered by the user; verify with leases, county records, insurance quotes, a lender Loan Estimate, an inspection and a tax professional. Sale taxes simplify depreciation recapture (25%) and long-term capital gains (15%); no 1031 exchange, state tax or NIIT. LTRIP CO., LTD. is not liable for any loss or decision made in reliance on this tool.</p>';return h;}
+function printNow(){var area=el('printArea');if(area)area.innerHTML=buildReportHTML();try{window.print();}catch(e){}}
+function bindEvents(){var chk=el('agreeChk'),btn=el('agreeBtn');if(chk&&btn){chk.addEventListener('change',function(){btn.disabled=!chk.checked;});btn.addEventListener('click',function(){if(!chk.checked)return;agree();var cg=el('consentGate');if(cg)cg.hidden=true;toast('Disclaimer accepted. Everything runs in this browser only.');});}
+var i;for(i=0;i<DEAL_FIELDS.length;i++){var e2=el(DEAL_FIELDS[i][0]);if(!e2)continue;var ev=(e2.tagName==='SELECT')?'change':'input';e2.addEventListener(ev,onDealInput);if(ev==='input'&&DEAL_FIELDS[i][2]!=='text'&&DEAL_FIELDS[i][2]!=='select')e2.addEventListener('change',onDealInput);}
+if(el('dealName'))el('dealName').addEventListener('input',function(){readDealFromUi();saveState();if(el('dealChip'))el('dealChip').textContent=state.deal.name+' · '+state.deal.type;});if(el('dealType'))el('dealType').addEventListener('change',onDealInput);if(el('sampleBtn'))el('sampleBtn').addEventListener('click',function(){loadSample();});if(el('heroSampleBtn'))el('heroSampleBtn').addEventListener('click',function(){loadSample();});if(el('clearDealBtn'))el('clearDealBtn').addEventListener('click',clearDeal);if(el('saveDealBtn'))el('saveDealBtn').addEventListener('click',saveCurrentToBoard);if(el('saveDealBtn2'))el('saveDealBtn2').addEventListener('click',saveCurrentToBoard);if(el('boardSort'))el('boardSort').addEventListener('change',function(){state.boardSort=val('boardSort');saveState();renderBoard();});if(el('boardBody'))el('boardBody').addEventListener('click',function(ev){var t=ev.target;if(!t||!t.getAttribute)return;var lid=t.getAttribute('data-load-board'),did=t.getAttribute('data-del-board');if(lid)loadBoardDeal(lid);else if(did)deleteBoardDeal(did);});if(el('printReportBtn'))el('printReportBtn').addEventListener('click',printNow);if(el('csvProjBtn'))el('csvProjBtn').addEventListener('click',function(){if(DEMO){toast(DEMO_MSG?DEMO_MSG.csv:'Locked.');return;}
+download('rental_projection_'+todayStr()+'.csv',buildProjectionCsvText(),'text/csv;charset=utf-8');});if(el('csvBoardBtn'))el('csvBoardBtn').addEventListener('click',function(){if(DEMO){toast(DEMO_MSG?DEMO_MSG.csv:'Locked.');return;}
+download('rental_board_'+todayStr()+'.csv',buildBoardCsvText(),'text/csv;charset=utf-8');});if(el('jsonBackupBtn'))el('jsonBackupBtn').addEventListener('click',function(){if(DEMO){toast(DEMO_MSG?DEMO_MSG.json:'Locked.');return;}
+download('rental_backup_'+todayStr()+'.json',exportJsonText(),'application/json;charset=utf-8');});if(el('restoreBtn'))el('restoreBtn').addEventListener('click',function(){if(DEMO){toast(DEMO_MSG?DEMO_MSG.restore:'Locked.');return;}
+if(el('restoreInput'))el('restoreInput').click();});if(el('restoreInput'))el('restoreInput').addEventListener('change',function(){var f=el('restoreInput').files&&el('restoreInput').files[0];if(!f)return;var rd=new FileReader();rd.onload=function(){try{importJsonText(String(rd.result||''));toast('Backup restored.');}
+catch(e){toast('Could not read that file: '+(e&&e.message?e.message:'invalid JSON'));}
+try{el('restoreInput').value='';}catch(e2){}};rd.readAsText(f);});if(el('resetAllBtn'))el('resetAllBtn').addEventListener('click',function(){if(el('resetConfirm'))el('resetConfirm').hidden=false;});if(el('resetNo'))el('resetNo').addEventListener('click',function(){if(el('resetConfirm'))el('resetConfirm').hidden=true;});if(el('resetYes'))el('resetYes').addEventListener('click',function(){if(el('resetConfirm'))el('resetConfirm').hidden=true;resetAllData();});if(el('yearNow'))el('yearNow').textContent=String(new Date().getFullYear());var dls=document.querySelectorAll('[data-lock]');for(i=0;i<dls.length;i++){dls[i].addEventListener('click',function(ev){if(!DEMO)return;ev.preventDefault();ev.stopImmediatePropagation();var kind=this.getAttribute('data-lock');toast(kind==='json'?(DEMO_MSG?DEMO_MSG.json:'Locked.'):kind==='import'?(DEMO_MSG?DEMO_MSG.restore:'Locked.'):(DEMO_MSG?DEMO_MSG.csv:'Locked.'));},true);}}
+function startApp(){var cg=el('consentGate');if(cg){if(isAgreed())cg.hidden=true;else{cg.hidden=false;if(el('agreeBtn'))el('agreeBtn').disabled=!(el('agreeChk')&&el('agreeChk').checked);}}
+applyDealToUi();renderAll();}
+var RA=window.RA={version:'1.0',isDemo:function(){return DEMO;},getState:function(){return state;},getDeal:function(){return state.deal;},normalizeDeal:normalizeDeal,analyzeDeal:analyzeDeal,analyzeCurrent:function(){return analyzeDeal(state.deal);},monthlyPayment:monthlyPayment,amortSchedule:amortSchedule,irrOf:irrOf,loadSample:loadSample,clearDeal:clearDeal,saveCurrentToBoard:saveCurrentToBoard,loadBoardDeal:loadBoardDeal,deleteBoardDeal:deleteBoardDeal,buildProjectionCsvText:buildProjectionCsvText,buildBoardCsvText:buildBoardCsvText,exportJsonText:exportJsonText,importJsonText:importJsonText,buildReportHTML:buildReportHTML,printNow:printNow,fmtMoney:fmtMoney,fmtPct:fmtPct,csvSafe:csvSafe,saveState:saveState};loadLS();bindEvents();startApp();})();</script>
+<!--TB-SIBLINGS-->
+<section class="tbsib" id="siblings" aria-label="More free tools">
+  <style>*{box-sizing:border-box}
+.tbsib{max-width:1180px;margin:22px auto 0;padding:0 12px 40px;color:#10202f;font-family:inherit}
+.tbsib h2{font-size:15px;margin:0 0 6px}
+.tbsib .tbsib-lead{font-size:12.5px;color:#66788b;line-height:1.6;margin:0 0 10px}
+.tbsib .tbsib-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tbsib a.tbsib-item{display:block;min-width:0;border:1px solid #dbe4ec;border-radius:12px;background:#fff;padding:11px 13px;text-decoration:none;color:inherit}
+.tbsib a.tbsib-item:hover{border-color:#0e9f6e}
+.tbsib a.tbsib-item b{display:block;font-size:13px;line-height:1.35;color:#10202f}
+.tbsib a.tbsib-item span{display:block;font-size:12px;line-height:1.55;color:#66788b;margin-top:2px}
+@media(max-width:620px){.tbsib .tbsib-grid{grid-template-columns:1fr}}
+@media print{.tbsib{display:none !important}}
+</style>
+  <h2>More free tools</h2>
+  <p class="tbsib-lead">Tools that go well together. All run in your browser with no install or account, and nothing you type is sent to a server.</p>
+  <div class="tbsib-grid">
+    <a class="tbsib-item" href="https://ellootools.com/propadmin/" target="_blank" rel="noopener"><b>PropAdmin Pro (EN)</b><span>Landlord & rental property manager: rent ledger, Schedule E, PDF statements</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/solobizos/" target="_blank" rel="noopener"><b>SoloBiz OS (EN)</b><span>Freelancer CRM, projects, invoices & estimated tax in one file</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/freelancepm/" target="_blank" rel="noopener"><b>FreelancePM Pro (EN)</b><span>Client, project, time & invoice OS for freelancers in one HTML file</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/moneyflowone/" target="_blank" rel="noopener"><b>MoneyFlow One (EN)</b><span>Multi-currency budget, subscription & net worth tracker</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/creatorprofit/" target="_blank" rel="noopener"><b>CreatorProfit OS (EN)</b><span>Multi-channel creator income, brand deals, content ROI & tax reserve</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/sellerprofit/" target="_blank" rel="noopener"><b>SellerProfit Pro (EN)</b><span>Amazon, Shopify, Etsy & eBay fees, margins and break-even price</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/receipt2csv/" target="_blank" rel="noopener"><b>Receipt2CSV (EN)</b><span>Paste receipts, get a clean expense CSV for QuickBooks & Xero</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/craftcost/" target="_blank" rel="noopener"><b>CraftCost Studio (EN)</b><span>Material, BOM, margin & order OS for Etsy and handmade makers</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/debtzero/" target="_blank" rel="noopener"><b>DebtZero Planner (EN)</b><span>Debt payoff simulator: Snowball vs Avalanche, extra payments & debt-free date</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/focusblock/" target="_blank" rel="noopener"><b>FocusBlock ADHD OS (EN)</b><span>Brain dump, Pick ONE next step, visual timer & micro-steps</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/localpdf/" target="_blank" rel="noopener"><b>LocalPDF Studio (EN)</b><span>Merge, split, rotate, watermark & sanitize PDFs in your browser</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/biztemplates-en/" target="_blank" rel="noopener"><b>Business Templates OS (EN)</b><span>12 practical business templates in one offline HTML file</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/aiplaybook-en/" target="_blank" rel="noopener"><b>AI Work Playbook (EN)</b><span>63 practical AI prompts for 7 roles — auto-fill variables, one-click copy</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/freelancetax/" target="_blank" rel="noopener"><b>Freelance Tax Kit (EN)</b><span>1099 and self-employment tax, quarterly estimates & reserve tracker</span></a>
+  </div>
+</section>
+<!--/TB-SIBLINGS-->
+
+
+<!--ELLOO-BRAND-FOOTER-->
+<style>@media print{#ellooBrandFooter{display:none!important}}</style>
+<div id="ellooBrandFooter" style="max-width:1120px;margin:18px auto 0;padding:14px 14px 20px;border-top:1px solid #e2e8f0;color:#64748b;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;font-size:12.5px;line-height:1.7;text-align:center">
+  <b style="color:#0f172a">Elloo Tools</b> · Official site <a href="https://ellootools.com/en/" style="color:#0e5b48;font-weight:700;text-decoration:underline">ellootools.com/en</a> · Contact <a href="mailto:ellootools@gmail.com" style="color:#0e5b48;text-decoration:underline">ellootools@gmail.com</a>
+</div>
+<!--/ELLOO-BRAND-FOOTER-->
+</body>
+</html>

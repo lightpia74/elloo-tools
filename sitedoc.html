@@ -1,0 +1,2176 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>현장공무킷 — 작업일보·일용직 노무비(15만 원 공제)·자재 반입검수·A4 사진대지 (SiteDocKit)</title>
+<meta name="description" content="소규모 건설·전기·조명·설비·인테리어 현장 소장·공무 담당자용 현장 기록 웹앱. 일일 작업일보, 일용직 노무비 대장(일 150,000원 근로소득공제·소득세 2.7%·소액부징수·고용보험 0.9%·실지급액), 자재 반입·발주 검수표, 시공 전·중·후 캡션 A4 사진대지(2/4/6분할) PDF 인쇄까지 브라우저에서만 처리하고 서버로 전송하지 않습니다.">
+<style>
+  :root{--ink:#0f1b2d;--ink2:#3a4b61;--muted:#66788c;--line:#dbe2ec;--line2:#c3cedd;--bg:#f1f4f9;--card:#fff;--accent:#1d4f91;--accent2:#173e73;--ok:#0f7b4f;--okbg:#e6f6ee;--warn:#9a5405;--warnbg:#fdf1e1;--bad:#b42318;--badbg:#fdecea;--info:#0b5cad;--infobg:#e8f1fb;--shadow:0 1px 2px rgba(16,32,46,.05),0 10px 26px rgba(16,32,46,.06)}
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-text-size-adjust:100%;overflow-wrap:anywhere}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 12px 90px}
+  header.top{background:linear-gradient(135deg,#0d1a33 0%,#1b3765 56%,#1d4f91 100%);color:#fff;padding:16px 12px}
+  header.top .wrap{padding:0;max-width:1116px}
+  .brandline{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .brand{display:inline-block;font-size:12.5px;font-weight:900;color:#12305c;background:#fff;border-radius:7px;padding:3px 9px;letter-spacing:.02em}
+  .branden{font-size:11.5px;font-weight:800;color:#bcd3f3;letter-spacing:.05em}
+  .ver{font-size:10.5px;font-weight:800;color:#dbe8fb;background:rgba(255,255,255,.14);border-radius:999px;padding:2px 8px}
+  header.top h1{font-size:21px;margin:8px 0 5px;letter-spacing:-.02em;line-height:1.3}
+  .lead{font-size:13px;color:#d2e0f3;margin:0;line-height:1.68;max-width:940px}
+  .lead b{color:#fff}
+  .toprow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:11px}
+  header.top button.primary{background:#fff;border-color:#fff;color:#12305c}
+  header.top button.primary:hover{background:#eef4fc}
+  .privacy{display:inline-block;font-size:12px;font-weight:800;color:#c5f3dd;background:rgba(255,255,255,.12);border-radius:999px;padding:4px 10px}
+  .quickstart{margin-top:10px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#e2ebf5;border-radius:10px;padding:8px 12px;font-size:12.5px;line-height:1.65}
+  .quickstart b{color:#fff;margin-right:6px}
+  .why{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+  .why div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:8px 10px;min-width:0}
+  .why b{display:block;font-size:12.5px;color:#fff;font-weight:900}
+  .why span{display:block;font-size:11px;color:#cfe0f3;line-height:1.5;margin-top:2px}
+  .disc{font-size:11.5px;color:#7a5a12;background:#fff8e6;border:1px solid #efd48a;border-radius:8px;padding:7px 10px;line-height:1.6;margin:10px 0 0}
+  header.top .disc{color:#ffe9b8;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18)}
+  .card{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0;box-shadow:var(--shadow)}
+  h2{font-size:15px;margin:0 0 8px;letter-spacing:-.01em}
+  h3{font-size:13px;margin:12px 0 6px}
+  .sub{font-size:12px;color:var(--muted);line-height:1.6;margin:0 0 8px}
+  .sub b{color:var(--ink2)}
+  .layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 14px;align-items:start}
+  .col-l,.col-r{min-width:0}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}
+  label{display:block;font-size:12px;font-weight:700;color:var(--ink2);margin-bottom:4px}
+  .field{flex:1 1 140px;min-width:0}
+  .field.wide{flex:2 1 220px}
+  input[type=text],input[type=email],input[type=number],input[type=month],input[type=date],select,textarea{width:100%;font:inherit;font-size:14px;padding:9px 10px;border:1px solid var(--line2);border-radius:9px;background:#fff;color:var(--ink);min-width:0}
+  textarea{min-height:74px;resize:vertical;line-height:1.55}
+  input:focus-visible,button:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  button{font:inherit;font-weight:800;border-radius:10px;border:1px solid var(--line2);background:#fff;color:var(--ink);padding:9px 13px;cursor:pointer;min-height:42px}
+  button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  button.primary:hover{background:var(--accent2)}
+  button.ghost{background:#fff}
+  button.sm{min-height:32px;padding:4px 9px;font-size:12px;font-weight:800;border-radius:8px}
+  button.big{min-height:46px;padding:11px 18px;font-size:14.5px}
+  button:active{transform:translateY(1px)}
+  button:disabled{opacity:.45;cursor:not-allowed}
+  .hint{font-size:11.5px;color:var(--muted);line-height:1.6;margin:7px 0 0}
+  .hint b{color:var(--ink2)}
+  .tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:12px 0 0}
+  .tab{display:flex;flex-direction:column;align-items:flex-start;gap:1px;border:1px solid var(--line2);background:#fff;border-radius:13px;padding:10px 12px;text-align:left;cursor:pointer;min-height:62px;font:inherit;color:var(--ink);position:relative}
+  .tab i{font-style:normal;font-size:11px;font-weight:900;color:var(--accent);background:#e9f1fb;border-radius:6px;padding:1px 6px;position:absolute;right:9px;top:9px}
+  .tab b{font-size:13.5px;font-weight:900;letter-spacing:-.02em;padding-right:26px}
+  .tab span{font-size:11px;color:var(--muted);font-weight:700}
+  .tab.on{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 8px 18px rgba(29,79,145,.26)}
+  .tab.on span{color:#d6e2f7}
+  .tab.on i{background:rgba(255,255,255,.22);color:#fff}
+  .tabpane{display:none}
+  .tabpane.on{display:block}
+  .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+  .chip{font:inherit;font-size:12.5px;font-weight:800;border:1px solid var(--line2);background:#fff;border-radius:999px;padding:7px 12px;cursor:pointer;min-height:36px;color:var(--ink)}
+  .chip:hover{border-color:var(--accent)}
+  .chip.on{background:#eaf1fc;border-color:var(--accent);color:var(--accent)}
+  .filechip{display:inline-flex;align-items:center;cursor:pointer;margin:0;background:#fff;border:1px solid var(--line2);border-radius:999px;padding:7px 12px;font-size:12.5px;font-weight:800;min-height:36px}
+  .filechip input{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+  .tblwrap{overflow-x:auto;max-width:100%}
+  table.data{width:100%;border-collapse:collapse;font-size:12.5px}
+  table.data th,table.data td{padding:6px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+  table.data th{font-size:11px;color:var(--muted);font-weight:800;white-space:nowrap;background:#f7fafd}
+  table.data td.num,table.data th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  table.data td.nw,table.data th.nw{white-space:nowrap}
+  table.data.sites{min-width:980px}
+  table.data.daily{min-width:920px}
+  table.data.labor{min-width:1040px}
+  table.data.mat{min-width:940px}
+  table.data tr.total td{border-top:2px solid #9fb3c6;font-weight:900;background:#f3f8fd}
+  table.data td .sub2{display:block;font-size:10.5px;color:var(--muted);font-weight:700;margin-top:1px}
+  table.data tr.cur td{background:#f3f8fd}
+  .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+  .kpis.five{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .kpi{border:1px solid var(--line);border-radius:11px;padding:9px 10px;min-width:0;background:#fff}
+  .kpi span{display:block;font-size:11px;color:var(--muted);font-weight:800}
+  .kpi b{display:block;font-size:16.5px;font-variant-numeric:tabular-nums;letter-spacing:-.02em;margin-top:1px}
+  .kpi i{display:block;font-style:normal;font-size:10.5px;color:var(--muted);line-height:1.4;margin-top:2px}
+  .kpi.hero{background:#17315a;border-color:#17315a;color:#fff}
+  .kpi.hero span,.kpi.hero i{color:#b9cdea}
+  .kpi.hero b{color:#fff}
+  .kpi.bad{border-color:#f0a39a;background:#fff7f6}
+  .kpi.bad b{color:var(--bad)}
+  .kpi.warn{border-color:#efd48a;background:#fffaf0}
+  .kpi.warn b{color:var(--warn)}
+  .kpi.ok{border-color:#9fd8bd;background:#f4fdf8}
+  .kpi.ok b{color:var(--ok)}
+  .badge{display:inline-block;font-size:10.5px;font-weight:900;border-radius:999px;padding:2px 7px;white-space:nowrap}
+  .badge.ok{background:var(--okbg);color:var(--ok)}
+  .badge.warn{background:var(--warnbg);color:var(--warn)}
+  .badge.bad{background:var(--badbg);color:var(--bad)}
+  .badge.info{background:var(--infobg);color:var(--info)}
+  .badge.mute{background:#eef2f7;color:var(--muted)}
+  .undobar{margin-top:10px;background:#eef4fc;border:1px solid #bdd3ee;border-radius:10px;padding:8px 11px;font-size:12.5px;font-weight:700;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .lockcard{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border:1px dashed #c2d0dd;border-radius:11px;padding:10px 12px;margin-top:10px;background:#f9fbfd}
+  .lockcard .lk-t{flex:1 1 220px;min-width:0}
+  .lockcard b{display:block;font-size:13px}
+  .lockcard .lk-d{display:block;font-size:11.5px;color:var(--muted);line-height:1.5;margin-top:2px}
+  .empty{padding:12px 6px;color:var(--muted);font-size:12.5px;line-height:1.7}
+  .outbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+  .preview{margin-top:10px;background:#f3f8fd;border:1px solid #bdd3ee;border-radius:11px;padding:11px 13px;font-size:13px;line-height:1.7;color:var(--ink2)}
+  .preview b{color:var(--ink)}
+  .preview .rv-big{font-size:17px;color:#12305c;letter-spacing:-.02em}
+  .duncard{border:1px solid var(--line);border-radius:11px;padding:10px 11px;background:#fbfdff;min-width:0}
+  .duncard .dc-top{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:13px}
+  .duncard .dc-top b{font-weight:900}
+  .duncard .dc-mid{font-size:12px;color:var(--ink2);line-height:1.55;margin:4px 0 7px}
+  .dunlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+  .boardcard.sel{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+  .bthumbs{display:flex;gap:4px;margin:4px 0 2px;flex-wrap:wrap}
+  .bthumbs img{width:74px;height:52px;object-fit:cover;border-radius:6px;border:1px solid var(--line);display:block}
+  .bthumbs .bnoimg{font-size:11.5px;color:var(--muted)}
+  .pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+  .pcell{border:1px solid var(--line);border-radius:11px;padding:7px;background:#fbfdff;min-width:0}
+  .pthumb{width:100%;aspect-ratio:4/3;overflow:hidden;border-radius:8px;background:#eef2f7;border:1px solid var(--line)}
+  .pthumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .pctl{display:flex;gap:5px;align-items:center;margin-top:6px}
+  .pctl select{flex:1 1 80px;min-width:0;padding:5px 6px;font-size:12px}
+  .pctl button{width:34px;padding:3px 0;min-height:30px;flex:0 0 auto}
+  .ph-cap{width:100%;margin-top:6px;font-size:13px !important;padding:7px 8px !important}
+  #toast{position:fixed;left:50%;bottom:18px;transform:translate(-50%,20px);background:#0f1b2d;color:#fff;font-size:13px;font-weight:700;padding:11px 15px;border-radius:11px;opacity:0;pointer-events:none;transition:.22s;max-width:92vw;text-align:center;z-index:99;line-height:1.5}
+  #toast.on{opacity:1;transform:translate(-50%,0)}
+  .demo-banner{display:none;background:#fff7e6;border:1px solid #e8b04a;color:#7a4b00;border-radius:12px;padding:11px 14px;font-size:13px;font-weight:700;line-height:1.6;margin:14px 0 0}
+  body.demo .demo-banner{display:block}
+  #printHost{display:none}
+  .sheet{background:#fff;border:0;padding:0;color:#111;font-size:11.5px;line-height:1.5}
+  .sheet .sheet-head{border-bottom:2px solid #222;padding-bottom:8px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap}
+  .sheet .sheet-head h1{font-size:22px;margin:0;letter-spacing:.14em}
+  .sheet .sheet-head h1.sm{font-size:18px;letter-spacing:.05em}
+  .sheet .sheet-sub{font-size:12px;color:#333;font-weight:700;text-align:right;line-height:1.5}
+  .sheet h2.sheet-h{font-size:12.5px;margin:11px 0 5px;padding-left:7px;border-left:4px solid #1d4f91}
+  .sheet table.sheet-tbl{width:100%;border-collapse:collapse;font-size:11px;table-layout:fixed}
+  .sheet table.sheet-tbl th,.sheet table.sheet-tbl td{border:1px solid #999;padding:4px 5px;word-break:break-word;vertical-align:middle}
+  .sheet table.sheet-tbl th{background:#f1f4f9;font-weight:800;text-align:left}
+  .sheet table.sheet-tbl th.num,.sheet table.sheet-tbl td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .sheet table.sheet-tbl tr.sum td{font-weight:900;background:#f7f9fc}
+  .sheet .sbox{border:1px solid #999;border-radius:3px;padding:6px 7px;min-height:44px;white-space:pre-wrap;font-size:11.5px;line-height:1.55;margin-bottom:4px}
+  .sheet .sheet-note{font-size:9.5px;color:#444;line-height:1.5;margin:7px 0 0}
+  .sheet .signrow{display:flex;gap:22px;margin-top:14px;flex-wrap:wrap}
+  .sheet .signcol{flex:1 1 200px;min-width:0}
+  .sheet .signlabel{font-weight:800;font-size:11.5px}
+  .sheet .signname{font-weight:600;color:#444;font-size:10.5px;min-height:14px}
+  .sheet .signline{display:block;border-bottom:1.3px solid #222;height:26px;margin-top:2px}
+  .sheet .wm{display:block;text-align:center;font-size:11.5px;font-weight:900;color:#b42318;border:1.5px dashed #b42318;border-radius:6px;padding:4px 8px;margin:0 0 8px;letter-spacing:.02em}
+  .sheet .pp-head{display:flex;justify-content:space-between;gap:10px;border-bottom:2px solid #222;padding-bottom:6px;margin-bottom:8px;align-items:flex-end}
+  .sheet .pp-title{font-size:17px;font-weight:900;letter-spacing:.14em}
+  .sheet .pp-sub{font-size:12.5px;font-weight:800;margin-top:2px}
+  .sheet .pp-meta{font-size:10px;text-align:right;line-height:1.55;white-space:nowrap;flex:0 0 auto}
+  .sheet .p-grid{display:grid;gap:6px}
+  .sheet .p-grid.lay-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sheet .p-grid.lay-4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sheet .p-grid.lay-6{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .sheet figure.pc{margin:0;border:1px solid #999;border-radius:3px;overflow:hidden;break-inside:avoid;page-break-inside:avoid;display:flex;flex-direction:column;min-width:0}
+  .sheet .pc-img{display:flex;align-items:center;justify-content:center;background:#f1f3f6;overflow:hidden}
+  .sheet .p-grid.lay-2 .pc-img{height:100mm}
+  .sheet .p-grid.lay-4 .pc-img{height:64mm}
+  .sheet .p-grid.lay-6 .pc-img{height:50mm}
+  .sheet .pc-img img{width:100%;height:100%;object-fit:cover;display:block}
+  .sheet figcaption{padding:4px 6px;font-size:10.5px;line-height:1.45;min-height:13mm;background:#fff}
+  .sheet .ph-tag{display:inline-block;font-size:9px;font-weight:900;border-radius:999px;padding:1px 6px;margin-right:4px;border:1px solid #888;vertical-align:1px}
+  .sheet .ph-tag.ph-before{background:#eef2f7}
+  .sheet .ph-tag.ph-during{background:#fff4e5}
+  .sheet .ph-tag.ph-after{background:#e6f6ee}
+  .sheet .pc-cap{font-weight:700;color:#111}
+  .sheet .photo-page{page-break-after:always;break-after:page}
+  .sheet .photo-page:last-child{page-break-after:auto;break-after:auto}
+  .sheet .pp-empty{padding:30px 10px;text-align:center;border:1px dashed #999;font-size:12px;color:#555}
+  .sheet .pp-foot{font-size:9px;color:#555;margin-top:6px;text-align:right}
+  @media(max-width:980px){
+    .layout{grid-template-columns:minmax(0,1fr)}
+    .kpis,.kpis.five{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media(max-width:640px){
+    .tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .tabs .tab:last-child{grid-column:1/-1}
+    .why{display:none}
+    .quickstart{display:none}
+    .dunlist{grid-template-columns:minmax(0,1fr)}
+    header.top{padding:12px 12px 10px}
+    header.top h1{font-size:17px;margin:6px 0 4px}
+    .lead{font-size:12px;line-height:1.55}
+    .disc{font-size:11px}
+    .toprow{margin-top:8px}
+    .kpi b{font-size:15px}
+    .tab{min-height:56px;padding:8px 10px}
+    .tab b{font-size:12.5px}
+  }
+  @media(max-width:430px){
+    .pgrid{grid-template-columns:minmax(0,1fr)}
+  }
+  @page{size:A4;margin:10mm}
+  @media print{
+    html,body{background:#fff !important;margin:0 !important;padding:0 !important}
+    body > header.top, body > .wrap > *:not(#printHost), body > #toast, body > #notify, body > .tbsib, body > script{display:none !important}
+    .wrap{display:block !important;max-width:none !important;width:auto !important;margin:0 !important;padding:0 !important}
+    #printHost{display:block !important;margin:0 !important;padding:0 !important}
+    #sheet{display:block !important;width:auto !important;max-width:none !important;border:0 !important;border-radius:0 !important;padding:0 !important;box-shadow:none !important;background:#fff !important}
+    .sheet table.sheet-tbl th{background:#f1f4f9 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .sheet table.sheet-tbl tr.sum td{background:#f7f9fc !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .sheet .wm,.sheet .ph-tag{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    tr,td,th,figure{page-break-inside:avoid;break-inside:avoid}
+  }
+</style>
+<link rel="icon" type="image/webp" href="data:image/webp;base64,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">
+<style id="ellooLogoStyle">
+.ellooBadge{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:40px;height:40px;padding:2px;border-radius:10px;background:#fff;box-sizing:border-box;line-height:0;vertical-align:middle;overflow:hidden;margin-right:2px}
+.ellooBadge img.elloo{display:block;width:36px;height:36px;aspect-ratio:1/1;object-fit:contain;border-radius:8px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="brandline"><span class="ellooBadge" id="ellooBadge"><img class="elloo" id="ellooImg" src="data:image/webp;base64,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" width="36" height="36" alt="엘루 Elloo 로고"></span><span class="brand">현장공무킷</span><span class="branden">SiteDocKit</span><span class="ver">v1.0</span></div>
+  <h1>작업일보 · 일용직 노무비 15만 원 공제 · 자재 반입검수 · A4 사진대지 — 한 파일에</h1>
+  <p class="lead">소규모 건설·전기·조명·설비·인테리어 현장의 <b>소장·공무 담당자</b>용 현장 기록 도구입니다. 현장별 <b>일일 작업일보</b>, <b>일용직 노무비 대장</b>(일 150,000원 근로소득공제 → 소득세 2.7%·소액부징수·지방소득세·고용보험 0.9%·실지급액), <b>자재 반입·발주 검수표</b>, 시공 전·중·후 캡션을 붙인 <b>A4 사진대지(2/4/6분할)</b> PDF 인쇄까지 — 설치·회원가입 없이 브라우저에서만 동작하고 사진을 포함한 모든 입력이 서버로 전송되지 않습니다.</p>
+  <div class="toprow">
+    <button class="primary big" id="sample" type="button">예시로 채워 보기 (현장 예시)</button>
+    <span class="privacy">100% 브라우저 로컬 · 서버 전송 0</span>
+  </div>
+  <div class="quickstart"><b>10초 사용법</b>① [예시로 채워 보기] → ② [현장·일보]에서 현장·작업일보 확인·A4 인쇄 → ③ [일용직 노무비]에서 15만 원 공제·실지급액과 월별 대장 CSV → ④ [자재 반입검수]에서 입고확인 체크·누계 자재비 → ⑤ [사진대지]에서 사진 추가·분할 선택·A4 PDF 인쇄.</div>
+  <div class="why" aria-label="현장공무킷의 4가지 약속">
+    <div><b>작업일보 A4</b><span>현장명·날씨·투입인원·오늘/내일 작업·특이사항 — 노무 기록에서 인원 자동</span></div>
+    <div><b>일용직 노무비 15만 원 공제</b><span>일 150,000원 근로소득공제 → 소득세 2.7%·소액부징수·고용보험 0.9%·실지급액</span></div>
+    <div><b>자재 반입·발주 검수</b><span>품명·규격·수량·단가·공급처·입고확인 — 누계 자재비 자동 합산</span></div>
+    <div><b>A4 사진대지 2/4/6분할</b><span>시공 전·중·후 캡션 — 사진은 로컬에서만 처리하고 PDF로 인쇄</span></div>
+  </div>
+  <p class="disc" id="discTop">참고용 문서·계산 보조 도구입니다. 일용직 원천세는 근로소득공제 150,000원/일 → 소득세 (일급여−150,000)×45%×6%(2.7%, 10원 미만 절사, 1,000원 미만 소액부징수) · 지방소득세는 소득세의 10% · 고용보험 0.9%(급여 기준)를 기준으로 한 일반 계산이며, 실제 공제·신고는 근로 형태·가입 여부·세법에 따라 달라질 수 있습니다. 세무·법률 자문이 아닙니다.</p>
+</div></header>
+
+<div class="wrap">
+<!--DEMO-ONLY-->
+  <script>
+  window.__SD_DEMO_MSG__={
+    wm:"체험판 — 현장공무킷 정식판 아님",
+    sites:"체험판은 현장 1곳까지 등록할 수 있습니다 (정식판은 제한 없음 · 크티 15,000원)",
+    boards:"체험판은 사진대지 2장까지 등록할 수 있습니다 (정식판은 제한 없음 · 크티 15,000원)",
+    csv:"CSV 내보내기는 정식판 기능입니다 (크티 15,000원)",
+    backup:"JSON 백업·복원은 정식판 기능입니다 (크티 15,000원)",
+    quota:"저장 공간이 부족해 사진을 저장하지 못했습니다 — 사진 수를 줄여 주세요",
+    sample:"예시 데이터를 채웠습니다 — 현장 1곳·일보 3건·노무 9건·자재 5건·사진대지 1장을 둘러보세요 (체험판: 현장 1곳·사진대지 2장 제한)"
+  };
+  </script>
+  <div class="demo-banner" id="demoBanner">체험판 — <b>현장 1곳</b>, <b>사진대지 2장</b>까지 등록할 수 있습니다. <b>CSV 내보내기 · JSON 백업·복원</b>은 잠겨 있고, 인쇄물에는 워터마크가 표시됩니다. 정식판(지금 판매 중, <b>15,000원 · 1회 결제</b>)은 현장·사진대지 제한 없이 모든 기능을 사용합니다. 아래 <a href="https://ctee.kr/item/store/130483" target="_blank" rel="noopener" style="color:#7a4b00;font-weight:800">정식판 구매 — 15,000원 →</a></div>
+<!--/DEMO-ONLY-->
+
+  <div class="card" id="settingsBar">
+    <h2 style="margin-bottom:6px">시공사 정보 <span class="badge mute" style="vertical-align:1px">인쇄물 머리말·서명란에 표시</span></h2>
+    <div class="row">
+      <div class="field"><label for="setCompany">시공사명</label><input id="setCompany" type="text" placeholder="예: ○○전기조명" autocomplete="off"></div>
+      <div class="field"><label for="setRep">대표자명</label><input id="setRep" type="text" placeholder="예: 홍길동" autocomplete="off"></div>
+      <div class="field"><label for="setContact">연락처 (선택)</label><input id="setContact" type="text" placeholder="예: 010-0000-0000" autocomplete="off"></div>
+    </div>
+    <p class="hint">시공사 정보는 <b>이 브라우저에만</b> 저장되며 작업일보·노무비 대장·검수표·사진대지의 머리말과 서명란에만 쓰입니다.</p>
+  </div>
+
+  <div class="card" id="siteBarCard">
+    <div class="row">
+      <div class="field wide"><label for="curSite">현재 현장 (모든 탭에 적용)</label><select id="curSite"></select></div>
+      <div class="field" style="flex:2 1 300px"><label>&nbsp;</label><div class="hint" id="curSiteInfo" style="margin:4px 0 0">현장을 등록하면 요약이 표시됩니다.</div></div>
+    </div>
+  </div>
+
+  <div id="undoBar"></div>
+
+  <div class="tabs" id="mainTabs" role="tablist" aria-label="단계">
+    <button class="tab on" id="tab-site" type="button" role="tab" aria-selected="true" aria-controls="pane-site"><i>1</i><b>현장·일보</b><span>현장 마스터·작업일보</span></button>
+    <button class="tab" id="tab-labor" type="button" role="tab" aria-selected="false" aria-controls="pane-labor"><i>2</i><b>일용직 노무비</b><span>15만 원 공제·월별 대장</span></button>
+    <button class="tab" id="tab-mat" type="button" role="tab" aria-selected="false" aria-controls="pane-mat"><i>3</i><b>자재 반입검수</b><span>입고확인·누계 자재비</span></button>
+    <button class="tab" id="tab-photo" type="button" role="tab" aria-selected="false" aria-controls="pane-photo"><i>4</i><b>사진대지</b><span>2/4/6분할 A4</span></button>
+    <button class="tab" id="tab-data" type="button" role="tab" aria-selected="false" aria-controls="pane-data"><i>5</i><b>데이터·백업</b><span>CSV·JSON 복원</span></button>
+  </div>
+
+  <!-- ================= 1. 현장·일보 ================= -->
+  <section class="tabpane on" id="pane-site" role="tabpanel" aria-labelledby="tab-site">
+    <div class="card">
+      <h2>현장 마스터</h2>
+      <p class="sub">현장별 <b>발주처·공종·공사기간·현장대리인</b>을 등록하고, <b>현재 현장</b>을 골라 모든 탭(일보·노무비·자재·사진대지)에 적용합니다.</p>
+      <div class="kpis five" id="siteKpis"></div>
+      <div class="tblwrap" id="siteTable" style="margin-top:8px"></div>
+      <p class="hint" id="siteNote">현장을 삭제하면 그 현장의 작업일보·노무비·자재·사진대지도 함께 지워지며, 바로 [되돌리기]가 가능합니다.</p>
+    </div>
+
+    <div class="card" id="siteFormCard">
+      <h2 id="siteFormTitle">현장 등록</h2>
+      <p class="sub" id="siteFormHint">현장명은 필수입니다. 공종은 아래 목록에서 고르거나 직접 입력할 수 있습니다.</p>
+      <div class="layout">
+        <div class="col-l">
+          <div class="row">
+            <div class="field wide"><label for="stName">현장명 *</label><input id="stName" type="text" placeholder="예: 마포 ○○빌딩 LED 조명 교체공사" autocomplete="off"></div>
+            <div class="field"><label for="stClient">발주처</label><input id="stClient" type="text" placeholder="예: 신성종합건설(주)" autocomplete="off"></div>
+          </div>
+          <div class="row" style="margin-top:8px">
+            <div class="field"><label for="stTrade">공종</label><input id="stTrade" type="text" list="tradeList" placeholder="예: 전기·조명" autocomplete="off"></div>
+            <div class="field wide"><label for="stAddr">현장 주소 (선택)</label><input id="stAddr" type="text" placeholder="예: 서울 마포구 ○○로 00" autocomplete="off"></div>
+          </div>
+          <div class="row" style="margin-top:8px">
+            <div class="field"><label for="stStart">착공일</label><input id="stStart" type="date"></div>
+            <div class="field"><label for="stEnd">준공일</label><input id="stEnd" type="date"></div>
+            <div class="field"><label for="stManager">현장대리인</label><input id="stManager" type="text" placeholder="예: 김대리" autocomplete="off"></div>
+            <div class="field"><label for="stPhone">연락처 (선택)</label><input id="stPhone" type="text" placeholder="예: 010-0000-0000" autocomplete="off"></div>
+          </div>
+        </div>
+        <div class="col-r">
+          <div class="row">
+            <div class="field wide"><label for="stMemo">메모 (선택)</label><input id="stMemo" type="text" placeholder="예: 야간 작업 금지 — 18시 전 마감" autocomplete="off"></div>
+          </div>
+          <div class="outbar">
+            <button type="button" class="primary big" id="siteSave">현장 저장</button>
+            <button type="button" class="ghost" id="siteNew">새 현장</button>
+            <button type="button" class="ghost" id="siteCancel">입력 취소</button>
+          </div>
+          <p class="hint">현장을 저장하면 <b>현재 현장</b>으로 자동 선택됩니다. 공사기간은 착공일 ≤ 준공일이어야 합니다.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" id="dailyCard">
+      <h2>일일 작업일보</h2>
+      <p class="sub">현재 현장의 날짜별 작업일보를 작성하고 <b>A4 작업일보</b>로 인쇄합니다. 날짜를 고르면 같은 날짜의 <b>노무비 기록에서 투입인원</b>을 채울 수 있습니다.</p>
+      <div class="tblwrap" id="dailyTable"></div>
+
+      <h3 id="dailyFormTitle" style="margin-top:14px">새 작업일보</h3>
+      <div class="row">
+        <div class="field"><label for="dDate">날짜 *</label><input id="dDate" type="date"></div>
+        <div class="field"><label for="dWeather">날씨</label>
+          <select id="dWeather">
+            <option value="맑음">맑음</option><option value="흐림">흐림</option><option value="비">비</option>
+            <option value="눈">눈</option><option value="바람">바람</option><option value="안개">안개</option>
+          </select>
+        </div>
+        <div class="field"><label for="dTrade">공종</label><input id="dTrade" type="text" list="tradeList" placeholder="예: 전기·조명" autocomplete="off"></div>
+        <div class="field"><label for="dWorkers">투입인원 (명)</label><input id="dWorkers" type="number" min="0" step="1" inputmode="numeric" placeholder="예: 3"></div>
+        <div class="field"><label for="dAuthor">작성자</label><input id="dAuthor" type="text" placeholder="예: 김대리" autocomplete="off"></div>
+      </div>
+      <p class="hint" id="dailyHint"></p>
+      <div class="row" style="margin-top:8px">
+        <div class="field wide"><label for="dToday">오늘 작업 내용 *</label><textarea id="dToday" placeholder="예: 지하주차장 A구역 기존 등기구 철거 및 배선 확인"></textarea></div>
+        <div class="field wide"><label for="dTomorrow">내일 예정 작업</label><textarea id="dTomorrow" placeholder="예: A구역 LED 평판등 교체 시작"></textarea></div>
+      </div>
+      <div class="row" style="margin-top:8px">
+        <div class="field wide"><label for="dNotes">특이사항 (안전 · 자재 · 민원)</label><textarea id="dNotes" placeholder="예: 분전함 교체 전 정전 안내 방송 완료"></textarea></div>
+      </div>
+      <div class="outbar">
+        <button type="button" class="primary big" id="dailySave">작업일보 저장</button>
+        <button type="button" class="ghost" id="dailyNew">새 일보</button>
+        <button type="button" class="ghost" id="dailyCancel">입력 취소</button>
+        <button type="button" class="ghost" id="dailyFillLabor">노무비 기록에서 인원 채우기</button>
+        <button type="button" class="ghost" id="dailyPrint">이 작업일보 A4 인쇄 / PDF</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 2. 일용직 노무비 ================= -->
+  <section class="tabpane" id="pane-labor" role="tabpanel" aria-labelledby="tab-labor">
+    <div class="card">
+      <h2>일용직 노무비 대장 · 월별 집계</h2>
+      <p class="sub">현재 현장의 월별 일용직 노무비입니다. <b>일급여에서 150,000원 근로소득공제</b> 후 <b>소득세 2.7%</b>(=45%×6%, 10원 미만 절사·<b>1,000원 미만 소액부징수</b>) · <b>지방소득세</b>(소득세의 10%) · <b>고용보험 0.9%</b>를 계산해 <b>실지급액</b>을 냅니다.</p>
+      <div class="row">
+        <div class="field"><label for="laborMonth">기준 월</label><input id="laborMonth" type="month"></div>
+        <div class="field" style="flex:0 0 auto"><label>&nbsp;</label><button type="button" class="primary" id="laborPrint">월별 노무비 대장 A4 인쇄 / PDF</button></div>
+      </div>
+      <div class="kpis five" id="laborKpis" style="margin-top:10px"></div>
+      <div class="tblwrap" id="laborTable" style="margin-top:8px"></div>
+      <p class="hint" id="laborNote"></p>
+    </div>
+
+    <div class="card" id="laborFormCard">
+      <h2 id="laborFormTitle">노무비 기록 입력</h2>
+      <p class="sub">성명·직종·공수(1.0 또는 0.5)·일당을 넣으면 공제와 실지급액이 바로 계산됩니다. 같은 사람이 같은 날 두 번 일하면 기록을 두 줄로 나눠 추가하세요.</p>
+      <div class="row">
+        <div class="field"><label for="lDate">지급일(작업일) *</label><input id="lDate" type="date"></div>
+        <div class="field"><label for="lName">성명 *</label><input id="lName" type="text" placeholder="예: 김철수" autocomplete="off"></div>
+        <div class="field"><label for="lRole">직종</label><input id="lRole" type="text" list="roleList" placeholder="예: 전기기사" autocomplete="off"></div>
+        <div class="field"><label for="lDays">공수 *</label>
+          <select id="lDays">
+            <option value="1">1.0공수 (1일)</option>
+            <option value="0.5">0.5공수 (반일)</option>
+          </select>
+        </div>
+        <div class="field"><label for="lPay">일당 (원) *</label><input id="lPay" type="number" min="0" step="1000" inputmode="numeric" placeholder="예: 200000"></div>
+        <div class="field"><label for="lMemo">비고 (선택)</label><input id="lMemo" type="text" placeholder="예: 오후 반일" autocomplete="off"></div>
+      </div>
+      <p class="hint" style="margin-top:8px"><label for="lEmp" style="display:inline;font-size:12px"><input id="lEmp" type="checkbox" checked style="width:auto;vertical-align:-1px;margin:0 5px 0 0">고용보험 0.9% 공제 (65세 이상·가입 제외자는 체크 해제)</label></p>
+      <div class="preview" id="laborPreview" aria-live="polite">일당을 입력하면 근로소득공제 150,000원·소득세·고용보험·실지급액이 바로 계산됩니다.</div>
+      <div class="outbar">
+        <button type="button" class="primary big" id="laborSave">노무비 기록 저장</button>
+        <button type="button" class="ghost" id="laborNew">새 기록</button>
+        <button type="button" class="ghost" id="laborCancel">입력 취소</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 3. 자재 반입검수 ================= -->
+  <section class="tabpane" id="pane-mat" role="tabpanel" aria-labelledby="tab-mat">
+    <div class="card">
+      <h2>자재 반입·발주 검수표</h2>
+      <p class="sub">현재 현장에 반입된 자재의 <b>품명·규격·수량·단가·공급처</b>를 기록하고 <b>입고확인</b>을 체크합니다. 금액과 누계 자재비, 미확인 금액이 자동 합산됩니다.</p>
+      <div class="kpis" id="matKpis"></div>
+      <div class="tblwrap" id="matTable" style="margin-top:8px"></div>
+      <p class="hint" id="matNote"></p>
+      <div class="outbar">
+        <button type="button" class="primary" id="matPrint">자재 반입·검수표 A4 인쇄 / PDF</button>
+      </div>
+    </div>
+
+    <div class="card" id="matFormCard">
+      <h2 id="matFormTitle">자재 반입 기록 입력</h2>
+      <p class="sub">품명·수량·단가는 필수입니다. 금액 = 수량 × 단가로 자동 계산됩니다.</p>
+      <div class="row">
+        <div class="field"><label for="mDate">입고일 *</label><input id="mDate" type="date"></div>
+        <div class="field wide"><label for="mName">품명 *</label><input id="mName" type="text" placeholder="예: LED 평판등 640×640" autocomplete="off"></div>
+        <div class="field"><label for="mSpec">규격</label><input id="mSpec" type="text" placeholder="예: 50W · 5000K" autocomplete="off"></div>
+        <div class="field"><label for="mQty">수량 *</label><input id="mQty" type="number" min="0" step="1" inputmode="decimal" placeholder="예: 40"></div>
+        <div class="field"><label for="mUnit">단위</label>
+          <select id="mUnit">
+            <option value="개">개</option><option value="롤">롤</option><option value="m">m</option><option value="m²">m²</option>
+            <option value="박스">박스</option><option value="봉">봉</option><option value="대">대</option><option value="세트">세트</option><option value="식">식</option>
+          </select>
+        </div>
+        <div class="field"><label for="mPrice">단가 (원) *</label><input id="mPrice" type="number" min="0" step="100" inputmode="numeric" placeholder="예: 38500"></div>
+        <div class="field"><label for="mSupplier">공급처(발주처)</label><input id="mSupplier" type="text" placeholder="예: 한빛조명상사" autocomplete="off"></div>
+        <div class="field"><label for="mMemo">비고 (선택)</label><input id="mMemo" type="text" placeholder="예: 검수 대기" autocomplete="off"></div>
+      </div>
+      <p class="hint" style="margin-top:8px"><label for="mOk" style="display:inline;font-size:12px"><input id="mOk" type="checkbox" checked style="width:auto;vertical-align:-1px;margin:0 5px 0 0">입고확인 (수량·규격 일치 확인)</label></p>
+      <div class="preview" id="matPreview" aria-live="polite">수량과 단가를 입력하면 금액이 바로 계산됩니다.</div>
+      <div class="outbar">
+        <button type="button" class="primary big" id="matSave">자재 기록 저장</button>
+        <button type="button" class="ghost" id="matNew">새 기록</button>
+        <button type="button" class="ghost" id="matCancel">입력 취소</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 4. 사진대지 ================= -->
+  <section class="tabpane" id="pane-photo" role="tabpanel" aria-labelledby="tab-photo">
+    <div class="card">
+      <h2>시공 사진대지 (A4)</h2>
+      <p class="sub">현재 현장의 사진대지 목록입니다. 사진은 <b>이 브라우저 안에서만</b> 읽어 들이며 서버로 전송되지 않습니다. [새 사진대지]로 만든 뒤 사진·캡션을 채우고 A4로 인쇄하세요.</p>
+      <div class="outbar" style="margin-top:0">
+        <button type="button" class="primary" id="boardNew">+ 새 사진대지</button>
+      </div>
+      <div class="dunlist" id="boardList"></div>
+    </div>
+
+    <div class="card" id="boardCard">
+      <h2 id="boardFormTitle">사진대지 편집</h2>
+      <div class="row">
+        <div class="field wide"><label for="bTitle">제목 (공종) *</label><input id="bTitle" type="text" placeholder="예: 지하주차장 A구역 LED 교체" autocomplete="off"></div>
+        <div class="field"><label for="bLoc">위치</label><input id="bLoc" type="text" placeholder="예: 지하 1층 주차장 A구역" autocomplete="off"></div>
+        <div class="field"><label for="bDate">촬영일</label><input id="bDate" type="date"></div>
+      </div>
+      <div class="row" style="margin-top:8px">
+        <div class="field"><label>분할 인쇄</label>
+          <div class="chips" role="group" aria-label="분할 선택">
+            <button type="button" class="chip laychip" id="bLay2" data-layout="2" aria-pressed="false">2분할</button>
+            <button type="button" class="chip laychip" id="bLay4" data-layout="4" aria-pressed="false">4분할</button>
+            <button type="button" class="chip laychip" id="bLay6" data-layout="6" aria-pressed="false">6분할</button>
+          </div>
+        </div>
+        <div class="field" style="flex:0 0 auto"><label>사진 추가</label>
+          <label class="filechip" for="bFiles">사진 추가 (여러 장 선택 가능)<input id="bFiles" type="file" accept="image/*" multiple></label>
+        </div>
+      </div>
+      <p class="hint" id="boardHint"></p>
+      <div id="photoGrid"></div>
+      <div class="outbar">
+        <button type="button" class="primary big" id="bSave">사진대지 저장</button>
+        <button type="button" class="ghost" id="bPrint">사진대지 A4 인쇄 / PDF</button>
+      </div>
+      <p class="hint">사진은 최대 1100px로 줄여 JPEG로 저장됩니다. 인쇄 창에서 대상을 'PDF로 저장'으로 고르면 PDF 파일이 되며, 브라우저 머리글·바닥글은 꺼 주세요.</p>
+    </div>
+  </section>
+
+<!--DEMO-ONLY-->
+  <!-- ================= 5. 데이터·백업 (체험판) ================= -->
+  <section class="tabpane" id="pane-data" role="tabpanel" aria-labelledby="tab-data">
+    <div class="card">
+      <h2>CSV 내보내기 · JSON 백업</h2>
+      <p class="sub">월별 일용직 노무비 대장 CSV, 자재 반입·검수표 CSV, JSON 백업·복원은 정식판 기능입니다.</p>
+      <div class="lockcard"><div class="lk-t"><b>🔒 CSV 내보내기 2종</b><span class="lk-d">월별 일용직 노무비 대장 CSV(지급일·성명·공수·일당·소득세·지방소득세·고용보험·실지급액), 자재 반입·검수표 CSV — UTF-8 BOM + 수식 주입 방어.</span></div><button type="button" class="ghost sm" data-lock="csv">정식판에서 사용</button></div>
+      <div class="lockcard"><div class="lk-t"><b>🔒 JSON 백업 · 복원</b><span class="lk-d">현장·작업일보·노무비·자재·사진대지(사진 이미지 포함)·시공사 정보를 파일 하나로 백업하고 다른 기기에서 복원합니다.</span></div><button type="button" class="ghost sm" data-lock="backup">정식판에서 사용</button></div>
+    </div>
+  </section>
+<!--/DEMO-ONLY-->
+
+  <p class="disc" id="discBottom">이 도구는 참고용 문서·계산 보조 도구이며 세무·법률 자문이 아닙니다. 입력한 현장·근로자·자재·사진 자료는 <b>이 브라우저에만 저장되고 서버로 전송되지 않습니다</b>. 주민등록번호·계좌번호·연락처 등 민감정보는 꼭 필요한 경우가 아니면 입력하지 마세요. 브라우저 저장 데이터를 지우거나 다른 기기로 옮기면 자료가 사라지니 백업을 주기적으로 받아 두세요.</p>
+
+  <div id="printHost" aria-hidden="true"><div class="sheet" id="sheet"></div></div>
+</div>
+
+<!--DEMO-ONLY-->
+<!--TB-WAITLIST-->
+<section id="notify" style="max-width:1120px;margin:18px auto 0;padding:0 12px 44px;font-family:inherit">
+  <div style="border:1px solid #d9e3ee;border-radius:14px;background:#f7fafd;padding:16px;font-family:inherit">
+    <h2 style="font-size:16px;margin:0 0 6px;color:#0f172a">정식판 구매 — 15,000원</h2>
+    <p style="font-size:13px;color:#475569;line-height:1.6;margin:0 0 12px">지금 바로 구매할 수 있습니다. <b>1회 결제 · 평생 사용</b> — 체험판의 모든 제한과 워터마크가 사라집니다.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <a href="https://ctee.kr/item/store/130483" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:10px;background:#0e5b48;color:#fff;font-size:14px;font-weight:800;text-decoration:none">크티에서 구매 — 15,000원 (즉시 다운로드) →</a>
+      <a href="https://code-market.kr/resources/현장공무킷-작업일보-일용직-노무비-자재-반입검수-a4-사진대지-웹앱-pf4z" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid #c2d0dd;background:#fff;color:#0f172a;font-size:13.5px;font-weight:700;text-decoration:none">코드마켓에서 보기</a>
+    </div>
+    <p style="font-size:12px;color:#64748b;line-height:1.5;margin:10px 0 0">크티: 결제 즉시 다운로드 · 코드마켓: 결제 확인 후 평일 24시간 이내 판매자 전달 · 문의·환불은 판매처 규정 기준입니다.</p>
+  </div>
+</section>
+<!--/TB-WAITLIST-->
+<!--/DEMO-ONLY-->
+
+<datalist id="tradeList">
+  <option value="전기·조명"></option><option value="전기"></option><option value="조명"></option><option value="설비"></option>
+  <option value="인테리어"></option><option value="도장·방수"></option><option value="태양광"></option><option value="기타"></option>
+</datalist>
+<datalist id="roleList">
+  <option value="전기기사"></option><option value="설비기사"></option><option value="용접기사"></option><option value="보조원"></option>
+  <option value="목공"></option><option value="도장공"></option><option value="타일공"></option><option value="청소·정리"></option><option value="기타"></option>
+</datalist>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+var DEMO=true;
+var DM=window['__SD_DEMO'+'_MSG__']||{};
+var DEMO_MAX_SITES=1, DEMO_MAX_BOARDS=2;
+var LS_SITES='sitedoc_v1_sites', LS_DAILY='sitedoc_v1_daily', LS_LABOR='sitedoc_v1_labor',
+    LS_MAT='sitedoc_v1_materials', LS_BOARD='sitedoc_v1_boards', LS_SET='sitedoc_v1_settings';
+var PHASES=[['','선택 안 함'],['before','시공 전'],['during','시공 중'],['after','시공 후']];
+var PHASE_LABEL={before:'시공 전',during:'시공 중',after:'시공 후'};
+var LAYOUTS=[2,4,6];
+var LABOR={deduction:150000, ratePct:2.7, empPct:0.9, minTax:1000};
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function num(v){var s=String(v==null?'':v).replace(/[^0-9.\-]/g,'');var n=parseFloat(s);return isFinite(n)?n:0}
+function comma(n){return (n==null?'':Math.round(n)).toString().replace(/\B(?=(\d{3})+(?!\d))/g,',')}
+function won(n){return comma(Math.round(num(n)))+'원'}
+function pad2(n){return (n<10?'0':'')+n}
+function newId(p){return p+Date.now().toString(36)+Math.floor(Math.random()*46656).toString(36)}
+function cut(s,n){s=String(s||''); return s.length>n?s.slice(0,n)+'…':s}
+var toastTimer=null;
+function toast(msg){var t=$('toast'); if(!t) return; t.textContent=msg; t.className='on'; clearTimeout(toastTimer); toastTimer=setTimeout(function(){t.className=''},2800)}
+
+/* ---------------- 날짜 ---------------- */
+function parseDate(s){
+  var m=/^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(String(s==null?'':s).trim());
+  if(!m) return null;
+  var d=new Date(Date.UTC(+m[1],+m[2]-1,+m[3]));
+  if(isNaN(d.getTime())) return null;
+  if(d.getUTCMonth()!==+m[2]-1||d.getUTCDate()!==+m[3]) return null;
+  return d;
+}
+function iso(d){return d.getUTCFullYear()+'-'+pad2(d.getUTCMonth()+1)+'-'+pad2(d.getUTCDate())}
+function todayDate(){
+  if(S.todayOverride){var o=parseDate(S.todayOverride); if(o) return o}
+  var d=new Date();
+  return new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));
+}
+function todayIso(){return iso(todayDate())}
+function currentYm(){return todayIso().slice(0,7)}
+function daysDiff(a,b){return Math.round((b.getTime()-a.getTime())/86400000)}
+function addDays(s,n){var d=parseDate(s); if(!d) return ''; return iso(new Date(d.getTime()+n*86400000))}
+function weekdayKo(s){var d=parseDate(s); if(!d) return ''; return ['일','월','화','수','목','금','토'][d.getUTCDay()]}
+function longDate(s){var d=parseDate(s); if(!d) return String(s||''); return d.getUTCFullYear()+'년 '+(d.getUTCMonth()+1)+'월 '+d.getUTCDate()+'일'}
+function monthLabel(ym){var m=/^(\d{4})-(\d{2})$/.exec(String(ym||'')); if(!m) return '전체 기간'; return m[1]+'년 '+parseInt(m[2],10)+'월'}
+function todayTag(){return todayIso().replace(/-/g,'')}
+
+/* ---------------- 일용직 노무비 계산 ---------------- */
+/* 일급여 → 근로소득공제 150,000원(1건=1일) → 과세표준 × 45% × 6% = 2.7% 소득세(10원 미만 절사, 1,000원 미만 소액부징수)
+   지방소득세 = 소득세의 10%(10원 미만 절사) · 고용보험 = 급여 × 0.9%(10원 미만 절사) */
+function calcLabor(dailyPay, days, opts){
+  opts=opts||{};
+  var pay=Math.max(0,Math.round(num(dailyPay)));
+  var d=Math.round(Math.max(0,num(days))*100)/100;
+  var gross=Math.round(pay*d);
+  var deduction=Math.min(gross, LABOR.deduction);
+  var taxable=Math.max(0, gross-deduction);
+  var incomeRaw=Math.floor(taxable*27/10000)*10;
+  var exempt=(incomeRaw>0 && incomeRaw<LABOR.minTax);
+  var incomeTax=exempt?0:incomeRaw;
+  var localTax=(incomeTax>0)?Math.floor(incomeTax/100)*10:0;
+  var employment=(opts.employment===false)?0:Math.floor(gross*9/10000)*10;
+  var deductTotal=incomeTax+localTax+employment;
+  return {dailyPay:pay, days:d, gross:gross, deduction:deduction, taxable:taxable, incomeRaw:incomeRaw, exempt:exempt,
+          incomeTax:incomeTax, localTax:localTax, employment:employment, deductTotal:deductTotal, net:gross-deductTotal};
+}
+
+/* ---------------- 상태·저장 ---------------- */
+var S={sites:[],daily:[],labor:[],materials:[],boards:[],
+  settings:{company:'○○전기조명',rep:'',contact:'',currentSiteId:''},
+  currentSiteId:'',
+  siteEditId:null,dailyEditId:null,laborEditId:null,matEditId:null,boardEditId:null,
+  laborMonth:'',dataMonth:'',
+  lastDeleted:null,undoTimer:null,lastPrint:null,todayOverride:null,
+  _capT:null,_resetArm:null,_resetT:null};
+function loadLS(k,def){try{var v=localStorage.getItem(k);return v?JSON.parse(v):def}catch(e){return def}}
+function saveLS(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
+function saveAll(){var ok=true; ok=saveLS(LS_SITES,S.sites)&&ok; ok=saveLS(LS_DAILY,S.daily)&&ok; ok=saveLS(LS_LABOR,S.labor)&&ok; ok=saveLS(LS_MAT,S.materials)&&ok; ok=saveLS(LS_BOARD,S.boards)&&ok; return ok}
+
+/* ---------------- 모델 정규화 ---------------- */
+function normSite(s){
+  s=s||{};
+  var start=parseDate(s.start)?String(s.start):'';
+  var end=parseDate(s.end)?String(s.end):'';
+  return {id:s.id||newId('st'), name:String(s.name||'').trim(), client:String(s.client||'').trim(),
+    trade:String(s.trade||'').trim(), addr:String(s.addr||'').trim(), start:start, end:end,
+    manager:String(s.manager||'').trim(), phone:String(s.phone||'').trim(), memo:String(s.memo||'').trim()};
+}
+function normDaily(d){
+  d=d||{};
+  return {id:d.id||newId('dl'), siteId:String(d.siteId||''), date:parseDate(d.date)?String(d.date):'',
+    weather:String(d.weather||'').trim(), trade:String(d.trade||'').trim(),
+    workers:Math.max(0,Math.round(num(d.workers))), today:String(d.today||'').trim(), tomorrow:String(d.tomorrow||'').trim(),
+    notes:String(d.notes||'').trim(), author:String(d.author||'').trim()};
+}
+function normLabor(r){
+  r=r||{};
+  var days=Math.round(Math.max(0,num(r.days))*100)/100;
+  return {id:r.id||newId('lb'), siteId:String(r.siteId||''), date:parseDate(r.date)?String(r.date):'',
+    name:String(r.name||'').trim(), role:String(r.role||'').trim(), days:days,
+    dailyPay:Math.max(0,Math.round(num(r.dailyPay))), employment:(r.employment!==false),
+    memo:String(r.memo||'').trim()};
+}
+function normMaterial(m){
+  m=m||{};
+  var qty=Math.round(Math.max(0,num(m.qty))*100)/100;
+  return {id:m.id||newId('mt'), siteId:String(m.siteId||''), date:parseDate(m.date)?String(m.date):'',
+    name:String(m.name||'').trim(), spec:String(m.spec||'').trim(), qty:qty, unit:String(m.unit||'').trim()||'개',
+    unitPrice:Math.max(0,Math.round(num(m.unitPrice))), supplier:String(m.supplier||'').trim(),
+    received:!!m.received, memo:String(m.memo||'').trim()};
+}
+function normPhoto(p){
+  p=p||{};
+  var ph=(['before','during','after'].indexOf(p.phase)>=0)?p.phase:'';
+  return {id:p.id||newId('ph'), data:String(p.data||''), name:String(p.name||''), phase:ph, caption:String(p.caption||'').trim()};
+}
+function normBoard(b){
+  b=b||{};
+  var layout=(LAYOUTS.indexOf(+b.layout)>=0)?+b.layout:4;
+  var photos=(Array.isArray(b.photos)?b.photos:[]).filter(function(p){return p && typeof p.data==='string' && p.data}).map(normPhoto);
+  return {id:b.id||newId('bd'), siteId:String(b.siteId||''), title:String(b.title||'').trim()||'사진대지',
+    location:String(b.location||'').trim(), shotDate:parseDate(b.shotDate)?String(b.shotDate):'', layout:layout, photos:photos};
+}
+function siteById(id){var f=null; S.sites.forEach(function(s){if(s.id===id) f=s}); return f}
+function dailyById(id){var f=null; S.daily.forEach(function(x){if(x.id===id) f=x}); return f}
+function laborById(id){var f=null; S.labor.forEach(function(x){if(x.id===id) f=x}); return f}
+function materialById(id){var f=null; S.materials.forEach(function(x){if(x.id===id) f=x}); return f}
+function boardById(id){var f=null; S.boards.forEach(function(b){if(b.id===id) f=b}); return f}
+function photoIndex(b,pid){var k=-1; (b&&b.photos||[]).forEach(function(p,i){if(p.id===pid) k=i}); return k}
+function photoById(b,pid){var k=photoIndex(b,pid); return k>=0?b.photos[k]:null}
+function arrOf(type){return type==='daily'?S.daily:(type==='labor'?S.labor:(type==='material'?S.materials:S.boards))}
+
+function ensureCurrent(){
+  if(!S.sites.length){ if(S.currentSiteId){S.currentSiteId=''; S.settings.currentSiteId=''; saveLS(LS_SET,S.settings);} return; }
+  if(!siteById(S.currentSiteId)){ S.currentSiteId=S.sites[0].id; S.settings.currentSiteId=S.currentSiteId; saveLS(LS_SET,S.settings); }
+}
+function requireSite(){
+  var s=siteById(S.currentSiteId);
+  if(!s) toast('먼저 [현장·일보] 탭에서 현장을 등록하세요');
+  return s||null;
+}
+function setCurrentSiteId(id){S.currentSiteId=id||''; S.settings.currentSiteId=S.currentSiteId; saveLS(LS_SET,S.settings);}
+
+/* ---------------- 현장 CRUD ---------------- */
+function addSite(data){
+  var s=normSite(data);
+  if(!s.name) return {ok:false,msg:'현장명을 입력해 주세요'};
+  if(s.start && s.end && s.end<s.start) return {ok:false,msg:'준공일이 착공일보다 빠릅니다'};
+  if(S.sites.some(function(x){return x.name===s.name})) return {ok:false,msg:'같은 현장명이 이미 있습니다: '+s.name};
+  if(DEMO && S.sites.length>=DEMO_MAX_SITES) return {ok:false,msg:DM.sites||'현장 등록 한도에 도달했습니다'};
+  S.sites.push(s); saveLS(LS_SITES,S.sites);
+  return {ok:true,site:s};
+}
+function updateSite(id,data){
+  var idx=-1; S.sites.forEach(function(x,i){if(x.id===id) idx=i});
+  if(idx<0) return {ok:false,msg:'현장을 찾을 수 없습니다'};
+  var s=normSite(Object.assign({},S.sites[idx],data,{id:id}));
+  if(!s.name) return {ok:false,msg:'현장명을 입력해 주세요'};
+  if(s.start && s.end && s.end<s.start) return {ok:false,msg:'준공일이 착공일보다 빠릅니다'};
+  if(S.sites.some(function(x){return x.id!==id && x.name===s.name})) return {ok:false,msg:'같은 현장명이 이미 있습니다'};
+  S.sites[idx]=s; saveLS(LS_SITES,S.sites);
+  return {ok:true,site:s};
+}
+function pushUndo(rec){
+  S.lastDeleted=rec;
+  if(S.undoTimer) clearTimeout(S.undoTimer);
+  S.undoTimer=setTimeout(function(){ if(S.lastDeleted){S.lastDeleted=null; renderUndo();} }, 9000);
+  renderUndo();
+}
+function deleteSite(id){
+  var idx=-1; S.sites.forEach(function(s,i){if(s.id===id) idx=i});
+  if(idx<0) return null;
+  var site=S.sites[idx];
+  var rec={type:'site', site:site, index:idx,
+    daily:S.daily.filter(function(x){return x.siteId===id}),
+    labor:S.labor.filter(function(x){return x.siteId===id}),
+    materials:S.materials.filter(function(x){return x.siteId===id}),
+    boards:S.boards.filter(function(x){return x.siteId===id})};
+  S.sites.splice(idx,1);
+  S.daily=S.daily.filter(function(x){return x.siteId!==id});
+  S.labor=S.labor.filter(function(x){return x.siteId!==id});
+  S.materials=S.materials.filter(function(x){return x.siteId!==id});
+  S.boards=S.boards.filter(function(x){return x.siteId!==id});
+  if(S.currentSiteId===id){ setCurrentSiteId(''); }
+  saveAll(); saveLS(LS_SITES,S.sites);
+  ensureCurrent();
+  pushUndo(rec);
+  return site;
+}
+function undoDelete(){
+  var ld=S.lastDeleted; if(!ld) return false;
+  if(ld.type==='site'){
+    if(!S.sites.some(function(x){return x.id===ld.site.id})) S.sites.splice(Math.min(ld.index,S.sites.length),0,ld.site);
+    S.daily=S.daily.concat(ld.daily||[]); S.labor=S.labor.concat(ld.labor||[]);
+    S.materials=S.materials.concat(ld.materials||[]); S.boards=S.boards.concat(ld.boards||[]);
+    saveLS(LS_SITES,S.sites); saveAll();
+  } else {
+    var arr=arrOf(ld.type);
+    if(!arr.some(function(x){return x.id===ld.item.id})) arr.splice(Math.min(ld.index,arr.length),0,ld.item);
+    saveLS(ld.type==='daily'?LS_DAILY:(ld.type==='labor'?LS_LABOR:(ld.type==='material'?LS_MAT:LS_BOARD)), arr);
+  }
+  S.lastDeleted=null; ensureCurrent();
+  return true;
+}
+
+/* ---------------- 작업일보 CRUD ---------------- */
+function addDaily(data){
+  var d=normDaily(data);
+  if(!siteById(d.siteId)) return {ok:false,msg:'현장을 먼저 등록하세요'};
+  if(!d.date) return {ok:false,msg:'날짜를 입력해 주세요'};
+  if(!d.today) return {ok:false,msg:'오늘 작업 내용을 입력해 주세요'};
+  if(S.daily.some(function(x){return x.siteId===d.siteId && x.date===d.date})) return {ok:false,msg:'이 날짜의 작업일보가 이미 있습니다 — 목록에서 [수정]하세요'};
+  S.daily.push(d); saveLS(LS_DAILY,S.daily);
+  return {ok:true,report:d};
+}
+function updateDaily(id,data){
+  var idx=-1; S.daily.forEach(function(x,i){if(x.id===id) idx=i});
+  if(idx<0) return {ok:false,msg:'작업일보를 찾을 수 없습니다'};
+  var d=normDaily(Object.assign({},S.daily[idx],data,{id:id}));
+  if(!d.date) return {ok:false,msg:'날짜를 입력해 주세요'};
+  if(!d.today) return {ok:false,msg:'오늘 작업 내용을 입력해 주세요'};
+  if(S.daily.some(function(x){return x.id!==id && x.siteId===d.siteId && x.date===d.date})) return {ok:false,msg:'이 날짜의 작업일보가 이미 있습니다'};
+  S.daily[idx]=d; saveLS(LS_DAILY,S.daily);
+  return {ok:true,report:d};
+}
+function deleteDaily(id){
+  var idx=-1; S.daily.forEach(function(x,i){if(x.id===id) idx=i});
+  if(idx<0) return null;
+  var rec=S.daily[idx]; S.daily.splice(idx,1); saveLS(LS_DAILY,S.daily);
+  if(S.dailyEditId===id) S.dailyEditId=null;
+  pushUndo({type:'daily',item:rec,index:idx});
+  return rec;
+}
+
+/* ---------------- 노무비 CRUD ---------------- */
+function addLabor(data){
+  var r=normLabor(data);
+  if(!siteById(r.siteId)) return {ok:false,msg:'현장을 먼저 등록하세요'};
+  if(!r.date) return {ok:false,msg:'지급일(날짜)을 입력해 주세요'};
+  if(!r.name) return {ok:false,msg:'성명을 입력해 주세요'};
+  if(!(r.days>0)) return {ok:false,msg:'공수를 선택해 주세요'};
+  if(!(r.dailyPay>0)) return {ok:false,msg:'일당을 입력해 주세요'};
+  if(S.labor.some(function(x){return x.siteId===r.siteId && x.date===r.date && x.name===r.name})) return {ok:false,msg:'같은 날짜·성명의 노무비 기록이 이미 있습니다'};
+  S.labor.push(r); saveLS(LS_LABOR,S.labor);
+  return {ok:true,record:r};
+}
+function updateLabor(id,data){
+  var idx=-1; S.labor.forEach(function(x,i){if(x.id===id) idx=i});
+  if(idx<0) return {ok:false,msg:'노무비 기록을 찾을 수 없습니다'};
+  var r=normLabor(Object.assign({},S.labor[idx],data,{id:id}));
+  if(!r.date) return {ok:false,msg:'지급일(날짜)을 입력해 주세요'};
+  if(!r.name) return {ok:false,msg:'성명을 입력해 주세요'};
+  if(!(r.days>0)) return {ok:false,msg:'공수를 선택해 주세요'};
+  if(!(r.dailyPay>0)) return {ok:false,msg:'일당을 입력해 주세요'};
+  if(S.labor.some(function(x){return x.id!==id && x.siteId===r.siteId && x.date===r.date && x.name===r.name})) return {ok:false,msg:'같은 날짜·성명의 노무비 기록이 이미 있습니다'};
+  S.labor[idx]=r; saveLS(LS_LABOR,S.labor);
+  return {ok:true,record:r};
+}
+function deleteLabor(id){
+  var idx=-1; S.labor.forEach(function(x,i){if(x.id===id) idx=i});
+  if(idx<0) return null;
+  var rec=S.labor[idx]; S.labor.splice(idx,1); saveLS(LS_LABOR,S.labor);
+  if(S.laborEditId===id) S.laborEditId=null;
+  pushUndo({type:'labor',item:rec,index:idx});
+  return rec;
+}
+
+/* ---------------- 자재 CRUD ---------------- */
+function addMaterial(data){
+  var m=normMaterial(data);
+  if(!siteById(m.siteId)) return {ok:false,msg:'현장을 먼저 등록하세요'};
+  if(!m.date) return {ok:false,msg:'입고일을 입력해 주세요'};
+  if(!m.name) return {ok:false,msg:'품명을 입력해 주세요'};
+  if(!(m.qty>0)) return {ok:false,msg:'수량을 입력해 주세요'};
+  S.materials.push(m); saveLS(LS_MAT,S.materials);
+  return {ok:true,material:m};
+}
+function updateMaterial(id,data){
+  var idx=-1; S.materials.forEach(function(x,i){if(x.id===id) idx=i});
+  if(idx<0) return {ok:false,msg:'자재 기록을 찾을 수 없습니다'};
+  var m=normMaterial(Object.assign({},S.materials[idx],data,{id:id}));
+  if(!m.date) return {ok:false,msg:'입고일을 입력해 주세요'};
+  if(!m.name) return {ok:false,msg:'품명을 입력해 주세요'};
+  if(!(m.qty>0)) return {ok:false,msg:'수량을 입력해 주세요'};
+  S.materials[idx]=m; saveLS(LS_MAT,S.materials);
+  return {ok:true,material:m};
+}
+function deleteMaterial(id){
+  var idx=-1; S.materials.forEach(function(x,i){if(x.id===id) idx=i});
+  if(idx<0) return null;
+  var rec=S.materials[idx]; S.materials.splice(idx,1); saveLS(LS_MAT,S.materials);
+  if(S.matEditId===id) S.matEditId=null;
+  pushUndo({type:'material',item:rec,index:idx});
+  return rec;
+}
+
+/* ---------------- 사진대지 CRUD ---------------- */
+function addBoard(data){
+  var b=normBoard(data);
+  if(!siteById(b.siteId)) return {ok:false,msg:'현장을 먼저 등록하세요'};
+  if(DEMO && S.boards.length>=DEMO_MAX_BOARDS) return {ok:false,msg:DM.boards||'사진대지 등록 한도에 도달했습니다'};
+  S.boards.push(b); saveLS(LS_BOARD,S.boards);
+  return {ok:true,board:b};
+}
+function updateBoard(id,data){
+  var idx=-1; S.boards.forEach(function(x,i){if(x.id===id) idx=i});
+  if(idx<0) return {ok:false,msg:'사진대지를 찾을 수 없습니다'};
+  var b=normBoard(Object.assign({},S.boards[idx],data,{id:id}));
+  S.boards[idx]=b; saveLS(LS_BOARD,S.boards);
+  return {ok:true,board:b};
+}
+function deleteBoard(id){
+  var idx=-1; S.boards.forEach(function(b,i){if(b.id===id) idx=i});
+  if(idx<0) return null;
+  var b=S.boards[idx]; S.boards.splice(idx,1); saveLS(LS_BOARD,S.boards);
+  if(S.boardEditId===id){ var list=S.boards.filter(function(x){return x.siteId===S.currentSiteId}); S.boardEditId=list.length?list[0].id:''; }
+  pushUndo({type:'board',item:b,index:idx});
+  return b;
+}
+
+/* ---------------- 집계 ---------------- */
+function laborRecords(siteId, ym){
+  return S.labor.filter(function(r){return r.siteId===siteId && (!ym || r.date.slice(0,7)===ym)})
+    .sort(function(a,b){ if(a.date!==b.date) return a.date<b.date?-1:1; return a.name<b.name?-1:(a.name>b.name?1:0); });
+}
+function laborRow(r){ var c=calcLabor(r.dailyPay, r.days, {employment:r.employment!==false}); return Object.assign({}, r, c, {employmentOn:(r.employment!==false)}); }
+function laborSummary(siteId, ym){
+  var rows=laborRecords(siteId, ym).map(laborRow);
+  var o={rows:rows,count:rows.length,workers:0,days:0,gross:0,deduction:0,taxable:0,incomeTax:0,localTax:0,employment:0,deductTotal:0,net:0,byWorker:[]};
+  var map={};
+  rows.forEach(function(r){
+    o.days+=r.days; o.gross+=r.gross; o.deduction+=r.deduction; o.taxable+=r.taxable;
+    o.incomeTax+=r.incomeTax; o.localTax+=r.localTax; o.employment+=r.employment; o.deductTotal+=r.deductTotal; o.net+=r.net;
+    var w=map[r.name];
+    if(!w){ w={name:r.name, role:r.role||'', count:0, days:0, gross:0, incomeTax:0, localTax:0, employment:0, deductTotal:0, net:0}; map[r.name]=w; }
+    if(!w.role && r.role) w.role=r.role;
+    w.count++; w.days+=r.days; w.gross+=r.gross; w.incomeTax+=r.incomeTax; w.localTax+=r.localTax;
+    w.employment+=r.employment; w.deductTotal+=r.deductTotal; w.net+=r.net;
+  });
+  o.days=Math.round(o.days*100)/100;
+  o.byWorker=Object.keys(map).map(function(k){ var w=map[k]; w.days=Math.round(w.days*100)/100; return w; })
+    .sort(function(a,b){ return a.name<b.name?-1:(a.name>b.name?1:0); });
+  o.workers=o.byWorker.length;
+  return o;
+}
+function laborOnDate(siteId, date){
+  var rows=S.labor.filter(function(r){return r.siteId===siteId && r.date===date}).map(laborRow);
+  var names={}, days=0, gross=0, net=0;
+  rows.forEach(function(r){ names[r.name]=1; days+=r.days; gross+=r.gross; net+=r.net; });
+  return {count:rows.length, workers:Object.keys(names).length, days:Math.round(days*100)/100, gross:gross, net:net, rows:rows};
+}
+function materialRows(siteId){
+  return S.materials.filter(function(m){return m.siteId===siteId})
+    .sort(function(a,b){ if(a.date!==b.date) return a.date<b.date?-1:1; return a.name<b.name?-1:(a.name>b.name?1:0); })
+    .map(function(m){ return Object.assign({}, m, {amount:Math.round(m.qty*m.unitPrice)}); });
+}
+function materialSummary(siteId){
+  var rows=materialRows(siteId);
+  var o={rows:rows,count:rows.length,totalAmount:0,confirmedCount:0,confirmedAmount:0,pendingCount:0,pendingAmount:0,confirmedRate:0};
+  rows.forEach(function(r){ o.totalAmount+=r.amount; if(r.received){o.confirmedCount++; o.confirmedAmount+=r.amount;} else {o.pendingCount++; o.pendingAmount+=r.amount;} });
+  o.confirmedRate=o.totalAmount>0?Math.round(o.confirmedAmount/o.totalAmount*100):0;
+  return o;
+}
+function siteStats(siteId){
+  var o={daily:0,labor:0,materials:0,materialAmount:0,boards:0,photos:0};
+  S.daily.forEach(function(d){if(d.siteId===siteId) o.daily++;});
+  S.labor.forEach(function(r){if(r.siteId===siteId) o.labor++;});
+  S.materials.forEach(function(m){if(m.siteId===siteId){o.materials++; o.materialAmount+=Math.round(m.qty*m.unitPrice);}});
+  S.boards.forEach(function(b){if(b.siteId===siteId){o.boards++; o.photos+=b.photos.length;}});
+  return o;
+}
+function latestDaily(siteId){
+  var list=S.daily.filter(function(d){return d.siteId===siteId}).sort(function(a,b){return a.date<b.date?1:(a.date>b.date?-1:0)});
+  return list.length?list[0]:null;
+}
+function dailyList(siteId){
+  return S.daily.filter(function(d){return d.siteId===siteId}).sort(function(a,b){return a.date<b.date?1:(a.date>b.date?-1:0)});
+}
+
+/* ---------------- CSV·백업 ---------------- */
+function sanitizeCell(v){
+  var s=String(v==null?'':v);
+  if(/^[\s]*[=+\-@]/.test(s)||/^[\t\r]/.test(s)) return "'"+s;
+  return s;
+}
+function toCsv(rows){
+  return '\ufeff'+rows.map(function(r){
+    return r.map(function(c){
+      var s=String(c==null?'':c);
+      if(/[",\r\n]/.test(s)) return '"'+s.replace(/"/g,'""')+'"';
+      return s;
+    }).join(',');
+  }).join('\r\n')+'\r\n';
+}
+function csvLaborText(siteId, ym){
+  var site=siteById(siteId)||{}; var sum=laborSummary(siteId, ym);
+  var rows=[['지급일','현장명','성명','직종','공수','일당','지급액','근로소득공제','과세표준','소득세','지방소득세','고용보험','공제계','실지급액','비고']];
+  sum.rows.forEach(function(r){
+    rows.push([r.date,sanitizeCell(site.name),sanitizeCell(r.name),sanitizeCell(r.role),r.days,r.dailyPay,r.gross,r.deduction,r.taxable,r.incomeTax,r.localTax,r.employment,r.deductTotal,r.net,sanitizeCell(r.memo)]);
+  });
+  rows.push(['합계','','','',sum.days,'',sum.gross,sum.deduction,sum.taxable,sum.incomeTax,sum.localTax,sum.employment,sum.deductTotal,sum.net,'']);
+  rows.push([]);
+  rows.push(['[요약]','현장',sanitizeCell(site.name||''),'기준월',ym||'전체','인원',sum.workers+'명','건수',sum.count+'건']);
+  return toCsv(rows);
+}
+function csvMaterialText(siteId){
+  var site=siteById(siteId)||{}; var sum=materialSummary(siteId);
+  var rows=[['입고일','현장명','품명','규격','수량','단위','단가','금액','공급처','입고확인','비고']];
+  sum.rows.forEach(function(r){
+    rows.push([r.date,sanitizeCell(site.name),sanitizeCell(r.name),sanitizeCell(r.spec),r.qty,sanitizeCell(r.unit),r.unitPrice,r.amount,sanitizeCell(r.supplier),r.received?'Y':'N',sanitizeCell(r.memo)]);
+  });
+  rows.push(['합계','','','','','','',sum.totalAmount,'','','입고확인 '+sum.confirmedCount+'건 '+sum.confirmedAmount+'원 / 미확인 '+sum.pendingCount+'건 '+sum.pendingAmount+'원']);
+  return toCsv(rows);
+}
+function download(name, text, mime){
+  var blob=new Blob([text],{type:mime||'text/csv;charset=utf-8'});
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement('a'); a.href=url; a.download=name;
+  document.body.appendChild(a); a.click();
+  setTimeout(function(){ document.body.removeChild(a); URL.revokeObjectURL(url); }, 1200);
+}
+function backupObj(){
+  return {app:'SiteDocKit', version:1, exportedAt:new Date().toISOString(),
+    sites:S.sites, daily:S.daily, labor:S.labor, materials:S.materials, boards:S.boards,
+    settings:{company:S.settings.company, rep:S.settings.rep, contact:S.settings.contact, currentSiteId:S.currentSiteId}};
+}
+function restoreBackup(text){
+  try{
+    var o=JSON.parse(text);
+    if(!o || !Array.isArray(o.sites)) return {ok:false,msg:'백업 파일 형식이 아닙니다'};
+    S.sites=o.sites.map(normSite);
+    S.daily=(Array.isArray(o.daily)?o.daily:[]).map(normDaily);
+    S.labor=(Array.isArray(o.labor)?o.labor:[]).map(normLabor);
+    S.materials=(Array.isArray(o.materials)?o.materials:[]).map(normMaterial);
+    S.boards=(Array.isArray(o.boards)?o.boards:[]).map(normBoard);
+    var st=o.settings||{};
+    S.settings={company:String(st.company||'○○전기조명'), rep:String(st.rep||''), contact:String(st.contact||''), currentSiteId:String(st.currentSiteId||'')};
+    S.currentSiteId=S.settings.currentSiteId;
+    S.siteEditId=null; S.dailyEditId=null; S.laborEditId=null; S.matEditId=null; S.boardEditId=null;
+    S.lastDeleted=null; S.laborMonth=currentYm(); S.dataMonth=S.laborMonth;
+    ensureCurrent();
+    var ok=saveAll() && saveLS(LS_SET,S.settings);
+    fillSettings(); resetSiteForm(); resetDailyForm(); resetLaborForm(); resetMatForm();
+    renderAll();
+    if(!ok) return {ok:false,msg:'저장 공간이 부족해 일부만 저장했습니다'};
+    return {ok:true,sites:S.sites.length,daily:S.daily.length,labor:S.labor.length,materials:S.materials.length,boards:S.boards.length};
+  }catch(e){ return {ok:false,msg:'백업 파일을 읽지 못했습니다'} }
+}
+function resetAll(){
+  S.sites=[]; S.daily=[]; S.labor=[]; S.materials=[]; S.boards=[];
+  S.settings={company:'○○전기조명',rep:'',contact:'',currentSiteId:''};
+  S.currentSiteId=''; S.siteEditId=null; S.dailyEditId=null; S.laborEditId=null; S.matEditId=null; S.boardEditId=null;
+  S.lastDeleted=null; S.dataMonth=''; S.laborMonth=currentYm();
+  saveAll(); saveLS(LS_SET,S.settings);
+  fillSettings(); resetSiteForm(); resetLaborForm(); resetMatForm(); resetDailyForm(); renderAll();
+}
+
+/* ---------------- 인쇄 문서 ---------------- */
+function wmHtml(){ return DEMO ? '<div class="wm">'+esc(DM.wm||'')+'</div>' : ''; }
+function companyLine(){
+  var st=S.settings||{};
+  var a=[st.company||''];
+  if(st.rep) a.push('대표 '+st.rep);
+  if(st.contact) a.push(st.contact);
+  return a.join(' · ');
+}
+function dailySheetHtml(d){
+  d=d||{}; var site=siteById(d.siteId)||{};
+  var lw=laborOnDate(d.siteId, d.date);
+  var H=[];
+  H.push(wmHtml());
+  H.push('<div class="sheet-head"><h1>작 업 일 보</h1><div class="sheet-sub">'+esc(site.name||'')+'<br>'+esc(longDate(d.date))+' ('+esc(weekdayKo(d.date)||'')+')</div></div>');
+  H.push('<table class="sheet-tbl"><colgroup><col style="width:16%"><col style="width:34%"><col style="width:16%"><col style="width:34%"></colgroup><tbody>');
+  H.push('<tr><th>현장명</th><td>'+esc(site.name||'')+'</td><th>발주처</th><td>'+esc(site.client||'')+'</td></tr>');
+  H.push('<tr><th>공종</th><td>'+esc(d.trade||site.trade||'')+'</td><th>공사기간</th><td>'+esc((site.start||'')+(site.end?' ~ '+site.end:''))+'</td></tr>');
+  H.push('<tr><th>날짜</th><td>'+esc(d.date||'')+' ('+esc(weekdayKo(d.date)||'')+')</td><th>날씨</th><td>'+esc(d.weather||'')+'</td></tr>');
+  H.push('<tr><th>투입인원</th><td>'+esc(String(d.workers||0))+'명</td><th>작성자</th><td>'+esc(d.author||site.manager||'')+'</td></tr>');
+  H.push('<tr><th>현장주소</th><td colspan="3">'+esc(site.addr||'')+'</td></tr>');
+  H.push('</tbody></table>');
+  H.push('<h2 class="sheet-h">오늘 작업 내용</h2><div class="sbox">'+esc(d.today||'')+'</div>');
+  H.push('<h2 class="sheet-h">내일 예정 작업</h2><div class="sbox">'+esc(d.tomorrow||'')+'</div>');
+  H.push('<h2 class="sheet-h">특이사항 (안전 · 자재 · 민원)</h2><div class="sbox">'+esc(d.notes||'')+'</div>');
+  H.push('<h2 class="sheet-h">노무 현황</h2>');
+  if(lw.count){
+    H.push('<table class="sheet-tbl"><thead><tr><th>인원</th><th class="num">공수 합계</th><th class="num">노무비 지급액</th><th class="num">공제 합계</th><th class="num">실지급액</th></tr></thead><tbody>'+
+      '<tr><td>'+lw.workers+'명</td><td class="num">'+lw.days+'</td><td class="num">'+won(lw.gross)+'</td><td class="num">'+won(Math.round((lw.gross-lw.net)*100)/100)+'</td><td class="num">'+won(lw.net)+'</td></tr></tbody></table>');
+  } else {
+    H.push('<div class="sbox">이 날짜의 노무비 기록이 없습니다.</div>');
+  }
+  H.push('<div class="signrow"><div class="signcol"><div class="signlabel">작성자 (현장대리인)</div><div class="signname">'+esc(d.author||site.manager||'')+'</div><span class="signline"></span></div>'+
+    '<div class="signcol"><div class="signlabel">확인자 (발주처 감독)</div><div class="signname">&nbsp;</div><span class="signline"></span></div></div>');
+  H.push('<p class="sheet-note">시공사: '+esc(companyLine())+' — 위 내용은 작업일보이며 세금계산서·공문을 대신하지 않습니다.</p>');
+  return H.join('');
+}
+function laborSheetHtml(siteId, ym){
+  var site=siteById(siteId)||{}; var sum=laborSummary(siteId, ym);
+  var H=[];
+  H.push(wmHtml());
+  H.push('<div class="sheet-head"><h1 class="sm">일용직 노무비 대장</h1><div class="sheet-sub">'+esc(site.name||'')+'<br>'+esc(monthLabel(ym))+'</div></div>');
+  H.push('<table class="sheet-tbl"><colgroup><col style="width:5%"><col style="width:7%"><col style="width:10%"><col style="width:11%"><col style="width:6%"><col style="width:8%"><col style="width:9%"><col style="width:8%"><col style="width:8%"><col style="width:8%"><col style="width:9%"><col style="width:11%"></colgroup>');
+  H.push('<thead><tr><th>연번</th><th>지급일</th><th>성명</th><th>직종</th><th class="num">공수</th><th class="num">일당</th><th class="num">지급액</th><th class="num">소득세</th><th class="num">지방소득세</th><th class="num">고용보험</th><th class="num">실지급액</th><th>수령(서명)</th></tr></thead><tbody>');
+  if(!sum.rows.length) H.push('<tr><td colspan="12" style="text-align:center">해당 월의 노무비 기록이 없습니다.</td></tr>');
+  sum.rows.forEach(function(r,i){
+    H.push('<tr><td>'+(i+1)+'</td><td>'+esc(r.date?r.date.slice(5):'')+'</td><td>'+esc(r.name)+'</td><td>'+esc(r.role||'')+'</td><td class="num">'+r.days+'</td><td class="num">'+comma(r.dailyPay)+'</td><td class="num">'+comma(r.gross)+'</td><td class="num">'+comma(r.incomeTax)+'</td><td class="num">'+comma(r.localTax)+'</td><td class="num">'+comma(r.employment)+'</td><td class="num">'+comma(r.net)+'</td><td></td></tr>');
+  });
+  H.push('<tr class="sum"><td colspan="4">합계 ('+sum.count+'건 · '+sum.workers+'명)</td><td class="num">'+sum.days+'</td><td></td><td class="num">'+comma(sum.gross)+'</td><td class="num">'+comma(sum.incomeTax)+'</td><td class="num">'+comma(sum.localTax)+'</td><td class="num">'+comma(sum.employment)+'</td><td class="num">'+comma(sum.net)+'</td><td></td></tr>');
+  H.push('</tbody></table>');
+  H.push('<h2 class="sheet-h">근로자별 합계</h2>');
+  H.push('<table class="sheet-tbl"><thead><tr><th>성명</th><th>직종</th><th class="num">건수</th><th class="num">공수</th><th class="num">지급액</th><th class="num">소득세+지방소득세</th><th class="num">고용보험</th><th class="num">실지급액</th></tr></thead><tbody>');
+  if(!sum.byWorker.length) H.push('<tr><td colspan="8" style="text-align:center">—</td></tr>');
+  sum.byWorker.forEach(function(w){
+    H.push('<tr><td>'+esc(w.name)+'</td><td>'+esc(w.role||'')+'</td><td class="num">'+w.count+'</td><td class="num">'+w.days+'</td><td class="num">'+comma(w.gross)+'</td><td class="num">'+comma(w.incomeTax+w.localTax)+'</td><td class="num">'+comma(w.employment)+'</td><td class="num">'+comma(w.net)+'</td></tr>');
+  });
+  H.push('</tbody></table>');
+  H.push('<p class="sheet-note">계산 기준: 일급여에서 1일 150,000원 근로소득공제 → 과세표준 × 45% × 6%(2.7%) 소득세(10원 미만 절사, 1,000원 미만은 소액부징수로 0원) · 지방소득세는 소득세의 10%(10원 미만 절사) · 고용보험 0.9%(급여 기준, 65세 이상 등 제외자는 0원). 실제 원천세·보험료는 근로 형태와 세법에 따라 달라질 수 있습니다.</p>');
+  H.push('<div class="signrow"><div class="signcol"><div class="signlabel">작성자 (현장대리인)</div><div class="signname">'+esc(site.manager||'')+'</div><span class="signline"></span></div><div class="signcol"><div class="signlabel">확인자</div><div class="signname">&nbsp;</div><span class="signline"></span></div></div>');
+  H.push('<p class="sheet-note">시공사: '+esc(companyLine())+'</p>');
+  return H.join('');
+}
+function materialSheetHtml(siteId){
+  var site=siteById(siteId)||{}; var sum=materialSummary(siteId);
+  var H=[];
+  H.push(wmHtml());
+  H.push('<div class="sheet-head"><h1 class="sm">자재 반입·발주 검수표</h1><div class="sheet-sub">'+esc(site.name||'')+'<br>출력일 '+esc(longDate(todayIso()))+'</div></div>');
+  H.push('<table class="sheet-tbl"><colgroup><col style="width:5%"><col style="width:8%"><col style="width:16%"><col style="width:15%"><col style="width:7%"><col style="width:6%"><col style="width:9%"><col style="width:10%"><col style="width:12%"><col style="width:7%"><col style="width:5%"></colgroup>');
+  H.push('<thead><tr><th>연번</th><th>입고일</th><th>품명</th><th>규격</th><th class="num">수량</th><th>단위</th><th class="num">단가</th><th class="num">금액</th><th>공급처</th><th>입고확인</th><th>비고</th></tr></thead><tbody>');
+  if(!sum.rows.length) H.push('<tr><td colspan="11" style="text-align:center">등록된 자재 기록이 없습니다.</td></tr>');
+  sum.rows.forEach(function(r,i){
+    H.push('<tr><td>'+(i+1)+'</td><td>'+esc(r.date?r.date.slice(5):'')+'</td><td>'+esc(r.name)+'</td><td>'+esc(r.spec||'')+'</td><td class="num">'+r.qty+'</td><td>'+esc(r.unit)+'</td><td class="num">'+comma(r.unitPrice)+'</td><td class="num">'+comma(r.amount)+'</td><td>'+esc(r.supplier||'')+'</td><td>'+(r.received?'확인':'미확인')+'</td><td>'+esc(r.memo||'')+'</td></tr>');
+  });
+  H.push('<tr class="sum"><td colspan="7">합계 ('+sum.count+'건)</td><td class="num">'+comma(sum.totalAmount)+'</td><td colspan="3">입고확인 '+sum.confirmedCount+'건 '+comma(sum.confirmedAmount)+'원 · 미확인 '+sum.pendingCount+'건 '+comma(sum.pendingAmount)+'원</td></tr>');
+  H.push('</tbody></table>');
+  H.push('<div class="signrow"><div class="signcol"><div class="signlabel">검수자 (현장대리인)</div><div class="signname">'+esc(site.manager||'')+'</div><span class="signline"></span></div><div class="signcol"><div class="signlabel">확인자 (발주처 감독)</div><div class="signname">&nbsp;</div><span class="signline"></span></div></div>');
+  H.push('<p class="sheet-note">시공사: '+esc(companyLine())+' — 위 검수표는 자재 반입·입고 확인 기록이며 세금계산서를 대신하지 않습니다.</p>');
+  return H.join('');
+}
+function photoSheetHtml(boardId){
+  var b=boardById(boardId); if(!b) return null;
+  var site=siteById(b.siteId)||{};
+  var per={2:2,4:4,6:6}[b.layout]||4;
+  var photos=b.photos||[];
+  var chunks=[]; for(var i=0;i<photos.length;i+=per) chunks.push(photos.slice(i,i+per));
+  if(!chunks.length) chunks=[[]];
+  var H=[];
+  chunks.forEach(function(ch,ci){
+    H.push('<div class="photo-page">');
+    H.push(wmHtml());
+    H.push('<div class="pp-head"><div><div class="pp-title">시 공 사 진 대 지</div><div class="pp-sub">'+esc(b.title||'')+'</div></div>'+
+      '<div class="pp-meta">현장: '+esc(site.name||'')+'<br>위치: '+esc(b.location||'-')+' · 촬영일: '+esc(b.shotDate||'-')+'<br>'+esc(String(b.layout))+'분할 · '+(ci+1)+' / '+chunks.length+'쪽</div></div>');
+    if(!ch.length){
+      H.push('<div class="pp-empty">사진이 없습니다 — 사진대지 편집에서 사진을 추가하세요.</div>');
+    } else {
+      H.push('<div class="p-grid lay-'+b.layout+'">');
+      ch.forEach(function(p){
+        var tag=(p.phase && PHASE_LABEL[p.phase])?'<span class="ph-tag ph-'+p.phase+'">'+PHASE_LABEL[p.phase]+'</span>':'';
+        H.push('<figure class="pc"><div class="pc-img"><img src="'+esc(p.data)+'" alt=""></div><figcaption>'+tag+'<span class="pc-cap">'+esc(p.caption||'(캡션 없음)')+'</span></figcaption></figure>');
+      });
+      H.push('</div>');
+    }
+    H.push('<div class="pp-foot">'+esc(companyLine())+' · '+esc(site.name||'')+(b.shotDate?' · '+esc(b.shotDate):'')+'</div>');
+    H.push('</div>');
+  });
+  return H.join('');
+}
+function sheetHtml(kind, id){
+  if(kind==='daily'){
+    var d=(id?dailyById(id):(dailyById(S.dailyEditId)||latestDaily(S.currentSiteId)));
+    if(!d){ toast('인쇄할 작업일보를 선택하거나 먼저 저장하세요'); return null; }
+    return dailySheetHtml(d);
+  }
+  if(kind==='labor'){
+    if(!siteById(S.currentSiteId)){ toast('현장을 먼저 등록하세요'); return null; }
+    return laborSheetHtml(S.currentSiteId, S.laborMonth||currentYm());
+  }
+  if(kind==='material'){
+    if(!siteById(S.currentSiteId)){ toast('현장을 먼저 등록하세요'); return null; }
+    return materialSheetHtml(S.currentSiteId);
+  }
+  if(kind==='photo'){
+    var bid=id||S.boardEditId; var b=boardById(bid);
+    if(!b){ toast('인쇄할 사진대지를 먼저 선택하세요'); return null; }
+    return photoSheetHtml(bid);
+  }
+  return null;
+}
+function renderPrint(kind, id){
+  var html=sheetHtml(kind, id);
+  if(html==null) return false;
+  var sh=$('sheet'); if(sh) sh.innerHTML=html;
+  S.lastPrint={kind:kind, id:id||S.boardEditId||'', html:html};
+  return true;
+}
+function printDoc(kind, id){
+  if(!renderPrint(kind, id)) return false;
+  try{ window.print(); }catch(e){}
+  return true;
+}
+
+/* ---------------- 화면 렌더 ---------------- */
+function fillSettings(){
+  var st=S.settings||{};
+  if($('setCompany')) $('setCompany').value=st.company||'';
+  if($('setRep')) $('setRep').value=st.rep||'';
+  if($('setContact')) $('setContact').value=st.contact||'';
+}
+function renderUndo(){
+  var el=$('undoBar'); if(!el) return;
+  var ld=S.lastDeleted;
+  if(!ld){ el.innerHTML=''; return; }
+  var labels={site:'현장',daily:'작업일보',labor:'노무비 기록',material:'자재 기록',board:'사진대지'};
+  var label=labels[ld.type]||'항목';
+  var name=ld.type==='site'?ld.site.name:(ld.item.name||ld.item.title||ld.item.date||'');
+  el.innerHTML='<div class="undobar"><span>「'+esc(name)+'」 '+esc(label)+' 삭제됨</span><button type="button" class="sm ghost" data-undo="1">되돌리기</button></div>';
+}
+function renderSiteBar(){
+  var sel=$('curSite'); if(!sel) return;
+  if(!S.sites.length){
+    sel.innerHTML='<option value="">등록된 현장 없음</option>'; sel.value='';
+    if($('curSiteInfo')) $('curSiteInfo').textContent='[현장·일보] 탭에서 현장을 먼저 등록하세요.';
+    return;
+  }
+  sel.innerHTML=S.sites.map(function(s){return '<option value="'+esc(s.id)+'">'+esc(s.name)+(s.client?' — '+esc(s.client):'')+'</option>'}).join('');
+  sel.value=S.currentSiteId;
+  var site=siteById(S.currentSiteId), stt=siteStats(S.currentSiteId);
+  if(site && $('curSiteInfo')){
+    $('curSiteInfo').innerHTML='<b>'+esc(site.trade||'공종 미입력')+'</b> · '+esc((site.start||'?')+' ~ '+(site.end||'?'))+' · 일보 '+stt.daily+'건 · 노무 '+stt.labor+'건 · 자재 '+stt.materials+'건 · 사진대지 '+stt.boards+'장';
+  }
+}
+function renderSites(){
+  var totals={daily:0,mat:0,boards:0,photos:0};
+  S.sites.forEach(function(s){ var t=siteStats(s.id); totals.daily+=t.daily; totals.mat+=t.materialAmount; totals.boards+=t.boards; totals.photos+=t.photos; });
+  var monthNet=0;
+  S.sites.forEach(function(s){ monthNet+=laborSummary(s.id, currentYm()).net; });
+  if($('siteKpis')){
+    $('siteKpis').innerHTML=
+      '<div class="kpi"><span>현장</span><b>'+S.sites.length+'곳</b><i>등록된 현장 수</i></div>'+
+      '<div class="kpi"><span>작업일보</span><b>'+totals.daily+'건</b><i>전체 현장</i></div>'+
+      '<div class="kpi ok"><span>이번 달 노무 실지급</span><b>'+won(monthNet)+'</b><i>'+esc(monthLabel(currentYm()))+' · 전체 현장</i></div>'+
+      '<div class="kpi"><span>자재비 누계</span><b>'+won(totals.mat)+'</b><i>전체 현장</i></div>'+
+      '<div class="kpi"><span>사진대지</span><b>'+totals.boards+'장</b><i>사진 '+totals.photos+'장</i></div>';
+  }
+  if(!$('siteTable')) return;
+  if(!S.sites.length){
+    $('siteTable').innerHTML='<div class="empty">등록된 현장이 없습니다 — 아래 [현장 등록]에서 첫 현장을 추가하세요.</div>';
+    return;
+  }
+  var rows=S.sites.map(function(s){
+    var t=siteStats(s.id), cur=(s.id===S.currentSiteId);
+    return '<tr class="'+(cur?'cur':'')+'">'+
+      '<td class="nw">'+(cur?'<span class="badge info">현재</span>':'<button type="button" class="sm ghost" data-pick="'+esc(s.id)+'">사용</button>')+'</td>'+
+      '<td><b>'+esc(s.name)+'</b>'+(s.memo?'<span class="sub2">'+esc(s.memo)+'</span>':'')+'</td>'+
+      '<td>'+esc(s.client||'')+'</td>'+
+      '<td class="nw">'+esc(s.trade||'')+'</td>'+
+      '<td class="nw">'+esc((s.start||'')+(s.end?' ~ '+s.end:''))+'</td>'+
+      '<td class="num">'+t.daily+'</td>'+
+      '<td class="num">'+t.labor+'</td>'+
+      '<td class="num">'+won(t.materialAmount)+'</td>'+
+      '<td class="num">'+t.boards+'</td>'+
+      '<td class="nw"><button type="button" class="sm ghost" data-sedit="'+esc(s.id)+'">수정</button> <button type="button" class="sm ghost" data-sdel="'+esc(s.id)+'">삭제</button></td>'+
+    '</tr>';
+  }).join('');
+  $('siteTable').innerHTML='<table class="data sites"><thead><tr><th>현재</th><th>현장명</th><th>발주처</th><th>공종</th><th>공사기간</th><th class="num">일보</th><th class="num">노무</th><th class="num">자재비</th><th class="num">사진대지</th><th>관리</th></tr></thead><tbody>'+rows+'</tbody></table>';
+}
+function renderDaily(){
+  var el=$('dailyTable'); if(!el) return;
+  var site=siteById(S.currentSiteId);
+  if(!site){
+    el.innerHTML='<div class="empty">현장을 먼저 등록하세요 — [현장 등록]에서 첫 현장을 추가하면 작업일보를 작성할 수 있습니다.</div>';
+    updateDailyHint(); return;
+  }
+  var rows=dailyList(site.id);
+  if(!rows.length){
+    el.innerHTML='<div class="empty">등록된 작업일보가 없습니다 — 아래에서 오늘 일보를 작성해 보세요.</div>';
+  } else {
+    var body=rows.map(function(d){
+      return '<tr'+(d.id===S.dailyEditId?' class="cur"':'')+'>'+
+        '<td class="nw"><b>'+esc(d.date)+'</b> <span class="sub2" style="display:inline">('+esc(weekdayKo(d.date))+')</span></td>'+
+        '<td class="nw">'+esc(d.weather||'')+'</td>'+
+        '<td class="nw">'+esc(d.trade||'')+'</td>'+
+        '<td class="num">'+d.workers+'명</td>'+
+        '<td>'+esc(cut(d.today,34))+'</td>'+
+        '<td>'+esc(cut(d.tomorrow,26))+'</td>'+
+        '<td class="nw"><button type="button" class="sm ghost" data-dprint="'+esc(d.id)+'">인쇄</button> <button type="button" class="sm ghost" data-dedit="'+esc(d.id)+'">수정</button> <button type="button" class="sm ghost" data-ddel="'+esc(d.id)+'">삭제</button></td>'+
+      '</tr>';
+    }).join('');
+    el.innerHTML='<table class="data daily"><thead><tr><th>날짜</th><th>날씨</th><th>공종</th><th class="num">인원</th><th>오늘 작업</th><th>내일 예정</th><th>관리</th></tr></thead><tbody>'+body+'</tbody></table>';
+  }
+  updateDailyHint();
+}
+function renderLabor(){
+  var site=siteById(S.currentSiteId);
+  var ym=S.laborMonth||currentYm();
+  if($('laborMonth')) $('laborMonth').value=ym;
+  if(!$('laborTable')) return;
+  if(!site){
+    $('laborKpis').innerHTML='';
+    $('laborTable').innerHTML='<div class="empty">현장을 먼저 등록하세요 — [현장·일보] 탭에서 현장을 등록하면 일용직 노무비를 기록할 수 있습니다.</div>';
+    $('laborNote').textContent='';
+    return;
+  }
+  var sum=laborSummary(site.id, ym);
+  var taxSum=sum.incomeTax+sum.localTax;
+  $('laborKpis').innerHTML=
+    '<div class="kpi"><span>총 지급액</span><b>'+won(sum.gross)+'</b><i>'+sum.count+'건 · '+sum.workers+'명 · '+sum.days+'공수</i></div>'+
+    '<div class="kpi warn"><span>원천세 (소득세+지방)</span><b>'+won(taxSum)+'</b><i>소득세 '+won(sum.incomeTax)+' + 지방 '+won(sum.localTax)+'</i></div>'+
+    '<div class="kpi"><span>고용보험 (0.9%)</span><b>'+won(sum.employment)+'</b><i>제외자 반영</i></div>'+
+    '<div class="kpi hero"><span>실지급액</span><b>'+won(sum.net)+'</b><i>지급액 − 공제계 '+won(sum.deductTotal)+'</i></div>'+
+    '<div class="kpi"><span>근로소득공제</span><b>'+won(sum.deduction)+'</b><i>일 150,000원 기준</i></div>';
+  if(!sum.rows.length){
+    $('laborTable').innerHTML='<div class="empty">'+esc(monthLabel(ym))+'에 등록된 노무비 기록이 없습니다 — 아래에서 기록을 추가하세요.</div>';
+  } else {
+    var body=sum.rows.map(function(r){
+      var taxCell=r.exempt?'0원<span class="sub2">소액부징수</span>':won(r.incomeTax);
+      var empCell=(r.employmentOn===false)?'0원<span class="sub2">제외</span>':won(r.employment);
+      return '<tr'+(r.id===S.laborEditId?' class="cur"':'')+'>'+
+        '<td class="nw">'+esc(r.date)+'</td>'+
+        '<td class="nw"><b>'+esc(r.name)+'</b></td>'+
+        '<td class="nw">'+esc(r.role||'')+'</td>'+
+        '<td class="num">'+r.days+'</td>'+
+        '<td class="num">'+comma(r.dailyPay)+'</td>'+
+        '<td class="num">'+comma(r.gross)+'</td>'+
+        '<td class="num">'+taxCell+'</td>'+
+        '<td class="num">'+won(r.localTax)+'</td>'+
+        '<td class="num">'+empCell+'</td>'+
+        '<td class="num"><b>'+comma(r.net)+'</b></td>'+
+        '<td class="nw"><button type="button" class="sm ghost" data-ledit="'+esc(r.id)+'">수정</button> <button type="button" class="sm ghost" data-ldel="'+esc(r.id)+'">삭제</button></td>'+
+      '</tr>';
+    }).join('');
+    var foot='<tr class="total"><td colspan="3">합계 ('+sum.count+'건 · '+sum.workers+'명)</td><td class="num">'+sum.days+'</td><td></td><td class="num">'+comma(sum.gross)+'</td><td class="num">'+comma(sum.incomeTax)+'</td><td class="num">'+comma(sum.localTax)+'</td><td class="num">'+comma(sum.employment)+'</td><td class="num">'+comma(sum.net)+'</td><td></td></tr>';
+    $('laborTable').innerHTML='<table class="data labor"><thead><tr><th>지급일</th><th>성명</th><th>직종</th><th class="num">공수</th><th class="num">일당</th><th class="num">지급액</th><th class="num">소득세</th><th class="num">지방소득세</th><th class="num">고용보험</th><th class="num">실지급액</th><th>관리</th></tr></thead><tbody>'+body+'<tfoot>'+foot+'</tfoot></table>';
+  }
+  $('laborNote').innerHTML='<b>'+esc(monthLabel(ym))+'</b> · '+esc(site.name)+' — 일급여에서 150,000원 근로소득공제 → 과세표준 × 45% × 6%(2.7%) 소득세(10원 미만 절사, 1,000원 미만 소액부징수) · 지방소득세 소득세의 10% · 고용보험 0.9%(급여 기준). 공제 내역은 각 행의 숫자와 월별 대장 인쇄물에서 확인하세요.';
+}
+function renderMaterials(){
+  var site=siteById(S.currentSiteId);
+  if(!$('matTable')) return;
+  if(!site){
+    $('matKpis').innerHTML='';
+    $('matTable').innerHTML='<div class="empty">현장을 먼저 등록하세요 — [현장·일보] 탭에서 현장을 등록하면 자재 반입검수표를 작성할 수 있습니다.</div>';
+    $('matNote').textContent='';
+    return;
+  }
+  var sum=materialSummary(site.id);
+  $('matKpis').innerHTML=
+    '<div class="kpi"><span>품목</span><b>'+sum.count+'건</b><i>등록된 자재 기록</i></div>'+
+    '<div class="kpi hero"><span>자재비 누계</span><b>'+won(sum.totalAmount)+'</b><i>수량 × 단가 합계</i></div>'+
+    '<div class="kpi ok"><span>입고 확인</span><b>'+won(sum.confirmedAmount)+'</b><i>'+sum.confirmedCount+'건 · '+sum.confirmedRate+'%</i></div>'+
+    '<div class="kpi'+(sum.pendingCount?' warn':'')+'"><span>미확인</span><b>'+won(sum.pendingAmount)+'</b><i>'+sum.pendingCount+'건 · 입고확인 필요</i></div>';
+  if(!sum.rows.length){
+    $('matTable').innerHTML='<div class="empty">등록된 자재 기록이 없습니다 — 아래에서 반입 자재를 추가하세요.</div>';
+  } else {
+    var body=sum.rows.map(function(r){
+      return '<tr'+(r.id===S.matEditId?' class="cur"':'')+'>'+
+        '<td class="nw">'+esc(r.date)+'</td>'+
+        '<td><b>'+esc(r.name)+'</b>'+(r.memo?'<span class="sub2">'+esc(r.memo)+'</span>':'')+'</td>'+
+        '<td>'+esc(r.spec||'')+'</td>'+
+        '<td class="num">'+r.qty+' '+esc(r.unit)+'</td>'+
+        '<td class="num">'+comma(r.unitPrice)+'</td>'+
+        '<td class="num"><b>'+comma(r.amount)+'</b></td>'+
+        '<td>'+esc(r.supplier||'')+'</td>'+
+        '<td class="nw"><label style="display:inline;margin:0;font-size:12px"><input type="checkbox" data-ok="'+esc(r.id)+'"'+(r.received?' checked':'')+' style="width:auto;vertical-align:-1px;margin:0 4px 0 0">'+(r.received?'<span class="badge ok">확인</span>':'<span class="badge warn">미확인</span>')+'</label></td>'+
+        '<td class="nw"><button type="button" class="sm ghost" data-medit="'+esc(r.id)+'">수정</button> <button type="button" class="sm ghost" data-mdel="'+esc(r.id)+'">삭제</button></td>'+
+      '</tr>';
+    }).join('');
+    var foot='<tr class="total"><td colspan="2">합계 ('+sum.count+'건)</td><td></td><td></td><td></td><td class="num">'+comma(sum.totalAmount)+'</td><td colspan="3">입고확인 '+sum.confirmedCount+'건 '+comma(sum.confirmedAmount)+'원 · 미확인 '+sum.pendingCount+'건 '+comma(sum.pendingAmount)+'원</td></tr>';
+    $('matTable').innerHTML='<table class="data mat"><thead><tr><th>입고일</th><th>품명</th><th>규격</th><th class="num">수량</th><th class="num">단가</th><th class="num">금액</th><th>공급처</th><th>입고확인</th><th>관리</th></tr></thead><tbody>'+body+'<tfoot>'+foot+'</tfoot></table>';
+  }
+  $('matNote').innerHTML='<b>'+esc(site.name)+'</b> · 품목 '+sum.count+'건 · 누계 자재비 '+won(sum.totalAmount)+'. 표의 [입고확인] 체크를 바꾸면 미확인 금액이 바로 다시 계산됩니다.';
+}
+function renderBoards(){
+  var site=siteById(S.currentSiteId);
+  if(!$('boardList')) return;
+  if(!site){
+    $('boardList').innerHTML='<div class="empty">현장을 먼저 등록하세요 — [현장·일보] 탭에서 현장을 등록하면 사진대지를 만들 수 있습니다.</div>';
+    S.boardEditId=null; renderPhotoEditor(); return;
+  }
+  var list=S.boards.filter(function(b){return b.siteId===site.id}).sort(function(a,b){ var da=a.shotDate||'', db=b.shotDate||''; if(da!==db) return da<db?1:-1; return 0; });
+  var cur=boardById(S.boardEditId);
+  if(cur && cur.siteId!==site.id) cur=null;
+  if(!cur) cur=list.length?list[0]:null;
+  S.boardEditId=cur?cur.id:null;
+  if(!list.length){
+    $('boardList').innerHTML='<div class="empty">이 현장에 등록된 사진대지가 없습니다 — [새 사진대지]를 눌러 사진을 추가하세요.</div>';
+  } else {
+    $('boardList').innerHTML=list.map(function(b){
+      var thumbs=b.photos.slice(0,4).map(function(p){return '<img src="'+esc(p.data)+'" alt="">'}).join('');
+      var pages=Math.max(1, Math.ceil(b.photos.length/({2:2,4:4,6:6}[b.layout]||4)));
+      return '<div class="duncard boardcard'+(b.id===S.boardEditId?' sel':'')+'">'+
+        '<div class="dc-top"><b>'+esc(b.title)+'</b> <span class="badge mute">'+b.layout+'분할</span> <span class="badge info">사진 '+b.photos.length+'장</span>'+(b.id===S.boardEditId?' <span class="badge ok">편집 중</span>':'')+'</div>'+
+        '<div class="bthumbs">'+(thumbs||'<span class="bnoimg">사진 없음</span>')+'</div>'+
+        '<div class="dc-mid">위치: '+esc(b.location||'-')+' · 촬영일: '+esc(b.shotDate||'-')+' · A4 '+pages+'쪽</div>'+
+        '<div class="outbar" style="margin-top:0"><button type="button" class="ghost sm" data-bedit="'+esc(b.id)+'">편집</button><button type="button" class="ghost sm" data-bprint="'+esc(b.id)+'">A4 인쇄</button><button type="button" class="ghost sm" data-bdel="'+esc(b.id)+'">삭제</button></div>'+
+      '</div>';
+    }).join('');
+  }
+  renderPhotoEditor();
+}
+function renderPhotoEditor(){
+  var b=boardById(S.boardEditId);
+  var chips=[['bLay2',2],['bLay4',4],['bLay6',6]];
+  if($('bTitle')) $('bTitle').value=b?(b.title||''):'';
+  if($('bLoc')) $('bLoc').value=b?(b.location||''):'';
+  if($('bDate')) $('bDate').value=b?(b.shotDate||''):'';
+  chips.forEach(function(pair){
+    var el=$(pair[0]); if(!el) return;
+    var on=!!(b && b.layout===pair[1]);
+    el.classList.toggle('on',on); el.setAttribute('aria-pressed',on?'true':'false');
+  });
+  if(!$('photoGrid')) return;
+  if(!b){
+    $('photoGrid').innerHTML='<div class="empty">사진대지를 새로 만들거나 위 목록에서 [편집]을 누르세요.</div>';
+    if($('boardHint')) $('boardHint').textContent='';
+    return;
+  }
+  if(!b.photos.length){
+    $('photoGrid').innerHTML='<div class="empty">사진이 없습니다 — [사진 추가]로 현장 사진을 고르세요. 사진은 이 브라우저 안에서만 처리되고 서버로 전송되지 않습니다.</div>';
+  } else {
+    $('photoGrid').innerHTML='<div class="pgrid">'+b.photos.map(function(p){
+      var opts=PHASES.map(function(pr){return '<option value="'+pr[0]+'"'+(p.phase===pr[0]?' selected':'')+'>'+pr[1]+'</option>'}).join('');
+      return '<div class="pcell" data-ph="'+esc(p.id)+'">'+
+        '<div class="pthumb"><img src="'+esc(p.data)+'" alt=""></div>'+
+        '<div class="pctl"><select class="ph-sel" data-psel="'+esc(p.id)+'" aria-label="시공 단계">'+opts+'</select>'+
+          '<button type="button" class="sm ghost" data-mv="-1" data-pmv="'+esc(p.id)+'" title="앞으로" aria-label="앞으로">◀</button>'+
+          '<button type="button" class="sm ghost" data-mv="1" data-pmv="'+esc(p.id)+'" title="뒤로" aria-label="뒤로">▶</button>'+
+          '<button type="button" class="sm ghost" data-pdel="'+esc(p.id)+'" title="빼기" aria-label="빼기">✕</button></div>'+
+        '<input class="ph-cap" data-pcap="'+esc(p.id)+'" type="text" placeholder="캡션 (예: 시공 전 — 기존 형광등)" value="'+esc(p.caption)+'" autocomplete="off">'+
+      '</div>';
+    }).join('')+'</div>';
+  }
+  updateBoardHint();
+}
+function updateBoardHint(){
+  var el=$('boardHint'); if(!el) return;
+  var b=boardById(S.boardEditId);
+  if(!b){ el.textContent=''; return; }
+  var per={2:2,4:4,6:6}[b.layout]||4;
+  var pages=Math.max(1, Math.ceil(b.photos.length/per));
+  var extra=(DEMO && DM.boards)?(' · '+esc(DM.boards)):'';
+  el.innerHTML='이 사진대지 사진 <b>'+b.photos.length+'장</b> · '+b.layout+'분할 → A4 <b>'+pages+'쪽</b>'+extra;
+}
+function monthOptionsList(){
+  var seen={}; seen[currentYm()]=1;
+  S.labor.forEach(function(r){ if(r.date) seen[r.date.slice(0,7)]=1; });
+  return Object.keys(seen).sort().reverse();
+}
+function renderData(){
+  if(!$('dataMonth')) return;
+  var months=monthOptionsList();
+  var cur=(S.dataMonth && months.indexOf(S.dataMonth)>=0)?S.dataMonth:months[0];
+  $('dataMonth').innerHTML=months.map(function(m){return '<option value="'+m+'">'+esc(monthLabel(m))+'</option>'}).join('');
+  $('dataMonth').value=cur; S.dataMonth=cur;
+  if($('dataInfo')){
+    var site=siteById(S.currentSiteId);
+    if(!site){ $('dataInfo').textContent='현장을 먼저 등록하세요.'; }
+    else {
+      var ls=laborSummary(site.id, cur), ms=materialSummary(site.id);
+      var bd=S.boards.filter(function(b){return b.siteId===site.id}).length;
+      $('dataInfo').innerHTML='현재 현장 <b>'+esc(site.name)+'</b> · '+esc(monthLabel(cur))+' 노무 <b>'+ls.count+'건</b> · 자재 <b>'+ms.count+'건</b> · 사진대지 <b>'+bd+'장</b>';
+    }
+  }
+}
+function showTab(id){
+  var ids=['site','labor','mat','photo','data'];
+  if(ids.indexOf(id)<0) return;
+  ids.forEach(function(k){
+    var t=$('tab-'+k), p=$('pane-'+k);
+    var on=(k===id);
+    if(t){ t.classList.toggle('on',on); t.setAttribute('aria-selected',on?'true':'false'); }
+    if(p) p.classList.toggle('on',on);
+  });
+  if(id==='site'){ renderSites(); renderDaily(); }
+  if(id==='labor') renderLabor();
+  if(id==='mat') renderMaterials();
+  if(id==='photo') renderBoards();
+  if(id==='data') renderData();
+}
+function renderAll(){
+  ensureCurrent();
+  renderSiteBar();
+  renderUndo();
+  renderSites();
+  renderDaily();
+  renderLabor();
+  renderMaterials();
+  renderBoards();
+  renderData();
+}
+
+/* ---------------- 폼 ---------------- */
+function readSiteForm(){
+  return {name:$('stName').value, client:$('stClient').value, trade:$('stTrade').value, addr:$('stAddr').value,
+    start:$('stStart').value, end:$('stEnd').value, manager:$('stManager').value, phone:$('stPhone').value, memo:$('stMemo').value};
+}
+function resetSiteForm(){
+  S.siteEditId=null;
+  ['stName','stClient','stAddr','stStart','stEnd','stManager','stPhone','stMemo'].forEach(function(id){ if($(id)) $(id).value=''; });
+  if($('stTrade')) $('stTrade').value='전기·조명';
+  if($('siteFormTitle')) $('siteFormTitle').textContent='현장 등록';
+  if($('siteFormHint')) $('siteFormHint').textContent='현장명은 필수입니다. 공종은 아래 목록에서 고르거나 직접 입력할 수 있습니다.';
+}
+function fillSiteForm(s){
+  if(!s) return;
+  S.siteEditId=s.id;
+  $('stName').value=s.name||''; $('stClient').value=s.client||''; $('stTrade').value=s.trade||'';
+  $('stAddr').value=s.addr||''; $('stStart').value=s.start||''; $('stEnd').value=s.end||'';
+  $('stManager').value=s.manager||''; $('stPhone').value=s.phone||''; $('stMemo').value=s.memo||'';
+  if($('siteFormTitle')) $('siteFormTitle').textContent='현장 수정 — '+s.name;
+  if($('siteFormHint')) $('siteFormHint').textContent='내용을 고친 뒤 [현장 저장]을 누르세요. 이름을 바꾸면 모든 탭에 반영됩니다.';
+}
+function saveSiteFromForm(){
+  var data=readSiteForm();
+  var isEdit=!!S.siteEditId;
+  var res=isEdit?updateSite(S.siteEditId,data):addSite(data);
+  if(!res.ok){ toast(res.msg); return res; }
+  if(!isEdit) setCurrentSiteId(res.site.id);
+  resetSiteForm();
+  renderAll();
+  toast(isEdit?'현장 정보를 수정했습니다':'현장을 저장했습니다');
+  return res;
+}
+function readDailyForm(){
+  return {date:$('dDate').value, weather:$('dWeather').value, trade:$('dTrade').value, workers:$('dWorkers').value,
+    today:$('dToday').value, tomorrow:$('dTomorrow').value, notes:$('dNotes').value, author:$('dAuthor').value};
+}
+function resetDailyForm(){
+  S.dailyEditId=null;
+  var site=siteById(S.currentSiteId)||{};
+  if($('dDate')) $('dDate').value=todayIso();
+  if($('dWeather')) $('dWeather').value='맑음';
+  if($('dTrade')) $('dTrade').value=site.trade||'';
+  if($('dWorkers')) $('dWorkers').value='';
+  if($('dToday')) $('dToday').value='';
+  if($('dTomorrow')) $('dTomorrow').value='';
+  if($('dNotes')) $('dNotes').value='';
+  if($('dAuthor')) $('dAuthor').value=site.manager||'';
+  if($('dailyFormTitle')) $('dailyFormTitle').textContent='새 작업일보';
+  updateDailyHint();
+}
+function fillDailyForm(d){
+  if(!d) return;
+  S.dailyEditId=d.id;
+  $('dDate').value=d.date||''; $('dWeather').value=d.weather||'맑음'; $('dTrade').value=d.trade||'';
+  $('dWorkers').value=(d.workers!=null?String(d.workers):''); $('dToday').value=d.today||''; $('dTomorrow').value=d.tomorrow||'';
+  $('dNotes').value=d.notes||''; $('dAuthor').value=d.author||'';
+  if($('dailyFormTitle')) $('dailyFormTitle').textContent='작업일보 수정 — '+d.date;
+  updateDailyHint();
+}
+function updateDailyHint(){
+  var el=$('dailyHint'); if(!el) return;
+  var site=siteById(S.currentSiteId); var date=$('dDate')?$('dDate').value:'';
+  if(!site || !parseDate(date)){ el.textContent='날짜를 고르면 같은 날짜의 노무비 기록을 확인할 수 있습니다.'; return; }
+  var lw=laborOnDate(site.id, date);
+  if(lw.count){
+    el.innerHTML='이 날짜 노무비 기록: <b>'+lw.workers+'명 · '+lw.days+'공수 · 지급액 '+won(lw.gross)+' · 실지급액 '+won(lw.net)+'</b> — [노무비 기록에서 인원 채우기]를 누르면 투입인원이 '+lw.workers+'명으로 채워집니다.';
+  } else {
+    el.innerHTML='이 날짜의 노무비 기록이 없습니다 — [일용직 노무비] 탭에서 기록을 추가하면 인원을 자동으로 채울 수 있습니다.';
+  }
+}
+function dailyFillFromLabor(){
+  var site=requireSite(); if(!site) return 0;
+  var date=$('dDate')?$('dDate').value:'';
+  if(!parseDate(date)){ toast('날짜를 먼저 선택해 주세요'); return 0; }
+  var lw=laborOnDate(site.id, date);
+  if(!lw.count){ toast('이 날짜의 노무비 기록이 없습니다'); return 0; }
+  if($('dWorkers')) $('dWorkers').value=String(lw.workers);
+  toast('노무비 기록에서 '+lw.workers+'명을 채웠습니다');
+  return lw.workers;
+}
+function saveDailyFromForm(){
+  var site=requireSite(); if(!site) return {ok:false};
+  var data=readDailyForm(); data.siteId=site.id;
+  var isEdit=!!S.dailyEditId;
+  var res=isEdit?updateDaily(S.dailyEditId,data):addDaily(data);
+  if(!res.ok){ toast(res.msg); return res; }
+  S.dailyEditId=res.report.id;
+  renderAll();
+  if($('dailyFormTitle')) $('dailyFormTitle').textContent='작업일보 수정 — '+res.report.date;
+  toast(isEdit?'작업일보를 수정했습니다':'작업일보를 저장했습니다 — [이 작업일보 A4 인쇄 / PDF]');
+  return res;
+}
+function readLaborForm(){
+  return {date:$('lDate').value, name:$('lName').value, role:$('lRole').value, days:$('lDays').value,
+    dailyPay:$('lPay').value, employment:$('lEmp').checked, memo:$('lMemo').value};
+}
+function resetLaborForm(){
+  S.laborEditId=null;
+  if($('lDate')) $('lDate').value=todayIso();
+  if($('lName')) $('lName').value='';
+  if($('lRole')) $('lRole').value='';
+  if($('lDays')) $('lDays').value='1';
+  if($('lPay')) $('lPay').value='';
+  if($('lEmp')) $('lEmp').checked=true;
+  if($('lMemo')) $('lMemo').value='';
+  if($('laborFormTitle')) $('laborFormTitle').textContent='노무비 기록 입력';
+  updateLaborPreview();
+}
+function fillLaborForm(r){
+  if(!r) return;
+  S.laborEditId=r.id;
+  $('lDate').value=r.date||''; $('lName').value=r.name||''; $('lRole').value=r.role||'';
+  $('lDays').value=(String(r.days)==='0.5'?'0.5':'1'); $('lPay').value=String(r.dailyPay||'');
+  $('lEmp').checked=(r.employment!==false); $('lMemo').value=r.memo||'';
+  if($('laborFormTitle')) $('laborFormTitle').textContent='노무비 기록 수정 — '+r.name+' ('+r.date+')';
+  updateLaborPreview();
+}
+function updateLaborPreview(){
+  var el=$('laborPreview'); if(!el) return;
+  var pay=Math.round(num($('lPay')?$('lPay').value:''));
+  if(pay<=0){ el.innerHTML='일당을 입력하면 근로소득공제 150,000원·소득세·고용보험·실지급액이 바로 계산됩니다.'; return; }
+  var days=num($('lDays')?$('lDays').value:1)||1;
+  var c=calcLabor(pay, days, {employment:$('lEmp')?$('lEmp').checked:true});
+  el.innerHTML='일당 '+won(pay)+' × '+c.days+'공수 = 지급액 <b>'+won(c.gross)+'</b> → 근로소득공제 '+won(c.deduction)+' · 과세표준 '+won(c.taxable)+
+    ' → 소득세 <b>'+won(c.incomeTax)+'</b>'+(c.exempt?' <span class="badge mute">소액부징수</span>':'')+' · 지방소득세 '+won(c.localTax)+' · 고용보험 '+won(c.employment)+
+    ' → <b class="rv-big">실지급액 '+won(c.net)+'</b>';
+}
+function saveLaborFromForm(){
+  var site=requireSite(); if(!site) return {ok:false};
+  var data=readLaborForm(); data.siteId=site.id;
+  var isEdit=!!S.laborEditId;
+  var res=isEdit?updateLabor(S.laborEditId,data):addLabor(data);
+  if(!res.ok){ toast(res.msg); return res; }
+  var rec=res.record;
+  if(rec && rec.date && rec.date.slice(0,7)!==S.laborMonth){ S.laborMonth=rec.date.slice(0,7); S.dataMonth=S.laborMonth; }
+  resetLaborForm();
+  renderAll();
+  toast(isEdit?'노무비 기록을 수정했습니다':'노무비 기록을 저장했습니다');
+  return res;
+}
+function readMatForm(){
+  return {date:$('mDate').value, name:$('mName').value, spec:$('mSpec').value, qty:$('mQty').value, unit:$('mUnit').value,
+    unitPrice:$('mPrice').value, supplier:$('mSupplier').value, received:$('mOk').checked, memo:$('mMemo').value};
+}
+function resetMatForm(){
+  S.matEditId=null;
+  if($('mDate')) $('mDate').value=todayIso();
+  ['mName','mSpec','mQty','mPrice','mSupplier','mMemo'].forEach(function(id){ if($(id)) $(id).value=''; });
+  if($('mUnit')) $('mUnit').value='개';
+  if($('mOk')) $('mOk').checked=true;
+  if($('matFormTitle')) $('matFormTitle').textContent='자재 반입 기록 입력';
+  updateMatPreview();
+}
+function fillMatForm(m){
+  if(!m) return;
+  S.matEditId=m.id;
+  $('mDate').value=m.date||''; $('mName').value=m.name||''; $('mSpec').value=m.spec||'';
+  $('mQty').value=String(m.qty||''); $('mUnit').value=m.unit||'개'; $('mPrice').value=String(m.unitPrice||'');
+  $('mSupplier').value=m.supplier||''; $('mOk').checked=!!m.received; $('mMemo').value=m.memo||'';
+  if($('matFormTitle')) $('matFormTitle').textContent='자재 기록 수정 — '+m.name;
+  updateMatPreview();
+}
+function updateMatPreview(){
+  var el=$('matPreview'); if(!el) return;
+  var q=num($('mQty')?$('mQty').value:0), p=num($('mPrice')?$('mPrice').value:0);
+  if(q<=0 || p<0 || !String($('mPrice')?$('mPrice').value:'').trim()){ el.innerHTML='수량과 단가를 입력하면 금액이 바로 계산됩니다.'; return; }
+  el.innerHTML='금액: '+q+' '+esc($('mUnit')?$('mUnit').value:'')+' × '+won(p)+' = <b class="rv-big">'+won(Math.round(q*p))+'</b>'+(($('mOk')&&$('mOk').checked)?' · <span class="badge ok">입고확인</span>':' · <span class="badge warn">미확인</span>');
+}
+function saveMatFromForm(){
+  var site=requireSite(); if(!site) return {ok:false};
+  var data=readMatForm(); data.siteId=site.id;
+  if(!String(data.name||'').trim()){ toast('품명을 입력해 주세요'); return {ok:false}; }
+  if(!(num(data.qty)>0)){ toast('수량을 입력해 주세요'); return {ok:false}; }
+  if(!String(data.unitPrice||'').trim()){ toast('단가를 입력해 주세요'); return {ok:false}; }
+  var isEdit=!!S.matEditId;
+  var res=isEdit?updateMaterial(S.matEditId,data):addMaterial(data);
+  if(!res.ok){ toast(res.msg); return res; }
+  resetMatForm();
+  renderAll();
+  toast(isEdit?'자재 기록을 수정했습니다':'자재 기록을 저장했습니다');
+  return res;
+}
+function applyBoardFormFields(){
+  var b=boardById(S.boardEditId); if(!b) return null;
+  var t=(($('bTitle')&&$('bTitle').value)||'').trim();
+  b.title=t||'사진대지';
+  b.location=(($('bLoc')&&$('bLoc').value)||'').trim();
+  var sd=($('bDate')&&$('bDate').value)||'';
+  b.shotDate=parseDate(sd)?sd:'';
+  saveLS(LS_BOARD,S.boards);
+  return b;
+}
+function createBoard(){
+  var site=requireSite(); if(!site) return {ok:false};
+  var res=addBoard({siteId:site.id, title:'새 사진대지', location:'', shotDate:todayIso(), layout:4, photos:[]});
+  if(!res.ok){ toast(res.msg); return res; }
+  S.boardEditId=res.board.id;
+  renderAll();
+  toast('새 사진대지를 만들었습니다 — 제목·위치를 채우고 사진을 추가하세요');
+  return res;
+}
+function setBoardEdit(id){
+  if(!boardById(id)) return false;
+  S.boardEditId=id;
+  renderBoards();
+  return true;
+}
+function setLaborMonth(ym){
+  if(!/^\d{4}-\d{2}$/.test(String(ym||''))) return false;
+  S.laborMonth=ym; S.dataMonth=ym; renderLabor(); renderData(); return true;
+}
+function setCurrentSite(id){
+  if(!siteById(id)) return false;
+  setCurrentSiteId(id);
+  S.dailyEditId=null; S.laborEditId=null; S.matEditId=null; S.boardEditId=null;
+  S.dataMonth=S.laborMonth;
+  resetDailyForm(); resetLaborForm(); resetMatForm();
+  renderAll();
+  return true;
+}
+
+/* ---------------- 사진 파일 처리 ---------------- */
+function fileToDataUrl(file){
+  return new Promise(function(resolve, reject){
+    var fr=new FileReader();
+    fr.onload=function(){
+      var src=fr.result;
+      var img=new Image();
+      img.onload=function(){
+        try{
+          var w=img.naturalWidth||img.width||0, h=img.naturalHeight||img.height||0;
+          if(!w || !h){ resolve(src); return; }
+          var maxSide=1100;
+          var sc=Math.min(1, maxSide/Math.max(w,h));
+          var cw=Math.max(1,Math.round(w*sc)), ch=Math.max(1,Math.round(h*sc));
+          var cv=document.createElement('canvas'); cv.width=cw; cv.height=ch;
+          var cx=cv.getContext('2d'); cx.fillStyle='#ffffff'; cx.fillRect(0,0,cw,ch); cx.drawImage(img,0,0,cw,ch);
+          var out;
+          try{ out=cv.toDataURL('image/jpeg',0.72); }catch(e2){ out=src; }
+          resolve(out);
+        }catch(e3){ resolve(src); }
+      };
+      img.onerror=function(){ resolve(src); };
+      img.src=src;
+    };
+    fr.onerror=function(){ reject(new Error('read fail')); };
+    fr.readAsDataURL(file);
+  });
+}
+function addPhotoFiles(files){
+  var b=boardById(S.boardEditId);
+  if(!b){ toast('사진대지를 먼저 만들거나 선택하세요'); return Promise.resolve(0); }
+  var list=Array.prototype.slice.call(files||[]).filter(function(f){return f && /^image\//i.test(f.type||'')});
+  if(!list.length){ toast('이미지 파일만 추가할 수 있습니다'); return Promise.resolve(0); }
+  var added=0, chain=Promise.resolve();
+  list.forEach(function(f){
+    chain=chain.then(function(){
+      return fileToDataUrl(f).then(function(data){
+        if(!data) return;
+        b.photos.push(normPhoto({id:newId('ph'), data:data, name:String(f.name||''), phase:'', caption:''}));
+        if(saveLS(LS_BOARD,S.boards)){ added++; }
+        else { b.photos.pop(); toast(DM.quota||'저장 공간이 부족해 사진을 저장하지 못했습니다 — 사진 수를 줄여 주세요'); }
+      }).catch(function(){ toast('사진을 읽지 못했습니다: '+String(f.name||'')); });
+    });
+  });
+  return chain.then(function(){
+    if(added){ renderBoards(); toast(added+'장 사진을 추가했습니다'); }
+    return added;
+  });
+}
+
+/* ---------------- 예시 데이터 ---------------- */
+function samplePhoto(kind){
+  var c={before:['#5b6b7c','#2f3b48','#8a99a8'],during:['#8a6a3a','#c98a2b','#e8c98a'],after:['#2f6b55','#7ad1a8','#e8f7ef'],elec:['#334a66','#5c7fa3','#c7d6e6']}[kind]||['#555555','#888888','#cccccc'];
+  var svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">'+
+    '<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+c[0]+'"/><stop offset="1" stop-color="'+c[2]+'"/></linearGradient></defs>'+
+    '<rect width="800" height="600" fill="url(#g)"/>';
+  if(kind==='before'){
+    var i; for(i=1;i<5;i++) svg+='<rect x="'+(i*160-8)+'" y="0" width="16" height="600" fill="'+c[1]+'"/>';
+    for(i=1;i<4;i++) svg+='<rect x="0" y="'+(i*150-8)+'" width="800" height="16" fill="'+c[1]+'"/>';
+    svg+='<rect x="120" y="200" width="180" height="26" rx="6" fill="#e9edf1"/><rect x="500" y="360" width="180" height="26" rx="6" fill="#e9edf1"/>';
+  } else if(kind==='during'){
+    svg+='<rect x="90" y="380" width="620" height="150" fill="'+c[1]+'" opacity=".5"/>'+
+      '<rect x="360" y="120" width="20" height="400" fill="#f4e2b8"/><rect x="310" y="140" width="120" height="16" fill="#f4e2b8"/><rect x="310" y="300" width="120" height="16" fill="#f4e2b8"/><rect x="310" y="460" width="120" height="16" fill="#f4e2b8"/>';
+  } else if(kind==='after'){
+    svg+='<rect x="120" y="120" width="240" height="70" rx="8" fill="#f6fffb"/><rect x="440" y="120" width="240" height="70" rx="8" fill="#f6fffb"/><rect x="120" y="330" width="240" height="70" rx="8" fill="#f6fffb"/><rect x="440" y="330" width="240" height="70" rx="8" fill="#f6fffb"/>'+
+      '<rect x="0" y="520" width="800" height="80" fill="#2b4a3d" opacity=".45"/>';
+  } else {
+    svg+='<rect x="180" y="140" width="440" height="320" rx="10" fill="'+c[1]+'" opacity=".55"/><rect x="240" y="190" width="320" height="90" rx="6" fill="#eef3f8"/><rect x="240" y="310" width="140" height="110" rx="6" fill="#eef3f8"/><rect x="420" y="310" width="140" height="110" rx="6" fill="#eef3f8"/>';
+  }
+  svg+='</svg>';
+  return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+}
+function sampleData(){
+  var imgB=samplePhoto('before'), imgD=samplePhoto('during'), imgA=samplePhoto('after'), imgE=samplePhoto('elec');
+  var sites=[
+    {id:'st1', name:'마포 ○○빌딩 LED 조명 교체공사', client:'신성종합건설(주)', trade:'전기·조명', addr:'서울 마포구 ○○로 00',
+      start:'2026-12-08', end:'2026-12-31', manager:'김대리', phone:'010-0000-0000', memo:'야간 작업 금지 — 18시 전 마감'},
+    {id:'st2', name:'일산 ○○물류센터 전기설비 보수', client:'한성물류(주)', trade:'설비', addr:'경기 고양시 일산동구 ○○로 00',
+      start:'2026-12-01', end:'2027-01-20', manager:'정과장', phone:'010-1111-2222', memo:''}
+  ];
+  var daily=[
+    {id:'d1', siteId:'st1', date:'2026-12-17', weather:'맑음', trade:'전기·조명', workers:2,
+      today:'지하주차장 A구역 기존 등기구 철거 및 배선 확인', tomorrow:'A구역 LED 평판등 교체 시작', notes:'안전모·안전대 착용 확인, 민원 없음', author:'김대리'},
+    {id:'d2', siteId:'st1', date:'2026-12-18', weather:'맑음', trade:'전기·조명', workers:3,
+      today:'A구역 LED 평판등 20개 설치 및 분전함 교체', tomorrow:'A구역 점등 시험, B구역 기존 등기구 철거', notes:'분전함 교체 전 정전 안내 방송 완료', author:'김대리'},
+    {id:'d3', siteId:'st1', date:'2026-12-19', weather:'흐림', trade:'전기·조명', workers:3,
+      today:'A구역 점등 시험 및 B구역 기존 등기구 철거', tomorrow:'B구역 LED 평판등 교체 착수', notes:'오후 기온 저하 — 방한 용품 지급', author:'김대리'},
+    {id:'d21', siteId:'st2', date:'2026-12-19', weather:'비', trade:'설비', workers:2,
+      today:'수배전반 점검 및 배선용 차단기 교체', tomorrow:'절연 저항 측정 및 부하 시험', notes:'우천 — 옥외 작업 중단', author:'정과장'}
+  ];
+  var labor=[
+    {id:'l0', siteId:'st1', date:'2026-11-28', name:'김철수', role:'전기기사', days:1, dailyPay:200000, employment:true, memo:'11월 사전 점검'},
+    {id:'l1', siteId:'st1', date:'2026-12-17', name:'김철수', role:'전기기사', days:1, dailyPay:280000, employment:true, memo:''},
+    {id:'l2', siteId:'st1', date:'2026-12-17', name:'이영희', role:'보조원', days:1, dailyPay:160000, employment:true, memo:''},
+    {id:'l3', siteId:'st1', date:'2026-12-18', name:'김철수', role:'전기기사', days:1, dailyPay:280000, employment:true, memo:''},
+    {id:'l4', siteId:'st1', date:'2026-12-18', name:'박민수', role:'용접기사', days:1, dailyPay:300000, employment:true, memo:''},
+    {id:'l5', siteId:'st1', date:'2026-12-18', name:'이영희', role:'보조원', days:0.5, dailyPay:160000, employment:true, memo:'오후 반일'},
+    {id:'l6', siteId:'st1', date:'2026-12-19', name:'김철수', role:'전기기사', days:1, dailyPay:280000, employment:true, memo:''},
+    {id:'l7', siteId:'st1', date:'2026-12-19', name:'최순자', role:'청소·정리', days:1, dailyPay:150000, employment:false, memo:'65세 이상 — 고용보험 제외'},
+    {id:'l8', siteId:'st1', date:'2026-12-19', name:'박민수', role:'용접기사', days:1, dailyPay:250000, employment:true, memo:''},
+    {id:'l21', siteId:'st2', date:'2026-12-19', name:'정성민', role:'설비기사', days:1, dailyPay:320000, employment:true, memo:''},
+    {id:'l22', siteId:'st2', date:'2026-12-19', name:'오진호', role:'보조원', days:1, dailyPay:160000, employment:true, memo:''}
+  ];
+  var materials=[
+    {id:'m1', siteId:'st1', date:'2026-12-15', name:'LED 평판등 640×640', spec:'50W · 5000K', qty:40, unit:'개', unitPrice:38500, supplier:'한빛조명상사', received:true, memo:''},
+    {id:'m2', siteId:'st1', date:'2026-12-15', name:'전선', spec:'2.5SQ', qty:3, unit:'롤', unitPrice:52000, supplier:'대성전기재', received:true, memo:''},
+    {id:'m3', siteId:'st1', date:'2026-12-16', name:'분전함', spec:'12회로', qty:1, unit:'대', unitPrice:285000, supplier:'대성전기재', received:true, memo:''},
+    {id:'m4', siteId:'st1', date:'2026-12-18', name:'LED 다운라이트', spec:'6인치 15W', qty:20, unit:'개', unitPrice:12500, supplier:'한빛조명상사', received:false, memo:'검수 대기'},
+    {id:'m5', siteId:'st1', date:'2026-12-19', name:'케이블타이', spec:'200mm', qty:5, unit:'봉', unitPrice:4000, supplier:'대성전기재', received:false, memo:''},
+    {id:'m21', siteId:'st2', date:'2026-12-18', name:'배선용 차단기', spec:'3P 100A', qty:2, unit:'개', unitPrice:68000, supplier:'대성전기재', received:true, memo:''},
+    {id:'m22', siteId:'st2', date:'2026-12-18', name:'케이블', spec:'CV 16SQ', qty:10, unit:'m', unitPrice:7800, supplier:'대성전기재', received:true, memo:''}
+  ];
+  var boards=[
+    {id:'b1', siteId:'st1', title:'지하주차장 A구역 LED 교체', location:'지하 1층 주차장 A구역', shotDate:'2026-12-18', layout:4, photos:[
+      {id:'p1', data:imgB, name:'before', phase:'before', caption:'시공 전 — 기존 형광등 철거 전'},
+      {id:'p2', data:imgD, name:'during1', phase:'during', caption:'기존 등기구 철거 및 배선 정리'},
+      {id:'p3', data:imgD, name:'during2', phase:'during', caption:'LED 평판등 설치 중'},
+      {id:'p4', data:imgA, name:'after', phase:'after', caption:'LED 평판등 40개 설치 완료'}
+    ]},
+    {id:'b2', siteId:'st1', title:'분전함 교체', location:'지하 1층 전기실', shotDate:'2026-12-18', layout:2, photos:[
+      {id:'p5', data:imgE, name:'elec1', phase:'during', caption:'분전함 교체 작업'},
+      {id:'p6', data:imgA, name:'elec2', phase:'after', caption:'교체 완료 — 차단기 명칭 표기'}
+    ]},
+    {id:'b21', siteId:'st2', title:'수배전반 차단기 교체', location:'전기실', shotDate:'2026-12-19', layout:4, photos:[
+      {id:'p7', data:imgE, name:'elec3', phase:'during', caption:'배선용 차단기 교체 중'},
+      {id:'p8', data:imgA, name:'elec4', phase:'after', caption:'차단기 교체 완료'}
+    ]}
+  ];
+  if(DEMO){
+    sites=sites.filter(function(s){return s.id==='st1'});
+    daily=daily.filter(function(x){return x.siteId==='st1'});
+    labor=labor.filter(function(x){return x.siteId==='st1'});
+    materials=materials.filter(function(x){return x.siteId==='st1'});
+    boards=boards.filter(function(b){return b.id==='b1'});
+  }
+  return {sites:sites, daily:daily, labor:labor, materials:materials, boards:boards};
+}
+function loadSample(){
+  var d=sampleData();
+  S.sites=d.sites.map(normSite); S.daily=d.daily.map(normDaily); S.labor=d.labor.map(normLabor);
+  S.materials=d.materials.map(normMaterial); S.boards=d.boards.map(normBoard);
+  S.settings=Object.assign({}, S.settings, {company:'○○전기조명', rep:'○○○', contact:'010-0000-0000'});
+  S.currentSiteId=S.sites[0]?S.sites[0].id:'';
+  S.settings.currentSiteId=S.currentSiteId;
+  S.laborMonth=currentYm(); S.dataMonth=S.laborMonth;
+  S.siteEditId=null; S.dailyEditId=null; S.laborEditId=null; S.matEditId=null;
+  var b1=S.boards.filter(function(b){return b.siteId===S.currentSiteId});
+  S.boardEditId=b1.length?b1[0].id:null;
+  S.lastDeleted=null;
+  saveAll(); saveLS(LS_SET,S.settings);
+  fillSettings(); resetSiteForm(); resetDailyForm(); resetLaborForm(); resetMatForm();
+  renderAll();
+  toast(DEMO?(DM.sample||'예시 데이터를 채웠습니다'):'예시 데이터를 채웠습니다 — 두 현장의 일보·노무비·자재·사진대지를 확인해 보세요');
+  return {sites:S.sites.length, daily:S.daily.length, labor:S.labor.length, materials:S.materials.length, boards:S.boards.length};
+}
+
+/* ---------------- 이벤트 ---------------- */
+function bind(){
+  document.querySelectorAll('#mainTabs .tab').forEach(function(t){
+    t.addEventListener('click',function(){ showTab(t.id.replace('tab-','')); });
+  });
+  if($('sample')) $('sample').addEventListener('click',function(){ loadSample(); });
+
+  [['setCompany','company'],['setRep','rep'],['setContact','contact']].forEach(function(pair){
+    var el=$(pair[0]); if(!el) return;
+    el.addEventListener('input',function(){ S.settings[pair[1]]=el.value.trim(); saveLS(LS_SET,S.settings); });
+    el.addEventListener('change',function(){ S.settings[pair[1]]=el.value.trim(); saveLS(LS_SET,S.settings); });
+  });
+
+  if($('curSite')) $('curSite').addEventListener('change',function(){ setCurrentSite(this.value); });
+  if($('undoBar')) $('undoBar').addEventListener('click',function(e){
+    if(e.target.closest('[data-undo]')){ if(undoDelete()){ renderAll(); toast('삭제를 되돌렸습니다'); } }
+  });
+
+  // 현장
+  if($('siteSave')) $('siteSave').addEventListener('click',function(){ saveSiteFromForm(); });
+  if($('siteNew')) $('siteNew').addEventListener('click',function(){ resetSiteForm(); toast('새 현장 입력'); if($('stName')) $('stName').focus(); });
+  if($('siteCancel')) $('siteCancel').addEventListener('click',function(){ resetSiteForm(); toast('입력을 취소했습니다'); });
+  if($('siteTable')) $('siteTable').addEventListener('click',function(e){
+    var pk=e.target.closest('[data-pick]');
+    if(pk){ if(setCurrentSite(pk.getAttribute('data-pick'))) toast('현재 현장을 바꿨습니다'); return; }
+    var ed=e.target.closest('[data-sedit]');
+    if(ed){ var s=siteById(ed.getAttribute('data-sedit')); if(s){ fillSiteForm(s); if($('siteFormCard')) $('siteFormCard').scrollIntoView({behavior:'smooth',block:'start'}); toast(s.name+' 수정 중'); } return; }
+    var dl=e.target.closest('[data-sdel]');
+    if(dl){ var ss=deleteSite(dl.getAttribute('data-sdel')); if(ss){ renderAll(); toast('「'+ss.name+'」 현장 삭제 — [되돌리기] 가능'); } }
+  });
+
+  // 작업일보
+  if($('dailySave')) $('dailySave').addEventListener('click',function(){ saveDailyFromForm(); });
+  if($('dailyNew')) $('dailyNew').addEventListener('click',function(){ resetDailyForm(); toast('새 작업일보 입력'); if($('dToday')) $('dToday').focus(); });
+  if($('dailyCancel')) $('dailyCancel').addEventListener('click',function(){ resetDailyForm(); toast('입력을 취소했습니다'); });
+  if($('dailyFillLabor')) $('dailyFillLabor').addEventListener('click',function(){ dailyFillFromLabor(); });
+  if($('dailyPrint')) $('dailyPrint').addEventListener('click',function(){ printDoc('daily', S.dailyEditId||null); });
+  if($('dDate')) $('dDate').addEventListener('change',updateDailyHint);
+  if($('dDate')) $('dDate').addEventListener('input',updateDailyHint);
+  if($('dailyTable')) $('dailyTable').addEventListener('click',function(e){
+    var pr=e.target.closest('[data-dprint]');
+    if(pr){ var d=dailyById(pr.getAttribute('data-dprint')); if(d){ fillDailyForm(d); renderDaily(); printDoc('daily', d.id); } return; }
+    var ed=e.target.closest('[data-dedit]');
+    if(ed){ var d2=dailyById(ed.getAttribute('data-dedit')); if(d2){ fillDailyForm(d2); renderDaily(); toast(d2.date+' 작업일보 수정 중'); if($('dailyFormTitle')) $('dailyFormTitle').scrollIntoView({behavior:'smooth',block:'center'}); } return; }
+    var dl=e.target.closest('[data-ddel]');
+    if(dl){ var dd=deleteDaily(dl.getAttribute('data-ddel')); if(dd){ renderAll(); toast('작업일보 삭제 — [되돌리기] 가능'); } }
+  });
+
+  // 노무비
+  if($('laborSave')) $('laborSave').addEventListener('click',function(){ saveLaborFromForm(); });
+  if($('laborNew')) $('laborNew').addEventListener('click',function(){ resetLaborForm(); toast('새 노무비 기록 입력'); if($('lName')) $('lName').focus(); });
+  if($('laborCancel')) $('laborCancel').addEventListener('click',function(){ resetLaborForm(); toast('입력을 취소했습니다'); });
+  if($('laborPrint')) $('laborPrint').addEventListener('click',function(){ printDoc('labor'); });
+  if($('laborMonth')) $('laborMonth').addEventListener('change',function(){ var v=this.value; if(/^\d{4}-\d{2}$/.test(v)){ S.laborMonth=v; S.dataMonth=v; renderLabor(); renderData(); } });
+  ['lPay','lDays'].forEach(function(id){ if($(id)) $(id).addEventListener('input',updateLaborPreview); if($(id)) $(id).addEventListener('change',updateLaborPreview); });
+  if($('lEmp')) $('lEmp').addEventListener('change',updateLaborPreview);
+  if($('laborTable')) $('laborTable').addEventListener('click',function(e){
+    var ed=e.target.closest('[data-ledit]');
+    if(ed){ var r=laborById(ed.getAttribute('data-ledit')); if(r){ fillLaborForm(r); renderLabor(); toast(r.name+' ('+r.date+') 수정 중'); if($('laborFormCard')) $('laborFormCard').scrollIntoView({behavior:'smooth',block:'start'}); } return; }
+    var dl=e.target.closest('[data-ldel]');
+    if(dl){ var rr=deleteLabor(dl.getAttribute('data-ldel')); if(rr){ renderAll(); toast('노무비 기록 삭제 — [되돌리기] 가능'); } }
+  });
+
+  // 자재
+  if($('matSave')) $('matSave').addEventListener('click',function(){ saveMatFromForm(); });
+  if($('matNew')) $('matNew').addEventListener('click',function(){ resetMatForm(); toast('새 자재 기록 입력'); if($('mName')) $('mName').focus(); });
+  if($('matCancel')) $('matCancel').addEventListener('click',function(){ resetMatForm(); toast('입력을 취소했습니다'); });
+  if($('matPrint')) $('matPrint').addEventListener('click',function(){ printDoc('material'); });
+  ['mQty','mPrice'].forEach(function(id){ if($(id)) $(id).addEventListener('input',updateMatPreview); });
+  if($('mUnit')) $('mUnit').addEventListener('change',updateMatPreview);
+  if($('mOk')) $('mOk').addEventListener('change',updateMatPreview);
+  if($('matTable')) $('matTable').addEventListener('click',function(e){
+    var ed=e.target.closest('[data-medit]');
+    if(ed){ var m=materialById(ed.getAttribute('data-medit')); if(m){ fillMatForm(m); renderMaterials(); toast(m.name+' 수정 중'); if($('matFormCard')) $('matFormCard').scrollIntoView({behavior:'smooth',block:'start'}); } return; }
+    var dl=e.target.closest('[data-mdel]');
+    if(dl){ var mm=deleteMaterial(dl.getAttribute('data-mdel')); if(mm){ renderAll(); toast('자재 기록 삭제 — [되돌리기] 가능'); } }
+  });
+  if($('matTable')) $('matTable').addEventListener('change',function(e){
+    var cb=e.target.closest('input[data-ok]'); if(!cb) return;
+    var m=materialById(cb.getAttribute('data-ok')); if(!m) return;
+    m.received=!!cb.checked; saveLS(LS_MAT,S.materials); renderMaterials(); renderSites(); renderSiteBar();
+    toast(m.name+' — '+(m.received?'입고확인':'미확인'));
+  });
+
+  // 사진대지
+  if($('boardNew')) $('boardNew').addEventListener('click',function(){ createBoard(); });
+  if($('boardList')) $('boardList').addEventListener('click',function(e){
+    var ed=e.target.closest('[data-bedit]');
+    if(ed){ setBoardEdit(ed.getAttribute('data-bedit')); if($('boardCard')) $('boardCard').scrollIntoView({behavior:'smooth',block:'start'}); return; }
+    var pr=e.target.closest('[data-bprint]');
+    if(pr){ printDoc('photo', pr.getAttribute('data-bprint')); return; }
+    var dl=e.target.closest('[data-bdel]');
+    if(dl){ var bb=deleteBoard(dl.getAttribute('data-bdel')); if(bb){ renderAll(); toast('「'+bb.title+'」 사진대지 삭제 — [되돌리기] 가능'); } }
+  });
+  if($('bSave')) $('bSave').addEventListener('click',function(){ if(!boardById(S.boardEditId)){ toast('사진대지를 먼저 만들거나 선택하세요'); return; } applyBoardFormFields(); renderBoards(); toast('사진대지를 저장했습니다'); });
+  if($('bPrint')) $('bPrint').addEventListener('click',function(){ if(!boardById(S.boardEditId)){ toast('사진대지를 먼저 만들거나 선택하세요'); return; } applyBoardFormFields(); printDoc('photo', S.boardEditId); });
+  ['bTitle','bLoc','bDate'].forEach(function(id){
+    var el=$(id); if(!el) return;
+    el.addEventListener('change',function(){ applyBoardFormFields(); updateBoardHint(); });
+  });
+  [['bLay2',2],['bLay4',4],['bLay6',6]].forEach(function(pair){
+    var el=$(pair[0]); if(!el) return;
+    el.addEventListener('click',function(){
+      var b=boardById(S.boardEditId); if(!b){ toast('사진대지를 먼저 만들거나 선택하세요'); return; }
+      applyBoardFormFields();
+      b.layout=pair[1]; saveLS(LS_BOARD,S.boards);
+      renderBoards();
+    });
+  });
+  if($('bFiles')) $('bFiles').addEventListener('change',function(e){
+    var files=Array.prototype.slice.call(e.target.files||[]);
+    e.target.value='';
+    if(files.length) addPhotoFiles(files);
+  });
+  if($('photoGrid')) $('photoGrid').addEventListener('click',function(e){
+    var b=boardById(S.boardEditId); if(!b) return;
+    var del=e.target.closest('[data-pdel]');
+    if(del){ var i=photoIndex(b, del.getAttribute('data-pdel')); if(i>=0){ b.photos.splice(i,1); saveLS(LS_BOARD,S.boards); renderBoards(); toast('사진을 뺐습니다'); } return; }
+    var mv=e.target.closest('[data-pmv]');
+    if(mv){
+      var k=photoIndex(b, mv.getAttribute('data-pmv')), dir=parseInt(mv.getAttribute('data-mv'),10), nk=k+dir;
+      if(k>=0 && nk>=0 && nk<b.photos.length){ var tmp=b.photos[k]; b.photos[k]=b.photos[nk]; b.photos[nk]=tmp; saveLS(LS_BOARD,S.boards); renderBoards(); }
+      return;
+    }
+  });
+  if($('photoGrid')) $('photoGrid').addEventListener('change',function(e){
+    var el=e.target; var b=boardById(S.boardEditId); if(!b) return;
+    if(el.classList.contains('ph-sel')){ var p=photoById(b, el.getAttribute('data-psel')); if(p){ p.phase=(['before','during','after'].indexOf(el.value)>=0)?el.value:''; saveLS(LS_BOARD,S.boards); } return; }
+    if(el.classList.contains('ph-cap')){ var p2=photoById(b, el.getAttribute('data-pcap')); if(p2){ p2.caption=el.value.trim(); saveLS(LS_BOARD,S.boards); } return; }
+  });
+  if($('photoGrid')) $('photoGrid').addEventListener('input',function(e){
+    if(!e.target.classList.contains('ph-cap')) return;
+    var b=boardById(S.boardEditId); if(!b) return;
+    var p=photoById(b, e.target.getAttribute('data-pcap')); if(!p) return;
+    p.caption=e.target.value;
+    clearTimeout(S._capT); S._capT=setTimeout(function(){ saveLS(LS_BOARD,S.boards); },250);
+  });
+
+  // 데이터·백업
+  if($('dataMonth')) $('dataMonth').addEventListener('change',function(){ S.dataMonth=this.value; renderLabor? null:null; if(/^\d{4}-\d{2}$/.test(S.dataMonth)){ S.laborMonth=S.dataMonth; renderLabor(); } renderData(); });
+  if($('csvLabor')) $('csvLabor').addEventListener('click',function(){
+    var site=requireSite(); if(!site) return;
+    var ym=S.laborMonth||currentYm();
+    download('노무비대장_'+(site.name||'현장')+'_'+ym+'.csv', csvLaborText(site.id, ym));
+    toast('노무비 대장 CSV를 내려받았습니다 ('+monthLabel(ym)+')');
+  });
+  if($('csvMaterial')) $('csvMaterial').addEventListener('click',function(){
+    var site=requireSite(); if(!site) return;
+    download('자재검수표_'+(site.name||'현장')+'.csv', csvMaterialText(site.id));
+    toast('자재 반입·검수표 CSV를 내려받았습니다');
+  });
+  if($('bkExport')) $('bkExport').addEventListener('click',function(){
+    download('현장공무킷_백업_'+todayTag()+'.json', JSON.stringify(backupObj(),null,2), 'application/json;charset=utf-8');
+    toast('JSON 백업을 내려받았습니다');
+  });
+  if($('bkFile')) $('bkFile').addEventListener('change',function(e){
+    var f=(e.target.files||[])[0]; e.target.value='';
+    if(!f) return;
+    var fr=new FileReader();
+    fr.onload=function(){ var res=restoreBackup(String(fr.result||'')); toast(res.ok?('백업을 복원했습니다 — 현장 '+res.sites+'곳 · 일보 '+res.daily+'건 · 노무 '+res.labor+'건 · 자재 '+res.materials+'건 · 사진대지 '+res.boards+'장'):res.msg); };
+    fr.onerror=function(){ toast('백업 파일을 읽지 못했습니다'); };
+    fr.readAsText(f);
+  });
+  if($('dataReset')) $('dataReset').addEventListener('click',function(){
+    var btn=this;
+    if(!S._resetArm){
+      S._resetArm=true; btn.textContent='정말 초기화? 한 번 더 누르세요';
+      clearTimeout(S._resetT);
+      S._resetT=setTimeout(function(){ S._resetArm=false; if($('dataReset')) $('dataReset').textContent='전체 데이터 초기화'; },4000);
+      return;
+    }
+    S._resetArm=false; clearTimeout(S._resetT); btn.textContent='전체 데이터 초기화';
+    resetAll(); toast('모든 데이터를 초기화했습니다');
+  });
+
+  // 데이터 탭 잠금 버튼
+  document.addEventListener('click',function(e){
+    var lk=e.target.closest('[data-lock]'); if(!lk) return;
+    var k=lk.getAttribute('data-lock');
+    toast(k==='csv'?(DM.csv||'CSV 내보내기는 잠긴 기능입니다'):(DM.backup||'JSON 백업·복원은 잠긴 기능입니다'));
+  });
+}
+
+/* ---------------- 초기화 ---------------- */
+function init(){
+  S.sites=(loadLS(LS_SITES,[])||[]).map(normSite);
+  S.daily=(loadLS(LS_DAILY,[])||[]).map(normDaily);
+  S.labor=(loadLS(LS_LABOR,[])||[]).map(normLabor);
+  S.materials=(loadLS(LS_MAT,[])||[]).map(normMaterial);
+  S.boards=(loadLS(LS_BOARD,[])||[]).map(normBoard);
+  S.settings=Object.assign({company:'○○전기조명',rep:'',contact:'',currentSiteId:''}, loadLS(LS_SET,{})||{});
+  S.currentSiteId=S.settings.currentSiteId||'';
+  S.laborMonth=currentYm(); S.dataMonth=S.laborMonth;
+  fillSettings();
+  ensureCurrent();
+  var firstBoard=S.boards.filter(function(b){return b.siteId===S.currentSiteId});
+  S.boardEditId=firstBoard.length?firstBoard[0].id:null;
+  bind();
+  resetSiteForm(); resetDailyForm(); resetLaborForm(); resetMatForm();
+  renderAll();
+  if(DEMO) document.body.classList.add('demo');
+}
+
+window.__SD__={
+  isDemo:function(){return DEMO},
+  state:function(){return S},
+  setToday:function(s){S.todayOverride=s||null; renderAll(); return todayIso()},
+  today:todayIso, currentYm:currentYm,
+  parseDate:parseDate, iso:iso, longDate:longDate, addDays:addDays, weekdayKo:weekdayKo, monthLabel:monthLabel,
+  LABOR:LABOR, calcLabor:calcLabor,
+  normSite:normSite, normDaily:normDaily, normLabor:normLabor, normMaterial:normMaterial, normPhoto:normPhoto, normBoard:normBoard,
+  addSite:addSite, updateSite:updateSite, deleteSite:deleteSite, undoDelete:undoDelete, siteById:siteById,
+  addDaily:addDaily, updateDaily:updateDaily, deleteDaily:deleteDaily, dailyById:dailyById, latestDaily:latestDaily, dailyList:dailyList,
+  addLabor:addLabor, updateLabor:updateLabor, deleteLabor:deleteLabor, laborById:laborById,
+  addMaterial:addMaterial, updateMaterial:updateMaterial, deleteMaterial:deleteMaterial, materialById:materialById,
+  addBoard:addBoard, updateBoard:updateBoard, deleteBoard:deleteBoard, boardById:boardById, photoById:photoById,
+  laborRecords:laborRecords, laborRow:laborRow, laborSummary:laborSummary, laborOnDate:laborOnDate,
+  materialRows:materialRows, materialSummary:materialSummary, siteStats:siteStats,
+  csvLaborText:csvLaborText, csvMaterialText:csvMaterialText, sanitizeCell:sanitizeCell, toCsv:toCsv, download:download,
+  backupObj:backupObj, restoreBackup:restoreBackup, resetAll:resetAll,
+  dailySheetHtml:dailySheetHtml, laborSheetHtml:laborSheetHtml, materialSheetHtml:materialSheetHtml, photoSheetHtml:photoSheetHtml,
+  sheetHtml:sheetHtml, renderPrint:renderPrint, printDoc:printDoc,
+  loadSample:loadSample, sampleData:sampleData, showTab:showTab, renderAll:renderAll,
+  renderSiteBar:renderSiteBar, renderSites:renderSites, renderDaily:renderDaily, renderLabor:renderLabor, renderMaterials:renderMaterials, renderBoards:renderBoards, renderData:renderData,
+  setCurrentSite:setCurrentSite, setLaborMonth:setLaborMonth, setBoardEdit:setBoardEdit,
+  saveSiteFromForm:saveSiteFromForm, resetSiteForm:resetSiteForm, fillSiteForm:fillSiteForm,
+  saveDailyFromForm:saveDailyFromForm, resetDailyForm:resetDailyForm, fillDailyForm:fillDailyForm, dailyFillFromLabor:dailyFillFromLabor, updateDailyHint:updateDailyHint,
+  saveLaborFromForm:saveLaborFromForm, resetLaborForm:resetLaborForm, fillLaborForm:fillLaborForm, updateLaborPreview:updateLaborPreview,
+  saveMatFromForm:saveMatFromForm, resetMatForm:resetMatForm, fillMatForm:fillMatForm, updateMatPreview:updateMatPreview,
+  createBoard:createBoard, applyBoardFormFields:applyBoardFormFields, addPhotoFiles:addPhotoFiles, fileToDataUrl:fileToDataUrl,
+  lastPrint:function(){return S.lastPrint}
+};
+
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init);
+else init();
+})();
+</script>
+<!--TB-FUNNEL-->
+<section class="tbf" id="tbFunnel" aria-label="정식판 구매 안내">
+<style>
+.tbf{max-width:1120px;margin:18px auto 0;padding:0 12px 8px;font-family:inherit;color:#0f1b2d;line-height:1.6;text-align:left}
+.tbf *{box-sizing:border-box}
+.tbf-card{border:1px solid #d9e3ee;border-radius:16px;background:#ffffff;padding:18px 16px;box-shadow:0 8px 22px rgba(15,27,45,.06)}
+.tbf-kicker{display:inline-block;font-size:12px;font-weight:800;color:#0e5b48;background:#e8f7f0;border:1px solid #bfe3d4;border-radius:999px;padding:4px 10px;margin:0 0 10px}
+.tbf h2{font-size:20px;line-height:1.3;margin:0 0 6px;letter-spacing:-.02em;color:#0f1b2d}
+.tbf-sub{font-size:13.5px;color:#475569;margin:0 0 12px}
+.tbf-trust{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:0;margin:0 0 14px}
+.tbf-trust li{font-size:12.5px;font-weight:700;color:#0f1b2d;background:#f3f7fb;border:1px solid #dbe5f0;border-radius:10px;padding:8px 10px;min-width:0;word-break:keep-all}
+.tbf-cmp{width:100%;border-collapse:collapse;margin:0 0 14px;font-size:12.5px;table-layout:fixed}
+.tbf-cmp th,.tbf-cmp td{border:1px solid #dbe5f0;padding:8px 8px;text-align:left;vertical-align:top;word-break:keep-all;overflow-wrap:anywhere}
+.tbf-cmp thead th{background:#f3f7fb;font-size:12px}
+.tbf-cmp th:first-child{width:24%}
+.tbf-cmp .win{background:#f1fbf6;font-weight:800;color:#0e5b48}
+.tbf-btns{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 8px}
+.tbf-btns a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 18px;border-radius:12px;font-size:14.5px;font-weight:900;text-decoration:none;text-align:center;line-height:1.35}
+.tbf-buy{flex:1 1 260px;background:#0e5b48;color:#ffffff !important}
+.tbf-alt{flex:1 1 160px;border:1px solid #c2d0dd;background:#ffffff;color:#0f1b2d !important}
+.tbf-note{font-size:11.5px;color:#64748b;margin:0}
+.tbf-faq{margin:14px 0 0;border-top:1px dashed #d9e3ee;padding-top:12px}
+.tbf-faq h3{font-size:15px;margin:0 0 6px;color:#0f1b2d}
+.tbf-faq details{border:1px solid #dbe5f0;border-radius:10px;padding:10px 12px;margin:6px 0;background:#fbfdff}
+.tbf-faq summary{font-size:13px;font-weight:800;cursor:pointer;color:#0f1b2d}
+.tbf-faq details p{font-size:12.5px;color:#475569;margin:6px 0 0}
+@media(max-width:600px){.tbf-trust{grid-template-columns:1fr}.tbf h2{font-size:18px}.tbf-cmp{font-size:11.5px}.tbf-cmp th,.tbf-cmp td{padding:6px 6px}}
+#tbSticky{position:fixed;left:0;right:0;bottom:0;z-index:9999;display:none;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid #d9e3ee;box-shadow:0 -6px 18px rgba(15,27,45,.12);font-family:inherit;text-align:left}
+#tbSticky.on{display:block}
+#tbSticky .in{max-width:1120px;margin:0 auto;display:flex;align-items:center;gap:8px}
+#tbSticky .tx{flex:1 1 auto;min-width:0;font-size:12px;line-height:1.35;color:#0f1b2d;font-weight:700;overflow:hidden;text-overflow:ellipsis}
+#tbSticky .tx b{display:block;font-size:13px;color:#0e5b48}
+#tbSticky a.go{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:10px;background:#0e5b48;color:#ffffff !important;font-size:13.5px;font-weight:900;text-decoration:none;white-space:nowrap}
+#tbSticky button.x{flex:0 0 auto;width:36px;height:44px;border:0;background:transparent;color:#64748b;font-size:18px;cursor:pointer}
+@media print{#tbSticky{display:none !important}}
+</style>
+<div class="tbf-card">
+  <span class="tbf-kicker">정식판 15,000원 · 1회 결제 · 평생 사용</span>
+  <h2>현장공무킷 정식판 — 체험판에서 확인하셨다면, 이제 제한 없이 쓰세요.</h2>
+  <p class="tbf-sub">설치·회원가입 없이 파일 하나로 동작합니다. 체험판의 모든 제한이 풀리고, 결제 후 바로 내려받아 지금부터 계속 씁니다.</p>
+  <ul class="tbf-trust">
+    <li>✓ 결제 즉시 다운로드 (크티)</li>
+    <li>✓ 1회 결제 · 평생 사용</li>
+    <li>✓ 설치·회원가입 없음</li>
+    <li>✓ 입력 자료 서버 전송 0</li>
+  </ul>
+  <table class="tbf-cmp">
+    <thead><tr><th>비교</th><th>체험판 (무료)</th><th class="win">정식판 (15,000원)</th></tr></thead>
+    <tbody>
+      <tr><td>가격</td><td>0원</td><td class="win">15,000원 · 1회 결제</td></tr>
+      <tr><td>사용 기간</td><td>무제한</td><td class="win">평생 소장 (파일 1개)</td></tr>
+      <tr><td>기능 제한</td><td>일부 제한·체험판 표시</td><td class="win">모든 제한 해제</td></tr>
+      <tr><td>받는 방법</td><td>지금 이 페이지</td><td class="win">크티 결제 즉시 다운로드 · 코드마켓 평일 24시간 이내 전달</td></tr>
+      <tr><td>설치·회원가입</td><td>없음</td><td class="win">없음 (동일)</td></tr>
+    </tbody>
+  </table>
+  <div class="tbf-btns">
+    <a class="tbf-buy" href="https://ctee.kr/item/store/130483" target="_blank" rel="noopener">크티에서 구매 — 15,000원 (즉시 다운로드) →</a>
+    <a class="tbf-alt" href="https://code-market.kr/resources/현장공무킷-작업일보-일용직-노무비-자재-반입검수-a4-사진대지-웹앱-pf4z" target="_blank" rel="noopener">코드마켓에서 보기</a>
+  </div>
+  <p class="tbf-note">크티: 결제 즉시 다운로드 · 코드마켓: 결제 확인 후 평일 24시간 이내 판매자 전달 · 문의·환불은 판매처 규정 기준입니다.</p>
+  <div class="tbf-faq"><h3>구매 전 자주 묻는 질문</h3><details><summary>정식판은 어떻게 받나요?</summary><p>크티에서는 결제 즉시 다운로드로 받고, 코드마켓에서는 결제 확인 후 평일 24시간 이내에 판매자가 전달합니다. 받은 파일 하나를 브라우저에서 열면 바로 씁니다.</p></details><details><summary>설치나 회원가입이 필요한가요?</summary><p>아니요. 설치·회원가입·로그인 없이 브라우저에서 파일 하나만 열면 됩니다.</p></details><details><summary>어떤 기기에서 쓸 수 있나요?</summary><p>PC·태블릿·휴대폰의 최신 브라우저에서 동작합니다. 현장에서 휴대폰으로 열어 바로 쓸 수 있습니다.</p></details><details><summary>입력한 자료는 서버로 전송되나요?</summary><p>아니요. 모든 계산과 처리는 지금 쓰는 브라우저 안에서만 이루어지고 서버로 전송되지 않습니다.</p></details><details><summary>결제 후 환불·문의는 어떻게 하나요?</summary><p>결제·환불은 판매처(크티·코드마켓)의 규정에 따르며, 상품 문의는 판매처 메시지로 남겨 주세요.</p></details></div>
+</div>
+</section>
+<!--/TB-FUNNEL-->
+
+<!--TB-SIBLINGS-->
+<section class="tbsib" id="siblings" aria-label="함께 쓰는 무료 도구">
+  <h2>함께 쓰는 무료 도구</h2>
+  <p class="tbsib-lead">같이 쓰면 좋은 업무 도구입니다. 모두 설치·회원가입 없이 브라우저에서만 동작하고, 입력한 내용은 서버로 전송되지 않습니다.</p>
+  <div class="tbsib-grid">
+    <a class="tbsib-item" href="https://ellootools.com/quotekit-demo/" target="_blank" rel="noopener"><b>견적킷 QuoteKit</b><span>시공·인테리어 견적서 — 원가·마진·부가세·한글 금액과 A4 견적서 PDF</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/launchcheck/" target="_blank" rel="noopener"><b>LaunchCheck</b><span>출시 전 개인정보 처리방침·AI 고지 초안과 점검 결과</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/receiptkit/" target="_blank" rel="noopener"><b>영수증킷 ReceiptKit</b><span>영수증·카드내역을 경비 CSV로 — 계약서 위험 조항도 표시</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/fieldlog/" target="_blank" rel="noopener"><b>현장로그 FieldLog</b><span>현장 사진을 넣으면 사진+설명이 정리된 A4 작업일지 PDF</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/shiftcheck/" target="_blank" rel="noopener"><b>ShiftCheck</b><span>3교대 근무표의 중복·최소 휴식·주휴 위반을 브라우저에서 검사</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/yearend-kit/" target="_blank" rel="noopener"><b>연말정산 서류 취합</b><span>직원별 제출 현황과 독촉 문구 — 주민등록번호·금액 저장 없음</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/bidmargin/" target="_blank" rel="noopener"><b>낙찰계산킷 BidMargin Kit</b><span>경매 입찰 전 실질 총매입원가·취득세·최대 입찰가 계산</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/sellerpick/" target="_blank" rel="noopener"><b>셀러픽킷 SellerPick Kit</b><span>상품명 SEO·썸네일 규격·마진·손익분기 ROAS·상품 CSV 정리</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/datapick/" target="_blank" rel="noopener"><b>데이터픽킷 DataPick Kit</b><span>SEO 점검·표 추출·CSV 병합·PDF 병합과 텍스트 추출</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/orderkit/" target="_blank" rel="noopener"><b>발주변환킷 OrderKit</b><span>의뢰사 주문 표를 5대 택배사 CSV로 — 합포장·수식 방어</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/sessionkit/" target="_blank" rel="noopener"><b>회차킷 SessionKit</b><span>학원·필라테스 수강권 회차·출결·홀딩·미납 관리</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/subtitlekit/" target="_blank" rel="noopener"><b>자막픽킷 SubtitlePick Kit</b><span>SRT·VTT 자막 오류 진단·싱크·줄바꿈·용어 일괄 치환</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/adcheck/" target="_blank" rel="noopener"><b>협찬검수킷 AdCheckKit</b><span>공정위 표시 문구·위험 표현 87종·UTM/QR·해시태그 검수</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/rentkit/" target="_blank" rel="noopener"><b>임대정산킷 RentKit</b><span>호실 계약·관리비 안분·월세 수납·퇴실 정산 — 개인 임대인</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/laborcheck/" target="_blank" rel="noopener"><b>노무계약킷 LaborCheckKit</b><span>주휴·연차·퇴직금·4대보험 실수령·표준근로계약서 A4 인쇄</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/detailcut/" target="_blank" rel="noopener"><b>상세컷킷 DetailCutKit</b><span>상세페이지 긴 이미지 자동 분할·여백 트리밍·용량 최적화</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/clubsplit/" target="_blank" rel="noopener"><b>총무정산킷 ClubSplitKit</b><span>동호회·모임 회비·지출 더치페이·미납 독촉문·A4 정산표</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/lessonroll/" target="_blank" rel="noopener"><b>회차출결킷 LessonRollKit</b><span>공부방·PT·미용실 회차권 차감·보강·재등록 문자</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/freebill/" target="_blank" rel="noopener"><b>프리랜서정산킷 FreeBillKit</b><span>3.3% 원천징수·분할 입금·미수금 독촉·A4 견적서</span></a>
+  </div>
+  <style>
+.tbsib{max-width:1120px;margin:22px auto 0;padding:0 12px 40px;font-family:inherit;color:#0f1b2d}
+.tbsib h2{font-size:15px;margin:0 0 6px;color:#0f1b2d}
+.tbsib .tbsib-lead{font-size:12.5px;color:#51637a;line-height:1.6;margin:0 0 10px}
+.tbsib .tbsib-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tbsib a.tbsib-item{display:block;min-width:0;border:1px solid #d9e3ee;border-radius:12px;background:#fff;padding:11px 13px;text-decoration:none;color:inherit}
+.tbsib a.tbsib-item:hover,.tbsib a.tbsib-item:focus-visible{border-color:#1d4f91}
+.tbsib a.tbsib-item b{display:block;font-size:13.5px;line-height:1.35;color:#0f1b2d}
+.tbsib a.tbsib-item span{display:block;font-size:12px;line-height:1.55;color:#51637a;margin-top:2px}
+@media(max-width:560px){.tbsib .tbsib-grid{grid-template-columns:1fr}}
+</style>
+</section>
+<!--/TB-SIBLINGS-->
+
+
+<div id="tbSticky" role="complementary" aria-label="정식판 구매">
+  <div class="in">
+    <div class="tx">현장공무킷 정식판<b>15,000원 · 결제 즉시 다운로드</b></div>
+    <a class="go" href="https://ctee.kr/item/store/130483" target="_blank" rel="noopener">정식판 구매 →</a>
+    <button class="x" type="button" aria-label="닫기">×</button>
+  </div>
+</div>
+<script>
+(function(){
+  try{
+    var bar=document.getElementById('tbSticky'); if(!bar) return;
+    var closed=false;
+    var xb=bar.querySelector('.x'); if(xb) xb.addEventListener('click',function(){closed=true;bar.classList.remove('on');});
+    function vis(el){ if(!el) return false; var r=el.getBoundingClientRect(); return r.top < window.innerHeight && r.bottom > 0; }
+    function upd(){
+      if(closed){return;}
+      var y=window.scrollY||document.documentElement.scrollTop||0;
+      var show=(y>420) && !vis(document.getElementById('tbFunnel')) && !vis(document.getElementById('notify'));
+      if(show) bar.classList.add('on'); else bar.classList.remove('on');
+    }
+    window.addEventListener('scroll',upd,{passive:true});
+    window.addEventListener('resize',upd);
+    upd();
+  }catch(e){}
+})();
+</script>
+<!--/TB-STICKY-->
+
+<!--ELLOO-BRAND-FOOTER-->
+<style>@media print{#ellooBrandFooter{display:none!important}}</style>
+<div id="ellooBrandFooter" style="max-width:1120px;margin:18px auto 0;padding:14px 14px 20px;border-top:1px solid #e2e8f0;color:#64748b;font-family:system-ui,-apple-system,'Malgun Gothic','Apple SD Gothic Neo',sans-serif;font-size:12.5px;line-height:1.7;text-align:center">
+  <b style="color:#0f172a">엘루툴즈 (Elloo Tools)</b> · 공식 사이트 <a href="https://ellootools.com" style="color:#0e5b48;font-weight:700;text-decoration:underline">ellootools.com</a> · 문의 <a href="mailto:ellootools@gmail.com" style="color:#0e5b48;text-decoration:underline">ellootools@gmail.com</a>
+</div>
+<!--/ELLOO-BRAND-FOOTER-->
+</body>
+</html>

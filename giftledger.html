@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>경조사맞교환킷 — 축의금·부의금 장부, 사람별 주고받은 내역 1초 검색·내 행사 정산 (GiftLedgerKit)</title>
+<meta name="description" content="축의금·부의금·돌잔치 입출금 장부. 받은 경조사와 보낸 경조사를 하나의 원장으로 모아 성명만 입력하면 그 사람에게 보낸 합계·받은 합계·차액을 1초 만에 검색하고, 내 행사(결혼·장례·돌잔치)의 총 접수·총 수금액·식대·답례품·기타 비용 차감 순수익과 관계별 통계를 계산한 뒤 A4 경조사 장부·정산서 인쇄, CSV(UTF-8 BOM)·JSON 백업까지 끝냅니다. 설치 0·서버 전송 0·localStorage 저장.">
+<style>
+  :root{--ink:#221b17;--ink2:#4d423a;--muted:#7d7065;--line:#e6ddd1;--line2:#cfc2b2;--bg:#f5f1ea;--card:#fff;--accent:#8a3340;--accent2:#6d2531;--ok:#0f7b4f;--okbg:#e6f6ee;--warn:#8a5a05;--warnbg:#fdf1e1;--bad:#b42318;--badbg:#fdecea;--info:#1d4f91;--infobg:#e8f1fb;--gold:#7a5e10;--goldbg:#fbf3d9;--shadow:0 1px 2px rgba(40,28,16,.05),0 10px 26px rgba(40,28,16,.06)}
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-text-size-adjust:100%;overflow-wrap:anywhere}
+  [hidden]{display:none !important}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 12px 90px}
+  header.top{background:linear-gradient(135deg,#24110f 0%,#5a2229 55%,#8a3340 100%);color:#fff;padding:16px 12px}
+  header.top .wrap{padding:0;max-width:1176px}
+  .brandline{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .brand{display:inline-block;font-size:12.5px;font-weight:900;color:#5a2229;background:#fff;border-radius:7px;padding:3px 9px;letter-spacing:.02em}
+  .branden{font-size:11.5px;font-weight:800;color:#f3d2d6;letter-spacing:.05em}
+  .ver{font-size:10.5px;font-weight:800;color:#fbe9eb;background:rgba(255,255,255,.14);border-radius:999px;padding:2px 8px}
+  header.top h1{font-size:21px;margin:8px 0 5px;letter-spacing:-.02em;line-height:1.32}
+  .lead{font-size:13px;color:#f0d9dc;margin:0;line-height:1.68;max-width:1000px}
+  .lead b{color:#fff}
+  .toprow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:11px}
+  header.top button.primary{background:#fff;border-color:#fff;color:#5a2229}
+  header.top button.primary:hover{background:#fbf0f1}
+  .privacy{display:inline-block;font-size:12px;font-weight:800;color:#c5f3dd;background:rgba(255,255,255,.12);border-radius:999px;padding:4px 10px}
+  .quickstart{margin-top:10px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#f5e3e5;border-radius:10px;padding:8px 12px;font-size:12.5px;line-height:1.65}
+  .quickstart b{color:#fff;margin-right:6px}
+  .why{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+  .why div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:8px 10px;min-width:0}
+  .why b{display:block;font-size:12.5px;color:#fff;font-weight:900}
+  .why span{display:block;font-size:11px;color:#f0d9dc;line-height:1.5;margin-top:2px}
+  .disc{font-size:11.5px;color:#7a5a12;background:#fff8e6;border:1px solid #efd48a;border-radius:8px;padding:7px 10px;line-height:1.6;margin:10px 0 0}
+  header.top .disc{color:#ffe9b8;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18)}
+  .card{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0;box-shadow:var(--shadow)}
+  h2{font-size:15px;margin:0 0 8px;letter-spacing:-.01em}
+  h3{font-size:13.5px;margin:0 0 6px}
+  .sub{font-size:12px;color:var(--muted);line-height:1.6;margin:0 0 8px}
+  .sub b{color:var(--ink2)}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}
+  label{display:block;font-size:12px;font-weight:700;color:var(--ink2);margin-bottom:4px}
+  .field{flex:1 1 140px;min-width:0}
+  .field.full{grid-column:1/-1}
+  input[type=text],input[type=email],input[type=number],input[type=date],input[type=search],select,textarea{width:100%;font:inherit;font-size:14px;padding:9px 10px;border:1px solid var(--line2);border-radius:9px;background:#fff;color:var(--ink);min-width:0}
+  input.bad{border-color:var(--bad);background:var(--badbg)}
+  input:focus-visible,button:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  button{font:inherit;font-weight:800;border-radius:10px;border:1px solid var(--line2);background:#fff;color:var(--ink);padding:9px 13px;cursor:pointer;min-height:42px}
+  button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  button.primary:hover{background:var(--accent2)}
+  button.ghost{background:#fff}
+  button.sm{min-height:32px;padding:4px 9px;font-size:12px;font-weight:800;border-radius:8px}
+  button.big{min-height:46px;padding:11px 18px;font-size:14.5px}
+  button:active{transform:translateY(1px)}
+  button:disabled{opacity:.45;cursor:not-allowed}
+  .hint{font-size:11.5px;color:var(--muted);line-height:1.6;margin:7px 0 0}
+  .hint b{color:var(--ink2)}
+  .fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .seg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .segbtn{text-align:left;padding:8px 10px;min-height:52px;border-radius:10px;border:1px solid var(--line2);background:#fff;cursor:pointer;font:inherit;font-weight:800;font-size:12.5px;color:var(--ink);min-width:0}
+  .segbtn small{display:block;font-size:11px;color:var(--muted);font-weight:700}
+  .segbtn.on{background:var(--accent);border-color:var(--accent);color:#fff}
+  .segbtn.on small{color:#f6dde0}
+  .checks{display:flex;gap:6px;flex-wrap:wrap}
+  .chk{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:800;color:var(--ink);border:1px solid var(--line2);border-radius:9px;padding:8px 11px;min-height:42px;cursor:pointer;margin:0;background:#fff;flex:1 1 auto;justify-content:center}
+  .chk input{width:17px;height:17px;accent-color:var(--accent)}
+  .chk:has(input:checked){border-color:var(--accent);background:#fbf0f1;color:var(--accent2)}
+  .auto{font-size:10px;font-weight:800;color:var(--accent);background:#f7e9eb;border-radius:5px;padding:1px 5px;margin-left:3px}
+  .badge{display:inline-block;font-size:10.5px;font-weight:900;border-radius:999px;padding:2px 7px;white-space:nowrap}
+  .badge.mute{background:#f0ece6;color:var(--muted)}
+  .badge.info{background:var(--infobg);color:var(--info)}
+  .badge.in{background:var(--okbg);color:var(--ok)}
+  .badge.out{background:var(--infobg);color:var(--info)}
+  .chip{display:inline-block;font-size:10.5px;font-weight:800;border-radius:6px;padding:1px 6px;background:#f3eee7;color:var(--ink2);white-space:nowrap}
+  .kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0 10px}
+  .kpis.k6{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .kpi{border:1px solid var(--line);border-radius:11px;padding:9px 11px;background:#fbf9f5;min-width:0}
+  .kpi span{display:block;font-size:11px;font-weight:800;color:var(--muted)}
+  .kpi b{display:block;font-size:17px;font-weight:900;letter-spacing:-.01em;margin-top:2px;line-height:1.25}
+  .kpi small{display:block;font-size:10.5px;color:var(--muted);margin-top:2px;line-height:1.4}
+  .kpi.in{border-color:#bfe3d0;background:#f3fbf7}
+  .kpi.out{border-color:#c7d9f2;background:#f4f8fd}
+  .kpi.pos b{color:var(--ok)}
+  .kpi.neg b{color:var(--bad)}
+  .kpi.neg{border-color:#f0bdb8;background:#fef6f5}
+  .kpi.zero b{color:var(--ink2)}
+  .filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) repeat(3,minmax(0,auto));gap:8px;align-items:end;margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)}
+  .filters .field{min-width:0}
+  .filters select{min-width:0}
+  .people{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+  .pcard{display:block;text-align:left;border:1px solid var(--line);border-radius:12px;background:#fff;padding:10px 12px;cursor:pointer;font:inherit;color:inherit;min-width:0;width:100%}
+  .pcard:hover{border-color:var(--accent)}
+  .pcard.on{border-color:var(--accent);box-shadow:0 0 0 2px rgba(138,51,64,.16);background:#fdf7f7}
+  .phead{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px}
+  .phead b{font-size:14.5px;font-weight:900}
+  .phead .pcnt{margin-left:auto;font-size:10.5px;color:var(--muted);font-weight:800}
+  .pline{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted);padding:1.5px 0}
+  .pline b{color:var(--ink);font-weight:800}
+  .pdiff{display:flex;justify-content:space-between;gap:8px;font-size:12px;margin-top:5px;padding-top:5px;border-top:1px dashed var(--line);font-weight:800}
+  .pdiff.pos b{color:var(--ok)}
+  .pdiff.neg b{color:var(--bad)}
+  .pdiff.zero b{color:var(--ink2)}
+  .pdetail{margin-top:10px;border:1px solid #e6c9cd;border-radius:12px;background:#fdf8f8;padding:11px 12px}
+  .pdhead{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:6px}
+  .pdhead h3{margin:0}
+  .pdhead .pdsum{font-size:12px;color:var(--ink2);font-weight:700}
+  .pdlist{list-style:none;margin:0;padding:0}
+  .pdlist li{display:flex;gap:7px;flex-wrap:wrap;align-items:center;font-size:12.5px;padding:5px 0;border-top:1px solid #f0e2e4}
+  .pdlist li b{font-weight:800}
+  .pdlist .pmemo{color:var(--muted);font-size:11.5px;min-width:0}
+  .empty{font-size:12.5px;color:var(--muted);background:#faf7f2;border:1px dashed var(--line2);border-radius:10px;padding:12px;line-height:1.6;margin:6px 0 0}
+  .lrows{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+  .lrow{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:11px;padding:8px 10px;background:#fff;min-width:0}
+  .lrow.editing{border-color:var(--accent);background:#fdf7f7}
+  .lmain{flex:1 1 auto;min-width:0}
+  .ltop{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:12.5px}
+  .ldate{font-size:11.5px;color:var(--muted);font-weight:800;font-variant-numeric:tabular-nums}
+  .lname{font-weight:900;font-size:13.5px}
+  .lkind{font-size:11.5px;color:var(--ink2);font-weight:700}
+  .lamt{margin-left:auto;font-weight:900;font-size:13.5px;white-space:nowrap}
+  .lamt.in{color:var(--ok)}
+  .lamt.out{color:var(--info)}
+  .lsub{display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin-top:3px}
+  .tag{display:inline-block;font-size:10.5px;font-weight:800;border-radius:5px;padding:1px 5px;background:#f3eee7;color:var(--ink2);white-space:nowrap}
+  .tag.on{background:var(--goldbg);color:var(--gold)}
+  .tag.ev{background:#f7e9eb;color:var(--accent2)}
+  .lmemo{font-size:11.5px;color:var(--muted);min-width:0}
+  .lacts{display:flex;gap:4px;flex:0 0 auto}
+  .evtabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+  .evtab{text-align:left;border:1px solid var(--line2);border-radius:11px;background:#fff;padding:7px 11px;cursor:pointer;font:inherit;color:var(--ink);min-height:48px;min-width:0}
+  .evtab b{display:block;font-size:12.5px;font-weight:900}
+  .evtab small{display:block;font-size:10.5px;color:var(--muted);font-weight:700}
+  .evtab.on{background:var(--accent);border-color:var(--accent);color:#fff}
+  .evtab.on small{color:#f6dde0}
+  .evform{margin-top:10px;border:1px solid #e6c9cd;border-radius:12px;background:#fdf8f8;padding:11px 12px}
+  table.stat{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:8px}
+  table.stat th,table.stat td{border-bottom:1px solid var(--line);padding:6px 6px;text-align:left}
+  table.stat th{font-size:11px;color:var(--muted);font-weight:800;background:#faf7f2}
+  table.stat td.num,table.stat th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  table.stat tfoot td{font-weight:900}
+  .evformula{margin-top:8px;font-size:12px;color:var(--ink2);background:#faf7f2;border:1px solid var(--line);border-radius:9px;padding:7px 10px;line-height:1.6}
+  .evformula b{color:var(--ink)}
+  .unlinked{margin-top:8px;font-size:12px;color:var(--warn);background:var(--warnbg);border:1px solid #efd8a8;border-radius:9px;padding:7px 10px;line-height:1.55}
+  .outbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+  .lockcard{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border:1px dashed #c9bbab;border-radius:11px;padding:10px 12px;margin-top:10px;background:#faf8f4}
+  .lockcard .lk-t{flex:1 1 220px;min-width:0}
+  .lockcard b{display:block;font-size:13px}
+  .lockcard .lk-d{display:block;font-size:11.5px;color:var(--muted);line-height:1.5;margin-top:2px}
+  .filechip{display:inline-flex;align-items:center;cursor:pointer;margin:0;background:#fff;border:1px solid var(--line2);border-radius:10px;padding:9px 13px;font-size:13px;font-weight:800;min-height:42px;color:var(--ink)}
+  .filechip input{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+  .undobar{margin-top:10px;background:#fdf3f4;border:1px solid #e6c9cd;border-radius:10px;padding:8px 11px;font-size:12.5px;font-weight:700;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .demo-banner{background:#fff8e6;border:1px solid #efd48a;color:#7a5a12;border-radius:11px;padding:10px 12px;font-size:12.5px;line-height:1.6;margin-top:12px;font-weight:700}
+  #toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%) translateY(20px);background:#221b17;color:#fff;font-size:13px;font-weight:700;border-radius:10px;padding:10px 15px;max-width:min(92vw,560px);line-height:1.5;box-shadow:0 8px 22px rgba(0,0,0,.28);opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;z-index:60}
+  #toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+  #printArea{display:none}
+  @media(max-width:1000px){
+    .why{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .people{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .kpis.k6{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .filters{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media(max-width:600px){
+    .fgrid{grid-template-columns:minmax(0,1fr)}
+    header.top h1{font-size:18px}
+    .people{grid-template-columns:minmax(0,1fr)}
+    .kpis{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+    .kpis.k6{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+    .kpi b{font-size:15px}
+    .lrow{flex-direction:column;align-items:stretch}
+    .lacts{justify-content:flex-end}
+    .lamt{margin-left:0}
+    .filters{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+    .filters .field.fullm{grid-column:1/-1}
+  }
+  @media print{
+    @page{size:A4;margin:12mm}
+    html,body{background:#fff !important;color:#111 !important}
+    body > *:not(#printArea){display:none !important}
+    #printArea{display:block !important;font-size:10pt;line-height:1.45;color:#111}
+    #printArea h1{font-size:20pt;margin:0 0 2mm;letter-spacing:-.02em}
+    #printArea h2{font-size:12.5pt;margin:5mm 0 1.5mm;padding-bottom:1mm;border-bottom:1.4pt solid #333}
+    #printArea .pmeta{font-size:9pt;color:#444;margin-bottom:2.5mm}
+    #printArea table{width:100%;border-collapse:collapse;font-size:8.6pt;table-layout:fixed}
+    #printArea th,#printArea td{border:.6pt solid #888;padding:1.2mm 1.4mm;text-align:left;vertical-align:top;word-break:break-all}
+    #printArea th{background:#eee;font-weight:700}
+    #printArea td.num,#printArea th.num{text-align:right;white-space:nowrap}
+    #printArea table.psum td,#printArea table.psum th{font-size:8.8pt}
+    #printArea tr,#printArea td,#printArea th{page-break-inside:avoid}
+    #printArea .pfoot{margin-top:4mm;font-size:8pt;color:#555;border-top:.6pt solid #999;padding-top:1.5mm}
+    #printArea .pnet td{font-weight:700;background:#f2f2f2}
+    #printArea .pwm{position:fixed;left:0;right:0;top:44%;text-align:center;transform:rotate(-28deg);font-size:38pt;font-weight:900;color:rgba(180,20,20,.20);letter-spacing:1pt;z-index:999;pointer-events:none}
+  }
+</style>
+<link rel="icon" type="image/webp" href="data:image/webp;base64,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">
+<style id="ellooLogoStyle">
+.ellooBadge{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:40px;height:40px;padding:2px;border-radius:10px;background:#fff;box-sizing:border-box;line-height:0;vertical-align:middle;overflow:hidden;margin-right:2px}
+.ellooBadge img.elloo{display:block;width:36px;height:36px;aspect-ratio:1/1;object-fit:contain;border-radius:8px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="brandline"><span class="ellooBadge" id="ellooBadge"><img class="elloo" id="ellooImg" src="data:image/webp;base64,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" width="36" height="36" alt="엘루 Elloo 로고"></span><span class="brand">경조사맞교환킷</span><span class="branden">GiftLedgerKit</span><span class="ver">v1.0</span></div>
+  <h1>축의금·부의금 장부 — "작년에 이 분께 얼마 냈더라?" 사람별 주고받은 내역 1초 검색 · 내 행사 식대 차감 순정산</h1>
+  <p class="lead">결혼식·장례식·돌잔치·개업 축하금 봉투를 <b>받은 것과 보낸 것 하나의 원장</b>으로 모으고, <b>성명만 입력하면 그 사람에게 보낸 합계·받은 합계·차액</b>을 바로 보여 줍니다. 내 결혼식·장례식 당일에는 들어온 봉투를 <b>접수 → 총 수금액 → 식대·답례품·기타 비용 차감 → 순수익 → 관계별 통계</b>까지 계산하고, <b>A4 경조사 장부·정산서 인쇄</b>까지 끝냅니다. 설치·회원가입 없이 HTML 파일 하나, 입력한 내역은 브라우저에만 저장되고 서버로 전송되지 않습니다.</p>
+  <div class="toprow">
+    <button class="primary big" id="sample" type="button">예시로 채워 보기 (22건 · 행사 2개)</button>
+    <span class="privacy">100% 브라우저 로컬 · 서버 전송 0 · 외부 CDN 0</span>
+  </div>
+  <div class="quickstart"><b>10초 사용법</b>① [예시로 채워 보기] → ② 맨 위 [성명 검색]에 "김철수"를 입력해 보낸·받은 합계와 차액 확인 → ③ [받은·보낸 경조사 통합 원장]에서 내역 추가·수정 → ④ [내 행사 당일 정산]에서 행사를 고르고 식대·답례품·기타 비용을 넣으면 순수익 자동 계산 → ⑤ [A4 경조사 장부 인쇄]·[A4 내 행사 정산서 인쇄]·CSV·JSON 저장.</div>
+  <div class="why" aria-label="경조사맞교환킷의 4가지 약속">
+    <div><b>사람별 1초 검색</b><span>성명을 입력하면 보낸 합계·받은 합계·차액을 카드로 — "작년에 얼마 냈더라?" 바로 확인</span></div>
+    <div><b>받은·보낸 통합 원장</b><span>날짜·구분(받음/보냄)·경조사·성명·관계·금액·참석·식사·메모, 필터·정렬·수정·삭제</span></div>
+    <div><b>내 행사 당일 정산</b><span>총 접수·수금액 − 식대(식사 인원×단가) − 답례품(참석 인원×단가) − 기타 = 순수익 + 관계별 통계</span></div>
+    <div><b>A4 인쇄 · CSV · JSON</b><span>A4 경조사 장부·정산서 인쇄, UTF-8 CSV 3종(수식 방어), JSON 백업·복원</span></div>
+  </div>
+  <p class="disc" id="discTop">이 도구는 경조사 장부를 정리하는 보조 도구이며 법적 효력이 있는 증빙 서류가 아닙니다. 입력한 성명·금액·메모는 이 브라우저 안에만 저장되고 서버로 전송되지 않습니다. 실제 지출·수입 신고·세무 처리는 전문가에게 확인하세요. 브라우저 저장 데이터를 지우면 장부가 사라지니 JSON 백업을 주기적으로 받아 두세요.</p>
+</div></header>
+
+<div class="wrap">
+<!--DEMO-ONLY-->
+  <script>
+  window.__GL_DEMO_MSG__={
+    wm:"체험판 — 경조사맞교환킷 정식판 아님",
+    lockedTag:"정식판",
+    limit:"체험판은 내역 8건까지 저장할 수 있습니다 (정식판은 무제한 · 크티 7,000원)",
+    csv:"CSV 저장은 정식판 기능입니다 (크티 7,000원)",
+    json:"JSON 백업·복원은 정식판 기능입니다 (크티 7,000원)",
+    sample:"예시 데이터를 채웠습니다 — 체험판은 내역 8건을 보여 줍니다",
+    sampleBtn:"예시로 채워 보기 (내역 8건 · 행사 1개)",
+    reset:"처음부터 시작했습니다 — 저장된 내역을 지웠습니다"
+  };
+  </script>
+  <div class="demo-banner" id="demoBanner">체험판 — <b>내역 8건</b>까지 저장할 수 있고, 인쇄물에는 <b>체험판 워터마크</b>가 표시되며 <b>CSV 저장·JSON 백업</b>은 잠겨 있습니다. 정식판(지금 판매 중, <b>7,000원 · 1회 결제</b>)은 내역 무제한·워터마크 없는 A4 인쇄·CSV 3종·JSON 백업입니다. 아래 <a href="https://ctee.kr/item/store/130515" target="_blank" rel="noopener" style="color:#7a4b00;font-weight:800">정식판 구매 — 7,000원 →</a></div>
+<!--/DEMO-ONLY-->
+
+<section class="card" id="peopleCard">
+  <h2>사람별 주고받은 내역 <span class="auto">1초 검색</span> <span class="badge mute" id="peopleCount" style="vertical-align:1px">0명</span></h2>
+  <p class="sub">"작년에 이 분께 얼마 냈더라?" — <b>성명</b>을 입력하면 그 사람에게 <b>보낸 합계 · 받은 합계 · 차액(받은 − 보낸)</b>을 바로 보여 줍니다. 카드를 누르면 그 사람과 주고받은 내역 전체가 펼쳐집니다.</p>
+  <div class="row">
+    <div class="field" style="flex:1 1 240px"><label for="qName">성명 검색</label><input id="qName" type="search" placeholder="예: 김철수 (이름 일부만 입력해도 됩니다)" autocomplete="off" maxlength="30"></div>
+    <button type="button" class="ghost" id="qClear">검색 지우기</button>
+  </div>
+  <div class="people" id="peopleGrid"></div>
+  <div id="personDetail"></div>
+</section>
+
+<section class="card" id="ledgerCard">
+  <h2>받은 · 보낸 경조사 통합 원장 <span class="badge info" id="ledgerCount" style="vertical-align:1px">0건 표시 / 전체 0건</span></h2>
+  <div class="kpis" id="kpis">
+    <div class="kpi in"><span>받은 경조사</span><b id="kpiInAmt">0원</b><small id="kpiInCnt">0건</small></div>
+    <div class="kpi out"><span>보낸 경조사</span><b id="kpiOutAmt">0원</b><small id="kpiOutCnt">0건</small></div>
+    <div class="kpi diff zero" id="kpiDiffBox"><span>차액 (받은 − 보낸)</span><b id="kpiDiff">0원</b><small id="kpiDiffSub">주고받은 균형이 같습니다</small></div>
+  </div>
+
+  <div id="entryFormWrap">
+    <div class="row" style="margin-bottom:8px;align-items:center;justify-content:space-between">
+      <h3 id="formTitle" style="margin:0">내역 추가</h3>
+      <button type="button" class="ghost sm" id="cancelEdit" hidden>수정 취소</button>
+    </div>
+    <div class="fgrid">
+      <div class="field">
+        <label id="lblDir">구분</label>
+        <div class="seg" id="dirSeg" role="group" aria-labelledby="lblDir">
+          <button type="button" class="segbtn on" id="dirIn" data-dir="in" aria-pressed="true">받음<small>축의금·부의금 받음</small></button>
+          <button type="button" class="segbtn" id="dirOut" data-dir="out" aria-pressed="false">보냄<small>축의금·부의금 냄</small></button>
+        </div>
+      </div>
+      <div class="field"><label for="fDate">날짜</label><input id="fDate" type="date"></div>
+      <div class="field"><label for="fKind">경조사 종류</label><select id="fKind"><option>결혼</option><option>장례</option><option>돌잔치</option><option>개업</option><option>기타</option></select></div>
+      <div class="field"><label for="fName">성명 <span class="auto">필수</span></label><input id="fName" type="text" placeholder="예: 김철수" maxlength="30" autocomplete="off"></div>
+      <div class="field"><label for="fRel">관계</label><select id="fRel"><option>가족</option><option>직장</option><option>친구</option><option>거래처</option><option>기타</option></select></div>
+      <div class="field"><label for="fAmount">금액 (원) <span class="auto">필수</span></label><input id="fAmount" type="number" inputmode="numeric" min="0" step="1000" placeholder="예: 100000"></div>
+      <div class="field" id="wrapEvent"><label for="fEvent">내 행사 연결 <span class="auto">받음만</span></label><select id="fEvent"></select></div>
+      <div class="field"><label>참석 · 식사</label>
+        <div class="checks">
+          <label class="chk"><input type="checkbox" id="fAtt"> 참석</label>
+          <label class="chk"><input type="checkbox" id="fMeal"> 식사</label>
+        </div>
+      </div>
+      <div class="field full"><label for="fMemo">메모 <span class="auto">선택</span></label><input id="fMemo" type="text" placeholder="예: 팀장님 · 같은 팀" maxlength="80" autocomplete="off"></div>
+    </div>
+    <div class="row" style="margin-top:10px;align-items:center">
+      <button type="button" class="primary big" id="addBtn">내역 추가</button>
+      <span class="hint" id="formHint" style="margin:0">받음·보냄, 성명, 금액은 꼭 필요합니다. 같은 구분·날짜·성명·종류·금액의 내역은 중복으로 막습니다.</span>
+    </div>
+  </div>
+
+  <div class="filters">
+    <div class="field"><label for="fDirF">구분</label><select id="fDirF"><option value="">전체</option><option value="in">받음</option><option value="out">보냄</option></select></div>
+    <div class="field"><label for="fKindF">경조사</label><select id="fKindF"><option value="">전체</option><option>결혼</option><option>장례</option><option>돌잔치</option><option>개업</option><option>기타</option></select></div>
+    <div class="field"><label for="fRelF">관계</label><select id="fRelF"><option value="">전체</option><option>가족</option><option>직장</option><option>친구</option><option>거래처</option><option>기타</option></select></div>
+    <div class="field"><label for="fSort">정렬</label><select id="fSort"><option value="date_desc">최신순</option><option value="amount_desc">금액 높은순</option><option value="name_asc">이름순</option></select></div>
+    <div class="field fullm" style="grid-column:1/-1"><label for="fSearch">원장 검색 (성명·메모)</label><input id="fSearch" type="search" placeholder="예: 김철수 또는 '불참'" autocomplete="off" maxlength="40"></div>
+  </div>
+  <p class="hint" id="ledgerSub" style="margin-top:6px"></p>
+  <div class="lrows" id="ledgerRows"></div>
+  <div id="undoBar"></div>
+</section>
+
+<section class="card" id="eventCard">
+  <h2>내 행사 당일 정산 <span class="badge info" id="evBadge" style="vertical-align:1px">행사 없음</span></h2>
+  <p class="sub">내 결혼식·장례식·돌잔치에 들어온 <b>받은 내역</b>을 모아 총 수금액에서 <b>식대(식사 체크 인원 × 식대 단가) · 답례품(참석 체크 인원 × 답례품 단가) · 기타 비용</b>을 빼고 <b>순수익</b>과 <b>관계별 통계</b>를 계산합니다. 받은 내역을 추가·수정할 때 [내 행사 연결]에서 이 행사를 고르면 자동으로 합산됩니다.</p>
+  <div class="evtabs" id="evTabs" role="tablist" aria-label="내 행사 목록"></div>
+  <div class="row" style="margin-top:8px">
+    <button type="button" class="ghost sm" id="evAdd">+ 새 행사 추가</button>
+    <button type="button" class="ghost sm" id="evEdit">행사 정보 수정</button>
+    <button type="button" class="ghost sm" id="evDel">행사 삭제</button>
+    <button type="button" class="ghost sm" id="evQuick">이 행사로 받은 내역 추가</button>
+  </div>
+  <div id="evForm" class="evform" hidden>
+    <h3 id="evFormTitle">새 행사 추가</h3>
+    <div class="fgrid">
+      <div class="field full"><label for="eName">행사명 <span class="auto">필수</span></label><input id="eName" type="text" maxlength="40" placeholder="예: 우리 결혼식" autocomplete="off"></div>
+      <div class="field"><label for="eType">행사 종류</label><select id="eType"><option>결혼</option><option>장례</option><option>돌잔치</option><option>개업</option><option>기타</option></select></div>
+      <div class="field"><label for="eDate">행사 날짜</label><input id="eDate" type="date"></div>
+      <div class="field"><label for="ePlace">장소 <span class="auto">선택</span></label><input id="ePlace" type="text" maxlength="50" placeholder="예: 그랜드웨딩홀 3층" autocomplete="off"></div>
+      <div class="field"><label for="eMeal">식대 단가 (원/인)</label><input id="eMeal" type="number" inputmode="numeric" min="0" step="1000" placeholder="예: 55000"></div>
+      <div class="field"><label for="eGift">답례품 단가 (원/인)</label><input id="eGift" type="number" inputmode="numeric" min="0" step="1000" placeholder="예: 12000"></div>
+      <div class="field"><label for="eOther">기타 비용 (원)</label><input id="eOther" type="number" inputmode="numeric" min="0" step="10000" placeholder="예: 900000"></div>
+      <div class="field full"><label for="eNote">메모 <span class="auto">선택</span></label><input id="eNote" type="text" maxlength="80" placeholder="예: 꽃장식·사회 진행 포함" autocomplete="off"></div>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <button type="button" class="primary" id="evSave">행사 저장</button>
+      <button type="button" class="ghost" id="evCancel">취소</button>
+    </div>
+    <p class="hint">식대는 <b>식사 체크된 받은 내역 수 × 식대 단가</b>, 답례품은 <b>참석 체크된 받은 내역 수 × 답례품 단가</b>로 계산합니다.</p>
+  </div>
+  <div id="evSummary"></div>
+</section>
+
+<!--DEMO-ONLY-->
+<section class="card" id="dataCard">
+  <h2>인쇄 · 파일 저장</h2>
+  <p class="sub">A4 인쇄는 체험판에서도 워터마크와 함께 사용할 수 있습니다. CSV·JSON 백업은 정식판 기능입니다.</p>
+  <div class="outbar">
+    <button type="button" class="primary" id="prLedger">A4 경조사 장부 인쇄</button>
+    <button type="button" class="primary" id="prEvent">A4 내 행사 정산서 인쇄</button>
+  </div>
+  <div class="lockcard"><div class="lk-t"><b>🔒 경조사 원장 CSV</b><span class="lk-d">원장 전체를 UTF-8 CSV 파일로 내려받습니다. (정식판)</span></div><button type="button" class="ghost sm" data-lock="csv">정식판에서 사용</button></div>
+  <div class="lockcard"><div class="lk-t"><b>🔒 사람별 주고받은 내역 CSV</b><span class="lk-d">성명별 보낸·받은 합계와 차액을 CSV로 내려받습니다. (정식판)</span></div><button type="button" class="ghost sm" data-lock="csv">정식판에서 사용</button></div>
+  <div class="lockcard"><div class="lk-t"><b>🔒 행사 정산 CSV</b><span class="lk-d">선택한 내 행사의 정산표와 관계별 통계를 CSV로 내려받습니다. (정식판)</span></div><button type="button" class="ghost sm" data-lock="csv">정식판에서 사용</button></div>
+  <div class="lockcard"><div class="lk-t"><b>🔒 JSON 백업·복원</b><span class="lk-d">내역·행사·설정을 JSON 파일 하나로 저장하고 다른 기기에서 복원합니다. (정식판)</span></div><button type="button" class="ghost sm" data-lock="json">정식판에서 사용</button></div>
+  <div class="outbar">
+    <button type="button" class="ghost" id="demoReset">처음부터 시작 (저장된 데이터 지우기)</button>
+  </div>
+</section>
+<!--/DEMO-ONLY-->
+
+  <p class="disc" id="discBottom">입력한 성명·금액·메모는 <b>이 브라우저에만 저장되고 서버로 전송되지 않습니다</b>. 브라우저 저장 데이터를 지우거나 다른 기기로 옮기면 장부가 사라지니 JSON 백업을 주기적으로 받아 두세요. 이 도구는 장부 정리 보조 도구이며 세무·법률 자문이 아닙니다.</p>
+</div>
+
+<!--DEMO-ONLY-->
+<!--TB-WAITLIST-->
+<section id="notify" style="max-width:1200px;margin:18px auto 0;padding:0 12px 44px;font-family:inherit">
+  <div style="border:1px solid #d9e3ee;border-radius:14px;background:#f7fafd;padding:16px;font-family:inherit">
+    <h2 style="font-size:16px;margin:0 0 6px;color:#0f172a">정식판 구매 — 7,000원</h2>
+    <p style="font-size:13px;color:#475569;line-height:1.6;margin:0 0 12px">지금 바로 구매할 수 있습니다. <b>1회 결제 · 평생 사용</b> — 체험판의 모든 제한과 워터마크가 사라집니다.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <a href="https://ctee.kr/item/store/130515" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:10px;background:#0e5b48;color:#fff;font-size:14px;font-weight:800;text-decoration:none">크티에서 구매 — 7,000원 (즉시 다운로드) →</a>
+      <a href="https://code-market.kr/resources/경조사맞교환킷-축의금-부의금-받은-보낸-장부-사람별-차액-검색-a4-정산서-인쇄-웹앱-mfuy" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid #c2d0dd;background:#fff;color:#0f172a;font-size:13.5px;font-weight:700;text-decoration:none">코드마켓에서 보기</a>
+    </div>
+    <p style="font-size:12px;color:#64748b;line-height:1.5;margin:10px 0 0">크티: 결제 즉시 다운로드 · 코드마켓: 결제 확인 후 평일 24시간 이내 판매자 전달 · 문의·환불은 판매처 규정 기준입니다.</p>
+  </div>
+</section>
+<!--/TB-WAITLIST-->
+<!--/DEMO-ONLY-->
+
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="printArea" aria-hidden="true"></div>
+
+<script>
+(function(){
+'use strict';
+var DEMO=true;
+var DM=window['__GL_DEMO'+'_MSG__']||{};
+var DEMO_MAX_ENTRIES=8, PRO_MAX_ENTRIES=1000000;
+var MAX_ENTRIES=DEMO?DEMO_MAX_ENTRIES:PRO_MAX_ENTRIES;
+var LS_ENTRIES='giftledger_v1_entries', LS_EVENTS='giftledger_v1_events', LS_SET='giftledger_v1_settings';
+var KINDS=['결혼','장례','돌잔치','개업','기타'];
+var RELS=['가족','직장','친구','거래처','기타'];
+var WM=DM.wm||null;
+var state={entries:[], events:[], settings:{activeEvent:''}};
+var editingId=null, editDir='in', evEditing=null, selectedPerson=null;
+var undoFn=null, undoTimer=null;
+var sampleArmedAt=0, resetArmedAt=0, evDelArmedAt=0;
+
+function el(id){ return document.getElementById(id); }
+function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function pad2(n){ return (n<10?'0':'')+n; }
+function todayIso(){ var d=new Date(); return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate()); }
+function num(v){ var n=Number(v); return isFinite(n)?Math.round(n):0; }
+function fmt(n){ n=num(n); var s=String(Math.abs(n)).replace(/\B(?=(\d{3})+(?!\d))/g,','); return (n<0?'-':'')+s+'원'; }
+function fmtSigned(n){ n=num(n); if(n>0) return '+'+fmt(n); if(n<0) return '-'+fmt(-n); return '0원'; }
+function negFmt(n){ n=num(n); return n>0? '-'+fmt(n) : '0원'; }
+function pct1(x){ return (Math.round(x*10)/10).toFixed(1)+'%'; }
+var uidSeq=0;
+function uid(p){ uidSeq++; return (p||'e')+Date.now().toString(36)+uidSeq.toString(36)+Math.floor(Math.random()*1296).toString(36); }
+function toast(msg){ var t=el('toast'); if(!t||!msg) return; t.textContent=msg; t.classList.add('on'); clearTimeout(toast._t); toast._t=setTimeout(function(){ t.classList.remove('on'); }, 2800); }
+function has(arr,v){ return arr.indexOf(v)>=0; }
+
+/* ---------- data model ---------- */
+function normEntry(e){
+  return {id:String(e.id||uid()), dir:(e.dir==='out'?'out':'in'), date:(/^\d{4}-\d{2}-\d{2}$/.test(String(e.date||''))?String(e.date):todayIso()),
+    kind:has(KINDS,e.kind)?e.kind:'기타', name:String(e.name||'').trim().slice(0,30), rel:has(RELS,e.rel)?e.rel:'기타',
+    amount:Math.max(0,num(e.amount)), attended:!!e.attended, meal:!!e.meal, ev:String(e.ev||''), memo:String(e.memo||'').slice(0,120)};
+}
+function validEntry(e){ return e && typeof e==='object' && String(e.name||'').trim()!=='' && isFinite(Number(e.amount)); }
+function normEvent(ev){
+  return {id:String(ev.id||uid('ev')), name:String(ev.name||'내 행사').trim().slice(0,40), type:has(KINDS,ev.type)?ev.type:'기타',
+    date:(/^\d{4}-\d{2}-\d{2}$/.test(String(ev.date||''))?String(ev.date):todayIso()), place:String(ev.place||'').slice(0,50),
+    mealUnit:Math.max(0,num(ev.mealUnit)), giftUnit:Math.max(0,num(ev.giftUnit)), otherCost:Math.max(0,num(ev.otherCost)), note:String(ev.note||'').slice(0,80)};
+}
+function validEvent(ev){ return ev && typeof ev==='object' && String(ev.name||'').trim()!==''; }
+function fixLinks(){
+  var ids=state.events.map(function(ev){ return ev.id; });
+  state.entries.forEach(function(e){ if(e.dir!=='in' || (e.ev && !has(ids,e.ev))) e.ev=(e.dir==='in' && has(ids,e.ev))?e.ev:''; });
+  if(!state.settings || typeof state.settings!=='object') state.settings={activeEvent:''};
+  if(!state.settings.activeEvent || !has(state.events.map(function(ev){return ev.id;}), state.settings.activeEvent)){
+    state.settings.activeEvent=state.events.length?state.events[0].id:'';
+  }
+}
+function load(){
+  try{ state.entries=JSON.parse(localStorage.getItem(LS_ENTRIES)||'[]'); }catch(err){ state.entries=[]; }
+  try{ state.events=JSON.parse(localStorage.getItem(LS_EVENTS)||'[]'); }catch(err){ state.events=[]; }
+  try{ state.settings=JSON.parse(localStorage.getItem(LS_SET)||'{}'); }catch(err){ state.settings={}; }
+  if(!Array.isArray(state.entries)) state.entries=[];
+  if(!Array.isArray(state.events)) state.events=[];
+  state.entries=state.entries.filter(validEntry).map(normEntry);
+  state.events=state.events.filter(validEvent).map(normEvent);
+  if(DEMO && state.entries.length>MAX_ENTRIES) state.entries=state.entries.slice(0,MAX_ENTRIES);
+  fixLinks();
+}
+function save(){
+  try{
+    localStorage.setItem(LS_ENTRIES, JSON.stringify(state.entries));
+    localStorage.setItem(LS_EVENTS, JSON.stringify(state.events));
+    localStorage.setItem(LS_SET, JSON.stringify(state.settings));
+  }catch(err){ toast('브라우저 저장 공간에 저장하지 못했습니다'); }
+}
+
+/* ---------- calculations ---------- */
+function totals(list){
+  var t={inCnt:0,inSum:0,outCnt:0,outSum:0,diff:0};
+  (list||[]).forEach(function(e){ if(e.dir==='in'){ t.inCnt++; t.inSum+=e.amount; } else { t.outCnt++; t.outSum+=e.amount; } });
+  t.diff=t.inSum-t.outSum; return t;
+}
+function sortedList(list, mode){
+  var idx=[]; list.forEach(function(e,i){ idx.push({e:e,i:i}); });
+  idx.sort(function(a,b){
+    if(mode==='amount_desc') return (b.e.amount-a.e.amount) || b.e.date.localeCompare(a.e.date) || (b.i-a.i);
+    if(mode==='name_asc') return a.e.name.localeCompare(b.e.name,'ko') || b.e.date.localeCompare(a.e.date) || (b.i-a.i);
+    return b.e.date.localeCompare(a.e.date) || (b.i-a.i);
+  });
+  return idx.map(function(x){ return x.e; });
+}
+function peopleStats(src){
+  var list=src||state.entries, map={};
+  list.forEach(function(e,i){
+    var key=e.name.trim(); if(!key) return;
+    var p=map[key];
+    if(!p){ p=map[key]={name:key, rel:e.rel, sentCount:0, sentSum:0, recvCount:0, recvSum:0, lastDate:'', lastIdx:-1, entries:[]}; }
+    p.entries.push(e);
+    if(e.dir==='out'){ p.sentCount++; p.sentSum+=e.amount; } else { p.recvCount++; p.recvSum+=e.amount; }
+    if(e.date>p.lastDate || (e.date===p.lastDate && i>p.lastIdx)){ p.lastDate=e.date; p.lastIdx=i; p.rel=e.rel; }
+  });
+  var arr=Object.keys(map).map(function(k){ return map[k]; });
+  arr.forEach(function(p){ p.diff=p.recvSum-p.sentSum; p.total=p.recvSum+p.sentSum; p.count=p.recvCount+p.sentCount; });
+  arr.sort(function(a,b){ return (b.total-a.total) || a.name.localeCompare(b.name,'ko'); });
+  return arr;
+}
+function diffWord(d){ return d>0?'받은 게 더 많음':(d<0?'보낸 게 더 많음':'같음'); }
+function diffCls(d){ return d>0?'pos':(d<0?'neg':'zero'); }
+function eventById(id){ for(var i=0;i<state.events.length;i++){ if(state.events[i].id===id) return state.events[i]; } return null; }
+function activeEvent(){ return eventById(state.settings.activeEvent) || state.events[0] || null; }
+function evName(id){ var ev=eventById(id); return ev?ev.name:''; }
+function calcEvent(id){
+  var ev=eventById(id); if(!ev) return null;
+  var linked=state.entries.filter(function(e){ return e.dir==='in' && e.ev===ev.id; });
+  var n=linked.length, total=0, attended=0, meals=0;
+  linked.forEach(function(e){ total+=e.amount; if(e.attended) attended++; if(e.meal) meals++; });
+  var mealCost=meals*num(ev.mealUnit), giftCost=attended*num(ev.giftUnit), other=num(ev.otherCost);
+  var net=total-mealCost-giftCost-other;
+  var byRel=RELS.map(function(r){
+    var l=linked.filter(function(e){ return e.rel===r; });
+    var s=0; l.forEach(function(e){ s+=e.amount; });
+    return {rel:r, count:l.length, sum:s, avg:l.length?Math.round(s/l.length):0, pct:total?Math.round(s/total*1000)/10:0};
+  });
+  return {ev:ev, n:n, total:total, attended:attended, meals:meals, mealCost:mealCost, giftCost:giftCost, other:other, net:net,
+          avg:n?Math.round(total/n):0, byRel:byRel, linked:sortedList(linked,'date_desc')};
+}
+function filterEntries(){
+  var dir=el('fDirF').value, kind=el('fKindF').value, rel=el('fRelF').value, q=el('fSearch').value.trim().toLowerCase(), sort=el('fSort').value;
+  var list=state.entries.filter(function(e){
+    if(dir && e.dir!==dir) return false;
+    if(kind && e.kind!==kind) return false;
+    if(rel && e.rel!==rel) return false;
+    if(q && e.name.toLowerCase().indexOf(q)<0 && e.memo.toLowerCase().indexOf(q)<0) return false;
+    return true;
+  });
+  return sortedList(list, sort);
+}
+function filterSummary(){
+  var parts=[];
+  if(el('fDirF').value) parts.push(el('fDirF').value==='in'?'받음':'보냄');
+  if(el('fKindF').value) parts.push(el('fKindF').value);
+  if(el('fRelF').value) parts.push('관계 '+el('fRelF').value);
+  if(el('fSearch').value.trim()) parts.push('검색 "'+el('fSearch').value.trim()+'"');
+  return parts.join(' · ');
+}
+
+/* ---------- rendering ---------- */
+function renderKpis(){
+  var t=totals(state.entries);
+  el('kpiInAmt').textContent=fmt(t.inSum); el('kpiInCnt').textContent=t.inCnt+'건';
+  el('kpiOutAmt').textContent=fmt(t.outSum); el('kpiOutCnt').textContent=t.outCnt+'건';
+  el('kpiDiff').textContent=fmtSigned(t.diff);
+  el('kpiDiffBox').className='kpi diff '+diffCls(t.diff);
+  el('kpiDiffSub').textContent=t.diff>0?'받은 금액이 더 많습니다':(t.diff<0?'보낸 금액이 더 많습니다':'주고받은 균형이 같습니다');
+}
+function flagsHTML(e){
+  var h='';
+  h+='<span class="tag'+(e.attended?' on':'')+'">'+(e.attended?'참석':'불참')+'</span>';
+  h+='<span class="tag'+(e.meal?' on':'')+'">'+(e.meal?'식사':'식사 안 함')+'</span>';
+  if(e.dir==='in' && e.ev){ var nm=evName(e.ev); if(nm) h+='<span class="tag ev">행사 · '+esc(nm)+'</span>'; }
+  return h;
+}
+function rowHTML(e){
+  return '<div class="lrow'+(e.id===editingId?' editing':'')+'" data-id="'+esc(e.id)+'">'+
+    '<div class="lmain">'+
+      '<div class="ltop">'+
+        '<span class="ldate">'+esc(e.date)+'</span>'+
+        '<span class="badge '+(e.dir==='in'?'in':'out')+'">'+(e.dir==='in'?'받음':'보냄')+'</span>'+
+        '<span class="lname">'+esc(e.name)+'</span><span class="chip">'+esc(e.rel)+'</span>'+
+        '<span class="lkind">'+esc(e.kind)+'</span>'+
+        '<span class="lamt '+(e.dir==='in'?'in':'out')+'">'+(e.dir==='in'?'+':'-')+fmt(e.amount)+'</span>'+
+      '</div>'+
+      '<div class="lsub">'+flagsHTML(e)+(e.memo?'<span class="lmemo">'+esc(e.memo)+'</span>':'')+'</div>'+
+    '</div>'+
+    '<div class="lacts"><button type="button" class="ghost sm" data-act="edit" data-id="'+esc(e.id)+'">수정</button>'+
+    '<button type="button" class="ghost sm" data-act="del" data-id="'+esc(e.id)+'">삭제</button></div>'+
+  '</div>';
+}
+function renderLedger(){
+  var list=filterEntries(), ft=totals(list);
+  el('ledgerCount').textContent=list.length+'건 표시 / 전체 '+state.entries.length+'건';
+  el('ledgerSub').textContent=list.length? ('표시 합계 · 받은 '+ft.inCnt+'건 '+fmt(ft.inSum)+' · 보낸 '+ft.outCnt+'건 '+fmt(ft.outSum)+' · 차액 '+fmtSigned(ft.diff)) : '';
+  var box=el('ledgerRows');
+  if(!list.length){
+    box.innerHTML='<p class="empty">'+(state.entries.length? '조건에 맞는 내역이 없습니다. 필터나 검색어를 바꿔 보세요.' : '저장된 내역이 없습니다. [예시로 채워 보기]로 예시를 불러오거나 위 [내역 추가]에서 첫 내역을 넣어 보세요.')+'</p>';
+    return;
+  }
+  box.innerHTML=list.map(rowHTML).join('');
+}
+function pcardHTML(p){
+  return '<button type="button" class="pcard'+(p.name===selectedPerson?' on':'')+'" data-name="'+esc(p.name)+'" aria-pressed="'+(p.name===selectedPerson?'true':'false')+'">'+
+    '<div class="phead"><b>'+esc(p.name)+'</b><span class="chip">'+esc(p.rel)+'</span><span class="pcnt">'+p.count+'건</span></div>'+
+    '<div class="pline"><span>보낸 '+p.sentCount+'회</span><b>'+fmt(p.sentSum)+'</b></div>'+
+    '<div class="pline"><span>받은 '+p.recvCount+'회</span><b>'+fmt(p.recvSum)+'</b></div>'+
+    '<div class="pdiff '+diffCls(p.diff)+'"><span>차액</span><b>'+fmtSigned(p.diff)+' · '+diffWord(p.diff)+'</b></div>'+
+  '</button>';
+}
+function renderPersonDetail(){
+  var box=el('personDetail');
+  if(!selectedPerson){ box.innerHTML=''; return; }
+  var p=peopleStats().filter(function(x){ return x.name===selectedPerson; })[0];
+  if(!p){ box.innerHTML=''; return; }
+  var list=sortedList(p.entries,'date_desc');
+  var h='<div class="pdetail" id="personDetailBox">'+
+    '<div class="pdhead"><h3>'+esc(p.name)+' <span class="chip">'+esc(p.rel)+'</span></h3>'+
+    '<span class="pdsum">보낸 '+p.sentCount+'회 '+fmt(p.sentSum)+' · 받은 '+p.recvCount+'회 '+fmt(p.recvSum)+' · 차액 '+fmtSigned(p.diff)+' ('+diffWord(p.diff)+')</span>'+
+    '<button type="button" class="ghost sm" id="pdClose">닫기</button></div>'+
+    '<ul class="pdlist">'+list.map(function(e){
+      return '<li><span class="ldate">'+esc(e.date)+'</span><span class="badge '+(e.dir==='in'?'in':'out')+'">'+(e.dir==='in'?'받음':'보냄')+'</span>'+
+        '<span class="lkind">'+esc(e.kind)+'</span><b>'+(e.dir==='in'?'+':'-')+fmt(e.amount)+'</b>'+flagsHTML(e)+
+        (e.memo?'<span class="pmemo">'+esc(e.memo)+'</span>':'')+'</li>';
+    }).join('')+'</ul></div>';
+  box.innerHTML=h;
+}
+function renderPeople(){
+  var q=el('qName').value.trim(), ql=q.toLowerCase();
+  var all=peopleStats();
+  var list=all.filter(function(p){ return !ql || p.name.toLowerCase().indexOf(ql)>=0; });
+  el('peopleCount').textContent= list.length+'명' + (q? ' / 전체 '+all.length+'명' : '');
+  var box=el('peopleGrid');
+  if(!list.length){
+    box.innerHTML='<p class="empty" style="grid-column:1/-1">'+(q? '"'+esc(q)+'"와 일치하는 사람이 없습니다. 다른 이름으로 검색해 보세요.' : '저장된 내역이 없습니다. [예시로 채워 보기]를 누르거나 원장에 내역을 추가해 보세요.')+'</p>';
+  } else {
+    box.innerHTML=list.map(pcardHTML).join('');
+  }
+  var vis=list.filter(function(p){ return p.name===selectedPerson; })[0];
+  if(!vis) el('personDetail').innerHTML=''; else renderPersonDetail();
+}
+function renderEvents(){
+  var act=activeEvent();
+  if(act && act.id!==state.settings.activeEvent){ state.settings.activeEvent=act.id; }
+  el('evTabs').innerHTML=state.events.map(function(ev){
+    var on=act&&act.id===ev.id;
+    return '<button type="button" role="tab" class="evtab'+(on?' on':'')+'" data-ev="'+esc(ev.id)+'" aria-selected="'+(on?'true':'false')+'"><b>'+esc(ev.name)+'</b><small>'+esc(ev.type)+' · '+esc(ev.date)+(ev.place?' · '+esc(ev.place):'')+'</small></button>';
+  }).join('');
+  ['evEdit','evDel','evQuick'].forEach(function(id){ var b=el(id); if(b) b.disabled=!act; });
+  var box=el('evSummary');
+  if(!act){
+    el('evBadge').textContent='행사 없음';
+    box.innerHTML='<p class="empty">등록된 내 행사가 없습니다. [+ 새 행사 추가]로 결혼식·장례식·돌잔치를 등록하면 받은 내역을 모아 총 수금액·식대·답례품·기타 비용을 빼고 순수익과 관계별 통계를 계산합니다.</p>';
+    return;
+  }
+  var c=calcEvent(act.id);
+  el('evBadge').textContent=c.n+'건 접수';
+  var linkedTotal=c.n;
+  var unlinked=state.entries.filter(function(e){ return e.dir==='in' && !e.ev; }).length;
+  var h='<div class="kpis k6">'+
+    '<div class="kpi"><span>접수 인원</span><b id="evKpiCount">'+c.n+'건</b><small>이 행사에 연결된 받은 내역</small></div>'+
+    '<div class="kpi in"><span>총 수금액</span><b id="evKpiTotal">'+fmt(c.total)+'</b><small>평균 '+fmt(c.avg)+'</small></div>'+
+    '<div class="kpi"><span>식대</span><b id="evKpiMeal">'+negFmt(c.mealCost)+'</b><small>식사 '+c.meals+'명 × '+fmt(act.mealUnit)+'</small></div>'+
+    '<div class="kpi"><span>답례품</span><b id="evKpiGift">'+negFmt(c.giftCost)+'</b><small>참석 '+c.attended+'명 × '+fmt(act.giftUnit)+'</small></div>'+
+    '<div class="kpi"><span>기타 비용</span><b id="evKpiOther">'+negFmt(c.other)+'</b><small>직접 입력</small></div>'+
+    '<div class="kpi net '+diffCls(c.net)+'"><span>순수익</span><b id="evKpiNet">'+fmt(c.net)+'</b><small>수금 − 식대 − 답례품 − 기타</small></div>'+
+  '</div>';
+  h+='<div class="evformula" id="evFormula">순수익 = 총 수금액 <b>'+fmt(c.total)+'</b> − 식대 <b>'+fmt(c.mealCost)+'</b> ('+c.meals+'명 × '+fmt(act.mealUnit)+') − 답례품 <b>'+fmt(c.giftCost)+'</b> ('+c.attended+'명 × '+fmt(act.giftUnit)+') − 기타 비용 <b>'+fmt(c.other)+'</b> = <b>'+fmt(c.net)+'</b>'+(c.net<0?' <span class="badge mute">적자</span>':' <span class="badge in">흑자</span>')+'</div>';
+  if(unlinked>0) h+='<div class="unlinked">내 행사에 연결되지 않은 받은 내역이 <b>'+unlinked+'건</b> 있습니다. 그 내역을 [수정]해서 [내 행사 연결]을 고르면 이 정산에 합산됩니다.</div>';
+  h+='<h3 style="margin-top:12px">관계별 통계 <span class="badge mute" style="vertical-align:1px">'+esc(act.name)+'</span></h3>'+
+    '<table class="stat" id="evRelTable"><thead><tr><th>관계</th><th class="num">건수</th><th class="num">수금액</th><th class="num">평균</th><th class="num">비율</th></tr></thead><tbody>'+
+    c.byRel.map(function(r){
+      return '<tr data-rel="'+esc(r.rel)+'"><td>'+esc(r.rel)+'</td><td class="num">'+r.count+'</td><td class="num">'+fmt(r.sum)+'</td><td class="num">'+fmt(r.avg)+'</td><td class="num">'+pct1(r.pct)+'</td></tr>';
+    }).join('')+
+    '</tbody><tfoot><tr><td>합계</td><td class="num">'+c.n+'</td><td class="num">'+fmt(c.total)+'</td><td class="num">'+fmt(c.avg)+'</td><td class="num">'+(c.total?'100.0%':'0.0%')+'</td></tr></tfoot></table>';
+  h+='<p class="hint">행사 정보: '+esc(act.type)+' · '+esc(act.date)+(act.place?' · '+esc(act.place):'')+' · 식대 단가 '+fmt(act.mealUnit)+' · 답례품 단가 '+fmt(act.giftUnit)+' · 기타 비용 '+fmt(act.other)+(act.note?' · '+esc(act.note):'')+'</p>';
+  box.innerHTML=h;
+}
+function rebuildEventSelect(forceDefault){
+  var sel=el('fEvent'); if(!sel) return;
+  var cur=sel.value;
+  var h='<option value="">연결 안 함</option>';
+  state.events.forEach(function(ev){ h+='<option value="'+esc(ev.id)+'">'+esc(ev.name)+'</option>'; });
+  sel.innerHTML=h;
+  if(forceDefault){ sel.value=state.settings.activeEvent||''; }
+  else if(cur && eventById(cur)){ sel.value=cur; }
+  else { sel.value=state.settings.activeEvent||''; }
+}
+function renderAll(){
+  renderKpis(); rebuildEventSelect(false); renderLedger(); renderPeople(); renderEvents();
+  var di=el('dataInfo');
+  if(di) di.textContent='저장된 내역 '+state.entries.length+'건 · 행사 '+state.events.length+'개 · 브라우저 localStorage에만 저장됩니다.';
+}
+
+/* ---------- entry form ---------- */
+function setDir(dir){
+  editDir=dir==='out'?'out':'in';
+  el('dirIn').classList.toggle('on',editDir==='in'); el('dirOut').classList.toggle('on',editDir==='out');
+  el('dirIn').setAttribute('aria-pressed',editDir==='in'?'true':'false');
+  el('dirOut').setAttribute('aria-pressed',editDir==='out'?'true':'false');
+  el('wrapEvent').hidden=(editDir!=='in');
+  if(editDir==='in' && !editingId){ var s=el('fEvent'); if(!s.value && state.settings.activeEvent) s.value=state.settings.activeEvent; }
+}
+function resetForm(keepDate){
+  editingId=null; el('formTitle').textContent='내역 추가'; el('addBtn').textContent='내역 추가'; el('cancelEdit').hidden=true;
+  el('fName').value=''; el('fAmount').value=''; el('fMemo').value=''; el('fAtt').checked=false; el('fMeal').checked=false;
+  el('fName').classList.remove('bad'); el('fAmount').classList.remove('bad');
+  if(!keepDate || !el('fDate').value) el('fDate').value=todayIso();
+  setDir(editDir);
+  var s=el('fEvent'); if(state.settings.activeEvent && eventById(state.settings.activeEvent)) s.value=state.settings.activeEvent;
+}
+function clearBad(){ el('fName').classList.remove('bad'); el('fAmount').classList.remove('bad'); }
+function collectForm(){
+  clearBad();
+  var name=el('fName').value.trim();
+  if(!name){ el('fName').classList.add('bad'); el('fName').focus(); toast('성명을 입력하세요'); return null; }
+  var amountRaw=el('fAmount').value.trim();
+  var amount=Math.round(Number(amountRaw));
+  if(amountRaw==='' || !isFinite(amount) || amount<=0){ el('fAmount').classList.add('bad'); el('fAmount').focus(); toast('금액을 1원 이상 숫자로 입력하세요'); return null; }
+  var date=el('fDate').value||todayIso();
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(date)){ toast('날짜를 YYYY-MM-DD 형식으로 입력하세요'); return null; }
+  return {dir:editDir, date:date, kind:el('fKind').value, name:name, rel:el('fRel').value, amount:amount,
+    attended:el('fAtt').checked, meal:el('fMeal').checked, ev:(editDir==='in'? (el('fEvent').value||'') : ''), memo:el('fMemo').value.trim()};
+}
+function addOrSave(){
+  var f=collectForm(); if(!f) return;
+  if(editingId){
+    var cur=null; state.entries.forEach(function(e){ if(e.id===editingId) cur=e; });
+    if(!cur){ resetForm(false); toast('수정할 내역을 찾지 못했습니다'); return; }
+    if(f.ev && !eventById(f.ev)) f.ev='';
+    cur.dir=f.dir; cur.date=f.date; cur.kind=f.kind; cur.name=f.name; cur.rel=f.rel; cur.amount=f.amount; cur.attended=f.attended; cur.meal=f.meal; cur.ev=f.ev; cur.memo=f.memo;
+    editingId=null; save(); resetForm(true); renderAll();
+    toast('내역을 수정했습니다');
+    return;
+  }
+  if(state.entries.length>=MAX_ENTRIES){ toast(DM.limit||'저장할 수 있는 내역 수를 넘었습니다'); return; }
+  var dup=state.entries.some(function(e){ return e.dir===f.dir && e.date===f.date && e.name===f.name && e.kind===f.kind && e.amount===f.amount; });
+  if(dup){ toast('같은 내역이 이미 있습니다 (구분·날짜·성명·종류·금액 중복)'); return; }
+  if(f.ev && !eventById(f.ev)) f.ev='';
+  state.entries.push(normEntry(f));
+  save();
+  el('fName').value=''; el('fAmount').value=''; el('fMemo').value=''; el('fAtt').checked=false; el('fMeal').checked=false;
+  renderAll(); el('fName').focus();
+  toast((f.dir==='in'?'받은':'보낸')+' 내역을 추가했습니다 ('+f.name+' · '+fmt(f.amount)+')');
+}
+function startEdit(id){
+  var e=null; state.entries.forEach(function(x){ if(x.id===id) e=x; });
+  if(!e){ toast('수정할 내역을 찾지 못했습니다'); return; }
+  editingId=id; editDir=e.dir;
+  el('formTitle').textContent='내역 수정'; el('addBtn').textContent='수정 저장'; el('cancelEdit').hidden=false;
+  el('fDate').value=e.date; el('fKind').value=e.kind; el('fName').value=e.name; el('fRel').value=e.rel; el('fAmount').value=String(e.amount);
+  el('fAtt').checked=e.attended; el('fMeal').checked=e.meal; el('fMemo').value=e.memo;
+  setDir(e.dir); rebuildEventSelect(false);
+  if(e.dir==='in') el('fEvent').value=e.ev||'';
+  clearBad(); renderLedger();
+  el('entryFormWrap').scrollIntoView({behavior:'smooth',block:'start'});
+  el('fName').focus();
+}
+function deleteEntry(id){
+  var idx=-1; state.entries.forEach(function(e,i){ if(e.id===id) idx=i; });
+  if(idx<0) return;
+  var removed=state.entries.splice(idx,1)[0];
+  if(editingId===id) resetForm(true);
+  save(); renderAll();
+  showUndo('내역을 삭제했습니다 ('+removed.name+' · '+fmt(removed.amount)+')', function(){
+    if(state.entries.length>=MAX_ENTRIES){ toast(DM.limit||'저장 한도를 넘어 되돌릴 수 없습니다'); return; }
+    state.entries.splice(Math.min(idx,state.entries.length),0,removed);
+    save(); renderAll(); toast('삭제를 되돌렸습니다');
+  });
+}
+function showUndo(label, fn){
+  clearTimeout(undoTimer); undoFn=fn;
+  el('undoBar').innerHTML='<div class="undobar"><span>'+esc(label)+'</span><button type="button" class="ghost sm" id="undoBtn">되돌리기</button></div>';
+  el('undoBtn').addEventListener('click', function(){
+    var f=undoFn; undoFn=null; clearTimeout(undoTimer); el('undoBar').innerHTML='';
+    if(f) f();
+  });
+  undoTimer=setTimeout(function(){ undoFn=null; el('undoBar').innerHTML=''; }, 9000);
+}
+
+/* ---------- events ---------- */
+function openEvForm(mode){
+  var act=activeEvent();
+  if(mode==='edit' && !act) return;
+  evEditing=(mode==='edit')?act.id:null;
+  el('evFormTitle').textContent=(mode==='edit')?'행사 정보 수정':'새 행사 추가';
+  if(mode==='edit'){
+    el('eName').value=act.name; el('eType').value=act.type; el('eDate').value=act.date; el('ePlace').value=act.place;
+    el('eMeal').value=String(act.mealUnit); el('eGift').value=String(act.giftUnit); el('eOther').value=String(act.otherCost); el('eNote').value=act.note;
+  } else {
+    el('eName').value=''; el('eType').value='결혼'; el('eDate').value=todayIso(); el('ePlace').value='';
+    el('eMeal').value=''; el('eGift').value=''; el('eOther').value=''; el('eNote').value='';
+  }
+  el('evForm').hidden=false; el('eName').focus();
+}
+function closeEvForm(){ el('evForm').hidden=true; evEditing=null; }
+function saveEvForm(){
+  var name=el('eName').value.trim();
+  if(!name){ el('eName').classList.add('bad'); toast('행사명을 입력하세요'); el('eName').focus(); return; }
+  el('eName').classList.remove('bad');
+  var data={name:name, type:el('eType').value, date:el('eDate').value||todayIso(), place:el('ePlace').value.trim(),
+    mealUnit:Math.max(0,num(el('eMeal').value)), giftUnit:Math.max(0,num(el('eGift').value)), otherCost:Math.max(0,num(el('eOther').value)), note:el('eNote').value.trim()};
+  if(evEditing){
+    var ev=eventById(evEditing); if(!ev){ closeEvForm(); return; }
+    ev.name=data.name; ev.type=data.type; ev.date=data.date; ev.place=data.place; ev.mealUnit=data.mealUnit; ev.giftUnit=data.giftUnit; ev.otherCost=data.otherCost; ev.note=data.note;
+    closeEvForm(); save(); renderAll(); toast('행사 정보를 수정했습니다');
+  } else {
+    data.id=uid('ev');
+    state.events.push(normEvent(data)); state.settings.activeEvent=data.id;
+    closeEvForm(); save(); renderAll(); toast('행사를 추가했습니다 ('+data.name+')');
+  }
+}
+function deleteEvent(){
+  var act=activeEvent(); if(!act) return;
+  if(Date.now()-evDelArmedAt>4000){
+    evDelArmedAt=Date.now();
+    el('evDel').textContent='정말 삭제? (한 번 더)';
+    var stamp=evDelArmedAt;
+    setTimeout(function(){ if(evDelArmedAt===stamp){ evDelArmedAt=0; el('evDel').textContent='행사 삭제'; } }, 4200);
+    toast('한 번 더 누르면 행사를 삭제합니다 (받은 내역은 남고 연결만 해제됩니다)');
+    return;
+  }
+  evDelArmedAt=0; el('evDel').textContent='행사 삭제';
+  var idx=state.events.indexOf(act), prev=[];
+  state.entries.forEach(function(e){ if(e.ev===act.id){ prev.push(e.id); e.ev=''; } });
+  state.events.splice(idx,1);
+  state.settings.activeEvent=state.events.length?state.events[Math.min(idx,state.events.length-1)].id:'';
+  if(evEditing===act.id) closeEvForm();
+  save(); renderAll();
+  showUndo('행사를 삭제했습니다 ('+act.name+' · 받은 내역 '+prev.length+'건은 연결만 해제)', function(){
+    state.events.splice(Math.min(idx,state.events.length),0,act);
+    state.entries.forEach(function(e){ if(has(prev,e.id)) e.ev=act.id; });
+    state.settings.activeEvent=act.id; save(); renderAll(); toast('행사 삭제를 되돌렸습니다');
+  });
+}
+
+/* ---------- print ---------- */
+function wmHTML(){ return WM? '<div class="pwm">'+esc(WM)+'</div>':''; }
+function buildPrintLedger(){
+  var list=filterEntries(), t=totals(list), ppl=peopleStats(list), fs=filterSummary();
+  var h='<div class="pdoc">'+wmHTML();
+  h+='<h1>경조사 장부</h1><div class="pmeta">출력일 '+todayIso()+' · '+list.length+'건 · '+(fs?('필터: '+esc(fs)):'전체 내역')+'</div>';
+  h+='<table class="psum"><tr><th>받은 경조사</th><td>'+t.inCnt+'건 · '+fmt(t.inSum)+'</td><th>보낸 경조사</th><td>'+t.outCnt+'건 · '+fmt(t.outSum)+'</td><th>차액 (받은−보낸)</th><td><b>'+fmtSigned(t.diff)+'</b></td></tr></table>';
+  h+='<h2>경조사 원장</h2>';
+  if(list.length){
+    h+='<table class="ptbl"><colgroup><col style="width:7%"><col style="width:12%"><col style="width:6%"><col style="width:8%"><col style="width:11%"><col style="width:8%"><col style="width:11%"><col style="width:6%"><col style="width:7%"><col style="width:9%"><col></colgroup>'+
+      '<thead><tr><th class="num">번호</th><th>날짜</th><th>구분</th><th>경조사</th><th>성명</th><th>관계</th><th class="num">금액</th><th>참석</th><th>식사</th><th>내 행사</th><th>메모</th></tr></thead><tbody>';
+    list.forEach(function(e,i){
+      h+='<tr><td class="num">'+(i+1)+'</td><td>'+esc(e.date)+'</td><td>'+(e.dir==='in'?'받음':'보냄')+'</td><td>'+esc(e.kind)+'</td><td>'+esc(e.name)+'</td><td>'+esc(e.rel)+'</td><td class="num">'+fmt(e.amount)+'</td><td>'+(e.attended?'O':'X')+'</td><td>'+(e.meal?'O':'X')+'</td><td>'+esc(e.dir==='in'?evName(e.ev):'')+'</td><td>'+esc(e.memo)+'</td></tr>';
+    });
+    h+='</tbody></table>';
+  } else { h+='<p>표시할 내역이 없습니다.</p>'; }
+  h+='<h2>사람별 주고받은 내역</h2>';
+  if(ppl.length){
+    h+='<table class="ptbl"><colgroup><col style="width:16%"><col style="width:10%"><col style="width:13%"><col style="width:18%"><col style="width:13%"><col style="width:18%"><col style="width:12%"></colgroup><thead><tr><th>성명</th><th>관계</th><th class="num">보낸 횟수</th><th class="num">보낸 합계</th><th class="num">받은 횟수</th><th class="num">받은 합계</th><th class="num">차액</th></tr></thead><tbody>';
+    ppl.forEach(function(p){
+      h+='<tr><td>'+esc(p.name)+'</td><td>'+esc(p.rel)+'</td><td class="num">'+p.sentCount+'</td><td class="num">'+fmt(p.sentSum)+'</td><td class="num">'+p.recvCount+'</td><td class="num">'+fmt(p.recvSum)+'</td><td class="num">'+fmtSigned(p.diff)+'</td></tr>';
+    });
+    h+='</tbody></table>';
+  } else { h+='<p>표시할 사람이 없습니다.</p>'; }
+  h+='<p class="pfoot">경조사맞교환킷 GiftLedgerKit v1.0 · 이 문서는 브라우저에서 로컬로 생성되었습니다. 입력한 성명·금액은 서버로 전송되지 않았습니다.</p></div>';
+  return h;
+}
+function buildPrintEvent(){
+  var act=activeEvent();
+  if(!act) return '';
+  var c=calcEvent(act.id);
+  var h='<div class="pdoc">'+wmHTML();
+  h+='<h1>내 행사 정산서</h1><div class="pmeta">'+esc(act.name)+' · '+esc(act.type)+' · '+esc(act.date)+(act.place?' · '+esc(act.place):'')+' · 출력일 '+todayIso()+'</div>';
+  h+='<table class="psum"><tr><th>접수 인원</th><td>'+c.n+'건</td><th>총 수금액</th><td>'+fmt(c.total)+'</td><th>평균 축의금</th><td>'+fmt(c.avg)+'</td></tr></table>';
+  h+='<h2>정산 내역</h2><table class="ptbl"><colgroup><col style="width:20%"><col style="width:46%"><col style="width:34%"></colgroup><thead><tr><th>항목</th><th>계산</th><th class="num">금액</th></tr></thead><tbody>';
+  h+='<tr><td>총 수금액</td><td>이 행사에 연결된 받은 내역 '+c.n+'건</td><td class="num">'+fmt(c.total)+'</td></tr>';
+  h+='<tr><td>식대</td><td>식사 체크 '+c.meals+'명 × '+fmt(act.mealUnit)+'</td><td class="num">'+negFmt(c.mealCost)+'</td></tr>';
+  h+='<tr><td>답례품</td><td>참석 체크 '+c.attended+'명 × '+fmt(act.giftUnit)+'</td><td class="num">'+negFmt(c.giftCost)+'</td></tr>';
+  h+='<tr><td>기타 비용</td><td>직접 입력'+(act.note?' ('+esc(act.note)+')':'')+'</td><td class="num">'+negFmt(c.other)+'</td></tr>';
+  h+='<tr class="pnet"><td>순수익</td><td>총 수금액 − 식대 − 답례품 − 기타 비용</td><td class="num">'+fmt(c.net)+'</td></tr>';
+  h+='</tbody></table>';
+  h+='<h2>관계별 통계</h2><table class="ptbl"><colgroup><col style="width:20%"><col style="width:16%"><col style="width:24%"><col style="width:20%"><col style="width:20%"></colgroup><thead><tr><th>관계</th><th class="num">건수</th><th class="num">수금액</th><th class="num">평균</th><th class="num">비율</th></tr></thead><tbody>';
+  c.byRel.forEach(function(r){ h+='<tr><td>'+esc(r.rel)+'</td><td class="num">'+r.count+'</td><td class="num">'+fmt(r.sum)+'</td><td class="num">'+fmt(r.avg)+'</td><td class="num">'+pct1(r.pct)+'</td></tr>'; });
+  h+='<tr class="pnet"><td>합계</td><td class="num">'+c.n+'</td><td class="num">'+fmt(c.total)+'</td><td class="num">'+fmt(c.avg)+'</td><td class="num">'+(c.total?'100.0%':'0.0%')+'</td></tr></tbody></table>';
+  h+='<h2>받은 내역</h2>';
+  if(c.linked.length){
+    h+='<table class="ptbl"><colgroup><col style="width:7%"><col style="width:13%"><col style="width:13%"><col style="width:9%"><col style="width:13%"><col style="width:8%"><col style="width:9%"><col></colgroup><thead><tr><th class="num">번호</th><th>날짜</th><th>성명</th><th>관계</th><th class="num">금액</th><th>참석</th><th>식사</th><th>메모</th></tr></thead><tbody>';
+    c.linked.forEach(function(e,i){
+      h+='<tr><td class="num">'+(i+1)+'</td><td>'+esc(e.date)+'</td><td>'+esc(e.name)+'</td><td>'+esc(e.rel)+'</td><td class="num">'+fmt(e.amount)+'</td><td>'+(e.attended?'O':'X')+'</td><td>'+(e.meal?'O':'X')+'</td><td>'+esc(e.memo)+'</td></tr>';
+    });
+    h+='</tbody></table>';
+  } else { h+='<p>이 행사에 연결된 받은 내역이 없습니다.</p>'; }
+  h+='<p class="pfoot">경조사맞교환킷 GiftLedgerKit v1.0 · 이 문서는 브라우저에서 로컬로 생성된 정산 참고용 문서이며 세무·법률 증빙이 아닙니다.</p></div>';
+  return h;
+}
+function preparePrint(kind){
+  var h=(kind==='event')?buildPrintEvent():buildPrintLedger();
+  el('printArea').innerHTML=h; return h;
+}
+function doPrint(kind){
+  if(kind==='event' && !activeEvent()){ toast('먼저 [내 행사 당일 정산]에서 행사를 추가하세요'); return; }
+  var h=preparePrint(kind);
+  if(!h) return;
+  window.print();
+}
+
+/* ---------- CSV / JSON ---------- */
+function csvEsc(v){
+  if(v===null||v===undefined) return '';
+  if(typeof v==='number') return String(v);
+  var s=String(v);
+  if(/^[=+\-@\t\r]/.test(s)) s="'"+s;
+  if(/[",\n\r]/.test(s)) s='"'+s.replace(/"/g,'""')+'"';
+  return s;
+}
+function csvRow(arr){ return arr.map(csvEsc).join(','); }
+function csvLedger(){
+  var list=sortedList(state.entries,'date_desc');
+  var lines=[csvRow(['번호','구분','날짜','경조사','성명','관계','금액','참석','식사','내 행사','메모'])];
+  list.forEach(function(e,i){
+    lines.push(csvRow([i+1, e.dir==='in'?'받음':'보냄', e.date, e.kind, e.name, e.rel, e.amount, e.attended?'참석':'불참', e.meal?'식사':'식사 안 함', (e.dir==='in'?evName(e.ev):''), e.memo]));
+  });
+  return lines.join('\r\n')+'\r\n';
+}
+function csvPeople(){
+  var ppl=peopleStats();
+  var lines=[csvRow(['성명','관계','보낸 횟수','보낸 합계','받은 횟수','받은 합계','차액'])];
+  ppl.forEach(function(p){ lines.push(csvRow([p.name, p.rel, p.sentCount, p.sentSum, p.recvCount, p.recvSum, p.diff])); });
+  return lines.join('\r\n')+'\r\n';
+}
+function csvEvent(){
+  var act=activeEvent(); if(!act) return '';
+  var c=calcEvent(act.id);
+  var lines=[];
+  lines.push('[행사]');
+  lines.push(csvRow(['항목','값']));
+  lines.push(csvRow(['행사명',act.name]));
+  lines.push(csvRow(['행사 종류',act.type]));
+  lines.push(csvRow(['행사 날짜',act.date]));
+  lines.push(csvRow(['장소',act.place]));
+  lines.push(csvRow(['접수 건수',c.n]));
+  lines.push(csvRow(['총 수금액',c.total]));
+  lines.push(csvRow(['참석 인원',c.attended]));
+  lines.push(csvRow(['식사 인원',c.meals]));
+  lines.push(csvRow(['식대 단가',num(act.mealUnit)]));
+  lines.push(csvRow(['식대 합계',c.mealCost]));
+  lines.push(csvRow(['답례품 단가',num(act.giftUnit)]));
+  lines.push(csvRow(['답례품 합계',c.giftCost]));
+  lines.push(csvRow(['기타 비용',c.other]));
+  lines.push(csvRow(['순수익',c.net]));
+  lines.push(csvRow(['평균 축의금',c.avg]));
+  lines.push('');
+  lines.push('[관계별]');
+  lines.push(csvRow(['관계','건수','수금액','평균','비율(%)']));
+  c.byRel.forEach(function(r){ lines.push(csvRow([r.rel, r.count, r.sum, r.avg, r.pct.toFixed(1)])); });
+  return lines.join('\r\n')+'\r\n';
+}
+function downloadText(name, text, mime){
+  var blob=new Blob([text],{type:mime||'text/plain;charset=utf-8'});
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement('a'); a.href=url; a.download=name; a.style.display='none';
+  document.body.appendChild(a); a.click();
+  setTimeout(function(){ try{ a.parentNode.removeChild(a); }catch(err){} URL.revokeObjectURL(url); }, 600);
+}
+function backupObj(){ return {app:'giftledger', version:1, exportedAt:new Date().toISOString(), events:state.events, entries:state.entries, settings:state.settings}; }
+function restoreJSON(text){
+  var o; try{ o=JSON.parse(text); }catch(err){ toast('JSON 파일을 읽을 수 없습니다'); return false; }
+  if(!o || o.app!=='giftledger' || !Array.isArray(o.entries)){ toast('경조사맞교환킷 백업 파일이 아닙니다'); return false; }
+  var evs=Array.isArray(o.events)?o.events.filter(validEvent).map(normEvent):[];
+  var ens=o.entries.filter(validEntry).map(normEntry);
+  var evIds=evs.map(function(x){ return x.id; });
+  ens.forEach(function(e){ if(e.dir!=='in' || (e.ev && !has(evIds,e.ev))) e.ev=''; });
+  if(DEMO && ens.length>MAX_ENTRIES) ens=ens.slice(0,MAX_ENTRIES);
+  state.events=evs; state.entries=ens;
+  state.settings=(o.settings && typeof o.settings==='object')?{activeEvent:String(o.settings.activeEvent||'')}:{activeEvent:''};
+  fixLinks();
+  editingId=null; selectedPerson=null; closeEvForm(); resetForm(false); save(); renderAll();
+  toast('백업을 복원했습니다 (내역 '+ens.length+'건 · 행사 '+evs.length+'개)');
+  return true;
+}
+function resetAll(){
+  try{ localStorage.removeItem(LS_ENTRIES); localStorage.removeItem(LS_EVENTS); localStorage.removeItem(LS_SET); }catch(err){}
+  state.entries=[]; state.events=[]; state.settings={activeEvent:''};
+  editingId=null; selectedPerson=null; closeEvForm(); el('qName').value='';
+  el('fDirF').value=''; el('fKindF').value=''; el('fRelF').value=''; el('fSearch').value=''; el('fSort').value='date_desc';
+  resetForm(false); renderAll();
+  toast(DM.reset||'전체 데이터를 삭제했습니다');
+}
+
+/* ---------- sample ---------- */
+var SAMPLE_EVENTS=[
+  {id:'ev1', name:'우리 결혼식', type:'결혼', date:'2026-05-16', place:'그랜드웨딩홀 3층', mealUnit:55000, giftUnit:12000, otherCost:900000, note:'꽃장식·사회 진행·포토 포함', demo:1},
+  {id:'ev2', name:'첫째 돌잔치', type:'돌잔치', date:'2025-11-08', place:'한옥카페 잔치홀', mealUnit:30000, giftUnit:6000, otherCost:150000, note:'돌상·사진 촬영 포함'}
+];
+var SAMPLE_ENTRIES=[
+  {id:'g1', dir:'in', date:'2026-05-16', kind:'결혼', name:'김철수', rel:'직장', amount:100000, attended:true, meal:true, ev:'ev1', memo:'팀장님', demo:1},
+  {id:'g2', dir:'in', date:'2026-05-16', kind:'결혼', name:'박영희', rel:'친구', amount:50000, attended:true, meal:true, ev:'ev1', memo:'대학 동기', demo:1},
+  {id:'g3', dir:'in', date:'2026-05-16', kind:'결혼', name:'이준호', rel:'가족', amount:300000, attended:true, meal:true, ev:'ev1', memo:'삼촌', demo:1},
+  {id:'g4', dir:'in', date:'2026-05-16', kind:'결혼', name:'최민지', rel:'직장', amount:100000, attended:true, meal:true, ev:'ev1', memo:'같은 팀'},
+  {id:'g5', dir:'in', date:'2026-05-16', kind:'결혼', name:'정대현', rel:'거래처', amount:200000, attended:false, meal:false, ev:'ev1', memo:'불참 · 계좌 이체', demo:1},
+  {id:'g6', dir:'in', date:'2026-05-16', kind:'결혼', name:'한소라', rel:'친구', amount:100000, attended:true, meal:false, ev:'ev1', memo:'인사만 하고 식사 전 귀가', demo:1},
+  {id:'g7', dir:'in', date:'2026-05-16', kind:'결혼', name:'오세훈', rel:'친구', amount:50000, attended:false, meal:false, ev:'ev1', memo:'축의금만 전달'},
+  {id:'g8', dir:'in', date:'2026-05-16', kind:'결혼', name:'강지훈', rel:'직장', amount:70000, attended:true, meal:true, ev:'ev1', memo:'후배'},
+  {id:'g9', dir:'in', date:'2026-05-16', kind:'결혼', name:'윤아름', rel:'기타', amount:30000, attended:true, meal:false, ev:'ev1', memo:'이웃'},
+  {id:'g10', dir:'in', date:'2025-11-08', kind:'돌잔치', name:'이준호', rel:'가족', amount:200000, attended:true, meal:true, ev:'ev2', memo:'돌잡이 축하'},
+  {id:'g11', dir:'in', date:'2025-11-08', kind:'돌잔치', name:'박영희', rel:'친구', amount:50000, attended:true, meal:true, ev:'ev2', memo:''},
+  {id:'g12', dir:'in', date:'2025-11-08', kind:'돌잔치', name:'정대현', rel:'거래처', amount:100000, attended:true, meal:true, ev:'ev2', memo:''},
+  {id:'g13', dir:'out', date:'2025-10-11', kind:'결혼', name:'김철수', rel:'직장', amount:100000, attended:true, meal:true, ev:'', memo:'팀장님 결혼식', demo:1},
+  {id:'g14', dir:'out', date:'2025-12-20', kind:'장례', name:'박영희', rel:'친구', amount:50000, attended:true, meal:false, ev:'', memo:'빙모상'},
+  {id:'g15', dir:'out', date:'2026-02-14', kind:'결혼', name:'송지효', rel:'친구', amount:50000, attended:true, meal:true, ev:'', memo:'고등학교 동창 결혼'},
+  {id:'g16', dir:'out', date:'2026-03-07', kind:'결혼', name:'이준호', rel:'가족', amount:200000, attended:true, meal:true, ev:'', memo:'사촌 형 결혼'},
+  {id:'g17', dir:'out', date:'2026-04-18', kind:'돌잔치', name:'최민지', rel:'직장', amount:50000, attended:true, meal:true, ev:'', memo:'첫째 돌잔치'},
+  {id:'g18', dir:'out', date:'2026-06-06', kind:'결혼', name:'정대현', rel:'거래처', amount:100000, attended:false, meal:false, ev:'', memo:'참석 못 함 · 계좌 이체', demo:1},
+  {id:'g19', dir:'out', date:'2026-08-22', kind:'개업', name:'한소라', rel:'친구', amount:30000, attended:true, meal:false, ev:'', memo:'카페 개업'},
+  {id:'g20', dir:'out', date:'2026-10-03', kind:'장례', name:'오세훈', rel:'친구', amount:50000, attended:true, meal:false, ev:'', memo:'부친상'},
+  {id:'g21', dir:'out', date:'2026-11-14', kind:'결혼', name:'강지훈', rel:'직장', amount:100000, attended:true, meal:true, ev:'', memo:'후배 결혼', demo:1},
+  {id:'g22', dir:'out', date:'2026-12-05', kind:'돌잔치', name:'윤아름', rel:'기타', amount:30000, attended:false, meal:false, ev:'', memo:'이웃 둘째 돌'}
+];
+function loadSample(){
+  var evs=JSON.parse(JSON.stringify(SAMPLE_EVENTS)).filter(function(ev){ return !DEMO || ev.demo; });
+  var ens=JSON.parse(JSON.stringify(SAMPLE_ENTRIES)).filter(function(e){ return !DEMO || e.demo; });
+  var evIds=evs.map(function(x){ return x.id; });
+  ens.forEach(function(e){ if(e.ev && !has(evIds,e.ev)) e.ev=''; });
+  state.events=evs.map(normEvent); state.entries=ens.map(normEntry);
+  state.settings={activeEvent:state.events.length?state.events[0].id:''};
+  editingId=null; selectedPerson=null; closeEvForm(); resetForm(false); save(); renderAll();
+  toast(DM.sample || ('예시 데이터를 채웠습니다 ('+state.entries.length+'건 · 행사 '+state.events.length+'개)'));
+}
+
+/* ---------- wiring ---------- */
+function on(id, evt, fn){ var n=el(id); if(n) n.addEventListener(evt, fn); }
+function wire(){
+  on('sample','click', function(){
+    var now=Date.now();
+    if(state.entries.length>0 && now-sampleArmedAt>4000){
+      sampleArmedAt=now;
+      var st=sampleArmedAt;
+      toast('한 번 더 누르면 현재 내역이 예시 데이터로 바뀝니다');
+      setTimeout(function(){ if(sampleArmedAt===st) sampleArmedAt=0; }, 4200);
+      return;
+    }
+    sampleArmedAt=0; loadSample();
+  });
+  on('dirIn','click', function(){ if(editingId) return; setDir('in'); });
+  on('dirOut','click', function(){ if(editingId) return; setDir('out'); });
+  on('addBtn','click', addOrSave);
+  on('cancelEdit','click', function(){ resetForm(true); renderLedger(); toast('수정을 취소했습니다'); });
+  ['fName','fAmount'].forEach(function(id){ on(id,'input', function(){ el(id).classList.remove('bad'); }); });
+  on('fName','keydown', function(ev){ if(ev.key==='Enter'){ ev.preventDefault(); el('fAmount').focus(); } });
+  on('fAmount','keydown', function(ev){ if(ev.key==='Enter'){ ev.preventDefault(); addOrSave(); } });
+  on('ledgerRows','click', function(ev){
+    var b=ev.target.closest? ev.target.closest('button[data-act]'):null; if(!b) return;
+    var id=b.getAttribute('data-id'), act=b.getAttribute('data-act');
+    if(act==='edit') startEdit(id); else if(act==='del') deleteEntry(id);
+  });
+  ['fDirF','fKindF','fRelF','fSort'].forEach(function(id){ on(id,'change', renderLedger); });
+  on('fSearch','input', renderLedger);
+  on('qName','input', function(){ selectedPerson=null; renderPeople(); });
+  on('qClear','click', function(){ el('qName').value=''; selectedPerson=null; renderPeople(); el('qName').focus(); });
+  on('peopleGrid','click', function(ev){
+    var c=ev.target.closest? ev.target.closest('.pcard'):null; if(!c) return;
+    var nm=c.getAttribute('data-name');
+    selectedPerson=(selectedPerson===nm)?null:nm;
+    renderPeople();
+  });
+  on('personDetail','click', function(ev){
+    var b=ev.target.closest? ev.target.closest('#pdClose'):null; if(!b) return;
+    selectedPerson=null; renderPeople();
+  });
+  on('evTabs','click', function(ev){
+    var t=ev.target.closest? ev.target.closest('.evtab'):null; if(!t) return;
+    state.settings.activeEvent=t.getAttribute('data-ev'); save(); renderEvents();
+  });
+  on('evAdd','click', function(){ openEvForm('add'); });
+  on('evEdit','click', function(){ openEvForm('edit'); });
+  on('evSave','click', saveEvForm);
+  on('evCancel','click', function(){ closeEvForm(); });
+  on('evDel','click', deleteEvent);
+  on('evQuick','click', function(){
+    var act=activeEvent(); if(!act) return;
+    resetForm(true); setDir('in'); el('fEvent').value=act.id;
+    el('entryFormWrap').scrollIntoView({behavior:'smooth',block:'start'});
+    el('fName').focus(); toast('['+act.name+'] 행사로 받은 내역을 추가합니다');
+  });
+  on('prLedger','click', function(){ doPrint('ledger'); });
+  on('prEvent','click', function(){ doPrint('event'); });
+  on('csvLedger','click', function(){ downloadText('경조사장부_원장.csv', '\uFEFF'+csvLedger(), 'text/csv;charset=utf-8'); toast('원장 CSV를 저장했습니다'); });
+  on('csvPeople','click', function(){ downloadText('경조사장부_사람별.csv', '\uFEFF'+csvPeople(), 'text/csv;charset=utf-8'); toast('사람별 CSV를 저장했습니다'); });
+  on('csvEvent','click', function(){ var t=csvEvent(); if(!t){ toast('먼저 [내 행사 당일 정산]에서 행사를 추가하세요'); return; } downloadText('경조사장부_행사정산.csv', '\uFEFF'+t, 'text/csv;charset=utf-8'); toast('행사 정산 CSV를 저장했습니다'); });
+  on('jsonSave','click', function(){ downloadText('경조사장부_백업.json', JSON.stringify(backupObj(), null, 2), 'application/json;charset=utf-8'); toast('JSON 백업을 저장했습니다'); });
+  on('jsonFile','change', function(ev){
+    var f=ev.target.files && ev.target.files[0]; if(!f) return;
+    var r=new FileReader();
+    r.onload=function(){ restoreJSON(String(r.result||'')); };
+    r.readAsText(f, 'utf-8');
+    ev.target.value='';
+  });
+  function resetClick(btn){
+    if(!btn) return;
+    var now=Date.now();
+    if(now-resetArmedAt>4000){
+      resetArmedAt=now;
+      if(!btn.dataset.orig) btn.dataset.orig=btn.textContent;
+      btn.textContent='한 번 더 누르면 전체 삭제됩니다';
+      var st=resetArmedAt;
+      setTimeout(function(){ if(resetArmedAt===st){ resetArmedAt=0; btn.textContent=btn.dataset.orig; } }, 4200);
+      toast('한 번 더 누르면 모든 내역·행사가 삭제됩니다');
+      return;
+    }
+    resetArmedAt=0; btn.textContent=btn.dataset.orig; resetAll();
+  }
+  on('dataReset','click', function(){ resetClick(el('dataReset')); });
+  on('demoReset','click', function(){ resetClick(el('demoReset')); });
+  document.addEventListener('click', function(ev){
+    var lk=ev.target.closest? ev.target.closest('[data-lock]'):null;
+    if(lk){ ev.preventDefault(); toast(DM[lk.getAttribute('data-lock')]||'잠긴 기능입니다'); }
+  });
+}
+
+function init(){
+  load();
+  el('fDate').value=todayIso();
+  if(DEMO && DM.sampleBtn) el('sample').textContent=DM.sampleBtn;
+  wire();
+  setDir('in');
+  resetForm(true);
+  rebuildEventSelect(true);
+  renderAll();
+}
+
+window.__GL__={
+  isDemo:function(){ return DEMO; },
+  state:function(){ return JSON.parse(JSON.stringify({entries:state.entries, events:state.events, settings:state.settings})); },
+  people:function(){ return peopleStats().map(function(p){ return {name:p.name, rel:p.rel, sentCount:p.sentCount, sentSum:p.sentSum, recvCount:p.recvCount, recvSum:p.recvSum, diff:p.diff, total:p.total, count:p.count}; }); },
+  calcEvent:function(id){ var c=calcEvent(id||state.settings.activeEvent); return c? {n:c.n,total:c.total,attended:c.attended,meals:c.meals,mealCost:c.mealCost,giftCost:c.giftCost,other:c.other,net:c.net,avg:c.avg,byRel:c.byRel}:null; },
+  filtered:function(){ return filterEntries().map(function(e){ return e.id; }); },
+  sampleData:loadSample,
+  preparePrint:preparePrint,
+  buildCsv:function(kind){ return kind==='people'? csvPeople() : (kind==='event'? csvEvent() : csvLedger()); },
+  backup:backupObj,
+  restoreText:restoreJSON,
+  limits:function(){ return {maxEntries:MAX_ENTRIES, demo:DEMO}; }
+};
+
+init();
+})();
+</script>
+<!--TB-FUNNEL-->
+<section class="tbf" id="tbFunnel" aria-label="정식판 구매 안내">
+<style>
+.tbf{max-width:1120px;margin:18px auto 0;padding:0 12px 8px;font-family:inherit;color:#0f1b2d;line-height:1.6;text-align:left}
+.tbf *{box-sizing:border-box}
+.tbf-card{border:1px solid #d9e3ee;border-radius:16px;background:#ffffff;padding:18px 16px;box-shadow:0 8px 22px rgba(15,27,45,.06)}
+.tbf-kicker{display:inline-block;font-size:12px;font-weight:800;color:#0e5b48;background:#e8f7f0;border:1px solid #bfe3d4;border-radius:999px;padding:4px 10px;margin:0 0 10px}
+.tbf h2{font-size:20px;line-height:1.3;margin:0 0 6px;letter-spacing:-.02em;color:#0f1b2d}
+.tbf-sub{font-size:13.5px;color:#475569;margin:0 0 12px}
+.tbf-trust{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:0;margin:0 0 14px}
+.tbf-trust li{font-size:12.5px;font-weight:700;color:#0f1b2d;background:#f3f7fb;border:1px solid #dbe5f0;border-radius:10px;padding:8px 10px;min-width:0;word-break:keep-all}
+.tbf-cmp{width:100%;border-collapse:collapse;margin:0 0 14px;font-size:12.5px;table-layout:fixed}
+.tbf-cmp th,.tbf-cmp td{border:1px solid #dbe5f0;padding:8px 8px;text-align:left;vertical-align:top;word-break:keep-all;overflow-wrap:anywhere}
+.tbf-cmp thead th{background:#f3f7fb;font-size:12px}
+.tbf-cmp th:first-child{width:24%}
+.tbf-cmp .win{background:#f1fbf6;font-weight:800;color:#0e5b48}
+.tbf-btns{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 8px}
+.tbf-btns a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 18px;border-radius:12px;font-size:14.5px;font-weight:900;text-decoration:none;text-align:center;line-height:1.35}
+.tbf-buy{flex:1 1 260px;background:#0e5b48;color:#ffffff !important}
+.tbf-alt{flex:1 1 160px;border:1px solid #c2d0dd;background:#ffffff;color:#0f1b2d !important}
+.tbf-note{font-size:11.5px;color:#64748b;margin:0}
+.tbf-faq{margin:14px 0 0;border-top:1px dashed #d9e3ee;padding-top:12px}
+.tbf-faq h3{font-size:15px;margin:0 0 6px;color:#0f1b2d}
+.tbf-faq details{border:1px solid #dbe5f0;border-radius:10px;padding:10px 12px;margin:6px 0;background:#fbfdff}
+.tbf-faq summary{font-size:13px;font-weight:800;cursor:pointer;color:#0f1b2d}
+.tbf-faq details p{font-size:12.5px;color:#475569;margin:6px 0 0}
+@media(max-width:600px){.tbf-trust{grid-template-columns:1fr}.tbf h2{font-size:18px}.tbf-cmp{font-size:11.5px}.tbf-cmp th,.tbf-cmp td{padding:6px 6px}}
+#tbSticky{position:fixed;left:0;right:0;bottom:0;z-index:9999;display:none;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid #d9e3ee;box-shadow:0 -6px 18px rgba(15,27,45,.12);font-family:inherit;text-align:left}
+#tbSticky.on{display:block}
+#tbSticky .in{max-width:1120px;margin:0 auto;display:flex;align-items:center;gap:8px}
+#tbSticky .tx{flex:1 1 auto;min-width:0;font-size:12px;line-height:1.35;color:#0f1b2d;font-weight:700;overflow:hidden;text-overflow:ellipsis}
+#tbSticky .tx b{display:block;font-size:13px;color:#0e5b48}
+#tbSticky a.go{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:10px;background:#0e5b48;color:#ffffff !important;font-size:13.5px;font-weight:900;text-decoration:none;white-space:nowrap}
+#tbSticky button.x{flex:0 0 auto;width:36px;height:44px;border:0;background:transparent;color:#64748b;font-size:18px;cursor:pointer}
+@media print{#tbSticky{display:none !important}}
+</style>
+<div class="tbf-card">
+  <span class="tbf-kicker">정식판 7,000원 · 1회 결제 · 평생 사용</span>
+  <h2>경조사맞교환킷 정식판 — 체험판에서 확인하셨다면, 이제 제한 없이 쓰세요.</h2>
+  <p class="tbf-sub">설치·회원가입 없이 파일 하나로 동작합니다. 체험판의 모든 제한이 풀리고, 결제 후 바로 내려받아 지금부터 계속 씁니다.</p>
+  <ul class="tbf-trust">
+    <li>✓ 결제 즉시 다운로드 (크티)</li>
+    <li>✓ 1회 결제 · 평생 사용</li>
+    <li>✓ 설치·회원가입 없음</li>
+    <li>✓ 입력 자료 서버 전송 0</li>
+  </ul>
+  <table class="tbf-cmp">
+    <thead><tr><th>비교</th><th>체험판 (무료)</th><th class="win">정식판 (7,000원)</th></tr></thead>
+    <tbody>
+      <tr><td>가격</td><td>0원</td><td class="win">7,000원 · 1회 결제</td></tr>
+      <tr><td>사용 기간</td><td>무제한</td><td class="win">평생 소장 (파일 1개)</td></tr>
+      <tr><td>기능 제한</td><td>일부 제한·체험판 표시</td><td class="win">모든 제한 해제</td></tr>
+      <tr><td>받는 방법</td><td>지금 이 페이지</td><td class="win">크티 결제 즉시 다운로드 · 코드마켓 평일 24시간 이내 전달</td></tr>
+      <tr><td>설치·회원가입</td><td>없음</td><td class="win">없음 (동일)</td></tr>
+    </tbody>
+  </table>
+  <div class="tbf-btns">
+    <a class="tbf-buy" href="https://ctee.kr/item/store/130515" target="_blank" rel="noopener">크티에서 구매 — 7,000원 (즉시 다운로드) →</a>
+    <a class="tbf-alt" href="https://code-market.kr/resources/경조사맞교환킷-축의금-부의금-받은-보낸-장부-사람별-차액-검색-a4-정산서-인쇄-웹앱-mfuy" target="_blank" rel="noopener">코드마켓에서 보기</a>
+  </div>
+  <p class="tbf-note">크티: 결제 즉시 다운로드 · 코드마켓: 결제 확인 후 평일 24시간 이내 판매자 전달 · 문의·환불은 판매처 규정 기준입니다.</p>
+  <div class="tbf-faq"><h3>구매 전 자주 묻는 질문</h3><details><summary>정식판은 어떻게 받나요?</summary><p>크티에서는 결제 즉시 다운로드로 받고, 코드마켓에서는 결제 확인 후 평일 24시간 이내에 판매자가 전달합니다. 받은 파일 하나를 브라우저에서 열면 바로 씁니다.</p></details><details><summary>설치나 회원가입이 필요한가요?</summary><p>아니요. 설치·회원가입·로그인 없이 브라우저에서 파일 하나만 열면 됩니다.</p></details><details><summary>어떤 기기에서 쓸 수 있나요?</summary><p>PC·태블릿·휴대폰의 최신 브라우저에서 동작합니다. 현장에서 휴대폰으로 열어 바로 쓸 수 있습니다.</p></details><details><summary>입력한 자료는 서버로 전송되나요?</summary><p>아니요. 모든 계산과 처리는 지금 쓰는 브라우저 안에서만 이루어지고 서버로 전송되지 않습니다.</p></details><details><summary>결제 후 환불·문의는 어떻게 하나요?</summary><p>결제·환불은 판매처(크티·코드마켓)의 규정에 따르며, 상품 문의는 판매처 메시지로 남겨 주세요.</p></details></div>
+</div>
+</section>
+<!--/TB-FUNNEL-->
+
+<!--TB-SIBLINGS-->
+<section class="tbsib" id="siblings" aria-label="함께 쓰는 무료 도구">
+  <h2>함께 쓰는 무료 도구</h2>
+  <p class="tbsib-lead">같이 쓰면 좋은 업무 도구입니다. 모두 설치·회원가입 없이 브라우저에서만 동작하고, 입력한 내용은 서버로 전송되지 않습니다.</p>
+  <div class="tbsib-grid">
+    <a class="tbsib-item" href="https://ellootools.com/quotekit-demo/" target="_blank" rel="noopener"><b>견적킷 QuoteKit</b><span>시공·인테리어 견적서 — 원가·마진·부가세·한글 금액과 A4 견적서 PDF</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/launchcheck/" target="_blank" rel="noopener"><b>LaunchCheck</b><span>출시 전 개인정보 처리방침·AI 고지 초안과 점검 결과</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/receiptkit/" target="_blank" rel="noopener"><b>영수증킷 ReceiptKit</b><span>영수증·카드내역을 경비 CSV로 — 계약서 위험 조항도 표시</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/fieldlog/" target="_blank" rel="noopener"><b>현장로그 FieldLog</b><span>현장 사진을 넣으면 사진+설명이 정리된 A4 작업일지 PDF</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/shiftcheck/" target="_blank" rel="noopener"><b>ShiftCheck</b><span>3교대 근무표의 중복·최소 휴식·주휴 위반을 브라우저에서 검사</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/yearend-kit/" target="_blank" rel="noopener"><b>연말정산 서류 취합</b><span>직원별 제출 현황과 독촉 문구 — 주민등록번호·금액 저장 없음</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/bidmargin/" target="_blank" rel="noopener"><b>낙찰계산킷 BidMargin Kit</b><span>경매 입찰 전 실질 총매입원가·취득세·최대 입찰가 계산</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/sellerpick/" target="_blank" rel="noopener"><b>셀러픽킷 SellerPick Kit</b><span>상품명 SEO·썸네일 규격·마진·손익분기 ROAS·상품 CSV 정리</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/datapick/" target="_blank" rel="noopener"><b>데이터픽킷 DataPick Kit</b><span>SEO 점검·표 추출·CSV 병합·PDF 병합과 텍스트 추출</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/orderkit/" target="_blank" rel="noopener"><b>발주변환킷 OrderKit</b><span>의뢰사 주문 표를 5대 택배사 CSV로 — 합포장·수식 방어</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/sessionkit/" target="_blank" rel="noopener"><b>회차킷 SessionKit</b><span>학원·필라테스 수강권 회차·출결·홀딩·미납 관리</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/subtitlekit/" target="_blank" rel="noopener"><b>자막픽킷 SubtitlePick Kit</b><span>SRT·VTT 자막 오류 진단·싱크·줄바꿈·용어 일괄 치환</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/adcheck/" target="_blank" rel="noopener"><b>협찬검수킷 AdCheckKit</b><span>공정위 표시 문구·위험 표현 87종·UTM/QR·해시태그 검수</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/rentkit/" target="_blank" rel="noopener"><b>임대정산킷 RentKit</b><span>호실 계약·관리비 안분·월세 수납·퇴실 정산 — 개인 임대인</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/laborcheck/" target="_blank" rel="noopener"><b>노무계약킷 LaborCheckKit</b><span>주휴·연차·퇴직금·4대보험 실수령·표준근로계약서 A4 인쇄</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/detailcut/" target="_blank" rel="noopener"><b>상세컷킷 DetailCutKit</b><span>상세페이지 긴 이미지 자동 분할·여백 트리밍·용량 최적화</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/clubsplit/" target="_blank" rel="noopener"><b>총무정산킷 ClubSplitKit</b><span>동호회·모임 회비·지출 더치페이·미납 독촉문·A4 정산표</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/lessonroll/" target="_blank" rel="noopener"><b>회차출결킷 LessonRollKit</b><span>공부방·PT·미용실 회차권 차감·보강·재등록 문자</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/freebill/" target="_blank" rel="noopener"><b>프리랜서정산킷 FreeBillKit</b><span>3.3% 원천징수·분할 입금·미수금 독촉·A4 견적서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/sitedoc/" target="_blank" rel="noopener"><b>현장공무킷 SiteDocKit</b><span>작업일보·일용직 노무비(15만 원 공제)·자재검수·A4 사진대지</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/menumargin/" target="_blank" rel="noopener"><b>메뉴마진킷 MenuMarginKit</b><span>카페·음식점 메뉴 원가·배달 수수료 반영 실마진과 목표 마진 역산</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/shiftroster/" target="_blank" rel="noopener"><b>교대근무킷 ShiftRosterKit</b><span>3교대 근무표·주휴·야간·연장수당·4대보험·A4 급여명세서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/receipt2csv/" target="_blank" rel="noopener"><b>Receipt2CSV (EN)</b><span>영수증 사진을 QuickBooks·Xero용 CSV로 바꾸는 글로벌 도구</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/importmargin/" target="_blank" rel="noopener"><b>직구마진킷 ImportMarginKit</b><span>해외구매대행 원가·관세·부가세·마켓 수수료·마진 계산</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/docform/" target="_blank" rel="noopener"><b>서식문서킷 DocFormKit</b><span>재직·경력·퇴직증명서·위임장·차용증·합의서 12종 A4 문서 즉시 인쇄</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/aptadmin/" target="_blank" rel="noopener"><b>단지관리킷 AptAdminKit</b><span>아파트 시설점검·하자보수·장기수선충당금·비교견적·A4 보고서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/revisit/" target="_blank" rel="noopener"><b>예약리콜킷 RevisitKit</b><span>미용실·네일 1인샵 시술 주기 리콜·정액권 잔액·카톡 문구 관리</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/localpdf/" target="_blank" rel="noopener"><b>로컬PDF킷 LocalPDFKit</b><span>PDF 합치기·나누기·회전·워터마크·이미지 PDF — 서버 업로드 0</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/cardnews/" target="_blank" rel="noopener"><b>카드뉴스킷 CardNewsKit</b><span>1080×1080·1080×1350 인스타·블로그 카드뉴스 제작과 PNG·ZIP 저장</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/biztrip/" target="_blank" rel="noopener"><b>출장경비킷 BizTripKit</b><span>출장 유류비·통행료·숙박·식대 정산과 A4 지출결의서</span></a>
+  </div>
+  <style>
+.tbsib{max-width:1120px;margin:22px auto 0;padding:0 12px 40px;font-family:inherit;color:#221b17}
+.tbsib h2{font-size:15px;margin:0 0 6px;color:#221b17}
+.tbsib .tbsib-lead{font-size:12.5px;color:#7d7065;line-height:1.6;margin:0 0 10px}
+.tbsib .tbsib-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tbsib a.tbsib-item{display:block;min-width:0;border:1px solid #e6ddd1;border-radius:12px;background:#fff;padding:11px 13px;text-decoration:none;color:inherit}
+.tbsib a.tbsib-item:hover,.tbsib a.tbsib-item:focus-visible{border-color:#8a3340}
+.tbsib a.tbsib-item b{display:block;font-size:13.5px;line-height:1.35;color:#221b17}
+.tbsib a.tbsib-item span{display:block;font-size:12px;line-height:1.55;color:#7d7065;margin-top:2px}
+@media(max-width:560px){.tbsib .tbsib-grid{grid-template-columns:1fr}}
+</style>
+</section>
+<!--/TB-SIBLINGS-->
+
+
+<div id="tbSticky" role="complementary" aria-label="정식판 구매">
+  <div class="in">
+    <div class="tx">경조사맞교환킷 정식판<b>7,000원 · 결제 즉시 다운로드</b></div>
+    <a class="go" href="https://ctee.kr/item/store/130515" target="_blank" rel="noopener">정식판 구매 →</a>
+    <button class="x" type="button" aria-label="닫기">×</button>
+  </div>
+</div>
+<script>
+(function(){
+  try{
+    var bar=document.getElementById('tbSticky'); if(!bar) return;
+    var closed=false;
+    var xb=bar.querySelector('.x'); if(xb) xb.addEventListener('click',function(){closed=true;bar.classList.remove('on');});
+    function vis(el){ if(!el) return false; var r=el.getBoundingClientRect(); return r.top < window.innerHeight && r.bottom > 0; }
+    function upd(){
+      if(closed){return;}
+      var y=window.scrollY||document.documentElement.scrollTop||0;
+      var show=(y>420) && !vis(document.getElementById('tbFunnel')) && !vis(document.getElementById('notify'));
+      if(show) bar.classList.add('on'); else bar.classList.remove('on');
+    }
+    window.addEventListener('scroll',upd,{passive:true});
+    window.addEventListener('resize',upd);
+    upd();
+  }catch(e){}
+})();
+</script>
+<!--/TB-STICKY-->
+
+<!--ELLOO-BRAND-FOOTER-->
+<style>@media print{#ellooBrandFooter{display:none!important}}</style>
+<div id="ellooBrandFooter" style="max-width:1120px;margin:18px auto 0;padding:14px 14px 20px;border-top:1px solid #e2e8f0;color:#64748b;font-family:system-ui,-apple-system,'Malgun Gothic','Apple SD Gothic Neo',sans-serif;font-size:12.5px;line-height:1.7;text-align:center">
+  <b style="color:#0f172a">엘루툴즈 (Elloo Tools)</b> · 공식 사이트 <a href="https://ellootools.com" style="color:#0e5b48;font-weight:700;text-decoration:underline">ellootools.com</a> · 문의 <a href="mailto:ellootools@gmail.com" style="color:#0e5b48;text-decoration:underline">ellootools@gmail.com</a>
+</div>
+<!--/ELLOO-BRAND-FOOTER-->
+</body>
+</html>

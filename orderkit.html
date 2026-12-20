@@ -1,0 +1,1553 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>발주변환킷 — 의뢰사 주문을 5대 택배사 양식으로 (OrderKit)</title>
+<meta name="description" content="위탁판매·다채널 셀러용 발주 변환 웹앱. 의뢰사마다 제각각인 주문 표의 열을 한 번만 맞추면 프리셋으로 저장되어 다음부터 1초에 변환됩니다. 상품명·옵션 별칭 통일, 주소·전화 정제, 누락·중복(합포장) 검수, CJ대한통운·롯데·한진·우체국·로젠 CSV 내보내기까지 브라우저에서만 처리하고 주문 데이터는 서버로도, 브라우저에도 저장하지 않습니다.">
+<style>
+  :root{--ink:#0f1f2e;--ink2:#3d5062;--muted:#68798a;--line:#dbe4ec;--line2:#c2d0dd;--bg:#f2f5f9;--card:#fff;--accent:#0b5cad;--accent2:#0a4d8c;--ok:#0f7b4f;--okbg:#e6f6ee;--warn:#9a5405;--warnbg:#fdf1e1;--bad:#b42318;--badbg:#fdecea;--shadow:0 1px 2px rgba(16,32,46,.05),0 10px 26px rgba(16,32,46,.06)}
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-text-size-adjust:100%;overflow-wrap:anywhere}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 12px 90px}
+  header.top{background:linear-gradient(135deg,#071c2b 0%,#0d3b52 56%,#0b6a78 100%);color:#fff;padding:16px 12px}
+  header.top .wrap{padding:0;max-width:1116px}
+  .brandline{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .brand{display:inline-block;font-size:12.5px;font-weight:900;color:#0a3a48;background:#fff;border-radius:7px;padding:3px 9px;letter-spacing:.02em}
+  .branden{font-size:11.5px;font-weight:800;color:#bfe6ea;letter-spacing:.05em}
+  .ver{font-size:10.5px;font-weight:800;color:#d9f3f6;background:rgba(255,255,255,.14);border-radius:999px;padding:2px 8px}
+  header.top h1{font-size:21px;margin:8px 0 5px;letter-spacing:-.02em;line-height:1.3}
+  .lead{font-size:13px;color:#d2e9ee;margin:0;line-height:1.68;max-width:900px}
+  .lead b{color:#fff}
+  .toprow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:11px}
+  header.top button.primary{background:#fff;border-color:#fff;color:#0a3a48}
+  header.top button.primary:hover{background:#eef9fb}
+  .privacy{display:inline-block;font-size:12px;font-weight:800;color:#c5f3dd;background:rgba(255,255,255,.12);border-radius:999px;padding:4px 10px}
+  .quickstart{margin-top:10px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#e2f1f4;border-radius:10px;padding:8px 12px;font-size:12.5px;line-height:1.65}
+  .quickstart b{color:#fff;margin-right:6px}
+  .why{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+  .why div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:8px 10px;min-width:0}
+  .why b{display:block;font-size:12.5px;color:#fff;font-weight:900}
+  .why span{display:block;font-size:11px;color:#cfe6ea;line-height:1.5;margin-top:2px}
+  .disc{font-size:11.5px;color:#7a5a12;background:#fff8e6;border:1px solid #efd48a;border-radius:8px;padding:7px 10px;line-height:1.6;margin:10px 0 0}
+  header.top .disc{color:#ffe9b8;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18)}
+  .card{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0;box-shadow:var(--shadow)}
+  h2{font-size:15px;margin:0 0 8px;letter-spacing:-.01em}
+  h3{font-size:13px;margin:12px 0 6px}
+  .sub{font-size:12px;color:var(--muted);line-height:1.6;margin:0 0 8px}
+  .layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 14px;align-items:start}
+  .col-l,.col-r{min-width:0}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}
+  label{display:block;font-size:12px;font-weight:700;color:var(--ink2);margin-bottom:4px}
+  .field{flex:1 1 140px;min-width:0}
+  .field.wide{flex:2 1 220px}
+  input[type=text],input[type=email],input[type=number],select,textarea{width:100%;font:inherit;font-size:14px;padding:9px 10px;border:1px solid var(--line2);border-radius:9px;background:#fff;color:var(--ink);min-width:0}
+  textarea{font-size:12.5px;line-height:1.55;resize:vertical;font-family:ui-monospace,"D2Coding",Menlo,monospace}
+  input:focus-visible,button:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  button{font:inherit;font-weight:800;border-radius:10px;border:1px solid var(--line2);background:#fff;color:var(--ink);padding:9px 13px;cursor:pointer;min-height:42px}
+  button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  button.primary:hover{background:var(--accent2)}
+  button.ghost{background:#fff}
+  button.sm{min-height:32px;padding:4px 9px;font-size:12px;font-weight:800;border-radius:8px}
+  button.big{min-height:46px;padding:11px 18px;font-size:14.5px}
+  button:active{transform:translateY(1px)}
+  button:disabled{opacity:.45;cursor:not-allowed}
+  .hint{font-size:11.5px;color:var(--muted);line-height:1.6;margin:7px 0 0}
+  .hint b{color:var(--ink2)}
+  .checkline{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;color:var(--ink2);margin:6px 14px 0 0}
+  .checkline input{width:17px;height:17px}
+  .tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0 0}
+  .tab{display:flex;flex-direction:column;align-items:flex-start;gap:1px;border:1px solid var(--line2);background:#fff;border-radius:13px;padding:10px 12px;text-align:left;cursor:pointer;min-height:62px;font:inherit;color:var(--ink);position:relative}
+  .tab i{font-style:normal;font-size:11px;font-weight:900;color:var(--accent);background:#e9f1fb;border-radius:6px;padding:1px 6px;position:absolute;right:9px;top:9px}
+  .tab b{font-size:13.5px;font-weight:900;letter-spacing:-.02em;padding-right:26px}
+  .tab span{font-size:11px;color:var(--muted);font-weight:700}
+  .tab.on{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 8px 18px rgba(11,92,173,.26)}
+  .tab.on span{color:#d6e6f7}
+  .tab.on i{background:rgba(255,255,255,.22);color:#fff}
+  .tabpane{display:none}
+  .tabpane.on{display:block}
+  .presetbar{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}
+  .presetbar .field{flex:1 1 180px}
+  .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+  .chip{font:inherit;font-size:12.5px;font-weight:800;border:1px solid var(--line2);background:#fff;border-radius:999px;padding:7px 12px;cursor:pointer;min-height:34px;color:var(--ink)}
+  .chip:hover{border-color:var(--accent)}
+  .chip.on{background:#eaf3fc;border-color:var(--accent);color:var(--accent)}
+  .filechip{display:inline-flex;align-items:center;cursor:pointer;margin:0;background:#fff;border:1px solid var(--line2);border-radius:999px;padding:7px 12px;font-size:12.5px;font-weight:800}
+  .filechip input{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+  .tblwrap{overflow-x:auto;max-width:100%}
+  table.data{width:100%;border-collapse:collapse;font-size:12.5px}
+  table.data th,table.data td{padding:6px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  table.data th{font-size:11px;color:var(--muted);font-weight:800;white-space:nowrap;background:#f7fafd}
+  table.data td.num,table.data th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  table.data tr.bad td{background:#fff7f6}
+  table.data tr.warn td{background:#fffdf5}
+  table.data tr.total td{border-top:2px solid #9fb3c6;font-weight:900;background:#f3f8fd}
+  .mapgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px}
+  .mapitem{min-width:0}
+  .mapitem label{display:flex;justify-content:space-between;gap:6px;align-items:baseline}
+  .mapitem .req{font-size:10px;font-weight:900;color:var(--bad);background:var(--badbg);border-radius:5px;padding:1px 5px}
+  .mapitem .opt{font-size:10px;font-weight:800;color:var(--muted)}
+  .mapitem select.miss{border-color:#e6a39c;background:#fff8f7}
+  .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+  .kpi{border:1px solid var(--line);border-radius:11px;padding:9px 10px;min-width:0;background:#fff}
+  .kpi span{display:block;font-size:11px;color:var(--muted);font-weight:800}
+  .kpi b{display:block;font-size:17px;font-variant-numeric:tabular-nums;letter-spacing:-.02em;margin-top:1px}
+  .kpi i{display:block;font-style:normal;font-size:10.5px;color:var(--muted);line-height:1.4;margin-top:2px}
+  .kpi.hero{background:#0b2d3d;border-color:#0b2d3d;color:#fff}
+  .kpi.hero span,.kpi.hero i{color:#b6d7de}
+  .kpi.hero b{color:#fff}
+  .kpi.bad{border-color:#f0a39a;background:#fff7f6}
+  .kpi.bad b{color:var(--bad)}
+  .kpi.warn{border-color:#efd48a;background:#fffaf0}
+  .kpi.warn b{color:var(--warn)}
+  .kpi.ok{border-color:#9fd8bd;background:#f4fdf8}
+  .kpi.ok b{color:var(--ok)}
+  .verdictbar{margin-top:10px;border-radius:10px;padding:10px 12px;font-size:12.5px;font-weight:800;line-height:1.6}
+  .verdictbar.ok{background:var(--okbg);color:#0b5e3c}
+  .verdictbar.warn{background:var(--warnbg);color:#7a4204}
+  .verdictbar.bad{background:var(--badbg);color:#8f1c13}
+  .isslist{margin:6px 0 0;padding:0;list-style:none;font-size:12.5px;line-height:1.5;max-height:260px;overflow:auto}
+  .isslist li{padding:6px 2px;border-top:1px dashed var(--line);display:flex;gap:8px;align-items:flex-start}
+  .isslist li:first-child{border-top:0}
+  .code{flex:0 0 auto;font-size:10.5px;font-weight:900;border-radius:5px;padding:1px 5px;margin-top:1px}
+  .code.E{background:var(--badbg);color:var(--bad)}
+  .code.W{background:var(--warnbg);color:var(--warn)}
+  .isslist .who{font-weight:800;color:var(--ink)}
+  .isslist .msg{color:var(--ink2)}
+  .badge{display:inline-block;font-size:10.5px;font-weight:900;border-radius:999px;padding:2px 7px;white-space:nowrap}
+  .badge.ok{background:var(--okbg);color:var(--ok)}
+  .badge.warn{background:var(--warnbg);color:var(--warn)}
+  .badge.bad{background:var(--badbg);color:var(--bad)}
+  .badge.merge{background:#eaf3fc;color:var(--accent)}
+  .carriers{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:9px;margin-top:6px}
+  .carrier{border:1px solid var(--line);border-radius:12px;padding:11px 12px;background:#fbfdff;min-width:0;display:flex;flex-direction:column;gap:6px}
+  .carrier b{font-size:13.5px}
+  .carrier .meta{font-size:11.5px;color:var(--muted);font-weight:700;line-height:1.5;flex:1}
+  .carrier button{margin-top:2px}
+  .lockcard{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border:1px dashed #c2d0dd;border-radius:11px;padding:10px 12px;margin-top:10px;background:#f9fbfd}
+  .lockcard .lk-t{flex:1 1 220px;min-width:0}
+  .lockcard b{display:block;font-size:13px}
+  .lockcard .lk-d{display:block;font-size:11.5px;color:var(--muted);line-height:1.5;margin-top:2px}
+  .empty{padding:12px 6px;color:var(--muted);font-size:12.5px;line-height:1.7}
+  .outbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+  .aliastbl input,.aliastbl select{font-size:12.5px;padding:7px 8px;min-height:36px}
+  .aliastbl td{padding:5px 5px}
+  .aliastbl td:last-child{white-space:nowrap}
+  #toast{position:fixed;left:50%;bottom:18px;transform:translate(-50%,20px);background:#0f1f2e;color:#fff;font-size:13px;font-weight:700;padding:11px 15px;border-radius:11px;opacity:0;pointer-events:none;transition:.22s;max-width:92vw;text-align:center;z-index:99;line-height:1.5}
+  #toast.on{opacity:1;transform:translate(-50%,0)}
+  .demo-banner{display:none;background:#fff7e6;border:1px solid #e8b04a;color:#7a4b00;border-radius:12px;padding:11px 14px;font-size:13px;font-weight:700;line-height:1.6;margin:14px 0 0}
+  body.demo .demo-banner{display:block}
+  @media(max-width:900px){
+    .layout{grid-template-columns:minmax(0,1fr)}
+    .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media(max-width:640px){
+    .tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .why{display:none}
+    .quickstart{display:none}
+    .mapgrid{grid-template-columns:minmax(0,1fr)}
+    header.top{padding:12px 12px 10px}
+    header.top h1{font-size:17px;margin:6px 0 4px}
+    .lead{font-size:12px;line-height:1.55}
+    .disc{font-size:11px}
+    .toprow{margin-top:8px}
+    .presetbar .field{flex:1 1 100%}
+    .kpi b{font-size:15px}
+    .tab{min-height:56px;padding:8px 10px}
+    .tab b{font-size:12.5px}
+  }
+</style>
+<link rel="icon" type="image/webp" href="data:image/webp;base64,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">
+<style id="ellooLogoStyle">
+.ellooBadge{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:40px;height:40px;padding:2px;border-radius:10px;background:#fff;box-sizing:border-box;line-height:0;vertical-align:middle;overflow:hidden;margin-right:2px}
+.ellooBadge img.elloo{display:block;width:36px;height:36px;aspect-ratio:1/1;object-fit:contain;border-radius:8px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="brandline"><span class="ellooBadge" id="ellooBadge"><img class="elloo" id="ellooImg" src="data:image/webp;base64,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" width="36" height="36" alt="엘루 Elloo 로고"></span><span class="brand">발주변환킷</span><span class="branden">OrderKit</span><span class="ver">v1.0</span></div>
+  <h1>의뢰사 주문 표를, 5대 택배사 양식으로 한 번에</h1>
+  <p class="lead">위탁판매·다채널 셀러의 발주 정리 도구입니다. 의뢰사마다 제각각인 <b>CSV·엑셀·복붙 표</b>의 열을 한 번만 연결하면 프리셋으로 저장되어 다음부터 <b>1초 자동 변환</b>. 상품명·옵션 <b>별칭 통일</b>, 주소·전화 <b>정제</b>, 누락·중복(<b>합포장</b>) 검수, <b>CJ대한통운·롯데·한진·우체국·로젠</b> CSV 내보내기까지 — 설치·회원가입 없이 브라우저에서만 동작하고, <b>주문 데이터는 어디에도 저장하지 않습니다</b>(서버 전송 0 · 새로고침하면 사라짐).</p>
+  <div class="toprow">
+    <button class="primary big" id="sample" type="button">예시로 채워 보기 (의뢰사 주문 10건)</button>
+    <span class="privacy">100% 브라우저 로컬 · 주문 데이터 저장 안 함</span>
+  </div>
+  <div class="quickstart"><b>10초 사용법</b>① 주문 표를 붙여넣거나 CSV를 열고 → ② 열이 자동으로 맞춰지면 확인(틀리면 드롭다운으로 고치고 <b>프리셋 저장</b>) → ③ 상품명 별칭·검수 결과를 확인하고 → ④ 택배사 CSV를 내려받아 대리점 프로그램에 업로드.</div>
+  <div class="why" aria-label="발주변환킷의 4가지 약속">
+    <div><b>열 맞추기 1회, 다음부턴 1초</b><span>의뢰사·쇼핑몰별 열 매핑을 프리셋으로 저장하고 자동 인식합니다</span></div>
+    <div><b>상품명·옵션 통일</b><span>"제주가키운감귤"·"맛좋아감귤 5K"를 표준 상품명으로 자동 치환</span></div>
+    <div><b>누락·중복 검수</b><span>연락처·주소가 빠진 주문, 같은 수취인 중복은 합포장으로 묶습니다</span></div>
+    <div><b>택배사 양식 그대로</b><span>5대 택배사 CSV · UTF-8 BOM · 수식 주입(= + - @) 방어</span></div>
+  </div>
+  <p class="disc" id="discTop">참고용 변환 도구입니다. 택배사 접수 양식은 맡기는 대리점·계약에 따라 열 순서와 필수 항목이 다를 수 있으니, 첫 업로드 전에 대리점에서 받은 양식의 머리줄과 한 번 맞춰 보세요. 상품명 별칭·수량 규칙은 직접 확인해 주세요.</p>
+</div></header>
+
+<div class="wrap">
+<!--DEMO-ONLY-->
+  <script>
+  window.__OK_DEMO_MSG__={
+    rows:"체험판은 한 번에 15행까지 변환합니다. 정식판(크티 19,000원)은 행 수 제한이 없습니다.",
+    preset:"체험판은 프리셋 1개까지 저장됩니다 (정식판은 제한 없음 · 크티 19,000원)",
+    alias:"체험판은 별칭 규칙 3개까지 저장됩니다 (정식판은 제한 없음 · 크티 19,000원)",
+    aliasNote:"체험판은 3개까지 저장",
+    rowLimit:"체험판은 앞 15행만 변환합니다",
+    rowLimitShort:"체험판 15행 제한",
+    custom:"내 택배 양식 만들기는 정식판 기능입니다 (크티 19,000원)",
+    issue:"문제 행 CSV는 정식판 기능입니다 (크티 19,000원)"
+  };
+  </script>
+  <div class="demo-banner" id="demoBanner">체험판 — 한 번에 <b>15행</b>까지 변환하고, <b>프리셋 1개 · 별칭 규칙 3개</b>까지 저장할 수 있습니다. <b>내 택배 양식 만들기 · 문제 행 CSV · 프리셋 여러 개</b>는 잠겨 있습니다. 정식판(지금 판매 중, <b>19,000원 · 1회 결제</b>)은 행 수 제한 없이 모든 기능을 사용합니다. 아래 <a href="https://ctee.kr/item/store/130409" target="_blank" rel="noopener" style="color:#7a4b00;font-weight:800">정식판 구매 — 19,000원 →</a></div>
+<!--/DEMO-ONLY-->
+
+  <div class="card presetbar" aria-label="의뢰사·쇼핑몰 프리셋">
+    <div class="field">
+      <label for="presetSel">의뢰사·쇼핑몰 프리셋</label>
+      <select id="presetSel"><option value="">— 저장된 프리셋 없음 —</option></select>
+    </div>
+    <div class="field">
+      <label for="presetName">지금 열 맞춤을 프리셋으로 저장 (이름)</label>
+      <input id="presetName" type="text" placeholder="예: ○○농산, 스마트스토어, 카페24" autocomplete="off">
+    </div>
+    <button class="primary" id="presetSave" type="button">프리셋 저장</button>
+    <button class="ghost" id="presetDel" type="button">선택 삭제</button>
+    <p class="hint" id="presetNote" style="flex:1 1 100%;margin-top:2px">프리셋은 <b>이 브라우저에만</b> 저장됩니다(주문 데이터는 저장하지 않음). 같은 머리줄의 표를 다시 불러오면 자동으로 적용됩니다.</p>
+  </div>
+
+  <div class="tabs" id="mainTabs" role="tablist" aria-label="단계">
+    <button class="tab on" id="tab-data" type="button" role="tab" aria-selected="true" aria-controls="pane-data"><i>1</i><b>주문 표 · 열 맞추기</b><span>붙여넣기·CSV·프리셋</span></button>
+    <button class="tab" id="tab-alias" type="button" role="tab" aria-selected="false" aria-controls="pane-alias"><i>2</i><b>상품명·옵션 통일</b><span>별칭 사전</span></button>
+    <button class="tab" id="tab-check" type="button" role="tab" aria-selected="false" aria-controls="pane-check"><i>3</i><b>정제 · 검수</b><span>누락·중복·합포장</span></button>
+    <button class="tab" id="tab-export" type="button" role="tab" aria-selected="false" aria-controls="pane-export"><i>4</i><b>택배사 내보내기</b><span>5대 택배사 CSV</span></button>
+  </div>
+
+  <!-- ================= 1. 데이터 ================= -->
+  <section class="tabpane on" id="pane-data" role="tabpanel" aria-labelledby="tab-data">
+    <div class="card">
+      <h2>① 주문 표를 넣으세요</h2>
+      <p class="sub">의뢰사가 보낸 CSV 파일을 열거나, 엑셀·메일에 있는 표를 그대로 복사해 붙여넣으세요. UTF-8·EUC-KR(엑셀 CSV) 모두 자동으로 읽습니다.</p>
+      <textarea id="rawInput" rows="7" spellcheck="false" placeholder="예)
+주문일,주문번호,받는사람,휴대폰,우편번호,기본주소,상세주소,품목,옵션,수량,요청사항
+2026-12-18,A-1001,김하늘,010-1234-5678,06134,서울 강남구 테헤란로 1,101동 1203호,제주가키운감귤,5K,1,문 앞에 놓아주세요"></textarea>
+      <div class="row" style="margin-top:8px">
+        <label class="filechip" for="rawFile">CSV·TXT 파일 열기<input id="rawFile" type="file" accept=".csv,.txt,.tsv,text/plain,text/csv"></label>
+        <button class="ghost" id="rawApply" type="button">표 다시 읽기</button>
+        <button class="ghost" id="rawClear" type="button">입력 지우기</button>
+        <button class="ghost" id="sampleCsv" type="button">빈 양식 CSV 받기</button>
+        <div class="field" style="flex:0 0 150px"><label for="delimSel">구분 문자</label><select id="delimSel"><option value="auto">자동 감지</option><option value=",">쉼표 ( , )</option><option value="tab">탭 (엑셀 복사)</option><option value=";">세미콜론 ( ; )</option><option value="|">파이프 ( | )</option></select></div>
+        <label class="checkline" style="margin-bottom:9px"><input type="checkbox" id="headerChk" checked> 첫 줄이 머리글</label>
+      </div>
+      <div class="chips" aria-label="예시 데이터">
+        <span style="font-size:11.5px;font-weight:900;color:var(--muted);align-self:center">예시:</span>
+        <button class="chip" type="button" data-ex="nongsan">○○농산 위탁발주 (10건)</button>
+        <button class="chip" type="button" data-ex="smartstore">스마트스토어 주문 (8건)</button>
+        <button class="chip" type="button" data-ex="cafe24">카페24 주문 (6건)</button>
+      </div>
+      <p class="hint" id="loadNote">아직 데이터가 없습니다. 예시 버튼을 누르면 열 맞춤·검수·내보내기까지 바로 체험할 수 있습니다.</p>
+    </div>
+
+    <div class="card">
+      <h2>② 열 맞추기 <span class="badge ok" id="mapCount" style="vertical-align:1px">0 / 11</span></h2>
+      <p class="sub">왼쪽은 지금 넣은 표, 오른쪽은 내 표준 양식입니다. 회색 칸을 눌러 어느 열인지 고르면 바로 아래 결과가 바뀝니다. 한 번 맞추고 <b>프리셋으로 저장</b>하면 다음부터 자동입니다.</p>
+      <div class="layout">
+        <div class="col-l">
+          <h3 style="margin-top:0">넣은 표 (앞부분)</h3>
+          <div class="tblwrap" id="rawPreview"><div class="empty">데이터를 넣으면 표가 표시됩니다.</div></div>
+          <p class="hint" id="rawMeta"></p>
+        </div>
+        <div class="col-r">
+          <h3 style="margin-top:0">내 표준 양식에 연결</h3>
+          <div class="mapgrid" id="mapGrid"></div>
+          <div class="outbar">
+            <button class="ghost sm" id="mapAuto" type="button">머리글로 자동 인식</button>
+            <button class="ghost sm" id="mapReset" type="button">연결 초기화</button>
+          </div>
+          <p class="hint" id="mapNote">주소는 <b>한 칸(주소)</b> 또는 <b>두 칸(기본주소+상세주소)</b> 어느 쪽이든 됩니다. 수량이 비면 1로 처리합니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 2. 별칭 ================= -->
+  <section class="tabpane" id="pane-alias" role="tabpanel" aria-labelledby="tab-alias">
+    <div class="card">
+      <h2>③ 상품명·옵션 별칭 통일</h2>
+      <p class="sub">의뢰사마다 다르게 적는 상품명을 내 표준 상품명으로 바꿉니다. 예: <b>제주가키운감귤 · 맛좋아감귤 5K · 제주감귤</b> → <b>제주 감귤</b>. 규칙은 이 브라우저에 저장됩니다.</p>
+      <div class="tblwrap">
+        <table class="data aliastbl" id="aliasTbl">
+          <thead><tr><th style="width:74px">대상</th><th style="width:26%">표준 이름</th><th>별칭 (쉼표로 구분)</th><th style="width:112px">방식</th><th style="width:48px"></th></tr></thead>
+          <tbody id="aliasRows"></tbody>
+        </table>
+      </div>
+      <div class="outbar">
+        <button class="ghost sm" id="aliasAdd" type="button">규칙 추가</button>
+        <button class="ghost sm" id="aliasSample" type="button">예시 규칙 3개 넣기</button>
+        <button class="primary sm" id="aliasApplyBtn" type="button">별칭 적용해 다시 검수</button>
+      </div>
+      <p class="hint" id="aliasNote">비교할 때 띄어쓰기·대소문자는 무시합니다. <b>정확히 일치</b>는 상품명 전체가 같을 때, <b>포함해서 바꾸기</b>는 상품명 안에 그 말이 들어 있을 때 바꿉니다.</p>
+      <h3>적용 결과</h3>
+      <div id="aliasResult"><div class="empty">데이터를 먼저 넣어 주세요. (1단계)</div></div>
+    </div>
+  </section>
+
+  <!-- ================= 3. 검수 ================= -->
+  <section class="tabpane" id="pane-check" role="tabpanel" aria-labelledby="tab-check">
+    <div class="card">
+      <h2>④ 정제 · 검수</h2>
+      <p class="sub">전화번호를 <b>010-1234-5678</b> 형식으로 정리하고, 기본주소와 상세주소를 합치고, 연락처·주소가 빠진 주문과 같은 수취인의 중복 주문을 찾아냅니다.</p>
+      <div>
+        <label class="checkline"><input type="checkbox" id="optMerge" checked> 동일 수취인(이름+연락처+주소) 주문은 <b style="margin-left:4px">합포장 1건으로 묶기</b></label>
+        <label class="checkline"><input type="checkbox" id="optSpace" checked> 주소·상품명 공백 정리</label>
+        <label class="checkline"><input type="checkbox" id="optPhone" checked> 전화번호 정규화(010-XXXX-XXXX)</label>
+      </div>
+      <div class="kpis" id="chkKpis" style="margin-top:10px"></div>
+      <div id="chkVerdict"></div>
+      <h3>문제 목록 <span class="badge warn" id="issCount">0</span></h3>
+      <div id="issueList"><div class="empty">데이터를 먼저 넣어 주세요. (1단계)</div></div>
+      <h3>변환 결과 <span class="badge" id="ordCount" style="background:#eef2f6;color:var(--muted)">0건</span></h3>
+      <div class="tblwrap" id="orderTable"><div class="empty">데이터를 먼저 넣어 주세요.</div></div>
+      <p class="hint" id="tableNote"></p>
+    </div>
+  </section>
+
+  <!-- ================= 4. 내보내기 ================= -->
+  <section class="tabpane" id="pane-export" role="tabpanel" aria-labelledby="tab-export">
+    <div class="card">
+      <h2>⑤ 보내는 분 정보</h2>
+      <p class="sub">택배사 양식의 보내는 분 칸에 들어갑니다. 한 번 입력하면 이 브라우저에 저장되어 다음에도 쓰입니다. (주문 데이터와 달리 저장되는 정보입니다)</p>
+      <div class="row">
+        <div class="field"><label for="sName">보내는 분 성명</label><input id="sName" type="text" placeholder="예: ○○상회" autocomplete="off"></div>
+        <div class="field"><label for="sPhone">보내는 분 전화</label><input id="sPhone" type="text" placeholder="010-0000-0000" autocomplete="off"></div>
+        <div class="field wide"><label for="sAddr">보내는 분 주소</label><input id="sAddr" type="text" placeholder="예: 경기 하남시 …" autocomplete="off"></div>
+        <div class="field" style="flex:0 0 120px"><label for="sZip">우편번호</label><input id="sZip" type="text" placeholder="00000" autocomplete="off" inputmode="numeric"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>⑥ 택배사 양식으로 내보내기</h2>
+      <p class="sub">오류(연락처·주소·수취인 누락)가 있는 행은 <b>내보내지 않고</b> 제외합니다. 아래 검증표의 건수·수량이 화면과 같은지 확인한 뒤 대리점 프로그램에 업로드하세요.</p>
+      <div class="carriers" id="carrierCards"></div>
+      <div class="tblwrap" id="exportPreview" style="margin-top:10px"></div>
+      <h3>건수·수량 검증표</h3>
+      <div class="tblwrap" id="verifyTbl"></div>
+      <div class="outbar">
+        <button class="ghost sm" id="veryPrint" type="button">검증표 인쇄</button>
+
+<!--DEMO-ONLY-->
+        <button class="ghost sm" type="button" data-lock="issue">문제 행 CSV (검수 리포트)</button>
+<!--/DEMO-ONLY-->
+      </div>
+      <p class="hint" id="exportNote"></p>
+<!--DEMO-ONLY-->
+      <div class="lockcard" id="lockCustom"><div class="lk-t"><b>🔒 내 택배 양식 만들기 (대리점 양식 그대로)</b><span class="lk-d">대리점에서 받은 엑셀의 머리줄을 붙여넣으면 열을 자동 인식해 그 양식으로 내보냅니다. 정식판 전용 기능입니다.</span></div><button type="button" class="ghost sm" data-lock="custom">정식판에서 사용</button></div>
+<!--/DEMO-ONLY-->
+    </div>
+
+  </section>
+
+  <p class="disc" id="discBottom">이 도구는 참고용 변환 도구입니다. 택배사 접수 양식·필수 항목은 맡기는 대리점과 계약에 따라 다르며, 송장 발급·출력은 택배사 시스템에서 이루어집니다. 주문·수취인의 개인정보는 브라우저 메모리에서만 처리되고 <b>서버로 전송되지 않으며 브라우저에도 저장되지 않습니다</b>(새로고침·닫기 시 사라짐). 화면이 이상하면 최신 크롬·엣지에서 파일을 다시 열어 주세요.</p>
+</div>
+
+<!--DEMO-ONLY-->
+<!--TB-WAITLIST-->
+<section id="notify" style="max-width:1120px;margin:18px auto 0;padding:0 12px 44px;font-family:inherit">
+  <div style="border:1px solid #d9e3ee;border-radius:14px;background:#f7fafd;padding:16px;font-family:inherit">
+    <h2 style="font-size:16px;margin:0 0 6px;color:#0f172a">정식판 구매 — 19,000원</h2>
+    <p style="font-size:13px;color:#475569;line-height:1.6;margin:0 0 12px">지금 바로 구매할 수 있습니다. <b>1회 결제 · 평생 사용</b> — 체험판의 모든 제한과 워터마크가 사라집니다.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <a href="https://ctee.kr/item/store/130409" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:10px;background:#0e5b48;color:#fff;font-size:14px;font-weight:800;text-decoration:none">크티에서 구매 — 19,000원 (즉시 다운로드) →</a>
+      <a href="https://code-market.kr/resources/발주변환킷-의뢰사-주문을-택배사-양식-csv로-변환-웹앱-atx8" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid #c2d0dd;background:#fff;color:#0f172a;font-size:13.5px;font-weight:700;text-decoration:none">코드마켓에서 보기</a>
+    </div>
+    <p style="font-size:12px;color:#64748b;line-height:1.5;margin:10px 0 0">크티: 결제 즉시 다운로드 · 코드마켓: 결제 확인 후 평일 24시간 이내 판매자 전달 · 문의·환불은 판매처 규정 기준입니다.</p>
+  </div>
+</section>
+<!--/TB-WAITLIST-->
+<!--/DEMO-ONLY-->
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+var DEMO=true;
+var DM=window['__OK_DEMO'+'_MSG__']||{};
+var DEMO_MAX_ROWS=15, DEMO_MAX_PRESET=1, DEMO_MAX_ALIAS=3;
+var LS_PRESET='orderkit_v1_presets', LS_ALIAS='orderkit_v1_aliases', LS_SENDER='orderkit_v1_sender';
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function num(v){var s=String(v==null?'':v).replace(/[^0-9.\-]/g,'');var n=parseFloat(s);return isFinite(n)?n:0}
+function comma(n){return (n==null?'':Math.round(n)).toString().replace(/\B(?=(\d{3})+(?!\d))/g,',')}
+var toastTimer=null;
+function toast(msg){var t=$('toast');t.textContent=msg;t.className='on';clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.className=''},2600)}
+
+/* ---------------- 표준 필드 ---------------- */
+var FIELDS=[
+  {k:'orderId',label:'주문번호',opt:true},
+  {k:'name',label:'수취인',req:true},
+  {k:'phone',label:'연락처',req:true},
+  {k:'zip',label:'우편번호',opt:true},
+  {k:'addr',label:'주소 (한 칸)',opt:true},
+  {k:'addr1',label:'기본주소',opt:true},
+  {k:'addr2',label:'상세주소',opt:true},
+  {k:'product',label:'상품명',req:true},
+  {k:'option',label:'옵션',opt:true},
+  {k:'qty',label:'수량',opt:true},
+  {k:'memo',label:'배송메모',opt:true}
+];
+var TOKENS=[{v:'',t:'(빈칸)'},{v:'name',t:'수취인'},{v:'phone',t:'연락처'},{v:'zip',t:'우편번호'},{v:'addr',t:'주소'},{v:'product',t:'상품명'},{v:'productFull',t:'상품명+옵션'},{v:'option',t:'옵션'},{v:'qty',t:'수량'},{v:'memo',t:'배송메모'},{v:'orderId',t:'주문번호'},
+  {v:'@senderName',t:'보내는분 성명'},{v:'@senderPhone',t:'보내는분 전화'},{v:'@senderAddr',t:'보내는분 주소'},{v:'@senderZip',t:'보내는분 우편번호'}];
+
+/* ---------------- 택배사 양식 ---------------- */
+var CARRIERS=[
+  {id:'cj',name:'CJ대한통운',fmt:'CSV · 15열',note:'받는분주소 한 칸 · 둘째 품목 줄은 받는분 칸을 비웁니다(대리점 확인).',cols:[
+    ['받는분 성명','name'],['받는분주소(전체, 분할)','addr'],['받는분전화번호','phone'],['받는분기타연락처',''],
+    ['보내는분성명','@senderName'],['보내는분주소(전체, 분할)','@senderAddr'],['보내는분전화번호','@senderPhone'],['보내는분기타연락처',''],
+    ['품목명','productFull'],['박스수량','qty'],['박스타입',''],['기본운임',''],['배송메세지1','memo'],['배송메세지2',''],['운임구분','']]},
+  {id:'hanjin',name:'한진택배',fmt:'CSV · 18칸',note:'한 줄이 송장 한 장 · 우편번호는 비어도 접수됩니다.',cols:[
+    ['받으시는분','name'],['받는분 전화','phone'],['받는분담당자',''],['받는분 핸드폰',''],['받는분우편번호','zip'],['받는분주소','addr'],
+    ['보내시는분','@senderName'],['보내시는분전화','@senderPhone'],['보내시는분담당자',''],['담당자전화',''],['보내는분우편번호','@senderZip'],['보내는분주소','@senderAddr'],
+    ['수량','qty'],['품목','productFull'],['운임타입',''],['지불조건',''],['출고번호','orderId'],['특기사항','memo']]},
+  {id:'lotte',name:'롯데택배',fmt:'CSV · 6칸(설정 예시)',note:'ALPS 파일형식관리에서 정한 6칸 순서의 예시입니다. 접수처에 순서를 확인하세요.',cols:[
+    ['받는사람','name'],['전화번호1','phone'],['우편번호','zip'],['주소','addr'],['수량(A타입)','qty'],['상품명1','productFull']]},
+  {id:'epost',name:'우체국택배',fmt:'CSV · 18열',note:'계약소포 파일등록 양식 · 물품중량·크기는 접수처 기준으로 채워야 합니다.',cols:[
+    ['받는 분명','name'],['받는 분 우편번호','zip'],['받는 분 주소(전체)','addr'],['받는 분 연락처','phone'],
+    ['분할접수여부',''],['물품중량(Kg)',''],['물품크기(cm)',''],['첫번째중량(Kg)',''],['첫번째크기(cm)',''],['두번째중량(Kg)',''],['두번째크기(cm)',''],
+    ['내용품명','productFull'],['배달방식',''],['배송시특이사항','memo'],
+    ['보내는 분명','@senderName'],['보내는 분 우편번호','@senderZip'],['보내는 분 주소(기본)','@senderAddr'],['보내는 분 연락처','@senderPhone']]},
+  {id:'logen',name:'로젠택배',fmt:'CSV · 8열',note:'iLOGEN 기본 8열 · 계약에 따라 선착불·택배단가 열이 더 필요할 수 있습니다.',cols:[
+    ['주문번호','orderId'],['수하인명','name'],['수하인전화','phone'],['수하인휴대폰',''],['수하인주소','addr'],['물품명','productFull'],['수량','qty'],['배송메세지','memo']]}
+];
+
+/* ---------------- 유틸: 정제 ---------------- */
+function normSpace(s){return String(s==null?'':s).replace(/\s+/g,' ').trim()}
+function digits(s){return String(s==null?'':s).replace(/[^\d]/g,'')}
+function cleanPhone(v){
+  var d=digits(v);
+  if(!d) return {value:'',ok:false,code:'E02'};
+  if(d.length===11&&/^01/.test(d)) return {value:d.slice(0,3)+'-'+d.slice(3,7)+'-'+d.slice(7),ok:true};
+  if(d.length===10&&/^01/.test(d)) return {value:d.slice(0,3)+'-'+d.slice(3,6)+'-'+d.slice(6),ok:true};
+  if(d.length===10&&d.indexOf('02')===0) return {value:'02-'+d.slice(2,6)+'-'+d.slice(6),ok:true};
+  if(d.length===9&&d.indexOf('02')===0) return {value:'02-'+d.slice(2,5)+'-'+d.slice(5),ok:true};
+  if(d.length===11) return {value:d.slice(0,3)+'-'+d.slice(3,7)+'-'+d.slice(7),ok:true};
+  if(d.length===10) return {value:d.slice(0,3)+'-'+d.slice(3,6)+'-'+d.slice(6),ok:true};
+  if(d.length===8) return {value:d.slice(0,4)+'-'+d.slice(4),ok:true};
+  return {value:d,ok:false,code:'E03'};
+}
+function cleanZip(v){
+  var d=digits(v);
+  if(!d) return {value:'',ok:true,note:false};
+  if(d.length===5) return {value:d,ok:true,note:false};
+  return {value:d,ok:false,note:true};
+}
+function mergeAddr(a1,a2){return normSpace([normSpace(a1),normSpace(a2)].filter(Boolean).join(' '))}
+function sanitizeCell(v){
+  var s=String(v==null?'':v);
+  if(/^[\s]*[=+\-@]/.test(s)||/^[\t\r]/.test(s)) return "'"+s;
+  return s;
+}
+function normKey(s){return normSpace(s).replace(/[\s\-.,()]/g,'').toLowerCase()}
+
+/* ---------------- 유틸: 표 파싱 ---------------- */
+function detectDelim(text){
+  var lines=String(text||'').split(/\r?\n/).filter(function(l){return l.trim()!==''}).slice(0,3);
+  if(!lines.length) return ',';
+  var cand=[',','\t',';','|'],best=',',bestScore=-1;
+  cand.forEach(function(d){
+    var counts=lines.map(function(l){return (l.split(d).length-1)});
+    var min=Math.min.apply(null,counts),max=Math.max.apply(null,counts);
+    var score=min>0?min*10-(max-min):-1;
+    if(score>bestScore){bestScore=score;best=d}
+  });
+  return bestScore<0?',':best;
+}
+function parseCsv(text,delim){
+  delim=delim||',';
+  var rows=[],row=[],cell='',i=0,inQ=false,s=String(text==null?'':text);
+  while(i<s.length){
+    var c=s[i];
+    if(inQ){
+      if(c==='"'){
+        if(s[i+1]==='"'){cell+='"';i+=2;continue}
+        inQ=false;i++;continue
+      }
+      cell+=c;i++;continue
+    }
+    if(c==='"'){inQ=true;i++;continue}
+    if(c===delim){row.push(cell);cell='';i++;continue}
+    if(c==='\r'){i++;continue}
+    if(c==='\n'){row.push(cell);rows.push(row);row=[];cell='';i++;continue}
+    cell+=c;i++;
+  }
+  row.push(cell);
+  rows.push(row);
+  while(rows.length&&rows[rows.length-1].every(function(x){return String(x).trim()===''})) rows.pop();
+  return rows;
+}
+function toCsv(rows){
+  return '\ufeff'+rows.map(function(r){
+    return r.map(function(c){
+      var s=String(c==null?'':c);
+      if(/[",\r\n]/.test(s)) return '"'+s.replace(/"/g,'""')+'"';
+      return s;
+    }).join(',');
+  }).join('\r\n')+'\r\n';
+}
+
+/* ---------------- 머리글 자동 인식 ---------------- */
+var HEUR=[
+  ['orderId',/주문\s*번호|주문no|order\s*(id|no)|^번호$/i],
+  ['phone',/연락처|전화|휴대|핸드폰|phone|mobile|tel/i],
+  ['zip',/우편번호|우편\s*no|zip|postal/i],
+  ['name',/받는\s*(분|사람|이)|받으시는분|수취인|수령자|수령인|성명|이름|고객명|recipient|name/i],
+  ['addr2',/상세\s*(주소|배송지)|상세지|detail|addr2/i],
+  ['addr1',/기본\s*(주소|배송지)|도로명|지번|base\s*addr|addr1/i],
+  ['addr',/주소|address|배송지/i],
+  ['option',/옵션|색상|사이즈|option|color|size/i],
+  ['qty',/수량|개수|박스\s*수|qty|quantity/i],
+  ['memo',/메모|요청\s*사항|요청|배송\s*메시지|배송메세지|특기|memo|note/i],
+  ['product',/상품명|품목|제품명|상품|물품|product|item/i]
+];
+function guessMapping(header){
+  var m={},used={};
+  HEUR.forEach(function(h){
+    var k=h[0],re=h[1];
+    if(m[k]!=null) return;
+    for(var i=0;i<header.length;i++){
+      if(used[i]) continue;
+      if(re.test(String(header[i]))){m[k]=i;used[i]=1;return}
+    }
+  });
+  return m;
+}
+function mapDepth(m){var n=0;FIELDS.forEach(function(f){if(m&&m[f.k]!=null&&m[f.k]>=0)n++});return n}
+function headerSig(header){return header.map(function(h){return normKey(h)}).join('|')}
+
+/* ---------------- 상태 ---------------- */
+var S={text:'',delim:',',hasHeader:true,header:[],rows:[],mapping:{},presets:[],presetId:'',aliases:[],orders:[],carrier:'cj',fileName:'',truncated:0,custom:null,customDraft:null};
+
+function loadLS(key,def){try{var v=localStorage.getItem(key);return v?JSON.parse(v):def}catch(e){return def}}
+function saveLS(key,val){try{localStorage.setItem(key,JSON.stringify(val))}catch(e){}}
+
+/* ---------------- 예시 데이터 ---------------- */
+var SAMPLES={
+  nongsan:{name:'○○농산 위탁발주',delim:',',text:
+ '주문일,주문번호,받는사람,휴대폰,우편번호,기본주소,상세주소,품목,옵션,수량,요청사항,결제금액\n'+
+ '2026-12-18,A-1001,김하늘,010-1234-5678,06134,서울 강남구 테헤란로 1,101동 1203호,제주가키운감귤,5K,1,문 앞에 놓아주세요,28900\n'+
+ '2026-12-18,A-1002,박서준,01012345679,48058,부산 해운대구 센텀로 30,2층 201호,맛좋아감귤 5K,,2,,57800\n'+
+ '2026-12-18,A-1003,이도연,010.9876.5432,34126,대전 유성구 대학로 99,,제주가키운감귤,3K,1,=부재 시 경비실,19900\n'+
+ '2026-12-18,A-1004,김하늘,010-1234-5678,06134,서울 강남구 테헤란로 1,101동 1203호,제주 레드향,3K,1,=1+1,21900\n'+
+ '2026-12-18,A-1005,최민준,010-5555-6666,0613,경기 성남시 분당구 판교로 5,,  제주가키운감귤 ,10K,2박스,,69900\n'+
+ '2026-12-18,A-1006,정하윤,010-2222-3333,41911,대구 중구 동성로2가,3층,한라봉 선물세트,5호,1,선물 포장 부탁드립니다,45000\n'+
+ '2026-12-18,A-1007,,010-7777-8888,21001,인천 계양구 계산로 10,105호,제주가키운감귤,5K,1,,28900\n'+
+ '2026-12-18,A-1008,강예린,010-3333-4444,,서울 송파구 올림픽로 300,42층,맛좋아감귤 5K,,3,,86700\n'+
+ '2026-12-18,A-1009,윤시우,02-123-4567,04524,서울 중구 세종대로 110,8층,제주 레드향,5K,1,벨 눌러주세요,35000\n'+
+ '2026-12-18,A-1010,김하늘,010-1234-5678,48058,부산 해운대구 센텀로 30,2층,제주가키운감귤,3K,1,,19900\n'},
+  smartstore:{name:'스마트스토어 주문',delim:'\t',text:
+ '상품주문번호\t수취인명\t수취인연락처1\t우편번호\t기본배송지\t상세배송지\t상품명\t옵션정보\t수량\t배송메세지\n'+
+ '2026121800001\t한지우\t010-4567-8901\t06236\t서울 강남구 테헤란로 42\t9층 901호\t제주가키운감귤\t5K/1박스\t1\t경비실에 맡겨주세요\n'+
+ '2026121800002\t오세훈\t010-5678-9012\t13529\t경기 성남시 분당구 판교역로 4\tA동 101호\t한라봉 선물세트\t10호\t2\t\n'+
+ '2026121800003\t한지우\t010-4567-8901\t06236\t서울 강남구 테헤란로 42\t9층 901호\t제주 레드향\t3K\t1\t\n'+
+ '2026121800004\t서지안\t010-6789-0123\t48093\t부산 해운대구 센텀중앙로 79\t1201호\t맛좋아감귤 5K\t\t1\t문 앞\n'+
+ '2026121800005\t임도현\t010-7890-1234\t34127\t대전 유성구 대학로 291\t3층\t제주가키운감귤\t10K\t1\t파손 주의\n'+
+ '2026121800006\t권나연\t010-8901-2345\t03044\t서울 종로구 사직로 8\t2층\t제주 레드향\t5K\t1\t\n'+
+ '2026121800007\t문가온\t010-9012-3456\t16872\t경기 수원시 영통구 월드컵로 42\t105동 802호\t한라봉 선물세트\t5호\t1\t부재 시 문자\n'+
+ '2026121800008\t서지안\t010-6789-0123\t48093\t부산 해운대구 센텀중앙로 79\t1201호\t제주가키운감귤\t5K\t2\t\n'},
+  cafe24:{name:'카페24 주문',delim:',',text:
+ '주문번호,수령자명,수령자휴대전화,배송지주소,상품명,옵션,수량\n'+
+ '20261218-0001,배수아,010-1111-2222,서울 마포구 월드컵북로 21 3층,제주가키운감귤,5K,1\n'+
+ '20261218-0002,노은우,010-2222-3333,인천 연수구 송도과학로 32 101동 1001호,제주 레드향,3K,1\n'+
+ '20261218-0003,배수아,010-1111-2222,서울 마포구 월드컵북로 21 3층,맛좋아감귤 5K,,2\n'+
+ '20261218-0004,진하람,010-3333-4444,대구 수성구 달구벌대로 2400 5층,한라봉 선물세트,5호,1\n'+
+ '20261218-0005,표서진,010-4444-5555,광주 서구 상무중앙로 58 2층,제주가키운감귤,10K,1\n'+
+ '20261218-0006,진하람,010-3333-4444,대구 수성구 달구벌대로 2400 5층,제주 레드향,5K,1\n'}
+};
+
+/* ---------------- 렌더: 미리보기 ---------------- */
+function renderRaw(){
+  var box=$('rawPreview');
+  if(!S.header.length){box.innerHTML='<div class="empty">데이터를 넣으면 표가 표시됩니다.</div>';$('rawMeta').textContent='';return}
+  var rows=S.rows.slice(0,5);
+  var h='<table class="data"><thead><tr><th style="width:34px">#</th>';
+  S.header.forEach(function(c,i){h+='<th title="'+esc(c)+'">'+esc(c||('열'+(i+1)))+'</th>'});
+  h+='</tr></thead><tbody>';
+  rows.forEach(function(r,ri){
+    h+='<tr><td style="color:var(--muted)">'+(ri+1)+'</td>';
+    S.header.forEach(function(c,ci){var v=r[ci]==null?'':String(r[ci]);h+='<td>'+esc(v.length>28?v.slice(0,28)+'…':v)+'</td>'});
+    h+='</tr>';
+  });
+  h+='</tbody></table>';
+  box.innerHTML=h;
+  var meta='원본 '+comma(S.rows.length)+'행 · 열 '+S.header.length+'개';
+  if(S.truncated) meta+=' · '+(DM.rowLimit||'앞 15행만 변환');
+  if(S.fileName) meta='['+S.fileName+'] '+meta;
+  $('rawMeta').textContent=meta;
+}
+function renderMap(){
+  var g=$('mapGrid');
+  if(!S.header.length){g.innerHTML='<div class="empty">데이터를 넣으면 열을 고를 수 있습니다.</div>';$('mapCount').textContent='0 / 11';return}
+  var h='';
+  FIELDS.forEach(function(f){
+    var cur=S.mapping[f.k];
+    h+='<div class="mapitem"><label for="map-'+f.k+'"><span>'+esc(f.label)+'</span>'+(f.req?'<span class="req">필수</span>':'<span class="opt">선택</span>')+'</label>';
+    h+='<select id="map-'+f.k+'" data-map="'+f.k+'"'+(f.req&&(cur==null||cur<0)?' class="miss"':'')+'>';
+    h+='<option value="-1">— 사용 안 함 —</option>';
+    S.header.forEach(function(c,i){
+      var sample='';
+      for(var r=0;r<S.rows.length;r++){var v=S.rows[r][i];if(v&&String(v).trim()){sample=String(v).trim();break}}
+      var lab=(i<26?String.fromCharCode(65+i):'C'+(i+1))+' · '+String(c||('열'+(i+1)))+(sample?' — '+sample.slice(0,14):'');
+      h+='<option value="'+i+'"'+(cur===i?' selected':'')+'>'+esc(lab)+'</option>';
+    });
+    h+='</select></div>';
+  });
+  g.innerHTML=h;
+  $('mapCount').textContent=mapDepth(S.mapping)+' / 11';
+  var missing=[];
+  if(S.mapping.name==null) missing.push('수취인');
+  if(S.mapping.phone==null) missing.push('연락처');
+  if(S.mapping.addr==null&&S.mapping.addr1==null) missing.push('주소');
+  if(S.mapping.product==null) missing.push('상품명');
+  $('mapNote').innerHTML=missing.length
+    ?'<b style="color:var(--bad)">아직 연결되지 않음: '+esc(missing.join(' · '))+'</b> — 이 열들을 고르면 검수와 내보내기가 켜집니다. 주소는 한 칸 또는 기본+상세 두 칸 모두 됩니다.'
+    :'네 가지 필수 열이 모두 연결되었습니다. 프리셋으로 저장하면 다음부터 같은 머리줄은 자동으로 맞춰집니다.';
+}
+
+/* ---------------- 변환 ---------------- */
+function cellOf(row,i){
+  if(i==null||i<0) return '';
+  var v=row[i];
+  return v==null?'':String(v);
+}
+function buildOrders(){
+  var out=[];
+  var useSpace=$('optSpace')?$('optSpace').checked:true;
+  var usePhone=$('optPhone')?$('optPhone').checked:true;
+  var merge=$('optMerge')?$('optMerge').checked:false;
+  var clean=function(v){return useSpace?normSpace(v):String(v==null?'':v).trim()};
+  S.rows.forEach(function(row,idx){
+    var o={rowNo:idx+1,issues:[],mergedFrom:0,drop:false};
+    o.orderId=clean(cellOf(row,S.mapping.orderId));
+    o.name=clean(cellOf(row,S.mapping.name));
+    var rawPhone=cellOf(row,S.mapping.phone);
+    var ph=cleanPhone(rawPhone);
+    o.phone=usePhone?ph.value:normSpace(rawPhone);
+    o.phoneOk=usePhone?ph.ok:!!digits(rawPhone);
+    if(usePhone&&!ph.ok&&ph.code==='E03') o.phoneIssue='E03';
+    var zp=cleanZip(cellOf(row,S.mapping.zip));
+    o.zip=zp.value;o.zipBad=zp.note;
+    var addrSingle=cellOf(row,S.mapping.addr);
+    var a1=cellOf(row,S.mapping.addr1),a2=cellOf(row,S.mapping.addr2);
+    if(S.mapping.addr!=null&&S.mapping.addr>=0){
+      o.addr=clean(addrSingle)+(clean(a2)?' '+clean(a2):'');
+    } else {
+      o.addr=useSpace?mergeAddr(a1,a2):[String(a1||'').trim(),String(a2||'').trim()].filter(Boolean).join(' ');
+    }
+    o.addr=clean(o.addr);
+    o.product=clean(cellOf(row,S.mapping.product));
+    o.option=clean(cellOf(row,S.mapping.option));
+    var qRaw=cellOf(row,S.mapping.qty);
+    var qd=digits(qRaw);
+    o.qty=qd?parseInt(qd,10):1;
+    o.qtyNote=(normSpace(qRaw)!==''&&!/^\d+$/.test(normSpace(qRaw)));
+    o.memo=clean(cellOf(row,S.mapping.memo));
+    o._raw={product:o.product,option:o.option};
+    // 별칭
+    var ap=applyAliasTo(o.product,'product');
+    if(ap){o.product=ap.to;o.aliasHit=ap.rule}
+    var ao=applyAliasTo(o.option,'option');
+    if(ao){o.option=ao.to;o.optionAliasHit=ao.rule}
+    out.push(o);
+  });
+  // 오류·경고
+  out.forEach(function(o){
+    o.issues=[];
+    if(!o.name) o.issues.push({code:'E01',level:'E',msg:'수취인 이름이 비어 있습니다'});
+    if(!digits(o.phone)) o.issues.push({code:'E02',level:'E',msg:'연락처가 비어 있습니다'});
+    else if(o.phoneIssue==='E03') o.issues.push({code:'E03',level:'E',msg:'연락처 형식이 이상합니다('+esc(o.phone)+')'});
+    if(!o.addr) o.issues.push({code:'E04',level:'E',msg:'주소가 비어 있습니다'});
+    else if(o.addr.length<8) o.issues.push({code:'E05',level:'E',msg:'주소가 너무 짧습니다('+esc(o.addr)+')'});
+    if(!o.product&&!o.option) o.issues.push({code:'E06',level:'E',msg:'상품명이 비어 있습니다'});
+    if(o.qtyNote) o.issues.push({code:'W01',level:'W',msg:'수량 표기를 숫자로 바꿨습니다 → '+o.qty});
+    if(o.zipBad) o.issues.push({code:'W04',level:'W',msg:'우편번호가 5자리가 아닙니다('+esc(o.zip)+')'});
+  });
+  // 중복·합포장
+  var byAddr={},byPhone={};
+  out.forEach(function(o){
+    if(!o.name||!digits(o.phone)) return;
+    var kp=normKey(o.name)+'|'+digits(o.phone);
+    (byPhone[kp]=byPhone[kp]||[]).push(o);
+    var ka=kp+'|'+normKey(o.addr);
+    (byAddr[ka]=byAddr[ka]||[]).push(o);
+  });
+  Object.keys(byPhone).forEach(function(k){
+    var g=byPhone[k];
+    if(g.length<2) return;
+    var addrs={};
+    g.forEach(function(o){addrs[normKey(o.addr)]=1});
+    if(Object.keys(addrs).length>1){
+      g.forEach(function(o){o.issues.push({code:'W03',level:'W',msg:'같은 이름·연락처로 주소가 다른 주문이 있습니다 — 확인 필요'})});
+    }
+  });
+  var merged=0;
+  Object.keys(byAddr).forEach(function(k){
+    var g=byAddr[k];
+    if(g.length<2) return;
+    if(!merge){
+      g.forEach(function(o){o.issues.push({code:'W02',level:'W',msg:'같은 수취인·주소 중복 주문 '+g.length+'건 — 합포장으로 묶을 수 있습니다'})});
+      return;
+    }
+    var target=g[0];
+    var prods=[],opts=[],memos=[],ids=[];
+    g.forEach(function(o){
+      if(o.product&&prods.indexOf(o.product)<0) prods.push(o.product);
+      if(o.option&&opts.indexOf(o.option)<0) opts.push(o.option);
+      if(o.memo&&memos.indexOf(o.memo)<0) memos.push(o.memo);
+      if(o.orderId) ids.push(o.orderId);
+      if(o!==target){
+        target.qty+=o.qty;
+        o.drop=true;
+        o.issues.forEach(function(i){if(i.level==='E')target.issues.push(i)});
+        if(o.aliasHit&&!target.aliasHit) target.aliasHit=o.aliasHit;
+      }
+      o.issues=o.issues.filter(function(i){return i.code!=='W02'});
+    });
+    target.product=prods.join(' / ');
+    target.option=opts.join(' / ');
+    target.memo=memos.join(' / ');
+    if(ids.length>1) target.orderId=ids.join(',');
+    target.mergedFrom=g.length;
+    merged++;
+  });
+  S.orders=out.filter(function(o){return !o.drop});
+  S.mergedGroups=merged;
+  S.orders.forEach(function(o){
+    o.hasError=o.issues.some(function(i){return i.level==='E'});
+    o.hasWarn=o.issues.some(function(i){return i.level==='W'});
+  });
+  return S.orders;
+}
+
+/* ---------------- 별칭 ---------------- */
+function normAlias(s){return normSpace(s).replace(/\s+/g,'').toLowerCase()}
+function applyAliasTo(value,target){
+  if(!value) return null;
+  var v=String(value);
+  for(var i=0;i<S.aliases.length;i++){
+    var r=S.aliases[i];
+    if((r.target||'product')!==target) continue;
+    if(!r.std) continue;
+    var list=(r.aliases||[]).map(function(a){return String(a).trim()}).filter(Boolean);
+    if(r.mode==='contains'){
+      for(var j=0;j<list.length;j++){
+        var a=list[j];
+        if(a&&v.indexOf(a)>=0){
+          return {to:r.std,rule:r.std}
+        }
+      }
+    } else {
+      for(var k=0;k<list.length;k++){
+        if(normAlias(list[k])===normAlias(v)) return {to:r.std,rule:r.std};
+      }
+      if(normAlias(r.std)===normAlias(v)) return {to:r.std,rule:r.std};
+    }
+  }
+  return null;
+}
+function renderAliasRows(){
+  var tb=$('aliasRows');
+  if(!S.aliases.length){
+    tb.innerHTML='<tr><td colspan="5" style="color:var(--muted);font-size:12.5px;padding:10px 6px">규칙이 없습니다. [예시 규칙 3개 넣기]로 시작해 보세요.</td></tr>';
+    return;
+  }
+  var h='';
+  S.aliases.forEach(function(r,i){
+    h+='<tr data-ai="'+i+'">';
+    h+='<td><select data-af="target" data-ai="'+i+'"><option value="product"'+(r.target!=='option'?' selected':'')+'>상품</option><option value="option"'+(r.target==='option'?' selected':'')+'>옵션</option></select></td>';
+    h+='<td><input data-af="std" data-ai="'+i+'" value="'+esc(r.std||'')+'" placeholder="표준 이름"></td>';
+    h+='<td><input data-af="aliases" data-ai="'+i+'" value="'+esc((r.aliases||[]).join(', '))+'" placeholder="별칭1, 별칭2"></td>';
+    h+='<td><select data-af="mode" data-ai="'+i+'"><option value="exact"'+(r.mode!=='contains'?' selected':'')+'>정확히 일치</option><option value="contains"'+(r.mode==='contains'?' selected':'')+'>포함해서 바꾸기</option></select></td>';
+    h+='<td><button class="ghost sm" type="button" data-adel="'+i+'">삭제</button></td></tr>';
+  });
+  tb.innerHTML=h;
+  updateAliasNote();
+}
+function updateAliasNote(){
+  var n=S.aliases.filter(function(r){return r.std&&(r.aliases||[]).length}).length;
+  $('aliasNote').innerHTML='규칙 '+n+'개 · '+(DEMO?(DM.aliasNote||''):'정식판은 개수 제한 없음')+'. 비교할 때 띄어쓰기·대소문자는 무시합니다.';
+}
+function renderAliasResult(){
+  var box=$('aliasResult');
+  if(!S.rows.length||!S.header.length){box.innerHTML='<div class="empty">데이터를 먼저 넣어 주세요. (1단계)</div>';return}
+  var hits={};
+  S.orders.forEach(function(o){
+    if(o.aliasHit) hits[o.aliasHit]=(hits[o.aliasHit]||0)+1;
+    if(o.optionAliasHit) hits[o.optionAliasHit]=(hits[o.optionAliasHit]||0)+1;
+  });
+  var keys=Object.keys(hits);
+  var h='';
+  if(!keys.length){h+='<p class="hint" style="margin:0 0 8px">아직 치환된 상품명이 없습니다. 규칙을 넣거나 [예시 규칙 3개 넣기]를 눌러 보세요.</p>'}
+  else{
+    h+='<p class="hint" style="margin:0 0 8px">치환 <b>'+comma(keys.reduce(function(a,k){return a+hits[k]},0))+'건</b> — '+keys.map(function(k){return esc(k)+' '+hits[k]+'건'}).join(' · ')+'</p>';
+  }
+  h+='<div class="tblwrap"><table class="data"><thead><tr><th style="width:40px">#</th><th>원본 상품명</th><th>바뀐 상품명</th><th>옵션</th></tr></thead><tbody>';
+  S.orders.slice(0,8).forEach(function(o){
+    h+='<tr><td style="color:var(--muted)">'+o.rowNo+'</td><td>'+esc(o._raw.product||'—')+'</td><td><b>'+esc(o.product||'—')+'</b></td><td>'+esc(o.option||'—')+'</td></tr>';
+  });
+  h+='</tbody></table></div>';
+  box.innerHTML=h;
+}
+
+/* ---------------- 검수 렌더 ---------------- */
+function issueSummary(){
+  var e=0,w=0;
+  S.orders.forEach(function(o){o.issues.forEach(function(i){if(i.level==='E')e++;else w++})});
+  return {e:e,w:w};
+}
+function renderCheck(){
+  var box=$('chkKpis');
+  if(!S.orders.length){
+    box.innerHTML='<div class="empty" style="grid-column:1/-1">데이터를 넣고 필수 열(수취인·연락처·주소·상품명)을 연결하면 검수 결과가 나옵니다.</div>';
+    $('issueList').innerHTML='<div class="empty">데이터를 먼저 넣어 주세요. (1단계)</div>';
+    $('orderTable').innerHTML='<div class="empty">데이터를 먼저 넣어 주세요.</div>';
+    $('chkVerdict').innerHTML='';
+    $('ordCount').textContent='0건';
+    $('issCount').textContent='0';
+    return;
+  }
+  var sum=issueSummary();
+  var totalQty=S.orders.reduce(function(a,o){return a+(o.hasError?0:o.qty)},0);
+  var okRows=S.orders.filter(function(o){return !o.hasError}).length;
+  box.innerHTML=
+    '<div class="kpi hero"><span>원본 행</span><b>'+comma(S.rows.length)+'</b><i>'+(S.truncated?(DM.rowLimitShort||''):'전체 변환')+'</i></div>'+
+    '<div class="kpi ok"><span>내보낼 수 있는 주문</span><b>'+comma(okRows)+'</b><i>수량 합계 '+comma(totalQty)+'</i></div>'+
+    '<div class="kpi'+(sum.e?' bad':'')+'"><span>고쳐야 할 오류</span><b>'+comma(sum.e)+'</b><i>연락처·주소·수취인 누락</i></div>'+
+    '<div class="kpi'+(sum.w?' warn':'')+'"><span>확인 필요</span><b>'+comma(sum.w)+'</b><i>중복·수량 표기 등</i></div>';
+  var v='';
+  if(sum.e) v='<div class="verdictbar bad">오류 '+sum.e+'건이 있는 주문은 <b>내보내지 않습니다</b>. 원본 표에서 고친 뒤 다시 불러오거나, 같은 수취인 중복이라면 합포장을 켜 보세요.</div>';
+  else if(sum.w) v='<div class="verdictbar warn">오류는 없습니다. 확인 필요 '+sum.w+'건만 원본과 대조해 보세요.</div>';
+  else if(S.mergedGroups) v='<div class="verdictbar ok">모든 주문이 깨끗합니다. 합포장 '+S.mergedGroups+'묶음('+comma(S.orders.filter(function(o){return o.mergedFrom>1}).reduce(function(a,o){return a+o.mergedFrom-1},0))+'건 줄임)으로 정리했습니다.</div>';
+  else v='<div class="verdictbar ok">모든 주문이 깨끗합니다. 바로 4단계에서 택배사 CSV를 내려받으세요.</div>';
+  $('chkVerdict').innerHTML=v;
+  // 문제 목록
+  var rows=[];
+  S.orders.forEach(function(o){
+    o.issues.forEach(function(i){rows.push({o:o,i:i})});
+  });
+  rows.sort(function(a,b){return (a.i.level==='E'?0:1)-(b.i.level==='E'?0:1)||a.o.rowNo-b.o.rowNo});
+  $('issCount').textContent=rows.length;
+  if(!rows.length){
+    $('issueList').innerHTML='<p class="okmsg" style="font-size:12.5px;font-weight:800;color:var(--ok);margin:6px 0 0">문제 없음 — 누락·중복이 발견되지 않았습니다.</p>';
+  } else {
+    var h='<ul class="isslist">';
+    rows.slice(0,80).forEach(function(r){
+      h+='<li><span class="code '+r.i.level+'">'+r.i.code+'</span><span><span class="who">#'+r.o.rowNo+' '+esc(r.o.name||'(이름 없음)')+'</span> <span class="msg">'+r.i.msg+'</span></span></li>';
+    });
+    h+='</ul>';
+    if(rows.length>80) h+='<p class="hint">앞 80건만 표시합니다. 문제 행 CSV(정식판)로 전체를 받을 수 있습니다.</p>';
+    $('issueList').innerHTML=h;
+  }
+  // 결과 표
+  $('ordCount').textContent=comma(S.orders.length)+'건';
+  var t='<table class="data"><thead><tr><th style="width:34px">#</th><th>주문번호</th><th>수취인</th><th>연락처</th><th>주소</th><th>상품</th><th>옵션</th><th class="num">수량</th><th>메모</th><th style="width:84px">상태</th></tr></thead><tbody>';
+  S.orders.slice(0,120).forEach(function(o){
+    var cls=o.hasError?'bad':(o.hasWarn?'warn':'');
+    var badge=o.hasError?'<span class="badge bad">오류</span>':(o.mergedFrom>1?'<span class="badge merge">합포장 '+o.mergedFrom+'</span>':(o.hasWarn?'<span class="badge warn">확인</span>':'<span class="badge ok">정상</span>'));
+    t+='<tr class="'+cls+'"><td style="color:var(--muted)">'+o.rowNo+'</td><td>'+esc(o.orderId||'—')+'</td><td><b>'+esc(o.name||'—')+'</b></td><td>'+esc(o.phone||'—')+'</td><td>'+esc(o.addr||'—')+'</td><td>'+esc(o.product||'—')+'</td><td>'+esc(o.option||'—')+'</td><td class="num">'+comma(o.qty)+'</td><td>'+esc(o.memo||'')+'</td><td>'+badge+'</td></tr>';
+  });
+  t+='</tbody></table>';
+  $('orderTable').innerHTML=t;
+  $('tableNote').textContent=S.orders.length>120?'표는 앞 120건만 표시합니다(내보내기는 전체 '+comma(S.orders.length)+'건).':'';
+}
+
+/* ---------------- 택배사 ---------------- */
+function carrierList(){
+  return CARRIERS.concat(S.custom?[S.custom]:[]);
+}
+function resolveToken(tok,o){
+  if(!tok) return '';
+  if(tok.charAt(0)==='@'){
+    var k=tok.slice(1).replace(/^sender/,'');
+    k=k.charAt(0).toLowerCase()+k.slice(1);
+    return S.sender[k]||'';
+  }
+  if(tok==='productFull'){
+    if(o.product&&o.option) return o.product+' / '+o.option;
+    return o.product||o.option||'';
+  }
+  var v=o[tok];
+  return v==null?'':String(v);
+}
+function carrierMatrix(id){
+  var c=carrierList().filter(function(x){return x.id===id})[0];
+  if(!c) return null;
+  var valid=S.orders.filter(function(o){return !o.hasError});
+  var matrix=[c.cols.map(function(col){return col[0]})];
+  valid.forEach(function(o){
+    matrix.push(c.cols.map(function(col){return sanitizeCell(resolveToken(col[1],o))}));
+  });
+  return {carrier:c,matrix:matrix,rows:valid.length};
+}
+function defenseCount(matrix){
+  var n=0;
+  matrix.forEach(function(r){
+    r.forEach(function(cell){
+      var s=String(cell==null?'':cell);
+      if(s.charAt(0)==="'"&&/^'[\s]*[=+\-@]/.test(s)) n++;
+      else if(/^[\t\r]/.test(s)) n++;
+    });
+  });
+  return n;
+}
+function renderCarriers(){
+  var box=$('carrierCards');
+  var list=carrierList();
+  var h='';
+  list.forEach(function(c){
+    var n=S.orders.filter(function(o){return !o.hasError}).length;
+    var on=(S.carrier===c.id);
+    h+='<div class="carrier" data-pick="'+esc(c.id)+'"'+(on?' style="border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset"':'')+'>';
+    h+='<b>'+esc(c.name)+(on?' ✓':'')+'</b><span class="meta">'+esc(c.fmt)+'<br>'+esc(c.note)+'<br><b>'+comma(n)+'건</b> · 열 '+c.cols.length+'개</span>';
+    h+='<button class="primary sm" type="button" data-dl="'+esc(c.id)+'">CSV 내려받기</button>';
+    h+='</div>';
+  });
+  if(!list.length) h='<div class="empty">데이터를 먼저 넣어 주세요.</div>';
+  box.innerHTML=h;
+  // 미리보기
+  var m=carrierMatrix(S.carrier)||carrierMatrix('cj');
+  var p=$('exportPreview');
+  if(!m||!m.rows){p.innerHTML='<div class="empty">내보낼 주문이 없습니다. 1단계에서 데이터를 넣고 필수 열을 연결하세요.</div>';return}
+  var t='<table class="data"><thead><tr>';
+  m.matrix[0].forEach(function(hd){t+='<th>'+esc(hd)+'</th>'});
+  t+='</tr></thead><tbody>';
+  m.matrix.slice(1,4).forEach(function(r){
+    t+='<tr>';
+    r.forEach(function(c){t+='<td>'+esc(String(c).length>22?String(c).slice(0,22)+'…':c)+'</td>'});
+    t+='</tr>';
+  });
+  t+='</tbody></table>';
+  p.innerHTML='<p class="hint" style="margin:0 0 6px"><b>'+esc(m.carrier.name)+'</b> 양식 미리보기 (앞 3건)</p>'+t;
+}
+function renderVerify(){
+  var box=$('verifyTbl');
+  if(!S.orders.length){box.innerHTML='<div class="empty">데이터를 먼저 넣어 주세요.</div>';$('exportNote').textContent='';return}
+  var sum=issueSummary();
+  var valid=S.orders.filter(function(o){return !o.hasError});
+  var qty=valid.reduce(function(a,o){return a+o.qty},0);
+  var people={};
+  valid.forEach(function(o){people[normKey(o.name)+'|'+digits(o.phone)]=1});
+  var m=carrierMatrix(S.carrier)||carrierMatrix('cj');
+  var def=m?defenseCount(m.matrix):0;
+  var senderOk=S.sender.name&&digits(S.sender.phone);
+  var rows=[
+    ['원본 행 수',comma(S.rows.length),''],
+    ['내보낼 주문 건수',comma(valid.length),S.carrier.toUpperCase()+' 양식 기준'],
+    ['오류로 제외한 행',comma(S.orders.length-valid.length),sum.e?'원본에서 고쳐 다시 불러오세요':'없음'],
+    ['총 수량',comma(qty),'제외 행은 수량에서 빠집니다'],
+    ['수취인 수',comma(Object.keys(people).length),'이름+연락처 기준'],
+    ['합포장 묶음',comma(S.mergedGroups||0),S.mergedGroups?'중복 주문을 1건으로 합쳤습니다':'없음'],
+    ['수식 방어 셀',comma(def),'= + - @ 앞에 \' 를 붙임'],
+    ['보내는 분 정보',senderOk?'입력됨':'비어 있음',senderOk?'':'보내는 분 칸이 비면 대리점에서 전화가 옵니다']
+  ];
+  var h='<table class="data"><thead><tr><th>항목</th><th class="num">값</th><th>비고</th></tr></thead><tbody>';
+  rows.forEach(function(r){h+='<tr><td>'+esc(r[0])+'</td><td class="num"><b>'+r[1]+'</b></td><td style="color:var(--muted)">'+esc(r[2])+'</td></tr>'});
+  h+='</tbody></table>';
+  box.innerHTML=h;
+  $('exportNote').innerHTML=(S.orders.length-valid.length)
+    ?'오류 '+comma(S.orders.length-valid.length)+'행은 빠지고 <b>'+comma(valid.length)+'건 · 수량 '+comma(qty)+'</b>으로 내보냅니다. 화면의 건수와 대리점 접수 건수가 같은지 확인하세요.'
+    :'<b>'+comma(valid.length)+'건 · 수량 '+comma(qty)+'</b>을 내보냅니다. 업로드 후 대리점 프로그램의 접수 건수와 같는지 확인하세요.';
+}
+
+/* ---------------- 전체 렌더 ---------------- */
+function transform(){
+  buildOrders();
+  renderCheck();
+  renderAliasResult();
+  renderCarriers();
+  renderVerify();
+  updateAliasNote();
+}
+function renderAll(){
+  renderRaw();
+  renderMap();
+  transform();
+}
+
+/* ---------------- 데이터 불러오기 ---------------- */
+function loadText(text,fileName){
+  S.text=text||'';
+  S.fileName=fileName||'';
+  var d=$('delimSel')?$('delimSel').value:'auto';
+  var delim=(d&&d!=='auto')?(d==='tab'?'\t':d):detectDelim(text);
+  S.delim=delim;
+  var rows=parseCsv(text,delim);
+  var hasHeader=$('headerChk')?$('headerChk').checked:true;
+  if(!rows.length){
+    S.header=[];S.rows=[];S.mapping={};
+    renderAll();$('loadNote').textContent='읽을 수 있는 행이 없습니다. 표를 다시 확인해 주세요.';return;
+  }
+  var width=Math.max.apply(null,rows.map(function(r){return r.length}));
+  var header,data;
+  if(hasHeader){
+    header=rows[0].slice();
+    data=rows.slice(1);
+  } else {
+    header=[];for(var i=0;i<width;i++)header.push('열'+(i+1));
+    data=rows;
+  }
+  while(header.length<width) header.push('열'+(header.length+1));
+  data=data.map(function(r){var a=r.slice();while(a.length<width)a.push('');return a});
+  // 완전히 빈 행 제거
+  data=data.filter(function(r){return r.some(function(c){return String(c).trim()!==''})});
+  S.header=header;
+  S.rows=data;
+  S.truncated=0;
+  if(DEMO&&data.length>DEMO_MAX_ROWS){S.truncated=data.length;S.rows=data.slice(0,DEMO_MAX_ROWS)}
+  // 프리셋 자동 적용
+  var sig=headerSig(header);
+  var hit=null;
+  S.presets.forEach(function(p){if(p.sig===sig&&!hit)hit=p});
+  if(hit){
+    S.mapping=JSON.parse(JSON.stringify(hit.mapping));
+    S.presetId=hit.id;
+    $('presetSel').value=hit.id;
+    $('presetName').value=hit.client||'';
+    toast('프리셋 "'+hit.client+'" 자동 적용 — 열 '+mapDepth(S.mapping)+'개');
+  } else {
+    S.mapping=guessMapping(header);
+    S.presetId='';
+    $('presetSel').value='';
+    var n=mapDepth(S.mapping);
+    $('loadNote').innerHTML='<b>'+comma(data.length)+'행</b>을 읽었습니다. 머리글로 열 '+n+'개를 자동 인식했습니다'+(n<4?' — 오른쪽에서 직접 골라 주세요.':' — 맞으면 [프리셋 저장].');
+    toast('데이터 '+comma(data.length)+'행 · 열 '+n+'개 자동 인식');
+  }
+  if(S.truncated) $('loadNote').innerHTML+=' <b>'+(DM.rowLimit||'')+'.</b>';
+  renderAll();
+}
+function loadSample(key){
+  var s=SAMPLES[key];
+  if(!s) return;
+  $('rawInput').value=s.text;
+  if($('delimSel')) $('delimSel').value=(s.delim==='\t'?'tab':(s.delim||'auto'));
+  if($('headerChk')) $('headerChk').checked=true;
+  loadText(s.text,s.name+'.csv');
+  if(!S.aliases.length) setAliases(sampleAliases(),true);
+  transform();
+}
+
+/* ---------------- 프리셋 ---------------- */
+function renderPresets(){
+  var sel=$('presetSel');
+  if(!S.presets.length){sel.innerHTML='<option value="">— 저장된 프리셋 없음 —</option>';return}
+  var h='<option value="">— 프리셋 선택 —</option>';
+  S.presets.forEach(function(p){
+    h+='<option value="'+esc(p.id)+'">'+esc(p.client)+' (열 '+mapDepth(p.mapping)+')</option>';
+  });
+  sel.innerHTML=h;
+  sel.value=S.presetId||'';
+}
+function savePreset(){
+  if(!S.header.length){toast('먼저 주문 표를 넣어 주세요');return}
+  var name=normSpace($('presetName').value);
+  if(!name){toast('프리셋 이름(의뢰사·쇼핑몰)을 입력해 주세요');$('presetName').focus();return}
+  if(DEMO&&S.presets.length>=DEMO_MAX_PRESET&&!S.presets.some(function(p){return p.client===name})){
+    toast(DM.preset||'프리셋 저장 한도에 도달했습니다');return;
+  }
+  if(mapDepth(S.mapping)<1){toast('열을 먼저 연결해 주세요');return}
+  var existing=S.presets.filter(function(p){return p.client===name})[0];
+  var rec={id:existing?existing.id:('p'+Date.now()),client:name,mapping:JSON.parse(JSON.stringify(S.mapping)),sig:headerSig(S.header),delim:S.delim,hasHeader:$('headerChk').checked,at:new Date().toISOString()};
+  if(existing) S.presets[S.presets.indexOf(existing)]=rec; else S.presets.push(rec);
+  saveLS(LS_PRESET,S.presets);
+  S.presetId=rec.id;
+  renderPresets();
+  toast('프리셋 "'+name+'" 저장 — 같은 머리줄은 다음부터 자동 적용');
+}
+function deletePreset(){
+  var id=$('presetSel').value;
+  if(!id){toast('삭제할 프리셋을 고르세요');return}
+  var p=S.presets.filter(function(x){return x.id===id})[0];
+  S.presets=S.presets.filter(function(x){return x.id!==id});
+  saveLS(LS_PRESET,S.presets);
+  S.presetId='';
+  renderPresets();
+  toast('프리셋 "'+(p?p.client:'')+'" 삭제');
+}
+function applyPreset(id){
+  var p=S.presets.filter(function(x){return x.id===id})[0];
+  if(!p){S.presetId='';return}
+  S.presetId=id;
+  S.mapping=JSON.parse(JSON.stringify(p.mapping));
+  $('presetName').value=p.client;
+  renderMap();
+  transform();
+}
+
+/* ---------------- 별칭 저장·적용 ---------------- */
+function sampleAliases(){
+  return [
+    {target:'product',std:'제주 감귤',aliases:['제주가키운감귤','맛좋아감귤 5K','제주감귤','제주 가키운 감귤'],mode:'exact'},
+    {target:'product',std:'제주 레드향',aliases:['레드향','제주 레드향 3K'],mode:'exact'},
+    {target:'product',std:'한라봉 선물세트',aliases:['한라봉세트','한라봉 선물 세트'],mode:'exact'}
+  ];
+}
+function setAliases(list,quiet){
+  if(DEMO&&list.length>DEMO_MAX_ALIAS){list=list.slice(0,DEMO_MAX_ALIAS);if(!quiet)toast(DM.alias||'별칭 규칙 한도에 도달했습니다')}
+  S.aliases=list;
+  saveLS(LS_ALIAS,S.aliases);
+  renderAliasRows();
+  transform();
+  if(!quiet) toast('별칭 규칙 '+S.aliases.length+'개 저장');
+}
+function readAliasInputs(){
+  var out=[];
+  document.querySelectorAll('#aliasRows tr[data-ai]').forEach(function(tr){
+    var i=parseInt(tr.getAttribute('data-ai'),10);
+    var r=S.aliases[i];
+    if(!r) return;
+    out.push(r);
+  });
+  return out;
+}
+
+/* ---------------- 내보내기 ---------------- */
+function today(){
+  var d=new Date();
+  return ''+d.getFullYear()+('0'+(d.getMonth()+1)).slice(-2)+('0'+d.getDate()).slice(-2);
+}
+function download(name,text,mime){
+  var blob=new Blob([text],{type:mime||'text/csv;charset=utf-8'});
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement('a');
+  a.href=url;a.download=name;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(function(){document.body.removeChild(a);URL.revokeObjectURL(url)},1200);
+}
+function exportCarrier(id){
+  if(!S.orders.length){toast('먼저 주문 표를 넣어 주세요');return}
+  var m=carrierMatrix(id);
+  if(!m){toast('양식을 찾을 수 없습니다');return}
+  if(!m.rows){toast('오류가 있는 행만 있어 내보낼 주문이 없습니다');return}
+  var csv=toCsv(m.matrix);
+  var nm='발주변환_'+m.carrier.name+'_'+today()+'_'+m.rows+'건.csv';
+  download(nm,csv,'text/csv;charset=utf-8');
+  var excluded=S.orders.length-m.rows;
+  toast(m.carrier.name+' CSV '+comma(m.rows)+'건'+(excluded?' (오류 '+excluded+'행 제외)':'')+' 내려받음');
+}
+function exportIssueCsv(){
+  if(!S.orders.length){toast('먼저 주문 표를 넣어 주세요');return}
+  var rows=[['행','오류코드','구분','수취인','연락처','상품','내용']];
+  S.orders.forEach(function(o){
+    o.issues.forEach(function(i){
+      rows.push([o.rowNo,i.code,i.level==='E'?'오류':'확인',o.name,o.phone,o.product,i.msg.replace(/<[^>]+>/g,'')]);
+    });
+  });
+  if(rows.length===1){toast('문제가 없습니다 — 내보낼 문제 행이 없습니다');return}
+  var csv=toCsv(rows.map(function(r){return r.map(sanitizeCell)}));
+  download('발주검수_문제행_'+today()+'.csv',csv,'text/csv;charset=utf-8');
+  toast('문제 행 '+comma(rows.length-1)+'건 내려받음');
+}
+function printVerify(){
+  if(!S.orders.length){toast('먼저 주문 표를 넣어 주세요');return}
+  var valid=S.orders.filter(function(o){return !o.hasError});
+  var qty=valid.reduce(function(a,o){return a+o.qty},0);
+  var w=window.open('','_blank');
+  if(!w){toast('팝업이 막혀 인쇄할 수 없습니다. 브라우저 팝업 차단을 해제해 주세요');return}
+  var h='<meta charset="utf-8"><title>발주 검증표</title><style>body{font-family:"Malgun Gothic",sans-serif;padding:24px;color:#111}h1{font-size:18px}table{border-collapse:collapse;font-size:13px;width:100%;max-width:640px}td,th{border:1px solid #bbb;padding:6px 8px;text-align:left}th{background:#f2f2f2}</style>';
+  h+='<h1>발주 변환 검증표</h1><p>'+new Date().toLocaleString('ko-KR')+' · '+esc(S.fileName||'직접 입력')+'</p>';
+  h+='<table><tr><th>내보낼 주문</th><td>'+comma(valid.length)+'건</td></tr><tr><th>총 수량</th><td>'+comma(qty)+'</td></tr>';
+  h+='<tr><th>제외(오류)</th><td>'+comma(S.orders.length-valid.length)+'행</td></tr><tr><th>합포장</th><td>'+comma(S.mergedGroups||0)+'묶음</td></tr>';
+  h+='<tr><th>확인 필요</th><td>'+comma(issueSummary().w)+'건</td></tr></table>';
+  w.document.write(h);
+  w.document.close();
+  w.focus();
+  setTimeout(function(){try{w.print()}catch(e){}},350);
+}
+
+/* ---------------- 내 택배 양식(정식판) ---------------- */
+function parseCustomHead(){
+  var raw=$('customHead').value;
+  if(!normSpace(raw)){toast('대리점 양식의 머리줄을 붙여넣어 주세요');return}
+  var d=detectDelim(raw);
+  var names=parseCsv(raw,d)[0].map(function(s){return normSpace(s)}).filter(function(s){return s!==''});
+  if(!names.length){toast('머리줄을 읽지 못했습니다');return}
+  var guessed=guessMapping(names);
+  var map=names.map(function(n,i){
+    var t='';
+    Object.keys(guessed).forEach(function(k){if(guessed[k]===i)t=k});
+    return t;
+  });
+  S.customDraft={name:normSpace($('customName').value)||'내 양식',names:names,map:map};
+  renderCustomDraft();
+}
+function renderCustomDraft(){
+  var box=$('customMap');
+  var d=S.customDraft;
+  if(!d){box.innerHTML='';$('customSave').disabled=true;return}
+  var h='<div class="tblwrap"><table class="data"><thead><tr><th style="width:44px">열</th><th>머리글</th><th style="width:44%">연결</th></tr></thead><tbody>';
+  d.names.forEach(function(n,i){
+    h+='<tr><td style="color:var(--muted)">'+(i<26?String.fromCharCode(65+i):'C'+(i+1))+'</td><td>'+esc(n)+'</td><td><select data-cm="'+i+'">';
+    TOKENS.forEach(function(t){h+='<option value="'+t.v+'"'+(d.map[i]===t.v?' selected':'')+'>'+esc(t.t)+'</option>'});
+    h+='</select></td></tr>';
+  });
+  h+='</tbody></table></div>';
+  box.innerHTML=h;
+  $('customSave').disabled=false;
+}
+function saveCustom(){
+  var d=S.customDraft;
+  if(!d){toast('먼저 머리줄을 읽어 주세요');return}
+  if(!d.map.some(function(t){return t==='name'})||!d.map.some(function(t){return t==='addr'})){
+    toast('수취인과 주소 열은 꼭 연결해 주세요');return;
+  }
+  S.custom={id:'custom',name:d.name+' (내 양식)',fmt:'CSV · '+d.names.length+'열',note:'대리점에서 받은 머리줄 기준 · 직접 연결',cols:d.names.map(function(n,i){return [n,d.map[i]]})};
+  saveLS('orderkit_v1_custom',S.custom);
+  S.carrier='custom';
+  renderCarriers();renderVerify();
+  toast('내 양식 저장 — 아래 카드에서 내려받을 수 있습니다');
+}
+function deleteCustom(){
+  if(!S.custom){toast('저장된 내 양식이 없습니다');return}
+  S.custom=null;
+  try{localStorage.removeItem('orderkit_v1_custom')}catch(e){}
+  if(S.carrier==='custom') S.carrier='cj';
+  renderCarriers();renderVerify();
+  toast('내 양식 삭제');
+}
+
+/* ---------------- 탭 ---------------- */
+function showTab(id){
+  ['data','alias','check','export'].forEach(function(k){
+    var t=$('tab-'+k),p=$('pane-'+k);
+    var on=(k===id);
+    if(t){t.classList.toggle('on',on);t.setAttribute('aria-selected',on?'true':'false')}
+    if(p) p.classList.toggle('on',on);
+  });
+}
+
+/* ---------------- 이벤트 ---------------- */
+function bind(){
+  if(DEMO) document.body.classList.add('demo');
+  document.querySelectorAll('#mainTabs .tab').forEach(function(t){
+    t.addEventListener('click',function(){showTab(t.id.replace('tab-',''))});
+  });
+  $('sample').addEventListener('click',function(){loadSample('nongsan');toast('예시 주문 10건을 채웠습니다 — 4개 단계를 모두 확인해 보세요')});
+  document.querySelectorAll('[data-ex]').forEach(function(b){
+    b.addEventListener('click',function(){loadSample(b.getAttribute('data-ex'))});
+  });
+  var tmr=null;
+  $('rawInput').addEventListener('input',function(){
+    clearTimeout(tmr);
+    tmr=setTimeout(function(){if(normSpace($('rawInput').value))loadText($('rawInput').value,'');},420);
+  });
+  $('rawApply').addEventListener('click',function(){
+    if(!normSpace($('rawInput').value)){toast('표를 먼저 붙여넣어 주세요');return}
+    loadText($('rawInput').value,'');
+  });
+  $('rawClear').addEventListener('click',function(){
+    $('rawInput').value='';S.header=[];S.rows=[];S.mapping={};S.orders=[];S.text='';S.fileName='';S.truncated=0;
+    renderAll();$('loadNote').textContent='입력을 지웠습니다. 주문 데이터는 저장되지 않습니다.';
+  });
+  $('rawFile').addEventListener('change',function(e){
+    var f=e.target.files&&e.target.files[0];
+    if(!f) return;
+    var rd=new FileReader();
+    rd.onload=function(){
+      var buf=rd.result;
+      var text=new TextDecoder('utf-8',{fatal:false}).decode(buf);
+      if(/\uFFFD/.test(text)){
+        try{text=new TextDecoder('euc-kr').decode(buf)}catch(err){}
+      }
+      $('rawInput').value=text;
+      loadText(text,f.name);
+    };
+    rd.readAsArrayBuffer(f);
+  });
+  $('sampleCsv').addEventListener('click',function(){
+    var tpl='주문번호,수취인,연락처,우편번호,주소,상품명,옵션,수량,배송메모\r\n'+
+      'A-0001,홍길동,010-0000-0000,00000,서울시 ○○구 ○○로 1,표준 상품명,옵션,1,문 앞에 놓아주세요\r\n';
+    download('발주변환_빈양식.csv',toCsv(parseCsv(tpl,',')),'text/csv;charset=utf-8');
+    toast('빈 양식 CSV 내려받음 — 이 형식으로 의뢰사에 요청할 수 있습니다');
+  });
+  $('mapAuto').addEventListener('click',function(){
+    if(!S.header.length){toast('데이터를 먼저 넣어 주세요');return}
+    S.mapping=guessMapping(S.header);
+    renderMap();transform();
+    toast('머리글로 열 '+mapDepth(S.mapping)+'개 자동 인식');
+  });
+  $('mapReset').addEventListener('click',function(){
+    S.mapping={};renderMap();transform();toast('연결을 초기화했습니다');
+  });
+  $('mapGrid').addEventListener('change',function(e){
+    var sel=e.target.closest('select[data-map]');
+    if(!sel) return;
+    var k=sel.getAttribute('data-map');
+    var v=parseInt(sel.value,10);
+    if(isNaN(v)||v<0) delete S.mapping[k]; else S.mapping[k]=v;
+    renderMap();transform();
+  });
+  $('presetSave').addEventListener('click',savePreset);
+  $('presetDel').addEventListener('click',deletePreset);
+  $('presetSel').addEventListener('change',function(){applyPreset($('presetSel').value)});
+  // 별칭
+  $('aliasAdd').addEventListener('click',function(){
+    if(DEMO&&S.aliases.length>=DEMO_MAX_ALIAS){toast(DM.alias||'규칙 추가 한도에 도달했습니다');return}
+    S.aliases.push({target:'product',std:'',aliases:[],mode:'exact'});
+    renderAliasRows();
+  });
+  $('aliasSample').addEventListener('click',function(){
+    var merged=S.aliases.concat(sampleAliases());
+    var seen={},out=[];
+    merged.forEach(function(r){var k=normAlias(r.std)+'|'+(r.target||'product');if(r.std&&!seen[k]){seen[k]=1;out.push(r)}});
+    setAliases(DEMO?out.slice(0,DEMO_MAX_ALIAS):out);
+  });
+  $('aliasApplyBtn').addEventListener('click',function(){
+    saveLS(LS_ALIAS,S.aliases);
+    transform();
+    showTab('check');
+    toast('별칭 적용 — 검수 결과를 갱신했습니다');
+  });
+  $('aliasRows').addEventListener('input',function(e){
+    var f=e.target.getAttribute('data-af');if(!f) return;
+    var i=parseInt(e.target.getAttribute('data-ai'),10);
+    var r=S.aliases[i];if(!r) return;
+    if(f==='std') r.std=normSpace(e.target.value);
+    else if(f==='aliases') r.aliases=e.target.value.split(',').map(function(s){return normSpace(s)}).filter(Boolean);
+    else if(f==='target') r.target=e.target.value;
+    else if(f==='mode') r.mode=e.target.value;
+    saveLS(LS_ALIAS,S.aliases);
+    clearTimeout(S._aliasT);
+    S._aliasT=setTimeout(function(){transform()},450);
+  });
+  $('aliasRows').addEventListener('change',function(e){
+    var f=e.target.getAttribute('data-af');if(!f) return;
+    var i=parseInt(e.target.getAttribute('data-ai'),10);
+    var r=S.aliases[i];if(!r) return;
+    if(f==='target'||f==='mode'){r[f]=e.target.value;saveLS(LS_ALIAS,S.aliases);transform()}
+  });
+  $('aliasRows').addEventListener('click',function(e){
+    var b=e.target.closest('[data-adel]');if(!b) return;
+    var i=parseInt(b.getAttribute('data-adel'),10);
+    S.aliases.splice(i,1);
+    saveLS(LS_ALIAS,S.aliases);
+    renderAliasRows();transform();
+  });
+  // 검수 옵션
+  ['optMerge','optSpace','optPhone'].forEach(function(id){
+    var el=$(id);if(el) el.addEventListener('change',function(){transform()});
+  });
+  // 보내는 분
+  ['sName','sPhone','sAddr','sZip'].forEach(function(id){
+    $(id).addEventListener('input',function(){
+      S.sender[{'sName':'name','sPhone':'phone','sAddr':'addr','sZip':'zip'}[id]]=$(id).value;
+      saveLS(LS_SENDER,S.sender);
+      renderCarriers();renderVerify();
+    });
+  });
+  // 내보내기
+  $('carrierCards').addEventListener('click',function(e){
+    var b=e.target.closest('[data-dl]');
+    if(b){S.carrier=b.getAttribute('data-dl');renderCarriers();renderVerify();exportCarrier(b.getAttribute('data-dl'));return}
+    var card=e.target.closest('[data-pick]');
+    if(card){S.carrier=card.getAttribute('data-pick');renderCarriers();renderVerify()}
+  });
+  $('veryPrint').addEventListener('click',printVerify);
+  if($('issueCsv')) $('issueCsv').addEventListener('click',exportIssueCsv);
+  if($('customParse')) $('customParse').addEventListener('click',parseCustomHead);
+  if($('customSave')) $('customSave').addEventListener('click',saveCustom);
+  if($('customDel')) $('customDel').addEventListener('click',deleteCustom);
+  if($('customMap')) $('customMap').addEventListener('change',function(e){
+    var s=e.target.closest('select[data-cm]');if(!s||!S.customDraft) return;
+    var i=parseInt(s.getAttribute('data-cm'),10);
+    S.customDraft.map[i]=s.value;
+  });
+  document.querySelectorAll('[data-lock]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var k=b.getAttribute('data-lock');
+      toast(DM[k]||'정식판에서 사용할 수 있습니다');
+    });
+  });
+}
+
+/* ---------------- 초기화 ---------------- */
+function init(){
+  S.presets=loadLS(LS_PRESET,[]);
+  S.aliases=loadLS(LS_ALIAS,[]);
+  S.sender=loadLS(LS_SENDER,{});
+  S.custom=DEMO?null:loadLS('orderkit_v1_custom',null);
+  ['sName','sPhone','sAddr','sZip'].forEach(function(id){
+    var k={'sName':'name','sPhone':'phone','sAddr':'addr','sZip':'zip'}[id];
+    if(S.sender[k]) $(id).value=S.sender[k];
+  });
+  bind();
+  renderPresets();
+  renderAliasRows();
+  renderAll();
+  if(DEMO) document.body.classList.add('demo');
+}
+
+window.__OK__={
+  isDemo:function(){return DEMO},
+  state:function(){return S},
+  orders:function(){return S.orders},
+  loadText:loadText,
+  loadSample:loadSample,
+  parseCsv:parseCsv,
+  detectDelim:detectDelim,
+  guessMapping:guessMapping,
+  cleanPhone:cleanPhone,
+  cleanZip:cleanZip,
+  mergeAddr:mergeAddr,
+  sanitizeCell:sanitizeCell,
+  toCsv:toCsv,
+  transform:transform,
+  setMapping:function(m){S.mapping=m;renderMap();transform()},
+  savePreset:savePreset,
+  applyPreset:applyPreset,
+  exportCarrier:exportCarrier,
+  carrierMatrix:carrierMatrix,
+  showTab:showTab,
+  setAliases:setAliases,
+  sampleAliases:sampleAliases,
+  defenseCount:defenseCount,
+  issueSummary:issueSummary,
+  setSender:function(o){S.sender=Object.assign({},S.sender,o);saveLS(LS_SENDER,S.sender)},
+  setCustomHead:function(s){if($('customHead')){$('customHead').value=s}if($('customName')){$('customName').value='테스트 대리점'}parseCustomHead()},
+  customDraft:function(){return S.customDraft},
+  saveCustom:saveCustom
+};
+
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init);
+else init();
+})();
+</script>
+<!--TB-FUNNEL-->
+<section class="tbf" id="tbFunnel" aria-label="정식판 구매 안내">
+<style>
+.tbf{max-width:1120px;margin:18px auto 0;padding:0 12px 8px;font-family:inherit;color:#0f1b2d;line-height:1.6;text-align:left}
+.tbf *{box-sizing:border-box}
+.tbf-card{border:1px solid #d9e3ee;border-radius:16px;background:#ffffff;padding:18px 16px;box-shadow:0 8px 22px rgba(15,27,45,.06)}
+.tbf-kicker{display:inline-block;font-size:12px;font-weight:800;color:#0e5b48;background:#e8f7f0;border:1px solid #bfe3d4;border-radius:999px;padding:4px 10px;margin:0 0 10px}
+.tbf h2{font-size:20px;line-height:1.3;margin:0 0 6px;letter-spacing:-.02em;color:#0f1b2d}
+.tbf-sub{font-size:13.5px;color:#475569;margin:0 0 12px}
+.tbf-trust{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:0;margin:0 0 14px}
+.tbf-trust li{font-size:12.5px;font-weight:700;color:#0f1b2d;background:#f3f7fb;border:1px solid #dbe5f0;border-radius:10px;padding:8px 10px;min-width:0;word-break:keep-all}
+.tbf-cmp{width:100%;border-collapse:collapse;margin:0 0 14px;font-size:12.5px;table-layout:fixed}
+.tbf-cmp th,.tbf-cmp td{border:1px solid #dbe5f0;padding:8px 8px;text-align:left;vertical-align:top;word-break:keep-all;overflow-wrap:anywhere}
+.tbf-cmp thead th{background:#f3f7fb;font-size:12px}
+.tbf-cmp th:first-child{width:24%}
+.tbf-cmp .win{background:#f1fbf6;font-weight:800;color:#0e5b48}
+.tbf-btns{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 8px}
+.tbf-btns a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 18px;border-radius:12px;font-size:14.5px;font-weight:900;text-decoration:none;text-align:center;line-height:1.35}
+.tbf-buy{flex:1 1 260px;background:#0e5b48;color:#ffffff !important}
+.tbf-alt{flex:1 1 160px;border:1px solid #c2d0dd;background:#ffffff;color:#0f1b2d !important}
+.tbf-note{font-size:11.5px;color:#64748b;margin:0}
+.tbf-faq{margin:14px 0 0;border-top:1px dashed #d9e3ee;padding-top:12px}
+.tbf-faq h3{font-size:15px;margin:0 0 6px;color:#0f1b2d}
+.tbf-faq details{border:1px solid #dbe5f0;border-radius:10px;padding:10px 12px;margin:6px 0;background:#fbfdff}
+.tbf-faq summary{font-size:13px;font-weight:800;cursor:pointer;color:#0f1b2d}
+.tbf-faq details p{font-size:12.5px;color:#475569;margin:6px 0 0}
+@media(max-width:600px){.tbf-trust{grid-template-columns:1fr}.tbf h2{font-size:18px}.tbf-cmp{font-size:11.5px}.tbf-cmp th,.tbf-cmp td{padding:6px 6px}}
+#tbSticky{position:fixed;left:0;right:0;bottom:0;z-index:9999;display:none;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid #d9e3ee;box-shadow:0 -6px 18px rgba(15,27,45,.12);font-family:inherit;text-align:left}
+#tbSticky.on{display:block}
+#tbSticky .in{max-width:1120px;margin:0 auto;display:flex;align-items:center;gap:8px}
+#tbSticky .tx{flex:1 1 auto;min-width:0;font-size:12px;line-height:1.35;color:#0f1b2d;font-weight:700;overflow:hidden;text-overflow:ellipsis}
+#tbSticky .tx b{display:block;font-size:13px;color:#0e5b48}
+#tbSticky a.go{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:10px;background:#0e5b48;color:#ffffff !important;font-size:13.5px;font-weight:900;text-decoration:none;white-space:nowrap}
+#tbSticky button.x{flex:0 0 auto;width:36px;height:44px;border:0;background:transparent;color:#64748b;font-size:18px;cursor:pointer}
+@media print{#tbSticky{display:none !important}}
+</style>
+<div class="tbf-card">
+  <span class="tbf-kicker">정식판 19,000원 · 1회 결제 · 평생 사용</span>
+  <h2>발주변환킷 정식판 — 체험판에서 확인하셨다면, 이제 제한 없이 쓰세요.</h2>
+  <p class="tbf-sub">설치·회원가입 없이 파일 하나로 동작합니다. 체험판의 모든 제한이 풀리고, 결제 후 바로 내려받아 지금부터 계속 씁니다.</p>
+  <ul class="tbf-trust">
+    <li>✓ 결제 즉시 다운로드 (크티)</li>
+    <li>✓ 1회 결제 · 평생 사용</li>
+    <li>✓ 설치·회원가입 없음</li>
+    <li>✓ 입력 자료 서버 전송 0</li>
+  </ul>
+  <table class="tbf-cmp">
+    <thead><tr><th>비교</th><th>체험판 (무료)</th><th class="win">정식판 (19,000원)</th></tr></thead>
+    <tbody>
+      <tr><td>가격</td><td>0원</td><td class="win">19,000원 · 1회 결제</td></tr>
+      <tr><td>사용 기간</td><td>무제한</td><td class="win">평생 소장 (파일 1개)</td></tr>
+      <tr><td>기능 제한</td><td>일부 제한·체험판 표시</td><td class="win">모든 제한 해제</td></tr>
+      <tr><td>받는 방법</td><td>지금 이 페이지</td><td class="win">크티 결제 즉시 다운로드 · 코드마켓 평일 24시간 이내 전달</td></tr>
+      <tr><td>설치·회원가입</td><td>없음</td><td class="win">없음 (동일)</td></tr>
+    </tbody>
+  </table>
+  <div class="tbf-btns">
+    <a class="tbf-buy" href="https://ctee.kr/item/store/130409" target="_blank" rel="noopener">크티에서 구매 — 19,000원 (즉시 다운로드) →</a>
+    <a class="tbf-alt" href="https://code-market.kr/resources/발주변환킷-의뢰사-주문을-택배사-양식-csv로-변환-웹앱-atx8" target="_blank" rel="noopener">코드마켓에서 보기</a>
+  </div>
+  <p class="tbf-note">크티: 결제 즉시 다운로드 · 코드마켓: 결제 확인 후 평일 24시간 이내 판매자 전달 · 문의·환불은 판매처 규정 기준입니다.</p>
+  <div class="tbf-faq"><h3>구매 전 자주 묻는 질문</h3><details><summary>정식판은 어떻게 받나요?</summary><p>크티에서는 결제 즉시 다운로드로 받고, 코드마켓에서는 결제 확인 후 평일 24시간 이내에 판매자가 전달합니다. 받은 파일 하나를 브라우저에서 열면 바로 씁니다.</p></details><details><summary>설치나 회원가입이 필요한가요?</summary><p>아니요. 설치·회원가입·로그인 없이 브라우저에서 파일 하나만 열면 됩니다.</p></details><details><summary>어떤 기기에서 쓸 수 있나요?</summary><p>PC·태블릿·휴대폰의 최신 브라우저에서 동작합니다. 현장에서 휴대폰으로 열어 바로 쓸 수 있습니다.</p></details><details><summary>입력한 자료는 서버로 전송되나요?</summary><p>아니요. 모든 계산과 처리는 지금 쓰는 브라우저 안에서만 이루어지고 서버로 전송되지 않습니다.</p></details><details><summary>결제 후 환불·문의는 어떻게 하나요?</summary><p>결제·환불은 판매처(크티·코드마켓)의 규정에 따르며, 상품 문의는 판매처 메시지로 남겨 주세요.</p></details></div>
+</div>
+</section>
+<!--/TB-FUNNEL-->
+
+<!--TB-SIBLINGS-->
+<section class="tbsib" id="siblings" aria-label="함께 쓰는 무료 도구">
+  <h2>함께 쓰는 무료 도구</h2>
+  <p class="tbsib-lead">같이 쓰면 좋은 업무 도구입니다. 모두 설치·회원가입 없이 브라우저에서만 동작하고, 입력한 내용은 서버로 전송되지 않습니다.</p>
+  <div class="tbsib-grid">
+    <a class="tbsib-item" href="https://ellootools.com/quotekit-demo/" target="_blank" rel="noopener"><b>견적킷 QuoteKit</b><span>시공·인테리어 견적서 — 원가·마진·부가세·한글 금액과 A4 견적서 PDF</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/launchcheck/" target="_blank" rel="noopener"><b>LaunchCheck</b><span>출시 전 개인정보 처리방침·AI 고지 초안과 점검 결과</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/receiptkit/" target="_blank" rel="noopener"><b>영수증킷 ReceiptKit</b><span>영수증·카드내역을 경비 CSV로 — 계약서 위험 조항도 표시</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/fieldlog/" target="_blank" rel="noopener"><b>현장로그 FieldLog</b><span>현장 사진을 넣으면 사진+설명이 정리된 A4 작업일지 PDF</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/shiftcheck/" target="_blank" rel="noopener"><b>ShiftCheck</b><span>3교대 근무표의 중복·최소 휴식·주휴 위반을 브라우저에서 검사</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/yearend-kit/" target="_blank" rel="noopener"><b>연말정산 서류 취합</b><span>직원별 제출 현황과 독촉 문구 — 주민등록번호·금액 저장 없음</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/bidmargin/" target="_blank" rel="noopener"><b>낙찰계산킷 BidMargin Kit</b><span>경매 입찰 전 실질 총매입원가·취득세·최대 입찰가 계산</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/sellerpick/" target="_blank" rel="noopener"><b>셀러픽킷 SellerPick Kit</b><span>상품명 SEO·썸네일 규격·마진·손익분기 ROAS·상품 CSV 정리</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/datapick/" target="_blank" rel="noopener"><b>데이터픽킷 DataPick Kit</b><span>SEO 점검·표 추출·CSV 병합·PDF 병합과 텍스트 추출</span></a>
+  </div>
+  <style>
+.tbsib{max-width:1120px;margin:22px auto 0;padding:0 12px 40px;font-family:inherit;color:#0f172a}
+.tbsib h2{font-size:15px;margin:0 0 6px;color:#0f172a}
+.tbsib .tbsib-lead{font-size:12.5px;color:#51637a;line-height:1.6;margin:0 0 10px}
+.tbsib .tbsib-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tbsib a.tbsib-item{display:block;min-width:0;border:1px solid #d9e3ee;border-radius:12px;background:#fff;padding:11px 13px;text-decoration:none;color:inherit}
+.tbsib a.tbsib-item:hover,.tbsib a.tbsib-item:focus-visible{border-color:#0b5cad}
+.tbsib a.tbsib-item b{display:block;font-size:13.5px;line-height:1.35;color:#0f172a}
+.tbsib a.tbsib-item span{display:block;font-size:12px;line-height:1.55;color:#51637a;margin-top:2px}
+@media(max-width:560px){.tbsib .tbsib-grid{grid-template-columns:1fr}}
+</style>
+</section>
+<!--/TB-SIBLINGS-->
+
+
+<div id="tbSticky" role="complementary" aria-label="정식판 구매">
+  <div class="in">
+    <div class="tx">발주변환킷 정식판<b>19,000원 · 결제 즉시 다운로드</b></div>
+    <a class="go" href="https://ctee.kr/item/store/130409" target="_blank" rel="noopener">정식판 구매 →</a>
+    <button class="x" type="button" aria-label="닫기">×</button>
+  </div>
+</div>
+<script>
+(function(){
+  try{
+    var bar=document.getElementById('tbSticky'); if(!bar) return;
+    var closed=false;
+    var xb=bar.querySelector('.x'); if(xb) xb.addEventListener('click',function(){closed=true;bar.classList.remove('on');});
+    function vis(el){ if(!el) return false; var r=el.getBoundingClientRect(); return r.top < window.innerHeight && r.bottom > 0; }
+    function upd(){
+      if(closed){return;}
+      var y=window.scrollY||document.documentElement.scrollTop||0;
+      var show=(y>420) && !vis(document.getElementById('tbFunnel')) && !vis(document.getElementById('notify'));
+      if(show) bar.classList.add('on'); else bar.classList.remove('on');
+    }
+    window.addEventListener('scroll',upd,{passive:true});
+    window.addEventListener('resize',upd);
+    upd();
+  }catch(e){}
+})();
+</script>
+<!--/TB-STICKY-->
+
+<!--ELLOO-BRAND-FOOTER-->
+<style>@media print{#ellooBrandFooter{display:none!important}}</style>
+<div id="ellooBrandFooter" style="max-width:1120px;margin:18px auto 0;padding:14px 14px 20px;border-top:1px solid #e2e8f0;color:#64748b;font-family:system-ui,-apple-system,'Malgun Gothic','Apple SD Gothic Neo',sans-serif;font-size:12.5px;line-height:1.7;text-align:center">
+  <b style="color:#0f172a">엘루툴즈 (Elloo Tools)</b> · 공식 사이트 <a href="https://ellootools.com" style="color:#0e5b48;font-weight:700;text-decoration:underline">ellootools.com</a> · 문의 <a href="mailto:ellootools@gmail.com" style="color:#0e5b48;text-decoration:underline">ellootools@gmail.com</a>
+</div>
+<!--/ELLOO-BRAND-FOOTER-->
+</body>
+</html>

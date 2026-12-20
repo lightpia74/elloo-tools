@@ -1,0 +1,2061 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>웨딩예산킷 WeddingBudgetKit — 결혼 준비 예산·분담 비율·납부 일정 D-day·식대 손익분기·A4 예산표</title>
+<meta name="description" content="예비부부를 위한 결혼 준비 예산 관리 도구. 예식장·스드메·예물·혼수·신혼여행 예산 항목을 신랑·신부·공동으로 분담하고(50:50·항목별 부담), 계약금·중도금·잔금 납부 일정을 D-day로 관리하며, 보증인원×식대와 하객 수·축의금 회수율로 식대 손익분기를 시뮬레이션합니다. D-day 체크리스트, A4 예산표·납부일정표 인쇄·PDF, CSV·JSON 백업까지. 설치 0·서버 전송 0·외부 CDN 0.">
+<link rel="icon" type="image/webp" href="data:image/webp;base64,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">
+<style>
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#f6eef1;color:#2a1520;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;font-size:14px;line-height:1.55}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3{margin:0}
+a{color:#8a2846}
+.wrap{max-width:1120px;margin:0 auto;padding:0 12px}
+.top{background:linear-gradient(160deg,#3d1024 0%,#6b1d3a 55%,#a03a5c 100%);color:#fff;padding:16px 0 18px;margin-bottom:14px}
+.top .wrap{max-width:1120px}
+.brandline{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.brandlogo{width:42px;height:42px;border-radius:12px;background:#fff;display:inline-flex;align-items:center;justify-content:center;padding:2px;flex:0 0 auto;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.brandlogo img.elloo,.elloo{width:36px;height:36px;aspect-ratio:100/100;aspect-ratio:1/1;object-fit:contain;display:block;border-radius:8px}
+.brand{font-size:19px;font-weight:900;letter-spacing:-.01em}
+.branden{font-size:13px;font-weight:700;color:#f1c9d8;letter-spacing:.02em}
+.ver{font-size:11.5px;color:#e2b3c5;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:2px 9px}
+.tag-demo{font-size:11.5px;font-weight:800;background:#ffcf5c;color:#3d2a00;border-radius:999px;padding:2px 10px}
+.top h1{font-size:22px;letter-spacing:-.02em;margin:10px 0 6px;line-height:1.3}
+.top .lead{margin:0 0 10px;color:#f6dde7;font-size:13.5px;line-height:1.65;max-width:920px}
+.top .lead b{color:#fff}
+.toprow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.privacy{font-size:12px;color:#f0cdd9;border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:3px 11px}
+.why{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.why>div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:11px;padding:9px 11px}
+.why b{display:block;font-size:12.5px;color:#fff}
+.why span{display:block;font-size:11.5px;color:#f1d3df;line-height:1.5;margin-top:1px}
+.demo-banner{margin-top:10px;background:rgba(255,207,92,.14);border:1px solid rgba(255,207,92,.55);border-radius:11px;padding:9px 12px;font-size:12.5px;color:#fff3d6;line-height:1.6}
+.demo-banner b{color:#ffe39b}
+.card{background:#fff;border:1px solid #e6d5dc;border-radius:15px;padding:14px 16px 16px;margin:0 0 14px;box-shadow:0 1px 3px rgba(61,16,36,.05)}
+.card h2{font-size:17px;letter-spacing:-.01em;margin-bottom:4px;color:#3d1024}
+.card .sub{margin:0 0 10px;font-size:12.5px;color:#6f5661;line-height:1.6}
+.badge{display:inline-block;font-size:11.5px;font-weight:800;background:#f7e3ea;color:#8a2846;border-radius:999px;padding:1px 9px;vertical-align:middle}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+fieldset{border:1px solid #ecdae1;border-radius:12px;padding:10px 12px 12px;margin:0;min-width:0}
+legend{font-size:12.5px;font-weight:800;padding:0 5px;color:#8a2846}
+.field{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1 1 170px;margin-top:6px}
+.field label,.lbl{font-size:12px;font-weight:700;color:#4c3440}
+input[type=text],input[type=email],input[type=date],input[type=month],input[type=time],input[type=number],select,textarea{width:100%;border:1px solid #d8c2cb;border-radius:9px;padding:8px 10px;font-size:14px;background:#fff;min-height:40px}
+textarea{resize:vertical;line-height:1.6;min-height:74px}
+input:focus,select:focus,textarea:focus{outline:2px solid #a03a5c;outline-offset:-1px;border-color:#a03a5c}
+button{cursor:pointer}
+.primary{background:#8a2846;color:#fff;border:1px solid #6e1d37;border-radius:10px;padding:9px 15px;font-weight:800;min-height:42px}
+.primary:hover{background:#741f3a}
+.ghost{background:#fff;color:#8a2846;border:1px solid #d5bcc6;border-radius:10px;padding:8px 13px;font-weight:700;min-height:40px}
+.ghost:hover{background:#fbf1f5}
+.danger{background:#b0261c;color:#fff;border:1px solid #8f1d15;border-radius:10px;padding:8px 14px;font-weight:800;min-height:40px}
+.sm{padding:6px 11px;min-height:34px;font-size:12.5px;border-radius:9px}
+.btnlike{display:inline-flex;align-items:center;justify-content:center;background:#fff;color:#8a2846;border:1px solid #d5bcc6;border-radius:10px;padding:8px 13px;font-weight:700;min-height:40px;cursor:pointer;font-size:13px}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hint{font-size:12px;color:#6f5661;line-height:1.55}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chipbtn{border:1px solid #d5bcc6;background:#fbf1f5;color:#8a2846;border-radius:999px;padding:6px 13px;font-weight:800;font-size:12.5px;min-height:34px}
+.chipbtn.on{background:#8a2846;color:#fff;border-color:#8a2846}
+.checkline{display:flex;align-items:center;gap:7px;margin-top:8px;font-size:13px;font-weight:700;color:#3d1024;flex-wrap:wrap}
+.checkline input[type=checkbox]{width:18px;height:18px;accent-color:#8a2846;flex:0 0 auto}
+.minihead{display:block;font-size:12.5px;font-weight:800;color:#8a2846;margin:12px 0 4px}
+.kpi{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:4px 0 8px}
+.kpi>div{border:1px solid #e6d5dc;border-radius:12px;padding:9px 11px;background:#fcf7f9;min-width:0}
+.kpi b{display:block;font-size:11.5px;font-weight:800;color:#6f5661}
+.kpi strong{display:block;font-size:18px;font-weight:900;letter-spacing:-.02em;color:#3d1024;line-height:1.3;white-space:nowrap}
+.kpi span{display:block;font-size:11.5px;color:#6f5661;line-height:1.4;word-break:keep-all}
+.kpi .k-paid{background:#eef8f1;border-color:#bfe0cb}.kpi .k-paid strong{color:#12693c}
+.kpi .k-warn{background:#fff8e8;border-color:#ecd9a4}.kpi .k-warn strong{color:#7a5a00}
+.kpi .k-bad{background:#fdf0ee;border-color:#eab7b0}.kpi .k-bad strong{color:#9b1c12}
+.kpi .k-gray{background:#f4f4f6;border-color:#d9dce2}
+.kpi .k-blue{background:#eef3fb;border-color:#c5d4ea}.kpi .k-blue strong{color:#1c3f73}
+.ledgerwrap{overflow-x:auto;margin-top:8px;border:1px solid #ecdae1;border-radius:11px}
+table.ledger{width:100%;border-collapse:collapse;font-size:12.5px;min-width:1040px}
+table.ledger.short{min-width:760px}
+table.ledger th{background:#fbf1f5;color:#8a2846;font-weight:800;text-align:left;padding:8px 8px;border-bottom:1px solid #eed7e0;white-space:nowrap}
+table.ledger td{padding:7px 8px;border-bottom:1px solid #f2e5ea;vertical-align:middle}
+table.ledger tr:last-child td{border-bottom:0}
+table.ledger td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+table.ledger td.mid{white-space:nowrap}
+table.ledger .actions{display:flex;gap:4px;flex-wrap:wrap;min-width:96px}
+table.ledger .actions button{padding:4px 8px;min-height:30px;font-size:11.5px;border-radius:8px;white-space:nowrap}
+table.ledger tfoot td{background:#fcf4f7;font-weight:800}
+table.ledger .sub2{display:block;font-weight:600;color:#7a5f6b;font-size:11px;line-height:1.4}
+.ledger-empty{padding:16px 10px;text-align:center;color:#7a5f6b;font-size:12.5px}
+.st{display:inline-block;font-size:11.5px;font-weight:800;border-radius:999px;padding:1px 8px;border:1px solid transparent;white-space:nowrap}
+.st-paid{background:#e6f5ec;color:#12693c;border-color:#b6dcc4}
+.st-partial{background:#fff4d6;color:#7a5a00;border-color:#ecd28c}
+.st-over{background:#fdecea;color:#9b1c12;border-color:#f0b3ab}
+.st-info{background:#eaf0fb;color:#1c3f73;border-color:#b9cbe8}
+.st-unpaid{background:#f1f3f5;color:#4a5560;border-color:#cfd6dd}
+.st-warn{background:#fff4d6;color:#7a5a00;border-color:#ecd28c}
+.st-bad{background:#fdecea;color:#9b1c12;border-color:#f0b3ab}
+.st-groom{background:#e8f0fd;color:#1c3f73;border-color:#b9cbe8}
+.st-bride{background:#fde9f0;color:#8a2846;border-color:#eab9cb}
+.st-shared{background:#eef6f0;color:#1d5c42;border-color:#bfdccb}
+.st-detail{display:block;font-size:11px;color:#7a5f6b;margin-top:2px;line-height:1.4}
+.st-detail.bad{color:#9b1c12;font-weight:700}
+.st-detail.ok{color:#12693c}
+.costgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:6px 0 4px}
+.costgrid>div{border:1px solid #e6d5dc;border-radius:11px;padding:8px 10px;background:#fcf7f9}
+.costgrid b{display:block;font-size:11.5px;color:#6f5661;font-weight:800}
+.costgrid strong{display:block;font-size:15px;font-weight:900;color:#3d1024;white-space:nowrap}
+.costgrid span{display:block;font-size:11px;color:#6f5661}
+.alertbox{margin-top:8px;display:flex;flex-direction:column;gap:6px}
+.alert{border:1px solid #e6d5dc;border-radius:10px;padding:8px 11px;font-size:12.5px;line-height:1.55;background:#faf5f7;color:#4c3440}
+.alert b{font-weight:800}
+.alert.bad{background:#fdf0ee;border-color:#eab7b0;color:#8a1f15}
+.alert.warn{background:#fff8e5;border-color:#ead9a4;color:#6a5208}
+.alert.info{background:#eef3fb;border-color:#c5d4ea;color:#1c3f73}
+.alert.ok{background:#eef8f2;border-color:#b9dfc8;color:#175a34}
+.alert .al-v{display:inline-block;font-weight:900;margin-right:4px}
+.infobox{margin-top:8px;background:#fff8e5;border:1px solid #ead9a4;border-radius:10px;padding:8px 11px;font-size:12.5px;color:#6a5208;line-height:1.6}
+.infobox.bad{background:#fdf0ee;border-color:#eab7b0;color:#8a1f15}
+.infobox.ok{background:#eef8f2;border-color:#b9dfc8;color:#175a34}
+.infobox.blue{background:#eef3fb;border-color:#c5d4ea;color:#1c3f73}
+.confirm{margin-top:10px;background:#fdf3f1;border:1px solid #eab7b0;border-radius:11px;padding:10px 12px;font-size:13px;color:#7c1b12}
+.confirm .row{margin-top:6px}
+.lockcard{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;border:1px dashed #e0ccd4;border-radius:11px;padding:9px 12px;margin-top:8px;background:#fbf7f9}
+.lockcard .lk-t b{display:block;font-size:13px;color:#3d1024}
+.lockcard .lk-d{display:block;font-size:12px;color:#7a5f6b;line-height:1.5}
+.limitbar{height:8px;border-radius:999px;background:#f0e2e8;overflow:hidden;margin-top:5px}
+.limitbar span{display:block;height:100%;background:#a03a5c;border-radius:999px}
+.limitbar.warn span{background:#d69a00}
+.limitbar.bad span{background:#b0261c}
+.limitbar.ok span{background:#1f8a55}
+.ddaybox{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border:1px solid #eed7e0;border-radius:13px;background:linear-gradient(135deg,#fdf3f7,#fff);padding:12px 14px;margin:6px 0 10px}
+.ddaybig{font-size:30px;font-weight:900;letter-spacing:-.02em;color:#8a2846;line-height:1.1;white-space:nowrap}
+.ddaybig small{display:block;font-size:11.5px;font-weight:800;color:#7a5f6b;letter-spacing:0}
+.ddaymeta{flex:1 1 240px;min-width:0;font-size:12.5px;color:#5b414d;line-height:1.6}
+.ddaymeta b{color:#3d1024}
+.progwrap{flex:1 1 220px;min-width:180px}
+.sharebar{display:flex;height:16px;border-radius:999px;overflow:hidden;background:#f0e2e8;margin-top:4px}
+.sharebar .sg{background:#4a7fc1}
+.sharebar .sb{background:#c75b82}
+.sharelegend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:#5b414d;margin-top:5px}
+.sharelegend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:middle}
+.simnote{font-size:12px;color:#6f5661;line-height:1.6;margin-top:6px}
+.disc{max-width:1120px;margin:-2px auto 22px;padding:0 14px;font-size:11.5px;color:#6f5661;line-height:1.65}
+.disc b{color:#4c3440}
+#printRoot{margin:0 auto 30px;max-width:1120px;padding:0 12px}
+.previewHead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 0 8px}
+.previewHead h2{font-size:17px;color:#3d1024}
+#sheetHost{display:flex;flex-direction:column;gap:10px;align-items:center}
+.sheetWrap{width:100%;overflow-x:auto;display:flex;justify-content:center}
+.sheet{width:210mm;min-height:297mm;background:#fff;color:#111;box-sizing:border-box;padding:11mm 11mm 10mm;position:relative;box-shadow:0 2px 10px rgba(40,15,25,.14);font-family:-apple-system,"Malgun Gothic","Noto Sans KR",sans-serif;font-size:8pt;line-height:1.4;flex:0 0 auto}
+.sh-top{display:flex;justify-content:space-between;align-items:flex-start;gap:4mm;border-bottom:2px solid #3d1024;padding-bottom:1.6mm}
+.sh-title{font-size:17pt;font-weight:900;letter-spacing:.04em;color:#3d1024;line-height:1.2}
+.sh-sub{font-size:6.8pt;color:#444;margin-top:1mm;line-height:1.45}
+.sh-formno{font-size:6.6pt;color:#555;text-align:right;line-height:1.5;white-space:nowrap}
+.sh-info{display:grid;grid-template-columns:repeat(4,1fr);gap:1mm 2mm;margin:1.8mm 0 2mm}
+.sh-info div{border:1px solid #999;border-radius:0.8mm;padding:0.9mm 1.4mm;min-height:8mm;background:#fafafa}
+.sh-info b{display:block;font-size:6.2pt;color:#555;font-weight:700}
+.sh-info span{display:block;font-size:7.6pt;font-weight:800;color:#111;line-height:1.3;word-break:break-all}
+.sh-tbl{width:100%;border-collapse:collapse;font-size:6.5pt;table-layout:fixed}
+.sh-tbl th{border:1px solid #666;background:#f0e6ea;padding:0.7mm 0.6mm;font-weight:800;text-align:center;line-height:1.25;word-break:keep-all}
+.sh-tbl td{border:1px solid #888;padding:0.7mm 0.7mm;vertical-align:top;word-break:break-all;overflow-wrap:anywhere;line-height:1.3}
+.sh-tbl td.r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sh-tbl td.c{text-align:center;white-space:nowrap}
+.sh-tbl tfoot td{background:#f1f1f1;font-weight:800}
+.sh-tbl .c-cat{width:17mm}.sh-tbl .c-name{width:34mm}.sh-tbl .c-won{width:17mm}.sh-tbl .c-won2{width:15mm}
+.sh-tbl .c-pay{width:12mm}.sh-tbl .c-memo{width:26mm}
+.sh-tbl .c-dday{width:11mm}.sh-tbl .c-stage{width:11mm}.sh-tbl .c-date{width:17mm}.sh-tbl .c-st{width:15mm}.sh-tbl .c-who{width:11mm}
+.sh-tbl .c-chk{width:13mm}.sh-tbl .c-ctitle{width:60mm}.sh-tbl .c-cdue{width:20mm}
+.sh-sec{margin-top:2.4mm;border:1px solid #444;border-radius:0.8mm;padding:1.4mm 1.8mm}
+.sh-sec h3{font-size:8.2pt;font-weight:900;margin:0 0 1mm;color:#3d1024}
+.sh-sec .sh-inlinetbl{width:100%;border-collapse:collapse;font-size:6.6pt}
+.sh-sec .sh-inlinetbl th{background:#eee;border:1px solid #777;padding:0.6mm;font-weight:800;text-align:center}
+.sh-sec .sh-inlinetbl td{border:1px solid #999;padding:0.6mm 0.9mm;text-align:right;font-variant-numeric:tabular-nums}
+.sh-sec .sh-inlinetbl td.l{text-align:left}
+.sh-sumline{font-size:7.4pt;line-height:1.6;color:#111}
+.sh-sumline b{font-weight:800}
+.sh-alerts{margin-top:1mm;font-size:6.8pt;line-height:1.5;color:#7c1b12}
+.sh-alerts div{margin-top:0.4mm}
+.sh-note{margin-top:2mm;font-size:6.2pt;color:#444;line-height:1.5;border-top:1px dashed #888;padding-top:1mm}
+.sh-wm{position:absolute;left:0;right:0;top:45%;text-align:center;font-size:30pt;font-weight:900;color:rgba(176,32,22,.2);transform:rotate(-28deg);pointer-events:none;letter-spacing:.04em;font-family:-apple-system,"Malgun Gothic",sans-serif;white-space:nowrap}
+.pwm{display:none}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:#3d1024;color:#fff;padding:9px 16px;border-radius:999px;font-size:13px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;z-index:999;max-width:92vw;text-align:center;box-shadow:0 6px 18px rgba(40,10,25,.3)}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.tbsib{max-width:1120px;margin:22px auto 0;padding:0 12px 40px;font-family:inherit;color:#2a1520}
+.tbsib h2{font-size:15px;margin:0 0 6px;color:#2a1520}
+.tbsib .tbsib-lead{font-size:12.5px;color:#7a6470;line-height:1.6;margin:0 0 10px}
+.tbsib .tbsib-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tbsib a.tbsib-item{display:block;min-width:0;border:1px solid #ecdae1;border-radius:12px;background:#fff;padding:11px 13px;text-decoration:none;color:inherit}
+.tbsib a.tbsib-item:hover,.tbsib a.tbsib-item:focus-visible{border-color:#8a2846}
+.tbsib a.tbsib-item b{display:block;font-size:13.5px;line-height:1.35;color:#2a1520}
+.tbsib a.tbsib-item span{display:block;font-size:12px;line-height:1.55;color:#7a6470;margin-top:2px}
+@media (max-width:900px){
+  .why{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kpi{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .costgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:620px){
+  .grid2{grid-template-columns:1fr}
+  .top h1{font-size:18px}
+  .card{padding:12px 12px 14px}
+  .tbsib .tbsib-grid{grid-template-columns:1fr}
+  .field{flex:1 1 100%}
+  .row .field[style]{flex:1 1 100% !important}
+  .kpi{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .costgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sheetWrap{justify-content:flex-start}
+  table.ledger{min-width:980px}
+  .ddaybig{font-size:24px}
+}
+@media print{
+  @page{size:A4;margin:0}
+  html,body{background:#fff !important}
+  body > *:not(#printRoot){display:none !important}
+  #printRoot{display:block !important;max-width:none;margin:0;padding:0}
+  #printRoot .no-print{display:none !important}
+  #sheetHost{display:block}
+  .sheetWrap{display:block;overflow:visible;width:auto;margin:0;break-after:page}
+  .sheetWrap:last-child{break-after:auto}
+  .sheet{width:210mm;min-height:290mm;margin:0;box-shadow:none;border:0;transform:none}
+  .sheet .sh-wm{display:none}
+  .pwm{display:block;position:fixed;left:0;right:0;top:46%;text-align:center;font-size:32pt;font-weight:900;color:rgba(176,32,22,.22);transform:rotate(-28deg);pointer-events:none;z-index:99;letter-spacing:.04em;font-family:-apple-system,"Malgun Gothic",sans-serif;white-space:nowrap}
+}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="wrap">
+    <div class="brandline">
+      <span class="brandlogo"><img class="elloo" id="ellooImg" src="data:image/webp;base64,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" width="36" height="36" alt="엘루 Elloo 로고"></span>
+      <span class="brand">웨딩예산킷</span>
+      <span class="branden">WeddingBudgetKit</span>
+      <span class="ver">v1.0 · 결혼 준비 예산·납부 일정</span>
+      <!--DEMO-ONLY--><span class="tag-demo">체험판</span><!--/DEMO-ONLY-->
+    </div>
+    <h1>결혼 준비 예산·납부 일정, 엑셀 대신 한 장으로</h1>
+    <p class="lead">예식장·스드메·예물·혼수·신혼여행 예산을 항목별로 정리하고 <b>신랑·신부·공동(50:50·항목별 부담)</b>으로 나눕니다. <b>계약금·중도금·잔금 납부 일정</b>을 D-day로 알려 주고, <b>보증인원 × 식대</b>와 하객 수·축의금 회수율로 <b>식대 손익분기</b>를 시뮬레이션합니다. D-day 체크리스트 → <b>A4 예산표·납부일정표</b> 인쇄·PDF → CSV·JSON 백업까지. 설치 0 · 서버 전송 0 · 이 브라우저에서만 저장.</p>
+    <div class="toprow">
+      <span class="privacy">설치 0 · 회원가입 0 · 서버 전송 0 · 입력 내용은 이 브라우저(localStorage)에만</span>
+      <button class="ghost sm" id="sampleBtn" type="button">예시 불러오기</button>
+    </div>
+    <div class="why">
+      <div><b>예산 항목 + 신랑·신부 분담</b><span>항목별 부담과 공동 비율(50:50 등) · 분담 요약</span></div>
+      <div><b>계약금·중도금·잔금 D-day</b><span>납부일 임박·연체 경보 · 완료 체크</span></div>
+      <div><b>식대·하객 손익분기</b><span>보증인원×식대 · 축의금 회수율 시뮬레이션</span></div>
+      <div><b>A4 예산표·납부일정표</b><span>체크리스트 진행률 · CSV·JSON 백업</span></div>
+    </div>
+    <!--DEMO-ONLY-->
+    <div class="demo-banner" id="demoBanner"><b>체험판 안내</b> — 체험판은 <b>예산 항목 5개·납부 일정 5건·체크리스트 6개</b>까지 기록할 수 있고, 인쇄물에 <b>워터마크</b>가 표시되며, <b>CSV·JSON 백업</b>이 잠깁니다. <b>정식판(크티 9,000원 · 1회 결제)</b>은 항목·일정·체크리스트 무제한, 워터마크 0, CSV·JSON 백업을 제공합니다. <button class="sm ghost" id="demoReset" type="button">처음부터 시작</button><a href="https://ctee.kr/item/store/130824" target="_blank" rel="noopener" style="display:inline-block;margin-left:8px;font-weight:800;text-decoration:underline;white-space:nowrap;color:#0e5b48">정식판 구매 — 9,000원 →</a></div>
+    <!--/DEMO-ONLY-->
+  </div>
+</header>
+
+<section class="card" id="settingsCard">
+  <h2>① 결혼 기본 정보 — 예식일 · 분담 비율 · 식대·축의금 가정</h2>
+  <p class="sub">아래 값은 입력 즉시 자동 저장되며, A4 예산표 머리글과 손익분기 계산에 바로 반영됩니다.</p>
+  <fieldset>
+    <legend>신랑 · 신부 · 예식</legend>
+    <div class="row">
+      <div class="field" style="flex:0 1 130px"><label for="groomName">신랑 이름</label><input type="text" id="groomName" maxlength="30" placeholder="예: 김도현" autocomplete="off"></div>
+      <div class="field" style="flex:0 1 130px"><label for="brideName">신부 이름</label><input type="text" id="brideName" maxlength="30" placeholder="예: 박서연" autocomplete="off"></div>
+      <div class="field" style="flex:0 1 160px"><label for="weddingDate">예식일</label><input type="date" id="weddingDate"></div>
+      <div class="field" style="flex:2 1 260px"><label for="venue">예식장</label><input type="text" id="venue" maxlength="80" placeholder="예: 그랜드웨딩홀 3층 그랜드홀" autocomplete="off"></div>
+      <div class="field" style="flex:0 1 170px"><label for="targetBudget">목표 예산 (원)</label><input type="number" id="targetBudget" min="0" step="100000" inputmode="numeric" placeholder="예: 35000000"></div>
+    </div>
+  </fieldset>
+  <fieldset style="margin-top:10px">
+    <legend>공동 항목 분담 비율</legend>
+    <div class="row" style="align-items:flex-end">
+      <div class="chips" id="ratioChips" role="group" aria-label="분담 비율 빠른 선택">
+        <button type="button" class="chipbtn" data-ratio="50">50 : 50</button>
+        <button type="button" class="chipbtn" data-ratio="60">60 : 40</button>
+        <button type="button" class="chipbtn" data-ratio="70">70 : 30</button>
+        <button type="button" class="chipbtn" data-ratio="80">80 : 20</button>
+        <button type="button" class="chipbtn" data-ratio="100">100 : 0</button>
+      </div>
+      <div class="field" style="flex:0 1 150px"><label for="groomRatio">신랑 분담 비율 (%)</label><input type="number" id="groomRatio" min="0" max="100" step="1" inputmode="numeric" placeholder="50"></div>
+      <span class="hint" id="ratioPreview" style="margin:0 0 8px">신랑 50% · 신부 50%</span>
+    </div>
+    <p class="hint" style="margin:6px 0 0">신랑·신부가 각자 부담하는 항목은 100% 각자 몫이고, <b>공동</b>으로 고른 항목만 이 비율로 나눕니다(신랑 몫은 원 단위 반올림, 나머지는 신부 몫).</p>
+  </fieldset>
+  <fieldset style="margin-top:10px">
+    <legend>식대 · 하객 · 축의금 가정 (손익분기 계산용)</legend>
+    <div class="row">
+      <div class="field" style="flex:0 1 130px"><label for="guaranteed">보증인원 (명)</label><input type="number" id="guaranteed" min="0" step="10" inputmode="numeric" placeholder="예: 180"></div>
+      <div class="field" style="flex:0 1 150px"><label for="mealPrice">식대 단가 (원/인)</label><input type="number" id="mealPrice" min="0" step="1000" inputmode="numeric" placeholder="예: 42000"></div>
+      <div class="field" style="flex:0 1 130px"><label for="expectedGuests">예상 총하객 (명)</label><input type="number" id="expectedGuests" min="0" step="10" inputmode="numeric" placeholder="예: 210"></div>
+      <div class="field" style="flex:0 1 160px"><label for="avgGift">1인당 평균 축의금 (원)</label><input type="number" id="avgGift" min="0" step="10000" inputmode="numeric" placeholder="예: 80000"></div>
+      <div class="field" style="flex:0 1 150px"><label for="recovery">축의금 회수율 (%)</label><input type="number" id="recovery" min="0" max="100" step="5" inputmode="numeric" placeholder="예: 85"></div>
+    </div>
+    <p class="hint" style="margin:6px 0 0">식대는 <b>보증인원과 예상 총하객 중 큰 수 × 식대 단가</b>로 계산합니다(보증인원 초과 하객은 1인당 식대가 추가된다고 가정). 축의금은 <b>예상 하객 × 1인당 평균 × 회수율</b>로 봅니다. 식대는 ② 예산 항목에 넣지 않아도 ④에서 자동으로 더해집니다.</p>
+  </fieldset>
+</section>
+
+<section class="card" id="budgetCard">
+  <h2>② 예산 항목 <span class="badge" id="itemCount">0개</span></h2>
+  <p class="sub">항목마다 <b>예상 금액</b>과 <b>확정 금액(계약서 금액)</b>을 적고, 부담 주체를 <b>신랑 / 신부 / 공동</b> 중에서 고릅니다. 확정 금액이 있으면 그 금액을, 없으면 예상 금액을 반영 금액으로 계산합니다. <b>식대는 ④에서 자동 계산하므로 여기에 넣지 않습니다.</b></p>
+  <fieldset id="budgetForm">
+    <legend id="budgetLegend">예산 항목 추가</legend>
+    <div class="row">
+      <div class="field" style="flex:0 1 140px"><label for="bCat">분류</label><select id="bCat">
+        <option value="예식장">예식장</option>
+        <option value="스드메">스드메</option>
+        <option value="예물·예단">예물·예단</option>
+        <option value="혼수·가전">혼수·가전</option>
+        <option value="신혼여행">신혼여행</option>
+        <option value="청첩장·답례품">청첩장·답례품</option>
+        <option value="기타">기타</option>
+      </select></div>
+      <div class="field" style="flex:2 1 200px"><label for="bName">항목명 (필수)</label><input type="text" id="bName" maxlength="60" placeholder="예: 예식장 대관료" autocomplete="off"></div>
+      <div class="field" style="flex:0 1 140px"><label for="bPlan">예상 금액 (원)</label><input type="number" id="bPlan" min="0" step="10000" inputmode="numeric" placeholder="3000000"></div>
+      <div class="field" style="flex:0 1 140px"><label for="bActual">확정 금액 (원)</label><input type="number" id="bActual" min="0" step="10000" inputmode="numeric" placeholder="모르면 비움"></div>
+      <div class="field" style="flex:0 1 120px"><label for="bPayer">부담</label><select id="bPayer">
+        <option value="shared">공동</option>
+        <option value="groom">신랑</option>
+        <option value="bride">신부</option>
+      </select></div>
+      <div class="field" style="flex:1 1 160px"><label for="bMemo">메모</label><input type="text" id="bMemo" maxlength="100" autocomplete="off"></div>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <button type="button" class="primary" id="budgetAddBtn">항목 추가</button>
+      <button type="button" class="ghost" id="budgetCancelBtn" hidden>수정 취소</button>
+      <span class="hint" id="budgetFormHint">항목명을 넣고 [항목 추가]를 누르세요. 확정 금액을 비우면 예상 금액으로 계산합니다.</span>
+    </div>
+  </fieldset>
+  <b class="minihead">예산 요약</b>
+  <div class="kpi" id="budgetKpi"></div>
+  <div class="ledgerwrap">
+    <table class="ledger" id="budgetTable">
+      <thead>
+        <tr><th>번호</th><th>분류 · 항목명</th><th>예상 금액</th><th>확정 금액</th><th>반영 금액</th><th>부담</th><th>신랑 분담</th><th>신부 분담</th><th>메모</th><th>관리</th></tr>
+      </thead>
+      <tbody id="budgetBody"></tbody>
+      <tfoot id="budgetFoot"></tfoot>
+    </table>
+  </div>
+</section>
+
+<section class="card" id="payCard">
+  <h2>③ 납부 스케줄 — 계약금 · 중도금 · 잔금 <span class="badge" id="payCount">0건</span></h2>
+  <p class="sub">계약금·중도금·잔금을 납부일과 금액으로 등록하면 <b>D-day</b>와 <b>연체·임박 경보</b>가 뜹니다. 입금한 일정은 <b>완료</b>에 체크하세요. 결제자는 정산(⑤)에 반영됩니다.</p>
+  <fieldset id="payForm">
+    <legend id="payLegend">납부 일정 추가</legend>
+    <div class="row">
+      <div class="field" style="flex:2 1 200px"><label for="pName">항목명 (필수)</label><input type="text" id="pName" maxlength="60" placeholder="예: 예식장 계약금" autocomplete="off"></div>
+      <div class="field" style="flex:0 1 110px"><label for="pStage">구분</label><select id="pStage">
+        <option value="계약금">계약금</option>
+        <option value="중도금">중도금</option>
+        <option value="잔금">잔금</option>
+        <option value="기타">기타</option>
+      </select></div>
+      <div class="field" style="flex:0 1 150px"><label for="pDue">납부일</label><input type="date" id="pDue"></div>
+      <div class="field" style="flex:0 1 150px"><label for="pAmount">금액 (원)</label><input type="number" id="pAmount" min="0" step="10000" inputmode="numeric" placeholder="600000"></div>
+      <div class="field" style="flex:0 1 130px"><label for="pPayer">결제자</label><select id="pPayer">
+        <option value="shared">공동</option>
+        <option value="groom">신랑</option>
+        <option value="bride">신부</option>
+      </select></div>
+      <div class="field" style="flex:1 1 150px"><label for="pMemo">메모</label><input type="text" id="pMemo" maxlength="100" autocomplete="off"></div>
+    </div>
+    <div class="checkline"><input type="checkbox" id="pPaid"><label for="pPaid">이미 납부(입금) 완료</label></div>
+    <div class="row" style="margin-top:8px">
+      <button type="button" class="primary" id="payAddBtn">납부 일정 추가</button>
+      <button type="button" class="ghost" id="payCancelBtn" hidden>수정 취소</button>
+      <span class="hint" id="payFormHint">납부일을 넣으면 오늘 기준 D-day(예: D-12)와 연체·임박(7일 이내)을 표시합니다.</span>
+    </div>
+  </fieldset>
+  <b class="minihead">납부 현황</b>
+  <div class="kpi" id="payKpi"></div>
+  <div class="row">
+    <div class="field" style="flex:0 1 170px"><label for="payFilter">상태 필터</label><select id="payFilter">
+      <option value="all">전체</option>
+      <option value="unpaid">미납</option>
+      <option value="paid">완료</option>
+      <option value="overdue">연체</option>
+      <option value="soon">7일 내 임박</option>
+    </select></div>
+  </div>
+  <div class="ledgerwrap">
+    <table class="ledger" id="payTable">
+      <thead>
+        <tr><th>D-day</th><th>구분</th><th>항목명</th><th>납부일</th><th>금액</th><th>결제자</th><th>상태</th><th>메모</th><th>관리</th></tr>
+      </thead>
+      <tbody id="payBody"></tbody>
+      <tfoot id="payFoot"></tfoot>
+    </table>
+  </div>
+</section>
+
+<section class="card" id="mealCard">
+  <h2>④ 식대 · 하객 손익분기 시뮬레이션</h2>
+  <p class="sub">①에서 넣은 <b>보증인원 · 식대 단가 · 예상 총하객 · 1인당 평균 축의금 · 회수율</b>로 식대 손익과 손익분기 하객 수를 계산합니다. 식대는 <b>보증인원과 예상 하객 중 큰 수 × 식대</b>, 예상 축의금은 <b>예상 하객 × 평균 축의금 × 회수율</b>입니다.</p>
+  <div class="kpi" id="mealKpi"></div>
+  <div class="infobox blue" id="mealSummary"></div>
+  <b class="minihead">축의금 회수율별 시뮬레이션 (예상 하객 기준)</b>
+  <div class="ledgerwrap">
+    <table class="ledger short" id="simTable">
+      <thead>
+        <tr><th>회수율</th><th>예상 축의금</th><th>식대 손익 (축의금 − 식대)</th><th>축의금 반영 후 실부담 (총지출 − 축의금)</th></tr>
+      </thead>
+      <tbody id="simBody"></tbody>
+    </table>
+  </div>
+  <p class="simnote" id="mealNote"></p>
+</section>
+
+<section class="card" id="shareCard">
+  <h2>⑤ 분담 비율 · 정산 요약</h2>
+  <p class="sub">반영 금액(확정 금액이 있으면 확정, 없으면 예상)을 부담 주체별로 나눈 결과입니다. 공동 항목은 ①의 비율(기본 50:50)로 나누며, <b>현재까지 납부 완료된 일정의 결제자 누계</b>와 견주어 정산이 필요한 방향을 알려 줍니다.</p>
+  <div class="kpi" id="shareKpi"></div>
+  <div class="sharebar" id="shareBar" aria-hidden="true"><span class="sg" id="shareGroomBar"></span><span class="sb" id="shareBrideBar"></span></div>
+  <div class="sharelegend"><span><i style="background:#4a7fc1"></i>신랑 분담</span><span><i style="background:#c75b82"></i>신부 분담</span><span class="hint" id="shareLegendText"></span></div>
+  <b class="minihead">분류별 분담</b>
+  <div class="ledgerwrap">
+    <table class="ledger short" id="catTable">
+      <thead>
+        <tr><th>분류</th><th>항목 수</th><th>예상 금액</th><th>반영 금액</th><th>신랑 분담</th><th>신부 분담</th></tr>
+      </thead>
+      <tbody id="catBody"></tbody>
+      <tfoot id="catFoot"></tfoot>
+    </table>
+  </div>
+</section>
+
+<section class="card" id="alertCard">
+  <h2>⑥ 경보 — 납부 연체·임박 · 예산 초과 · 기한 지남</h2>
+  <p class="sub">납부 일정(D-day), 목표 예산, 식대 손익, 체크리스트 기한을 점검한 결과입니다. 위에서 입력을 바꾸면 즉시 다시 계산됩니다.</p>
+  <div class="alertbox" id="alertBox"></div>
+</section>
+
+<section class="card" id="checkCard">
+  <h2>⑦ D-day 체크리스트 <span class="badge" id="chkCount">0개</span></h2>
+  <div class="ddaybox">
+    <div class="ddaybig" id="ddayBig">D-DAY<small id="ddayLabel">예식일까지</small></div>
+    <div class="ddaymeta" id="ddayMeta">예식일을 입력하면 예식일까지 남은 날짜와 체크리스트 진행률을 표시합니다.</div>
+    <div class="progwrap"><div class="limitbar ok" id="chkBarWrap"><span id="chkBar" style="width:0%"></span></div><div class="hint" id="chkProgress">완료 0 / 0</div></div>
+  </div>
+  <div class="kpi" id="chkKpi"></div>
+  <fieldset id="chkForm">
+    <legend>체크리스트 항목 추가</legend>
+    <div class="row">
+      <div class="field" style="flex:2 1 240px"><label for="cTitle">할 일 (필수)</label><input type="text" id="cTitle" maxlength="80" placeholder="예: 청첩장 시안 확정" autocomplete="off"></div>
+      <div class="field" style="flex:0 1 140px"><label for="cCat">분류</label><select id="cCat">
+        <option value="예식장">예식장</option>
+        <option value="스드메">스드메</option>
+        <option value="예물·예단">예물·예단</option>
+        <option value="혼수·가전">혼수·가전</option>
+        <option value="신혼여행">신혼여행</option>
+        <option value="청첩장·답례품">청첩장·답례품</option>
+        <option value="기타">기타</option>
+      </select></div>
+      <div class="field" style="flex:0 1 160px"><label for="cDue">기한</label><input type="date" id="cDue"></div>
+      <button type="button" class="primary" id="chkAddBtn">체크리스트 추가</button>
+      <button type="button" class="ghost" id="chkStdBtn">표준 체크리스트 불러오기</button>
+    </div>
+    <p class="hint" id="chkFormHint" style="margin:6px 0 0">기한을 비워 두면 "날짜 미정"으로 표시합니다. [표준 체크리스트 불러오기]는 예식일을 기준으로 많이 쓰는 준비 항목 14개를 기한과 함께 추가합니다(이미 있는 항목은 건너뜀).</p>
+  </fieldset>
+  <div class="ledgerwrap">
+    <table class="ledger" id="checkTable" style="min-width:900px">
+      <thead>
+        <tr><th>완료</th><th>상태</th><th>D-day</th><th>분류</th><th>할 일</th><th>기한</th><th>삭제</th></tr>
+      </thead>
+      <tbody id="checkBody"></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="card" id="printCard">
+  <h2>⑧ A4 예산표 · 납부일정표 인쇄</h2>
+  <p class="sub">A4 210×297mm 용지로 <b>① 결혼 준비 예산표</b>(예산 항목·분담·식대·축의금 손익)와 <b>② 납부 일정표 · D-day 체크리스트</b> 두 장을 인쇄합니다. 인쇄 대화상자에서 용지 A4·여백 없음·배율 100%로 인쇄하거나 “PDF로 저장”을 고르세요.</p>
+  <div class="row">
+    <button type="button" class="primary" id="printBtn">A4 예산표 · 납부일정표 인쇄 / PDF 저장</button>
+    <span class="hint" id="printInfo"></span>
+  </div>
+  <div class="infobox" id="fitWarn" hidden></div>
+  <ul class="hint" style="margin:8px 0 0;padding-left:18px">
+    <li>인쇄물에는 화면 필터와 무관하게 <b>전체 예산 항목·납부 일정·체크리스트</b>가 들어갑니다.</li>
+    <li>예산표에는 예식일까지 남은 <b>D-day</b>와 목표 예산 대비 차이, 식대 손익분기 결과가 함께 인쇄됩니다.</li>
+  </ul>
+</section>
+
+<section class="card" id="dataCard">
+  <h2>⑨ 저장 · 백업 · 초기화</h2>
+  <p class="sub">모든 자료는 이 브라우저(localStorage)에만 있습니다. 다른 기기로 옮기거나 브라우저 기록을 지우기 전에 백업하세요. CSV는 UTF-8 BOM과 수식 주입 방어가 들어간 엑셀용 파일로 내려받습니다.</p>
+  
+
+  <!--DEMO-ONLY-->
+  <div class="lockcard" id="csvCard"><div class="lk-t"><b>예산표 CSV</b><span class="lk-d">예산표 CSV 저장은 정식판 기능입니다(크티 9,000원). 분류·항목·예상·확정·반영 금액·신랑/신부 분담을 UTF-8 BOM과 수식 주입 방어가 들어간 엑셀용 CSV로 내려받습니다.</span></div><button type="button" class="ghost sm" data-lock="csv">예산표 CSV 저장</button></div>
+  <div class="lockcard" id="payCsvCard"><div class="lk-t"><b>납부일정표 CSV</b><span class="lk-d">납부일정표 CSV 저장은 정식판 기능입니다(크티 9,000원). 구분·항목·납부일·D-day·금액·결제자·상태를 내려받습니다.</span></div><button type="button" class="ghost sm" data-lock="paycsv">납부일정표 CSV 저장</button></div>
+  <div class="lockcard" id="jsonCard"><div class="lk-t"><b>JSON 백업 · 복원</b><span class="lk-d">JSON 백업·복원은 정식판 기능입니다(크티 9,000원).</span></div><button type="button" class="ghost sm" data-lock="json">JSON 백업</button></div>
+  <!--/DEMO-ONLY-->
+  <div class="row" style="margin-top:10px">
+    <button type="button" class="ghost" id="resetBtn">전체 초기화</button>
+    <span class="hint" style="margin:0">두 번 확인합니다.</span>
+  </div>
+  <div class="confirm" id="resetConfirm" hidden>
+    <b>정말 모든 데이터를 지울까요?</b> 기본 정보·예산 항목·납부 일정·체크리스트가 모두 삭제됩니다.
+    <div class="row"><button type="button" class="danger" id="resetYes">삭제</button><button type="button" class="ghost" id="resetNo">취소</button></div>
+  </div>
+</section>
+
+<p class="disc" id="discBottom"><b>이 도구는 결혼 준비 예산 관리를 돕는 참고용 도구이며 금융·법률·세무 자문이 아닙니다.</b> 예식장·스드메 계약 조건(위약금·환불·부가세·봉사료)과 실제 축의금은 계약서·현실에 따라 달라질 수 있으니 계약 전 반드시 확인하세요. 손익분기·회수율 시뮬레이션은 입력한 가정에 따른 단순 계산이며 실제 결과를 보장하지 않습니다. 화면의 이름·예식장·금액은 모두 예시이며 실제와 무관합니다. 입력한 내용은 이 브라우저(localStorage)에만 저장되며 서버로 전송되지 않습니다.</p>
+</div>
+
+<div id="printRoot">
+  <div class="previewHead no-print"><h2>A4 예산표 · 납부일정표 미리보기</h2><button type="button" class="primary sm" id="printBtn2">A4 예산표 · 납부일정표 인쇄 / PDF 저장</button></div>
+  <div id="sheetHost"></div>
+  <!--DEMO-ONLY--><div class="pwm" aria-hidden="true">체험판 — 웨딩예산킷 정식판 아님</div><!--/DEMO-ONLY-->
+</div>
+
+<!--DEMO-ONLY-->
+<section id="notify" style="max-width:1120px;margin:18px auto 0;padding:0 12px 44px;font-family:inherit">
+  <div style="border:1px solid #d9e3ee;border-radius:14px;background:#f7fafd;padding:16px;font-family:inherit">
+    <h2 style="font-size:16px;margin:0 0 6px;color:#0f172a">정식판 구매 — 9,000원</h2>
+    <p style="font-size:13px;color:#475569;line-height:1.6;margin:0 0 12px">지금 바로 구매할 수 있습니다. <b>1회 결제 · 평생 사용</b> — 체험판의 모든 제한과 워터마크가 사라집니다.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <a href="https://ctee.kr/item/store/130824" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:10px;background:#0e5b48;color:#fff;font-size:14px;font-weight:800;text-decoration:none">크티에서 구매 — 9,000원 (즉시 다운로드) →</a>
+      <a href="https://code-market.kr/resources/웨딩예산킷-결혼-준비-예산-신랑신부-분담-납부-d-day-식대-손익분기-a4-예산표-omqb" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid #c2d0dd;background:#fff;color:#0f172a;font-size:13.5px;font-weight:700;text-decoration:none">코드마켓에서 보기</a>
+    </div>
+    <p style="font-size:12px;color:#64748b;line-height:1.5;margin:10px 0 0">크티: 결제 즉시 다운로드 · 코드마켓: 결제 확인 후 평일 24시간 이내 판매자 전달 · 문의·환불은 판매처 규정 기준입니다.</p>
+  </div>
+</section>
+<script>
+window.__WB_DEMO__ = {
+  maxItems: 5,
+  maxPayments: 5,
+  maxChecks: 6,
+  lockLabel: '체험판 잠금',
+  wm: '체험판 — 웨딩예산킷 정식판 아님',
+  msg: {
+    items: '체험판은 예산 항목을 5개까지 등록할 수 있습니다. 정식판(12,000원)은 무제한입니다.',
+    payments: '체험판은 납부 일정을 5건까지 추가할 수 있습니다. 정식판(12,000원)은 무제한입니다.',
+    checks: '체험판은 체크리스트를 6개까지 추가할 수 있습니다. 정식판(12,000원)은 무제한입니다.',
+    csv: '예산표 CSV 저장은 정식판 기능입니다(크티 9,000원). 체험판에서는 잠겨 있습니다.',
+    paycsv: '납부일정표 CSV 저장은 정식판 기능입니다(크티 9,000원). 체험판에서는 잠겨 있습니다.',
+    json: 'JSON 백업·복원은 정식판 기능입니다(크티 9,000원).',
+    lock: '정식판 기능입니다(크티 9,000원).'
+  }
+};
+</script>
+<!--/DEMO-ONLY-->
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* 웨딩예산킷 WeddingBudgetKit v1.0 — 단일 HTML, 서버 전송 0, localStorage 저장 */
+(function(){
+'use strict';
+var DEMO = true;
+var CFG = window['__WB_DEMO'+'__'] || {};
+var LIM_ITEMS = CFG.maxItems || 99999;
+var LIM_PAYS = CFG.maxPayments || 99999;
+var LIM_CHECKS = CFG.maxChecks || 99999;
+var WM = CFG.wm || '';
+var MSG = CFG.msg || {};
+var LS_SET = 'weddingbudget_v1_settings';
+var LS_ITEMS = 'weddingbudget_v1_items';
+var LS_PAYS = 'weddingbudget_v1_payments';
+var LS_CHECKS = 'weddingbudget_v1_checks';
+var CATS = ['예식장', '스드메', '예물·예단', '혼수·가전', '신혼여행', '청첩장·답례품', '기타'];
+var PAYERS = { groom: '신랑', bride: '신부', shared: '공동' };
+var STAGES = ['계약금', '중도금', '잔금', '기타'];
+var SIM_RATES = [60, 70, 80, 90, 100];
+var SOON_DAYS = 7;
+var STD_CHECKLIST = [
+  { title: '예식장 예약 및 계약', cat: '예식장', before: 300 },
+  { title: '스튜디오·드레스·메이크업 계약', cat: '스드메', before: 270 },
+  { title: '예단·예물 상담', cat: '예물·예단', before: 210 },
+  { title: '신혼여행 항공·숙소 예약', cat: '신혼여행', before: 150 },
+  { title: '혼수·가전 최종 발주', cat: '혼수·가전', before: 120 },
+  { title: '청첩장 시안 확정', cat: '청첩장·답례품', before: 90 },
+  { title: '드레스 가봉', cat: '스드메', before: 60 },
+  { title: '답례품 수량 확정', cat: '청첩장·답례품', before: 45 },
+  { title: '청첩장 발송·모바일 청첩장', cat: '청첩장·답례품', before: 40 },
+  { title: '식전 영상·음원 전달', cat: '기타', before: 30 },
+  { title: '예식장 최종 인원 확정', cat: '예식장', before: 14 },
+  { title: '주례·사회·축가 최종 확인', cat: '기타', before: 7 },
+  { title: '혼수·가전 입주 설치', cat: '혼수·가전', before: 5 },
+  { title: '예식 리허설·최종 점검', cat: '예식장', before: 1 }
+];
+var WD = ['일', '월', '화', '수', '목', '금', '토'];
+var TODAY_OVERRIDE = null;
+
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
+function pad2(n){ return (n < 10 ? '0' : '') + n; }
+function num(n){ var v = Math.round(Number(n) || 0); return String(v).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+function signed(n){ n = Math.round(Number(n) || 0); return (n > 0 ? '+' : '') + num(n); }
+function toInt(v){
+  if(v == null) return 0;
+  var s = String(v).replace(/[,\s원₩]/g, '');
+  if(!s) return 0;
+  var n = parseFloat(s);
+  if(!isFinite(n)) return 0;
+  return Math.trunc(n);
+}
+function clampInt(v, lo, hi, dflt){
+  if(v === undefined || v === null || v === '') return dflt;
+  var n = toInt(v);
+  if(!isFinite(n)) return dflt;
+  return Math.min(hi, Math.max(lo, n));
+}
+function isYmd(s){
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(String(s || ''))) return false;
+  var p = String(s).split('-');
+  var d = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2]));
+  return d.getUTCFullYear() === +p[0] && d.getUTCMonth() === +p[1] - 1 && d.getUTCDate() === +p[2];
+}
+function utc(ymd){ var p = String(ymd).split('-'); return Date.UTC(+p[0], +p[1] - 1, +p[2]); }
+function diffDays(a, b){ return Math.round((utc(b) - utc(a)) / 86400000); }
+function addDays(ymd, n){
+  var d = new Date(utc(ymd) + n * 86400000);
+  return d.getUTCFullYear() + '-' + pad2(d.getUTCMonth() + 1) + '-' + pad2(d.getUTCDate());
+}
+function todayYmd(){
+  if(TODAY_OVERRIDE) return TODAY_OVERRIDE;
+  var d = new Date();
+  return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+}
+function setToday(ymd){
+  if(ymd && isYmd(ymd)) TODAY_OVERRIDE = ymd;
+  else TODAY_OVERRIDE = null;
+  return todayYmd();
+}
+function weekdayKo(ymd){
+  if(!isYmd(ymd)) return '';
+  var p = String(ymd).split('-');
+  return WD[new Date(Date.UTC(+p[0], +p[1] - 1, +p[2])).getUTCDay()];
+}
+function pct1(part, total){ return total > 0 ? Math.round(part / total * 1000) / 10 : 0; }
+/* d = diffDays(오늘, 기준일): 양수면 미래(D-d), 0이면 오늘, 음수면 지남(D+d) */
+function ddayLabel(d){
+  if(d === null || d === undefined) return '-';
+  if(d > 0) return 'D-' + d;
+  if(d === 0) return 'D-DAY';
+  return 'D+' + (-d);
+}
+
+/* ================= 상태 · 정규화 ================= */
+function defaultSettings(){
+  return { groomName: '', brideName: '', weddingDate: '', venue: '', targetBudget: 0, groomRatio: 50,
+           guaranteed: 0, mealPrice: 0, expectedGuests: 0, avgGift: 0, recovery: 85 };
+}
+function defaultState(){ return { settings: defaultSettings(), items: [], payments: [], checks: [] }; }
+function normalizeSettings(src){
+  var f = defaultSettings();
+  if(src && typeof src === 'object'){
+    ['groomName', 'brideName', 'venue'].forEach(function(k){
+      if(typeof src[k] === 'string') f[k] = src[k].slice(0, 80);
+    });
+    f.weddingDate = isYmd(src.weddingDate) ? src.weddingDate : '';
+    f.targetBudget = Math.max(0, toInt(src.targetBudget));
+    f.groomRatio = clampInt(src.groomRatio, 0, 100, 50);
+    f.guaranteed = Math.max(0, toInt(src.guaranteed));
+    f.mealPrice = Math.max(0, toInt(src.mealPrice));
+    f.expectedGuests = Math.max(0, toInt(src.expectedGuests));
+    f.avgGift = Math.max(0, toInt(src.avgGift));
+    f.recovery = clampInt(src.recovery, 0, 100, 85);
+  }
+  return f;
+}
+function normalizeItem(it, i){
+  it = (it && typeof it === 'object') ? it : {};
+  return {
+    id: (typeof it.id === 'string' && it.id) ? it.id.slice(0, 60) : ('b' + (i + 1)),
+    cat: CATS.indexOf(it.cat) >= 0 ? it.cat : '기타',
+    name: String(it.name == null ? '' : it.name).slice(0, 60),
+    plan: Math.max(0, toInt(it.plan)),
+    actual: Math.max(0, toInt(it.actual)),
+    payer: (it.payer === 'groom' || it.payer === 'bride') ? it.payer : 'shared',
+    memo: String(it.memo == null ? '' : it.memo).slice(0, 100)
+  };
+}
+function normalizeItems(arr){
+  if(!Array.isArray(arr)) return [];
+  var out = [], seen = {};
+  arr.forEach(function(it, i){
+    if(!it || typeof it !== 'object') return;
+    var nv = normalizeItem(it, i);
+    if(!nv.name) return;
+    if(seen[nv.id]) nv.id = nv.id + '_' + i;
+    seen[nv.id] = 1;
+    out.push(nv);
+  });
+  return out;
+}
+function normalizePayment(p, i){
+  p = (p && typeof p === 'object') ? p : {};
+  return {
+    id: (typeof p.id === 'string' && p.id) ? p.id.slice(0, 60) : ('p' + (i + 1)),
+    name: String(p.name == null ? '' : p.name).slice(0, 60),
+    stage: STAGES.indexOf(p.stage) >= 0 ? p.stage : '기타',
+    due: isYmd(p.due) ? p.due : '',
+    amount: Math.max(0, toInt(p.amount)),
+    paid: !!p.paid,
+    payer: (p.payer === 'groom' || p.payer === 'bride') ? p.payer : 'shared',
+    memo: String(p.memo == null ? '' : p.memo).slice(0, 100)
+  };
+}
+function normalizePayments(arr){
+  if(!Array.isArray(arr)) return [];
+  var out = [], seen = {};
+  arr.forEach(function(p, i){
+    if(!p || typeof p !== 'object') return;
+    var nv = normalizePayment(p, i);
+    if(!nv.name) return;
+    if(seen[nv.id]) nv.id = nv.id + '_' + i;
+    seen[nv.id] = 1;
+    out.push(nv);
+  });
+  return out;
+}
+function normalizeCheck(k, i){
+  k = (k && typeof k === 'object') ? k : {};
+  return {
+    id: (typeof k.id === 'string' && k.id) ? k.id.slice(0, 60) : ('c' + (i + 1)),
+    title: String(k.title == null ? '' : k.title).slice(0, 80),
+    cat: CATS.indexOf(k.cat) >= 0 ? k.cat : '기타',
+    due: isYmd(k.due) ? k.due : '',
+    done: !!k.done
+  };
+}
+function normalizeChecks(arr){
+  if(!Array.isArray(arr)) return [];
+  var out = [], seen = {};
+  arr.forEach(function(k, i){
+    if(!k || typeof k !== 'object') return;
+    var nv = normalizeCheck(k, i);
+    if(!nv.title) return;
+    if(seen[nv.id]) nv.id = nv.id + '_' + i;
+    seen[nv.id] = 1;
+    out.push(nv);
+  });
+  return out;
+}
+function byId(list, id){ return list.filter(function(x){ return x.id === id; })[0]; }
+function nextId(prefix, list){
+  var n = list.length + 1, id;
+  do { id = prefix + n; n++; } while (list.some(function(x){ return x.id === id; }));
+  return id;
+}
+function itemAmount(it){ return it.actual > 0 ? it.actual : it.plan; }
+function groomShareOf(amount, payer){
+  if(payer === 'groom') return amount;
+  if(payer === 'bride') return 0;
+  return Math.round(amount * S.settings.groomRatio / 100);
+}
+
+var S = defaultState();
+var EDIT_ITEM = null, EDIT_PAY = null;
+var delItem = null, delItemTimer = null, delPay = null, delPayTimer = null, delChk = null, delChkTimer = null;
+var toastTimer = null;
+var LAST_BASE = null;
+
+/* ================= 계산 ================= */
+function payStatusOf(p, today){
+  if(p.paid) return 'paid';
+  if(!p.due) return 'nodate';
+  var d = diffDays(today, p.due);
+  if(d < 0) return 'overdue';
+  if(d <= SOON_DAYS) return 'soon';
+  return 'upcoming';
+}
+function checkStatusOf(k, today){
+  if(k.done) return 'done';
+  if(!k.due) return 'nodate';
+  var d = diffDays(today, k.due);
+  if(d < 0) return 'overdue';
+  if(d <= SOON_DAYS) return 'soon';
+  return 'upcoming';
+}
+function cmpPayRows(a, b){
+  var ka = a.p.due || '9999-99-99', kb = b.p.due || '9999-99-99';
+  if(ka !== kb) return ka < kb ? -1 : 1;
+  return 0;
+}
+function cmpCheckRows(a, b){
+  if(a.k.done !== b.k.done) return a.k.done ? 1 : -1;
+  var ka = a.k.due || '9999-99-99', kb = b.k.due || '9999-99-99';
+  if(ka !== kb) return ka < kb ? -1 : 1;
+  return 0;
+}
+function buildAlerts(c){
+  var out = [];
+  function push(level, code, text){ out.push({ level: level, code: code, text: text }); }
+  if(c.wdday === null){
+    push('warn', 'date_none', '예식일이 입력되지 않아 D-day를 계산할 수 없습니다. ①에서 예식일을 입력하세요.');
+  } else if(c.wdday < 0){
+    push('bad', 'date_past', '예식일이 지났습니다(예식일 ' + S.settings.weddingDate + ', D+' + (-c.wdday) + ').');
+  } else if(c.wdday <= 30){
+    push('warn', 'date_soon', '예식일까지 D-' + c.wdday + '입니다. 예식장 최종 인원과 잔금을 확인하세요.');
+  } else {
+    push('info', 'date_far', '예식일까지 D-' + c.wdday + '입니다(예식일 ' + S.settings.weddingDate + ').');
+  }
+  c.payRows.forEach(function(r){
+    if(r.status === 'overdue'){
+      push('bad', 'pay_overdue', '납부 연체 — 「' + r.p.name + '」 ' + r.p.stage + ' ' + num(r.p.amount) + '원 (납부일 ' + r.p.due + ', D+' + (-r.dday) + ') 즉시 납부 여부를 확인하세요.');
+    } else if(r.status === 'soon'){
+      push('warn', 'pay_soon', '납부 임박 — 「' + r.p.name + '」 ' + r.p.stage + ' ' + num(r.p.amount) + '원 (납부일 ' + r.p.due + ', D-' + r.dday + ').');
+    }
+  });
+  if(!S.payments.length){
+    push('info', 'pay_none', '납부 일정이 없습니다. ③에서 계약금·중도금·잔금을 등록하면 D-day와 연체·임박 경보가 표시됩니다.');
+  }
+  if(c.mealCost > 0 || c.giftExpected > 0){
+    var beTxt = c.beGuests !== null ? '손익분기 하객 ' + c.beGuests + '명, 예상 하객 ' + S.settings.expectedGuests + '명' : '현재 조건으로는 손익분기 불가';
+    if(c.mealSurplus < 0){
+      push('warn', 'meal_deficit', '식대 손익 적자 ' + num(-c.mealSurplus) + '원 — 예상 식대 ' + num(c.mealCost) + '원, 예상 축의금 ' + num(c.giftExpected) + '원 (' + beTxt + ').');
+    } else if(c.mealCost > 0){
+      push('ok', 'meal_ok', '식대 손익 흑자 ' + num(c.mealSurplus) + '원 — 예상 식대 ' + num(c.mealCost) + '원, 예상 축의금 ' + num(c.giftExpected) + '원 (' + beTxt + ').');
+    }
+  }
+  if(S.settings.targetBudget > 0){
+    if(c.grandTotal > S.settings.targetBudget){
+      push('warn', 'budget_over', '목표 예산 ' + num(S.settings.targetBudget) + '원 초과 — 총 예상 지출 ' + num(c.grandTotal) + '원 (초과 ' + num(c.grandTotal - S.settings.targetBudget) + '원).');
+    } else {
+      push('info', 'budget_ok', '목표 예산 ' + num(S.settings.targetBudget) + '원 대비 ' + num(S.settings.targetBudget - c.grandTotal) + '원 여유 — 총 예상 지출 ' + num(c.grandTotal) + '원.');
+    }
+  }
+  if(c.diff > 0){
+    push('info', 'actual_up', '확정 금액이 예상보다 ' + num(c.diff) + '원 많습니다 — 예정보다 지출이 늘었습니다.');
+  } else if(c.diff < 0){
+    push('info', 'actual_down', '확정 금액이 예상보다 ' + num(-c.diff) + '원 적습니다.');
+  }
+  if(c.chkOverdue > 0) push('warn', 'check_overdue', '기한이 지난 미완료 체크리스트 ' + c.chkOverdue + '건 — ⑦에서 확인하세요.');
+  if(c.chkSoon > 0) push('info', 'check_soon', '7일 안에 기한이 있는 체크리스트 ' + c.chkSoon + '건.');
+  var order = { bad: 0, warn: 1, info: 2, ok: 3 };
+  out.sort(function(a, b){ return order[a.level] - order[b.level]; });
+  return out;
+}
+function compute(){
+  var st = S.settings, today = todayYmd();
+  var planTotal = 0, actualTotal = 0, effTotal = 0, hasActual = 0;
+  var groomTotal = 0, brideTotal = 0, sharedTotal = 0, sharedCount = 0;
+  var groomItems = 0, brideItems = 0;
+  var catMap = {};
+  S.items.forEach(function(it){
+    var amt = itemAmount(it);
+    var g = groomShareOf(amt, it.payer), b = amt - g;
+    planTotal += it.plan; actualTotal += it.actual; effTotal += amt; if(it.actual > 0) hasActual++;
+    groomTotal += g; brideTotal += b;
+    if(it.payer === 'shared'){ sharedTotal += amt; sharedCount++; }
+    else if(it.payer === 'groom') groomItems++;
+    else brideItems++;
+    var cm = catMap[it.cat] || (catMap[it.cat] = { cat: it.cat, count: 0, plan: 0, eff: 0, groom: 0, bride: 0 });
+    cm.count++; cm.plan += it.plan; cm.eff += amt; cm.groom += g; cm.bride += b;
+  });
+  var byCat = CATS.filter(function(cat){ return !!catMap[cat]; }).map(function(cat){ return catMap[cat]; });
+  var diff = effTotal - planTotal;
+
+  var paidTotal = 0, unpaidTotal = 0, overdueCnt = 0, overdueAmt = 0, soonCnt = 0, soonAmt = 0, paidCnt = 0;
+  var groomPaid = 0, bridePaid = 0;
+  var nextDue = null;
+  var payRows = S.payments.map(function(p){
+    var dday = p.due ? diffDays(today, p.due) : null;
+    var status = payStatusOf(p, today);
+    if(p.paid){
+      paidCnt++; paidTotal += p.amount;
+      var g = groomShareOf(p.amount, p.payer);
+      groomPaid += g; bridePaid += p.amount - g;
+    } else {
+      unpaidTotal += p.amount;
+      if(status === 'overdue'){ overdueCnt++; overdueAmt += p.amount; }
+      else if(status === 'soon'){ soonCnt++; soonAmt += p.amount; }
+      if(dday !== null && dday >= 0 && (nextDue === null || dday < nextDue.dday)) nextDue = { p: p, dday: dday, amount: p.amount, name: p.name };
+    }
+    return { p: p, dday: dday, status: status };
+  });
+  payRows.sort(cmpPayRows);
+  var payTotal = paidTotal + unpaidTotal;
+  var paidShareGroom = effTotal > 0 ? Math.round(paidTotal * groomTotal / effTotal) : 0;
+  var settle = groomPaid - paidShareGroom;
+
+  var gU = st.guaranteed, eU = st.expectedGuests, mp = st.mealPrice, ag = st.avgGift, rc = st.recovery;
+  var billable = Math.max(gU, eU);
+  var mealGuaranteed = gU * mp;
+  var mealCost = billable * mp;
+  var giftGross = eU * ag;
+  var giftExpected = Math.round(giftGross * rc / 100);
+  var mealSurplus = giftExpected - mealCost;
+  var grandTotal = effTotal + mealCost;
+  var netBurden = grandTotal - giftExpected;
+  var beGuests = null;
+  if(mealGuaranteed === 0) beGuests = 0;
+  else if(ag > 0 && rc > 0){
+    var G = Math.ceil(mealGuaranteed * 100 / (ag * rc));
+    if(G <= gU) beGuests = G;
+  }
+  var beGift = null;
+  if(eU > 0 && rc > 0) beGift = Math.ceil(mealCost * 100 / (eU * rc));
+  var sim = SIM_RATES.map(function(r){
+    var gift = Math.round(giftGross * r / 100);
+    return { rate: r, gift: gift, surplus: gift - mealCost, net: grandTotal - gift };
+  });
+
+  var chkTotal = S.checks.length, chkDone = 0, chkOverdue = 0, chkSoon = 0, chkUpcoming = 0, chkNodate = 0;
+  var chkRows = S.checks.map(function(k){
+    var dday = k.due ? diffDays(today, k.due) : null;
+    var status = checkStatusOf(k, today);
+    if(status === 'done') chkDone++;
+    else if(status === 'overdue') chkOverdue++;
+    else if(status === 'soon') chkSoon++;
+    else if(status === 'upcoming') chkUpcoming++;
+    else chkNodate++;
+    return { k: k, dday: dday, status: status };
+  });
+  chkRows.sort(cmpCheckRows);
+  var chkPct = pct1(chkDone, chkTotal);
+  var wdday = st.weddingDate ? diffDays(today, st.weddingDate) : null;
+
+  var c = {
+    today: today, wdday: wdday,
+    planTotal: planTotal, actualTotal: actualTotal, effTotal: effTotal, diff: diff, hasActual: hasActual,
+    groomTotal: groomTotal, brideTotal: brideTotal, sharedTotal: sharedTotal, sharedCount: sharedCount,
+    groomItems: groomItems, brideItems: brideItems, byCat: byCat,
+    paidTotal: paidTotal, unpaidTotal: unpaidTotal, payTotal: payTotal, paidCnt: paidCnt,
+    overdueCnt: overdueCnt, overdueAmt: overdueAmt, soonCnt: soonCnt, soonAmt: soonAmt,
+    groomPaid: groomPaid, bridePaid: bridePaid, paidShareGroom: paidShareGroom, settle: settle, nextDue: nextDue,
+    payRows: payRows,
+    mealGuaranteed: mealGuaranteed, mealCost: mealCost, billable: billable, giftGross: giftGross,
+    giftExpected: giftExpected, mealSurplus: mealSurplus, grandTotal: grandTotal, netBurden: netBurden,
+    beGuests: beGuests, beGift: beGift, sim: sim,
+    chkTotal: chkTotal, chkDone: chkDone, chkOverdue: chkOverdue, chkSoon: chkSoon, chkUpcoming: chkUpcoming,
+    chkNodate: chkNodate, chkRows: chkRows, chkPct: chkPct
+  };
+  c.alerts = buildAlerts(c);
+  return c;
+}
+
+/* ================= 렌더 — 기본 정보 ================= */
+function syncSettingsUI(){
+  var st = S.settings;
+  function setv(id, val){ var el = $(id); if(el && el.value !== String(val)) el.value = String(val); }
+  setv('groomName', st.groomName || '');
+  setv('brideName', st.brideName || '');
+  setv('weddingDate', st.weddingDate || '');
+  setv('venue', st.venue || '');
+  setv('targetBudget', st.targetBudget ? String(st.targetBudget) : '');
+  setv('groomRatio', String(st.groomRatio));
+  setv('guaranteed', st.guaranteed ? String(st.guaranteed) : '');
+  setv('mealPrice', st.mealPrice ? String(st.mealPrice) : '');
+  setv('expectedGuests', st.expectedGuests ? String(st.expectedGuests) : '');
+  setv('avgGift', st.avgGift ? String(st.avgGift) : '');
+  setv('recovery', String(st.recovery));
+}
+function renderRatioUI(){
+  var r = S.settings.groomRatio;
+  var chips = document.querySelectorAll('#ratioChips .chipbtn');
+  Array.prototype.forEach.call(chips, function(b){
+    if(toInt(b.getAttribute('data-ratio')) === r) b.classList.add('on'); else b.classList.remove('on');
+  });
+  var pv = $('ratioPreview');
+  if(pv) pv.textContent = '신랑 ' + r + '% · 신부 ' + (100 - r) + '%';
+}
+
+/* ================= 렌더 — 예산 항목 ================= */
+function kpiCell(b, v, sp, cls){
+  return '<div class="' + (cls || '') + '"><b>' + b + '</b><strong>' + v + '</strong><span>' + sp + '</span></div>';
+}
+function payerBadge(payer){
+  return '<span class="st st-' + payer + '">' + PAYERS[payer] + '</span>';
+}
+function renderBudget(c){
+  $('itemCount').textContent = S.items.length + '개';
+  $('budgetKpi').innerHTML =
+    kpiCell('예상 합계', num(c.planTotal) + '원', '예산 항목 ' + S.items.length + '개') +
+    kpiCell('반영 합계', num(c.effTotal) + '원', '확정 있으면 확정, 없으면 예상', 'k-blue') +
+    kpiCell('예상 대비 차이', signed(c.diff) + '원', '확정 금액 입력 ' + c.hasActual + '개', c.diff > 0 ? 'k-warn' : 'k-gray') +
+    kpiCell('신랑 분담', num(c.groomTotal) + '원', S.settings.groomRatio + '% · 공동 비율 적용', 'k-paid') +
+    kpiCell('신부 분담', num(c.brideTotal) + '원', (100 - S.settings.groomRatio) + '% · 공동 비율 적용', 'k-paid') +
+    kpiCell('공동 항목', num(c.sharedTotal) + '원', '공동 ' + c.sharedCount + '개 · 신랑 ' + c.groomItems + ' · 신부 ' + c.brideItems, 'k-gray');
+  var body = '';
+  if(!S.items.length){
+    body = '<tr><td colspan="10" class="ledger-empty">등록된 예산 항목이 없습니다. 위에서 항목명과 금액을 넣고 [항목 추가]를 누르거나 [예시 불러오기]를 눌러 보세요.</td></tr>';
+  } else {
+    S.items.forEach(function(it, i){
+      var amt = itemAmount(it), g = groomShareOf(amt, it.payer), b = amt - g;
+      var armed = (delItem === it.id);
+      body += '<tr data-id="' + esc(it.id) + '">' +
+        '<td class="mid">' + (i + 1) + '</td>' +
+        '<td><b>' + esc(it.name) + '</b><span class="sub2">' + esc(it.cat) + '</span></td>' +
+        '<td class="num">' + num(it.plan) + '원</td>' +
+        '<td class="num">' + (it.actual > 0 ? num(it.actual) + '원' : '-') + '</td>' +
+        '<td class="num"><b>' + num(amt) + '원</b>' + (it.actual > 0 ? '<span class="sub2">확정</span>' : '<span class="sub2">예상</span>') + '</td>' +
+        '<td class="mid">' + payerBadge(it.payer) + '</td>' +
+        '<td class="num">' + num(g) + '원</td>' +
+        '<td class="num">' + num(b) + '원</td>' +
+        '<td>' + esc(it.memo || '') + '</td>' +
+        '<td><div class="actions"><button type="button" class="ghost" data-bact="edit" data-id="' + esc(it.id) + '">수정</button>' +
+        '<button type="button" class="ghost" data-bact="del" data-id="' + esc(it.id) + '">' + (armed ? '삭제 확인?' : '삭제') + '</button></div></td>' +
+        '</tr>';
+    });
+  }
+  $('budgetBody').innerHTML = body;
+  $('budgetFoot').innerHTML = S.items.length
+    ? '<tr><td colspan="2">합계 (' + S.items.length + '개)</td><td class="num">' + num(c.planTotal) + '원</td><td class="num">' + num(c.actualTotal) + '원</td>' +
+      '<td class="num">' + num(c.effTotal) + '원</td><td></td><td class="num">' + num(c.groomTotal) + '원</td><td class="num">' + num(c.brideTotal) + '원</td><td colspan="2"></td></tr>'
+    : '';
+}
+
+/* ================= 렌더 — 납부 스케줄 ================= */
+function payDdayCell(r){
+  if(r.status === 'paid') return '<span class="hint">완료</span>';
+  if(r.dday === null) return '<span class="hint">-</span>';
+  var cls = r.dday < 0 ? 'st st-bad' : (r.dday <= SOON_DAYS ? 'st st-warn' : 'st st-info');
+  return '<span class="' + cls + '">' + ddayLabel(r.dday) + '</span>';
+}
+function payStatusChip(r){
+  if(r.status === 'paid') return '<span class="st st-paid">완료</span>';
+  if(r.status === 'overdue') return '<span class="st st-bad">연체 D+' + (-r.dday) + '</span>';
+  if(r.status === 'soon') return '<span class="st st-warn">임박 ' + ddayLabel(r.dday) + '</span>';
+  if(r.status === 'upcoming') return '<span class="st st-info">예정 ' + ddayLabel(r.dday) + '</span>';
+  return '<span class="st st-unpaid">날짜 미정</span>';
+}
+function renderPays(c){
+  $('payCount').textContent = S.payments.length + '건';
+  var nextVal = c.nextDue ? ddayLabel(c.nextDue.dday) : '—';
+  var nextSub = c.nextDue ? (c.nextDue.name + ' · ' + num(c.nextDue.amount) + '원') : '예정된 미납 일정 없음';
+  $('payKpi').innerHTML =
+    kpiCell('납부 완료', num(c.paidTotal) + '원', c.paidCnt + '건 완료', 'k-paid') +
+    kpiCell('미납 잔액', num(c.unpaidTotal) + '원', (S.payments.length - c.paidCnt) + '건 미납', c.unpaidTotal > 0 ? 'k-warn' : 'k-gray') +
+    kpiCell('연체', num(c.overdueAmt) + '원', c.overdueCnt + '건 · 오늘 ' + c.today + ' 기준', c.overdueCnt > 0 ? 'k-bad' : '') +
+    kpiCell('7일 내 임박', num(c.soonAmt) + '원', c.soonCnt + '건 · D-' + SOON_DAYS + ' 이내', c.soonCnt > 0 ? 'k-warn' : '') +
+    kpiCell('다음 납부', nextVal, nextSub, 'k-blue') +
+    kpiCell('납부 진행률', pct1(c.paidTotal, c.payTotal) + '%', '완료 금액 ÷ 전체 납부 일정', 'k-gray');
+  var filter = $('payFilter') ? $('payFilter').value : 'all';
+  var rows = c.payRows.filter(function(r){
+    if(filter === 'unpaid') return r.status !== 'paid';
+    if(filter === 'paid') return r.status === 'paid';
+    if(filter === 'overdue') return r.status === 'overdue';
+    if(filter === 'soon') return r.status === 'soon';
+    return true;
+  });
+  var body = '';
+  if(!rows.length){
+    body = '<tr><td colspan="9" class="ledger-empty">' + (S.payments.length ? '선택한 상태의 납부 일정이 없습니다.' : '등록된 납부 일정이 없습니다. 위에서 계약금·중도금·잔금을 등록하거나 [예시 불러오기]를 눌러 보세요.') + '</td></tr>';
+  } else {
+    rows.forEach(function(r){
+      var p = r.p, armed = (delPay === p.id);
+      body += '<tr data-id="' + esc(p.id) + '">' +
+        '<td class="mid">' + payDdayCell(r) + '</td>' +
+        '<td class="mid"><span class="st st-unpaid">' + esc(p.stage) + '</span></td>' +
+        '<td><b>' + esc(p.name) + '</b></td>' +
+        '<td class="mid">' + (p.due ? esc(p.due) + ' <span class="sub2">(' + weekdayKo(p.due) + ')</span>' : '-') + '</td>' +
+        '<td class="num"><b>' + num(p.amount) + '원</b></td>' +
+        '<td class="mid">' + payerBadge(p.payer) + '</td>' +
+        '<td class="mid">' + payStatusChip(r) + '</td>' +
+        '<td>' + esc(p.memo || '') + '</td>' +
+        '<td><div class="actions"><button type="button" class="ghost" data-pact="toggle" data-id="' + esc(p.id) + '">' + (p.paid ? '완료 취소' : '완료 처리') + '</button>' +
+        '<button type="button" class="ghost" data-pact="edit" data-id="' + esc(p.id) + '">수정</button>' +
+        '<button type="button" class="ghost" data-pact="del" data-id="' + esc(p.id) + '">' + (armed ? '삭제 확인?' : '삭제') + '</button></div></td>' +
+        '</tr>';
+    });
+  }
+  $('payBody').innerHTML = body;
+  $('payFoot').innerHTML = S.payments.length
+    ? '<tr><td colspan="4">합계 (' + S.payments.length + '건 · 완료 ' + c.paidCnt + ' · 미납 ' + (S.payments.length - c.paidCnt) + ')</td>' +
+      '<td class="num">' + num(c.payTotal) + '원</td><td colspan="4">완료 ' + num(c.paidTotal) + '원 · 미납 ' + num(c.unpaidTotal) + '원</td></tr>'
+    : '';
+}
+
+/* ================= 렌더 — 식대·하객 손익분기 ================= */
+function renderMeal(c){
+  var st = S.settings;
+  var surCls = c.mealSurplus < 0 ? 'k-bad' : (c.mealCost > 0 ? 'k-paid' : 'k-gray');
+  $('mealKpi').innerHTML =
+    kpiCell('보증인원 식대', num(c.mealGuaranteed) + '원', '보증 ' + st.guaranteed + '명 × ' + num(st.mealPrice) + '원') +
+    kpiCell('예상 식대 (청구 기준)', num(c.mealCost) + '원', '청구 기준 ' + c.billable + '명 × ' + num(st.mealPrice) + '원', 'k-blue') +
+    kpiCell('예상 축의금', num(c.giftExpected) + '원', '예상 하객 ' + st.expectedGuests + '명 × ' + num(st.avgGift) + '원 × ' + st.recovery + '%,', 'k-gray') +
+    kpiCell('식대 손익', signed(c.mealSurplus) + '원', '예상 축의금 − 예상 식대', surCls) +
+    kpiCell('손익분기 하객', c.beGuests === null ? '불가' : c.beGuests + '명', '보증인원 식대를 메우는 최소 하객', 'k-warn') +
+    kpiCell('손익분기 1인당 축의금', c.beGift === null ? '—' : num(c.beGift) + '원', '현재 예상 하객 기준', 'k-warn');
+  $('mealKpi').children[2].querySelector('span').textContent = '예상 하객 ' + st.expectedGuests + '명 × ' + num(st.avgGift) + '원 × ' + st.recovery + '%';
+  var lines = [];
+  lines.push('예산 항목 반영 <b>' + num(c.effTotal) + '원</b> + 식대 <b>' + num(c.mealCost) + '원</b> = <b>총 예상 지출 ' + num(c.grandTotal) + '원</b>');
+  lines.push('예상 축의금 <b>' + num(c.giftExpected) + '원</b> → <b>축의금 반영 후 실부담 ' + num(c.netBurden) + '원</b>' +
+    (st.targetBudget > 0 ? ' (목표 예산 ' + num(st.targetBudget) + '원 대비 ' + (c.grandTotal > st.targetBudget ? '초과 ' + num(c.grandTotal - st.targetBudget) + '원' : '여유 ' + num(st.targetBudget - c.grandTotal) + '원') + ')' : ''));
+  if(c.beGuests !== null){
+    var gap = st.expectedGuests - c.beGuests;
+    lines.push('손익분기 하객 <b>' + c.beGuests + '명</b> · 예상 하객 <b>' + st.expectedGuests + '명</b> — ' + (gap >= 0 ? gap + '명 여유' : (-gap) + '명 부족'));
+  } else if(c.mealGuaranteed > 0){
+    lines.push('손익분기 하객 — 현재 1인당 평균 축의금(' + num(st.avgGift) + '원) × 회수율(' + st.recovery + '%)로는 보증인원 식대(' + num(c.mealGuaranteed) + '원)를 메울 수 없습니다.');
+  }
+  if(st.expectedGuests < st.guaranteed && st.guaranteed > 0){
+    lines.push('예상 하객(' + st.expectedGuests + '명)이 보증인원(' + st.guaranteed + '명)보다 적어, 식대는 보증인원 기준으로 계산했습니다.');
+  }
+  $('mealSummary').innerHTML = lines.join('<br>');
+  $('simBody').innerHTML = c.sim.map(function(s){
+    return '<tr' + (s.rate === st.recovery ? ' style="background:#fdf3f7;font-weight:800"' : '') + '>' +
+      '<td>' + s.rate + '%' + (s.rate === st.recovery ? ' <span class="st st-bride">현재</span>' : '') + '</td>' +
+      '<td class="num">' + num(s.gift) + '원</td>' +
+      '<td class="num">' + signed(s.surplus) + '원</td>' +
+      '<td class="num">' + num(s.net) + '원</td></tr>';
+  }).join('');
+  $('mealNote').textContent = '회수율은 "축의금으로 약속된 금액 중 실제로 들어올 비율"입니다. 예: 회수율 85%면 예상 하객 ' + st.expectedGuests + '명 × ' + num(st.avgGift) + '원 = ' + num(c.giftGross) + '원의 85%인 ' + num(Math.round(c.giftGross * 0.85)) + '원을 받는다고 봅니다. 식대 손익이 플러스면 축의금으로 식대를 메우고 남는다는 뜻이고, 축의금 반영 후 실부담은 총 예상 지출에서 예상 축의금을 뺀 금액입니다.';
+}
+
+/* ================= 렌더 — 분담 · 정산 ================= */
+function renderShare(c){
+  var r = S.settings.groomRatio;
+  var sharePct = pct1(c.effTotal > 0 ? c.groomTotal : 0, c.effTotal > 0 ? c.effTotal : 1);
+  if(c.effTotal <= 0) sharePct = 50;
+  var settleTxt, settleSub;
+  if(c.settle > 0){ settleTxt = '신부 → 신랑 ' + num(c.settle) + '원'; settleSub = '신랑이 분담 몫보다 많이 결제'; }
+  else if(c.settle < 0){ settleTxt = '신랑 → 신부 ' + num(-c.settle) + '원'; settleSub = '신랑이 분담 몫보다 적게 결제'; }
+  else { settleTxt = '정산 없음'; settleSub = '완료된 결제가 분담 비율과 같음'; }
+  $('shareKpi').innerHTML =
+    kpiCell('신랑 분담', num(c.groomTotal) + '원', r + '% · 신랑 항목 ' + c.groomItems + '개', 'k-blue') +
+    kpiCell('신부 분담', num(c.brideTotal) + '원', (100 - r) + '% · 신부 항목 ' + c.brideItems + '개', 'k-gray') +
+    kpiCell('공동 항목', num(c.sharedTotal) + '원', '공동 ' + c.sharedCount + '개 · ' + r + ':' + (100 - r) + '로 분담') +
+    kpiCell('신랑 결제 누계', num(c.groomPaid) + '원', '완료 결제 기준 · 공동은 비율대로', 'k-blue') +
+    kpiCell('신부 결제 누계', num(c.bridePaid) + '원', '완료 결제 기준 · 공동은 비율대로', 'k-gray') +
+    kpiCell('정산 필요', settleTxt, settleSub + ' · 완료 결제 ' + num(c.paidTotal) + '원', Math.abs(c.settle) > 0 ? 'k-warn' : 'k-paid');
+  $('shareGroomBar').style.width = sharePct + '%';
+  $('shareBrideBar').style.width = (100 - sharePct) + '%';
+  $('shareLegendText').textContent = (c.effTotal > 0 ? '반영 금액 ' + num(c.effTotal) + '원 중 신랑 ' + sharePct + '% · 신부 ' + (100 - sharePct) + '%' : '예산 항목을 추가하면 분담 비율이 표시됩니다.');
+  var body = '';
+  if(!c.byCat.length){
+    body = '<tr><td colspan="6" class="ledger-empty">예산 항목이 없습니다.</td></tr>';
+  } else {
+    c.byCat.forEach(function(cm){
+      body += '<tr><td><b>' + esc(cm.cat) + '</b></td><td class="num">' + cm.count + '개</td><td class="num">' + num(cm.plan) + '원</td>' +
+        '<td class="num">' + num(cm.eff) + '원</td><td class="num">' + num(cm.groom) + '원</td><td class="num">' + num(cm.bride) + '원</td></tr>';
+    });
+  }
+  $('catBody').innerHTML = body;
+  $('catFoot').innerHTML = c.byCat.length
+    ? '<tr><td>합계</td><td class="num">' + S.items.length + '개</td><td class="num">' + num(c.planTotal) + '원</td><td class="num">' + num(c.effTotal) + '원</td>' +
+      '<td class="num">' + num(c.groomTotal) + '원</td><td class="num">' + num(c.brideTotal) + '원</td></tr>'
+    : '';
+}
+
+/* ================= 렌더 — 경보 ================= */
+function renderAlerts(c){
+  $('alertBox').innerHTML = c.alerts.length
+    ? c.alerts.map(function(a){ return '<div class="alert ' + a.level + '" data-code="' + esc(a.code) + '">' + esc(a.text) + '</div>'; }).join('')
+    : '<div class="alert ok"><b>경보 없음</b> — 납부 일정·목표 예산·식대 손익·체크리스트 모두 정상 범위입니다.</div>';
+}
+
+/* ================= 렌더 — 체크리스트 ================= */
+function renderChecks(c){
+  var st = S.settings;
+  $('chkCount').textContent = S.checks.length + '개';
+  var big = $('ddayBig'), lab = $('ddayLabel');
+  if(c.wdday === null){ big.firstChild.nodeValue = 'D-DAY'; lab.textContent = '예식일 미입력'; }
+  else if(c.wdday > 0){ big.firstChild.nodeValue = 'D-' + c.wdday; lab.textContent = '예식일까지'; }
+  else if(c.wdday === 0){ big.firstChild.nodeValue = 'D-DAY'; lab.textContent = '오늘 예식'; }
+  else { big.firstChild.nodeValue = 'D+' + (-c.wdday); lab.textContent = '예식일 지남'; }
+  var parts = [];
+  parts.push('<b>' + esc(st.groomName || '신랑') + ' ♥ ' + esc(st.brideName || '신부') + '</b>');
+  if(st.weddingDate) parts.push('예식일 ' + esc(st.weddingDate) + ' (' + weekdayKo(st.weddingDate) + '요일)');
+  if(st.venue) parts.push(esc(st.venue));
+  parts.push('체크리스트 완료 <b>' + c.chkDone + ' / ' + c.chkTotal + '</b> (' + c.chkPct + '%)');
+  $('ddayMeta').innerHTML = parts.join(' · ') + (st.weddingDate ? '' : ' — ①에서 예식일을 입력하면 D-day와 표준 체크리스트 기한을 계산합니다.');
+  $('chkBar').style.width = Math.max(0, Math.min(100, c.chkPct)) + '%';
+  $('chkProgress').textContent = '완료 ' + c.chkDone + ' / ' + c.chkTotal + ' · ' + c.chkPct + '%';
+  $('chkKpi').innerHTML =
+    kpiCell('전체', c.chkTotal + '개', '등록된 체크리스트') +
+    kpiCell('완료', c.chkDone + '개', '체크된 항목', 'k-paid') +
+    kpiCell('남은 일', (c.chkTotal - c.chkDone) + '개', '미완료 항목', 'k-gray') +
+    kpiCell('기한 지남', c.chkOverdue + '개', '미완료 · 기한이 지난 항목', c.chkOverdue > 0 ? 'k-bad' : '') +
+    kpiCell('7일 내 임박', c.chkSoon + '개', '미완료 · D-' + SOON_DAYS + ' 이내', c.chkSoon > 0 ? 'k-warn' : '') +
+    kpiCell('완료율', c.chkPct + '%', '완료 ÷ 전체', c.chkPct >= 100 && c.chkTotal > 0 ? 'k-paid' : 'k-blue');
+  var body = '';
+  if(!c.chkRows.length){
+    body = '<tr><td colspan="7" class="ledger-empty">체크리스트가 없습니다. 위에서 할 일과 기한을 넣어 추가하거나 [표준 체크리스트 불러오기]를 눌러 보세요.</td></tr>';
+  } else {
+    c.chkRows.forEach(function(r){
+      var k = r.k, armed = (delChk === k.id);
+      var chip, ddc;
+      if(r.status === 'done') chip = '<span class="st st-paid">완료</span>';
+      else if(r.status === 'overdue') chip = '<span class="st st-bad">기한 지남 D+' + (-r.dday) + '</span>';
+      else if(r.status === 'soon') chip = '<span class="st st-warn">임박 ' + ddayLabel(r.dday) + '</span>';
+      else if(r.status === 'upcoming') chip = '<span class="st st-info">예정 ' + ddayLabel(r.dday) + '</span>';
+      else chip = '<span class="st st-unpaid">날짜 미정</span>';
+      ddc = (r.dday === null || r.status === 'done') ? '-' : ddayLabel(r.dday);
+      body += '<tr data-id="' + esc(k.id) + '">' +
+        '<td class="mid"><input type="checkbox" data-cact="toggle" data-id="' + esc(k.id) + '"' + (k.done ? ' checked' : '') + ' aria-label="' + esc(k.title) + ' 완료"></td>' +
+        '<td class="mid">' + chip + '</td>' +
+        '<td class="mid">' + ddc + '</td>' +
+        '<td class="mid">' + esc(k.cat) + '</td>' +
+        '<td><b>' + esc(k.title) + '</b></td>' +
+        '<td class="mid">' + (k.due ? esc(k.due) + ' <span class="sub2">(' + weekdayKo(k.due) + ')</span>' : '-') + '</td>' +
+        '<td><div class="actions"><button type="button" class="ghost" data-cact="del" data-id="' + esc(k.id) + '">' + (armed ? '삭제 확인?' : '삭제') + '</button></div></td>' +
+        '</tr>';
+    });
+  }
+  $('checkBody').innerHTML = body;
+}
+
+/* ================= A4 시트 ================= */
+function infoCell(label, val){ return '<div><b>' + esc(label) + '</b><span>' + esc(val || '-') + '</span></div>'; }
+function sheetBudget(c){
+  var st = S.settings;
+  var trs = S.items.map(function(it, i){
+    var amt = itemAmount(it), g = groomShareOf(amt, it.payer), b = amt - g;
+    return '<tr>' +
+      '<td class="c">' + (i + 1) + '</td>' +
+      '<td class="c">' + esc(it.cat) + '</td>' +
+      '<td>' + esc(it.name) + '</td>' +
+      '<td class="r">' + num(it.plan) + '</td>' +
+      '<td class="r">' + (it.actual > 0 ? num(it.actual) : '-') + '</td>' +
+      '<td class="r"><b>' + num(amt) + '</b></td>' +
+      '<td class="c">' + PAYERS[it.payer] + '</td>' +
+      '<td class="r">' + num(g) + '</td>' +
+      '<td class="r">' + num(b) + '</td>' +
+      '<td>' + esc(it.memo || '') + '</td></tr>';
+  }).join('');
+  if(!S.items.length) trs = '<tr><td colspan="10" class="c" style="padding:3mm">등록된 예산 항목이 없습니다.</td></tr>';
+  var foot = '<tr><td colspan="3" class="r">합계 (' + S.items.length + '개)</td>' +
+    '<td class="r">' + num(c.planTotal) + '</td><td class="r">' + num(c.actualTotal) + '</td><td class="r">' + num(c.effTotal) + '</td><td></td>' +
+    '<td class="r">' + num(c.groomTotal) + '</td><td class="r">' + num(c.brideTotal) + '</td><td></td></tr>';
+  var ddayTxt = c.wdday === null ? '미입력' : (c.wdday > 0 ? 'D-' + c.wdday : (c.wdday === 0 ? 'D-DAY' : 'D+' + (-c.wdday)));
+  var beLine = c.beGuests === null ? '손익분기 하객 계산 불가' : '손익분기 하객 ' + c.beGuests + '명 (예상 하객 ' + st.expectedGuests + '명)';
+  var beGiftLine = c.beGift === null ? '—' : num(c.beGift) + '원';
+  var alertHtml = c.alerts.filter(function(a){ return a.level === 'bad' || a.level === 'warn'; }).length
+    ? '<div class="sh-alerts">' + c.alerts.filter(function(a){ return a.level === 'bad' || a.level === 'warn'; }).map(function(a){ return '<div>※ ' + esc(a.text) + '</div>'; }).join('') + '</div>' : '';
+  return '<div class="sh-top">' +
+      '<div><div class="sh-title">결혼 준비 예산표</div>' +
+      '<div class="sh-sub">웨딩예산킷 WeddingBudgetKit v1.0 · 예식일까지 ' + esc(ddayTxt) + ' · 표시 기준: ①~⑤ 반영 금액(확정 금액이 있으면 확정, 없으면 예상)</div></div>' +
+      '<div class="sh-formno">웨딩예산킷 v1.0<br>출력일 ' + esc(c.today) + '<br>1 / 2 장</div>' +
+    '</div>' +
+    '<div class="sh-info">' +
+      infoCell('신랑', st.groomName) + infoCell('신부', st.brideName) +
+      infoCell('예식일', st.weddingDate ? (st.weddingDate + ' (' + weekdayKo(st.weddingDate) + ') · ' + ddayTxt) : '') + infoCell('예식장', st.venue) +
+      infoCell('예상 총하객 / 보증인원', st.expectedGuests + '명 / ' + st.guaranteed + '명') + infoCell('식대 단가', num(st.mealPrice) + '원/인') +
+      infoCell('1인당 평균 축의금 / 회수율', num(st.avgGift) + '원 / ' + st.recovery + '%') + infoCell('공동 분담 비율', '신랑 ' + st.groomRatio + '% : 신부 ' + (100 - st.groomRatio) + '%') +
+      infoCell('목표 예산', st.targetBudget > 0 ? num(st.targetBudget) + '원' : '') + infoCell('총 예상 지출 (항목+식대)', num(c.grandTotal) + '원') +
+      infoCell('신랑 분담 / 신부 분담', num(c.groomTotal) + '원 / ' + num(c.brideTotal) + '원') + infoCell('예상 축의금', num(c.giftExpected) + '원') +
+      infoCell('축의금 반영 후 실부담', num(c.netBurden) + '원') +
+    '</div>' +
+    '<table class="sh-tbl"><thead><tr>' +
+      '<th style="width:7mm">번호</th><th class="c-cat">분류</th><th class="c-name">항목명</th><th class="c-won">예상 금액</th><th class="c-won">확정 금액</th>' +
+      '<th class="c-won">반영 금액</th><th class="c-pay">부담</th><th class="c-won2">신랑 분담</th><th class="c-won2">신부 분담</th><th class="c-memo">메모</th>' +
+    '</tr></thead><tbody>' + trs + '</tbody><tfoot>' + foot + '</tfoot></table>' +
+    '<div class="sh-sec"><h3>1. 분담 요약</h3>' +
+      '<div class="sh-sumline">예산 항목 반영 합계 <b>' + num(c.effTotal) + '원</b> (예상 ' + num(c.planTotal) + '원 · 확정 입력 ' + c.hasActual + '개 · 예상 대비 ' + signed(c.diff) + '원) — ' +
+      '신랑 <b>' + num(c.groomTotal) + '원</b> (' + pct1(c.groomTotal, c.effTotal) + '%) · 신부 <b>' + num(c.brideTotal) + '원</b> (' + pct1(c.brideTotal, c.effTotal) + '%) · 공동 항목 ' + c.sharedCount + '개 ' + num(c.sharedTotal) + '원</div>' +
+      '<div class="sh-sumline">완료 결제 기준: 신랑 결제 ' + num(c.groomPaid) + '원 · 신부 결제 ' + num(c.bridePaid) + '원 · ' +
+      (c.settle > 0 ? '정산 필요 — 신부가 신랑에게 ' + num(c.settle) + '원' : (c.settle < 0 ? '정산 필요 — 신랑이 신부에게 ' + num(-c.settle) + '원' : '정산 필요 없음')) + '</div>' +
+    '</div>' +
+    '<div class="sh-sec"><h3>2. 식대 · 하객 · 축의금 손익분기</h3>' +
+      '<div class="sh-sumline">보증인원 식대 <b>' + num(c.mealGuaranteed) + '원</b> (' + st.guaranteed + '명 × ' + num(st.mealPrice) + '원) · 예상 식대 <b>' + num(c.mealCost) + '원</b> (청구 기준 ' + c.billable + '명) · 예상 축의금 <b>' + num(c.giftExpected) + '원</b> (예상 하객 ' + st.expectedGuests + '명 × ' + num(st.avgGift) + '원 × ' + st.recovery + '%)</div>' +
+      '<div class="sh-sumline">식대 손익 <b>' + signed(c.mealSurplus) + '원</b> · ' + esc(beLine) + ' · 손익분기 1인당 축의금 ' + esc(beGiftLine) + '</div>' +
+      '<div class="sh-sumline">예산 항목 ' + num(c.effTotal) + '원 + 식대 ' + num(c.mealCost) + '원 = 총 예상 지출 <b>' + num(c.grandTotal) + '원</b> − 예상 축의금 ' + num(c.giftExpected) + '원 = 축의금 반영 후 실부담 <b>' + num(c.netBurden) + '원</b></div>' +
+      alertHtml +
+    '</div>' +
+    '<div class="sh-note">※ 이 예산표는 웨딩예산킷 WeddingBudgetKit v1.0이 입력값으로 자동 작성한 참고 문서입니다. 부담 주체가 신랑·신부인 항목은 100% 각자 몫, 공동 항목은 신랑 ' + st.groomRatio + '% : 신부 ' + (100 - st.groomRatio) + '%로 안분(신랑 몫 원 단위 반올림)했습니다. 식대는 보증인원과 예상 총하객 중 큰 수 × 식대 단가, 예상 축의금은 예상 하객 × 1인당 평균 축의금 × 회수율로 단순 계산한 가정입니다. 실제 계약 조건(부가세·봉사료·위약금)과 축의금은 달라질 수 있습니다. 입력 내용은 이 브라우저에만 저장되며 서버로 전송되지 않습니다.</div>';
+}
+function sheetPay(c){
+  var st = S.settings;
+  var trs = c.payRows.map(function(r, i){
+    var p = r.p;
+    var stTxt = r.status === 'paid' ? '완료' : (r.status === 'overdue' ? '연체 D+' + (-r.dday) : (r.status === 'soon' ? '임박 ' + ddayLabel(r.dday) : (r.status === 'upcoming' ? '예정 ' + ddayLabel(r.dday) : '날짜 미정')));
+    return '<tr>' +
+      '<td class="c">' + (i + 1) + '</td>' +
+      '<td class="c">' + (!p.paid && p.due ? ddayLabel(r.dday) : '-') + '</td>' +
+      '<td class="c">' + esc(p.stage) + '</td>' +
+      '<td>' + esc(p.name) + '</td>' +
+      '<td class="c">' + (p.due || '-') + '</td>' +
+      '<td class="r"><b>' + num(p.amount) + '</b></td>' +
+      '<td class="c">' + PAYERS[p.payer] + '</td>' +
+      '<td class="c">' + stTxt + '</td>' +
+      '<td>' + esc(p.memo || '') + '</td></tr>';
+  }).join('');
+  if(!c.payRows.length) trs = '<tr><td colspan="9" class="c" style="padding:3mm">등록된 납부 일정이 없습니다.</td></tr>';
+  var foot = '<tr><td colspan="4" class="r">합계 (' + S.payments.length + '건 · 완료 ' + c.paidCnt + ' · 미납 ' + (S.payments.length - c.paidCnt) + ')</td>' +
+    '<td class="r">' + num(c.payTotal) + '</td><td colspan="4">완료 ' + num(c.paidTotal) + '원 · 미납 ' + num(c.unpaidTotal) + '원</td></tr>';
+  var chkTrs = c.chkRows.map(function(r){
+    var k = r.k;
+    var stTxt = r.status === 'done' ? '완료' : (r.status === 'overdue' ? '기한 지남 D+' + (-r.dday) : (r.status === 'soon' ? '임박 ' + ddayLabel(r.dday) : (r.status === 'upcoming' ? '예정 ' + ddayLabel(r.dday) : '날짜 미정')));
+    return '<tr><td class="c">' + (k.done ? '☑ 완료' : '☐') + '</td><td class="c">' + stTxt + '</td><td class="c">' + esc(k.cat) + '</td><td>' + esc(k.title) + '</td><td class="c">' + (k.due || '-') + '</td></tr>';
+  }).join('');
+  if(!c.chkRows.length) chkTrs = '<tr><td colspan="5" class="c" style="padding:3mm">등록된 체크리스트가 없습니다.</td></tr>';
+  var ddayTxt = c.wdday === null ? '미입력' : (c.wdday > 0 ? 'D-' + c.wdday : (c.wdday === 0 ? 'D-DAY' : 'D+' + (-c.wdday)));
+  var nextTxt = c.nextDue ? (c.nextDue.name + ' ' + ddayLabel(c.nextDue.dday) + ' ' + num(c.nextDue.amount) + '원') : '예정된 미납 일정 없음';
+  return '<div class="sh-top">' +
+      '<div><div class="sh-title">납부 일정표 · D-day 체크리스트</div>' +
+      '<div class="sh-sub">웨딩예산킷 WeddingBudgetKit v1.0 · 예식일 ' + esc(st.weddingDate || '미입력') + ' (' + esc(ddayTxt) + ') · 오늘 ' + esc(c.today) + ' 기준</div></div>' +
+      '<div class="sh-formno">웨딩예산킷 v1.0<br>출력일 ' + esc(c.today) + '<br>2 / 2 장</div>' +
+    '</div>' +
+    '<div class="sh-info">' +
+      infoCell('신랑 · 신부', (st.groomName || '신랑') + ' ♥ ' + (st.brideName || '신부')) + infoCell('예식일 / D-day', (st.weddingDate || '-') + ' · ' + ddayTxt) +
+      infoCell('예식장', st.venue) + infoCell('납부 일정', S.payments.length + '건 · 완료 ' + c.paidCnt + ' · 미납 ' + (S.payments.length - c.paidCnt)) +
+      infoCell('납부 완료 / 미납', num(c.paidTotal) + '원 / ' + num(c.unpaidTotal) + '원') + infoCell('연체 / 7일 내 임박', c.overdueCnt + '건 ' + num(c.overdueAmt) + '원 / ' + c.soonCnt + '건 ' + num(c.soonAmt) + '원') +
+      infoCell('다음 납부', nextTxt) + infoCell('체크리스트', c.chkDone + ' / ' + c.chkTotal + ' 완료 (' + c.chkPct + '%)') +
+    '</div>' +
+    '<table class="sh-tbl"><thead><tr>' +
+      '<th style="width:6mm">번호</th><th class="c-dday">D-day</th><th class="c-stage">구분</th><th class="c-name">항목명</th><th class="c-date">납부일</th>' +
+      '<th class="c-won">금액</th><th class="c-who">결제자</th><th class="c-st">상태</th><th class="c-memo" style="width:30mm">메모</th>' +
+    '</tr></thead><tbody>' + trs + '</tbody><tfoot>' + foot + '</tfoot></table>' +
+    '<div class="sh-sec"><h3>1. 납부 요약</h3>' +
+      '<div class="sh-sumline">전체 ' + num(c.payTotal) + '원 = 완료 <b>' + num(c.paidTotal) + '원</b> (' + c.paidCnt + '건) + 미납 <b>' + num(c.unpaidTotal) + '원</b> (' + (S.payments.length - c.paidCnt) + '건) · 연체 ' + c.overdueCnt + '건 ' + num(c.overdueAmt) + '원 · 7일 내 임박 ' + c.soonCnt + '건 ' + num(c.soonAmt) + '원 · 다음 납부: ' + esc(nextTxt) + '</div>' +
+      '<div class="sh-sumline">완료 결제 결제자 누계: 신랑 ' + num(c.groomPaid) + '원 · 신부 ' + num(c.bridePaid) + '원 — ' + (c.settle > 0 ? '신부가 신랑에게 ' + num(c.settle) + '원 정산 필요' : (c.settle < 0 ? '신랑이 신부에게 ' + num(-c.settle) + '원 정산 필요' : '정산 필요 없음')) + ' (완료 결제 ' + num(c.paidTotal) + '원 기준)</div>' +
+    '</div>' +
+    '<div class="sh-sec"><h3>2. D-day 체크리스트 — 완료 ' + c.chkDone + ' / ' + c.chkTotal + ' (' + c.chkPct + '%) · 기한 지남 ' + c.chkOverdue + '건 · 7일 내 임박 ' + c.chkSoon + '건</h3>' +
+      '<table class="sh-inlinetbl"><thead><tr><th style="width:14mm">완료</th><th style="width:24mm">상태</th><th style="width:20mm">분류</th><th>할 일</th><th style="width:22mm">기한</th></tr></thead><tbody>' + chkTrs + '</tbody></table>' +
+    '</div>' +
+    '<div class="sh-note">※ 납부 일정의 D-day는 오늘(' + esc(c.today) + ') 기준이며, 완료 처리하지 않은 일정은 납부일이 지나면 연체(D+)로 표시됩니다. 상태 필터와 무관하게 전체 납부 일정과 체크리스트가 인쇄됩니다. 이 문서는 웨딩예산킷 WeddingBudgetKit v1.0이 입력값으로 자동 작성한 참고 문서이며, 실제 계약·입금 내역과 대조해 확인하세요. 입력 내용은 이 브라우저에만 저장되며 서버로 전송되지 않습니다.</div>';
+}
+var LAST_SHEET_META = { items: 0, pays: 0, checks: 0 };
+function fitCheck(){
+  var wraps = document.querySelectorAll('#sheetHost .sheetWrap');
+  var total = 0, n = wraps.length, maxP = 0;
+  Array.prototype.forEach.call(wraps, function(w){
+    var sh = w.querySelector('.sheet');
+    var p = Math.max(1, Math.ceil((sh.scrollHeight - 8) / 1122));
+    total += p;
+    if(p > maxP) maxP = p;
+  });
+  if(!n) total = 1;
+  $('printInfo').textContent = 'A4 210×297mm · 2장(예산표·납부일정표) · 항목 ' + LAST_SHEET_META.items + '개 · 납부 ' + LAST_SHEET_META.pays + '건 · 체크 ' + LAST_SHEET_META.checks + '개 · 예상 ' + total + '쪽';
+  var fw = $('fitWarn');
+  if(total > 2){
+    fw.hidden = false; fw.className = 'infobox bad';
+    fw.textContent = '예상 ' + total + '쪽으로 길어졌습니다. 항목·납부 일정·체크리스트가 한 장을 넘었습니다 — 항목을 정리하거나 나눠 인쇄하세요.';
+  } else if(n === 2){
+    fw.hidden = false; fw.className = 'infobox ok';
+    fw.textContent = '예산표·납부일정표가 A4 2장(1장씩)에 들어갑니다. 인쇄 미리보기에서 잘림이 없는지 한 번 확인하세요.';
+  } else { fw.hidden = true; }
+  return { pages: maxP, total: total, sheets: n };
+}
+function renderSheet(c){
+  LAST_BASE = c;
+  LAST_SHEET_META = { items: S.items.length, pays: S.payments.length, checks: S.checks.length };
+  $('sheetHost').innerHTML =
+    '<div class="sheetWrap"><div class="sheet" data-sheet="budget">' + sheetBudget(c) + (WM ? '<div class="sh-wm">' + esc(WM) + '</div>' : '') + '</div></div>' +
+    '<div class="sheetWrap"><div class="sheet" data-sheet="pay">' + sheetPay(c) + (WM ? '<div class="sh-wm">' + esc(WM) + '</div>' : '') + '</div></div>';
+  return fitCheck();
+}
+function renderDynamic(c){
+  renderRatioUI();
+  renderBudget(c);
+  renderPays(c);
+  renderMeal(c);
+  renderShare(c);
+  renderAlerts(c);
+  renderChecks(c);
+  renderSheet(c);
+}
+function renderAll(){
+  syncSettingsUI();
+  renderDynamic(compute());
+}
+function refreshAfterChange(){
+  renderDynamic(compute());
+}
+
+/* ================= 저장 · 불러오기 ================= */
+function saveSettings(){ try{ localStorage.setItem(LS_SET, JSON.stringify(S.settings)); }catch(e){} }
+function saveItems(){ try{ localStorage.setItem(LS_ITEMS, JSON.stringify(S.items)); }catch(e){} }
+function savePays(){ try{ localStorage.setItem(LS_PAYS, JSON.stringify(S.payments)); }catch(e){} }
+function saveChecks(){ try{ localStorage.setItem(LS_CHECKS, JSON.stringify(S.checks)); }catch(e){} }
+function saveAll(){ saveSettings(); saveItems(); savePays(); saveChecks(); }
+function applyDemoLimits(){
+  if(!DEMO) return;
+  if(S.items.length > LIM_ITEMS) S.items = S.items.slice(0, LIM_ITEMS);
+  if(S.payments.length > LIM_PAYS) S.payments = S.payments.slice(0, LIM_PAYS);
+  if(S.checks.length > LIM_CHECKS) S.checks = S.checks.slice(0, LIM_CHECKS);
+}
+function loadState(){
+  S = defaultState();
+  try{ var a = localStorage.getItem(LS_SET); if(a) S.settings = normalizeSettings(JSON.parse(a)); }catch(e){ S.settings = defaultSettings(); }
+  try{ var b = localStorage.getItem(LS_ITEMS); if(b) S.items = normalizeItems(JSON.parse(b)); }catch(e){ S.items = []; }
+  try{ var c = localStorage.getItem(LS_PAYS); if(c) S.payments = normalizePayments(JSON.parse(c)); }catch(e){ S.payments = []; }
+  try{ var d = localStorage.getItem(LS_CHECKS); if(d) S.checks = normalizeChecks(JSON.parse(d)); }catch(e){ S.checks = []; }
+  applyDemoLimits();
+}
+
+/* ================= 예산 항목 폼 ================= */
+function readItemForm(){
+  return {
+    cat: $('bCat').value, name: $('bName').value.trim(),
+    plan: toInt($('bPlan').value), actual: toInt($('bActual').value),
+    payer: $('bPayer').value, memo: $('bMemo').value.trim()
+  };
+}
+function fillItemForm(it){
+  $('bCat').value = it.cat; $('bName').value = it.name || '';
+  $('bPlan').value = it.plan ? String(it.plan) : ''; $('bActual').value = it.actual ? String(it.actual) : '';
+  $('bPayer').value = it.payer; $('bMemo').value = it.memo || '';
+  updateItemHint();
+}
+function clearItemForm(){
+  $('bCat').value = '예식장'; $('bName').value = ''; $('bPlan').value = ''; $('bActual').value = '';
+  $('bPayer').value = 'shared'; $('bMemo').value = '';
+  updateItemHint();
+}
+function updateItemHint(){
+  var hint = $('budgetFormHint');
+  if(EDIT_ITEM) hint.textContent = '수정 중 — 값을 고치고 [항목 수정 저장]을 누르세요. [수정 취소]로 되돌릴 수 있습니다.';
+  else hint.textContent = '항목명을 넣고 [항목 추가]를 누르세요. 확정 금액을 비우면 예상 금액으로 계산합니다.';
+}
+function updateItemFormUI(){
+  $('budgetLegend').textContent = EDIT_ITEM ? '예산 항목 수정' : '예산 항목 추가';
+  $('budgetAddBtn').textContent = EDIT_ITEM ? '항목 수정 저장' : '항목 추가';
+  $('budgetCancelBtn').hidden = !EDIT_ITEM;
+  updateItemHint();
+}
+function submitItem(){
+  var raw = readItemForm();
+  if(!raw.name){ toast('항목명을 입력하세요.'); return false; }
+  if(raw.plan <= 0 && raw.actual <= 0){ toast('예상 금액을 0보다 크게 입력하세요.'); return false; }
+  if(CATS.indexOf(raw.cat) < 0) raw.cat = '기타';
+  if(EDIT_ITEM){
+    var cur = byId(S.items, EDIT_ITEM);
+    if(!cur){ EDIT_ITEM = null; updateItemFormUI(); return false; }
+    var nv = normalizeItem(Object.assign({}, raw, { id: cur.id }), 0);
+    S.items = S.items.map(function(x){ return x.id === cur.id ? nv : x; });
+    EDIT_ITEM = null; clearItemForm(); updateItemFormUI();
+    saveItems(); renderAll();
+    toast('예산 항목을 수정했습니다: ' + nv.name);
+    return true;
+  }
+  if(DEMO && S.items.length >= LIM_ITEMS){ toast(MSG.items || '예산 항목 한도를 넘었습니다.'); return false; }
+  var added = normalizeItem(Object.assign({}, raw, { id: nextId('b', S.items) }), S.items.length);
+  S.items.push(added);
+  clearItemForm(); updateItemFormUI();
+  saveItems(); renderAll();
+  toast('예산 항목을 추가했습니다: ' + added.name + ' (' + num(itemAmount(added)) + '원)');
+  return true;
+}
+function startEditItem(id){
+  var it = byId(S.items, id);
+  if(!it) return false;
+  EDIT_ITEM = id; fillItemForm(it); updateItemFormUI(); renderBudget(compute());
+  var el = $('budgetCard'); if(el && el.scrollIntoView) el.scrollIntoView({ block: 'start' });
+  return true;
+}
+function cancelEditItem(){
+  EDIT_ITEM = null; clearItemForm(); updateItemFormUI(); renderBudget(compute());
+}
+function deleteItem(id){
+  var it = byId(S.items, id);
+  if(!it) return false;
+  if(delItem !== id){
+    delItem = id; renderBudget(compute());
+    clearTimeout(delItemTimer);
+    delItemTimer = setTimeout(function(){ delItem = null; renderBudget(compute()); }, 4000);
+    return false;
+  }
+  S.items = S.items.filter(function(x){ return x.id !== id; });
+  delItem = null; clearTimeout(delItemTimer);
+  if(EDIT_ITEM === id){ EDIT_ITEM = null; clearItemForm(); updateItemFormUI(); }
+  saveItems(); renderAll();
+  toast(it.name + ' 항목을 삭제했습니다.');
+  return true;
+}
+
+/* ================= 납부 폼 ================= */
+function readPayForm(){
+  return {
+    name: $('pName').value.trim(), stage: $('pStage').value, due: $('pDue').value,
+    amount: toInt($('pAmount').value), paid: $('pPaid').checked, payer: $('pPayer').value, memo: $('pMemo').value.trim()
+  };
+}
+function fillPayForm(p){
+  $('pName').value = p.name || ''; $('pStage').value = p.stage || '계약금'; $('pDue').value = p.due || '';
+  $('pAmount').value = p.amount ? String(p.amount) : ''; $('pPaid').checked = !!p.paid;
+  $('pPayer').value = p.payer || 'shared'; $('pMemo').value = p.memo || '';
+  updatePayHint();
+}
+function clearPayForm(){
+  $('pName').value = ''; $('pStage').value = '계약금'; $('pDue').value = '';
+  $('pAmount').value = ''; $('pPaid').checked = false; $('pPayer').value = 'shared'; $('pMemo').value = '';
+  updatePayHint();
+}
+function updatePayHint(){
+  var hint = $('payFormHint');
+  if(EDIT_PAY) hint.textContent = '수정 중 — 값을 고치고 [수정 저장]을 누르세요. [수정 취소]로 되돌릴 수 있습니다.';
+  else hint.textContent = '납부일을 넣으면 오늘 기준 D-day(예: D-12)와 연체·임박(7일 이내)을 표시합니다.';
+}
+function updatePayFormUI(){
+  $('payLegend').textContent = EDIT_PAY ? '납부 일정 수정' : '납부 일정 추가';
+  $('payAddBtn').textContent = EDIT_PAY ? '수정 저장' : '납부 일정 추가';
+  $('payCancelBtn').hidden = !EDIT_PAY;
+  updatePayHint();
+}
+function submitPayment(){
+  var raw = readPayForm();
+  if(!raw.name){ toast('항목명을 입력하세요.'); return false; }
+  if(raw.amount <= 0){ toast('금액을 0보다 크게 입력하세요.'); return false; }
+  if(STAGES.indexOf(raw.stage) < 0) raw.stage = '기타';
+  if(EDIT_PAY){
+    var cur = byId(S.payments, EDIT_PAY);
+    if(!cur){ EDIT_PAY = null; updatePayFormUI(); return false; }
+    var nv = normalizePayment(Object.assign({}, raw, { id: cur.id }), 0);
+    S.payments = S.payments.map(function(x){ return x.id === cur.id ? nv : x; });
+    EDIT_PAY = null; clearPayForm(); updatePayFormUI();
+    savePays(); renderAll();
+    toast('납부 일정을 수정했습니다: ' + nv.name);
+    return true;
+  }
+  if(DEMO && S.payments.length >= LIM_PAYS){ toast(MSG.payments || '납부 일정 한도를 넘었습니다.'); return false; }
+  var added = normalizePayment(Object.assign({}, raw, { id: nextId('p', S.payments) }), S.payments.length);
+  S.payments.push(added);
+  clearPayForm(); updatePayFormUI();
+  savePays(); renderAll();
+  toast('납부 일정을 추가했습니다: ' + added.name + ' (' + num(added.amount) + '원' + (added.due ? ', ' + added.due : '') + ')');
+  return true;
+}
+function startEditPayment(id){
+  var p = byId(S.payments, id);
+  if(!p) return false;
+  EDIT_PAY = id; fillPayForm(p); updatePayFormUI(); renderPays(compute());
+  var el = $('payCard'); if(el && el.scrollIntoView) el.scrollIntoView({ block: 'start' });
+  return true;
+}
+function cancelEditPayment(){
+  EDIT_PAY = null; clearPayForm(); updatePayFormUI(); renderPays(compute());
+}
+function togglePayment(id){
+  var p = byId(S.payments, id);
+  if(!p) return false;
+  p.paid = !p.paid;
+  savePays(); renderAll();
+  toast(p.name + ' — ' + (p.paid ? '납부 완료로 표시했습니다.' : '완료를 취소했습니다.'));
+  return p.paid;
+}
+function deletePayment(id){
+  var p = byId(S.payments, id);
+  if(!p) return false;
+  if(delPay !== id){
+    delPay = id; renderPays(compute());
+    clearTimeout(delPayTimer);
+    delPayTimer = setTimeout(function(){ delPay = null; renderPays(compute()); }, 4000);
+    return false;
+  }
+  S.payments = S.payments.filter(function(x){ return x.id !== id; });
+  delPay = null; clearTimeout(delPayTimer);
+  if(EDIT_PAY === id){ EDIT_PAY = null; clearPayForm(); updatePayFormUI(); }
+  savePays(); renderAll();
+  toast(p.name + ' 납부 일정을 삭제했습니다.');
+  return true;
+}
+
+/* ================= 체크리스트 ================= */
+function submitCheck(){
+  var title = $('cTitle').value.trim();
+  var cat = $('cCat').value, due = $('cDue').value;
+  if(!title){ toast('할 일을 입력하세요.'); return false; }
+  if(DEMO && S.checks.length >= LIM_CHECKS){ toast(MSG.checks || '체크리스트 한도를 넘었습니다.'); return false; }
+  var added = normalizeCheck({ id: nextId('c', S.checks), title: title, cat: cat, due: due, done: false }, S.checks.length);
+  S.checks.push(added);
+  $('cTitle').value = ''; $('cDue').value = '';
+  saveChecks(); renderAll();
+  toast('체크리스트에 추가했습니다: ' + added.title);
+  return true;
+}
+function toggleCheck(id, checked){
+  var k = byId(S.checks, id);
+  if(!k) return false;
+  k.done = (checked === undefined) ? !k.done : !!checked;
+  saveChecks(); renderAll();
+  return k.done;
+}
+function deleteCheck(id){
+  var k = byId(S.checks, id);
+  if(!k) return false;
+  if(delChk !== id){
+    delChk = id; renderChecks(compute());
+    clearTimeout(delChkTimer);
+    delChkTimer = setTimeout(function(){ delChk = null; renderChecks(compute()); }, 4000);
+    return false;
+  }
+  S.checks = S.checks.filter(function(x){ return x.id !== id; });
+  delChk = null; clearTimeout(delChkTimer);
+  saveChecks(); renderAll();
+  toast(k.title + ' 체크리스트를 삭제했습니다.');
+  return true;
+}
+function loadStdChecklist(){
+  if(!isYmd(S.settings.weddingDate)){
+    toast('먼저 ①에서 예식일을 입력하세요. 표준 체크리스트 기한을 예식일 기준으로 계산합니다.');
+    return false;
+  }
+  var added = 0, skipped = 0, blocked = 0;
+  STD_CHECKLIST.forEach(function(t){
+    if(S.checks.some(function(k){ return k.title === t.title; })){ skipped++; return; }
+    if(DEMO && S.checks.length >= LIM_CHECKS){ blocked++; return; }
+    S.checks.push(normalizeCheck({ id: nextId('c', S.checks), title: t.title, cat: t.cat, due: addDays(S.settings.weddingDate, -t.before), done: false }, S.checks.length));
+    added++;
+  });
+  if(added) saveChecks();
+  if(added) renderAll(); else renderChecks(compute());
+  if(blocked){
+    toast((MSG.checks || '체크리스트 한도를 넘었습니다.') + ' ' + added + '개 추가, ' + blocked + '개 건너뜀.');
+  } else if(added){
+    toast('표준 체크리스트 ' + added + '개를 추가했습니다' + (skipped ? ' (' + skipped + '개는 이미 있음)' : '') + '.');
+  } else {
+    toast('추가할 표준 체크리스트가 없습니다' + (skipped ? ' (' + skipped + '개는 이미 있음)' : '') + '.');
+  }
+  return added;
+}
+
+/* ================= CSV · JSON ================= */
+function csvSafe(v){
+  var s = String(v == null ? '' : v);
+  if(/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+  if(/[",\r\n]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
+  return s;
+}
+function buildBudgetCsv(){
+  var c = compute();
+  var head = ['번호','분류','항목명','예상금액','확정금액','반영금액','부담','신랑분담','신부분담','메모'];
+  var lines = [head.map(csvSafe).join(',')];
+  S.items.forEach(function(it, i){
+    var amt = itemAmount(it), g = groomShareOf(amt, it.payer), b = amt - g;
+    lines.push([String(i + 1), it.cat, it.name, String(it.plan), String(it.actual), String(amt), PAYERS[it.payer], String(g), String(b), it.memo].map(csvSafe).join(','));
+  });
+  lines.push('');
+  lines.push(['[요약]', '예산 항목', S.items.length + '개', '예상 합계', String(c.planTotal) + '원', '반영 합계', String(c.effTotal) + '원'].map(csvSafe).join(','));
+  lines.push(['[요약]', '예상 대비 차이', (c.diff === 0 ? '동일' : (c.diff > 0 ? num(c.diff) + '원 많음' : num(-c.diff) + '원 적음')), '확정 금액 입력', c.hasActual + '개'].map(csvSafe).join(','));
+  lines.push(['[요약]', '신랑 분담', String(c.groomTotal) + '원', '신부 분담', String(c.brideTotal) + '원', '공동 항목', String(c.sharedTotal) + '원'].map(csvSafe).join(','));
+  lines.push(['[요약]', '식대 예상', String(c.mealCost) + '원', '총 예상 지출', String(c.grandTotal) + '원'].map(csvSafe).join(','));
+  lines.push(['[요약]', '예상 축의금', String(c.giftExpected) + '원', '축의금 반영 실부담', String(c.netBurden) + '원'].map(csvSafe).join(','));
+  lines.push(['[요약]', '식대 손익', (c.mealSurplus === 0 ? '0원' : (c.mealSurplus > 0 ? '흑자 ' + num(c.mealSurplus) + '원' : '적자 ' + num(-c.mealSurplus) + '원')), '손익분기 하객', (c.beGuests === null ? '불가' : c.beGuests + '명')].map(csvSafe).join(','));
+  return '\ufeff' + lines.join('\r\n') + '\r\n';
+}
+function buildPayCsv(){
+  var c = compute();
+  var head = ['번호','구분','항목명','납부일','D-day','금액','결제자','상태','메모'];
+  var lines = [head.map(csvSafe).join(',')];
+  c.payRows.forEach(function(r, i){
+    var p = r.p;
+    var stTxt = r.status === 'paid' ? '완료' : (r.status === 'overdue' ? '연체' : (r.status === 'soon' ? '임박' : (r.status === 'upcoming' ? '예정' : '날짜 미정')));
+    lines.push([String(i + 1), p.stage, p.name, p.due, ((!p.paid && p.due) ? ddayLabel(r.dday) : ''), String(p.amount), PAYERS[p.payer], stTxt, p.memo].map(csvSafe).join(','));
+  });
+  lines.push('');
+  lines.push(['[요약]', '납부 일정', S.payments.length + '건', '완료', c.paidCnt + '건', '완료 금액', String(c.paidTotal) + '원'].map(csvSafe).join(','));
+  lines.push(['[요약]', '미납', (S.payments.length - c.paidCnt) + '건', '미납 금액', String(c.unpaidTotal) + '원', '전체 금액', String(c.payTotal) + '원'].map(csvSafe).join(','));
+  lines.push(['[요약]', '연체', c.overdueCnt + '건', String(c.overdueAmt) + '원', '7일 내 임박', c.soonCnt + '건', String(c.soonAmt) + '원'].map(csvSafe).join(','));
+  lines.push(['[요약]', '신랑 결제 누계', String(c.groomPaid) + '원', '신부 결제 누계', String(c.bridePaid) + '원', '정산', (c.settle === 0 ? '없음' : (c.settle > 0 ? '신부→신랑 ' + num(c.settle) + '원' : '신랑→신부 ' + num(-c.settle) + '원'))].map(csvSafe).join(','));
+  return '\ufeff' + lines.join('\r\n') + '\r\n';
+}
+function jsonPayload(){
+  return { app: 'weddingbudget-kit', v: 1, exportedAt: new Date().toISOString(), settings: S.settings, items: S.items, payments: S.payments, checks: S.checks };
+}
+function downloadText(name, text, mime){
+  var blob = new Blob([text], { type: (mime || 'text/plain') + ';charset=utf-8' });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url; a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ try{ URL.revokeObjectURL(url); }catch(e){} }, 1500);
+}
+function exportBudgetCsv(){
+  if(DEMO) return;
+  downloadText('WeddingBudgetKit_예산표.csv', buildBudgetCsv(), 'text/csv');
+  toast('예산표 CSV를 내려받았습니다 (항목 ' + S.items.length + '개).');
+}
+function exportPayCsv(){
+  if(DEMO) return;
+  downloadText('WeddingBudgetKit_납부일정표.csv', buildPayCsv(), 'text/csv');
+  toast('납부일정표 CSV를 내려받았습니다 (납부 ' + S.payments.length + '건).');
+}
+function exportJson(){
+  if(DEMO) return;
+  downloadText('WeddingBudgetKit_백업_' + todayYmd() + '.json', JSON.stringify(jsonPayload(), null, 2), 'application/json');
+  toast('JSON 백업을 내려받았습니다.');
+}
+function importJsonText(text){
+  var o;
+  try{ o = JSON.parse(String(text)); }catch(e){ toast('JSON 파일을 읽을 수 없습니다.'); return false; }
+  if(!o || typeof o !== 'object' || o.app !== 'weddingbudget-kit'){ toast('이 도구의 JSON 백업 파일이 아닙니다.'); return false; }
+  if(o.v !== 1){ toast('지원하지 않는 백업 버전입니다.'); return false; }
+  if(!Array.isArray(o.items) || !Array.isArray(o.payments) || !Array.isArray(o.checks)){ toast('백업 파일에 예산·납부·체크리스트 자료가 없습니다.'); return false; }
+  S.settings = normalizeSettings(o.settings);
+  S.items = normalizeItems(o.items);
+  S.payments = normalizePayments(o.payments);
+  S.checks = normalizeChecks(o.checks);
+  applyDemoLimits();
+  saveAll();
+  EDIT_ITEM = null; EDIT_PAY = null;
+  clearItemForm(); updateItemFormUI(); clearPayForm(); updatePayFormUI();
+  $('payFilter').value = 'all';
+  renderAll();
+  toast('JSON 백업을 복원했습니다 (항목 ' + S.items.length + '개 · 납부 ' + S.payments.length + '건 · 체크 ' + S.checks.length + '개).');
+  return true;
+}
+function resetAll(){
+  try{ localStorage.removeItem(LS_SET); localStorage.removeItem(LS_ITEMS); localStorage.removeItem(LS_PAYS); localStorage.removeItem(LS_CHECKS); }catch(e){}
+  S = defaultState();
+  EDIT_ITEM = null; EDIT_PAY = null; delItem = null; delPay = null; delChk = null;
+  clearItemForm(); updateItemFormUI(); clearPayForm(); updatePayFormUI();
+  $('payFilter').value = 'all';
+  saveAll();
+  renderAll();
+  toast('모든 데이터를 초기화했습니다.');
+}
+
+/* ================= 예시 ================= */
+function sampleState(){
+  var T = todayYmd();
+  var settings = { groomName: '김도현', brideName: '박서연', weddingDate: '2027-04-24', venue: '그랜드웨딩홀 3층 그랜드홀',
+    targetBudget: 35000000, groomRatio: 50, guaranteed: 180, mealPrice: 42000, expectedGuests: 210, avgGift: 80000, recovery: 85 };
+  var items = [
+    { id: 'si1', cat: '예식장', name: '예식장 대관료', plan: 3000000, actual: 2800000, payer: 'shared', memo: '주말 낮 예식' },
+    { id: 'si2', cat: '스드메', name: '스튜디오 촬영', plan: 1800000, actual: 1700000, payer: 'groom', memo: '원본+수정본 20장' },
+    { id: 'si3', cat: '스드메', name: '드레스 대여', plan: 1500000, actual: 1500000, payer: 'bride', memo: '2벌+가봉 2회' },
+    { id: 'si4', cat: '스드메', name: '메이크업', plan: 700000, actual: 650000, payer: 'shared', memo: '신부+혼주' },
+    { id: 'si5', cat: '예물·예단', name: '예물 반지', plan: 2500000, actual: 2300000, payer: 'groom', memo: '커플링·예물 세트' },
+    { id: 'si6', cat: '예물·예단', name: '예단', plan: 3000000, actual: 3200000, payer: 'bride', memo: '이불·한복 포함' },
+    { id: 'si7', cat: '혼수·가전', name: '혼수 가전', plan: 5000000, actual: 4850000, payer: 'shared', memo: '냉장고·세탁기·TV' },
+    { id: 'si8', cat: '혼수·가전', name: '가구·침구', plan: 2500000, actual: 0, payer: 'shared', memo: '침대·소파 (견적만)' },
+    { id: 'si9', cat: '신혼여행', name: '신혼여행', plan: 4500000, actual: 4200000, payer: 'shared', memo: '발리 5박7일' },
+    { id: 'si10', cat: '청첩장·답례품', name: '청첩장·답례품', plan: 900000, actual: 0, payer: 'shared', memo: '종이 청첩장 200장' },
+    { id: 'si11', cat: '기타', name: '주례·사회·축가', plan: 400000, actual: 400000, payer: 'groom', memo: '축가 2곡' }
+  ];
+  var payments = [
+    { id: 'sp1', name: '예식장 계약금', stage: '계약금', due: '2026-06-20', amount: 600000, paid: true, payer: 'shared', memo: '2026-06-20 계약' },
+    { id: 'sp2', name: '스드메 스튜디오 계약금', stage: '계약금', due: '2026-07-15', amount: 300000, paid: true, payer: 'groom', memo: '스튜디오' },
+    { id: 'sp3', name: '드레스 계약금', stage: '계약금', due: '2026-08-10', amount: 450000, paid: true, payer: 'bride', memo: '드레스 2벌' },
+    { id: 'sp4', name: '예식장 중도금', stage: '중도금', due: addDays(T, -4), amount: 700000, paid: false, payer: 'shared', memo: '1차 중도금' },
+    { id: 'sp5', name: '스드메 잔금', stage: '잔금', due: addDays(T, 3), amount: 1500000, paid: false, payer: 'shared', memo: '촬영·드레스·메이크업 잔금' },
+    { id: 'sp6', name: '예물 잔금', stage: '잔금', due: addDays(T, 20), amount: 800000, paid: false, payer: 'groom', memo: '반지 완성 후' },
+    { id: 'sp7', name: '신혼여행 잔금', stage: '잔금', due: '2027-03-10', amount: 2000000, paid: false, payer: 'shared', memo: '항공·숙소 잔금' },
+    { id: 'sp8', name: '답례품 잔금', stage: '잔금', due: '2027-04-10', amount: 500000, paid: false, payer: 'bride', memo: '납품 2주 전' },
+    { id: 'sp9', name: '예식장 잔금', stage: '잔금', due: '2027-04-20', amount: 1500000, paid: false, payer: 'shared', memo: '예식 4일 전' }
+  ];
+  var checks = [
+    { id: 'sc1', title: '예식장 예약·계약', cat: '예식장', due: '2026-06-20', done: true },
+    { id: 'sc2', title: '스드메 3종 계약', cat: '스드메', due: '2026-08-10', done: true },
+    { id: 'sc3', title: '예단·예물 상견례 조율', cat: '예물·예단', due: addDays(T, -5), done: false },
+    { id: 'sc4', title: '청첩장 시안 확정', cat: '청첩장·답례품', due: addDays(T, 2), done: false },
+    { id: 'sc5', title: '혼수 가전 최종 발주', cat: '혼수·가전', due: addDays(T, 20), done: false },
+    { id: 'sc6', title: '신혼여행 항공·숙소 예약', cat: '신혼여행', due: '2027-01-15', done: false },
+    { id: 'sc7', title: '답례품 수량 확정', cat: '청첩장·답례품', due: '2027-03-20', done: false },
+    { id: 'sc8', title: '웨딩 스냅 촬영', cat: '스드메', due: '2027-03-06', done: false },
+    { id: 'sc9', title: '드레스 가봉', cat: '스드메', due: '2027-03-15', done: false },
+    { id: 'sc10', title: '예식장 최종 인원 확정', cat: '예식장', due: '2027-04-10', done: false },
+    { id: 'sc11', title: '주례·사회·축가 섭외', cat: '기타', due: '2027-02-28', done: true },
+    { id: 'sc12', title: '식전 영상·음원 전달', cat: '기타', due: '2027-04-17', done: false }
+  ];
+  return { settings: settings, items: items, payments: payments, checks: checks };
+}
+function applySample(){
+  var s = sampleState();
+  S = { settings: normalizeSettings(s.settings), items: normalizeItems(s.items), payments: normalizePayments(s.payments), checks: normalizeChecks(s.checks) };
+  applyDemoLimits();
+  EDIT_ITEM = null; EDIT_PAY = null; delItem = null; delPay = null; delChk = null;
+  clearItemForm(); updateItemFormUI(); clearPayForm(); updatePayFormUI();
+  $('payFilter').value = 'all';
+  saveAll();
+  renderAll();
+  toast('예시를 불러왔습니다 — 항목 ' + S.items.length + '개 · 납부 ' + S.payments.length + '건 · 체크 ' + S.checks.length + '개');
+  return true;
+}
+
+/* ================= 이벤트 ================= */
+function toast(msg){
+  var t = $('toast');
+  t.textContent = String(msg == null ? '' : msg);
+  t.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove('on'); }, 2800);
+}
+function doPrint(){ try{ window.print(); }catch(e){} }
+
+function bind(){
+  ['groomName', 'brideName', 'venue'].forEach(function(k){
+    var el = $(k);
+    el.addEventListener('input', function(){ S.settings[k] = el.value; saveSettings(); refreshAfterChange(); });
+    el.addEventListener('change', function(){ S.settings[k] = el.value; saveSettings(); refreshAfterChange(); });
+  });
+  $('weddingDate').addEventListener('input', function(){ S.settings.weddingDate = isYmd($('weddingDate').value) ? $('weddingDate').value : ''; saveSettings(); refreshAfterChange(); });
+  $('weddingDate').addEventListener('change', function(){ S.settings.weddingDate = isYmd($('weddingDate').value) ? $('weddingDate').value : ''; saveSettings(); refreshAfterChange(); });
+  ['guaranteed', 'mealPrice', 'expectedGuests', 'avgGift', 'targetBudget'].forEach(function(k){
+    var el = $(k);
+    function onNum(){ S.settings[k] = Math.max(0, toInt(el.value)); saveSettings(); refreshAfterChange(); }
+    el.addEventListener('input', onNum); el.addEventListener('change', onNum);
+  });
+  $('groomRatio').addEventListener('input', function(){ S.settings.groomRatio = clampInt($('groomRatio').value, 0, 100, 50); saveSettings(); refreshAfterChange(); });
+  $('groomRatio').addEventListener('change', function(){ S.settings.groomRatio = clampInt($('groomRatio').value, 0, 100, 50); saveSettings(); $('groomRatio').value = String(S.settings.groomRatio); refreshAfterChange(); });
+  $('recovery').addEventListener('input', function(){ S.settings.recovery = clampInt($('recovery').value, 0, 100, 85); saveSettings(); refreshAfterChange(); });
+  $('recovery').addEventListener('change', function(){ S.settings.recovery = clampInt($('recovery').value, 0, 100, 85); saveSettings(); $('recovery').value = String(S.settings.recovery); refreshAfterChange(); });
+  $('ratioChips').addEventListener('click', function(e){
+    var b = e.target && e.target.closest ? e.target.closest('button[data-ratio]') : null;
+    if(!b) return;
+    S.settings.groomRatio = clampInt(b.getAttribute('data-ratio'), 0, 100, 50);
+    $('groomRatio').value = String(S.settings.groomRatio);
+    saveSettings(); refreshAfterChange();
+  });
+  $('budgetAddBtn').addEventListener('click', function(){ submitItem(); });
+  $('budgetCancelBtn').addEventListener('click', cancelEditItem);
+  $('budgetBody').addEventListener('click', function(e){
+    var b = e.target && e.target.closest ? e.target.closest('button[data-bact]') : null;
+    if(!b) return;
+    var id = b.getAttribute('data-id'), act = b.getAttribute('data-bact');
+    if(act === 'edit') startEditItem(id);
+    else if(act === 'del') deleteItem(id);
+  });
+  $('payAddBtn').addEventListener('click', function(){ submitPayment(); });
+  $('payCancelBtn').addEventListener('click', cancelEditPayment);
+  $('payBody').addEventListener('click', function(e){
+    var b = e.target && e.target.closest ? e.target.closest('button[data-pact]') : null;
+    if(!b) return;
+    var id = b.getAttribute('data-id'), act = b.getAttribute('data-pact');
+    if(act === 'toggle') togglePayment(id);
+    else if(act === 'edit') startEditPayment(id);
+    else if(act === 'del') deletePayment(id);
+  });
+  $('payFilter').addEventListener('change', refreshAfterChange);
+  $('chkAddBtn').addEventListener('click', function(){ submitCheck(); });
+  $('chkStdBtn').addEventListener('click', function(){ loadStdChecklist(); });
+  $('checkBody').addEventListener('click', function(e){
+    var b = e.target && e.target.closest ? e.target.closest('button[data-cact]') : null;
+    if(!b) return;
+    if(b.getAttribute('data-cact') === 'del') deleteCheck(b.getAttribute('data-id'));
+  });
+  $('checkBody').addEventListener('change', function(e){
+    var cb = e.target;
+    if(cb && cb.getAttribute && cb.getAttribute('data-cact') === 'toggle') toggleCheck(cb.getAttribute('data-id'), cb.checked);
+  });
+  $('printBtn').addEventListener('click', doPrint);
+  $('printBtn2').addEventListener('click', doPrint);
+  $('sampleBtn').addEventListener('click', applySample);
+  var csvBtn = $('csvBtn'); if(csvBtn) csvBtn.addEventListener('click', exportBudgetCsv);
+  var payCsvBtn = $('payCsvBtn'); if(payCsvBtn) payCsvBtn.addEventListener('click', exportPayCsv);
+  var jsonBtn = $('jsonBtn'); if(jsonBtn) jsonBtn.addEventListener('click', exportJson);
+  var jsonFile = $('jsonFile');
+  if(jsonFile) jsonFile.addEventListener('change', function(){
+    var f = jsonFile.files && jsonFile.files[0];
+    if(!f) return;
+    var fr = new FileReader();
+    fr.onload = function(){ importJsonText(String(fr.result || '')); jsonFile.value = ''; };
+    fr.onerror = function(){ toast('파일을 읽을 수 없습니다.'); jsonFile.value = ''; };
+    fr.readAsText(f);
+  });
+  document.addEventListener('click', function(e){
+    var el = e.target && e.target.closest ? e.target.closest('[data-lock]') : null;
+    if(el){ toast(MSG[el.getAttribute('data-lock')] || MSG.lock || '잠겨 있습니다.'); }
+  });
+  $('resetBtn').addEventListener('click', function(){ $('resetConfirm').hidden = false; });
+  $('resetYes').addEventListener('click', function(){ $('resetConfirm').hidden = true; resetAll(); });
+  $('resetNo').addEventListener('click', function(){ $('resetConfirm').hidden = true; });
+  var dr = $('demo' + 'Reset');
+  if(dr) dr.addEventListener('click', function(){
+    try{ localStorage.removeItem(LS_SET); localStorage.removeItem(LS_ITEMS); localStorage.removeItem(LS_PAYS); localStorage.removeItem(LS_CHECKS); }catch(e){}
+    location.reload();
+  });
+  var rz = null;
+  window.addEventListener('resize', function(){ clearTimeout(rz); rz = setTimeout(fitCheck, 90); });
+}
+
+function init(){
+  loadState();
+  bind();
+  renderAll();
+  updateItemFormUI();
+  updatePayFormUI();
+  window.__WB__ = {
+    isDemo: function(){ return DEMO; },
+    state: function(){ return S; },
+    compute: compute,
+    itemAmount: itemAmount,
+    groomShareOf: groomShareOf,
+    payStatusOf: payStatusOf,
+    checkStatusOf: checkStatusOf,
+    ddayLabel: ddayLabel,
+    csvSafe: csvSafe,
+    buildBudgetCsv: buildBudgetCsv,
+    buildPayCsv: buildPayCsv,
+    jsonPayload: jsonPayload,
+    importJsonText: importJsonText,
+    submitItem: submitItem,
+    startEditItem: startEditItem,
+    cancelEditItem: cancelEditItem,
+    deleteItem: deleteItem,
+    submitPayment: submitPayment,
+    startEditPayment: startEditPayment,
+    cancelEditPayment: cancelEditPayment,
+    togglePayment: togglePayment,
+    deletePayment: deletePayment,
+    submitCheck: submitCheck,
+    toggleCheck: toggleCheck,
+    deleteCheck: deleteCheck,
+    loadStdChecklist: loadStdChecklist,
+    applySample: applySample,
+    sampleState: sampleState,
+    resetAll: resetAll,
+    renderAll: renderAll,
+    refreshAfterChange: refreshAfterChange,
+    fitCheck: fitCheck,
+    setToday: setToday,
+    todayYmd: todayYmd,
+    addDays: addDays,
+    diffDays: diffDays,
+    weekdayKo: weekdayKo,
+    pct1: pct1,
+    num: num,
+    normalizeSettings: normalizeSettings,
+    normalizeItem: normalizeItem,
+    normalizePayment: normalizePayment,
+    normalizeCheck: normalizeCheck,
+    CATS: CATS, STAGES: STAGES, PAYERS: PAYERS, SIM_RATES: SIM_RATES, STD_CHECKLIST: STD_CHECKLIST, SOON_DAYS: SOON_DAYS
+  };
+}
+if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+else init();
+})();
+
+</script>
+<!--TB-FUNNEL-->
+<section class="tbf" id="tbFunnel" aria-label="정식판 구매 안내">
+<style>
+.tbf{max-width:1120px;margin:18px auto 0;padding:0 12px 8px;font-family:inherit;color:#0f1b2d;line-height:1.6;text-align:left}
+.tbf *{box-sizing:border-box}
+.tbf-card{border:1px solid #d9e3ee;border-radius:16px;background:#ffffff;padding:18px 16px;box-shadow:0 8px 22px rgba(15,27,45,.06)}
+.tbf-kicker{display:inline-block;font-size:12px;font-weight:800;color:#0e5b48;background:#e8f7f0;border:1px solid #bfe3d4;border-radius:999px;padding:4px 10px;margin:0 0 10px}
+.tbf h2{font-size:20px;line-height:1.3;margin:0 0 6px;letter-spacing:-.02em;color:#0f1b2d}
+.tbf-sub{font-size:13.5px;color:#475569;margin:0 0 12px}
+.tbf-trust{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:0;margin:0 0 14px}
+.tbf-trust li{font-size:12.5px;font-weight:700;color:#0f1b2d;background:#f3f7fb;border:1px solid #dbe5f0;border-radius:10px;padding:8px 10px;min-width:0;word-break:keep-all}
+.tbf-cmp{width:100%;border-collapse:collapse;margin:0 0 14px;font-size:12.5px;table-layout:fixed}
+.tbf-cmp th,.tbf-cmp td{border:1px solid #dbe5f0;padding:8px 8px;text-align:left;vertical-align:top;word-break:keep-all;overflow-wrap:anywhere}
+.tbf-cmp thead th{background:#f3f7fb;font-size:12px}
+.tbf-cmp th:first-child{width:24%}
+.tbf-cmp .win{background:#f1fbf6;font-weight:800;color:#0e5b48}
+.tbf-btns{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 8px}
+.tbf-btns a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 18px;border-radius:12px;font-size:14.5px;font-weight:900;text-decoration:none;text-align:center;line-height:1.35}
+.tbf-buy{flex:1 1 260px;background:#0e5b48;color:#ffffff !important}
+.tbf-alt{flex:1 1 160px;border:1px solid #c2d0dd;background:#ffffff;color:#0f1b2d !important}
+.tbf-note{font-size:11.5px;color:#64748b;margin:0}
+.tbf-faq{margin:14px 0 0;border-top:1px dashed #d9e3ee;padding-top:12px}
+.tbf-faq h3{font-size:15px;margin:0 0 6px;color:#0f1b2d}
+.tbf-faq details{border:1px solid #dbe5f0;border-radius:10px;padding:10px 12px;margin:6px 0;background:#fbfdff}
+.tbf-faq summary{font-size:13px;font-weight:800;cursor:pointer;color:#0f1b2d}
+.tbf-faq details p{font-size:12.5px;color:#475569;margin:6px 0 0}
+@media(max-width:600px){.tbf-trust{grid-template-columns:1fr}.tbf h2{font-size:18px}.tbf-cmp{font-size:11.5px}.tbf-cmp th,.tbf-cmp td{padding:6px 6px}}
+#tbSticky{position:fixed;left:0;right:0;bottom:0;z-index:9999;display:none;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid #d9e3ee;box-shadow:0 -6px 18px rgba(15,27,45,.12);font-family:inherit;text-align:left}
+#tbSticky.on{display:block}
+#tbSticky .in{max-width:1120px;margin:0 auto;display:flex;align-items:center;gap:8px}
+#tbSticky .tx{flex:1 1 auto;min-width:0;font-size:12px;line-height:1.35;color:#0f1b2d;font-weight:700;overflow:hidden;text-overflow:ellipsis}
+#tbSticky .tx b{display:block;font-size:13px;color:#0e5b48}
+#tbSticky a.go{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:10px;background:#0e5b48;color:#ffffff !important;font-size:13.5px;font-weight:900;text-decoration:none;white-space:nowrap}
+#tbSticky button.x{flex:0 0 auto;width:36px;height:44px;border:0;background:transparent;color:#64748b;font-size:18px;cursor:pointer}
+@media print{#tbSticky{display:none !important}}
+</style>
+<div class="tbf-card">
+  <span class="tbf-kicker">정식판 9,000원 · 1회 결제 · 평생 사용</span>
+  <h2>웨딩예산킷 정식판 — 체험판에서 확인하셨다면, 이제 제한 없이 쓰세요.</h2>
+  <p class="tbf-sub">설치·회원가입 없이 파일 하나로 동작합니다. 체험판의 모든 제한이 풀리고, 결제 후 바로 내려받아 지금부터 계속 씁니다.</p>
+  <ul class="tbf-trust">
+    <li>✓ 결제 즉시 다운로드 (크티)</li>
+    <li>✓ 1회 결제 · 평생 사용</li>
+    <li>✓ 설치·회원가입 없음</li>
+    <li>✓ 입력 자료 서버 전송 0</li>
+  </ul>
+  <table class="tbf-cmp">
+    <thead><tr><th>비교</th><th>체험판 (무료)</th><th class="win">정식판 (9,000원)</th></tr></thead>
+    <tbody>
+      <tr><td>가격</td><td>0원</td><td class="win">9,000원 · 1회 결제</td></tr>
+      <tr><td>사용 기간</td><td>무제한</td><td class="win">평생 소장 (파일 1개)</td></tr>
+      <tr><td>기능 제한</td><td>일부 제한·체험판 표시</td><td class="win">모든 제한 해제</td></tr>
+      <tr><td>받는 방법</td><td>지금 이 페이지</td><td class="win">크티 결제 즉시 다운로드 · 코드마켓 평일 24시간 이내 전달</td></tr>
+      <tr><td>설치·회원가입</td><td>없음</td><td class="win">없음 (동일)</td></tr>
+    </tbody>
+  </table>
+  <div class="tbf-btns">
+    <a class="tbf-buy" href="https://ctee.kr/item/store/130824" target="_blank" rel="noopener">크티에서 구매 — 9,000원 (즉시 다운로드) →</a>
+    <a class="tbf-alt" href="https://code-market.kr/resources/웨딩예산킷-결혼-준비-예산-신랑신부-분담-납부-d-day-식대-손익분기-a4-예산표-omqb" target="_blank" rel="noopener">코드마켓에서 보기</a>
+  </div>
+  <p class="tbf-note">크티: 결제 즉시 다운로드 · 코드마켓: 결제 확인 후 평일 24시간 이내 판매자 전달 · 문의·환불은 판매처 규정 기준입니다.</p>
+  <div class="tbf-faq"><h3>구매 전 자주 묻는 질문</h3><details><summary>정식판은 어떻게 받나요?</summary><p>크티에서는 결제 즉시 다운로드로 받고, 코드마켓에서는 결제 확인 후 평일 24시간 이내에 판매자가 전달합니다. 받은 파일 하나를 브라우저에서 열면 바로 씁니다.</p></details><details><summary>설치나 회원가입이 필요한가요?</summary><p>아니요. 설치·회원가입·로그인 없이 브라우저에서 파일 하나만 열면 됩니다.</p></details><details><summary>어떤 기기에서 쓸 수 있나요?</summary><p>PC·태블릿·휴대폰의 최신 브라우저에서 동작합니다. 현장에서 휴대폰으로 열어 바로 쓸 수 있습니다.</p></details><details><summary>입력한 자료는 서버로 전송되나요?</summary><p>아니요. 모든 계산과 처리는 지금 쓰는 브라우저 안에서만 이루어지고 서버로 전송되지 않습니다.</p></details><details><summary>결제 후 환불·문의는 어떻게 하나요?</summary><p>결제·환불은 판매처(크티·코드마켓)의 규정에 따르며, 상품 문의는 판매처 메시지로 남겨 주세요.</p></details></div>
+</div>
+</section>
+<!--/TB-FUNNEL-->
+
+<!--TB-SIBLINGS-->
+<section class="tbsib" id="siblings" aria-label="함께 쓰는 무료 도구">
+  <h2>함께 쓰는 무료 도구</h2>
+  <p class="tbsib-lead">같이 쓰면 좋은 도구입니다. 모두 설치·회원가입 없이 브라우저에서만 동작하고, 입력 내용은 서버로 전송되지 않습니다.</p>
+  <div class="tbsib-grid">
+    <a class="tbsib-item" href="https://ellootools.com/quotekit-demo/" target="_blank" rel="noopener"><b>견적킷 QuoteKit</b><span>시공·인테리어 견적서 — 원가·마진·부가세·한글 금액과 A4 견적서 PDF</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/launchcheck/" target="_blank" rel="noopener"><b>LaunchCheck</b><span>출시 전 개인정보 처리방침·AI 고지 초안과 점검 결과</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/receiptkit/" target="_blank" rel="noopener"><b>영수증킷 ReceiptKit</b><span>영수증·카드내역을 경비 CSV로 — 계약서 위험 조항도 표시</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/fieldlog/" target="_blank" rel="noopener"><b>현장로그 FieldLog</b><span>현장 사진을 넣으면 사진+설명이 정리된 A4 작업일지 PDF</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/shiftcheck/" target="_blank" rel="noopener"><b>ShiftCheck</b><span>3교대 근무표의 중복·최소 휴식·주휴 위반을 브라우저에서 검사</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/yearend-kit/" target="_blank" rel="noopener"><b>연말정산 서류 취합</b><span>직원별 제출 현황과 독촉 문구 — 주민등록번호·금액 저장 없음</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/bidmargin/" target="_blank" rel="noopener"><b>낙찰계산킷 BidMargin Kit</b><span>경매 입찰 전 실질 총매입원가·취득세·최대 입찰가 계산</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/sellerpick/" target="_blank" rel="noopener"><b>셀러픽킷 SellerPick Kit</b><span>상품명 SEO·썸네일 규격·마진·손익분기 ROAS·상품 CSV 정리</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/datapick/" target="_blank" rel="noopener"><b>데이터픽킷 DataPick Kit</b><span>SEO 점검·표 추출·CSV 병합·PDF 병합과 텍스트 추출</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/orderkit/" target="_blank" rel="noopener"><b>발주변환킷 OrderKit</b><span>의뢰사 주문 표를 5대 택배사 CSV로 — 합포장·수식 방어</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/sessionkit/" target="_blank" rel="noopener"><b>회차킷 SessionKit</b><span>학원·필라테스 수강권 회차·출결·홀딩·미납 관리</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/subtitlekit/" target="_blank" rel="noopener"><b>자막픽킷 SubtitlePick Kit</b><span>SRT·VTT 자막 오류 진단·싱크·줄바꿈·용어 일괄 치환</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/adcheck/" target="_blank" rel="noopener"><b>협찬검수킷 AdCheckKit</b><span>공정위 표시 문구·위험 표현 87종·UTM/QR·해시태그 검수</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/rentkit/" target="_blank" rel="noopener"><b>임대정산킷 RentKit</b><span>호실 계약·관리비 안분·월세 수납·퇴실 정산 — 개인 임대인</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/laborcheck/" target="_blank" rel="noopener"><b>노무계약킷 LaborCheckKit</b><span>주휴·연차·퇴직금·4대보험 실수령·표준근로계약서 A4 인쇄</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/detailcut/" target="_blank" rel="noopener"><b>상세컷킷 DetailCutKit</b><span>상세페이지 긴 이미지 자동 분할·여백 트리밍·용량 최적화</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/clubsplit/" target="_blank" rel="noopener"><b>총무정산킷 ClubSplitKit</b><span>동호회·모임 회비·지출 더치페이·미납 독촉문·A4 정산표</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/lessonroll/" target="_blank" rel="noopener"><b>회차출결킷 LessonRollKit</b><span>공부방·PT·미용실 회차권 차감·보강·재등록 문자</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/freebill/" target="_blank" rel="noopener"><b>프리랜서정산킷 FreeBillKit</b><span>3.3% 원천징수·분할 입금·미수금 독촉·A4 견적서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/sitedoc/" target="_blank" rel="noopener"><b>현장공무킷 SiteDocKit</b><span>작업일보·일용직 노무비(15만 원 공제)·자재검수·A4 사진대지</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/menumargin/" target="_blank" rel="noopener"><b>메뉴마진킷 MenuMarginKit</b><span>카페·음식점 메뉴 원가·배달 수수료 반영 실마진과 목표 마진 역산</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/shiftroster/" target="_blank" rel="noopener"><b>교대근무킷 ShiftRosterKit</b><span>3교대 근무표·주휴·야간·연장수당·4대보험·A4 급여명세서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/receipt2csv/" target="_blank" rel="noopener"><b>Receipt2CSV (EN)</b><span>영수증 사진을 QuickBooks·Xero용 CSV로 바꾸는 글로벌 도구</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/importmargin/" target="_blank" rel="noopener"><b>직구마진킷 ImportMarginKit</b><span>해외구매대행 원가·관세·부가세·마켓 수수료·마진 계산</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/docform/" target="_blank" rel="noopener"><b>서식문서킷 DocFormKit</b><span>재직·경력·퇴직증명서·위임장·차용증·합의서 12종 A4 문서 즉시 인쇄</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/aptadmin/" target="_blank" rel="noopener"><b>단지관리킷 AptAdminKit</b><span>아파트 시설점검·하자보수·장기수선충당금·비교견적·A4 보고서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/revisit/" target="_blank" rel="noopener"><b>예약리콜킷 RevisitKit</b><span>미용실·네일 1인샵 시술 주기 리콜·정액권 잔액·카톡 문구 관리</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/localpdf/" target="_blank" rel="noopener"><b>로컬PDF킷 LocalPDFKit</b><span>PDF 합치기·나누기·회전·워터마크·이미지 PDF — 서버 업로드 0</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/cardnews/" target="_blank" rel="noopener"><b>카드뉴스킷 CardNewsKit</b><span>1080×1080·1080×1350 인스타·블로그 카드뉴스 제작과 PNG·ZIP 저장</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/biztrip/" target="_blank" rel="noopener"><b>출장경비킷 BizTripKit</b><span>출장 유류비·통행료·숙박·식대 정산과 A4 지출결의서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/giftledger/" target="_blank" rel="noopener"><b>경조사맞교환킷 GiftLedgerKit</b><span>축의금·부의금 장부, 사람별 주고받은 내역 검색과 내 행사 정산</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/propbrief/" target="_blank" rel="noopener"><b>부동산브리핑킷 PropBriefKit</b><span>매물 비교·취득세·중개보수·대출 한도·수익률 계산과 A4 매물 브리핑서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/seatplan/" target="_blank" rel="noopener"><b>행사좌석킷 SeatPlanKit</b><span>결혼식·세미나 하객 좌석 배치·정원 초과 경고·A4 좌석 배치도·안내 명단표 인쇄</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/blurkit/" target="_blank" rel="noopener"><b>사진가림킷 PhotoBlurKit</b><span>얼굴·번호판·주소·계좌번호 가림 + EXIF 위치정보 자동 삭제</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/wagereverse/" target="_blank" rel="noopener"><b>인건비역산킷 WageReverseKit</b><span>실수령액에서 세전 월급·사업주 4대보험·퇴직충당금 역산과 A4 인건비 내역서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/careguide/" target="_blank" rel="noopener"><b>시술안내킷 CareGuideKit</b><span>피부·네일·헤어·필라테스 시술 후 주의사항과 재방문 안내문·A4 안내지</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/freightrate/" target="_blank" rel="noopener"><b>운임단가킷 FreightRateKit</b><span>화물·용달·택배 운임·부피중량·팔레트 적재 계산과 A4 운임 견적서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/tripsplit/" target="_blank" rel="noopener"><b>여행정산킷 TripSplitKit</b><span>다통화 여행 경비·멤버 가중치·최소 송금 경로와 A4 정산서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/foodlabel/" target="_blank" rel="noopener"><b>식자재라벨킷 FoodLabelKit</b><span>식품 표시사항·알레르기 19종·소비기한·영양성분 A4 라벨지 인쇄</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/utmkit/" target="_blank" rel="noopener"><b>마케팅링크킷 UTMKit</b><span>인스타·블로그·유튜브·카톡 UTM 링크 8채널 일괄 생성·규칙 검증·QR 코드</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/legalnotice/" target="_blank" rel="noopener"><b>내용증명킷 LegalNoticeKit</b><span>상황별 8대 내용증명 자동 작성·지연이자 계산·우체국 A4 3통 인쇄</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/studyloop/" target="_blank" rel="noopener"><b>회독오답킷 StudyLoopKit</b><span>에빙하우스 복습(D+1·3·7·14·30)·교재 회독 진도·오답 원인 분석·A4 오답 시험지</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/sitegantt/" target="_blank" rel="noopener"><b>공정일정킷 SiteGanttKit</b><span>공사 공정표 간트차트 자동 생성·휴일 제외·A4 공정표 인쇄</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/grouppay/" target="_blank" rel="noopener"><b>공구입금킷 GroupPayKit</b><span>공구 주문·은행 입금 자동 대조·미입금 독촉 문자·송장 CSV·A4 정산 대장</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/stockexpiry/" target="_blank" rel="noopener"><b>재고기한킷 StockExpiryKit</b><span>재고 입출고·유통기한 D-Day 경보·안전재고 부족·FIFO 출고·A4 발주서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/drivelog/" target="_blank" rel="noopener"><b>차량운행킷 DriveLogKit</b><span>업무용 승용차 운행기록부 자동 작성·업무사용비율·연 1,500만 원 한도 경보·A4 인쇄</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/auctionbid/" target="_blank" rel="noopener"><b>경매역산킷 AuctionBidKit</b><span>경매 입찰 전 배당표·인수권리(대항력)·취득세·최대 입찰가 역산</span></a>
+  </div>
+</section>
+<!--/TB-SIBLINGS-->
+
+
+<div id="tbSticky" role="complementary" aria-label="정식판 구매">
+  <div class="in">
+    <div class="tx">웨딩예산킷 정식판<b>9,000원 · 결제 즉시 다운로드</b></div>
+    <a class="go" href="https://ctee.kr/item/store/130824" target="_blank" rel="noopener">정식판 구매 →</a>
+    <button class="x" type="button" aria-label="닫기">×</button>
+  </div>
+</div>
+<script>
+(function(){
+  try{
+    var bar=document.getElementById('tbSticky'); if(!bar) return;
+    var closed=false;
+    var xb=bar.querySelector('.x'); if(xb) xb.addEventListener('click',function(){closed=true;bar.classList.remove('on');});
+    function vis(el){ if(!el) return false; var r=el.getBoundingClientRect(); return r.top < window.innerHeight && r.bottom > 0; }
+    function upd(){
+      if(closed){return;}
+      var y=window.scrollY||document.documentElement.scrollTop||0;
+      var show=(y>420) && !vis(document.getElementById('tbFunnel')) && !vis(document.getElementById('notify'));
+      if(show) bar.classList.add('on'); else bar.classList.remove('on');
+    }
+    window.addEventListener('scroll',upd,{passive:true});
+    window.addEventListener('resize',upd);
+    upd();
+  }catch(e){}
+})();
+</script>
+<!--/TB-STICKY-->
+
+<!--ELLOO-BRAND-FOOTER-->
+<style>@media print{#ellooBrandFooter{display:none!important}}</style>
+<div id="ellooBrandFooter" style="max-width:1120px;margin:18px auto 0;padding:14px 14px 20px;border-top:1px solid #e2e8f0;color:#64748b;font-family:system-ui,-apple-system,'Malgun Gothic','Apple SD Gothic Neo',sans-serif;font-size:12.5px;line-height:1.7;text-align:center">
+  <b style="color:#0f172a">엘루툴즈 (Elloo Tools)</b> · 공식 사이트 <a href="https://ellootools.com" style="color:#0e5b48;font-weight:700;text-decoration:underline">ellootools.com</a> · 문의 <a href="mailto:ellootools@gmail.com" style="color:#0e5b48;text-decoration:underline">ellootools@gmail.com</a>
+</div>
+<!--/ELLOO-BRAND-FOOTER-->
+</body>
+</html>

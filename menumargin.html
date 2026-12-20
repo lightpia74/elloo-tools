@@ -1,0 +1,1810 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>메뉴마진킷 — 레시피 원가·배달 수수료·실마진·적정 판매가 계산 (MenuMarginKit)</title>
+<meta name="description" content="카페·음식점·디저트·베이커리·배달 매장 사장님용 메뉴 마진 계산 웹앱. 재료 1g·1ml·1개당 실단가(로스율 반영), 레시피·포장재 원가, 홀·포장·배민·쿠팡이츠·요기요 수수료·부가세·배달비 반영 순마진 비교, 목표 마진율 판매가 역산, 원가 인상 시뮬레이션, A4 메뉴별 원가표 인쇄까지 브라우저에서만 처리하고 서버로 전송하지 않습니다.">
+<style>
+  :root{--ink:#0f1b2d;--ink2:#3a4b61;--muted:#66788c;--line:#dbe2ec;--line2:#c3cedd;--bg:#f1f4f9;--card:#fff;--accent:#1d4f91;--accent2:#173e73;--ok:#0f7b4f;--okbg:#e6f6ee;--warn:#9a5405;--warnbg:#fdf1e1;--bad:#b42318;--badbg:#fdecea;--info:#0b5cad;--infobg:#e8f1fb;--shadow:0 1px 2px rgba(16,32,46,.05),0 10px 26px rgba(16,32,46,.06)}
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-text-size-adjust:100%;overflow-wrap:anywhere}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 12px 90px}
+  header.top{background:linear-gradient(135deg,#0d1a33 0%,#1b3765 56%,#1d4f91 100%);color:#fff;padding:16px 12px}
+  header.top .wrap{padding:0;max-width:1116px}
+  .brandline{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .brand{display:inline-block;font-size:12.5px;font-weight:900;color:#12305c;background:#fff;border-radius:7px;padding:3px 9px;letter-spacing:.02em}
+  .branden{font-size:11.5px;font-weight:800;color:#bcd3f3;letter-spacing:.05em}
+  .ver{font-size:10.5px;font-weight:800;color:#dbe8fb;background:rgba(255,255,255,.14);border-radius:999px;padding:2px 8px}
+  header.top h1{font-size:21px;margin:8px 0 5px;letter-spacing:-.02em;line-height:1.3}
+  .lead{font-size:13px;color:#d2e0f3;margin:0;line-height:1.68;max-width:920px}
+  .lead b{color:#fff}
+  .toprow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:11px}
+  header.top button.primary{background:#fff;border-color:#fff;color:#12305c}
+  header.top button.primary:hover{background:#eef4fc}
+  .privacy{display:inline-block;font-size:12px;font-weight:800;color:#c5f3dd;background:rgba(255,255,255,.12);border-radius:999px;padding:4px 10px}
+  .quickstart{margin-top:10px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#e2ebf5;border-radius:10px;padding:8px 12px;font-size:12.5px;line-height:1.65}
+  .quickstart b{color:#fff;margin-right:6px}
+  .why{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+  .why div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:8px 10px;min-width:0}
+  .why b{display:block;font-size:12.5px;color:#fff;font-weight:900}
+  .why span{display:block;font-size:11px;color:#cfe0f3;line-height:1.5;margin-top:2px}
+  .disc{font-size:11.5px;color:#7a5a12;background:#fff8e6;border:1px solid #efd48a;border-radius:8px;padding:7px 10px;line-height:1.6;margin:10px 0 0}
+  header.top .disc{color:#ffe9b8;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18)}
+  .card{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0;box-shadow:var(--shadow)}
+  h2{font-size:15px;margin:0 0 8px;letter-spacing:-.01em}
+  h3{font-size:13px;margin:12px 0 6px}
+  .sub{font-size:12px;color:var(--muted);line-height:1.6;margin:0 0 8px}
+  .sub b{color:var(--ink2)}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}
+  label{display:block;font-size:12px;font-weight:700;color:var(--ink2);margin-bottom:4px}
+  .field{flex:1 1 140px;min-width:0}
+  .field.wide{flex:2 1 220px}
+  input[type=text],input[type=email],input[type=number],input[type=month],input[type=date],select,textarea{width:100%;font:inherit;font-size:14px;padding:9px 10px;border:1px solid var(--line2);border-radius:9px;background:#fff;color:var(--ink);min-width:0}
+  input:focus-visible,button:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  button{font:inherit;font-weight:800;border-radius:10px;border:1px solid var(--line2);background:#fff;color:var(--ink);padding:9px 13px;cursor:pointer;min-height:42px}
+  button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  button.primary:hover{background:var(--accent2)}
+  button.ghost{background:#fff}
+  button.sm{min-height:32px;padding:4px 9px;font-size:12px;font-weight:800;border-radius:8px}
+  button.big{min-height:46px;padding:11px 18px;font-size:14.5px}
+  button:active{transform:translateY(1px)}
+  button:disabled{opacity:.45;cursor:not-allowed}
+  .hint{font-size:11.5px;color:var(--muted);line-height:1.6;margin:7px 0 0}
+  .hint b{color:var(--ink2)}
+  .tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0 0}
+  .tabs.five{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .tab{display:flex;flex-direction:column;align-items:flex-start;gap:1px;border:1px solid var(--line2);background:#fff;border-radius:13px;padding:10px 12px;text-align:left;cursor:pointer;min-height:62px;font:inherit;color:var(--ink);position:relative}
+  .tab i{font-style:normal;font-size:11px;font-weight:900;color:var(--accent);background:#e9f1fb;border-radius:6px;padding:1px 6px;position:absolute;right:9px;top:9px}
+  .tab b{font-size:13.5px;font-weight:900;letter-spacing:-.02em;padding-right:26px}
+  .tab span{font-size:11px;color:var(--muted);font-weight:700}
+  .tab.on{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 8px 18px rgba(29,79,145,.26)}
+  .tab.on span{color:#d6e2f7}
+  .tab.on i{background:rgba(255,255,255,.22);color:#fff}
+  .tabpane{display:none}
+  .tabpane.on{display:block}
+  .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+  .chip{font:inherit;font-size:12.5px;font-weight:800;border:1px solid var(--line2);background:#fff;border-radius:999px;padding:7px 12px;cursor:pointer;min-height:36px;color:var(--ink)}
+  .chip:hover{border-color:var(--accent)}
+  .chip.on{background:#eaf1fc;border-color:var(--accent);color:var(--accent)}
+  .filechip{display:inline-flex;align-items:center;cursor:pointer;margin:0;background:#fff;border:1px solid var(--line2);border-radius:999px;padding:7px 12px;font-size:12.5px;font-weight:800;min-height:36px}
+  .filechip input{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+  .tblwrap{overflow-x:auto;max-width:100%}
+  table.data{width:100%;border-collapse:collapse;font-size:12.5px}
+  table.data th,table.data td{padding:6px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+  table.data th{font-size:11px;color:var(--muted);font-weight:800;white-space:nowrap;background:#f7fafd}
+  table.data td.num,table.data th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  table.data td.nw,table.data th.nw{white-space:nowrap}
+  table.data.ing{min-width:840px}
+  table.data.menus{min-width:1020px}
+  table.data.ch{min-width:1020px}
+  table.data.matrix{min-width:940px}
+  table.data.chset{min-width:780px}
+  table.data.sim{min-width:1000px}
+  table.data tr.bad td{background:#fff7f6}
+  table.data tr.warn td{background:#fffdf5}
+  table.data tr.muted td{background:#f7f9fc;color:var(--muted)}
+  table.data tr.best td{background:#f0fbf5}
+  table.data tr.total td{border-top:2px solid #9fb3c6;font-weight:900;background:#f3f8fd}
+  table.data td .sub2{display:block;font-size:10.5px;color:var(--muted);font-weight:700;margin-top:1px}
+  .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+  .kpis.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .kpi{border:1px solid var(--line);border-radius:11px;padding:9px 10px;min-width:0;background:#fff}
+  .kpi span{display:block;font-size:11px;color:var(--muted);font-weight:800}
+  .kpi b{display:block;font-size:17px;font-variant-numeric:tabular-nums;letter-spacing:-.02em;margin-top:1px;overflow-wrap:anywhere}
+  .kpi i{display:block;font-style:normal;font-size:10.5px;color:var(--muted);line-height:1.4;margin-top:2px}
+  .kpi.hero{background:#17315a;border-color:#17315a;color:#fff}
+  .kpi.hero span,.kpi.hero i{color:#b9cdea}
+  .kpi.hero b{color:#fff}
+  .kpi.bad{border-color:#f0a39a;background:#fff7f6}
+  .kpi.bad b{color:var(--bad)}
+  .kpi.warn{border-color:#efd48a;background:#fffaf0}
+  .kpi.warn b{color:var(--warn)}
+  .kpi.ok{border-color:#9fd8bd;background:#f4fdf8}
+  .kpi.ok b{color:var(--ok)}
+  .alertbar{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;align-items:center;min-height:20px}
+  .badge{display:inline-block;font-size:10.5px;font-weight:900;border-radius:999px;padding:2px 7px;white-space:nowrap}
+  .badge.ok{background:var(--okbg);color:var(--ok)}
+  .badge.warn{background:var(--warnbg);color:var(--warn)}
+  .badge.bad{background:var(--badbg);color:var(--bad)}
+  .badge.info{background:var(--infobg);color:var(--info)}
+  .badge.mute{background:#eef2f7;color:var(--muted)}
+  .mg-ok{color:var(--ok)}
+  .mg-warn{color:var(--warn)}
+  .mg-bad{color:var(--bad)}
+  .undobar{margin-top:8px;background:#eef4fc;border:1px solid #bdd3ee;border-radius:10px;padding:8px 11px;font-size:12.5px;font-weight:700;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .lockcard{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border:1px dashed #c2d0dd;border-radius:11px;padding:10px 12px;margin-top:10px;background:#f9fbfd}
+  .lockcard .lk-t{flex:1 1 220px;min-width:0}
+  .lockcard b{display:block;font-size:13px}
+  .lockcard .lk-d{display:block;font-size:11.5px;color:var(--muted);line-height:1.5;margin-top:2px}
+  .empty{padding:12px 6px;color:var(--muted);font-size:12.5px;line-height:1.7}
+  .outbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+  .recipe-row{display:grid;grid-template-columns:minmax(0,1fr) 84px 46px 96px 34px;gap:6px;margin-top:6px;align-items:center}
+  .recipe-row select,.recipe-row input{padding:7px 8px !important;font-size:13px !important}
+  .recipe-row button,.pack-row button{padding:4px 0 !important;min-height:32px;width:34px}
+  .recipe-row .unit-lbl{font-size:11.5px;font-weight:800;color:var(--muted);white-space:nowrap}
+  .recipe-row .cost-lbl{font-size:12px;font-weight:800;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .pack-row{display:grid;grid-template-columns:minmax(0,1fr) 120px 34px;gap:6px;margin-top:6px;align-items:center}
+  .pack-row input{padding:7px 8px !important;font-size:13px !important}
+  .chs-in{width:88px;text-align:right;padding:6px 8px !important;font-size:13px !important;font-variant-numeric:tabular-nums}
+  .revout{margin-top:10px;background:#f3f8fd;border:1px solid #bdd3ee;border-radius:11px;padding:11px 13px;font-size:13px;line-height:1.7;color:var(--ink2)}
+  .revout b{color:var(--ink)}
+  .revout .rv-big{font-size:18px;color:#12305c;letter-spacing:-.02em}
+  .sheet{background:#fff;border:1px solid var(--line2);border-radius:12px;padding:22px 24px;max-width:820px;color:#111;margin-top:12px}
+  .sheet .sheet-head{border-bottom:2px solid #222;padding-bottom:10px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap}
+  .sheet .sheet-head h1{font-size:22px;margin:0;letter-spacing:.14em}
+  .sheet .sheet-sub{font-size:12px;color:#444;font-weight:700}
+  .sheet h2.sheet-h{font-size:13px;margin:14px 0 6px;padding-left:7px;border-left:4px solid #1d4f91}
+  .sheet table.sheet-tbl{width:100%;border-collapse:collapse;font-size:11.5px;table-layout:fixed}
+  .sheet table.sheet-tbl th,.sheet table.sheet-tbl td{border:1px solid #aaa;padding:4px 5px;word-break:break-word;vertical-align:middle}
+  .sheet table.sheet-tbl th{background:#f1f4f9;font-weight:800;text-align:left;font-size:10.5px}
+  .sheet table.sheet-tbl th.num,.sheet table.sheet-tbl td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .sheet table.sheet-tbl td.num b{font-weight:800}
+  .sheet table.sheet-tbl td .subn{font-size:10px;color:#555}
+  .sheet .sheet-memo{font-size:12px;margin:10px 0 0}
+  .sheet .sheet-note{font-size:10.5px;color:#555;line-height:1.55;margin:8px 0 0}
+  .sheet .sheet-sign{margin-top:14px;font-size:12px}
+  .sheet .signlabel{font-weight:800;font-size:12px}
+  .sheet .signline{display:inline-block;border-bottom:1.4px solid #222;height:16px;width:140px;vertical-align:bottom;margin-left:6px}
+  .sheet .wm{display:block;text-align:center;font-size:12px;font-weight:900;color:#b42318;border:1.5px dashed #b42318;border-radius:6px;padding:5px 8px;margin:0 0 10px;letter-spacing:.02em}
+  #toast{position:fixed;left:50%;bottom:18px;transform:translate(-50%,20px);background:#0f1b2d;color:#fff;font-size:13px;font-weight:700;padding:11px 15px;border-radius:11px;opacity:0;pointer-events:none;transition:.22s;max-width:92vw;text-align:center;z-index:99;line-height:1.5}
+  #toast.on{opacity:1;transform:translate(-50%,0)}
+  .demo-banner{display:none;background:#fff7e6;border:1px solid #e8b04a;color:#7a4b00;border-radius:12px;padding:11px 14px;font-size:13px;font-weight:700;line-height:1.6;margin:14px 0 0}
+  body.demo .demo-banner{display:block}
+  @media(max-width:900px){
+    .kpis,.kpis.three{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media(max-width:640px){
+    .tabs,.tabs.five{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .tabs.five .tab:last-child{grid-column:1/-1}
+    .why{display:none}
+    .quickstart{display:none}
+    .recipe-row{grid-template-columns:minmax(0,1fr) 60px 36px 68px 30px;gap:4px}
+    .pack-row{grid-template-columns:minmax(0,1fr) 84px 30px;gap:4px}
+    .chs-in{width:66px}
+    .sheet{padding:14px 12px}
+    .sheet .sheet-head h1{font-size:18px}
+    header.top{padding:12px 12px 10px}
+    header.top h1{font-size:17px;margin:6px 0 4px}
+    .lead{font-size:12px;line-height:1.55}
+    .disc{font-size:11px}
+    .toprow{margin-top:8px}
+    .kpi b{font-size:15px}
+    .tab{min-height:56px;padding:8px 10px}
+    .tab b{font-size:12.5px}
+  }
+  @page{size:A4;margin:12mm}
+  @media print{
+    body{background:#fff;margin:0}
+    body *{visibility:hidden}
+    #sheet,#sheet *{visibility:visible}
+    body > header.top, body > .wrap > *:not(#pane-sim), body > #notify, body > #toast, body > .tbsib{display:none !important}
+    .wrap{max-width:none !important;padding:0 !important}
+    #pane-sim{display:block !important;margin:0 !important;padding:0 !important}
+    #pane-sim > *:not(#docCard){display:none !important}
+    #docControls{display:none !important}
+    #docCard{margin:0 !important;border:0 !important;border-radius:0 !important;box-shadow:none !important;padding:0 !important}
+    #docCard > *:not(#sheet){display:none !important}
+    #sheet{display:block !important;position:static !important;width:100% !important;max-width:none !important;border:0 !important;border-radius:0 !important;padding:0 !important;box-shadow:none !important;margin:0 !important}
+    .sheet table.sheet-tbl{font-size:10.5px}
+    .sheet table.sheet-tbl th{background:#f1f4f9 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .sheet .wm{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    tr,td,th{page-break-inside:avoid}
+  }
+</style>
+<link rel="icon" type="image/webp" href="data:image/webp;base64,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">
+<style id="ellooLogoStyle">
+.ellooBadge{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:40px;height:40px;padding:2px;border-radius:10px;background:#fff;box-sizing:border-box;line-height:0;vertical-align:middle;overflow:hidden;margin-right:2px}
+.ellooBadge img.elloo{display:block;width:36px;height:36px;aspect-ratio:1/1;object-fit:contain;border-radius:8px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="brandline"><span class="ellooBadge" id="ellooBadge"><img class="elloo" id="ellooImg" src="data:image/webp;base64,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" width="36" height="36" alt="엘루 Elloo 로고"></span><span class="brand">메뉴마진킷</span><span class="branden">MenuMarginKit</span><span class="ver">v1.0</span></div>
+  <h1>레시피 원가 · 배달 수수료 · 적정 판매가를 한 파일에</h1>
+  <p class="lead">카페·음식점·디저트·베이커리·배달 전문 매장 사장님용 <b>메뉴 원가·실마진 계산 도구</b>입니다. 재료 <b>1g·1ml·1개당 실단가(로스율 반영)</b>, 레시피와 <b>포장재(컵·뚜껑·빨대·봉투)</b> 원가, <b>홀·포장·배민·쿠팡이츠·요기요</b>의 수수료·부가세·점주 부담 배달비를 반영한 <b>실수령액·순마진</b>, <b>목표 마진율 판매가 역산</b>, <b>원가 인상 시뮬레이션</b>, <b>A4 메뉴별 원가표 인쇄</b>까지 — 설치·회원가입 없이 브라우저에서만 동작하고 서버로 전송하지 않습니다.</p>
+  <div class="toprow">
+    <button class="primary big" id="sample" type="button">예시로 채워 보기 (카페 메뉴 예시)</button>
+    <span class="privacy">100% 브라우저 로컬 · 서버 전송 0</span>
+  </div>
+  <div class="quickstart"><b>10초 사용법</b>① [예시로 채워 보기] → ② [재료 단가]에서 1g·1ml·1개당 실단가 확인 → ③ [메뉴 레시피]에서 재료·포장재 조합 → ④ [채널 마진]에서 홀 vs 배달 비교·목표 판매가 역산 → ⑤ [시뮬레이터·인쇄]에서 우유·원두 인상 시뮬레이션과 A4 원가표 인쇄 → ⑥ [CSV·백업]에서 내려받기.</div>
+  <div class="why" aria-label="메뉴마진킷의 4가지 약속">
+    <div><b>1g·1ml·1개당 실단가</b><span>구매단가·용량·로스율로 자동 환산 — 원두 1kg 22,000원 → 1g당 22원</span></div>
+    <div><b>레시피 + 포장재 = 진짜 원가</b><span>컵·뚜껑·빨대·봉투까지 합친 메뉴 1개 총원가</span></div>
+    <div><b>홀 vs 배민·쿠팡이츠·요기요</b><span>수수료·부가세·점주 부담 배달비 반영 순마진 비교</span></div>
+    <div><b>목표 마진 역산 · A4 원가표</b><span>"마진 35% 남기려면 얼마?" + 인상 시뮬레이션 + 인쇄</span></div>
+  </div>
+  <p class="disc" id="discTop">참고용 원가·마진 계산 도구입니다. 부가세는 판매가에 포함된 것으로 보고 판매가 ÷ 11로 차감하며, 배달앱 수수료율·점주 부담 배달비 기본값은 공개된 일반 요율을 참고한 <b>예시</b>입니다. 실제 계약 요율·정산 방식과 다를 수 있으니 [채널 마진] 탭의 [채널 요율 설정]에서 실제 값으로 수정해 사용하세요. 세무·회계 자문이 아닙니다.</p>
+</div></header>
+
+<div class="wrap">
+<!--DEMO-ONLY-->
+  <script>
+  window.__MM_DEMO_MSG__={
+    wm:"체험판 — 메뉴마진킷 정식판 아님",
+    ingLimit:"체험판은 재료 10개까지 등록할 수 있습니다 (정식판은 제한 없음 · 크티 9,000원)",
+    menuLimit:"체험판은 메뉴 3개까지 등록할 수 있습니다 (정식판은 제한 없음 · 크티 9,000원)",
+    sample:"예시 재료 8개·메뉴 3개를 채웠습니다 — 5개 탭을 둘러보세요 (체험판: 재료 10개·메뉴 3개 제한)",
+    csv:"CSV 내보내기는 정식판 기능입니다 (크티 9,000원)",
+    backup:"JSON 백업·복원은 정식판 기능입니다 (크티 9,000원)"
+  };
+  </script>
+  <div class="demo-banner" id="demoBanner">체험판 — <b>메뉴 3개·재료 10개</b>까지 등록할 수 있습니다. <b>CSV 내보내기 · JSON 백업·복원</b>은 잠겨 있고, 인쇄물에는 워터마크가 표시됩니다. 정식판(지금 판매 중, <b>9,000원 · 1회 결제</b>)은 제한 없이 모든 기능을 사용합니다. 아래 <a href="https://ctee.kr/item/store/130478" target="_blank" rel="noopener" style="color:#7a4b00;font-weight:800">정식판 구매 — 9,000원 →</a></div>
+<!--/DEMO-ONLY-->
+
+  <div class="card" id="settingsBar">
+    <h2 style="margin-bottom:6px">매장 정보 <span class="badge mute" style="vertical-align:1px">A4 메뉴별 원가표에 표시</span></h2>
+    <div class="row">
+      <div class="field wide"><label for="sStore">매장명 · 상호</label><input id="sStore" type="text" placeholder="예: ○○카페" autocomplete="off"></div>
+      <div class="field"><label for="sType">업종</label><select id="sType"><option value="카페">카페</option><option value="식당">식당</option><option value="디저트·베이커리">디저트·베이커리</option><option value="배달전문">배달전문</option><option value="기타">기타</option></select></div>
+      <div class="field"><label for="sOwner">대표자명 (선택)</label><input id="sOwner" type="text" placeholder="예: 홍길동" autocomplete="off"></div>
+      <div class="field"><label for="sContact">연락처 (선택)</label><input id="sContact" type="text" placeholder="예: 010-0000-0000" autocomplete="off"></div>
+    </div>
+    <p class="hint">매장 정보는 <b>이 브라우저에만</b> 저장되며 A4 메뉴별 원가표 머리글에만 쓰입니다. 주민등록번호·계좌 비밀번호 등 민감정보는 입력하지 마세요.</p>
+  </div>
+
+  <div class="tabs five" id="mainTabs" role="tablist" aria-label="단계">
+    <button class="tab on" id="tab-ing" type="button" role="tab" aria-selected="true" aria-controls="pane-ing"><i>1</i><b>재료 단가</b><span>1g·1ml·1개당 실단가</span></button>
+    <button class="tab" id="tab-menu" type="button" role="tab" aria-selected="false" aria-controls="pane-menu"><i>2</i><b>메뉴 레시피</b><span>재료·포장재·총원가</span></button>
+    <button class="tab" id="tab-ch" type="button" role="tab" aria-selected="false" aria-controls="pane-ch"><i>3</i><b>채널 마진</b><span>홀 vs 배달·목표가 역산</span></button>
+    <button class="tab" id="tab-sim" type="button" role="tab" aria-selected="false" aria-controls="pane-sim"><i>4</i><b>시뮬레이터·인쇄</b><span>인상 시뮬·A4 원가표</span></button>
+    <button class="tab" id="tab-data" type="button" role="tab" aria-selected="false" aria-controls="pane-data"><i>5</i><b>CSV·백업</b><span>내보내기·복원</span></button>
+  </div>
+
+  <!-- ================= 1. 재료 단가 ================= -->
+  <section class="tabpane on" id="pane-ing" role="tabpanel" aria-labelledby="tab-ing">
+    <div class="card">
+      <h2>재료 단가 마스터</h2>
+      <p class="sub">구매단가·용량·로스율을 넣으면 <b>1g·1ml·1개당 실단가</b>가 자동으로 계산됩니다. 레시피에는 이 실단가가 곱해집니다.</p>
+      <div class="kpis" id="ingKpis"></div>
+      <div class="outbar">
+        <button type="button" class="primary" id="ingNew">+ 새 재료</button>
+        <span class="hint" style="margin:0">실단가 = 구매단가 ÷ (용량 × (1 − 로스율%)). 예: 원두 1kg 22,000원·로스율 0% → 1g당 22원 · 로스율 10% → 1g당 24.44원.</span>
+      </div>
+      <div id="ingUndo" class="undobar" style="display:none"></div>
+    </div>
+    <div class="card" id="ingFormCard">
+      <h2 id="ingFormTitle">새 재료 등록</h2>
+      <div class="row">
+        <div class="field wide"><label for="ingName">재료명 *</label><input id="ingName" type="text" placeholder="예: 원두" autocomplete="off"></div>
+        <div class="field"><label for="ingPrice">구매단가 (원) *</label><input id="ingPrice" type="number" inputmode="numeric" min="0" step="1" placeholder="22000"></div>
+        <div class="field"><label for="ingCap">구매 용량 *</label><input id="ingCap" type="number" inputmode="decimal" min="0" step="any" placeholder="1"></div>
+        <div class="field" style="flex:0 0 96px"><label for="ingUnit">단위</label><select id="ingUnit"><option value="kg">kg</option><option value="g">g</option><option value="L">L</option><option value="ml">ml</option><option value="개">개</option></select></div>
+        <div class="field" style="flex:0 0 116px"><label for="ingLoss">로스율 (%)</label><input id="ingLoss" type="number" inputmode="decimal" min="0" max="99" step="any" value="0"></div>
+      </div>
+      <div class="outbar">
+        <button type="button" class="primary" id="ingSave">재료 저장</button>
+        <button type="button" class="ghost" id="ingCancel" style="display:none">취소</button>
+        <span class="hint" id="ingPreview" style="margin:0"></span>
+      </div>
+      <p class="hint">로스율은 손질·추출 손실 비율입니다. 10%면 1kg에서 실제로 쓰는 양이 900g이라고 보고 실단가를 계산합니다.</p>
+    </div>
+    <div class="card">
+      <h2>등록된 재료 <span class="badge mute" id="ingCount" style="vertical-align:1px"></span></h2>
+      <div class="tblwrap"><table class="data ing" id="ingTable"><thead><tr><th>재료</th><th class="num">구매단가</th><th class="num">구매 용량</th><th class="num">로스율</th><th class="num">실단가 (1g·1ml·1개당)</th><th class="num">사용 메뉴</th><th>관리</th></tr></thead><tbody id="ingTbody"></tbody></table></div>
+      <p class="hint" id="ingTableHint">등록된 재료가 없습니다 — [예시로 채워 보기]를 누르거나 위 폼에서 재료를 추가하세요.</p>
+    </div>
+  </section>
+
+  <!-- ================= 2. 메뉴 레시피 ================= -->
+  <section class="tabpane" id="pane-menu" role="tabpanel" aria-labelledby="tab-menu">
+    <div class="card">
+      <h2>메뉴 원가 한눈에</h2>
+      <div class="kpis" id="menuKpis"></div>
+      <div class="alertbar" id="menuAlerts"></div>
+    </div>
+    <div class="card" id="menuFormCard">
+      <h2 id="menuFormTitle">새 메뉴 만들기</h2>
+      <div class="row">
+        <div class="field wide"><label for="mName">메뉴명 *</label><input id="mName" type="text" placeholder="예: 카페라떼 (ICE)" autocomplete="off"></div>
+        <div class="field" style="flex:0 0 150px"><label for="mCategory">분류</label><select id="mCategory"><option value="음료">음료</option><option value="디저트">디저트</option><option value="베이커리">베이커리</option><option value="식사">식사</option><option value="기타">기타</option></select></div>
+        <div class="field"><label for="mHall">홀 판매가 (원) *</label><input id="mHall" type="number" inputmode="numeric" min="0" step="100" placeholder="5000"></div>
+        <div class="field"><label for="mDeliv">배달 판매가 (원) *</label><input id="mDeliv" type="number" inputmode="numeric" min="0" step="100" placeholder="6300"></div>
+      </div>
+      <h3>① 레시피 — 재료와 사용량</h3>
+      <div id="recipeRows"></div>
+      <div class="outbar">
+        <button type="button" class="ghost sm" id="recipeAdd">+ 재료 추가</button>
+        <span class="hint" id="recipeSum" style="margin:0"></span>
+      </div>
+      <h3>② 포장재 — 컵·뚜껑·빨대·봉투 (포장·배달 채널에만 적용)</h3>
+      <div id="packRows"></div>
+      <div class="outbar">
+        <button type="button" class="ghost sm" id="packAdd">+ 포장재 추가</button>
+        <button type="button" class="ghost sm" id="packPresetIce">아이스 음료 세트 불러오기</button>
+        <button type="button" class="ghost sm" id="packPresetCake">케이크 용기 세트 불러오기</button>
+        <span class="hint" id="packSum" style="margin:0"></span>
+      </div>
+      <div class="revout" id="menuTotalHint"></div>
+      <div class="outbar">
+        <button type="button" class="primary big" id="menuSave">메뉴 저장</button>
+        <button type="button" class="ghost" id="menuNew">새 메뉴로 비우기</button>
+        <button type="button" class="ghost" id="menuCancel" style="display:none">취소</button>
+      </div>
+      <p class="hint">같은 메뉴명은 중복 등록되지 않습니다. 레시피에는 등록한 재료가 1g·1ml·1개 기준으로 더해지고, 포장재는 포장·배달 채널의 원가에만 더해집니다(홀은 매장 식기 사용으로 제외).</p>
+    </div>
+    <div class="card">
+      <h2>등록된 메뉴 <span class="badge mute" id="menuCount" style="vertical-align:1px"></span></h2>
+      <div id="menuUndo" class="undobar" style="display:none"></div>
+      <div class="tblwrap"><table class="data menus" id="menuTable"><thead><tr><th>메뉴</th><th class="num">홀 판매가</th><th class="num">배달 판매가</th><th class="num">재료 원가</th><th class="num">포장비</th><th class="num">총원가 (포장 포함)</th><th class="num">홀 마진율</th><th class="num">배민 순마진 (율)</th><th>관리</th></tr></thead><tbody id="menuTbody"></tbody></table></div>
+      <p class="hint" id="menuTableHint">등록된 메뉴가 없습니다 — [예시로 채워 보기]를 누르거나 위 폼에서 메뉴를 만드세요.</p>
+    </div>
+  </section>
+
+  <!-- ================= 3. 채널 마진 ================= -->
+  <section class="tabpane" id="pane-ch" role="tabpanel" aria-labelledby="tab-ch">
+    <div class="card">
+      <h2>채널별 실마진 비교</h2>
+      <p class="sub">메뉴 1개를 팔 때 <b>실제 통장에 남는 순이익</b>을 채널별로 비교합니다. 판매가에는 부가세 10%가 포함된 것으로 보고 부가세(판매가 ÷ 11)를 뺀 뒤, 앱 수수료·결제 수수료·점주 부담 배달비·원가를 차감합니다.</p>
+      <div class="row">
+        <div class="field wide"><label for="chMenu">비교할 메뉴</label><select id="chMenu"></select></div>
+        <div class="field" style="flex:0 0 auto"><label>&nbsp;</label><span class="badge info" id="chMenuHint" style="display:inline-block;padding:6px 10px"></span></div>
+      </div>
+      <div class="kpis" id="chKpis" style="margin-top:10px"></div>
+      <div class="tblwrap" style="margin-top:8px"><table class="data ch" id="chTable"><thead></thead><tbody></tbody></table></div>
+      <p class="hint">상태: <span class="badge bad">적자</span> 순마진 0원 미만 · <span class="badge warn">주의</span> 마진율 10% 미만 · <span class="badge ok">양호</span> 10% 이상. <b>홀</b>은 포장재를 빼고(매장 식기), <b>포장·배달</b>은 포장재를 포함합니다. <b>실수령액</b> = 판매가 − 부가세 − 수수료 − 결제수수료 − 배달비, <b>순마진</b> = 실수령액 − 원가, <b>마진율</b> = 순마진 ÷ 판매가.</p>
+    </div>
+    <div class="card" id="revCard">
+      <h2>목표 마진율 판매가 역산</h2>
+      <p class="sub">"순마진 35% 남기려면 배달가 얼마로 올려야 하나?" — 메뉴·채널·목표 마진율(판매가 대비)을 고르면 필요한 판매가를 계산합니다.</p>
+      <div class="row">
+        <div class="field" style="flex:0 0 150px"><label for="revCh">채널</label><select id="revCh"></select></div>
+        <div class="field" style="flex:0 0 140px"><label for="revRate">목표 마진율 (%)</label><input id="revRate" type="number" inputmode="decimal" min="1" max="80" step="0.5" value="35"></div>
+        <div class="field" style="flex:0 0 auto"><label>&nbsp;</label><button type="button" class="primary" id="revCalc">판매가 역산</button></div>
+        <div class="field" style="flex:0 0 auto"><label>&nbsp;</label><button type="button" class="ghost" id="revApply" disabled>이 가격 적용</button></div>
+      </div>
+      <div class="revout" id="revResult">메뉴와 채널·목표 마진율을 고르고 [판매가 역산]을 누르세요.</div>
+    </div>
+    <div class="card">
+      <h2>전체 메뉴 채널별 순마진</h2>
+      <div class="tblwrap"><table class="data matrix" id="chAllTable"><thead></thead><tbody></tbody></table></div>
+      <p class="hint">각 칸: <b>순마진(원)</b> / 마진율 · 상태. 메뉴별로 어느 채널이 남는지 한눈에 비교하세요.</p>
+    </div>
+    <div class="card" id="chSettings">
+      <h2>채널 요율 설정 <span class="badge mute" style="vertical-align:1px">기본값은 예시 — 실제 계약 요율로 수정</span></h2>
+      <p class="sub">수수료율·결제 수수료율(%)은 판매가에 곱해 차감합니다. <b>점주 부담 배달비</b>는 주문 1건당 사장님이 부담하는 금액(원)입니다. 수정한 요율은 이 브라우저에 저장되고 모든 계산에 바로 반영됩니다.</p>
+      <div class="tblwrap"><table class="data chset" id="chSetTable"><thead></thead><tbody></tbody></table></div>
+      <div class="outbar">
+        <button type="button" class="ghost sm" id="chReset">기본 예시 요율로 되돌리기</button>
+        <span class="hint" style="margin:0">기본 예시: 홀 수수료 0% · 포장 결제수수료 2.5% · 배민 6.8% · 쿠팡이츠 9.8% · 요기요 7.8% · 점주 부담 배달비 2,500원(예시). 실제 정산서의 요율과 다르면 반드시 고쳐 주세요.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 4. 시뮬레이터 · 인쇄 ================= -->
+  <section class="tabpane" id="pane-sim" role="tabpanel" aria-labelledby="tab-sim">
+    <div class="card" id="simCard">
+      <h2>원가 인상 시뮬레이터 — 우유·원두가 10% 오르면?</h2>
+      <p class="sub">재료 하나의 구매단가가 오르거나 내릴 때 <b>전체 메뉴의 원가와 순마진이 어떻게 바뀌는지</b> 한 번에 계산합니다.</p>
+      <div class="row">
+        <div class="field wide"><label for="simIng">조정할 재료</label><select id="simIng"></select></div>
+        <div class="field" style="flex:0 0 128px"><label for="simRate">인상률 (%)</label><input id="simRate" type="number" inputmode="decimal" step="1" value="10"></div>
+        <div class="field" style="flex:0 0 140px"><label for="simCh">비교 채널</label><select id="simCh"></select></div>
+        <div class="field" style="flex:0 0 auto"><label>&nbsp;</label><button type="button" class="primary" id="simGo">시뮬레이션</button></div>
+      </div>
+      <div class="chips" id="simPresets">
+        <button type="button" class="chip" data-rate="5">+5%</button>
+        <button type="button" class="chip on" data-rate="10">+10%</button>
+        <button type="button" class="chip" data-rate="20">+20%</button>
+        <button type="button" class="chip" data-rate="-10">−10%</button>
+      </div>
+      <div class="kpis" id="simKpis" style="margin-top:10px"></div>
+      <div class="tblwrap" style="margin-top:8px"><table class="data sim" id="simTable"><thead></thead><tbody></tbody></table></div>
+      <p class="hint" id="simHint"></p>
+    </div>
+    <div class="card" id="docCard">
+      <h2>A4 메뉴별 원가표 인쇄</h2>
+      <div class="outbar" id="docControls">
+        <div class="field" style="flex:0 0 160px"><label for="docDate">작성일</label><input id="docDate" type="date"></div>
+        <div class="field wide"><label for="docMemo">비고 (선택)</label><input id="docMemo" type="text" placeholder="예: 2026년 12월 원가 기준 — 수수료율은 실제 정산서 기준" autocomplete="off"></div>
+        <div class="field" style="flex:0 0 auto"><label>&nbsp;</label><button type="button" class="primary big" id="docPrint">A4 인쇄 / PDF로 저장</button></div>
+        <span class="hint" style="margin:0">인쇄 창에서 대상을 'PDF로 저장'으로 고르면 PDF 파일이 됩니다. 브라우저 머리글·바닥글은 꺼 주세요.</span>
+      </div>
+      <div class="sheet" id="sheet"></div>
+      <p class="hint">※ 위 원가표는 입력한 단가·요율로 자동 계산된 참고 자료이며, 실제 정산·세무 신고 자료가 아닙니다.</p>
+    </div>
+  </section>
+
+<!--DEMO-ONLY-->
+  <section class="tabpane" id="pane-data" role="tabpanel" aria-labelledby="tab-data">
+    <div class="card">
+      <h2>CSV 내보내기 · JSON 백업</h2>
+      <p class="sub">재료 단가표, 메뉴 원가·레시피, 채널별 마진 비교 CSV와 JSON 백업·복원은 정식판 기능입니다.</p>
+      <div class="lockcard"><div class="lk-t"><b>🔒 CSV 내보내기 3종</b><span class="lk-d">재료 단가표 CSV, 메뉴 원가·레시피 CSV, 채널별 마진 비교 CSV — UTF-8 BOM + 수식 주입 방어.</span></div><button type="button" class="ghost sm" data-lock="csv">정식판에서 사용</button></div>
+      <div class="lockcard"><div class="lk-t"><b>🔒 JSON 백업 · 복원</b><span class="lk-d">재료·메뉴·채널 요율·매장 정보를 파일 하나로 백업하고 다른 기기에서 복원합니다.</span></div><button type="button" class="ghost sm" data-lock="backup">정식판에서 사용</button></div>
+    </div>
+  </section>
+<!--/DEMO-ONLY-->
+
+  <p class="disc" id="discBottom">이 도구는 참고용 원가·마진 계산 도구이며 세무·회계 자문이 아닙니다. 입력한 재료·레시피·판매가·요율 자료는 <b>이 브라우저에만 저장되고 서버로 전송되지 않습니다</b>. 브라우저 저장 데이터를 지우거나 다른 기기로 옮기면 자료가 사라지니 백업을 주기적으로 받아 두세요.</p>
+</div>
+
+<!--DEMO-ONLY-->
+<!--TB-WAITLIST-->
+<section id="notify" style="max-width:1120px;margin:18px auto 0;padding:0 12px 44px;font-family:inherit">
+  <div style="border:1px solid #d9e3ee;border-radius:14px;background:#f7fafd;padding:16px;font-family:inherit">
+    <h2 style="font-size:16px;margin:0 0 6px;color:#0f172a">정식판 구매 — 9,000원</h2>
+    <p style="font-size:13px;color:#475569;line-height:1.6;margin:0 0 12px">지금 바로 구매할 수 있습니다. <b>1회 결제 · 평생 사용</b> — 체험판의 모든 제한과 워터마크가 사라집니다.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <a href="https://ctee.kr/item/store/130478" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:10px;background:#0e5b48;color:#fff;font-size:14px;font-weight:800;text-decoration:none">크티에서 구매 — 9,000원 (즉시 다운로드) →</a>
+      <a href="https://code-market.kr/resources/메뉴마진킷-레시피-원가-배달-수수료-실마진-목표-판매가-역산-웹앱-q2rk" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid #c2d0dd;background:#fff;color:#0f172a;font-size:13.5px;font-weight:700;text-decoration:none">코드마켓에서 보기</a>
+    </div>
+    <p style="font-size:12px;color:#64748b;line-height:1.5;margin:10px 0 0">크티: 결제 즉시 다운로드 · 코드마켓: 결제 확인 후 평일 24시간 이내 판매자 전달 · 문의·환불은 판매처 규정 기준입니다.</p>
+  </div>
+</section>
+<!--/TB-WAITLIST-->
+<!--/DEMO-ONLY-->
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+var DEMO=true;
+var DM=window['__MM_DEMO'+'_MSG__']||{};
+var DEMO_MAX_ING=10, DEMO_MAX_MENUS=3;
+var LS_ING='menumargin_v1_ingredients', LS_MENU='menumargin_v1_menus', LS_CH='menumargin_v1_channels', LS_SET='menumargin_v1_settings';
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function num(v){var s=String(v==null?'':v).replace(/[^0-9.\-]/g,'');var n=parseFloat(s);return isFinite(n)?n:0}
+function comma(n){return (n==null?'':Math.round(n)).toString().replace(/\B(?=(\d{3})+(?!\d))/g,',')}
+function won(n){return comma(Math.round(num(n)))+'원'}
+function fmtNum2(n){
+  var r=Math.round(num(n)*100)/100;
+  var parts=r.toFixed(2).split('.');
+  var ip=parts[0].replace(/\B(?=(\d{3})+(?!\d))/g,',');
+  var dp=parts[1].replace(/0+$/,'');
+  return dp? ip+'.'+dp : ip;
+}
+function rateText(r){return num(r).toFixed(1)+'%'}
+function fmtPct(n){return (Math.round(num(n)*10)/10)+'%'}
+function signedWon(n){n=Math.round(num(n)); return n>0? '+'+won(n) : (n<0? '\u2212'+won(-n) : '0원')}
+function pad2(n){return (n<10?'0':'')+n}
+var toastTimer=null;
+function toast(msg){var t=$('toast');if(!t) return;t.textContent=msg;t.className='on';clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.className=''},2800)}
+function parseDate(s){
+  var m=/^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(String(s==null?'':s).trim());
+  if(!m) return null;
+  var d=new Date(Date.UTC(+m[1],+m[2]-1,+m[3]));
+  if(isNaN(d.getTime())) return null;
+  if(d.getUTCMonth()!==+m[2]-1||d.getUTCDate()!==+m[3]) return null;
+  return d;
+}
+function iso(d){return d.getUTCFullYear()+'-'+pad2(d.getUTCMonth()+1)+'-'+pad2(d.getUTCDate())}
+function todayDate(){
+  if(S.todayOverride){var o=parseDate(S.todayOverride); if(o) return o}
+  var d=new Date();
+  return new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));
+}
+function longDate(s){var d=parseDate(s); if(!d) return String(s||''); return d.getUTCFullYear()+'년 '+(d.getUTCMonth()+1)+'월 '+d.getUTCDate()+'일'}
+function todayTag(){return iso(todayDate()).replace(/-/g,'')}
+function loadLS(k,def){try{var v=localStorage.getItem(k);return v?JSON.parse(v):def}catch(e){return def}}
+function saveLS(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+
+/* ---------------- 상태 ---------------- */
+var DEFAULT_CHANNELS=[
+  {id:'hall',name:'홀',priceField:'hall',comm:0,pay:0,deliv:0,pack:false},
+  {id:'takeout',name:'포장',priceField:'hall',comm:0,pay:2.5,deliv:0,pack:true},
+  {id:'baemin',name:'배민',priceField:'deliv',comm:6.8,pay:0,deliv:2500,pack:true},
+  {id:'coupang',name:'쿠팡이츠',priceField:'deliv',comm:9.8,pay:0,deliv:2500,pack:true},
+  {id:'yogiyo',name:'요기요',priceField:'deliv',comm:7.8,pay:0,deliv:2500,pack:true}
+];
+var DEL_IDS=['baemin','coupang','yogiyo'];
+function defaultChannels(){return DEFAULT_CHANNELS.map(function(c){return {id:c.id,name:c.name,priceField:c.priceField,comm:c.comm,pay:c.pay,deliv:c.deliv,pack:c.pack}})}
+function mergeChannels(saved){
+  var out=defaultChannels();
+  if(Array.isArray(saved)){
+    out.forEach(function(c){
+      saved.forEach(function(s){
+        if(s && s.id===c.id){
+          c.priceField=(s.priceField==='hall'?'hall':'deliv');
+          c.comm=Math.max(0,num(s.comm)); c.pay=Math.max(0,num(s.pay)); c.deliv=Math.max(0,num(s.deliv)); c.pack=!!s.pack;
+        }
+      });
+    });
+  }
+  return out;
+}
+var S={
+  ingredients:[], menus:[], channels:defaultChannels(),
+  settings:{storeName:'○○카페',industry:'카페',owner:'',contact:''},
+  editIngId:null, editMenuId:null, lastDeletedIng:null, lastDeletedMenu:null,
+  chMenuId:'', revCh:'baemin', revRate:35, revResult:null,
+  simIng:'ALL', simRate:10, simCh:'baemin',
+  docDate:'', docMemo:'', todayOverride:null, resetArmed:false, _docT:null, _setT:null
+};
+var idSeq=0;
+function newId(p){idSeq++; return p+'_'+Date.now().toString(36)+idSeq.toString(36)}
+var UNIT_FACTOR={kg:1000,g:1,L:1000,ml:1,'개':1};
+function unitBase(u){ if(u==='kg'||u==='g') return 'g'; if(u==='L'||u==='ml') return 'ml'; return '개'; }
+
+/* ---------------- 계산 ---------------- */
+function ingredientUnitCost(ing){
+  if(!ing) return 0;
+  var u=UNIT_FACTOR[ing.unit]?ing.unit:'g';
+  var loss=Math.max(0,Math.min(99,num(ing.loss)));
+  var usable=num(ing.cap)*(UNIT_FACTOR[u]||1)*(1-loss/100);
+  if(usable<=0) return 0;
+  return num(ing.price)/usable;
+}
+function recipeCost(menu){
+  var s=0;
+  if(!menu) return 0;
+  (menu.recipe||[]).forEach(function(r){
+    var ing=ingredientById(r.ingId);
+    if(ing) s+=num(r.qty)*ingredientUnitCost(ing);
+  });
+  return s;
+}
+function packCost(menu){
+  var s=0;
+  if(!menu) return 0;
+  (menu.pack||[]).forEach(function(p){ s+=Math.max(0,num(p.cost)); });
+  return s;
+}
+function channelPrice(menu, ch){ return ch.priceField==='deliv' ? num(menu.delivPrice) : num(menu.hallPrice); }
+function channelCalcAt(menu, ch, price){
+  price=Math.max(0, Math.round(num(price)));
+  var supply=Math.round(price/1.1);
+  var vat=price-supply;
+  var comm=Math.round(price*num(ch.comm)/100);
+  var pay=Math.round(price*num(ch.pay)/100);
+  var deliv=Math.max(0, Math.round(num(ch.deliv)));
+  var rc=recipeCost(menu);
+  var pc=ch.pack?packCost(menu):0;
+  var cost=Math.round(rc+pc);
+  var receipt=price-vat-comm-pay-deliv;
+  var margin=receipt-cost;
+  var rate=price>0? margin/price*100 : 0;
+  var costRate=price>0? cost/price*100 : 0;
+  var state=margin<0?'loss':(rate<10?'warn':'ok');
+  return {chId:ch.id, chName:ch.name, price:price, supply:supply, vat:vat, comm:comm, pay:pay, deliv:deliv,
+          cost:cost, recipeCost:Math.round(rc), packCost:Math.round(pc), receipt:receipt, margin:margin,
+          rate:rate, costRate:costRate, state:state};
+}
+function channelCalc(menu, ch){ return channelCalcAt(menu, ch, channelPrice(menu, ch)); }
+function compareAll(menu){ return S.channels.map(function(ch){ return channelCalc(menu, ch); }); }
+function badgeOf(state){
+  if(state==='loss') return '<span class="badge bad">적자</span>';
+  if(state==='warn') return '<span class="badge warn">주의</span>';
+  return '<span class="badge ok">양호</span>';
+}
+function stateLabel(s){ return s==='loss'?'적자':(s==='warn'?'주의':'양호'); }
+
+function inversePrice(menu, chId, targetRate){
+  var ch=channelFor(chId);
+  if(!menu || !ch) return {ok:false,msg:'메뉴와 채널을 선택해 주세요'};
+  var t=num(targetRate);
+  if(t<=0) return {ok:false,msg:'목표 마진율을 0보다 크게 입력해 주세요'};
+  var rc=recipeCost(menu);
+  var pc=ch.pack?packCost(menu):0;
+  var cost=Math.round(rc+pc);
+  var deliv=Math.max(0, Math.round(num(ch.deliv)));
+  var denom=1-1/11-num(ch.comm)/100-num(ch.pay)/100-t/100;
+  if(denom<=0.0001) return {ok:false,msg:'수수료율과 목표 마진율이 너무 높아 판매가를 계산할 수 없습니다. 목표 마진율을 낮춰 주세요.'};
+  var raw=(deliv+cost)/denom;
+  var p=Math.max(100, Math.ceil(raw/100)*100);
+  function rateAt(pr){
+    var x=channelCalcAt(menu, ch, pr);
+    return x.rate;
+  }
+  var guard=0;
+  while(rateAt(p)<t && guard<2000){ p+=100; guard++; }
+  while(p>100 && rateAt(p-100)>=t && guard<4000){ p-=100; guard++; }
+  var r=channelCalcAt(menu, ch, p);
+  var cur=channelCalc(menu, ch);
+  return {ok:true, price:p, margin:r.margin, rate:r.rate, cost:cost, receipt:r.receipt, current:cur.price, diff:p-cur.price,
+          priceField:ch.priceField, chId:ch.id, chName:ch.name, target:t, raw:raw};
+}
+
+function simulate(ingId, pct, chId){
+  var ch=channelFor(chId)||channelFor('baemin')||S.channels[0];
+  var mult=1+num(pct)/100; if(mult<0) mult=0;
+  var rows=sortedMenus().map(function(m){
+    var base=channelCalc(m, ch);
+    var rc1=0, uses=false;
+    (m.recipe||[]).forEach(function(r){
+      var ing=ingredientById(r.ingId); if(!ing) return;
+      var u=ingredientUnitCost(ing);
+      if(ingId==='ALL' || r.ingId===ingId){ uses=true; u=u*mult; }
+      rc1+=num(r.qty)*u;
+    });
+    var pc=ch.pack?packCost(m):0;
+    var cost1=Math.round(rc1+pc);
+    var margin1=base.receipt-cost1;
+    var rate1=base.price>0? margin1/base.price*100 : 0;
+    var state1=margin1<0?'loss':(rate1<10?'warn':'ok');
+    return {menuId:m.id, name:m.name, uses:uses, cost0:base.cost, cost1:cost1, dCost:cost1-base.cost,
+            margin0:base.margin, margin1:margin1, dMargin:margin1-base.margin,
+            rate0:base.rate, rate1:rate1, state1:state1, flipped:(base.margin>=0 && margin1<0)};
+  });
+  return {chId:ch.id, chName:ch.name, ingId:ingId, pct:num(pct), rows:rows};
+}
+
+/* ---------------- 정규화·목록 ---------------- */
+function normIng(o){
+  o=o||{};
+  return {id:String(o.id||newId('ing')), name:String(o.name==null?'':o.name).trim(),
+    price:Math.max(0,num(o.price)), cap:Math.max(0,num(o.cap)),
+    unit:(UNIT_FACTOR[o.unit]?o.unit:'g'), loss:Math.max(0,Math.min(99,num(o.loss)))};
+}
+function normMenu(o){
+  o=o||{};
+  var rec=(o.recipe||[]).map(function(r){return {ingId:String(r.ingId||''), qty:Math.max(0,num(r.qty))}}).filter(function(r){return r.ingId});
+  var pack=(o.pack||[]).map(function(p){return {name:String(p.name==null?'':p.name).trim(), cost:Math.max(0,num(p.cost))}}).filter(function(p){return p.name||p.cost});
+  return {id:String(o.id||newId('menu')), name:String(o.name==null?'':o.name).trim(), category:String(o.category||'음료'),
+    hallPrice:Math.max(0,num(o.hallPrice)), delivPrice:Math.max(0,num(o.delivPrice)), recipe:rec, pack:pack};
+}
+function ingredientById(id){var f=null; S.ingredients.forEach(function(i){if(i.id===id) f=i}); return f}
+function menuById(id){var f=null; S.menus.forEach(function(m){if(m.id===id) f=m}); return f}
+function channelFor(id){var f=null; S.channels.forEach(function(c){if(c.id===id) f=c}); return f}
+function sortedIngredients(){return S.ingredients.slice()}
+function sortedMenus(){return S.menus.slice()}
+function usedMenuCount(ingId){var n=0; S.menus.forEach(function(m){ if((m.recipe||[]).some(function(r){return r.ingId===ingId})) n++; }); return n}
+
+function ensureSelections(){
+  if(!menuById(S.chMenuId)) S.chMenuId = sortedMenus().length? sortedMenus()[0].id : '';
+  if(!channelFor(S.revCh)) S.revCh='baemin';
+  if(!channelFor(S.simCh)) S.simCh='baemin';
+  if(S.simIng!=='ALL' && !ingredientById(S.simIng)) S.simIng='ALL';
+}
+
+/* ---------------- 재료 CRUD ---------------- */
+function addIngredient(data){
+  data=data||{};
+  var ing=normIng(data);
+  if(!ing.name) return {ok:false,msg:'재료명을 입력해 주세요'};
+  if(num(data.price)<=0) return {ok:false,msg:'구매단가를 입력해 주세요'};
+  if(num(data.cap)<=0) return {ok:false,msg:'구매 용량을 입력해 주세요'};
+  if(num(data.loss)<0 || num(data.loss)>=100) return {ok:false,msg:'로스율은 0~99% 사이로 입력해 주세요'};
+  if(S.ingredients.some(function(x){return x.name===ing.name})) return {ok:false,msg:'같은 이름의 재료가 이미 있습니다: '+ing.name};
+  if(DEMO && S.ingredients.length>=DEMO_MAX_ING) return {ok:false,msg:DM.ingLimit||'재료 등록 한도에 도달했습니다'};
+  S.ingredients.push(ing); saveLS(LS_ING,S.ingredients);
+  return {ok:true,id:ing.id};
+}
+function updateIngredient(id, data){
+  data=data||{};
+  var cur=ingredientById(id);
+  if(!cur) return {ok:false,msg:'재료를 찾을 수 없습니다'};
+  var ing=normIng(Object.assign({}, cur, data, {id:id}));
+  if(!ing.name) return {ok:false,msg:'재료명을 입력해 주세요'};
+  if(ing.price<=0) return {ok:false,msg:'구매단가를 입력해 주세요'};
+  if(ing.cap<=0) return {ok:false,msg:'구매 용량을 입력해 주세요'};
+  if(data.loss!==undefined && (num(data.loss)<0 || num(data.loss)>=100)) return {ok:false,msg:'로스율은 0~99% 사이로 입력해 주세요'};
+  if(S.ingredients.some(function(x){return x.id!==id && x.name===ing.name})) return {ok:false,msg:'같은 이름의 재료가 이미 있습니다: '+ing.name};
+  S.ingredients.forEach(function(x,i){ if(x.id===id) S.ingredients[i]=ing; });
+  saveLS(LS_ING,S.ingredients);
+  return {ok:true,id:id};
+}
+function deleteIngredient(id){
+  var idx=-1; S.ingredients.forEach(function(x,i){ if(x.id===id) idx=i; });
+  if(idx<0) return {ok:false,msg:'재료를 찾을 수 없습니다'};
+  var useN=usedMenuCount(id);
+  if(useN>0) return {ok:false,msg:'이 재료를 쓰는 메뉴가 '+useN+'개 있어 삭제할 수 없습니다 — 먼저 레시피에서 빼 주세요'};
+  var ing=S.ingredients[idx];
+  S.lastDeletedIng={index:idx, ing:ing};
+  S.ingredients.splice(idx,1); saveLS(LS_ING,S.ingredients);
+  if(S.simIng===id) S.simIng='ALL';
+  return {ok:true,ing:ing};
+}
+function undoIngredient(){
+  var d=S.lastDeletedIng; if(!d) return false;
+  if(S.ingredients.some(function(x){return x.name===d.ing.name})) return false;
+  if(DEMO && S.ingredients.length>=DEMO_MAX_ING) return false;
+  S.ingredients.splice(Math.min(d.index,S.ingredients.length),0,d.ing);
+  S.lastDeletedIng=null; saveLS(LS_ING,S.ingredients);
+  return true;
+}
+
+/* ---------------- 메뉴 CRUD ---------------- */
+function addMenu(data){
+  data=data||{};
+  var m=normMenu(data);
+  if(!m.name) return {ok:false,msg:'메뉴명을 입력해 주세요'};
+  if(num(data.hallPrice)<=0) return {ok:false,msg:'홀 판매가를 입력해 주세요'};
+  if(num(data.delivPrice)<=0) return {ok:false,msg:'배달 판매가를 입력해 주세요'};
+  if(S.menus.some(function(x){return x.name===m.name})) return {ok:false,msg:'같은 이름의 메뉴가 이미 있습니다: '+m.name};
+  if(DEMO && S.menus.length>=DEMO_MAX_MENUS) return {ok:false,msg:DM.menuLimit||'메뉴 등록 한도에 도달했습니다'};
+  S.menus.push(m); saveLS(LS_MENU,S.menus);
+  return {ok:true,id:m.id};
+}
+function updateMenu(id, data){
+  data=data||{};
+  var cur=menuById(id);
+  if(!cur) return {ok:false,msg:'메뉴를 찾을 수 없습니다'};
+  var m=normMenu(Object.assign({}, cur, data, {id:id}));
+  if(!m.name) return {ok:false,msg:'메뉴명을 입력해 주세요'};
+  if(m.hallPrice<=0) return {ok:false,msg:'홀 판매가를 입력해 주세요'};
+  if(m.delivPrice<=0) return {ok:false,msg:'배달 판매가를 입력해 주세요'};
+  if(S.menus.some(function(x){return x.id!==id && x.name===m.name})) return {ok:false,msg:'같은 이름의 메뉴가 이미 있습니다: '+m.name};
+  S.menus.forEach(function(x,i){ if(x.id===id) S.menus[i]=m; });
+  saveLS(LS_MENU,S.menus);
+  return {ok:true,id:id};
+}
+function deleteMenu(id){
+  var idx=-1; S.menus.forEach(function(x,i){ if(x.id===id) idx=i; });
+  if(idx<0) return {ok:false,msg:'메뉴를 찾을 수 없습니다'};
+  var menu=S.menus[idx];
+  S.lastDeletedMenu={index:idx, menu:menu};
+  S.menus.splice(idx,1); saveLS(LS_MENU,S.menus);
+  if(S.chMenuId===id) S.chMenuId=S.menus.length? S.menus[0].id : '';
+  return {ok:true,menu:menu};
+}
+function undoMenu(){
+  var d=S.lastDeletedMenu; if(!d) return false;
+  if(S.menus.some(function(x){return x.name===d.menu.name})) return false;
+  if(DEMO && S.menus.length>=DEMO_MAX_MENUS) return false;
+  S.menus.splice(Math.min(d.index,S.menus.length),0,d.menu);
+  S.lastDeletedMenu=null; saveLS(LS_MENU,S.menus);
+  return true;
+}
+
+/* ---------------- CSV·백업 ---------------- */
+function sanitizeCell(v){
+  var s=String(v==null?'':v);
+  if(/^[\s]*[=+\-@]/.test(s)||/^[\t\r]/.test(s)) return "'"+s;
+  return s;
+}
+function toCsv(rows){
+  return '\ufeff'+rows.map(function(r){
+    return r.map(function(c){
+      var s=String(c==null?'':c);
+      if(/[",\r\n]/.test(s)) return '"'+s.replace(/"/g,'""')+'"';
+      return s;
+    }).join(',');
+  }).join('\r\n')+'\r\n';
+}
+function menuRecipeText(m){
+  return (m.recipe||[]).map(function(r){ var i=ingredientById(r.ingId); return i? (i.name+' '+fmtNum2(r.qty)+unitBase(i.unit)) : ''; }).filter(Boolean).join(' + ');
+}
+function menuPackText(m){
+  return (m.pack||[]).map(function(p){ return (p.name||'포장재')+' '+comma(num(p.cost))+'원'; }).join(' + ');
+}
+function round1(x){ return Math.round(num(x)*10)/10; }
+function csvIngText(){
+  var rows=[['번호','재료명','구매단가(원)','구매용량','단위','로스율(%)','실단가(원/기준단위)','기준단위','사용 메뉴 수']];
+  var n=0;
+  sortedIngredients().forEach(function(i){
+    n++;
+    rows.push([n,sanitizeCell(i.name),num(i.price),num(i.cap),i.unit,num(i.loss),Math.round(ingredientUnitCost(i)*10000)/10000,unitBase(i.unit),usedMenuCount(i.id)]);
+  });
+  return toCsv(rows);
+}
+function csvMenuText(){
+  var rows=[['번호','메뉴명','분류','홀 판매가(원)','배달 판매가(원)','재료 원가(원)','포장비(원)','총원가(원)','홀 마진율(%)','포장 마진율(%)','배민 순마진(원)','배민 마진율(%)','쿠팡이츠 순마진(원)','쿠팡이츠 마진율(%)','요기요 순마진(원)','요기요 마진율(%)','레시피','포장재']];
+  var n=0;
+  sortedMenus().forEach(function(m){
+    n++;
+    var rc=recipeCost(m), pc=packCost(m), tot=Math.round(rc+pc);
+    var h=channelCalc(m,channelFor('hall')), t=channelCalc(m,channelFor('takeout')),
+        b=channelCalc(m,channelFor('baemin')), c=channelCalc(m,channelFor('coupang')), y=channelCalc(m,channelFor('yogiyo'));
+    rows.push([n,sanitizeCell(m.name),sanitizeCell(m.category),num(m.hallPrice),num(m.delivPrice),Math.round(rc),Math.round(pc),tot,
+      round1(h.rate),round1(t.rate),b.margin,round1(b.rate),c.margin,round1(c.rate),y.margin,round1(y.rate),
+      sanitizeCell(menuRecipeText(m)),sanitizeCell(menuPackText(m))]);
+  });
+  return toCsv(rows);
+}
+function csvChannelText(){
+  var rows=[['번호','메뉴명','총원가(원)','채널','판매가(원)','부가세(원)','수수료(원)','결제수수료(원)','배달비(원)','실수령액(원)','순마진(원)','마진율(%)','원가율(%)','상태']];
+  var n=0;
+  sortedMenus().forEach(function(m){
+    S.channels.forEach(function(ch){
+      var x=channelCalc(m,ch); n++;
+      rows.push([n,sanitizeCell(m.name),x.cost,sanitizeCell(x.chName),x.price,x.vat,x.comm,x.pay,x.deliv,x.receipt,x.margin,round1(x.rate),round1(x.costRate),stateLabel(x.state)]);
+    });
+  });
+  return toCsv(rows);
+}
+function download(name,text,mime){
+  var blob=new Blob([text],{type:mime||'text/csv;charset=utf-8'});
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement('a');
+  a.href=url; a.download=name;
+  document.body.appendChild(a); a.click();
+  setTimeout(function(){document.body.removeChild(a);URL.revokeObjectURL(url)},1200);
+}
+function backupObj(){return {app:'MenuMarginKit',version:1,exportedAt:new Date().toISOString(),ingredients:S.ingredients,menus:S.menus,channels:S.channels,settings:S.settings}}
+function restoreBackup(text){
+  try{
+    var o=JSON.parse(text);
+    if(!o || !Array.isArray(o.ingredients) || !Array.isArray(o.menus)) return {ok:false,msg:'백업 파일 형식이 아닙니다'};
+    var ings=o.ingredients.map(normIng);
+    var menus=o.menus.map(normMenu);
+    if(DEMO){ ings=ings.slice(0,DEMO_MAX_ING); menus=menus.slice(0,DEMO_MAX_MENUS); }
+    S.ingredients=ings; S.menus=menus;
+    S.channels=mergeChannels(o.channels);
+    S.settings=Object.assign({storeName:'○○카페',industry:'카페',owner:'',contact:''}, o.settings||{});
+    saveLS(LS_ING,S.ingredients); saveLS(LS_MENU,S.menus); saveLS(LS_CH,S.channels); saveLS(LS_SET,S.settings);
+    fillSettings();
+    S.editIngId=null; S.editMenuId=null; S.revResult=null; S.lastDeletedIng=null; S.lastDeletedMenu=null;
+    ensureSelections(); resetIngredientForm(); resetMenuForm(); renderAll();
+    return {ok:true, ingredients:S.ingredients.length, menus:S.menus.length};
+  }catch(e){ return {ok:false,msg:'백업 파일을 읽지 못했습니다'} }
+}
+
+/* ---------------- 매장 정보 ---------------- */
+function fillSettings(){
+  var map={sStore:'storeName',sType:'industry',sOwner:'owner',sContact:'contact'};
+  Object.keys(map).forEach(function(id){
+    var el=$(id); if(!el) return;
+    if(id==='sType'){
+      var v=S.settings.industry||'카페';
+      var has=false; Array.prototype.forEach.call(el.options,function(op){ if(op.value===v) has=true; });
+      el.value = has? v : '기타';
+    } else el.value=S.settings[map[id]]||'';
+  });
+}
+
+/* ---------------- 렌더: 재료 ---------------- */
+function renderIngredients(){
+  var n=S.ingredients.length;
+  var lossN=0, avg=0, top=null, topUc=0;
+  S.ingredients.forEach(function(i){
+    var l=num(i.loss); if(l>0) lossN++; avg+=l;
+    var uc=ingredientUnitCost(i); if(uc>topUc){ topUc=uc; top=i; }
+  });
+  avg = n? avg/n : 0;
+  var kp=$('ingKpis');
+  if(kp){
+    kp.innerHTML='<div class="kpi hero"><span>등록 재료</span><b>'+n+'종</b><i>단가 마스터</i></div>'
+      +'<div class="kpi"><span>로스율 적용</span><b>'+lossN+'종</b><i>0% 초과 재료</i></div>'
+      +'<div class="kpi"><span>최고 실단가</span><b>'+esc(top?top.name:'—')+'</b><i>'+(top? fmtNum2(topUc)+'원/'+unitBase(top.unit) : '재료를 등록하세요')+'</i></div>'
+      +'<div class="kpi"><span>평균 로스율</span><b>'+avg.toFixed(1)+'%</b><i>등록 재료 기준</i></div>';
+  }
+  if($('ingCount')) $('ingCount').textContent = n+'종'+(DEMO? ' / 최대 '+DEMO_MAX_ING+'종' : '');
+  var tb=$('ingTbody');
+  if(tb){
+    var h='';
+    sortedIngredients().forEach(function(i){
+      var uc=ingredientUnitCost(i), useN=usedMenuCount(i.id);
+      h+='<tr>'
+       +'<td><b>'+esc(i.name)+'</b></td>'
+       +'<td class="num">'+comma(i.price)+'원</td>'
+       +'<td class="num">'+fmtNum2(i.cap)+' '+esc(i.unit)+'</td>'
+       +'<td class="num">'+fmtNum2(i.loss)+'%</td>'
+       +'<td class="num"><b>'+fmtNum2(uc)+'원/'+unitBase(i.unit)+'</b></td>'
+       +'<td class="num">'+useN+'개</td>'
+       +'<td class="nw"><button type="button" class="sm ghost" data-ing-edit="'+esc(i.id)+'">수정</button> <button type="button" class="sm ghost" data-ing-del="'+esc(i.id)+'">삭제</button></td>'
+       +'</tr>';
+    });
+    if(!n) h='<tr><td colspan="7" class="empty">등록된 재료가 없습니다 — [예시로 채워 보기]를 누르거나 위 폼에서 재료를 추가하세요.</td></tr>';
+    tb.innerHTML=h;
+  }
+  if($('ingTableHint')) $('ingTableHint').textContent = n? '실단가는 구매단가 ÷ (용량 × (1 − 로스율%))로 자동 계산됩니다. 재료를 수정하면 이 재료를 쓰는 모든 메뉴의 원가·마진이 바로 다시 계산됩니다.' : '등록된 재료가 없습니다 — [예시로 채워 보기]를 누르거나 위 폼에서 재료를 추가하세요.';
+  var undo=$('ingUndo');
+  if(undo){
+    if(S.lastDeletedIng){ undo.style.display='flex'; undo.innerHTML='「'+esc(S.lastDeletedIng.ing.name)+'」 삭제됨 <button type="button" class="sm ghost" data-ing-undo="1">되돌리기</button>'; }
+    else { undo.style.display='none'; undo.innerHTML=''; }
+  }
+  updateIngPreview();
+}
+function updateIngPreview(){
+  var el=$('ingPreview'); if(!el) return;
+  var ing={price:num($('ingPrice')?$('ingPrice').value:0), cap:num($('ingCap')?$('ingCap').value:0), unit:$('ingUnit')?$('ingUnit').value:'g', loss:num($('ingLoss')?$('ingLoss').value:0)};
+  if(ing.price>0 && ing.cap>0 && ing.loss>=0 && ing.loss<100){
+    var f=UNIT_FACTOR[ing.unit]||1;
+    el.innerHTML='실단가 <b>'+fmtNum2(ingredientUnitCost(ing))+'원/'+unitBase(ing.unit)+'</b> — '+comma(ing.price)+'원 ÷ '+fmtNum2(ing.cap*f)+unitBase(ing.unit)+' × (1 − '+fmtNum2(ing.loss)+'%)';
+  } else {
+    el.textContent='구매단가·용량을 입력하면 1g·1ml·1개당 실단가가 표시됩니다.';
+  }
+}
+function fillIngredientForm(ing){
+  if(!ing) return;
+  S.editIngId=ing.id;
+  if($('ingName')) $('ingName').value=ing.name;
+  if($('ingPrice')) $('ingPrice').value=ing.price;
+  if($('ingCap')) $('ingCap').value=ing.cap;
+  if($('ingUnit')) $('ingUnit').value=ing.unit;
+  if($('ingLoss')) $('ingLoss').value=ing.loss;
+  if($('ingFormTitle')) $('ingFormTitle').textContent='재료 수정 — '+ing.name;
+  if($('ingSave')) $('ingSave').textContent='수정 저장';
+  if($('ingCancel')) $('ingCancel').style.display='';
+  updateIngPreview();
+}
+function resetIngredientForm(){
+  S.editIngId=null;
+  if($('ingName')) $('ingName').value='';
+  if($('ingPrice')) $('ingPrice').value='';
+  if($('ingCap')) $('ingCap').value='';
+  if($('ingUnit')) $('ingUnit').value='g';
+  if($('ingLoss')) $('ingLoss').value='0';
+  if($('ingFormTitle')) $('ingFormTitle').textContent='새 재료 등록';
+  if($('ingSave')) $('ingSave').textContent='재료 저장';
+  if($('ingCancel')) $('ingCancel').style.display='none';
+  updateIngPreview();
+}
+function saveIngredientFromForm(){
+  var data={name:$('ingName')?$('ingName').value:'', price:$('ingPrice')?$('ingPrice').value:'', cap:$('ingCap')?$('ingCap').value:'', unit:$('ingUnit')?$('ingUnit').value:'g', loss:$('ingLoss')?$('ingLoss').value:'0'};
+  var wasEdit=!!S.editIngId;
+  var res=wasEdit? updateIngredient(S.editIngId, data) : addIngredient(data);
+  if(!res.ok){ toast(res.msg); return res; }
+  resetIngredientForm(); renderAll();
+  toast(wasEdit? ('재료를 수정했습니다: '+String(data.name).trim()) : ('재료를 추가했습니다: '+String(data.name).trim()));
+  return res;
+}
+
+/* ---------------- 렌더: 메뉴 ---------------- */
+function menuStats(){
+  var menus=sortedMenus();
+  var avgCost=0, rateSum=0, warnN=0;
+  menus.forEach(function(m){
+    avgCost += Math.round(recipeCost(m)+packCost(m));
+    var list=compareAll(m);
+    var worst=null;
+    list.forEach(function(x){ if(DEL_IDS.indexOf(x.chId)>=0){ if(!worst || x.rate<worst.rate) worst=x; } });
+    if(worst) rateSum += worst.rate;
+    if(list.some(function(x){return x.state!=='ok'})) warnN++;
+  });
+  return {count:menus.length, avgCost: menus.length? avgCost/menus.length : 0, avgDelivRate: menus.length? rateSum/menus.length : 0, warnN:warnN};
+}
+function renderMenus(){
+  var st=menuStats();
+  var kp=$('menuKpis');
+  if(kp){
+    kp.innerHTML='<div class="kpi hero"><span>등록 메뉴</span><b>'+st.count+'종</b><i>메뉴 원가 마스터</i></div>'
+      +'<div class="kpi"><span>평균 총원가</span><b>'+won(st.avgCost)+'</b><i>재료 + 포장비 기준</i></div>'
+      +'<div class="kpi"><span>배달(최저 채널) 평균 마진율</span><b>'+rateText(st.avgDelivRate)+'</b><i>배민·쿠팡이츠·요기요 중 최저</i></div>'
+      +'<div class="kpi '+(st.warnN?'warn':'ok')+'"><span>적자·주의 메뉴</span><b>'+st.warnN+'개</b><i>'+(st.warnN?'마진율 10% 미만 채널 있음':'모든 채널 10% 이상')+'</i></div>';
+  }
+  var al=$('menuAlerts'); if(al){
+    var h='';
+    sortedMenus().forEach(function(m){
+      var list=compareAll(m);
+      var loss=list.filter(function(x){return x.state==='loss'});
+      var warn=list.filter(function(x){return x.state==='warn'});
+      if(loss.length) h+='<span class="badge bad">적자 · '+esc(m.name)+' ('+loss.map(function(x){return x.chName}).join('·')+')</span>';
+      else if(warn.length) h+='<span class="badge warn">주의 · '+esc(m.name)+' ('+warn.map(function(x){return x.chName}).join('·')+')</span>';
+    });
+    if(!h) h='<span class="badge ok">모든 메뉴의 모든 채널이 양호합니다 (마진율 10% 이상)</span>';
+    al.innerHTML=h;
+  }
+  if($('menuCount')) $('menuCount').textContent = st.count+'종'+(DEMO? ' / 최대 '+DEMO_MAX_MENUS+'종' : '');
+  var tb=$('menuTbody');
+  if(tb){
+    var rows='';
+    sortedMenus().forEach(function(m){
+      var rc=recipeCost(m), pc=packCost(m), tot=Math.round(rc+pc);
+      var h=channelCalc(m,channelFor('hall')), b=channelCalc(m,channelFor('baemin'));
+      rows+='<tr>'
+       +'<td><b>'+esc(m.name)+'</b><span class="sub2">'+esc(m.category||'')+' · 레시피 '+(m.recipe||[]).length+'종 · 포장재 '+(m.pack||[]).length+'종</span></td>'
+       +'<td class="num">'+comma(m.hallPrice)+'원</td>'
+       +'<td class="num">'+comma(m.delivPrice)+'원</td>'
+       +'<td class="num">'+won(Math.round(rc))+'</td>'
+       +'<td class="num">'+won(Math.round(pc))+'</td>'
+       +'<td class="num"><b>'+won(tot)+'</b></td>'
+       +'<td class="num">'+rateText(h.rate)+'</td>'
+       +'<td class="num"><b class="mg-'+b.state+'">'+won(b.margin)+'</b> <span class="sub2" style="display:inline">'+rateText(b.rate)+'</span> '+badgeOf(b.state)+'</td>'
+       +'<td class="nw"><button type="button" class="sm ghost" data-menu-edit="'+esc(m.id)+'">수정</button> <button type="button" class="sm ghost" data-menu-del="'+esc(m.id)+'">삭제</button></td>'
+       +'</tr>';
+    });
+    if(!st.count) rows='<tr><td colspan="9" class="empty">등록된 메뉴가 없습니다 — [예시로 채워 보기]를 누르거나 위 폼에서 메뉴를 만드세요.</td></tr>';
+    tb.innerHTML=rows;
+  }
+  if($('menuTableHint')) $('menuTableHint').textContent = st.count? '행의 [수정]을 누르면 위 폼에서 레시피·포장재·판매가를 고칠 수 있습니다. [삭제]는 [되돌리기]가 함께 표시됩니다.' : '등록된 메뉴가 없습니다 — [예시로 채워 보기]를 누르거나 위 폼에서 메뉴를 만드세요.';
+  var undo=$('menuUndo');
+  if(undo){
+    if(S.lastDeletedMenu){ undo.style.display='flex'; undo.innerHTML='「'+esc(S.lastDeletedMenu.menu.name)+'」 삭제됨 <button type="button" class="sm ghost" data-menu-undo="1">되돌리기</button>'; }
+    else { undo.style.display='none'; undo.innerHTML=''; }
+  }
+}
+
+function recipeRowHtml(r){
+  var sel='<option value="">재료 선택</option>';
+  sortedIngredients().forEach(function(i){
+    sel+='<option value="'+esc(i.id)+'"'+(r && r.ingId===i.id?' selected':'')+'>'+esc(i.name)+' ('+fmtNum2(ingredientUnitCost(i))+'원/'+unitBase(i.unit)+')</option>';
+  });
+  var ing=r? ingredientById(r.ingId):null;
+  var qty=(r && r.qty!==undefined && r.qty!=='')? r.qty : '';
+  return '<div class="recipe-row" data-recipe-row>'
+    +'<select data-recipe-ing aria-label="레시피 재료">'+sel+'</select>'
+    +'<input type="number" data-recipe-qty min="0" step="any" inputmode="decimal" placeholder="사용량" value="'+esc(qty)+'" aria-label="사용량">'
+    +'<span class="unit-lbl">'+(ing? unitBase(ing.unit):'')+'</span>'
+    +'<span class="cost-lbl">'+(ing? won(num(qty)*ingredientUnitCost(ing)):'—')+'</span>'
+    +'<button type="button" class="ghost" data-recipe-del aria-label="재료 행 삭제">✕</button>'
+    +'</div>';
+}
+function packRowHtml(p){
+  p=p||{};
+  return '<div class="pack-row" data-pack-row>'
+    +'<input type="text" data-pack-name placeholder="예: 아이스컵" value="'+esc(p.name||'')+'" aria-label="포장재 이름">'
+    +'<input type="number" data-pack-cost min="0" step="1" inputmode="numeric" placeholder="단가(원)" value="'+esc(p.cost!==undefined?p.cost:'')+'" aria-label="포장재 단가">'
+    +'<button type="button" class="ghost" data-pack-del aria-label="포장재 행 삭제">✕</button>'
+    +'</div>';
+}
+function renderRecipeRows(recipe){
+  var el=$('recipeRows'); if(!el) return;
+  var list=(recipe && recipe.length)? recipe : [{ingId:'', qty:''}];
+  var h=''; list.forEach(function(r){ h+=recipeRowHtml(r); });
+  el.innerHTML=h;
+  updateRecipeRowCosts();
+}
+function renderPackRows(pack){
+  var el=$('packRows'); if(!el) return;
+  var list=(pack && pack.length)? pack : [{name:'', cost:''}];
+  var h=''; list.forEach(function(p){ h+=packRowHtml(p); });
+  el.innerHTML=h;
+}
+function addRecipeRow(r){
+  if(!S.ingredients.length){ toast('먼저 [재료 단가] 탭에서 재료를 등록해 주세요'); return; }
+  var el=$('recipeRows'); if(!el) return;
+  var tmp=document.createElement('div'); tmp.innerHTML=recipeRowHtml(r||{ingId:'', qty:''});
+  var row=tmp.firstChild; el.appendChild(row);
+  updateMenuLive();
+  return row;
+}
+function addPackRow(p){
+  var el=$('packRows'); if(!el) return;
+  var tmp=document.createElement('div'); tmp.innerHTML=packRowHtml(p||{name:'',cost:''});
+  var row=tmp.firstChild; el.appendChild(row);
+  updateMenuLive();
+  return row;
+}
+function readRecipeFromForm(){
+  var out=[];
+  Array.prototype.forEach.call(document.querySelectorAll('#recipeRows .recipe-row'), function(row){
+    var sel=row.querySelector('[data-recipe-ing]'); var q=row.querySelector('[data-recipe-qty]');
+    var ingId=sel? sel.value : ''; var qty=q? num(q.value) : 0;
+    if(ingId && qty>0) out.push({ingId:ingId, qty:qty});
+  });
+  return out;
+}
+function readPackFromForm(){
+  var out=[];
+  Array.prototype.forEach.call(document.querySelectorAll('#packRows .pack-row'), function(row){
+    var nm=row.querySelector('[data-pack-name]'); var cs=row.querySelector('[data-pack-cost]');
+    var name=nm? String(nm.value||'').trim() : ''; var cost=cs? Math.max(0,num(cs.value)) : 0;
+    if(name || cost>0) out.push({name:name, cost:cost});
+  });
+  return out;
+}
+function updateRecipeRowCosts(){
+  Array.prototype.forEach.call(document.querySelectorAll('#recipeRows .recipe-row'), function(row){
+    var sel=row.querySelector('[data-recipe-ing]'); var q=row.querySelector('[data-recipe-qty]');
+    var ing=ingredientById(sel? sel.value : '');
+    var u=row.querySelector('.unit-lbl'); var c=row.querySelector('.cost-lbl');
+    var qty=q? num(q.value) : 0;
+    if(u) u.textContent = ing? unitBase(ing.unit) : '';
+    if(c) c.textContent = ing? won(qty*ingredientUnitCost(ing)) : '—';
+  });
+}
+function menuLikeFromForm(){
+  return {hallPrice:num($('mHall')?$('mHall').value:0), delivPrice:num($('mDeliv')?$('mDeliv').value:0), recipe:readRecipeFromForm(), pack:readPackFromForm()};
+}
+function updateMenuLive(){
+  updateRecipeRowCosts();
+  var ml=menuLikeFromForm();
+  var rc=recipeCost(ml), pc=packCost(ml), tot=Math.round(rc+pc);
+  if($('recipeSum')) $('recipeSum').textContent='재료 원가 합계 '+won(rc);
+  if($('packSum')) $('packSum').textContent='포장비 합계 '+won(pc);
+  var hint=$('menuTotalHint'); if(!hint) return;
+  var hp=num($('mHall')?$('mHall').value:0), dp=num($('mDeliv')?$('mDeliv').value:0);
+  if(hp<=0 && dp<=0){ hint.innerHTML='<b>홀 판매가·배달 판매가</b>와 레시피 재료를 입력하면 원가와 채널별 마진이 실시간으로 계산됩니다.'; return; }
+  var hch=channelFor('hall')||S.channels[0], bch=channelFor('baemin')||S.channels[0];
+  var h=channelCalc(ml,hch), b=channelCalc(ml,bch);
+  hint.innerHTML='재료 원가 <b>'+won(Math.round(rc))+'</b> + 포장비 <b>'+won(Math.round(pc))+'</b> = 총원가 <b>'+won(tot)+'</b> · 홀 마진 <b>'+won(h.margin)+'</b> ('+rateText(h.rate)+') '+badgeOf(h.state)
+    +' · 배민 마진 <b>'+won(b.margin)+'</b> ('+rateText(b.rate)+') '+badgeOf(b.state);
+}
+function fillMenuForm(m){
+  if(!m) return;
+  S.editMenuId=m.id;
+  if($('mName')) $('mName').value=m.name;
+  if($('mCategory')) $('mCategory').value=m.category||'음료';
+  if($('mHall')) $('mHall').value=m.hallPrice;
+  if($('mDeliv')) $('mDeliv').value=m.delivPrice;
+  renderRecipeRows(m.recipe);
+  renderPackRows(m.pack);
+  if($('menuFormTitle')) $('menuFormTitle').textContent='메뉴 수정 — '+m.name;
+  if($('menuSave')) $('menuSave').textContent='수정 저장';
+  if($('menuCancel')) $('menuCancel').style.display='';
+  updateMenuLive();
+}
+function resetMenuForm(){
+  S.editMenuId=null;
+  if($('mName')) $('mName').value='';
+  if($('mCategory')) $('mCategory').value='음료';
+  if($('mHall')) $('mHall').value='';
+  if($('mDeliv')) $('mDeliv').value='';
+  renderRecipeRows([]);
+  renderPackRows([]);
+  if($('menuFormTitle')) $('menuFormTitle').textContent='새 메뉴 만들기';
+  if($('menuSave')) $('menuSave').textContent='메뉴 저장';
+  if($('menuCancel')) $('menuCancel').style.display='none';
+  updateMenuLive();
+}
+function saveMenuFromForm(){
+  var data={name:$('mName')?$('mName').value:'', category:$('mCategory')?$('mCategory').value:'음료',
+    hallPrice:$('mHall')?$('mHall').value:'', delivPrice:$('mDeliv')?$('mDeliv').value:'',
+    recipe:readRecipeFromForm(), pack:readPackFromForm()};
+  var wasEdit=!!S.editMenuId;
+  var res=wasEdit? updateMenu(S.editMenuId, data) : addMenu(data);
+  if(!res.ok){ toast(res.msg); return res; }
+  resetMenuForm(); renderAll();
+  toast(wasEdit? ('메뉴를 수정했습니다: '+String(data.name).trim()) : ('메뉴를 추가했습니다: '+String(data.name).trim()));
+  return res;
+}
+function applyPackPreset(kind){
+  var preset = kind==='cake'
+    ? [{name:'케이크 용기', cost:250},{name:'포크', cost:20},{name:'봉투', cost:30}]
+    : [{name:'아이스컵', cost:120},{name:'뚜껑', cost:40},{name:'빨대', cost:15},{name:'봉투', cost:30}];
+  renderPackRows(preset);
+  updateMenuLive();
+  var sum=packCost({pack:preset});
+  toast((kind==='cake'?'케이크 용기 세트':'아이스 음료 포장 세트')+' '+preset.length+'개('+won(sum)+')를 불러왔습니다');
+  return preset;
+}
+
+/* ---------------- 렌더: 채널 ---------------- */
+function renderChannels(){
+  ensureSelections();
+  var sm=sortedMenus();
+  var sel=$('chMenu');
+  if(sel){
+    sel.innerHTML = sm.length? sm.map(function(m){return '<option value="'+esc(m.id)+'">'+esc(m.name)+'</option>'}).join('') : '<option value="">메뉴가 없습니다</option>';
+    sel.value=S.chMenuId;
+  }
+  var rsel=$('revCh');
+  if(rsel){ rsel.innerHTML=S.channels.map(function(c){return '<option value="'+esc(c.id)+'">'+esc(c.name)+'</option>'}).join(''); rsel.value=S.revCh; }
+  if($('revRate')) $('revRate').value=S.revRate;
+  renderChSetTable();
+  renderChannelOutputs();
+  renderRevResult();
+}
+function renderChSetTable(){
+  var t=$('chSetTable'); if(!t) return;
+  var h='<thead><tr><th>채널</th><th>판매가 기준</th><th class="num">수수료율(%)</th><th class="num">결제 수수료율(%)</th><th class="num">점주 부담 배달비(원)</th><th class="num">포장비 적용</th></tr></thead><tbody>';
+  S.channels.forEach(function(c){
+    h+='<tr><td><b>'+esc(c.name)+'</b></td>'
+     +'<td><select data-ch="'+esc(c.id)+'" data-cf="priceField" aria-label="'+esc(c.name)+' 판매가 기준"><option value="hall"'+(c.priceField==='hall'?' selected':'')+'>홀 판매가</option><option value="deliv"'+(c.priceField==='deliv'?' selected':'')+'>배달 판매가</option></select></td>'
+     +'<td class="num"><input class="chs-in" type="number" min="0" step="0.1" data-ch="'+esc(c.id)+'" data-cf="comm" value="'+esc(c.comm)+'" aria-label="'+esc(c.name)+' 수수료율"></td>'
+     +'<td class="num"><input class="chs-in" type="number" min="0" step="0.1" data-ch="'+esc(c.id)+'" data-cf="pay" value="'+esc(c.pay)+'" aria-label="'+esc(c.name)+' 결제 수수료율"></td>'
+     +'<td class="num"><input class="chs-in" type="number" min="0" step="100" data-ch="'+esc(c.id)+'" data-cf="deliv" value="'+esc(c.deliv)+'" aria-label="'+esc(c.name)+' 점주 부담 배달비"></td>'
+     +'<td class="num"><input type="checkbox" data-ch="'+esc(c.id)+'" data-cf="pack"'+(c.pack?' checked':'')+' aria-label="'+esc(c.name)+' 포장비 적용"></td>'
+     +'</tr>';
+  });
+  h+='</tbody>';
+  t.innerHTML=h;
+}
+function renderChannelOutputs(){
+  var m=menuById(S.chMenuId);
+  var hint=$('chMenuHint');
+  if(!m){
+    if(hint) hint.textContent='메뉴가 없습니다';
+    if($('chKpis')) $('chKpis').innerHTML='<div class="kpi"><span>비교할 메뉴가 없습니다</span><b>—</b><i>[예시로 채워 보기]를 눌러 보세요</i></div>';
+    if($('chTable')) $('chTable').innerHTML='<thead></thead><tbody><tr><td class="empty">등록된 메뉴가 없습니다 — [예시로 채워 보기] 또는 [메뉴 레시피] 탭에서 메뉴를 추가하세요.</td></tr></tbody>';
+    if($('chAllTable')) $('chAllTable').innerHTML='<thead></thead><tbody><tr><td class="empty">등록된 메뉴가 없습니다.</td></tr></tbody>';
+    return;
+  }
+  var rm=recipeCost(m), pc=packCost(m), total=Math.round(rm+pc);
+  if(hint) hint.innerHTML='총원가 <b>'+won(total)+'</b> (재료 '+won(Math.round(rm))+' + 포장 '+won(Math.round(pc))+')';
+  var list=compareAll(m);
+  var best=list.slice().sort(function(a,b){return b.margin-a.margin})[0];
+  var dlist=list.filter(function(x){return DEL_IDS.indexOf(x.chId)>=0});
+  var dbest=dlist.slice().sort(function(a,b){return b.margin-a.margin})[0];
+  var lossN=list.filter(function(x){return x.state==='loss'}).length;
+  if($('chKpis')){
+    $('chKpis').innerHTML='<div class="kpi hero"><span>최고 마진 채널</span><b>'+esc(best?best.chName:'—')+' '+won(best?best.margin:0)+'</b><i>마진율 '+rateText(best?best.rate:0)+' · 판매가 '+won(best?best.price:0)+'</i></div>'
+      +'<div class="kpi ok"><span>배달 최고 채널</span><b>'+esc(dbest?dbest.chName:'—')+' '+won(dbest?dbest.margin:0)+'</b><i>마진율 '+rateText(dbest?dbest.rate:0)+'</i></div>'
+      +'<div class="kpi '+(lossN?'bad':'')+'"><span>적자 채널</span><b>'+lossN+'개</b><i>'+(lossN? '순마진 0원 미만' : '적자 채널 없음')+'</i></div>'
+      +'<div class="kpi"><span>기준 총원가 (포장 포함)</span><b>'+won(total)+'</b><i>재료 '+won(Math.round(rm))+' + 포장 '+won(Math.round(pc))+'</i></div>';
+  }
+  var h='<thead><tr><th>채널</th><th class="num">판매가</th><th class="num">부가세</th><th class="num">수수료</th><th class="num">결제수수료</th><th class="num">배달비</th><th class="num">원가</th><th class="num">실수령액</th><th class="num">순마진</th><th class="num">마진율</th><th>상태</th></tr></thead><tbody>';
+  list.forEach(function(x){
+    var cls = (best && x.margin===best.margin)? 'best' : (x.state==='loss'?'bad':(x.state==='warn'?'warn':''));
+    h+='<tr class="'+cls+'"><td class="nw"><b>'+esc(x.chName)+'</b></td>'
+     +'<td class="num">'+won(x.price)+'</td><td class="num">'+won(x.vat)+'</td><td class="num">'+won(x.comm)+'</td><td class="num">'+won(x.pay)+'</td><td class="num">'+won(x.deliv)+'</td><td class="num">'+won(x.cost)+'</td><td class="num">'+won(x.receipt)+'</td><td class="num"><b class="mg-'+x.state+'">'+won(x.margin)+'</b></td><td class="num">'+rateText(x.rate)+'</td><td class="nw">'+badgeOf(x.state)+'</td></tr>';
+  });
+  h+='</tbody>';
+  if($('chTable')) $('chTable').innerHTML=h;
+
+  var menus=sortedMenus();
+  var ah='<thead><tr><th>메뉴</th><th class="num">총원가</th>'+S.channels.map(function(c){return '<th class="num">'+esc(c.name)+'</th>'}).join('')+'</tr></thead><tbody>';
+  if(!menus.length) ah+='<tr><td colspan="'+(S.channels.length+2)+'" class="empty">등록된 메뉴가 없습니다.</td></tr>';
+  menus.forEach(function(mm){
+    var tot=Math.round(recipeCost(mm)+packCost(mm));
+    ah+='<tr><td><b>'+esc(mm.name)+'</b></td><td class="num">'+won(tot)+'</td>';
+    S.channels.forEach(function(ch){
+      var x=channelCalc(mm,ch);
+      ah+='<td class="num"><b class="mg-'+x.state+'">'+won(x.margin)+'</b><span class="sub2">'+rateText(x.rate)+' · '+badgeOf(x.state)+'</span></td>';
+    });
+    ah+='</tr>';
+  });
+  ah+='</tbody>';
+  if($('chAllTable')) $('chAllTable').innerHTML=ah;
+}
+function doInverse(){
+  var m=menuById(S.chMenuId);
+  if($('revCh')) S.revCh=$('revCh').value;
+  if($('revRate')) S.revRate=num($('revRate').value);
+  if(!m){ S.revResult={ok:false,msg:'먼저 메뉴를 등록해 주세요'}; renderRevResult(); return S.revResult; }
+  var r=inversePrice(m, S.revCh, S.revRate);
+  r.menuId=m.id; r.menuName=m.name; r.chId=S.revCh; r.target=num(S.revRate);
+  S.revResult=r;
+  renderRevResult();
+  return r;
+}
+function renderRevResult(){
+  var el=$('revResult'); if(!el) return;
+  var ap=$('revApply');
+  var r=S.revResult;
+  if(!r){ el.innerHTML='메뉴와 채널·목표 마진율을 고르고 [판매가 역산]을 누르세요.'; if(ap) ap.disabled=true; return; }
+  if(!r.ok){ el.innerHTML='<b>'+esc(r.msg||'계산할 수 없습니다')+'</b>'; if(ap) ap.disabled=true; return; }
+  var ch=channelFor(r.chId);
+  var label=(ch && ch.priceField==='deliv')?'배달 판매가':'홀 판매가';
+  var diff=r.price-r.current;
+  var diffTxt=(diff>0? '+'+won(diff)+' 인상' : (diff<0? '\u2212'+won(-diff)+' 인하' : '변경 없음'));
+  el.innerHTML='「'+esc(r.menuName)+'」 · '+esc(ch?ch.name:'')+' · 목표 마진율 '+fmtPct(r.target)+' → <span class="rv-big">'+label+' '+won(r.price)+'</span><br>'
+    +'현재 '+label+' '+won(r.current)+' → '+diffTxt+' · 예상 순마진 <b>'+won(r.margin)+'</b> (마진율 '+rateText(r.rate)+') · 총원가 '+won(r.cost)+'<br>'
+    +'<span class="hint">계산식: 판매가 = (총원가 + 점주 부담 배달비) ÷ (1 − 1/11 − 수수료율 − 결제수수료율 − 목표 마진율). 100원 단위로 올림해 목표 마진율 이상이 되는 가장 낮은 가격입니다.</span>';
+  if(ap) ap.disabled=false;
+}
+function applyInverse(){
+  var r=S.revResult;
+  if(!r || !r.ok){ toast('먼저 [판매가 역산]을 눌러 주세요'); return false; }
+  var m=menuById(r.menuId); if(!m) return false;
+  var ch=channelFor(r.chId); var f=(ch && ch.priceField==='deliv')?'delivPrice':'hallPrice';
+  m[f]=r.price; saveLS(LS_MENU,S.menus);
+  var nm=m.name; S.revResult=null; renderAll();
+  toast('「'+nm+'」 '+(f==='delivPrice'?'배달 판매가':'홀 판매가')+'를 '+won(r.price)+'으로 바꿨습니다');
+  return true;
+}
+
+/* ---------------- 렌더: 시뮬레이터·원가표 ---------------- */
+function renderSimulator(){
+  ensureSelections();
+  var si=$('simIng');
+  if(si){
+    var opts='<option value="ALL">전체 재료 일괄</option>'+sortedIngredients().map(function(i){return '<option value="'+esc(i.id)+'">'+esc(i.name)+'</option>'}).join('');
+    si.innerHTML=opts; si.value=S.simIng;
+  }
+  var sc=$('simCh');
+  if(sc){ sc.innerHTML=S.channels.map(function(c){return '<option value="'+esc(c.id)+'">'+esc(c.name)+'</option>'}).join(''); sc.value=S.simCh; }
+  if($('simRate')) $('simRate').value=S.simRate;
+  document.querySelectorAll('#simPresets .chip').forEach(function(ch){ ch.classList.toggle('on', num(ch.getAttribute('data-rate'))===num(S.simRate)); });
+  renderSimOutputs();
+}
+function renderSimOutputs(){
+  var res=simulate(S.simIng, S.simRate, S.simCh);
+  var rows=res.rows;
+  var aff=rows.filter(function(r){return r.uses});
+  var t0=0,t1=0; aff.forEach(function(r){ t0+=r.margin0; t1+=r.margin1; });
+  var flip=rows.filter(function(r){return r.flipped}).length;
+  var ing=S.simIng==='ALL'? null : ingredientById(S.simIng);
+  var ingName=ing? ing.name : '전체 재료';
+  if($('simKpis')){
+    $('simKpis').innerHTML='<div class="kpi hero"><span>영향 메뉴</span><b>'+aff.length+'개</b><i>'+esc(ingName)+' 사용 메뉴</i></div>'
+      +'<div class="kpi"><span>현재 합계 순마진 ('+esc(res.chName)+')</span><b>'+won(t0)+'</b><i>영향 메뉴 '+aff.length+'개 합계</i></div>'
+      +'<div class="kpi '+(t1-t0<0?'warn':'')+'"><span>인상 후 합계 순마진</span><b>'+won(t1)+'</b><i>변동 '+signedWon(t1-t0)+'</i></div>'
+      +'<div class="kpi '+(flip?'bad':'ok')+'"><span>적자 전환</span><b>'+flip+'개</b><i>'+(flip?'순마진 0원 미만으로 전환':'적자 전환 없음')+'</i></div>';
+  }
+  var h='<thead><tr><th>메뉴</th><th class="num">현재 원가</th><th class="num">인상 후 원가</th><th class="num">원가 차이</th><th class="num">현재 순마진</th><th class="num">인상 후 순마진</th><th class="num">순마진 변동</th><th class="num">마진율 변화</th><th>상태</th></tr></thead><tbody>';
+  if(!rows.length) h+='<tr><td colspan="9" class="empty">등록된 메뉴가 없습니다.</td></tr>';
+  rows.forEach(function(r){
+    var cls=r.flipped?'bad':(r.state1==='loss'?'bad':(r.state1==='warn'?'warn':(r.uses?'':'muted')));
+    h+='<tr class="'+cls+'"><td><b>'+esc(r.name)+'</b>'+(r.flipped?' <span class="badge bad">적자 전환</span>':'')+'</td>'
+     +'<td class="num">'+won(r.cost0)+'</td><td class="num">'+won(r.cost1)+'</td><td class="num">'+signedWon(r.dCost)+'</td>'
+     +'<td class="num">'+won(r.margin0)+'</td><td class="num"><b>'+won(r.margin1)+'</b></td><td class="num">'+signedWon(r.dMargin)+'</td>'
+     +'<td class="num">'+rateText(r.rate0)+' → '+rateText(r.rate1)+'</td><td class="nw">'+badgeOf(r.state1)+'</td></tr>';
+  });
+  h+='</tbody>';
+  if($('simTable')) $('simTable').innerHTML=h;
+  var hint='';
+  if(ing){ hint='「'+ing.name+'」 구매단가를 '+(num(S.simRate)>=0?'+':'')+fmtPct(S.simRate)+' 조정('+won(ing.price)+' → '+won(Math.round(num(ing.price)*(1+num(S.simRate)/100)))+')했을 때 · 비교 채널: '+res.chName+' · 이 재료를 쓰는 메뉴 '+aff.length+'개'; }
+  else { hint='전체 재료 구매단가를 '+(num(S.simRate)>=0?'+':'')+fmtPct(S.simRate)+' 일괄 조정했을 때 · 비교 채널: '+res.chName+' · 메뉴 '+rows.length+'개'; }
+  hint+=' · ※ 구매단가에만 적용되고 용량·로스율은 그대로입니다.';
+  if($('simHint')) $('simHint').textContent=hint;
+}
+
+function sheetHtml(){
+  var st=S.settings||{};
+  var d=S.docDate||iso(todayDate());
+  var menus=sortedMenus(), ings=sortedIngredients();
+  var h='';
+  if(DEMO) h+='<div class="wm">'+esc(DM.wm||'')+'</div>';
+  var sub1=[st.storeName||'○○카페', st.industry||'', st.owner? ('대표 '+st.owner):'', st.contact||''].filter(function(x){return String(x).trim()}).join(' · ');
+  h+='<div class="sheet-head"><div><h1>메뉴별 원가표</h1><div class="sheet-sub">'+esc(sub1)+'</div></div><div class="sheet-sub" style="text-align:right">작성일 '+longDate(d)+'<br>메뉴 '+menus.length+'종 · 재료 '+ings.length+'종</div></div>';
+  h+='<h2 class="sheet-h">1. 메뉴별 채널 마진 — 순마진(원) / 마진율(%)</h2>';
+  h+='<table class="sheet-tbl"><colgroup><col style="width:21%"><col style="width:9%"><col style="width:9%"><col style="width:9%">'+S.channels.map(function(){return '<col style="width:10.4%">'}).join('')+'</colgroup>';
+  h+='<thead><tr><th>메뉴</th><th class="num">홀 판매가</th><th class="num">배달 판매가</th><th class="num">총원가</th>'+S.channels.map(function(c){return '<th class="num">'+esc(c.name)+'</th>'}).join('')+'</tr></thead><tbody>';
+  if(!menus.length) h+='<tr><td colspan="'+(4+S.channels.length)+'">등록된 메뉴가 없습니다.</td></tr>';
+  menus.forEach(function(m){
+    var total=Math.round(recipeCost(m)+packCost(m));
+    h+='<tr><td>'+esc(m.name)+'</td><td class="num">'+comma(num(m.hallPrice))+'</td><td class="num">'+comma(num(m.delivPrice))+'</td><td class="num">'+comma(total)+'</td>';
+    S.channels.forEach(function(ch){
+      var x=channelCalc(m,ch);
+      h+='<td class="num"><b>'+comma(x.margin)+'</b><br><span class="subn">'+rateText(x.rate)+'</span></td>';
+    });
+    h+='</tr>';
+  });
+  h+='</tbody></table>';
+  h+='<h2 class="sheet-h">2. 재료 단가 — 실단가 = 구매단가 ÷ (용량 × (1 − 로스율))</h2>';
+  h+='<table class="sheet-tbl"><colgroup><col style="width:27%"><col style="width:15%"><col style="width:14%"><col style="width:10%"><col style="width:20%"><col style="width:14%"></colgroup>';
+  h+='<thead><tr><th>재료</th><th class="num">구매단가</th><th class="num">구매 용량</th><th class="num">로스율</th><th class="num">실단가</th><th class="num">사용 메뉴</th></tr></thead><tbody>';
+  if(!ings.length) h+='<tr><td colspan="6">등록된 재료가 없습니다.</td></tr>';
+  ings.forEach(function(i){
+    h+='<tr><td>'+esc(i.name)+'</td><td class="num">'+comma(num(i.price))+'</td><td class="num">'+fmtNum2(i.cap)+' '+esc(i.unit)+'</td><td class="num">'+fmtNum2(i.loss)+'%</td><td class="num"><b>'+fmtNum2(ingredientUnitCost(i))+'원/'+unitBase(i.unit)+'</b></td><td class="num">'+usedMenuCount(i.id)+'개</td></tr>';
+  });
+  h+='</tbody></table>';
+  if(String(S.docMemo||'').trim()) h+='<p class="sheet-memo"><b>비고:</b> '+esc(S.docMemo)+'</p>';
+  h+='<p class="sheet-note">※ 판매가에는 부가세 10%가 포함된 것으로 보고 부가세를 판매가 ÷ 11로 차감했습니다. 수수료·결제수수료·점주 부담 배달비는 [채널 요율 설정]의 입력값(기본값은 예시)을 적용했으며, 실제 정산서·계약 요율과 다를 수 있습니다. 참고용 원가표이며 세무·회계 신고 자료가 아닙니다.</p>';
+  h+='<div class="sheet-sign"><span class="signlabel">작성자: '+esc(st.storeName||'○○카페')+(st.owner? (' ('+esc(st.owner)+')'):'')+'</span><span class="signline"></span></div>';
+  return h;
+}
+function renderDoc(){
+  var sh=$('sheet'); if(!sh) return;
+  sh.innerHTML=sheetHtml();
+}
+function printDoc(){ try{ window.print(); }catch(e){} }
+
+/* ---------------- 렌더: 데이터 ---------------- */
+function renderData(){
+  var el=$('dataInfo');
+  if(el) el.textContent='재료 '+S.ingredients.length+'종 · 메뉴 '+S.menus.length+'개 · 채널 '+S.channels.length+'개';
+}
+
+/* ---------------- 탭·전체 렌더 ---------------- */
+var TAB_IDS=['ing','menu','ch','sim','data'];
+function showTab(id){
+  if(TAB_IDS.indexOf(id)<0) return;
+  TAB_IDS.forEach(function(k){
+    var t=$('tab-'+k), p=$('pane-'+k);
+    var on=(k===id);
+    if(t){ t.classList.toggle('on',on); t.setAttribute('aria-selected',on?'true':'false'); }
+    if(p) p.classList.toggle('on',on);
+  });
+  if(id==='ing') renderIngredients();
+  if(id==='menu') renderMenus();
+  if(id==='ch') renderChannels();
+  if(id==='sim'){ renderSimulator(); renderDoc(); }
+  if(id==='data') renderData();
+}
+function renderAll(){
+  ensureSelections();
+  renderIngredients();
+  renderMenus();
+  renderChannels();
+  renderSimulator();
+  renderDoc();
+  renderData();
+}
+
+/* ---------------- 예시 데이터 ---------------- */
+function sampleIngredients(){
+  return [
+    {id:'i1',name:'원두',price:22000,cap:1,unit:'kg',loss:0},
+    {id:'i2',name:'우유',price:2800,cap:1,unit:'L',loss:0},
+    {id:'i3',name:'생크림',price:4500,cap:500,unit:'ml',loss:5},
+    {id:'i4',name:'바닐라 시럽',price:12000,cap:1,unit:'L',loss:0},
+    {id:'i5',name:'초코 시럽',price:9500,cap:1,unit:'L',loss:0},
+    {id:'i6',name:'밀가루(박력분)',price:1800,cap:1,unit:'kg',loss:0},
+    {id:'i7',name:'버터',price:6500,cap:450,unit:'g',loss:0},
+    {id:'i8',name:'설탕',price:3600,cap:3,unit:'kg',loss:0},
+    {id:'i9',name:'달걀',price:6900,cap:30,unit:'개',loss:0},
+    {id:'i10',name:'베이컨',price:8500,cap:500,unit:'g',loss:10},
+    {id:'i11',name:'식빵',price:4200,cap:600,unit:'g',loss:0},
+    {id:'i12',name:'치즈 슬라이스',price:4000,cap:20,unit:'개',loss:0},
+    {id:'i13',name:'양상추',price:2400,cap:300,unit:'g',loss:15},
+    {id:'i14',name:'딸기 퓨레',price:15000,cap:1,unit:'kg',loss:0}
+  ];
+}
+function sampleMenus(){
+  var ice=[{name:'아이스컵',cost:120},{name:'뚜껑',cost:40},{name:'빨대',cost:15},{name:'봉투',cost:30}];
+  var cake=[{name:'케이크 용기',cost:250},{name:'포크',cost:20},{name:'봉투',cost:30}];
+  var sand=[{name:'샌드위치 용기',cost:200},{name:'봉투',cost:30},{name:'포크',cost:20}];
+  var scone=[{name:'봉투',cost:30},{name:'포장지',cost:20}];
+  return [
+    {id:'m1',name:'아메리카노 (ICE)',category:'음료',hallPrice:4500,delivPrice:5500,
+      recipe:[{ingId:'i1',qty:18}], pack:ice.slice()},
+    {id:'m2',name:'카페라떼 (ICE)',category:'음료',hallPrice:5000,delivPrice:6300,
+      recipe:[{ingId:'i1',qty:18},{ingId:'i2',qty:200}], pack:ice.slice()},
+    {id:'m3',name:'바닐라라떼 (ICE)',category:'음료',hallPrice:5500,delivPrice:6800,
+      recipe:[{ingId:'i1',qty:18},{ingId:'i2',qty:180},{ingId:'i4',qty:20}], pack:ice.slice()},
+    {id:'m4',name:'초코라떼 (ICE)',category:'음료',hallPrice:5500,delivPrice:6800,
+      recipe:[{ingId:'i2',qty:200},{ingId:'i5',qty:25}], pack:ice.slice()},
+    {id:'m5',name:'딸기 생크림 케이크 (조각)',category:'디저트',hallPrice:6500,delivPrice:7500,
+      recipe:[{ingId:'i3',qty:60},{ingId:'i6',qty:40},{ingId:'i8',qty:25},{ingId:'i7',qty:15},{ingId:'i9',qty:0.5},{ingId:'i14',qty:30}], pack:cake.slice()},
+    {id:'m6',name:'치즈 베이컨 샌드위치',category:'식사',hallPrice:7500,delivPrice:8800,
+      recipe:[{ingId:'i11',qty:120},{ingId:'i12',qty:2},{ingId:'i10',qty:40},{ingId:'i13',qty:25}], pack:sand.slice()},
+    {id:'m7',name:'버터 스콘',category:'베이커리',hallPrice:3800,delivPrice:4000,
+      recipe:[{ingId:'i6',qty:80},{ingId:'i7',qty:30},{ingId:'i8',qty:20},{ingId:'i3',qty:20},{ingId:'i9',qty:0.4}], pack:scone.slice()},
+    {id:'m8',name:'딸기 라떼 (ICE)',category:'음료',hallPrice:5800,delivPrice:6800,
+      recipe:[{ingId:'i2',qty:150},{ingId:'i14',qty:60},{ingId:'i8',qty:10}], pack:ice.slice()}
+  ];
+}
+var DEMO_ING_COUNT=8, DEMO_MENU_COUNT=3;
+function loadSample(){
+  var ings=sampleIngredients(); var menus=sampleMenus();
+  if(DEMO){ ings=ings.slice(0,DEMO_ING_COUNT); menus=menus.slice(0,DEMO_MENU_COUNT); }
+  S.ingredients=ings.map(normIng);
+  S.menus=menus.map(normMenu);
+  saveLS(LS_ING,S.ingredients); saveLS(LS_MENU,S.menus);
+  S.settings=Object.assign({},S.settings,{storeName:'○○카페',industry:'카페',owner:'○○○',contact:'010-0000-0000'});
+  saveLS(LS_SET,S.settings); fillSettings();
+  S.editIngId=null; S.editMenuId=null; S.lastDeletedIng=null; S.lastDeletedMenu=null; S.revResult=null;
+  ensureSelections();
+  S.chMenuId=S.menus.length? sortedMenus()[0].id : '';
+  S.simIng='ALL'; S.simRate=10; S.simCh='baemin';
+  S.docMemo=''; if($('docMemo')) $('docMemo').value='';
+  S.docDate=iso(todayDate()); if($('docDate')) $('docDate').value=S.docDate;
+  resetIngredientForm(); resetMenuForm(); renderAll();
+  toast(DEMO? (DM.sample||'예시를 채웠습니다') : '예시 재료 14개·메뉴 8개를 채웠습니다 — 5개 탭을 모두 확인해 보세요');
+  return {ingredients:S.ingredients.length, menus:S.menus.length};
+}
+
+/* ---------------- 이벤트 ---------------- */
+function bind(){
+  document.querySelectorAll('#mainTabs .tab').forEach(function(t){
+    t.addEventListener('click',function(){ showTab(t.id.replace('tab-','')); });
+  });
+  if($('sample')) $('sample').addEventListener('click',function(){ loadSample(); });
+
+  // 매장 정보
+  [['sStore','storeName'],['sType','industry'],['sOwner','owner'],['sContact','contact']].forEach(function(pair){
+    var el=$(pair[0]); if(!el) return;
+    el.addEventListener('input',function(){
+      S.settings[pair[1]]=el.value.trim(); saveLS(LS_SET,S.settings);
+      clearTimeout(S._setT); S._setT=setTimeout(function(){ renderDoc(); },220);
+    });
+    el.addEventListener('change',function(){
+      S.settings[pair[1]]=el.value.trim(); saveLS(LS_SET,S.settings); renderDoc();
+    });
+  });
+
+  // 재료 폼
+  if($('ingSave')) $('ingSave').addEventListener('click',function(){ saveIngredientFromForm(); });
+  if($('ingNew')) $('ingNew').addEventListener('click',function(){ resetIngredientForm(); toast('새 재료 입력'); if($('ingName')) $('ingName').focus(); });
+  if($('ingCancel')) $('ingCancel').addEventListener('click',function(){ resetIngredientForm(); toast('입력을 취소했습니다'); });
+  ['ingName','ingPrice','ingCap','ingUnit','ingLoss'].forEach(function(id){
+    var el=$(id); if(!el) return;
+    el.addEventListener('input',updateIngPreview);
+    el.addEventListener('change',updateIngPreview);
+  });
+  if($('ingTable')) $('ingTable').addEventListener('click',function(e){
+    var eb=e.target.closest('[data-ing-edit]');
+    if(eb){ var ing=ingredientById(eb.getAttribute('data-ing-edit')); if(ing){ fillIngredientForm(ing); if($('ingFormCard')) $('ingFormCard').scrollIntoView({behavior:'smooth',block:'start'}); toast(ing.name+' 수정 중'); } return; }
+    var db=e.target.closest('[data-ing-del]');
+    if(db){ var res=deleteIngredient(db.getAttribute('data-ing-del')); if(res.ok){ renderAll(); toast('「'+res.ing.name+'」 삭제 — [되돌리기] 가능'); } else toast(res.msg); }
+  });
+  if($('ingUndo')) $('ingUndo').addEventListener('click',function(e){
+    if(e.target.closest('[data-ing-undo]')){ if(undoIngredient()){ toast('삭제를 되돌렸습니다'); renderAll(); } else toast('되돌릴 수 없습니다 — 같은 이름의 재료가 있거나 한도에 도달했습니다'); }
+  });
+
+  // 메뉴 폼
+  if($('menuSave')) $('menuSave').addEventListener('click',function(){ saveMenuFromForm(); });
+  if($('menuNew')) $('menuNew').addEventListener('click',function(){ resetMenuForm(); toast('새 메뉴 입력'); if($('mName')) $('mName').focus(); });
+  if($('menuCancel')) $('menuCancel').addEventListener('click',function(){ resetMenuForm(); toast('입력을 취소했습니다'); });
+  ['mName','mCategory','mHall','mDeliv'].forEach(function(id){
+    var el=$(id); if(!el) return;
+    el.addEventListener('input',updateMenuLive);
+    el.addEventListener('change',updateMenuLive);
+  });
+  if($('recipeAdd')) $('recipeAdd').addEventListener('click',function(){ addRecipeRow({ingId:'', qty:''}); });
+  if($('recipeRows')) $('recipeRows').addEventListener('input',updateMenuLive);
+  if($('recipeRows')) $('recipeRows').addEventListener('change',updateMenuLive);
+  if($('recipeRows')) $('recipeRows').addEventListener('click',function(e){
+    var b=e.target.closest('[data-recipe-del]'); if(!b) return;
+    var row=b.closest('.recipe-row'); if(row && row.parentNode) row.parentNode.removeChild(row);
+    updateMenuLive();
+  });
+  if($('packAdd')) $('packAdd').addEventListener('click',function(){ addPackRow({name:'',cost:''}); });
+  if($('packRows')) $('packRows').addEventListener('input',updateMenuLive);
+  if($('packRows')) $('packRows').addEventListener('click',function(e){
+    var b=e.target.closest('[data-pack-del]'); if(!b) return;
+    var row=b.closest('.pack-row'); if(row && row.parentNode) row.parentNode.removeChild(row);
+    updateMenuLive();
+  });
+  if($('packPresetIce')) $('packPresetIce').addEventListener('click',function(){ applyPackPreset('ice'); });
+  if($('packPresetCake')) $('packPresetCake').addEventListener('click',function(){ applyPackPreset('cake'); });
+  if($('menuTable')) $('menuTable').addEventListener('click',function(e){
+    var eb=e.target.closest('[data-menu-edit]');
+    if(eb){ var m=menuById(eb.getAttribute('data-menu-edit')); if(m){ fillMenuForm(m); if($('menuFormCard')) $('menuFormCard').scrollIntoView({behavior:'smooth',block:'start'}); toast(m.name+' 수정 중'); } return; }
+    var db=e.target.closest('[data-menu-del]');
+    if(db){ var res=deleteMenu(db.getAttribute('data-menu-del')); if(res.ok){ renderAll(); toast('「'+res.menu.name+'」 삭제 — [되돌리기] 가능'); } else toast(res.msg); }
+  });
+  if($('menuUndo')) $('menuUndo').addEventListener('click',function(e){
+    if(e.target.closest('[data-menu-undo]')){ if(undoMenu()){ toast('삭제를 되돌렸습니다'); renderAll(); } else toast('되돌릴 수 없습니다 — 같은 이름의 메뉴가 있거나 한도에 도달했습니다'); }
+  });
+
+  // 채널
+  if($('chMenu')) $('chMenu').addEventListener('change',function(){ S.chMenuId=this.value; S.revResult=null; renderChannels(); });
+  if($('revCh')) $('revCh').addEventListener('change',function(){ S.revCh=this.value; S.revResult=null; renderRevResult(); });
+  if($('revRate')) $('revRate').addEventListener('input',function(){ S.revRate=num(this.value); });
+  if($('revCalc')) $('revCalc').addEventListener('click',function(){ doInverse(); });
+  if($('revApply')) $('revApply').addEventListener('click',function(){ applyInverse(); });
+  if($('revRate')) $('revRate').addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); doInverse(); } });
+  if($('chSetTable')) $('chSetTable').addEventListener('input',onChannelSetting);
+  if($('chSetTable')) $('chSetTable').addEventListener('change',onChannelSetting);
+  if($('chReset')) $('chReset').addEventListener('click',function(){
+    S.channels=defaultChannels(); saveLS(LS_CH,S.channels); S.revResult=null; renderAll();
+    toast('기본 예시 요율로 되돌렸습니다 — 실제 계약 요율로 수정해 사용하세요');
+  });
+
+  // 시뮬레이터·인쇄
+  if($('simIng')) $('simIng').addEventListener('change',function(){ S.simIng=this.value; renderSimOutputs(); });
+  if($('simCh')) $('simCh').addEventListener('change',function(){ S.simCh=this.value; renderSimOutputs(); });
+  if($('simRate')) $('simRate').addEventListener('input',function(){ S.simRate=num(this.value); document.querySelectorAll('#simPresets .chip').forEach(function(ch){ ch.classList.toggle('on', num(ch.getAttribute('data-rate'))===num(S.simRate)); }); renderSimOutputs(); });
+  if($('simGo')) $('simGo').addEventListener('click',function(){ S.simIng=$('simIng')?$('simIng').value:S.simIng; S.simRate=num($('simRate')?$('simRate').value:S.simRate); S.simCh=$('simCh')?$('simCh').value:S.simCh; renderSimulator(); toast('시뮬레이션 결과를 갱신했습니다'); });
+  if($('simPresets')) $('simPresets').addEventListener('click',function(e){
+    var b=e.target.closest('.chip[data-rate]'); if(!b) return;
+    S.simRate=num(b.getAttribute('data-rate'));
+    if($('simRate')) $('simRate').value=S.simRate;
+    document.querySelectorAll('#simPresets .chip').forEach(function(ch){ ch.classList.toggle('on', num(ch.getAttribute('data-rate'))===num(S.simRate)); });
+    renderSimOutputs();
+  });
+  if($('docDate')) $('docDate').addEventListener('change',function(){ S.docDate=this.value; renderDoc(); });
+  if($('docMemo')) $('docMemo').addEventListener('input',function(){ S.docMemo=this.value; clearTimeout(S._docT); S._docT=setTimeout(renderDoc,160); });
+  if($('docPrint')) $('docPrint').addEventListener('click',function(){ printDoc(); });
+
+  // CSV·백업
+  if($('csvIng')) $('csvIng').addEventListener('click',function(){
+    if(!S.ingredients.length){ toast('재료가 없습니다 — 먼저 등록해 주세요'); return; }
+    download('메뉴마진킷_재료단가_'+todayTag()+'.csv', csvIngText(), 'text/csv;charset=utf-8');
+    toast('재료 단가표 CSV '+S.ingredients.length+'종 내려받음');
+  });
+  if($('csvMenu')) $('csvMenu').addEventListener('click',function(){
+    if(!S.menus.length){ toast('메뉴가 없습니다 — 먼저 등록해 주세요'); return; }
+    download('메뉴마진킷_메뉴원가_'+todayTag()+'.csv', csvMenuText(), 'text/csv;charset=utf-8');
+    toast('메뉴 원가·레시피 CSV '+S.menus.length+'종 내려받음');
+  });
+  if($('csvChannel')) $('csvChannel').addEventListener('click',function(){
+    if(!S.menus.length){ toast('메뉴가 없습니다 — 먼저 등록해 주세요'); return; }
+    download('메뉴마진킷_채널별마진_'+todayTag()+'.csv', csvChannelText(), 'text/csv;charset=utf-8');
+    toast('채널별 마진 비교 CSV '+(S.menus.length*S.channels.length)+'행 내려받음');
+  });
+  if($('bkExport')) $('bkExport').addEventListener('click',function(){
+    download('메뉴마진킷_백업_'+todayTag()+'.json', JSON.stringify(backupObj(),null,2), 'application/json');
+    toast('백업 파일을 내려받았습니다 (재료 '+S.ingredients.length+'·메뉴 '+S.menus.length+')');
+  });
+  if($('bkFile')) $('bkFile').addEventListener('change',function(e){
+    var f=e.target.files&&e.target.files[0]; if(!f) return;
+    var rd=new FileReader();
+    rd.onload=function(){
+      var res=restoreBackup(String(rd.result||''));
+      if(res.ok) toast('백업에서 재료 '+res.ingredients+'종·메뉴 '+res.menus+'개를 불러왔습니다'); else toast(res.msg);
+      e.target.value='';
+    };
+    rd.readAsText(f,'utf-8');
+  });
+  if($('dataReset')) $('dataReset').addEventListener('click',function(){
+    var btn=this;
+    if(!S.resetArmed){
+      S.resetArmed=true; btn.textContent='한 번 더 누르면 초기화';
+      toast('한 번 더 누르면 모든 재료·메뉴·요율이 지워집니다');
+      clearTimeout(btn._rt);
+      btn._rt=setTimeout(function(){ S.resetArmed=false; btn.textContent='전체 데이터 초기화'; },4500);
+      return;
+    }
+    S.resetArmed=false; clearTimeout(btn._rt); btn.textContent='전체 데이터 초기화';
+    try{ localStorage.removeItem(LS_ING); localStorage.removeItem(LS_MENU); localStorage.removeItem(LS_CH); localStorage.removeItem(LS_SET); }catch(e){}
+    S.ingredients=[]; S.menus=[]; S.channels=defaultChannels();
+    S.settings={storeName:'○○카페',industry:'카페',owner:'',contact:''};
+    S.editIngId=null; S.editMenuId=null; S.lastDeletedIng=null; S.lastDeletedMenu=null; S.revResult=null;
+    S.chMenuId=''; S.simIng='ALL'; S.simRate=10; S.simCh='baemin'; S.docMemo='';
+    if($('docMemo')) $('docMemo').value='';
+    fillSettings(); ensureSelections(); resetIngredientForm(); resetMenuForm(); renderAll();
+    toast('모든 데이터를 초기화했습니다');
+  });
+
+  // 잠금 카드 안내
+  document.querySelectorAll('[data-lock]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var k=b.getAttribute('data-lock');
+      toast(DM[k]||'이 기능은 잠겨 있습니다');
+    });
+  });
+}
+function onChannelSetting(e){
+  var el=e.target.closest('[data-ch]'); if(!el) return;
+  var ch=channelFor(el.getAttribute('data-ch')); if(!ch) return;
+  var f=el.getAttribute('data-cf');
+  if(f==='priceField') ch.priceField = el.value==='deliv'?'deliv':'hall';
+  else if(f==='pack') ch.pack = !!el.checked;
+  else ch[f] = Math.max(0, num(el.value));
+  saveLS(LS_CH, S.channels);
+  S.revResult=null;
+  renderChannelOutputs(); renderRevResult(); renderSimOutputs(); renderDoc();
+}
+
+/* ---------------- 초기화 ---------------- */
+function init(){
+  S.ingredients=(loadLS(LS_ING,[])||[]).map(normIng);
+  S.menus=(loadLS(LS_MENU,[])||[]).map(normMenu);
+  S.channels=mergeChannels(loadLS(LS_CH,null));
+  S.settings=Object.assign({storeName:'○○카페',industry:'카페',owner:'',contact:''}, loadLS(LS_SET,{})||{});
+  fillSettings();
+  S.docDate=iso(todayDate());
+  if($('docDate')) $('docDate').value=S.docDate;
+  if($('simRate')) $('simRate').value=S.simRate;
+  if($('revRate')) $('revRate').value=S.revRate;
+  ensureSelections();
+  bind();
+  resetIngredientForm();
+  resetMenuForm();
+  renderAll();
+  if(DEMO) document.body.classList.add('demo');
+}
+
+window.__MM__={
+  isDemo:function(){return DEMO},
+  state:function(){return S},
+  setToday:function(s){S.todayOverride=s||null; renderAll(); return iso(todayDate())},
+  today:function(){return iso(todayDate())},
+  parseDate:parseDate, iso:iso, longDate:longDate,
+  DEFAULT_CHANNELS:DEFAULT_CHANNELS, defaultChannels:defaultChannels,
+  unitBase:unitBase, unitCost:ingredientUnitCost, ingredientUnitCost:ingredientUnitCost,
+  recipeCost:recipeCost, packCost:packCost, channelPrice:channelPrice, channelCalc:channelCalc, channelCalcAt:channelCalcAt,
+  compareAll:compareAll, channelFor:channelFor, inversePrice:inversePrice, simulate:simulate,
+  ingredientById:ingredientById, menuById:menuById, sortedIngredients:sortedIngredients, sortedMenus:sortedMenus,
+  usedMenuCount:usedMenuCount,
+  addIngredient:addIngredient, updateIngredient:updateIngredient, deleteIngredient:deleteIngredient, undoIngredient:undoIngredient,
+  addMenu:addMenu, updateMenu:updateMenu, deleteMenu:deleteMenu, undoMenu:undoMenu,
+  saveIngredientFromForm:saveIngredientFromForm, saveMenuFromForm:saveMenuFromForm,
+  fillIngredientForm:fillIngredientForm, resetIngredientForm:resetIngredientForm,
+  fillMenuForm:fillMenuForm, resetMenuForm:resetMenuForm,
+  addRecipeRow:addRecipeRow, addPackRow:addPackRow, readRecipeFromForm:readRecipeFromForm, readPackFromForm:readPackFromForm,
+  applyPackPreset:applyPackPreset,
+  renderIngredients:renderIngredients, renderMenus:renderMenus, renderChannels:renderChannels,
+  renderChannelOutputs:renderChannelOutputs, renderSimulator:renderSimulator, renderSimOutputs:renderSimOutputs,
+  renderDoc:renderDoc, renderData:renderData, renderAll:renderAll,
+  setChMenu:function(id){S.chMenuId=id||''; S.revResult=null; renderChannels(); return S.chMenuId},
+  getChMenuId:function(){return S.chMenuId},
+  doInverse:doInverse, applyInverse:applyInverse, getRevResult:function(){return S.revResult},
+  runSim:function(ingId,pct,chId){ S.simIng=ingId||'ALL'; S.simRate=num(pct); S.simCh=chId||'baemin'; renderSimulator(); return simulate(S.simIng,S.simRate,S.simCh) },
+  setSim:function(ingId,pct,chId){ S.simIng=ingId||'ALL'; S.simRate=num(pct); S.simCh=chId||'baemin'; renderSimulator(); return S.simIng+':'+S.simRate+':'+S.simCh },
+  sheetHtml:sheetHtml, printDoc:printDoc,
+  setDocDate:function(d){S.docDate=d||''; if($('docDate')) $('docDate').value=S.docDate; renderDoc(); return S.docDate},
+  setDocMemo:function(m){S.docMemo=m||''; if($('docMemo')) $('docMemo').value=S.docMemo; renderDoc(); return S.docMemo},
+  sanitizeCell:sanitizeCell, toCsv:toCsv,
+  csvIngText:csvIngText, csvMenuText:csvMenuText, csvChannelText:csvChannelText,
+  backupObj:backupObj, restoreBackup:restoreBackup,
+  loadSample:loadSample, showTab:showTab,
+  sampleIngredients:sampleIngredients, sampleMenus:sampleMenus,
+  DEMO_MAX_ING:DEMO_MAX_ING, DEMO_MAX_MENUS:DEMO_MAX_MENUS
+};
+
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init);
+else init();
+})();
+</script>
+<!--TB-FUNNEL-->
+<section class="tbf" id="tbFunnel" aria-label="정식판 구매 안내">
+<style>
+.tbf{max-width:1120px;margin:18px auto 0;padding:0 12px 8px;font-family:inherit;color:#0f1b2d;line-height:1.6;text-align:left}
+.tbf *{box-sizing:border-box}
+.tbf-card{border:1px solid #d9e3ee;border-radius:16px;background:#ffffff;padding:18px 16px;box-shadow:0 8px 22px rgba(15,27,45,.06)}
+.tbf-kicker{display:inline-block;font-size:12px;font-weight:800;color:#0e5b48;background:#e8f7f0;border:1px solid #bfe3d4;border-radius:999px;padding:4px 10px;margin:0 0 10px}
+.tbf h2{font-size:20px;line-height:1.3;margin:0 0 6px;letter-spacing:-.02em;color:#0f1b2d}
+.tbf-sub{font-size:13.5px;color:#475569;margin:0 0 12px}
+.tbf-trust{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:0;margin:0 0 14px}
+.tbf-trust li{font-size:12.5px;font-weight:700;color:#0f1b2d;background:#f3f7fb;border:1px solid #dbe5f0;border-radius:10px;padding:8px 10px;min-width:0;word-break:keep-all}
+.tbf-cmp{width:100%;border-collapse:collapse;margin:0 0 14px;font-size:12.5px;table-layout:fixed}
+.tbf-cmp th,.tbf-cmp td{border:1px solid #dbe5f0;padding:8px 8px;text-align:left;vertical-align:top;word-break:keep-all;overflow-wrap:anywhere}
+.tbf-cmp thead th{background:#f3f7fb;font-size:12px}
+.tbf-cmp th:first-child{width:24%}
+.tbf-cmp .win{background:#f1fbf6;font-weight:800;color:#0e5b48}
+.tbf-btns{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 8px}
+.tbf-btns a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 18px;border-radius:12px;font-size:14.5px;font-weight:900;text-decoration:none;text-align:center;line-height:1.35}
+.tbf-buy{flex:1 1 260px;background:#0e5b48;color:#ffffff !important}
+.tbf-alt{flex:1 1 160px;border:1px solid #c2d0dd;background:#ffffff;color:#0f1b2d !important}
+.tbf-note{font-size:11.5px;color:#64748b;margin:0}
+.tbf-faq{margin:14px 0 0;border-top:1px dashed #d9e3ee;padding-top:12px}
+.tbf-faq h3{font-size:15px;margin:0 0 6px;color:#0f1b2d}
+.tbf-faq details{border:1px solid #dbe5f0;border-radius:10px;padding:10px 12px;margin:6px 0;background:#fbfdff}
+.tbf-faq summary{font-size:13px;font-weight:800;cursor:pointer;color:#0f1b2d}
+.tbf-faq details p{font-size:12.5px;color:#475569;margin:6px 0 0}
+@media(max-width:600px){.tbf-trust{grid-template-columns:1fr}.tbf h2{font-size:18px}.tbf-cmp{font-size:11.5px}.tbf-cmp th,.tbf-cmp td{padding:6px 6px}}
+#tbSticky{position:fixed;left:0;right:0;bottom:0;z-index:9999;display:none;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid #d9e3ee;box-shadow:0 -6px 18px rgba(15,27,45,.12);font-family:inherit;text-align:left}
+#tbSticky.on{display:block}
+#tbSticky .in{max-width:1120px;margin:0 auto;display:flex;align-items:center;gap:8px}
+#tbSticky .tx{flex:1 1 auto;min-width:0;font-size:12px;line-height:1.35;color:#0f1b2d;font-weight:700;overflow:hidden;text-overflow:ellipsis}
+#tbSticky .tx b{display:block;font-size:13px;color:#0e5b48}
+#tbSticky a.go{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:10px;background:#0e5b48;color:#ffffff !important;font-size:13.5px;font-weight:900;text-decoration:none;white-space:nowrap}
+#tbSticky button.x{flex:0 0 auto;width:36px;height:44px;border:0;background:transparent;color:#64748b;font-size:18px;cursor:pointer}
+@media print{#tbSticky{display:none !important}}
+</style>
+<div class="tbf-card">
+  <span class="tbf-kicker">정식판 9,000원 · 1회 결제 · 평생 사용</span>
+  <h2>메뉴마진킷 정식판 — 체험판에서 확인하셨다면, 이제 제한 없이 쓰세요.</h2>
+  <p class="tbf-sub">설치·회원가입 없이 파일 하나로 동작합니다. 체험판의 모든 제한이 풀리고, 결제 후 바로 내려받아 지금부터 계속 씁니다.</p>
+  <ul class="tbf-trust">
+    <li>✓ 결제 즉시 다운로드 (크티)</li>
+    <li>✓ 1회 결제 · 평생 사용</li>
+    <li>✓ 설치·회원가입 없음</li>
+    <li>✓ 입력 자료 서버 전송 0</li>
+  </ul>
+  <table class="tbf-cmp">
+    <thead><tr><th>비교</th><th>체험판 (무료)</th><th class="win">정식판 (9,000원)</th></tr></thead>
+    <tbody>
+      <tr><td>가격</td><td>0원</td><td class="win">9,000원 · 1회 결제</td></tr>
+      <tr><td>사용 기간</td><td>무제한</td><td class="win">평생 소장 (파일 1개)</td></tr>
+      <tr><td>기능 제한</td><td>일부 제한·체험판 표시</td><td class="win">모든 제한 해제</td></tr>
+      <tr><td>받는 방법</td><td>지금 이 페이지</td><td class="win">크티 결제 즉시 다운로드 · 코드마켓 평일 24시간 이내 전달</td></tr>
+      <tr><td>설치·회원가입</td><td>없음</td><td class="win">없음 (동일)</td></tr>
+    </tbody>
+  </table>
+  <div class="tbf-btns">
+    <a class="tbf-buy" href="https://ctee.kr/item/store/130478" target="_blank" rel="noopener">크티에서 구매 — 9,000원 (즉시 다운로드) →</a>
+    <a class="tbf-alt" href="https://code-market.kr/resources/메뉴마진킷-레시피-원가-배달-수수료-실마진-목표-판매가-역산-웹앱-q2rk" target="_blank" rel="noopener">코드마켓에서 보기</a>
+  </div>
+  <p class="tbf-note">크티: 결제 즉시 다운로드 · 코드마켓: 결제 확인 후 평일 24시간 이내 판매자 전달 · 문의·환불은 판매처 규정 기준입니다.</p>
+  <div class="tbf-faq"><h3>구매 전 자주 묻는 질문</h3><details><summary>정식판은 어떻게 받나요?</summary><p>크티에서는 결제 즉시 다운로드로 받고, 코드마켓에서는 결제 확인 후 평일 24시간 이내에 판매자가 전달합니다. 받은 파일 하나를 브라우저에서 열면 바로 씁니다.</p></details><details><summary>설치나 회원가입이 필요한가요?</summary><p>아니요. 설치·회원가입·로그인 없이 브라우저에서 파일 하나만 열면 됩니다.</p></details><details><summary>어떤 기기에서 쓸 수 있나요?</summary><p>PC·태블릿·휴대폰의 최신 브라우저에서 동작합니다. 현장에서 휴대폰으로 열어 바로 쓸 수 있습니다.</p></details><details><summary>입력한 자료는 서버로 전송되나요?</summary><p>아니요. 모든 계산과 처리는 지금 쓰는 브라우저 안에서만 이루어지고 서버로 전송되지 않습니다.</p></details><details><summary>결제 후 환불·문의는 어떻게 하나요?</summary><p>결제·환불은 판매처(크티·코드마켓)의 규정에 따르며, 상품 문의는 판매처 메시지로 남겨 주세요.</p></details></div>
+</div>
+</section>
+<!--/TB-FUNNEL-->
+
+<!--TB-SIBLINGS-->
+<section class="tbsib" id="siblings" aria-label="함께 쓰는 무료 도구">
+  <h2>함께 쓰는 무료 도구</h2>
+  <p class="tbsib-lead">같이 쓰면 좋은 업무 도구입니다. 모두 설치·회원가입 없이 브라우저에서만 동작하고, 입력한 내용은 서버로 전송되지 않습니다.</p>
+  <div class="tbsib-grid">
+    <a class="tbsib-item" href="https://ellootools.com/quotekit-demo/" target="_blank" rel="noopener"><b>견적킷 QuoteKit</b><span>시공·인테리어 견적서 — 원가·마진·부가세·한글 금액과 A4 견적서 PDF</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/launchcheck/" target="_blank" rel="noopener"><b>LaunchCheck</b><span>출시 전 개인정보 처리방침·AI 고지 초안과 점검 결과</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/receiptkit/" target="_blank" rel="noopener"><b>영수증킷 ReceiptKit</b><span>영수증·카드내역을 경비 CSV로 — 계약서 위험 조항도 표시</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/fieldlog/" target="_blank" rel="noopener"><b>현장로그 FieldLog</b><span>현장 사진을 넣으면 사진+설명이 정리된 A4 작업일지 PDF</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/shiftcheck/" target="_blank" rel="noopener"><b>ShiftCheck</b><span>3교대 근무표의 중복·최소 휴식·주휴 위반을 브라우저에서 검사</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/yearend-kit/" target="_blank" rel="noopener"><b>연말정산 서류 취합</b><span>직원별 제출 현황과 독촉 문구 — 주민등록번호·금액 저장 없음</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/bidmargin/" target="_blank" rel="noopener"><b>낙찰계산킷 BidMargin Kit</b><span>경매 입찰 전 실질 총매입원가·취득세·최대 입찰가 계산</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/sellerpick/" target="_blank" rel="noopener"><b>셀러픽킷 SellerPick Kit</b><span>상품명 SEO·썸네일 규격·마진·손익분기 ROAS·상품 CSV 정리</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/datapick/" target="_blank" rel="noopener"><b>데이터픽킷 DataPick Kit</b><span>SEO 점검·표 추출·CSV 병합·PDF 병합과 텍스트 추출</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/orderkit/" target="_blank" rel="noopener"><b>발주변환킷 OrderKit</b><span>의뢰사 주문 표를 5대 택배사 CSV로 — 합포장·수식 방어</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/sessionkit/" target="_blank" rel="noopener"><b>회차킷 SessionKit</b><span>학원·필라테스 수강권 회차·출결·홀딩·미납 관리</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/subtitlekit/" target="_blank" rel="noopener"><b>자막픽킷 SubtitlePick Kit</b><span>SRT·VTT 자막 오류 진단·싱크·줄바꿈·용어 일괄 치환</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/adcheck/" target="_blank" rel="noopener"><b>협찬검수킷 AdCheckKit</b><span>공정위 표시 문구·위험 표현 87종·UTM/QR·해시태그 검수</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/rentkit/" target="_blank" rel="noopener"><b>임대정산킷 RentKit</b><span>호실 계약·관리비 안분·월세 수납·퇴실 정산 — 개인 임대인</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/clubsplit/" target="_blank" rel="noopener"><b>총무정산킷 ClubSplitKit</b><span>모임 회비·지출 더치페이·미납 독촉문·A4 정산표</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/lessonroll/" target="_blank" rel="noopener"><b>회차출결킷 LessonRollKit</b><span>수강생 회차·출결 차감·보강·재등록 안내·A4 출석확인서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/freebill/" target="_blank" rel="noopener"><b>프리랜서정산킷 FreeBillKit</b><span>3.3% 원천징수·부가세·분할 입금·미수금 독촉·A4 견적서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/laborcheck/" target="_blank" rel="noopener"><b>노무계약킷 LaborCheckKit</b><span>주휴·연차·퇴직금·4대보험 실수령·근로계약서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/detailcut/" target="_blank" rel="noopener"><b>상세컷킷 DetailCutKit</b><span>상세페이지 긴 이미지 자동 분할·여백 트리밍·용량 최적화</span></a>
+  </div>
+  <style>
+.tbsib{max-width:1120px;margin:22px auto 0;padding:0 12px 40px;font-family:inherit;color:#0f1b2d}
+.tbsib h2{font-size:15px;margin:0 0 6px;color:#0f1b2d}
+.tbsib .tbsib-lead{font-size:12.5px;color:#51637a;line-height:1.6;margin:0 0 10px}
+.tbsib .tbsib-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tbsib a.tbsib-item{display:block;min-width:0;border:1px solid #d9e3ee;border-radius:12px;background:#fff;padding:11px 13px;text-decoration:none;color:inherit}
+.tbsib a.tbsib-item:hover,.tbsib a.tbsib-item:focus-visible{border-color:#1d4f91}
+.tbsib a.tbsib-item b{display:block;font-size:13.5px;line-height:1.35;color:#0f1b2d}
+.tbsib a.tbsib-item span{display:block;font-size:12px;line-height:1.55;color:#51637a;margin-top:2px}
+@media(max-width:560px){.tbsib .tbsib-grid{grid-template-columns:1fr}}
+</style>
+</section>
+<!--/TB-SIBLINGS-->
+
+
+<div id="tbSticky" role="complementary" aria-label="정식판 구매">
+  <div class="in">
+    <div class="tx">메뉴마진킷 정식판<b>9,000원 · 결제 즉시 다운로드</b></div>
+    <a class="go" href="https://ctee.kr/item/store/130478" target="_blank" rel="noopener">정식판 구매 →</a>
+    <button class="x" type="button" aria-label="닫기">×</button>
+  </div>
+</div>
+<script>
+(function(){
+  try{
+    var bar=document.getElementById('tbSticky'); if(!bar) return;
+    var closed=false;
+    var xb=bar.querySelector('.x'); if(xb) xb.addEventListener('click',function(){closed=true;bar.classList.remove('on');});
+    function vis(el){ if(!el) return false; var r=el.getBoundingClientRect(); return r.top < window.innerHeight && r.bottom > 0; }
+    function upd(){
+      if(closed){return;}
+      var y=window.scrollY||document.documentElement.scrollTop||0;
+      var show=(y>420) && !vis(document.getElementById('tbFunnel')) && !vis(document.getElementById('notify'));
+      if(show) bar.classList.add('on'); else bar.classList.remove('on');
+    }
+    window.addEventListener('scroll',upd,{passive:true});
+    window.addEventListener('resize',upd);
+    upd();
+  }catch(e){}
+})();
+</script>
+<!--/TB-STICKY-->
+
+<!--ELLOO-BRAND-FOOTER-->
+<style>@media print{#ellooBrandFooter{display:none!important}}</style>
+<div id="ellooBrandFooter" style="max-width:1120px;margin:18px auto 0;padding:14px 14px 20px;border-top:1px solid #e2e8f0;color:#64748b;font-family:system-ui,-apple-system,'Malgun Gothic','Apple SD Gothic Neo',sans-serif;font-size:12.5px;line-height:1.7;text-align:center">
+  <b style="color:#0f172a">엘루툴즈 (Elloo Tools)</b> · 공식 사이트 <a href="https://ellootools.com" style="color:#0e5b48;font-weight:700;text-decoration:underline">ellootools.com</a> · 문의 <a href="mailto:ellootools@gmail.com" style="color:#0e5b48;text-decoration:underline">ellootools@gmail.com</a>
+</div>
+<!--/ELLOO-BRAND-FOOTER-->
+</body>
+</html>

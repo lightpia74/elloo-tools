@@ -1,0 +1,1561 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>협찬검수킷 — 공정위 표시·위험 표현·UTM·해시태그 한 번에 (AdCheckKit)</title>
+<meta name="description" content="인스타·블로그·유튜브·틱톡 협찬 콘텐츠를 올리기 전 10초 검수. 플랫폼·대가 유형별 공정위 경제적 이해관계 표시 문구 자동 생성, 과대광고·위험 표현 80종+ 스캐너와 대체 표현 제안, 개인정보 노출 탐지, UTM 추적 링크·QR 코드, 해시태그 중복 제거·30개/2,200자 체크까지 브라우저에서만 처리합니다. 붙여넣은 원고는 서버로도 브라우저에도 저장되지 않습니다.">
+<style>
+  :root{--ink:#171326;--ink2:#443c58;--muted:#6c6680;--line:#e0dcf0;--line2:#c8c1e6;--bg:#f4f2fb;--card:#fff;--accent:#6d28d9;--accent2:#5b21b6;--ok:#0f7b4f;--okbg:#e6f6ee;--warn:#9a5405;--warnbg:#fdf1e1;--bad:#b42318;--badbg:#fdecea;--pi:#1d4ed8;--pibg:#e3edff;--shadow:0 1px 2px rgba(23,19,38,.05),0 10px 26px rgba(23,19,38,.06)}
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-text-size-adjust:100%;overflow-wrap:anywhere}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 12px 90px}
+  header.top{background:linear-gradient(135deg,#1b1040 0%,#3b1d7a 52%,#8b2bb9 100%);color:#fff;padding:16px 12px}
+  header.top .wrap{padding:0;max-width:1116px}
+  .brandline{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .brand{display:inline-block;font-size:12.5px;font-weight:900;color:#3b1d7a;background:#fff;border-radius:7px;padding:3px 9px;letter-spacing:.02em}
+  .branden{font-size:11.5px;font-weight:800;color:#e3d4ff;letter-spacing:.05em}
+  .ver{font-size:10.5px;font-weight:800;color:#f1e6ff;background:rgba(255,255,255,.14);border-radius:999px;padding:2px 8px}
+  header.top h1{font-size:21px;margin:8px 0 5px;letter-spacing:-.02em;line-height:1.3}
+  .lead{font-size:13px;color:#e2d6f7;margin:0;line-height:1.68;max-width:900px}
+  .lead b{color:#fff}
+  .toprow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:11px}
+  header.top button.primary{background:#fff;border-color:#fff;color:#3b1d7a}
+  header.top button.primary:hover{background:#f3edff}
+  .privacy{display:inline-block;font-size:12px;font-weight:800;color:#d8fbe9;background:rgba(255,255,255,.12);border-radius:999px;padding:4px 10px}
+  .quickstart{margin-top:10px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#efe6fc;border-radius:10px;padding:8px 12px;font-size:12.5px;line-height:1.65}
+  .quickstart b{color:#fff;margin-right:6px}
+  .why{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+  .why div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:8px 10px;min-width:0}
+  .why b{display:block;font-size:12.5px;color:#fff;font-weight:900}
+  .why span{display:block;font-size:11px;color:#e2d6f7;line-height:1.5;margin-top:2px}
+  .disc{font-size:11.5px;color:#7a5a12;background:#fff8e6;border:1px solid #efd48a;border-radius:8px;padding:7px 10px;line-height:1.6;margin:10px 0 0}
+  header.top .disc{color:#ffe9b8;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18)}
+  .card{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0;box-shadow:var(--shadow)}
+  h2{font-size:15px;margin:0 0 8px;letter-spacing:-.01em}
+  h3{font-size:13px;margin:12px 0 6px}
+  .sub{font-size:12px;color:var(--muted);line-height:1.6;margin:0 0 8px}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}
+  label{display:block;font-size:12px;font-weight:700;color:var(--ink2);margin-bottom:4px}
+  .field{flex:1 1 140px;min-width:0}
+  .field.wide{flex:2 1 220px}
+  input[type=text],input[type=email],input[type=number],input[type=url],select,textarea{width:100%;font:inherit;font-size:14px;padding:9px 10px;border:1px solid var(--line2);border-radius:9px;background:#fff;color:var(--ink);min-width:0}
+  textarea{font-size:12.5px;line-height:1.6;resize:vertical;font-family:ui-monospace,"D2Coding",Menlo,monospace}
+  input:focus-visible,button:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  button{font:inherit;font-weight:800;border-radius:10px;border:1px solid var(--line2);background:#fff;color:var(--ink);padding:9px 13px;cursor:pointer;min-height:42px}
+  button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  button.primary:hover{background:var(--accent2)}
+  button.ghost{background:#fff}
+  button.sm{min-height:32px;padding:4px 9px;font-size:12px;font-weight:800;border-radius:8px}
+  button.big{min-height:46px;padding:11px 18px;font-size:14.5px}
+  button:active{transform:translateY(1px)}
+  button:disabled{opacity:.45;cursor:not-allowed}
+  .hint{font-size:11.5px;color:var(--muted);line-height:1.6;margin:7px 0 0}
+  .hint b{color:var(--ink2)}
+  .checkline{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;color:var(--ink2);margin:6px 14px 0 0}
+  .checkline input{width:17px;height:17px}
+  .tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0 0}
+  .tab{display:flex;flex-direction:column;align-items:flex-start;gap:1px;border:1px solid var(--line2);background:#fff;border-radius:13px;padding:10px 12px;text-align:left;cursor:pointer;min-height:62px;font:inherit;color:var(--ink);position:relative}
+  .tab i{font-style:normal;font-size:11px;font-weight:900;color:var(--accent);background:#efe8fc;border-radius:6px;padding:1px 6px;position:absolute;right:9px;top:9px}
+  .tab b{font-size:13.5px;font-weight:900;letter-spacing:-.02em;padding-right:26px}
+  .tab span{font-size:11px;color:var(--muted);font-weight:700}
+  .tab.on{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 8px 18px rgba(109,40,217,.26)}
+  .tab.on span{color:#e2d6f7}
+  .tab.on i{background:rgba(255,255,255,.22);color:#fff}
+  .tabpane{display:none}
+  .tabpane.on{display:block}
+  .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+  .chip{font:inherit;font-size:12.5px;font-weight:800;border:1px solid var(--line2);background:#fff;border-radius:999px;padding:7px 12px;cursor:pointer;min-height:34px;color:var(--ink)}
+  .chip:hover{border-color:var(--accent)}
+  .chip.on{background:#f0e9fd;border-color:var(--accent);color:var(--accent2);box-shadow:inset 0 0 0 1px var(--accent)}
+  .exlabel{font-size:11.5px;font-weight:900;color:var(--muted);align-self:center;margin-right:2px}
+  .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+  .kpi{border:1px solid var(--line);border-radius:11px;padding:9px 10px;min-width:0;background:#fff}
+  .kpi span{display:block;font-size:11px;color:var(--muted);font-weight:800}
+  .kpi b{display:block;font-size:17px;font-variant-numeric:tabular-nums;letter-spacing:-.02em;margin-top:1px}
+  .kpi i{display:block;font-style:normal;font-size:10.5px;color:var(--muted);line-height:1.4;margin-top:2px}
+  .kpi.hero{background:#2a1650;border-color:#2a1650;color:#fff}
+  .kpi.hero span,.kpi.hero i{color:#d3c3f0}
+  .kpi.hero b{color:#fff}
+  .kpi.bad{border-color:#f0a39a;background:#fff7f6}
+  .kpi.bad b{color:var(--bad)}
+  .kpi.warn{border-color:#efd48a;background:#fffaf0}
+  .kpi.warn b{color:var(--warn)}
+  .kpi.pi{border-color:#a9c3f5;background:#f5f9ff}
+  .kpi.pi b{color:var(--pi)}
+  .verdictbar{margin-top:10px;border-radius:10px;padding:10px 12px;font-size:12.5px;font-weight:800;line-height:1.6}
+  .verdictbar.ok{background:var(--okbg);color:#0b5e3c}
+  .verdictbar.warn{background:var(--warnbg);color:#7a4204}
+  .verdictbar.bad{background:var(--badbg);color:#8f1c13}
+  .verdictbar.info{background:#f1eefb;color:#443c58}
+  .advice{margin-top:8px;border:1px solid #efd48a;background:#fffaf0;color:#7a4204;border-radius:10px;padding:9px 11px;font-size:12.5px;line-height:1.6}
+  .advice button{margin-left:6px}
+  .hlbox{margin-top:4px;border:1px solid var(--line);border-radius:11px;background:#fbfaff;padding:12px;font-size:13px;line-height:1.95;white-space:pre-wrap;max-height:340px;overflow:auto;min-height:70px}
+  .hlbox mark{border-radius:3px;padding:1px 2px;font-weight:800;color:inherit}
+  mark.mk-b,mark.mk-bad{background:#ffdcd6;border-bottom:2px solid #d92d20;color:#7a1a12}
+  mark.mk-w{background:#ffefb8;border-bottom:2px solid #d99a00;color:#5f4100}
+  mark.mk-pi{background:#d5e5ff;border-bottom:2px solid #2563eb;color:#16357f}
+  .legend{display:inline-flex;align-items:center;gap:5px;margin-right:10px;font-size:11.5px;color:var(--ink2);font-weight:700}
+  .legend i{display:inline-block;width:14px;height:12px;border-radius:3px}
+  .legend i.lb{background:#ffdcd6;border-bottom:2px solid #d92d20}
+  .legend i.lw{background:#ffefb8;border-bottom:2px solid #d99a00}
+  .legend i.lp{background:#d5e5ff;border-bottom:2px solid #2563eb}
+  .isslist{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .iss{border:1px solid var(--line);border-radius:11px;padding:9px 11px;margin-top:0;background:#fff;min-width:0;display:flex;flex-direction:column}
+  .iss .top{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+  .iss .expr{font-size:13.5px;font-weight:900;letter-spacing:-.01em}
+  .iss .cnt{font-size:11.5px;font-weight:900;color:var(--accent2);background:#efe8fc;border-radius:999px;padding:1px 7px}
+  .iss .cat{font-size:11px;font-weight:800;color:var(--muted)}
+  .iss .why{font-size:12px;color:var(--ink2);line-height:1.55;margin-top:4px}
+  .iss .alt{margin-top:auto}
+  .iss .alt{font-size:12px;color:#0b5e3c;background:#effaf4;border-radius:8px;padding:6px 8px;margin-top:5px;line-height:1.55;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .iss .alt b{color:#0b5e3c}
+  .iss .none{font-size:12px;color:var(--muted);margin-top:5px}
+  .code{flex:0 0 auto;font-size:10.5px;font-weight:900;border-radius:5px;padding:1px 6px;margin-top:0;white-space:nowrap}
+  .code.E{background:var(--badbg);color:var(--bad)}
+  .code.W{background:var(--warnbg);color:var(--warn)}
+  .code.P{background:var(--pibg);color:var(--pi)}
+  .empty{padding:12px 6px;color:var(--muted);font-size:12.5px;line-height:1.7}
+  .outbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+  .badge{display:inline-block;font-size:10.5px;font-weight:900;border-radius:999px;padding:2px 7px;white-space:nowrap}
+  .badge.ok{background:var(--okbg);color:var(--ok)}
+  .badge.warn{background:var(--warnbg);color:var(--warn)}
+  .badge.bad{background:var(--badbg);color:var(--bad)}
+  .badge.soft{background:#efe8fc;color:var(--accent2)}
+  /* 공정위 문구 */
+  .phrase{border:1px solid var(--line2);border-radius:12px;padding:11px 12px;background:#fbfaff;margin-top:8px}
+  .phrase.main{border-color:var(--accent);background:#f7f3ff;box-shadow:0 6px 16px rgba(109,40,217,.1)}
+  .phrase-t{font-size:14.5px;font-weight:800;line-height:1.65;letter-spacing:-.01em;white-space:pre-wrap}
+  .phrase.main .phrase-t{font-size:16px}
+  .phrase-b{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}
+  .phrase-use{font-size:11.5px;color:var(--muted);font-weight:700}
+  .guidegrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 16px;margin-top:10px}
+  .steps{margin:0;padding-left:20px;font-size:12.5px;line-height:1.75;color:var(--ink2)}
+  .notes{margin:0;padding-left:18px;font-size:12.5px;line-height:1.75;color:var(--ink2)}
+  /* UTM */
+  .utmbox{margin-top:8px;border:1px solid var(--line2);border-radius:11px;background:#0f172a;color:#e2e8f0;font-family:ui-monospace,"D2Coding",Menlo,monospace;font-size:12.5px;line-height:1.6;padding:11px 12px;word-break:break-all;min-height:44px}
+  .utm-part{color:#93c5fd}
+  .utm-val{color:#fde68a}
+  .qrwrap{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap;margin-top:6px}
+  .qrbox{border:1px solid var(--line);border-radius:12px;background:#fff;padding:10px;width:196px;height:196px;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+  .qrbox svg{width:100%;height:100%;display:block}
+  .qrbox .empty{padding:4px;text-align:center}
+  .qrside{flex:1 1 220px;min-width:0}
+  .histlist{list-style:none;margin:10px 0 0;padding:0}
+  .hist{border:1px solid var(--line);border-radius:11px;padding:9px 11px;margin-top:7px;background:#fff;display:flex;gap:8px 12px;flex-wrap:wrap;align-items:center}
+  .hist .ht{flex:1 1 180px;min-width:0}
+  .hist .ht b{display:block;font-size:13px}
+  .hist .ht span{display:block;font-size:11px;color:var(--muted);font-weight:700;margin-top:1px}
+  .hist code{display:block;flex:1 1 100%;order:3;font-family:ui-monospace,"D2Coding",Menlo,monospace;font-size:11px;color:var(--ink2);background:#f7f5fc;border-radius:7px;padding:5px 7px;word-break:break-all}
+  .hist .hb{display:flex;gap:6px;flex-wrap:wrap}
+  /* 해시태그 */
+  .stats{display:flex;gap:7px;flex-wrap:wrap;margin:9px 0 6px}
+  .stat{font-size:12px;font-weight:800;border:1px solid var(--line);background:#fbfaff;border-radius:9px;padding:5px 9px;color:var(--ink2);line-height:1.4}
+  .stat b{font-size:13.5px;font-variant-numeric:tabular-nums;color:var(--ink);margin:0 1px}
+  .stat.ok{border-color:#9fd8bd;background:#f4fdf8}
+  .stat.over{border-color:#f0a39a;background:#fff7f6;color:var(--bad)}
+  .stat.over b{color:var(--bad)}
+  /* 공통 */
+  .cwchip{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:800;background:#f0e9fd;border:1px solid #d5c6f5;color:var(--accent2);border-radius:999px;padding:4px 5px 4px 11px}
+  .cwchip button{min-height:22px;padding:0 6px;border-radius:999px;font-size:12px;line-height:1;border-color:#cbb8f0;background:#fff;color:var(--accent2)}
+  .lockcard{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border:1px dashed #c8c1e6;border-radius:11px;padding:10px 12px;margin-top:10px;background:#f9f8fe}
+  .lockcard .lk-t{flex:1 1 220px;min-width:0}
+  .lockcard b{display:block;font-size:13px}
+  .lockcard .lk-d{display:block;font-size:11.5px;color:var(--muted);line-height:1.5;margin-top:2px}
+  #toast{position:fixed;left:50%;bottom:18px;transform:translate(-50%,20px);background:#1b1430;color:#fff;font-size:13px;font-weight:700;padding:11px 15px;border-radius:11px;opacity:0;pointer-events:none;transition:.22s;max-width:92vw;text-align:center;z-index:99;line-height:1.5}
+  #toast.on{opacity:1;transform:translate(-50%,0)}
+  .demo-banner{display:none;background:#fff7e6;border:1px solid #e8b04a;color:#7a4b00;border-radius:12px;padding:11px 14px;font-size:13px;font-weight:700;line-height:1.6;margin:14px 0 0}
+  body.demo .demo-banner{display:block}
+  @media(max-width:900px){
+    .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .guidegrid{grid-template-columns:minmax(0,1fr)}
+    .isslist{grid-template-columns:minmax(0,1fr)}
+  }
+  @media(max-width:640px){
+    .tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .why{display:none}
+    .quickstart{display:none}
+    header.top{padding:12px 12px 10px}
+    header.top h1{font-size:17px;margin:6px 0 4px}
+    .lead{font-size:12px;line-height:1.55}
+    .disc{font-size:11px}
+    .toprow{margin-top:8px}
+    .kpi b{font-size:15px}
+    .tab{min-height:56px;padding:8px 10px}
+    .tab b{font-size:12.5px}
+    .qrbox{width:168px;height:168px}
+    .phrase.main .phrase-t{font-size:15px}
+  }
+</style>
+<link rel="icon" type="image/webp" href="data:image/webp;base64,UklGRmAJAABXRUJQVlA4IFQJAACQMgCdASqgAKAAPjEWiUMiISEU2vVcIAMEsYBqCQm/iO4dKD5TzmrD/d/xHzC5nuz2eJ5gH6jdPnzLebL6W/QA/aXrWfQe8uH2TP7t/1P279pTVO1LemY9++1ugV9fv3P5Vcpuwz8wFjMK99ADxTtDr1b/5PcJ/XL/jdi30cv2ZOI0V0iKxePDonU7WH5YG12IbB9qqEU4T3+EmtXL5oM2mgyyCuNsG2wW3ExllTN9uEwVBfhbJbeoWCnvBEvTbbfmnsWA0c6gzh+/0VyxO6Xjl0sXuyI9uJM2RMf8Uaamqj9OHNWChc7OgILsqKeFfuXe++wv6D52WyV2Ye5DqqXyxJDCv+JOIpl9C6TyBOTRBod/iNKHEk/xoKIXSN6d1QOalUxgYu9vWhf5v83/AsUMsglIcVD+ypszKY8wBxez9w8t3kdkT5bUxGsEX4Ewqd2YgXoA+xKCRe+/UGw43jwHGuSg2OsBcl9/cJBBkUja266Vo2sofw+4ywSel0dbtYCz5fvkHAiqQm6PTj9reESTy3noPnRnAVi36gHWIAD+/t14AAB5FiWDW6cGRls6VBJS9PsLY8xntJR2OI51z/mMyHYZ4qDvDN8xlxleqKmwtbhqBcDzxWEqZ50BxVrO4dgYvefWunqOBQ4di/Dfz7sBrt/8xmQ7DPFRWyaXlV2cQ1n+rtRAqBlDjRrtogQTPks+Nkr0Kmo1a1w0qzSCo8lRLris/CNAqoUEJII63AGypYKXPS2w9SbQjPEWaQxNG8ulBTtqHKvdcx4tEhesT/K64MHTJ2BfeMnvi8m7flTL02smZOQuRNyXfl7Nt2p01wh8dLsfZ8F+3p7FtazoZu2ZUNbF8vIjXgLGOVjnpqTnRS8v+P29Myr9PEXGozuHnyp5cAbF4R6m7Nci10kbvHQnsIhSQcP59N1ceVplh9SfBRenM+V2MnIyDQoafISKLqmfXh4NAVaxa2aHg0Qm19krobE3Q5/zSE6eVhYqjnAy60iAGD7B5KDdckLqftH88Ys24KMAHgNqA+meSoXYtcLkWaqFjIyV8hyyItLwnrTEL9AOYwwGTQUk4a+ntLX1ufii52wbY4UOxhNjhVb/6INwXLLQY9+MSGqBvNO6T6eM6qj0vcwjC3KCCRYa8nV2OrtdO7DQ4ZoJ/RuWOu7tKIeVLFBAKJ1HxSq+a5MptIsCZX1yyUIAealIPL/GSK4UqR1KBvdOILI48N+91jF2Vaes6xVmABzfByIXcgJAAL5l7vWVM+a6t6sKZ/SYhpuUoqPLJUdyosXxjsoh/96BlHgsvHepjITfLbWWLZ/n8Z/xeXQrhDPZb7riJV02d0crQWZIARSOhBsq18mItTTGx0B6fO8OWu6qFwSWrVMnI2eoNCfUxeCAzBHLCaWb/c5cUKtH7X+z5hkz9n0HvMSQncDK8YaJb2yc3dzAH5/Qppek8B9dkbmFvj5Labf8hKYr1mgAtn3yOAXazqe+vOISVVLzhk9Z5ME7J41D/zcV9JpUSy3sKDaacxJ6lgHS9VZXfh4IICjo41I86haLJxsm7eL/fuLdrr6uMKEtugR/sanV2ftfV2kYdbFb7NWC0QfScVThuk3duxaQiEuL4jC3ntg3P4rtstzjY3THMnC5R/jgNP2lSd/RN3nzWepm7+CtVzDgzVgR1PbcjxwgW0dJ/BunbVDHR9HzpjrZSDSKY6JCG+NiYG35mx/IqrM7MYdmD2HrusmSUhTsy11sxPSWZ0H90j8wv1i47t7JaT8pYQy/BfyQxCsawZsnq6vV/vGjFepG09heakic+nGjY6wYvxLQXsDGuZVWAyVXtpuGi+Lv81559EnMeserwJlH9slq47RuFc9IlR1lz8nk/4Y/192tkdXi5eiRFZEicKKP9Q2W226059Zf/bLKARdVNLy1UK0W0wf108qmNJeOC6O8t9PCbJ0mcwEkFVLsyi8ivMw/Dp8yH51rTAoQogTfD72tJpkC7AMALmWI2eE3790kdSP+ffR5KkqqRpiodjM/oYyMDJwtGqypLuhQH6neXKT83WyTyfhVWfMGtUv5aHi3pjAeEKLwZUvCA3m23Q4mneGXCYmswZWgq9utyRqS+wiAGqRFw1Z/8JYCPTMNEtA5ZE3RKAlrVzBfe1UKEEQSPuamgHD+7P29O4I0+jP6sUNUADmHmwwodM62oemzCs39oP7tTis+rMv7ianA9g/l6L/9A6q4fiY+YF1naPkUX04nyqxglYuP2xA4oEAqnPCzKPxdRQuvz8CgBPYpAcyyouvZajMC0zON+QtyQjckjmf/kt9QjAPikuGneCkrpxZZyyfApm56aXXBZLmsa+PqSqWVnUW+AeAYQ2EhJD8tj4IyjBAGWqFe/Ig6NBeJIu5sYPfQZHtfmk7asE1UF1aWeLWPc032sZSrEl989sODQSTQ00DkLPFJ9YeJB0TULK8Nj1IyZ/sx0FCg0TePISwWTljR+OC/Ly7AxLODurrrpy1PfUZjFLbdvp7hJEXqWfSystLy1whvaqmbzMaBP/fi0eF37k8Y1p/9DAq3FisVvYYmjfsEQuWY0dKaUoNTPNHR3Az5KdB4mWSd89QNqNGyEj+diqafuNYN26qRXuNhh2Cd6aEKY5HhtZn688ToQICTblyU+eGesesyrVFngx3TgiOGCQx6JvWUbzJE27U5ynrPgOAuJzln5ynQi/4fsSIKsaFu9l2X9APZZb9h+cWlWYETgPlj7WkAZz9OByLvj/TfzaKu3UDJijM/K7fHXVsQoORfTSH3d/QmeKnZE+6b/o5zK0mlj2mGugslvrhIXtBF5L+tnVXL4DWbg+yrH/Ab5FVk/xQ5SxUsM7UbtLfLSVEUBgs57u+XliDdKetSv+zbBhw8kLD1QSoN8Epi//vDjM3vuagtZtqYIP9xKoYzShyenFzBl4NgJPZR5xn8JN9EXNbqO0lvL1+GbVF/y5Ui+W+n/RKl6J3nXfLIJUJVmbkosVYC4WDIHU3d5gTvzXLm3Xu9FMpN6KoIllnLwuYY5Rvz78vqgXPDG7ZnInLVI6BYyMq+FCA/OtvOgaKnAjaoP73/M0WD+4HwXyxKAa/Z/OAyr1nY7TSwDnvQIE7gw3CgCBF0Fm/OuhYc1RxfeTuoNp2fvfpwKIjPq/uA5+k2fe4gYHa9dpsuU7r9bZWDo5U6T3jAAAA=">
+<style id="ellooLogoStyle">
+.ellooBadge{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:40px;height:40px;padding:2px;border-radius:10px;background:#fff;box-sizing:border-box;line-height:0;vertical-align:middle;overflow:hidden;margin-right:2px}
+.ellooBadge img.elloo{display:block;width:36px;height:36px;aspect-ratio:1/1;object-fit:contain;border-radius:8px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="brandline"><span class="ellooBadge" id="ellooBadge"><img class="elloo" id="ellooImg" src="data:image/webp;base64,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" width="36" height="36" alt="엘루 Elloo 로고"></span><span class="brand">협찬검수킷</span><span class="branden">AdCheckKit</span><span class="ver">v1.0</span></div>
+  <h1>업로드 전 10초 — 공정위 표시·위험 표현·UTM·해시태그를 한 번에</h1>
+  <p class="lead">인스타·블로그·유튜브·틱톡 <b>협찬 콘텐츠</b>를 올리기 전에 꼭 필요한 네 가지를 한 화면에서 끝냅니다. 플랫폼과 받은 대가만 고르면 <b>공정위 기준 표시 문구</b>가 만들어지고, 붙여넣은 원고의 <b>과대광고·위험 표현 <span id="dictCountTop">80종+</span></b>과 <b>개인정보 노출</b>을 하이라이트와 대체 표현 제안으로 잡아 줍니다. <b>UTM 추적 링크 + QR 코드</b>, <b>해시태그 정리·중복 제거·30개/2,200자 체크</b>까지 — 설치·회원가입 없이 브라우저에서만 동작하며, <b>붙여넣은 원고는 서버로도 브라우저에도 저장되지 않습니다</b>.</p>
+  <div class="toprow">
+    <button class="primary big" id="sample" type="button">예시로 채워 보기 (협찬 원고 검수)</button>
+    <span class="privacy">100% 브라우저 로컬 · 원고 저장 안 함</span>
+  </div>
+  <div class="quickstart"><b>10초 사용법</b>① 1단계에서 플랫폼·대가 유형을 고르고 표시 문구를 복사 → ② 2단계에 올릴 원고를 붙여넣어 위험 표현·개인정보 확인 → ③ 3단계에서 UTM 추적 링크와 QR 만들기 → ④ 4단계에서 해시태그 정리 후 30개·2,200자 확인.</div>
+  <div class="why" aria-label="협찬검수킷의 4가지 약속">
+    <div><b>공정위 표시 문구 자동</b><span>플랫폼·대가 유형만 고르면 첫 줄·배너·설명란 문구 완성</span></div>
+    <div><b>위험 표현·과대광고 사전</b><span>완치·100% 효과·최고·국내 1위… 대체 표현 제안까지</span></div>
+    <div><b>개인정보 노출 차단</b><span>전화·계좌·이메일·주민번호 형태를 올리기 전에 표시</span></div>
+    <div><b>UTM·QR·해시태그까지</b><span>추적 링크와 QR을 만들고 30개·2,200자 한도 확인</span></div>
+  </div>
+  <p class="disc" id="discTop">이 도구는 공정위 「추천·보증 등에 관한 표시·광고 심사지침」과 경제적 이해관계 표시 기준을 참고한 안내 도우미입니다. 실제 대가 관계와 플랫폼 정책에 맞는 최종 표시는 직접 확인해 주세요. 법률 자문이 아닙니다.</p>
+</div></header>
+
+<div class="wrap">
+<!--DEMO-ONLY-->
+  <script>
+  window.__ADK_DEMO_MSG__={
+    dict:"일부(24종 / 전체 87종)만 검사합니다. 정식판(크티 9,000원)은 전체 사전과 내 금지어 사전을 모두 검사합니다.",
+    dictShort:" (체험판 일부)",
+    hist:"체험판은 UTM 링크 3건까지 저장됩니다 (정식판은 무제한 · 크티 9,000원)",
+    histNote:"체험판은 <b>3건</b>까지 저장됩니다 (정식판은 무제한 · 크티 9,000원)",
+    custom:"내 금지어 사전은 정식판 기능입니다 (크티 9,000원)",
+    report:"검수 결과 저장(TXT·CSV)은 정식판 기능입니다 (크티 9,000원)"
+  };
+  </script>
+  <div class="demo-banner" id="demoBanner">체험판 — 위험 표현 사전 <b>일부(24종 / 전체 87종)</b>만 검사하고, UTM 링크는 <b>3건</b>까지 저장됩니다. <b>전체 사전 · 내 금지어 추가 · 무제한 저장 · 검수 결과 저장</b>은 정식판(지금 판매 중, <b>9,000원 · 1회 결제</b>) 기능입니다. 아래 <a href="https://ctee.kr/item/store/130422" target="_blank" rel="noopener" style="color:#7a4b00;font-weight:800">정식판 구매 — 9,000원 →</a></div>
+<!--/DEMO-ONLY-->
+
+  <div class="tabs" id="mainTabs" role="tablist" aria-label="단계">
+    <button class="tab on" id="tab-disc" type="button" role="tab" aria-selected="true" aria-controls="pane-disc"><i>1</i><b>공정위 표시 문구</b><span>플랫폼·대가별 첫 줄·배너</span></button>
+    <button class="tab" id="tab-scan" type="button" role="tab" aria-selected="false" aria-controls="pane-scan"><i>2</i><b>원고 위험표현 검수</b><span>과대광고·개인정보·대체 표현</span></button>
+    <button class="tab" id="tab-utm" type="button" role="tab" aria-selected="false" aria-controls="pane-utm"><i>3</i><b>UTM 링크 · QR</b><span>추적 링크 + QR 코드</span></button>
+    <button class="tab" id="tab-tags" type="button" role="tab" aria-selected="false" aria-controls="pane-tags"><i>4</i><b>해시태그 · 글자수</b><span>중복 제거 · 30개 · 2,200자</span></button>
+  </div>
+
+  <!-- ================= 1. 공정위 표시 문구 ================= -->
+  <section class="tabpane on" id="pane-disc" role="tabpanel" aria-labelledby="tab-disc">
+    <div class="card">
+      <h2>① 플랫폼과 받은 대가를 고르세요</h2>
+      <p class="sub">협찬을 올릴 플랫폼(8종)과 받은 대가가 무엇인지 고르면, 공정위 기준에 맞는 <b>표시 문구</b>와 <b>넣어야 할 위치</b>를 바로 만들어 드립니다.</p>
+      <label id="discPlatLabel">플랫폼</label>
+      <div class="chips" id="discPlatforms" role="group" aria-labelledby="discPlatLabel"></div>
+      <h3>받은 대가</h3>
+      <div class="chips" id="discComps" role="group" aria-label="대가 유형"></div>
+      <div class="row" style="margin-top:10px">
+        <div class="field wide"><label for="discBrand">제공처·브랜드 이름 (선택 — 문구에 자동으로 들어갑니다)</label>
+          <input id="discBrand" type="text" maxlength="30" placeholder="예: 하늘뷰티, ○○화장품" autocomplete="off"></div>
+        <button class="ghost" id="discBrandClear" type="button">이름 지우기</button>
+      </div>
+      <p class="hint">이름을 비우면 문구에 <b>[제공처]</b>가 들어갑니다. 그대로 복사한 뒤 직접 바꿔도 됩니다.</p>
+    </div>
+
+    <div class="card">
+      <h2>② 추천 표시 문구 <span class="badge soft" id="discBadge" style="vertical-align:1px">첫 줄에 그대로</span></h2>
+      <p class="hint" id="discWhere" style="margin:0 0 4px"></p>
+      <div id="discOut">
+        <div class="phrase main">
+          <div class="phrase-t" id="discMain"></div>
+          <div class="phrase-b">
+            <button class="primary sm" id="discMainCopy" type="button">추천 문구 복사</button>
+            <span class="phrase-use" id="discUse"></span>
+          </div>
+        </div>
+        <div id="discAlts"></div>
+      </div>
+      <div class="guidegrid">
+        <div><h3>어디에·어떻게 넣나요</h3><ol class="steps" id="discSteps"></ol></div>
+        <div><h3>놓치기 쉬운 점</h3><ul class="notes" id="discNotes"></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 2. 원고 검수 ================= -->
+  <section class="tabpane" id="pane-scan" role="tabpanel" aria-labelledby="tab-scan">
+    <div class="card">
+      <h2>① 검수할 원고(캡션·본문·대본)를 붙여넣으세요</h2>
+      <p class="sub">붙여넣는 즉시 과대광고·위험 표현과 개인정보 노출을 찾아 <b>하이라이트</b>하고, 안전한 <b>대체 표현</b>을 제안합니다. 원고는 서버로도 브라우저에도 저장되지 않습니다.</p>
+      <textarea id="scanText" rows="7" spellcheck="false" placeholder="예) 이번에 협찬으로 받은 세럼, 솔직 후기 남겨요! 바르자마자 피부 재생이… 100% 효과 보장! 여드름 치료에도 좋고 부작용 없음! 문의 010-1234-5678"></textarea>
+      <div class="row" style="margin-top:8px">
+        <button class="primary" id="scanRun" type="button">다시 검수</button>
+        <button class="ghost" id="scanClear" type="button">입력 지우기</button>
+        <span class="exlabel">예시 원고:</span>
+        <button class="chip" type="button" data-exscan="beauty">화장품 협찬</button>
+        <button class="chip" type="button" data-exscan="health">건강기능식품</button>
+        <button class="chip" type="button" data-exscan="elec">전자제품</button>
+      </div>
+      <p class="hint" id="scanDictNote"></p>
+    </div>
+
+    <div class="card">
+      <h2>② 검수 결과 <span class="badge" id="scanBadge" style="vertical-align:1px"></span></h2>
+      <div class="kpis" id="scanKpis"></div>
+      <div class="verdictbar info" id="scanVerdict"></div>
+      <div id="scanAdvice"></div>
+      <p class="hint" id="scanLegend"></p>
+      <h3>하이라이트 — 표시된 부분이 확인이 필요한 표현입니다</h3>
+      <div class="hlbox" id="scanView"><div class="empty">원고를 넣으면 여기에 검수 표시가 나타납니다.</div></div>
+    </div>
+
+    <div class="card">
+      <h2>③ 찾은 표현과 대체 표현 제안</h2>
+      <p class="sub">표현별로 왜 위험한지, 어떻게 바꾸면 안전한지 알려 드립니다. 대체 표현은 [복사]해서 원고에 붙여 넣으세요.</p>
+      <div id="scanIssues"><div class="empty">원고를 먼저 넣어 주세요. (위 ①)</div></div>
+      <div class="outbar">
+        <button class="ghost sm" id="scanSummaryCopy" type="button">검수 요약 복사</button>
+
+<!--DEMO-ONLY-->
+        <button class="ghost sm" type="button" data-lock="report">검수 결과 저장 (TXT·CSV)</button>
+<!--/DEMO-ONLY-->
+      </div>
+    </div>
+
+<!--DEMO-ONLY-->
+    <div class="lockcard" id="lockCustom"><div class="lk-t"><b>🔒 내 금지어 사전 추가</b><span class="lk-d">브랜드·대행사에서 금지한 표현을 사전에 추가해 함께 검수합니다. 정식판 전용 기능입니다.</span></div><button type="button" class="ghost sm" data-lock="custom">정식판에서 사용</button></div>
+<!--/DEMO-ONLY-->
+  </section>
+
+  <!-- ================= 3. UTM · QR ================= -->
+  <section class="tabpane" id="pane-utm" role="tabpanel" aria-labelledby="tab-utm">
+    <div class="card">
+      <h2>① 상품 주소와 UTM 값을 넣으세요</h2>
+      <p class="sub">어느 채널에서 들어온 방문·주문인지 구분하는 추적 값입니다. 값을 넣는 즉시 <b>완성 URL</b>과 <b>QR 코드</b>가 만들어집니다.</p>
+      <div class="row">
+        <div class="field wide"><label for="utmUrl">상품·이벤트 페이지 주소</label><input id="utmUrl" type="url" placeholder="https://shop.example.com/products/123" autocomplete="off" spellcheck="false"></div>
+      </div>
+      <div class="row" style="margin-top:8px">
+        <div class="field"><label for="utmSource">utm_source · 유입 채널</label><input id="utmSource" type="text" list="utmSourceList" placeholder="instagram" autocomplete="off"><datalist id="utmSourceList"><option value="instagram"></option><option value="naverblog"></option><option value="youtube"></option><option value="tiktok"></option><option value="kakao"></option><option value="threads"></option><option value="x"></option></datalist></div>
+        <div class="field"><label for="utmMedium">utm_medium · 매체 유형</label><input id="utmMedium" type="text" list="utmMediumList" placeholder="social" autocomplete="off"><datalist id="utmMediumList"><option value="social"></option><option value="blog"></option><option value="video"></option><option value="profile"></option><option value="story"></option><option value="message"></option><option value="affiliate"></option><option value="referral"></option></datalist></div>
+        <div class="field"><label for="utmCampaign">utm_campaign · 캠페인</label><input id="utmCampaign" type="text" placeholder="2026_winter_sale" autocomplete="off"></div>
+        <div class="field"><label for="utmContent">utm_content · 소재·편</label><input id="utmContent" type="text" placeholder="reels_01" autocomplete="off"></div>
+      </div>
+      <div class="chips" id="srcChips" aria-label="자주 쓰는 채널">
+        <span class="exlabel">자주 쓰는 채널:</span>
+        <button class="chip" type="button" data-src="instagram" data-med="social">인스타그램</button>
+        <button class="chip" type="button" data-src="naverblog" data-med="blog">네이버 블로그</button>
+        <button class="chip" type="button" data-src="youtube" data-med="video">유튜브</button>
+        <button class="chip" type="button" data-src="tiktok" data-med="social">틱톡</button>
+        <button class="chip" type="button" data-src="kakao" data-med="message">카카오톡</button>
+      </div>
+      <p class="hint">값에 공백이 있으면 자동으로 <b>_</b>로 바꿉니다. 기존 링크에 있던 UTM 값은 새 값으로 교체됩니다.</p>
+      <div class="row" style="margin-top:8px">
+        <div class="field wide"><label for="utmAlias">블로그·카페에 넣을 링크 글자 (선택)</label><input id="utmAlias" type="text" maxlength="40" placeholder="예: 자세히 보기" autocomplete="off"></div>
+        <button class="ghost" id="utmSample" type="button">예시로 채우기</button>
+        <button class="ghost" id="utmClear" type="button">입력 지우기</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>② 완성된 추적 링크</h2>
+      <div class="verdictbar bad" id="utmWarn" style="display:none"></div>
+      <div class="utmbox" id="utmOut" role="status" aria-live="polite">주소를 넣으면 완성된 추적 링크가 여기에 표시됩니다.</div>
+      <div class="outbar">
+        <button class="primary" id="utmCopy" type="button">링크 복사</button>
+        <button class="ghost" id="utmCopyBlog" type="button">블로그용 HTML 링크 복사</button>
+      </div>
+      <p class="hint">인스타그램 프로필·스토리 링크에는 <b>[링크 복사]</b>(주소만), 네이버 블로그·카페에는 <b>[블로그용 HTML 링크 복사]</b>를 쓰세요.</p>
+      <h3>QR 코드 <span class="hint" id="qrNote" style="font-weight:400"></span></h3>
+      <div class="qrwrap">
+        <div class="qrbox" id="qrBox"><div class="empty">주소를 넣으면 QR 코드가 만들어집니다.</div></div>
+        <div class="qrside">
+          <p class="hint" style="margin-top:0">이미지 안에 링크가 그대로 들어 있어 <b>외부 서비스 없이</b> 만들어집니다. 명함·배너·포장지·매장 POP에 인쇄해도 됩니다.</p>
+          <div class="outbar"><button class="ghost sm" id="qrPng" type="button">QR PNG 저장</button><button class="ghost sm" id="qrSvg" type="button">QR SVG 저장</button></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>③ 만든 링크 저장 <span class="badge soft" id="utmHistBadge" style="vertical-align:1px">0건</span></h2>
+      <div class="row">
+        <div class="field wide"><label for="utmMemo">메모 (어디에 쓸 링크인지)</label><input id="utmMemo" type="text" maxlength="40" placeholder="예: 12월 릴스 1편" autocomplete="off"></div>
+        <button class="primary" id="utmSave" type="button">이 링크 저장</button>
+      </div>
+      <ul class="histlist" id="utmHist"></ul>
+      <p class="hint" id="utmHistNote"></p>
+    </div>
+  </section>
+
+  <!-- ================= 4. 해시태그 · 글자수 ================= -->
+  <section class="tabpane" id="pane-tags" role="tabpanel" aria-labelledby="tab-tags">
+    <div class="card">
+      <h2>① 캡션 글자수 확인</h2>
+      <p class="sub">인스타그램 캡션 한도는 <b>2,200자</b>입니다. 붙여넣으면 글자·바이트(UTF-8)·줄 수를 바로 셉니다.</p>
+      <textarea id="capText" rows="5" placeholder="캡션 본문을 붙여넣으세요..."></textarea>
+      <div class="stats" id="capCount"></div>
+    </div>
+    <div class="card">
+      <h2>② 해시태그 정리 · 중복 제거</h2>
+      <p class="sub">공백·줄바꿈·쉼표로 나열된 해시태그를 한 번에 정리합니다. <b>#</b>이 빠져 있어도 붙여 줍니다.</p>
+      <textarea id="tagInput" rows="4" spellcheck="false" placeholder="#여행 #맛집 #부산맛집 #여행 ..."></textarea>
+      <div class="row" style="margin-top:8px">
+        <div class="field"><label for="tagFmt">붙이는 방식</label><select id="tagFmt"><option value="space">한 줄로 — 공백으로 구분</option><option value="line">한 줄에 하나씩 — 줄바꿈으로 구분</option></select></div>
+        <div class="field"><label for="tagSort">순서</label><select id="tagSort"><option value="order">입력한 순서</option><option value="ko">가나다순</option><option value="short">짧은 태그 먼저</option><option value="long">긴 태그 먼저</option></select></div>
+        <label class="checkline" style="margin-bottom:9px"><input type="checkbox" id="tagKeepLines" checked> 입력한 줄바꿈 유지</label>
+        <label class="checkline" style="margin-bottom:9px"><input type="checkbox" id="tagDedupe" checked> 중복 제거</label>
+      </div>
+      <div class="row" style="margin-top:6px">
+        <button class="chip" type="button" id="tagSample">예시 해시태그 넣기</button>
+        <button class="chip" type="button" id="tagCut30">인스타 30개만 남기기</button>
+        <button class="ghost sm" id="tagClear" type="button">지우기</button>
+      </div>
+      <h3>정리 결과</h3>
+      <div class="stats" id="tagStats"></div>
+      <textarea id="tagOut" rows="3" readonly spellcheck="false" placeholder="정리된 해시태그가 여기에 표시됩니다."></textarea>
+      <div class="outbar">
+        <button class="primary" id="tagCopy" type="button">해시태그 복사</button>
+        <button class="ghost" id="capTagCopy" type="button">캡션 + 해시태그 합쳐 복사</button>
+      </div>
+      <p class="hint" id="tagNote">인스타그램은 해시태그 <b>30개</b>, 캡션 <b>2,200자</b>를 넘으면 게시가 제한되거나 잘릴 수 있습니다. 협찬 글이라면 <b>#광고</b> 또는 <b>#협찬</b>을 첫 줄에 넣는 것도 잊지 마세요.</p>
+    </div>
+  </section>
+
+  <p class="disc" id="discBottom">이 도구는 참고용 검수 도우미이며 법률 자문이 아닙니다. 표시 문구와 대체 표현은 실제 대가 관계·상품 특성·플랫폼 정책에 맞게 최종 확인해 주세요. 붙여넣은 원고 내용은 브라우저 메모리에서만 처리되고 <b>서버로 전송되지 않으며 브라우저에도 저장되지 않습니다</b>(새로고침·닫기 시 사라짐). 저장되는 것은 직접 저장한 UTM 링크 메모(그리고 정식판의 내 금지어)뿐입니다. 화면이 이상하면 최신 크롬·엣지에서 파일을 다시 열어 주세요.</p>
+</div>
+
+<!--DEMO-ONLY-->
+<!--TB-WAITLIST-->
+<section id="notify" style="max-width:1120px;margin:18px auto 0;padding:0 12px 44px;font-family:inherit">
+  <div style="border:1px solid #d9e3ee;border-radius:14px;background:#f7fafd;padding:16px;font-family:inherit">
+    <h2 style="font-size:16px;margin:0 0 6px;color:#0f172a">정식판 구매 — 9,000원</h2>
+    <p style="font-size:13px;color:#475569;line-height:1.6;margin:0 0 12px">지금 바로 구매할 수 있습니다. <b>1회 결제 · 평생 사용</b> — 체험판의 모든 제한과 워터마크가 사라집니다.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <a href="https://ctee.kr/item/store/130422" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:10px;background:#0e5b48;color:#fff;font-size:14px;font-weight:800;text-decoration:none">크티에서 구매 — 9,000원 (즉시 다운로드) →</a>
+      <a href="https://code-market.kr/resources/협찬검수킷-협찬-콘텐츠-공정위-표시-위험표현-utm-검수-웹앱-kr51" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid #c2d0dd;background:#fff;color:#0f172a;font-size:13.5px;font-weight:700;text-decoration:none">코드마켓에서 보기</a>
+    </div>
+    <p style="font-size:12px;color:#64748b;line-height:1.5;margin:10px 0 0">크티: 결제 즉시 다운로드 · 코드마켓: 결제 확인 후 평일 24시간 이내 판매자 전달 · 문의·환불은 판매처 규정 기준입니다.</p>
+  </div>
+</section>
+<!--/TB-WAITLIST-->
+<!--/DEMO-ONLY-->
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+var DEMO=true;
+var DM=window['__ADK_DEMO'+'_MSG__']||{};
+var DEMO_MAX_UTM=3;
+var LS_UTM='adcheck_v1_utm', LS_CW='adcheck_v1_customwords';
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function comma(n){return (n==null?'':String(n)).replace(/\B(?=(\d{3})+(?!\d))/g,',')}
+var toastTimer=null;
+function toast(msg){var t=$('toast');t.textContent=msg;t.className='on';clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.className=''},2800)}
+function copyText(text,okMsg){
+  if(text==null||text===''){toast('복사할 내용이 없습니다');return Promise.resolve(false)}
+  S.lastCopied=String(text);
+  function fallback(){
+    try{
+      var ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.left='-9999px';ta.style.top='0';
+      document.body.appendChild(ta);ta.select();var ok=document.execCommand('copy');document.body.removeChild(ta);return ok;
+    }catch(e){return false}
+  }
+  function done(ok){toast(ok?(okMsg||'복사했습니다'):'복사에 실패했습니다 — 길게 눌러 선택해 복사해 주세요');return ok}
+  try{
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      return navigator.clipboard.writeText(text).then(function(){return done(true)},function(){return done(fallback())});
+    }
+  }catch(e){}
+  return Promise.resolve(done(fallback()));
+}
+function download(name,text,mime){
+  var blob=new Blob([text],{type:mime||'text/plain;charset=utf-8'});
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement('a');a.href=url;a.download=name;
+  document.body.appendChild(a);a.click();
+  setTimeout(function(){document.body.removeChild(a);URL.revokeObjectURL(url)},1200);
+}
+function downloadDataUrl(name,dataUrl){
+  var a=document.createElement('a');a.href=dataUrl;a.download=name;
+  document.body.appendChild(a);a.click();
+  setTimeout(function(){document.body.removeChild(a)},1200);
+}
+function loadLS(key,def){try{var v=localStorage.getItem(key);return v?JSON.parse(v):def}catch(e){return def}}
+function saveLS(key,val){try{localStorage.setItem(key,JSON.stringify(val))}catch(e){}}
+function pad2(n){return (n<10?'0':'')+n}
+function stamp(ts){var d=new Date(ts);return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate())+' '+pad2(d.getHours())+':'+pad2(d.getMinutes())}
+function sanitizeCell(v){var s=String(v==null?'':v);if(/^[\s]*[=+\-@]/.test(s)||/^[\t\r]/.test(s))return "'"+s;return s}
+
+/* =====================================================================
+   협찬검수킷 (AdCheckKit) v1.0 — 앱 본체
+   ① 공정위 경제적 이해관계 표시 문구 생성
+   ② 과대광고·위험 표현 사전(87종) + 개인정보 패턴 스캐너
+   ③ UTM 추적 링크 + QR 코드(순수 JS) + 저장
+   ④ 해시태그 정리·중복 제거·글자수(바이트) 체크
+   ===================================================================== */
+
+/* ---------------- 위험 표현 사전: [정규식, 분류, 등급(b=위험/w=주의), 이유, 대체 표현, 무료 체험 포함(1)] ---------------- */
+var DICT=[
+  /* 의료·치료 */
+  ['완치','의료·치료','b','질병을 완전히 낫게 한다는 뜻은 의료법·식품표시광고법상 치료 효과 표시로 볼 수 있습니다.','많이 좋아졌어요 (개인 경험으로만)',1],
+  ['치료\\s*(?:효과|효험)|치료에\\s*효과','의료·치료','b','질병 치료 효과를 표시하면 의약품·의료행위로 오인됩니다.','케어·관리',0],
+  ['(?:질병|감기|암|당뇨|고혈압|아토피|치매)\\s*예방','의료·치료','b','질병 예방 표현은 식품·건강기능식품·일반 제품에서 금지됩니다.','환절기 건강 관리',0],
+  ['병을?\\s*고친|고쳐\\s*준다','의료·치료','b','질병을 고친다는 표현은 치료 효과 표시입니다.','',0],
+  ['의약품\\s*(?:급|대용|대체)|약\\s*대신','의료·치료','b','의약품과 같거나 대신한다는 표현은 소비자를 오인하게 합니다.','',0],
+  ['의사(?:가)?\\s*추천|전문의\\s*추천','의료·치료','w','의료인의 추천·보증은 객관적 근거가 없으면 과대광고가 됩니다.','인증·시험 근거를 함께 표시',0],
+  ['수술\\s*(?:없이|대신|하지\\s*않고)','의료·치료','b','수술 없이 치료된다는 표현은 의료법 위반 소지가 있습니다.','',0],
+  ['부작용\\s*(?:없음|없어요|zero|제로|0)|무부작용','의료·치료','b','부작용이 없다는 단정은 소비자를 오인하게 합니다.','사용감은 개인에 따라 달라요',1],
+  ['면역력\\s*(?:증진|강화|개선|높여)','의료·치료','b','면역력 증진은 인정된 기능성만 표시할 수 있습니다(일반 식품 불가).','건강 관리',1],
+  ['통증\\s*(?:완화|제거|사라)','의료·치료','b','통증 완화·제거는 치료 효과 표시로 볼 수 있습니다.','불편함이 줄었다는 개인 경험으로',0],
+  ['염증\\s*(?:제거|완화)|항염','의료·치료','b','염증 제거·항염 표현은 의약품 오인 소지가 있습니다.','',0],
+  ['탈모\\s*(?:치료|방지|예방)|발모','의료·치료','b','탈모 치료·방지 표현은 의약품·기능성 화장품만 표시할 수 있습니다.','',0],
+  ['여드름\\s*(?:치료|에\\s*좋|개선)','의료·치료','b','여드름 치료·개선 표현은 기능성 화장품·의약품만 표시할 수 있습니다.','피부 컨디션 관리',1],
+  ['아토피\\s*(?:치료|에\\s*좋|개선)|피부염\\s*치료','의료·치료','b','피부 질환 치료 표현은 의약품 오인 소지가 있습니다.','',0],
+  ['즉각\\s*재생|세포\\s*재생|피부\\s*재생','의료·치료','b','피부·세포 재생 표현은 화장품·의료기기에서 허용되지 않습니다.','피부가 매끄러워지는 느낌',1],
+  ['독소\\s*(?:배출|제거)|디톡스','의료·치료','b','독소 배출·디톡스는 인체 기능에 대한 효과 표시로 볼 수 있습니다.','데일리 클렌징',0],
+  ['혈액\\s*순환|혈관\\s*청소','의료·치료','b','혈액순환·혈관 청소 표현은 의약품 오인 소지가 있습니다.','',0],
+  ['숙취\\s*(?:해소|제거)','의료·치료','b','숙취 해소는 인정받은 건강기능식품만 표시할 수 있습니다.','',0],
+  ['키\\s*(?:성장|가)\\s*촉진|키가?\\s*큰다','의료·치료','b','키 성장 표현은 식품·일반 제품에서 금지됩니다.','',0],
+  ['시력\\s*(?:회복|개선|좋아)','의료·치료','b','시력 회복·개선 표현은 의료기기·의약품 오인 소지가 있습니다.','',0],
+  ['기억력\\s*(?:개선|증진)','의료·치료','b','기억력 개선은 인정된 건강기능식품만 표시할 수 있습니다.','',0],
+  ['관절염\\s*(?:치료|완화|에\\s*좋)','의료·치료','b','관절염 치료·완화 표현은 의약품 오인 소지가 있습니다.','',0],
+  ['간\\s*기능\\s*개선|간\\s*보호','의료·치료','b','간 기능 개선 표현은 인정된 건강기능식품만 표시할 수 있습니다.','',0],
+  ['살이?\\s*(?:빠진다|빠져요|빠지는)|체지방\\s*(?:감소|제거)','의료·치료','w','체중·체지방 감소는 인정된 기능성만 표시할 수 있습니다.','체중 관리',0],
+  /* 식품·건강기능식품 */
+  ['유기농','식품·건기식','w','유기농 인증을 받지 않았다면 표시할 수 없습니다.','인증번호와 함께 표시',1],
+  ['무농약','식품·건기식','w','무농약 인증을 받지 않았다면 표시할 수 없습니다.','인증번호와 함께 표시',0],
+  ['방부제\\s*(?:없음|무첨가|제로)|화학\\s*성분\\s*(?:없음|제로)','식품·건기식','b','「무첨가」류 표현은 원재료·첨가물 표시 규정에 따라 근거가 필요합니다.','원재료명을 그대로 표시',0],
+  ['첨가물\\s*제로','식품·건기식','w','첨가물 제로 표현은 원재료·첨가물 표시 규정에 따라 근거가 필요합니다.','원재료명을 그대로 표시',0],
+  ['몸에\\s*좋은|건강에\\s*좋은','식품·건기식','b','식품이 건강에 좋다는 표현은 표시광고법 위반 소지가 있습니다.','맛있게 즐기는',1],
+  ['다이어트\\s*식품|살\\s*안\\s*찌는','식품·건기식','w','체중 감량 효과는 인정된 기능성만 표시할 수 있습니다.','',0],
+  ['갱년기\\s*(?:개선|완화)|갱년기\\s*증상','식품·건기식','b','갱년기 증상 개선 표현은 건강기능식품 기능성 범위를 벗어납니다.','',0],
+  ['빈혈에\\s*좋|혈당\\s*(?:낮|조절)|혈압\\s*(?:낮|조절)','식품·건기식','b','혈당·혈압·빈혈 관련 표현은 질병 치료·예방으로 볼 수 있습니다.','',0],
+  ['숙면\\s*(?:유도|효과)|불면증\\s*(?:개선|치료)','식품·건기식','b','숙면·불면증 표현은 수면 관련 기능성 범위를 벗어납니다.','',0],
+  ['해독\\s*(?:작용|효과)','식품·건기식','w','해독 작용 표현은 인체 기능에 대한 효과 표시로 볼 수 있습니다.','',0],
+  /* 화장품 */
+  ['미백','화장품','w','미백은 기능성 화장품만 표시·광고할 수 있습니다.','피부 톤 케어',1],
+  ['주름\\s*(?:개선|제거|완화)','화장품','w','주름 개선은 기능성 화장품만 표시할 수 있습니다.','탄력 케어',1],
+  ['탄력\\s*(?:개선|증진|회복)','화장품','w','탄력 개선은 기능성 화장품만 표시할 수 있습니다.','탄력 케어',0],
+  ['모공\\s*(?:축소|수축|제거)','화장품','w','모공 축소는 기능성 화장품만 표시할 수 있습니다.','모공 케어',1],
+  ['각질\\s*(?:제거|박리)','화장품','w','각질 제거 표현은 기능성 화장품·의약외품 표시 범위를 확인하세요.','부드러운 각질 케어',0],
+  ['시술\\s*(?:대체|없이|효과)|피부과\\s*시술','화장품','b','시술을 대체한다는 표현은 의료행위 오인 소지가 있습니다.','',0],
+  ['노화\\s*(?:방지|예방)|항노화|안티에이징','화장품','w','노화 방지 표현은 기능성 화장품 범위를 확인해야 합니다.','탄력 케어',0],
+  ['기미\\s*(?:제거|완화)|잡티\\s*제거','화장품','b','기미·잡티 제거는 기능성 화장품만 표시할 수 있습니다.','',0],
+  ['무자극|민감성\\s*피부도?\\s*(?:100\\s*%|안심)','화장품','w','무자극·안심 단정은 시험 근거 없이 쓰면 과대광고가 됩니다.','자극 테스트 완료(근거 함께 표시)',0],
+  ['저자극\\s*테스트\\s*완료','화장품','w','테스트 항목·기관을 함께 표시하지 않으면 과대광고가 됩니다.','테스트 항목·기관 함께 표시',0],
+  ['천연\\s*성분\\s*100\\s*%|100\\s*%\\s*천연','화장품','w','100% 천연 표현은 근거가 없으면 과대광고가 됩니다.','천연 유래 성분 함유',0],
+  ['(?:72|24)\\s*시간\\s*(?:보습|지속)','화장품','w','지속 시간은 시험 조건·기관과 함께 표시해야 합니다.','시험 조건과 함께 표시',0],
+  /* 전자·생활 */
+  ['전자파\\s*(?:없음|제로|0|완벽\\s*차단)','전자·생활','b','전자파가 없다는 표현은 시험 근거 없이 쓰면 과대광고가 됩니다.','전자파 시험 성적서 근거를 함께 표시',1],
+  ['1초\\s*만에|단\\s*1초','전자·생활','w','소요 시간 단정은 시험 조건 없이 쓰면 과대광고가 됩니다.','빠르게',1],
+  ['즉시\\s*(?:효과|개선)|즉각\\s*(?:효과|개선)','전자·생활','w','즉시 효과 단정은 사용 조건에 따라 달라질 수 있습니다.','사용 직후 느낌',0],
+  ['영구\\s*(?:사용|효과)|반영구','전자·생활','w','영구·반영구 표현은 사실과 다르면 과대광고가 됩니다.','오래 사용',0],
+  ['평생\\s*(?:보장|AS|무상)','전자·생활','w','평생 보장은 실제 보증 범위·조건을 정확히 표시해야 합니다.','무상 AS 기간을 정확히 표시',0],
+  ['배터리\\s*2배|성능\\s*2배|두\\s*배\\s*(?:강력|빠른)','전자·생활','w','배수 비교는 같은 조건의 시험 근거가 필요합니다.','실측 수치와 시험 조건 함께 표시',1],
+  ['완전\\s*방수|방수\\s*100\\s*%','전자·생활','w','방수 표현은 방수 등급(IP)과 조건을 함께 표시해야 합니다.','방수 등급(IP)과 조건 표시',0],
+  ['살균\\s*99\\.9\\s*%|99\\.9\\s*%\\s*살균','전자·생활','w','99.9% 살균은 시험 성적서·시험 조건과 함께 표시해야 합니다.','시험 성적서·시험 조건 함께 표시',1],
+  ['정품\\s*(?:보장|100\\s*%)','전자·생활','w','정품 보장은 정품 인증·보증서 근거를 함께 안내하세요.','정품 인증·보증서로 안내',0],
+  ['국내\\s*최저가|최저가\\s*보장','전자·생활','w','최저가 보장은 비교 기준·기간을 함께 표시해야 합니다.','가격 비교 기준·기간을 함께 표시',0],
+  ['인체\\s*(?:무해|에\\s*안전)','전자·생활','b','인체 무해·안전 단정은 안전성 시험 근거 없이 쓰면 과대광고가 됩니다.','안전성 시험 결과를 함께 표시',0],
+  /* 최상급·단정 */
+  ['최고(?:의|급|다|!|예요|네요|입니다)','최상급·단정','w','「최고」류 최상급 표현은 객관적 근거가 없으면 과대광고가 됩니다.','근거(수치·비교 기준)를 함께 표시',1],
+  ['최상(?:급|의)','최상급·단정','w','「최상급」 표현은 객관적 근거가 없으면 과대광고가 됩니다.','근거(수치·비교 기준)를 함께 표시',0],
+  ['최강|최대\\s*효과','최상급·단정','w','최상급 표현은 객관적 근거가 없으면 과대광고가 됩니다.','근거(수치·비교 기준)를 함께 표시',0],
+  ['유일(?:한|무이|하다)','최상급·단정','w','「유일」 표현은 사실과 다르면 과대광고가 됩니다.','차별점을 수치로 설명',0],
+  ['(?:국내|업계|시장|판매)\\s*1위|1등\\s*(?:제품|브랜드)','최상급·단정','w','1위 표현은 조사 기관·기간·근거를 함께 표시해야 합니다.','1위 근거(조사 기관·기간)를 함께 표시',1],
+  ['베스트\\s*셀러|스테디\\s*셀러','최상급·단정','w','판매 순위 표현은 기준·기간을 함께 표시해야 합니다.','판매 순위의 기준·기간을 함께 표시',0],
+  ['역대\\s*(?:급|최고)','최상급·단정','w','「역대급」 표현은 객관적 근거가 없으면 과대광고가 됩니다.','근거(수치·비교 기준)를 함께 표시',0],
+  ['완벽(?:한|하게|해요)?','최상급·단정','w','「완벽」 단정은 과대 표현으로 볼 수 있습니다.','꼼꼼하게',1],
+  ['100\\s*%\\s*(?:효과|보장)','최상급·단정','b','100% 효과·보장은 객관적 근거가 없으면 과대광고가 됩니다.','직접 사용해 본 솔직한 후기',1],
+  ['100\\s*%\\s*만족','최상급·단정','w','100% 만족은 조사 근거 없이 쓰면 과대광고가 됩니다.','만족도 조사 결과와 함께 표시',0],
+  ['100\\s*%','최상급·단정','w','객관적 근거(시험·인증) 없이 100%를 쓰면 과대광고가 됩니다.','근거가 있다면 인증·시험 결과를 함께 표시',0],
+  ['절대\\s*(?:안전|보장|효과|후회\\s*없|실패\\s*없)','최상급·단정','w','「절대」 단정은 객관적 근거가 없으면 과대광고가 됩니다.','객관적 근거와 함께 신중하게',0],
+  ['무조건','최상급·단정','w','「무조건」 단정은 과대 표현으로 볼 수 있습니다.','대체로·주로',1],
+  ['강력\\s*추천','최상급·단정','w','강력 추천은 과장 표현으로 볼 수 있습니다.','직접 써 보고 추천',0],
+  ['인생\\s*(?:템|아이템|제품)','최상급·단정','w','「인생템」은 과장 표현으로 볼 수 있습니다.','꾸준히 쓰는 제품',0],
+  ['후회\\s*없(?:는|어요|습니다)','최상급·단정','w','후회 없음 단정은 과장 표현으로 볼 수 있습니다.','직접 써 본 장단점으로',1],
+  ['이것\\s*하나면\\s*끝|이거\\s*하나면\\s*끝','최상급·단정','w','하나면 충분하다는 단정은 과대 표현으로 볼 수 있습니다.','',0],
+  ['만능\\s*(?:템|제품|아이템)','최상급·단정','w','만능 표현은 과대광고로 볼 수 있습니다.','',0],
+  ['기적(?:의|적인)?','최상급·단정','w','기적 표현은 객관적 근거가 없는 과대광고입니다.','',0],
+  ['신의\\s*(?:선물|물질)','최상급·단정','w','신의 선물·물질 표현은 과대광고로 볼 수 있습니다.','',0],
+  ['단번에|한\\s*번에\\s*해결','최상급·단정','w','즉효·일회성 해결 단정은 과대광고로 볼 수 있습니다.','꾸준히 사용',0],
+  ['(?:단\\s*)?(?:하루|1일|3일|일주일|7일|1주)\\s*(?:만에|만으로|이면)','최상급·단정','w','기간을 단정하는 표현은 개인차를 무시한 과대광고로 볼 수 있습니다.','개인차가 있다는 점을 함께 표시',1],
+  ['(?:효과|결과|만족|환불)\\s*보장','최상급·단정','w','보장 표현은 실제 보상 범위·조건을 정확히 표시해야 합니다.','환불·보상 기준을 정확히 표시',1],
+  ['실패\\s*(?:없음|없는|0\\s*%)','최상급·단정','w','실패 없음 단정은 과대광고로 볼 수 있습니다.','',0],
+  ['대박','최상급·단정','w','「대박」은 과장 표현으로 볼 수 있습니다.','직접 사용한 느낌으로',0],
+  ['가성비\\s*최고','최상급·단정','w','최상급 표현은 객관적 근거가 필요합니다.','가격 대비 장점을 구체적으로',0],
+  /* 공정위 표시 */
+  ['광고\\s*아님|광고가\\s*아님|협찬\\s*아님','공정위 표시','b','대가를 받고 작성했다면 「광고 아님」은 사실과 다른 표시입니다.','대가를 받았다면 「협찬(광고)을 받아 작성했습니다」로',1],
+  ['내돈내산','공정위 표시','w','실제로 돈을 내지 않고 제공받은 제품이라면 「내돈내산」은 사실과 다릅니다.','협찬받은 제품',1],
+  ['재구매율\\s*1위|만족도\\s*1위','최상급·단정','w','1위 표현은 조사 기관·기간·근거를 함께 표시해야 합니다.','조사 기관·기간을 함께 표시',0],
+  ['국민\\s*템','최상급·단정','w','「국민템」은 과장 표현으로 볼 수 있습니다.','많이 찾는 제품',0]
+];
+var RULES=DICT.map(function(d,i){return {id:i,re:d[0],cat:d[1],lv:d[2],why:d[3],alt:d[4],d:!!d[5]}});
+
+/* ---------------- 개인정보 패턴 ---------------- */
+var PI=[
+  {key:'rr',name:'주민등록번호',re:'\\d{6}\\s?[-–]\\s?[1-4]\\d{6}(?!\\d)',min:13,max:13,why:'주민등록번호는 어디에도 노출하면 안 됩니다. 가리거나 지우세요.'},
+  {key:'card',name:'카드번호',re:'(?:\\d{4}[- ]?){3}\\d{4}(?!\\d)',min:16,max:16,why:'카드번호로 보입니다. 노출하면 부정 결제에 악용될 수 있습니다.'},
+  {key:'mobile',name:'휴대폰 번호',re:'01[016789][-.\\s]?\\d{3,4}[-.\\s]?\\d{4}(?!\\d)',min:10,max:11,why:'휴대폰 번호가 그대로 노출되어 있습니다. 가리거나 빼세요.'},
+  {key:'tel',name:'전화번호',re:'0(?:2|[3-6]\\d|70)[-.\\s]?\\d{3,4}[-.\\s]?\\d{4}(?!\\d)',min:9,max:11,why:'전화번호가 그대로 노출되어 있습니다. 가리거나 빼세요.'},
+  {key:'email',name:'이메일',re:'[A-Za-z0-9._%+\\-]+@[A-Za-z0-9.\\-]+\\.[A-Za-z]{2,}',why:'이메일 주소가 노출되어 있습니다. 가리거나 빼세요.'},
+  {key:'acct',name:'계좌번호',re:'(?:국민|신한|우리|하나|농협|기업|카카오뱅크|토스뱅크|케이뱅크|SC제일|부산|대구|경남|광주|전북|제주|수협|새마을|우체국|카카오|토스)\\s*(?:은행)?\\s*\\d[\\d\\-]{7,16}\\d',min:10,max:16,why:'계좌번호로 보입니다. 입금 계좌는 필요할 때만, 가려서 안내하세요.'},
+  {key:'acct2',name:'계좌번호 형태',re:'\\d{2,6}-\\d{2,6}-\\d{2,8}',min:10,max:16,why:'계좌·카드번호 형태입니다. 맞다면 가리거나 빼세요.'}
+];
+var DISCLOSURE_RE=/#\s*광고|#\s*협찬|협찬|제공\s*받|제공받|원고료|소정의|수수료를?\s*받|경제적\s*이해관계|유료\s*광고|유료광고|지급\s*받|지급받/;
+
+/* ---------------- 공정위 표시 문구 템플릿 ---------------- */
+var COMPS=[
+  {id:'free',name:'제품 무료 제공',desc:'제품·서비스를 무상으로 받음 (체험단·협찬)'},
+  {id:'cash',name:'원고료·금전 지급',desc:'원고료·출연료 등 돈을 받음'},
+  {id:'aff',name:'할인·수수료 제휴',desc:'제휴 링크 구매 시 수수료·할인을 받음'}
+];
+var PLATFORMS=[
+  {id:'insta_feed',name:'인스타그램 피드',badge:'캡션 첫 줄',where:'캡션 첫 줄 (더보기 접기 전에 보이는 곳)',
+   steps:['캡션 첫 문장 또는 첫 줄에 아래 문구를 그대로 넣으세요.','같은 첫 줄에 #광고 또는 #협찬을 함께 붙이세요.','글 맨 끝·댓글·두 번째 줄부터의 해시태그만으로는 부족합니다.','「더보기」를 누르지 않아도 대가 사실이 바로 보여야 합니다.'],
+   notes:['받은 대가가 제품이면 "제공받았다", 돈이면 "원고료를 받았다"처럼 실제 대가를 그대로 적으세요.','돈을 내고 산 제품이 아닌데 "내돈내산"을 쓰거나 "광고 아님"이라고 쓰면 허위 표시가 됩니다.'],
+   tpl:{free:['{b}에서 제품을 무상으로 제공받아 작성한 후기입니다. #광고 #협찬','{b} 무상 제공(협찬)을 받아 솔직하게 작성했습니다. #광고','[광고] {b}에서 제품을 무상으로 제공받았습니다. #협찬'],
+        cash:['{b}의 원고료를 받고 작성한 콘텐츠입니다. #광고','[광고] {b} 원고료 지급으로 제작한 게시물입니다. #협찬','{b}로부터 원고료를 받아 작성했습니다. #광고 #협찬'],
+        aff:['이 게시물에는 수수료를 받는 {b} 제휴 링크가 포함되어 있습니다. #광고','[제휴] 구매 시 수수료를 받는 {b} 제휴 링크를 포함한 게시물입니다. #협찬','{b} 제휴 링크로 구매 시 수수료를 받습니다. #광고']}},
+  {id:'insta_reels',name:'인스타그램 릴스·스토리',badge:'화면 자막 + 첫 줄',where:'영상 화면 자막(앞부분) + 캡션 첫 줄',
+   steps:['영상 앞 3초 안에 화면 자막·텍스트로 아래 문구를 보여 주세요.','캡션 첫 줄에도 같은 내용을 넣고 #광고·#협찬을 함께 표시하세요.','스토리는 화면에 텍스트 스티커로 표시하고, 너무 짧게 지나가지 않게 하세요.','영상과 캡션 어디에도 표시가 없으면 누락으로 볼 수 있습니다.'],
+   notes:['짧은 릴스일수록 자막이 순간적으로 지나가지 않게 2초 이상 보여 주세요.','실제 대가는 그대로 적고, 협찬 사실을 숨기려는 표현은 쓰지 마세요.'],
+   tpl:{free:['{b}에서 제품을 무상으로 제공받아 만든 영상입니다. #광고 #협찬','{b} 무상 제공(협찬)으로 제작했습니다. #광고','[광고] {b} 협찬 · 제품 무상 제공'],
+        cash:['{b}의 원고료를 받고 제작한 영상입니다. #광고','[광고] {b} 원고료 지급으로 제작했습니다. #협찬','{b}로부터 원고료를 받아 만들었습니다. #광고 #협찬'],
+        aff:['이 영상에는 수수료를 받는 {b} 제휴 링크가 포함되어 있습니다. #광고','[제휴] 구매 시 수수료를 받는 {b} 제휴 링크를 포함했습니다. #협찬','{b} 제휴 링크로 구매 시 수수료를 받습니다. #광고']}},
+  {id:'naver_blog',name:'네이버 블로그',badge:'상단 배너 + 첫 문단',where:'본문 맨 위 상단 배너 + 첫 문단',
+   steps:['글 맨 위에 본문과 구분되는 배너(박스)로 아래 문구를 넣으세요.','본문 첫 문단에도 대가 사실을 한 줄로 적어 주세요.','배너 글자는 본문과 비슷한 크기·색으로, 숨기듯 작게 쓰지 마세요.','글 맨 끝 문구나 태그(해시태그)만으로는 부족합니다.'],
+   notes:['체험단·원고료·제품 제공 등 실제로 받은 대가를 정확하게 적으세요.','상단 배너를 지우거나 접은 채 배포용 원고를 넘기지 마세요.'],
+   tpl:{free:['본 포스팅은 {b}로부터 제품을 무상으로 제공받아 작성되었습니다.','이 글은 {b}의 협찬(제품 무상 제공)을 받아 솔직하게 작성했습니다.','[협찬] {b} 제품을 제공받아 사용해 본 후기입니다.'],
+        cash:['본 포스팅은 {b}의 원고료를 지급받아 작성되었습니다.','이 글은 {b}로부터 원고료를 받고 작성한 콘텐츠입니다.','[광고] {b} 원고료 지급으로 작성한 포스팅입니다.'],
+        aff:['본 포스팅에는 구매 시 수수료를 받는 {b} 제휴 링크가 포함되어 있습니다.','이 글의 구매 링크는 {b} 제휴 링크로, 구매 시 수수료를 받습니다.','[제휴] {b} 제휴 링크를 통해 수수료를 받을 수 있습니다.']}},
+  {id:'youtube',name:'유튜브 영상',badge:'설명란 첫 줄',where:'설명란(더보기) 첫 줄 + 영상 내 자막·멘트 + 유료 프로모션 체크',
+   steps:['유튜브 스튜디오에서 「유료 프로모션」 체크박스를 켜세요(대가를 받은 영상이라면 필수).','설명란(더보기란) 첫 줄에 아래 문구를 그대로 넣으세요.','영상 처음이나 대가 내용이 나오는 구간에 말·자막으로도 알려 주세요.','제목 앞에 [광고]·[협찬]을 붙이면 더 분명합니다.'],
+   notes:['「유료 프로모션」을 켜면 영상에 유료 광고 표시가 붙습니다.','설명란 맨 아래나 고정 댓글만으로는 부족합니다.'],
+   tpl:{free:['이 영상은 {b}로부터 제품을 무상으로 제공받아 제작했습니다. ※ 유료광고 포함','[광고] {b} 제품을 무상으로 제공받아 제작한 영상입니다. ※ 유료광고 포함','{b} 협찬(제품 무상 제공)으로 제작했습니다. ※ 유료광고 포함'],
+        cash:['이 영상은 {b}로부터 원고료를 받고 제작했습니다. ※ 유료광고 포함','[광고] {b} 원고료 지급으로 제작한 영상입니다. ※ 유료광고 포함','{b}의 지원(원고료)을 받아 제작했습니다. ※ 유료광고 포함'],
+        aff:['이 영상에는 구매 시 수수료를 받는 {b} 제휴 링크가 포함되어 있습니다. ※ 유료광고 포함','아래 링크는 {b} 제휴 링크로, 구매 시 수수료를 받습니다. ※ 유료광고 포함','[제휴] {b} 제휴 링크를 통한 구매 시 수수료를 받습니다. ※ 유료광고 포함']}},
+  {id:'youtube_shorts',name:'유튜브 쇼츠',badge:'화면 자막 + 제목',where:'영상 화면 자막 + 제목·설명란 첫 줄',
+   steps:['쇼츠 화면 앞부분에 자막·텍스트로 대가 사실을 보여 주세요.','제목 또는 설명란 첫 줄에 아래 문구를 넣으세요.','유튜브 스튜디오의 「유료 프로모션」 체크도 켜세요.','쇼츠는 설명란이 접혀 있으니 화면 자막이 특히 중요합니다.'],
+   notes:['짧은 영상일수록 표시가 순간적으로 지나가지 않게 2초 이상 보여 주세요.','제목이 100자를 넘지 않도록 짧은 문구를 쓰세요.'],
+   tpl:{free:['{b} 제품을 무상으로 제공받은 광고입니다. ※ 유료광고 포함','[광고] {b} 협찬(제품 무상 제공)으로 만든 쇼츠입니다.','이 영상은 {b}로부터 제품을 제공받아 제작했습니다. ※ 유료광고 포함'],
+        cash:['{b} 원고료를 받고 만든 광고입니다. ※ 유료광고 포함','[광고] {b} 원고료 지급으로 제작한 쇼츠입니다.','이 영상은 {b}로부터 원고료를 받고 제작했습니다. ※ 유료광고 포함'],
+        aff:['{b} 제휴 링크 포함 · 구매 시 수수료를 받습니다. ※ 유료광고 포함','[제휴] {b} 제휴 링크로 구매 시 수수료를 받습니다.','이 영상에는 수수료를 받는 {b} 제휴 링크가 포함되어 있습니다. ※ 유료광고 포함']}},
+  {id:'tiktok',name:'틱톡',badge:'캡션 첫 줄',where:'캡션 첫 줄 + #광고 (+ 브랜드 콘텐츠 토글)',
+   steps:['캡션 첫 줄에 아래 문구와 #광고를 넣으세요.','틱톡의 「브랜드 콘텐츠(Branded content)」 토글을 켜면 유료 광고 표시가 붙습니다.','영상 화면에도 자막이나 스티커로 대가 사실을 보여 주세요.','댓글이나 캡션 맨 끝 해시태그만으로는 부족합니다.'],
+   notes:['틱톡은 캡션이 길지 않으니 첫 줄에 바로 쓰세요.','실제 대가는 그대로 적고, 협찬 사실을 숨기지 마세요.'],
+   tpl:{free:['{b}에서 제품을 무상으로 제공받아 만들었어요. #광고 #협찬','[광고] {b} 협찬(제품 무상 제공) 영상입니다. #광고','{b} 제품을 제공받아 솔직하게 써 봤어요. #협찬'],
+        cash:['{b}의 원고료를 받고 만들었어요. #광고','[광고] {b} 원고료 지급으로 제작했습니다. #협찬','{b}로부터 원고료를 받아 만들었어요. #광고 #협찬'],
+        aff:['이 영상에는 수수료를 받는 {b} 제휴 링크가 있어요. #광고','[제휴] 구매 시 수수료를 받는 {b} 제휴 링크를 포함했어요. #협찬','{b} 제휴 링크로 구매 시 수수료를 받습니다. #광고']}},
+  {id:'threads',name:'스레드(Threads)',badge:'첫 글 첫 줄',where:'첫 글 첫 줄',
+   steps:['첫 글 첫 줄에 아래 문구와 #광고를 넣으세요.','답글·댓글에만 쓰거나 여러 글 중 하나에만 표시하면 부족합니다.','제휴 링크라면 첫 글에 수수료 사실을 함께 적으세요.'],
+   notes:['여러 개를 연달아 올리는 협찬 콘텐츠는 각 글 또는 첫 글에 표시하세요.'],
+   tpl:{free:['{b}에서 제품을 무상으로 제공받아 작성했습니다. #광고 #협찬','[광고] {b} 협찬(제품 무상 제공) 게시물입니다. #협찬','{b} 제품을 제공받아 솔직하게 써 봤습니다. #광고'],
+        cash:['{b}의 원고료를 받고 작성했습니다. #광고','[광고] {b} 원고료 지급으로 작성한 글입니다. #협찬','{b}로부터 원고료를 받아 작성했습니다. #광고 #협찬'],
+        aff:['수수료를 받는 {b} 제휴 링크가 포함되어 있습니다. #광고','[제휴] 구매 시 수수료를 받는 {b} 제휴 링크입니다. #협찬','{b} 제휴 링크로 구매 시 수수료를 받습니다. #광고']}},
+  {id:'x',name:'X(트위터)',badge:'본문 첫 줄',where:'게시물 본문 첫 줄',
+   steps:['본문 첫 줄에 [광고] 또는 #광고와 함께 대가 사실을 적으세요.','280자 안에 들어가도록 아래 짧은 문구를 쓰세요.','답글로 붙이거나 프로필에만 적는 것은 부족합니다.'],
+   notes:['리포스트·인용으로 돌릴 때도 표시가 그대로 남는지 확인하세요.'],
+   tpl:{free:['[광고] {b} 제품 무상 제공 받아 작성했습니다. #광고','{b} 협찬(무상 제공) 후기입니다. #협찬','{b}에서 제품을 무상으로 받았습니다. #광고'],
+        cash:['[광고] {b} 원고료를 받고 작성했습니다. #광고','{b} 원고료 지급으로 작성한 글입니다. #협찬','[광고] {b} 유료 콘텐츠입니다. #광고'],
+        aff:['[광고] {b} 제휴 링크 · 구매 시 수수료를 받습니다. #광고','{b} 제휴 링크가 포함되어 있습니다(수수료 발생). #협찬','수수료를 받는 {b} 제휴 링크입니다. #광고']}}
+];
+
+/* ---------------- 예시 원고 ---------------- */
+var SAMPLE_SCAN={
+  beauty:'이번에 ○○ 브랜드에서 협찬으로 받은 세럼, 솔직 후기 남겨요!\n#광고 #협찬\n바르자마자 피부 재생이 된 느낌이고, 100% 효과를 보장합니다.\n여드름 치료에도 좋고 부작용 없음! 민감한 피부도 안심하고 쓰세요.\n주름 개선과 미백에 최고의 제품이에요. 국내 1위 세럼이라고 해도 과언이 아니죠.\n제품 문의는 카톡 haneul_beauty 또는 010-1234-5678로 주세요.',
+  health:'환절기마다 감기 예방에 좋다고 소문난 영양제예요.\n면역력 증진은 기본! 3일 만에 효과 보장하고, 완치 사례도 많습니다.\n몸에 좋은 성분만 담아 안심하고 드세요. #협찬',
+  elec:'이 무선 청소기 진짜 최고예요! 전자파 없음, 살균 99.9%로 집 안이 깨끗해집니다.\n1초 만에 먼지를 빨아들이고 배터리 2배! 절대 후회 없는 선택, 무조건 추천합니다.\n#광고'
+};
+var TAG_SAMPLE={cap:'이번에 협찬으로 받은 세럼, 일주일 써 본 솔직 후기예요. 촉촉하게 발리고 흡수가 빨라요.',tags:'#화장품추천 #세럼 #속보습 #화장품추천 #스킨케어 #뷰티 #협찬 #광고 #신제품 #데일리세럼 #건조한피부 #겨울스킨케어\n#세럼추천 #속보습 #피부관리 #홈케어'};
+
+/* ---------------- 상태 ---------------- */
+var S={disc:{plat:'insta_feed',comp:'free',brand:''},discVariants:[],scanResult:null,utmOut:'',qr:null,qrSvg:'',hist:[],customWords:[],tagResult:null,lastBlogHtml:''};
+
+/* =====================================================================
+   ② 원고 검수
+   ===================================================================== */
+function escapeRe(s){return String(s).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}
+function activeDictRules(){
+  var out=[];
+  RULES.forEach(function(r){ if(DEMO && !r.d) return; out.push(r); });
+  if(!DEMO && S.customWords && S.customWords.length){
+    S.customWords.forEach(function(w,i){
+      out.push({id:'cw'+i,kind:'custom',re:escapeRe(w),cat:'내 금지어',lv:'w',why:'내 금지어 사전에 추가한 표현입니다.',alt:''});
+    });
+  }
+  return out;
+}
+function scanFor(text){
+  text=String(text==null?'':text);
+  var spans=[], rules=activeDictRules();
+  rules.forEach(function(r){
+    var rx;
+    try{ rx=new RegExp(r.re, r.kind==='custom'?'gi':'g'); }catch(e){ return; }
+    var m, guard=0;
+    while((m=rx.exec(text))!==null){
+      if(m[0]===''){rx.lastIndex++;continue}
+      if(++guard>500) break;
+      spans.push({s:m.index,e:m.index+m[0].length,tx:m[0],kind:r.kind||'dict',key:(r.kind==='custom'?'cw':'d')+r.id,label:m[0],cat:r.cat,lv:r.lv,why:r.why,alt:r.alt||'',pri:1});
+    }
+  });
+  PI.forEach(function(p,pi){
+    var rx=new RegExp(p.re,'g'), m, guard=0;
+    while((m=rx.exec(text))!==null){
+      if(m[0]===''){rx.lastIndex++;continue}
+      if(++guard>200) break;
+      var dg=(m[0].match(/\d/g)||[]).length;
+      if(p.min!=null && dg<p.min) continue;
+      if(p.max!=null && dg>p.max) continue;
+      spans.push({s:m.index,e:m.index+m[0].length,tx:m[0],kind:'pi',key:'pi'+pi,label:p.name,expr:m[0],cat:'개인정보',lv:'pi',why:p.why,alt:'',pri:0});
+    }
+  });
+  spans.sort(function(a,b){return a.s-b.s || (b.e-b.s)-(a.e-a.s) || a.pri-b.pri});
+  var kept=[], lastEnd=-1;
+  spans.forEach(function(sp){ if(sp.s<lastEnd) return; kept.push(sp); lastEnd=sp.e; });
+  var map={}, issues=[];
+  kept.forEach(function(sp,idx){
+    sp.idx=idx;
+    var g=map[sp.key];
+    if(!g){ g=map[sp.key]={key:sp.key,kind:sp.kind,label:sp.kind==='pi'?sp.label:sp.tx,expr:sp.tx,cat:sp.cat,lv:sp.lv,why:sp.why,alt:sp.alt,count:0,first:sp.s}; issues.push(g); }
+    g.count++;
+  });
+  issues.sort(function(a,b){var o={b:0,pi:1,w:2};return (o[a.lv]-o[b.lv])||(b.count-a.count)||(a.first-b.first)});
+  var counts={bad:0,warn:0,pi:0};
+  kept.forEach(function(sp){ if(sp.lv==='b')counts.bad++; else if(sp.lv==='pi')counts.pi++; else counts.warn++; });
+  return {text:text,spans:kept,issues:issues,counts:counts,hasDisclosure:DISCLOSURE_RE.test(text),dictActive:rules.length,dictBase:RULES.length};
+}
+function renderDictNote(){
+  var el=$('scanDictNote'); if(!el) return;
+  if(DEMO){ el.innerHTML='<b>위험 표현 사전</b> — '+esc(DM.dict||''); }
+  else { el.innerHTML='<b>위험 표현 사전</b> — 전체 '+RULES.length+'종'+(S.customWords&&S.customWords.length?' + 내 금지어 '+S.customWords.length+'개':'')+'을 검사합니다. 개인정보 패턴(휴대폰·전화·계좌·이메일·주민등록번호·카드번호 형태)도 함께 검사합니다.'; }
+}
+function runScan(){
+  var el=$('scanText'); if(!el) return;
+  S.scanResult=scanFor(el.value);
+  renderScan();
+  renderDictNote();
+}
+function renderScan(){
+  var r=S.scanResult||scanFor('');
+  var hasText=r.text.trim()!=='';
+  var c=r.counts;
+  var state,stateSub;
+  if(!hasText){state='대기';stateSub='원고를 넣으면 시작합니다';}
+  else if(c.bad>0||c.pi>0){
+    state='수정 필요';
+    stateSub=(c.bad>0?'위험 표현 '+c.bad+'건':'')+((c.bad>0&&c.pi>0)?' · ':'')+(c.pi>0?'개인정보 '+c.pi+'건':'');
+  }
+  else if(c.warn>0){state='확인 권장';stateSub='주의 표현 '+c.warn+'건';}
+  else {state='위험 없음';stateSub='표시 문구만 확인하세요';}
+  var h='<div class="kpi hero"><span>검수 결과</span><b>'+esc(state)+'</b><i>'+esc(stateSub)+'</i></div>';
+  h+='<div class="kpi bad"><span>위험 표현</span><b>'+c.bad+'</b><i>수정 후 업로드</i></div>';
+  h+='<div class="kpi warn"><span>주의 표현</span><b>'+c.warn+'</b><i>근거 있으면 사용 가능</i></div>';
+  h+='<div class="kpi pi"><span>개인정보 노출</span><b>'+c.pi+'</b><i>가리거나 지우세요</i></div>';
+  $('scanKpis').innerHTML=h;
+
+  var v=$('scanVerdict'), badge=$('scanBadge');
+  if(!hasText){
+    v.className='verdictbar info';
+    v.textContent='아직 검수할 원고가 없습니다. 원고를 붙여넣거나 위 예시 원고 버튼으로 바로 체험해 보세요.';
+    badge.className='badge'; badge.textContent='';
+  } else if(c.bad>0||c.pi>0){
+    v.className='verdictbar bad';
+    v.textContent='업로드 전 수정이 필요합니다 — '+(c.bad>0?'위험 표현 '+c.bad+'건':'')+((c.bad>0&&c.pi>0)?', ':'')+(c.pi>0?'개인정보 노출 '+c.pi+'건':'')+'이(가) 발견되었습니다. 아래 대체 표현으로 바꾸거나 가린 뒤 다시 검수하세요.';
+    badge.className='badge bad'; badge.textContent='수정 필요';
+  } else if(c.warn>0){
+    v.className='verdictbar warn';
+    v.textContent='주의 표현 '+c.warn+'건이 발견되었습니다. 객관적 근거(시험·인증·출처)를 함께 표시할 수 있다면 사용할 수 있습니다.';
+    badge.className='badge warn'; badge.textContent='확인 권장';
+  } else {
+    v.className='verdictbar ok';
+    v.textContent='위험 표현과 개인정보가 발견되지 않았습니다. 표시 문구(1단계)만 놓치지 마세요.';
+    badge.className='badge ok'; badge.textContent='통과';
+  }
+
+  var adv=$('scanAdvice');
+  if(hasText && !r.hasDisclosure){
+    adv.innerHTML='<div class="advice"><b>경제적 대가 표시 문구가 보이지 않습니다.</b> 협찬(대가)을 받은 콘텐츠라면 첫 줄·배너·설명란에 표시가 꼭 있어야 합니다. <button class="ghost sm" type="button" data-goto="disc">1단계에서 표시 문구 만들기</button></div>';
+  } else adv.innerHTML='';
+
+  $('scanLegend').innerHTML=hasText
+    ?'<span class="legend"><i class="lb"></i>위험 — 수정 권장</span><span class="legend"><i class="lw"></i>주의 — 근거 필요</span><span class="legend"><i class="lp"></i>개인정보 — 가리기</span> 검사한 사전: '+r.dictActive+'종'+(DEMO?(DM.dictShort||''):'')+' · 찾은 표시 '+r.spans.length+'곳'
+    :'';
+
+  if(!hasText){
+    $('scanView').innerHTML='<div class="empty">원고를 넣으면 여기에 검수 표시가 나타납니다.</div>';
+  } else if(!r.spans.length){
+    $('scanView').textContent=r.text;
+  } else {
+    var out='', pos=0;
+    r.spans.forEach(function(sp){
+      out+=esc(r.text.slice(pos,sp.s));
+      var cls=sp.lv==='b'?'mk-b':(sp.lv==='pi'?'mk-pi':'mk-w');
+      out+='<mark class="'+cls+'" data-mark="'+sp.idx+'" title="'+esc((sp.kind==='pi'?sp.label+' — ':'')+sp.cat+' · '+sp.why)+'">'+esc(r.text.slice(sp.s,sp.e))+'</mark>';
+      pos=sp.e;
+    });
+    out+=esc(r.text.slice(pos));
+    $('scanView').innerHTML=out;
+  }
+
+  var box=$('scanIssues');
+  if(!hasText){ box.innerHTML='<div class="empty">원고를 먼저 넣어 주세요. (위 ①)</div>'; return; }
+  if(!r.issues.length){ box.innerHTML='<div class="empty">찾은 표현이 없습니다. 위험 표현·개인정보 패턴이 포함되지 않았습니다.</div>'; return; }
+  var ih='<ul class="isslist">';
+  r.issues.forEach(function(g){
+    var code=g.lv==='b'?'<span class="code E">위험</span>':(g.lv==='pi'?'<span class="code P">개인정보</span>':'<span class="code W">주의</span>');
+    ih+='<li class="iss"><div class="top">'+code+'<span class="expr">'+esc(g.kind==='pi'?g.label+' — '+g.expr:g.label)+'</span><span class="cnt">×'+g.count+'</span><span class="cat">'+esc(g.cat)+'</span></div>';
+    ih+='<div class="why">'+esc(g.why)+'</div>';
+    if(g.alt) ih+='<div class="alt">대체 표현: <b>'+esc(g.alt)+'</b><button class="ghost sm" type="button" data-copyalt="'+esc(g.alt)+'">복사</button></div>';
+    else if(g.kind==='pi') ih+='<div class="alt">대체 표현: <b>가리기 또는 삭제</b><button class="ghost sm" type="button" data-copyalt="***">*** 복사</button></div>';
+    ih+='</li>';
+  });
+  ih+='</ul>';
+  box.innerHTML=ih;
+}
+function summaryText(){
+  var r=S.scanResult;
+  if(!r||!r.text.trim()) return '검수할 원고가 없습니다.';
+  var c=r.counts;
+  var lines=['[협찬검수킷 검수 요약]','위험 표현 '+c.bad+'건 · 주의 표현 '+c.warn+'건 · 개인정보 노출 '+c.pi+'건'+(r.hasDisclosure?'':' · 대가 표시 문구 없음'),''];
+  r.issues.forEach(function(g){
+    lines.push('- ['+(g.lv==='b'?'위험':g.lv==='pi'?'개인정보':'주의')+'] '+(g.kind==='pi'?g.label+' '+g.expr:g.label)+' ×'+g.count+(g.alt?' → 대체: '+g.alt:''));
+  });
+  if(!r.issues.length) lines.push('- 찾은 표현 없음');
+  lines.push(''); lines.push('사전 '+r.dictActive+'종 검사 · 브라우저 로컬 처리');
+  return lines.join('\n');
+}
+function reportTxt(){
+  var r=S.scanResult||scanFor('');
+  var lines=['협찬검수킷 검수 결과','일시: '+stamp(Date.now()),'사전: 위험 표현 '+r.dictActive+'종'+(S.customWords&&S.customWords.length?' (내 금지어 '+S.customWords.length+'개 포함)':''),
+    '결과: 위험 '+r.counts.bad+'건 · 주의 '+r.counts.warn+'건 · 개인정보 '+r.counts.pi+'건'+(r.hasDisclosure?' · 대가 표시 문구 있음':' · 대가 표시 문구 없음'),''];
+  if(!r.issues.length) lines.push('찾은 표현이 없습니다.');
+  r.issues.forEach(function(g){
+    lines.push('['+(g.lv==='b'?'위험':g.lv==='pi'?'개인정보':'주의')+'] '+(g.kind==='pi'?g.label+' '+g.expr:g.label)+' ×'+g.count+' ('+g.cat+')');
+    lines.push('    이유: '+g.why);
+    if(g.alt) lines.push('    대체 표현: '+g.alt);
+  });
+  lines.push(''); lines.push('※ 참고용 검수 결과이며 법률 자문이 아닙니다.');
+  return lines.join('\n');
+}
+function reportCsv(){
+  var r=S.scanResult||scanFor('');
+  var rows=[['구분','등급','표현','횟수','분류','이유','대체표현']];
+  r.issues.forEach(function(g){
+    rows.push([g.kind==='pi'?'개인정보':'표현', g.lv==='b'?'위험':g.lv==='pi'?'개인정보':'주의', g.kind==='pi'?(g.label+' '+g.expr):g.label, String(g.count), g.cat, g.why, g.alt||'']);
+  });
+  return '\ufeff'+rows.map(function(row){
+    return row.map(function(c){
+      var s=sanitizeCell(c);
+      if(/[",\r\n]/.test(s)) return '"'+s.replace(/"/g,'""')+'"';
+      return s;
+    }).join(',');
+  }).join('\r\n')+'\r\n';
+}
+function renderCw(){
+  if(DEMO||!$('cwList')) return;
+  var h='';
+  S.customWords.forEach(function(w,i){
+    h+='<span class="cwchip">'+esc(w)+'<button type="button" data-cwdel="'+i+'" aria-label="'+esc(w)+' 삭제">×</button></span>';
+  });
+  if(!S.customWords.length) h='<span class="hint" style="margin:0">아직 추가한 금지어가 없습니다. 예: 경쟁사 이름, 쓰지 않기로 한 문구</span>';
+  $('cwList').innerHTML=h;
+  var c=$('cwCount'); if(c) c.textContent=S.customWords.length+'개';
+}
+function addCustomWords(str){
+  if(DEMO) return 0;
+  var arr=String(str||'').split(',').map(function(s){return s.trim()}).filter(Boolean);
+  var added=0;
+  arr.forEach(function(w){
+    w=w.slice(0,40);
+    if(w && S.customWords.indexOf(w)<0 && S.customWords.length<100){ S.customWords.push(w); added++; }
+  });
+  saveLS(LS_CW,S.customWords);
+  renderCw();
+  return added;
+}
+
+/* =====================================================================
+   ① 공정위 표시 문구
+   ===================================================================== */
+function platById(id){for(var i=0;i<PLATFORMS.length;i++)if(PLATFORMS[i].id===id)return PLATFORMS[i];return PLATFORMS[0]}
+function compById(id){for(var i=0;i<COMPS.length;i++)if(COMPS[i].id===id)return COMPS[i];return COMPS[0]}
+function discVariants(platId,comp,brand){
+  var p=platById(platId);
+  var b=String(brand==null?'':brand).trim()||'[제공처]';
+  var arr=(p.tpl&&p.tpl[comp])||[];
+  return arr.map(function(t){return t.replace(/\{b\}/g,b)});
+}
+function renderDiscChips(){
+  var h='';
+  PLATFORMS.forEach(function(p){
+    var on=S.disc.plat===p.id;
+    h+='<button type="button" class="chip'+(on?' on':'')+'" data-plat="'+p.id+'" aria-pressed="'+(on?'true':'false')+'">'+esc(p.name)+'</button>';
+  });
+  $('discPlatforms').innerHTML=h;
+  h='';
+  COMPS.forEach(function(c){
+    var on=S.disc.comp===c.id;
+    h+='<button type="button" class="chip'+(on?' on':'')+'" data-comp="'+c.id+'" aria-pressed="'+(on?'true':'false')+'" title="'+esc(c.desc)+'">'+esc(c.name)+'</button>';
+  });
+  $('discComps').innerHTML=h;
+}
+function renderDisc(){
+  var p=platById(S.disc.plat);
+  var v=discVariants(S.disc.plat,S.disc.comp,S.disc.brand);
+  S.discVariants=v;
+  $('discWhere').innerHTML='<b>'+esc(p.name)+'</b> · 표시 위치: <b>'+esc(p.where)+'</b>';
+  $('discMain').textContent=v[0]||'';
+  $('discUse').textContent='그대로 복사해 「'+p.badge+'」에 넣으세요.';
+  var h='';
+  for(var i=1;i<v.length;i++){
+    h+='<div class="phrase"><div class="phrase-t">'+esc(v[i])+'</div><div class="phrase-b"><button class="ghost sm" type="button" data-dcopy="'+i+'">문구 복사</button><span class="phrase-use">다른 표현</span></div></div>';
+  }
+  $('discAlts').innerHTML=h;
+  $('discSteps').innerHTML=p.steps.map(function(s){return '<li>'+esc(s)+'</li>'}).join('');
+  $('discNotes').innerHTML=p.notes.map(function(s){return '<li>'+esc(s)+'</li>'}).join('');
+  $('discBadge').textContent=p.badge;
+  renderDiscChips();
+}
+
+/* =====================================================================
+   ③ UTM · QR (순수 JS QR 인코더 — 외부 의존 없음)
+   ===================================================================== */
+var QR_EXP=new Array(512), QR_LOG=new Array(256);
+(function(){var x=1;for(var i=0;i<255;i++){QR_EXP[i]=x;QR_LOG[x]=i;x<<=1;if(x&256)x^=0x11d}for(var j=255;j<512;j++)QR_EXP[j]=QR_EXP[j-255]})();
+function qrMul(a,b){if(a===0||b===0)return 0;return QR_EXP[QR_LOG[a]+QR_LOG[b]]}
+function qrGenPoly(deg){
+  var g=[1];
+  for(var i=0;i<deg;i++){
+    var ng=new Array(g.length+1);
+    for(var k=0;k<ng.length;k++) ng[k]=0;
+    for(var j=0;j<g.length;j++){ ng[j]^=g[j]; ng[j+1]^=qrMul(g[j],QR_EXP[i]); }
+    g=ng;
+  }
+  return g;
+}
+function qrEcc(data,deg){
+  var g=qrGenPoly(deg);
+  var res=data.concat(new Array(deg).fill(0));
+  for(var i=0;i<data.length;i++){
+    var coef=res[i];
+    if(coef!==0){ for(var j=0;j<g.length;j++) res[i+j]^=qrMul(g[j],coef); }
+  }
+  return res.slice(data.length);
+}
+/* ECL M, 버전 1~15: [오류정정 바이트/블록, [[블록수, 데이터 바이트], ...]] */
+var QR_ECC_M=[[10,[[1,16]]],[16,[[1,28]]],[26,[[1,44]]],[18,[[2,32]]],[24,[[2,43]]],[16,[[4,27]]],[18,[[4,31]]],[22,[[2,38],[2,39]]],[22,[[3,36],[2,37]]],[26,[[4,43],[1,44]]],[30,[[1,50],[4,51]]],[22,[[6,36],[2,37]]],[22,[[8,37],[1,38]]],[24,[[4,40],[5,41]]],[24,[[5,41],[5,42]]]];
+var QR_ALIGN=[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70]];
+function qrEncode(text){
+  var bytes=Array.prototype.slice.call(new TextEncoder().encode(String(text==null?'':text)));
+  var ver=-1;
+  for(var v=1;v<=15;v++){
+    var t=QR_ECC_M[v-1], dc=0;
+    t[1].forEach(function(gr){dc+=gr[0]*gr[1]});
+    if(4+(v<=9?8:16)+8*bytes.length<=dc*8){ver=v;break}
+  }
+  if(ver<0) return null;
+  var tbl=QR_ECC_M[ver-1], totalData=0;
+  tbl[1].forEach(function(gr){totalData+=gr[0]*gr[1]});
+  var bits=[];
+  function pushBits(val,len){for(var i=len-1;i>=0;i--)bits.push((val>>>i)&1)}
+  pushBits(4,4);
+  pushBits(bytes.length, ver<=9?8:16);
+  bytes.forEach(function(b){pushBits(b,8)});
+  var capBits=totalData*8;
+  for(var z=0;z<4 && bits.length<capBits;z++) bits.push(0);
+  while(bits.length%8!==0) bits.push(0);
+  var dataBytes=[];
+  for(var i=0;i<bits.length;i+=8){var b=0;for(var j=0;j<8;j++)b=(b<<1)|bits[i+j];dataBytes.push(b)}
+  var padIdx=0, pads=[0xEC,0x11];
+  while(dataBytes.length<totalData){dataBytes.push(pads[padIdx%2]);padIdx++}
+
+  var blocks=[], pos=0, ecLen=tbl[0];
+  tbl[1].forEach(function(gr){
+    for(var n=0;n<gr[0];n++){
+      var d=dataBytes.slice(pos,pos+gr[1]); pos+=gr[1];
+      blocks.push({d:d,e:qrEcc(d,ecLen)});
+    }
+  });
+  var maxD=0; blocks.forEach(function(bk){if(bk.d.length>maxD)maxD=bk.d.length});
+  var codewords=[];
+  for(var i2=0;i2<maxD;i2++) blocks.forEach(function(bk){if(i2<bk.d.length)codewords.push(bk.d[i2])});
+  for(var i3=0;i3<ecLen;i3++) blocks.forEach(function(bk){codewords.push(bk.e[i3])});
+
+  var size=ver*4+17;
+  var mod=[], fn=[];
+  for(var y=0;y<size;y++){var mr=[],fr=[];for(var x=0;x<size;x++){mr.push(false);fr.push(false)}mod.push(mr);fn.push(fr)}
+  function setFn(x,y,dark){ if(x<0||y<0||x>=size||y>=size)return; mod[y][x]=!!dark; fn[y][x]=true; }
+  /* 타이밍 → 파인더 → 정렬 → 형식/버전 정보 예약 */
+  for(var i4=0;i4<size;i4++){ setFn(6,i4,i4%2===0); setFn(i4,6,i4%2===0); }
+  function finder(cx,cy){
+    for(var dy=-4;dy<=4;dy++)for(var dx=-4;dx<=4;dx++){
+      var dist=Math.max(Math.abs(dx),Math.abs(dy));
+      setFn(cx+dx,cy+dy,dist!==2&&dist!==4);
+    }
+  }
+  finder(3,3); finder(size-4,3); finder(3,size-4);
+  var al=QR_ALIGN[ver-1];
+  for(var ai=0;ai<al.length;ai++)for(var aj=0;aj<al.length;aj++){
+    var ax=al[ai], ay=al[aj];
+    if((ax===6&&ay===6)||(ax===6&&ay===size-7)||(ax===size-7&&ay===6)) continue;
+    for(var dy2=-2;dy2<=2;dy2++)for(var dx2=-2;dx2<=2;dx2++){
+      setFn(ax+dx2,ay+dy2,Math.max(Math.abs(dx2),Math.abs(dy2))!==1);
+    }
+  }
+  function drawFormat(mask){
+    var data=(0<<3)|mask, rem=data; /* ECL M = 00 */
+    for(var k=0;k<10;k++) rem=(rem<<1)^((rem>>>9)*0x537);
+    var bitsF=((data<<10)|rem)^0x5412;
+    function gb(i){return ((bitsF>>>i)&1)!==0}
+    for(var k1=0;k1<=5;k1++) setFn(8,k1,gb(k1));
+    setFn(8,7,gb(6)); setFn(8,8,gb(7)); setFn(7,8,gb(8));
+    for(var k2=9;k2<15;k2++) setFn(14-k2,8,gb(k2));
+    for(var k3=0;k3<8;k3++) setFn(size-1-k3,8,gb(k3));
+    for(var k4=8;k4<15;k4++) setFn(8,size-15+k4,gb(k4));
+    setFn(8,size-8,true);
+  }
+  drawFormat(0);
+  if(ver>=7){
+    var remV=ver;
+    for(var kv=0;kv<12;kv++) remV=(remV<<1)^((remV>>>11)*0x1F25);
+    var bitsV=(ver<<12)|remV;
+    for(var kk=0;kk<18;kk++){
+      var bit=((bitsV>>>kk)&1)!==0;
+      var va=size-11+kk%3, vb=Math.floor(kk/3);
+      setFn(va,vb,bit); setFn(vb,va,bit);
+    }
+  }
+  /* 데이터 배치 (오른쪽 아래부터 지그재그) */
+  var dIdx=0;
+  for(var right=size-1;right>=1;right-=2){
+    if(right===6) right=5;
+    for(var vert=0;vert<size;vert++){
+      for(var jj=0;jj<2;jj++){
+        var x2=right-jj;
+        var upward=((right+1)&2)===0;
+        var y2=upward?size-1-vert:vert;
+        if(!fn[y2][x2] && dIdx<codewords.length*8){
+          mod[y2][x2]=((codewords[dIdx>>>3]>>>(7-(dIdx&7)))&1)!==0;
+          dIdx++;
+        }
+      }
+    }
+  }
+  function maskBit(mask,x,y){
+    switch(mask){
+      case 0:return (x+y)%2===0;
+      case 1:return y%2===0;
+      case 2:return x%3===0;
+      case 3:return (x+y)%3===0;
+      case 4:return (Math.floor(x/3)+Math.floor(y/2))%2===0;
+      case 5:return (x*y)%2+(x*y)%3===0;
+      case 6:return ((x*y)%2+(x*y)%3)%2===0;
+      case 7:return (((x+y)%2)+((x*y)%3))%2===0;
+    }
+    return false;
+  }
+  function applyMask(mask){
+    for(var yy=0;yy<size;yy++)for(var xx=0;xx<size;xx++){
+      if(!fn[yy][xx] && maskBit(mask,xx,yy)) mod[yy][xx]=!mod[yy][xx];
+    }
+  }
+  var N1=3,N2=3,N3=40,N4=10;
+  function addHist(len,hist){ if(hist[0]===0) len+=size; hist.pop(); hist.unshift(len); }
+  function countPat(hist){
+    var n=hist[1];
+    var core=n>0&&hist[2]===n&&hist[3]===n*3&&hist[4]===n&&hist[5]===n;
+    return (core&&hist[0]>=n*4&&hist[6]>=n?1:0)+(core&&hist[6]>=n*4&&hist[0]>=n?1:0);
+  }
+  function termCount(color,len,hist){ if(color){addHist(len,hist);len=0} len+=size; addHist(len,hist); return countPat(hist); }
+  function penalty(){
+    var res=0;
+    for(var py=0;py<size;py++){
+      var rc=false,rx=0,hist=[0,0,0,0,0,0,0];
+      for(var px=0;px<size;px++){
+        if(mod[py][px]===rc){rx++; if(rx===5)res+=N1; else if(rx>5)res++;}
+        else { addHist(rx,hist); if(!rc)res+=countPat(hist)*N3; rc=mod[py][px]; rx=1; }
+      }
+      res+=termCount(rc,rx,hist)*N3;
+    }
+    for(var px2=0;px2<size;px2++){
+      var rc2=false,rx2=0,hist2=[0,0,0,0,0,0,0];
+      for(var py2=0;py2<size;py2++){
+        if(mod[py2][px2]===rc2){rx2++; if(rx2===5)res+=N1; else if(rx2>5)res++;}
+        else { addHist(rx2,hist2); if(!rc2)res+=countPat(hist2)*N3; rc2=mod[py2][px2]; rx2=1; }
+      }
+      res+=termCount(rc2,rx2,hist2)*N3;
+    }
+    for(var by=0;by<size-1;by++)for(var bx=0;bx<size-1;bx++){
+      var cc=mod[by][bx];
+      if(cc===mod[by][bx+1]&&cc===mod[by+1][bx]&&cc===mod[by+1][bx+1]) res+=N2;
+    }
+    var dark=0;
+    for(var dy3=0;dy3<size;dy3++)for(var dx3=0;dx3<size;dx3++) if(mod[dy3][dx3]) dark++;
+    var total=size*size;
+    var kbal=Math.ceil(Math.abs(dark*20-total*10)/total)-1;
+    res+=kbal*N4;
+    return res;
+  }
+  var bestMask=0,bestPen=1e12;
+  for(var m=0;m<8;m++){
+    applyMask(m); drawFormat(m);
+    var pen=penalty();
+    if(pen<bestPen){bestPen=pen;bestMask=m}
+    applyMask(m);
+  }
+  applyMask(bestMask); drawFormat(bestMask);
+  return {size:size,version:ver,mask:bestMask,modules:mod};
+}
+function qrSvgString(qr){
+  var n=qr.size, q=4, total=n+q*2, d='';
+  for(var y=0;y<n;y++)for(var x=0;x<n;x++) if(qr.modules[y][x]) d+='M'+(x+q)+' '+(y+q)+'h1v1h-1z';
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+total+' '+total+'" shape-rendering="crispEdges" role="img" aria-label="QR 코드"><rect width="'+total+'" height="'+total+'" fill="#ffffff"/><path d="'+d+'" fill="#000000"/></svg>';
+}
+function qrPngDataUrl(qr,scale){
+  scale=scale||8;
+  var n=qr.size,q=4,total=n+q*2;
+  var cv=document.createElement('canvas'); cv.width=total*scale; cv.height=total*scale;
+  var ctx=cv.getContext('2d');
+  ctx.fillStyle='#ffffff'; ctx.fillRect(0,0,cv.width,cv.height);
+  ctx.fillStyle='#000000';
+  for(var y=0;y<n;y++)for(var x=0;x<n;x++) if(qr.modules[y][x]) ctx.fillRect((x+q)*scale,(y+q)*scale,scale,scale);
+  return cv.toDataURL('image/png');
+}
+function buildUtm(o){
+  o=o||{};
+  var raw=String(o.url||'').trim();
+  if(!raw) return {url:'',err:'상품 주소를 넣어 주세요'};
+  if(!/^https?:\/\//i.test(raw)) raw='https://'+raw;
+  var U;
+  try{ U=new URL(raw); }catch(e){ return {url:'',err:'주소 형식이 올바르지 않습니다 (예: https://shop.example.com/products/1)'}; }
+  if(!U.hostname||U.hostname.indexOf('.')<0||/\s/.test(U.hostname)) return {url:'',err:'주소 형식이 올바르지 않습니다 (예: https://shop.example.com/products/1)'};
+  var keys=['utm_source','utm_medium','utm_campaign','utm_content'];
+  keys.forEach(function(k){U.searchParams.delete(k)});
+  function clean(v){return String(v==null?'':v).trim().replace(/\s+/g,'_')}
+  var vals={utm_source:o.source,utm_medium:o.medium,utm_campaign:o.campaign,utm_content:o.content};
+  keys.forEach(function(k){ var v=clean(vals[k]); if(v) U.searchParams.set(k,v); });
+  return {url:U.toString(),err:''};
+}
+function parseUtm(u){
+  try{ var U=new URL(String(u)); }catch(e){ return null; }
+  function g(k){return U.searchParams.get(k)||''}
+  return {source:g('utm_source'),medium:g('utm_medium'),campaign:g('utm_campaign'),content:g('utm_content'),base:U.origin+U.pathname,href:U.toString()};
+}
+function utmInputs(){return {url:$('utmUrl').value,source:$('utmSource').value,medium:$('utmMedium').value,campaign:$('utmCampaign').value,content:$('utmContent').value}}
+function renderUtm(){
+  var r=buildUtm(utmInputs());
+  S.utmOut=r.url||'';
+  var w=$('utmWarn'), out=$('utmOut');
+  if(r.err){
+    w.style.display='block'; w.textContent=r.err;
+    out.innerHTML='<span style="color:#94a3b8">주소를 넣으면 완성된 추적 링크가 여기에 표시됩니다.</span>';
+  } else {
+    w.style.display='none'; w.textContent='';
+    out.innerHTML=esc(r.url).replace(/(utm_(?:source|medium|campaign|content))=/g,'<span class="utm-part">$1</span>=');
+  }
+  renderQr();
+}
+function renderQr(){
+  var url=S.utmOut, box=$('qrBox'), note=$('qrNote');
+  S.qr=null; S.qrSvg='';
+  if(!url){ box.innerHTML='<div class="empty">주소를 넣으면 QR 코드가 만들어집니다.</div>'; note.textContent=''; return; }
+  var qr=null;
+  try{ qr=qrEncode(url); }catch(e){ qr=null; }
+  if(!qr){ box.innerHTML='<div class="empty">URL이 너무 길어 QR을 만들 수 없습니다. (약 400자 이내)</div>'; note.textContent=''; return; }
+  S.qr=qr;
+  S.qrSvg=qrSvgString(qr);
+  box.innerHTML=S.qrSvg;
+  note.textContent='— 링크 '+url.length+'자 · QR 버전 '+qr.version+' · 오류 정정 M';
+}
+function renderHist(){
+  var ul=$('utmHist'), badge=$('utmHistBadge'), note=$('utmHistNote');
+  if(!ul) return;
+  badge.textContent=S.hist.length+'건'+(DEMO?' / '+DEMO_MAX_UTM+'건':'');
+  if(!S.hist.length){
+    ul.innerHTML='<li class="empty">저장한 링크가 없습니다. 위에서 만든 링크에 메모를 붙여 [이 링크 저장]을 누르세요.</li>';
+  } else {
+    var h='';
+    S.hist.forEach(function(it,i){
+      h+='<li class="hist"><div class="ht"><b>'+esc(it.memo||'메모 없음')+'</b><span>'+esc(stamp(it.ts))+(it.source?' · '+esc(it.source):'')+(it.medium?' / '+esc(it.medium):'')+'</span></div>';
+      h+='<div class="hb"><button class="ghost sm" type="button" data-hload="'+i+'">불러오기</button><button class="ghost sm" type="button" data-hcopy="'+i+'">복사</button><button class="ghost sm" type="button" data-hdel="'+i+'">삭제</button></div>';
+      h+='<code>'+esc(it.url)+'</code></li>';
+    });
+    ul.innerHTML=h;
+  }
+  note.innerHTML=DEMO?(DM.histNote||''):'저장한 링크는 <b>이 브라우저에만</b> 저장됩니다 · 개수 제한 없음.';
+}
+function saveHist(){
+  if(!S.utmOut){ toast('먼저 상품 주소를 넣어 주세요'); return false; }
+  var memo=$('utmMemo').value.trim();
+  var o=utmInputs();
+  var item={memo:memo||('링크 '+(S.hist.length+1)),url:S.utmOut,url0:$('utmUrl').value,source:o.source,medium:o.medium,campaign:o.campaign,content:o.content,alias:$('utmAlias').value.trim(),ts:Date.now()};
+  var dupIdx=-1;
+  S.hist.forEach(function(h,i){ if(h.url===item.url && dupIdx<0) dupIdx=i; });
+  if(dupIdx>=0){
+    var existing=S.hist.splice(dupIdx,1)[0];
+    if(!memo) item.memo=existing.memo||item.memo;
+  } else if(DEMO && S.hist.length>=DEMO_MAX_UTM){
+    toast(DM.hist||'저장 한도에 도달했습니다'); return false;
+  }
+  S.hist.unshift(item);
+  saveLS(LS_UTM,S.hist);
+  $('utmMemo').value='';
+  renderHist();
+  toast(dupIdx>=0?'같은 링크의 메모를 갱신했습니다':'링크를 저장했습니다');
+  return true;
+}
+
+/* =====================================================================
+   ④ 해시태그 · 글자수
+   ===================================================================== */
+function capStats(t){
+  var s=String(t==null?'':t);
+  var chars=Array.from(s).length;
+  var bytes=0;
+  try{ bytes=new TextEncoder().encode(s).length; }catch(e){ bytes=unescape(encodeURIComponent(s)).length; }
+  var lines=s===''?0:s.split(/\r?\n/).length;
+  return {chars:chars,bytes:bytes,lines:lines,over:chars>2200};
+}
+function cleanTagToken(tok){ return String(tok==null?'':tok).replace(/^#+/,'').replace(/[^\w\u00C0-\uFFFF]/g,''); }
+function tagKey(t){ return t.normalize('NFC').toLowerCase(); }
+function formatTags(raw,opt){
+  opt=opt||{};
+  var src=String(raw==null?'':raw);
+  var lines=src.split(/\r?\n/);
+  var seen={}, tags=[], dup=0, invalid=0;
+  var lineTags=lines.map(function(line){
+    var toks=line.split(/[\s,]+/);
+    var out=[];
+    toks.forEach(function(tk){
+      if(!tk) return;
+      var hadHash=tk.charAt(0)==='#';
+      var t=cleanTagToken(tk);
+      if(!t){ if(hadHash) invalid++; return; }
+      var k=tagKey(t);
+      if(opt.dedupe!==false){
+        if(seen[k]){ dup++; return; }
+        seen[k]=1;
+      }
+      out.push(t); tags.push(t);
+    });
+    return out;
+  });
+  var finalTags=tags.slice();
+  if(opt.sort==='ko') finalTags.sort(function(a,b){return a.localeCompare(b,'ko')});
+  else if(opt.sort==='short') finalTags.sort(function(a,b){return a.length-b.length || a.localeCompare(b,'ko')});
+  else if(opt.sort==='long') finalTags.sort(function(a,b){return b.length-a.length || a.localeCompare(b,'ko')});
+  var text='';
+  if(opt.fmt==='line'){
+    text=finalTags.map(function(t){return '#'+t}).join('\n');
+  } else if(opt.keepLines && (opt.sort==='order'||!opt.sort)){
+    text=lineTags.map(function(arr){return arr.map(function(t){return '#'+t}).join(' ')}).filter(function(l){return l!==''}).join('\n');
+  } else {
+    text=finalTags.map(function(t){return '#'+t}).join(' ');
+  }
+  var long=finalTags.filter(function(t){return t.length>30}).length;
+  return {tags:finalTags,lineTags:lineTags,text:text,dup:dup,invalid:invalid,long:long,count:finalTags.length};
+}
+function renderTags(){
+  var cap=$('capText').value;
+  var cs=capStats(cap);
+  $('capCount').innerHTML='<span class="stat'+(cs.over?' over':' ok')+'">글자 <b>'+comma(cs.chars)+'</b> / 2,200자</span>'
+    +'<span class="stat">UTF-8 <b>'+comma(cs.bytes)+'</b>바이트</span>'
+    +'<span class="stat">줄 <b>'+cs.lines+'</b></span>'
+    +(cs.over?'<span class="stat over">2,200자를 <b>'+(cs.chars-2200)+'</b>자 초과</span>':'');
+  var res=formatTags($('tagInput').value,{fmt:$('tagFmt').value,sort:$('tagSort').value,keepLines:$('tagKeepLines').checked,dedupe:$('tagDedupe').checked});
+  S.tagResult=res;
+  $('tagOut').value=res.text;
+  var yChars=res.tags.reduce(function(a,t){return a+t.length},0)+Math.max(0,res.tags.length-1);
+  var st='<span class="stat'+(res.count>30?' over':' ok')+'">해시태그 <b>'+res.count+'</b>개 / 인스타 30개</span>';
+  st+='<span class="stat">중복 제거 <b>'+res.dup+'</b>개</span>';
+  st+='<span class="stat'+(yChars>500?' over':'')+'">태그 글자 합 <b>'+yChars+'</b>자 / 유튜브 태그란 500자</span>';
+  if(res.long) st+='<span class="stat over">30자 넘는 태그 <b>'+res.long+'</b>개</span>';
+  if(res.count>30) st+='<span class="stat over">30개 초과 — [인스타 30개만 남기기]</span>';
+  $('tagStats').innerHTML=st;
+  return res;
+}
+
+/* =====================================================================
+   탭 · 이벤트 · 초기화
+   ===================================================================== */
+function showTab(name){
+  ['disc','scan','utm','tags'].forEach(function(t){
+    var tab=$('tab-'+t), pane=$('pane-'+t);
+    if(!tab||!pane) return;
+    var on=(t===name);
+    tab.classList.toggle('on',on);
+    tab.setAttribute('aria-selected',on?'true':'false');
+    pane.classList.toggle('on',on);
+  });
+}
+function bind(){
+  document.querySelectorAll('#mainTabs .tab').forEach(function(b){
+    b.addEventListener('click',function(){ showTab(b.id.replace('tab-','')); });
+  });
+  $('sample').addEventListener('click',function(){
+    $('scanText').value=SAMPLE_SCAN.beauty;
+    showTab('scan');
+    runScan();
+    toast('예시 원고로 검수했습니다');
+  });
+  /* 공정위 문구 */
+  $('discPlatforms').addEventListener('click',function(e){var b=e.target.closest('[data-plat]');if(!b)return;S.disc.plat=b.getAttribute('data-plat');renderDisc()});
+  $('discComps').addEventListener('click',function(e){var b=e.target.closest('[data-comp]');if(!b)return;S.disc.comp=b.getAttribute('data-comp');renderDisc()});
+  $('discBrand').addEventListener('input',function(){S.disc.brand=$('discBrand').value;renderDisc()});
+  $('discBrandClear').addEventListener('click',function(){$('discBrand').value='';S.disc.brand='';renderDisc()});
+  $('discMainCopy').addEventListener('click',function(){copyText(S.discVariants&&S.discVariants[0],'표시 문구를 복사했습니다')});
+  $('discAlts').addEventListener('click',function(e){var b=e.target.closest('[data-dcopy]');if(!b)return;var i=parseInt(b.getAttribute('data-dcopy'),10);copyText(S.discVariants&&S.discVariants[i],'표시 문구를 복사했습니다')});
+  /* 원고 검수 */
+  var deb=null;
+  $('scanText').addEventListener('input',function(){clearTimeout(deb);deb=setTimeout(runScan,220)});
+  $('scanRun').addEventListener('click',runScan);
+  $('scanClear').addEventListener('click',function(){$('scanText').value='';runScan()});
+  document.querySelectorAll('[data-exscan]').forEach(function(b){
+    b.addEventListener('click',function(){$('scanText').value=SAMPLE_SCAN[b.getAttribute('data-exscan')]||'';runScan();toast('예시 원고로 검수했습니다')});
+  });
+  $('scanIssues').addEventListener('click',function(e){var b=e.target.closest('[data-copyalt]');if(b)copyText(b.getAttribute('data-copyalt'),'대체 표현을 복사했습니다')});
+  $('scanAdvice').addEventListener('click',function(e){var b=e.target.closest('[data-goto]');if(b)showTab(b.getAttribute('data-goto'))});
+  $('scanSummaryCopy').addEventListener('click',function(){copyText(summaryText(),'검수 요약을 복사했습니다')});
+  if($('scanTxt')) $('scanTxt').addEventListener('click',function(){if(!S.scanResult||!S.scanResult.text.trim()){toast('먼저 원고를 검수해 주세요');return}download('adcheck_report.txt',reportTxt(),'text/plain;charset=utf-8');toast('검수 결과 TXT를 저장했습니다')});
+  if($('scanCsv')) $('scanCsv').addEventListener('click',function(){if(!S.scanResult||!S.scanResult.text.trim()){toast('먼저 원고를 검수해 주세요');return}download('adcheck_report.csv',reportCsv(),'text/csv;charset=utf-8');toast('검수 결과 CSV를 저장했습니다')});
+  if($('cwAdd')) $('cwAdd').addEventListener('click',function(){var n=addCustomWords($('cwInput').value);$('cwInput').value='';if(n>0){toast('내 금지어 '+n+'개를 추가했습니다');runScan()}else toast('새로 추가할 금지어가 없습니다')});
+  if($('cwList')) $('cwList').addEventListener('click',function(e){var b=e.target.closest('[data-cwdel]');if(!b)return;var i=parseInt(b.getAttribute('data-cwdel'),10);S.customWords.splice(i,1);saveLS(LS_CW,S.customWords);renderCw();runScan();toast('내 금지어를 삭제했습니다')});
+  /* UTM */
+  ['utmUrl','utmSource','utmMedium','utmCampaign','utmContent'].forEach(function(id){$(id).addEventListener('input',renderUtm)});
+  $('srcChips').addEventListener('click',function(e){
+    var b=e.target.closest('[data-src]'); if(!b) return;
+    $('utmSource').value=b.getAttribute('data-src');
+    $('utmMedium').value=b.getAttribute('data-med')||'';
+    renderUtm();
+  });
+  $('utmSample').addEventListener('click',function(){
+    $('utmUrl').value='https://shop.example.com/products/123';
+    $('utmSource').value='instagram'; $('utmMedium').value='social';
+    $('utmCampaign').value='2026 winter sale'; $('utmContent').value='reels 01';
+    $('utmAlias').value='자세히 보기';
+    renderUtm(); toast('예시 주소로 채웠습니다');
+  });
+  $('utmClear').addEventListener('click',function(){['utmUrl','utmSource','utmMedium','utmCampaign','utmContent','utmAlias'].forEach(function(id){$(id).value=''});renderUtm()});
+  $('utmCopy').addEventListener('click',function(){if(!S.utmOut){toast('먼저 상품 주소를 넣어 주세요');return}copyText(S.utmOut,'추적 링크를 복사했습니다')});
+  $('utmCopyBlog').addEventListener('click',function(){
+    if(!S.utmOut){toast('먼저 상품 주소를 넣어 주세요');return}
+    var a=$('utmAlias').value.trim()||'자세히 보기';
+    var html='<a href="'+esc(S.utmOut)+'" target="_blank" rel="noopener noreferrer">'+esc(a)+'</a>';
+    S.lastBlogHtml=html;
+    copyText(html,'블로그용 HTML 링크를 복사했습니다');
+  });
+  $('qrPng').addEventListener('click',function(){if(!S.qr){toast('먼저 상품 주소를 넣어 주세요');return}downloadDataUrl('adcheck_qr.png',qrPngDataUrl(S.qr,8));toast('QR PNG를 저장했습니다')});
+  $('qrSvg').addEventListener('click',function(){if(!S.qr){toast('먼저 상품 주소를 넣어 주세요');return}downloadDataUrl('adcheck_qr.svg','data:image/svg+xml;charset=utf-8,'+encodeURIComponent(qrSvgString(S.qr)));toast('QR SVG를 저장했습니다')});
+  $('utmSave').addEventListener('click',saveHist);
+  $('utmHist').addEventListener('click',function(e){
+    var l=e.target.closest('[data-hload]'), c=e.target.closest('[data-hcopy]'), d=e.target.closest('[data-hdel]');
+    if(l){
+      var it=S.hist[parseInt(l.getAttribute('data-hload'),10)]; if(!it) return;
+      $('utmUrl').value=it.url0||it.url; $('utmSource').value=it.source||''; $('utmMedium').value=it.medium||'';
+      $('utmCampaign').value=it.campaign||''; $('utmContent').value=it.content||''; $('utmAlias').value=it.alias||'';
+      renderUtm(); toast('저장한 링크를 불러왔습니다');
+    }
+    if(c){ var it2=S.hist[parseInt(c.getAttribute('data-hcopy'),10)]; if(it2) copyText(it2.url,'링크를 복사했습니다'); }
+    if(d){ var di=parseInt(d.getAttribute('data-hdel'),10); S.hist.splice(di,1); saveLS(LS_UTM,S.hist); renderHist(); toast('저장한 링크를 삭제했습니다'); }
+  });
+  /* 해시태그 */
+  ['capText','tagInput'].forEach(function(id){$(id).addEventListener('input',renderTags)});
+  ['tagFmt','tagSort','tagKeepLines','tagDedupe'].forEach(function(id){$(id).addEventListener('change',renderTags)});
+  $('tagSample').addEventListener('click',function(){$('capText').value=TAG_SAMPLE.cap;$('tagInput').value=TAG_SAMPLE.tags;renderTags();toast('예시 캡션과 해시태그를 넣었습니다')});
+  $('tagCut30').addEventListener('click',function(){
+    var r=S.tagResult; if(!r||r.count<=30){toast('이미 30개 이하입니다');return}
+    $('tagInput').value=r.tags.slice(0,30).map(function(t){return '#'+t}).join(' ');
+    renderTags(); toast('앞 30개만 남겼습니다');
+  });
+  $('tagClear').addEventListener('click',function(){$('capText').value='';$('tagInput').value='';renderTags()});
+  $('tagCopy').addEventListener('click',function(){if(!S.tagResult||!S.tagResult.text){toast('복사할 해시태그가 없습니다');return}copyText(S.tagResult.text,'해시태그를 복사했습니다')});
+  $('capTagCopy').addEventListener('click',function(){
+    var cap=$('capText').value.trim(), tg=S.tagResult?S.tagResult.text:'';
+    var t=cap+(tg?(cap?'\n\n':'')+tg:'');
+    if(!t){toast('복사할 내용이 없습니다');return}
+    copyText(t,'캡션과 해시태그를 복사했습니다');
+  });
+  /* 무료 체험 잠금 */
+  document.querySelectorAll('[data-lock]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var k=b.getAttribute('data-lock');
+      toast(DM[k]||'정식판에서 사용할 수 있습니다');
+    });
+  });
+}
+function init(){
+  S.hist=loadLS(LS_UTM,[]); if(!Array.isArray(S.hist)) S.hist=[];
+  if(!DEMO){ S.customWords=loadLS(LS_CW,[]); if(!Array.isArray(S.customWords)) S.customWords=[]; } else S.customWords=[];
+  if(DEMO) document.body.classList.add('demo');
+  S.disc={plat:'insta_feed',comp:'free',brand:''};
+  var dt=$('dictCountTop'); if(dt) dt.textContent=RULES.length+'종';
+  bind();
+  renderDictNote();
+  renderDisc();
+  renderHist();
+  renderUtm();
+  renderTags();
+  if(!DEMO) renderCw();
+  runScan();
+}
+
+window.__ADK__={
+  isDemo:function(){return DEMO},
+  state:function(){return S},
+  dict:function(){return {total:RULES.length,demo:DICT.filter(function(d){return !!d[5]}).length,active:activeDictRules().length}},
+  scan:function(t){return scanFor(t)},
+  runScan:runScan,
+  setScanText:function(t){$('scanText').value=t;runScan();return S.scanResult},
+  platforms:function(){return PLATFORMS.map(function(p){return p.id})},
+  comps:function(){return COMPS.map(function(c){return c.id})},
+  setDisclosure:function(plat,comp,brand){S.disc.plat=plat;S.disc.comp=comp;S.disc.brand=brand||'';$('discBrand').value=brand||'';renderDisc();return S.discVariants.slice()},
+  disclosureText:function(){return (S.discVariants||[])[0]||''},
+  buildUtm:buildUtm,
+  parseUtm:parseUtm,
+  qrMatrix:function(t){var q=qrEncode(t);return q?q.modules.map(function(row){return row.map(function(v){return v?1:0})}):null},
+  qrInfo:function(t){var q=qrEncode(t);return q?{size:q.size,version:q.version,mask:q.mask}:null},
+  currentQr:function(){return S.qr?{size:S.qr.size,version:S.qr.version,mask:S.qr.mask}:null},
+  saveHist:saveHist,
+  history:function(){return S.hist},
+  formatTags:formatTags,
+  capStats:capStats,
+  addCustomWords:addCustomWords,
+  customWords:function(){return S.customWords},
+  showTab:showTab,
+  copyText:copyText
+};
+
+
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init);
+else init();
+})();
+</script>
+<!--TB-FUNNEL-->
+<section class="tbf" id="tbFunnel" aria-label="정식판 구매 안내">
+<style>
+.tbf{max-width:1120px;margin:18px auto 0;padding:0 12px 8px;font-family:inherit;color:#0f1b2d;line-height:1.6;text-align:left}
+.tbf *{box-sizing:border-box}
+.tbf-card{border:1px solid #d9e3ee;border-radius:16px;background:#ffffff;padding:18px 16px;box-shadow:0 8px 22px rgba(15,27,45,.06)}
+.tbf-kicker{display:inline-block;font-size:12px;font-weight:800;color:#0e5b48;background:#e8f7f0;border:1px solid #bfe3d4;border-radius:999px;padding:4px 10px;margin:0 0 10px}
+.tbf h2{font-size:20px;line-height:1.3;margin:0 0 6px;letter-spacing:-.02em;color:#0f1b2d}
+.tbf-sub{font-size:13.5px;color:#475569;margin:0 0 12px}
+.tbf-trust{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:0;margin:0 0 14px}
+.tbf-trust li{font-size:12.5px;font-weight:700;color:#0f1b2d;background:#f3f7fb;border:1px solid #dbe5f0;border-radius:10px;padding:8px 10px;min-width:0;word-break:keep-all}
+.tbf-cmp{width:100%;border-collapse:collapse;margin:0 0 14px;font-size:12.5px;table-layout:fixed}
+.tbf-cmp th,.tbf-cmp td{border:1px solid #dbe5f0;padding:8px 8px;text-align:left;vertical-align:top;word-break:keep-all;overflow-wrap:anywhere}
+.tbf-cmp thead th{background:#f3f7fb;font-size:12px}
+.tbf-cmp th:first-child{width:24%}
+.tbf-cmp .win{background:#f1fbf6;font-weight:800;color:#0e5b48}
+.tbf-btns{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 8px}
+.tbf-btns a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 18px;border-radius:12px;font-size:14.5px;font-weight:900;text-decoration:none;text-align:center;line-height:1.35}
+.tbf-buy{flex:1 1 260px;background:#0e5b48;color:#ffffff !important}
+.tbf-alt{flex:1 1 160px;border:1px solid #c2d0dd;background:#ffffff;color:#0f1b2d !important}
+.tbf-note{font-size:11.5px;color:#64748b;margin:0}
+.tbf-faq{margin:14px 0 0;border-top:1px dashed #d9e3ee;padding-top:12px}
+.tbf-faq h3{font-size:15px;margin:0 0 6px;color:#0f1b2d}
+.tbf-faq details{border:1px solid #dbe5f0;border-radius:10px;padding:10px 12px;margin:6px 0;background:#fbfdff}
+.tbf-faq summary{font-size:13px;font-weight:800;cursor:pointer;color:#0f1b2d}
+.tbf-faq details p{font-size:12.5px;color:#475569;margin:6px 0 0}
+@media(max-width:600px){.tbf-trust{grid-template-columns:1fr}.tbf h2{font-size:18px}.tbf-cmp{font-size:11.5px}.tbf-cmp th,.tbf-cmp td{padding:6px 6px}}
+#tbSticky{position:fixed;left:0;right:0;bottom:0;z-index:9999;display:none;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid #d9e3ee;box-shadow:0 -6px 18px rgba(15,27,45,.12);font-family:inherit;text-align:left}
+#tbSticky.on{display:block}
+#tbSticky .in{max-width:1120px;margin:0 auto;display:flex;align-items:center;gap:8px}
+#tbSticky .tx{flex:1 1 auto;min-width:0;font-size:12px;line-height:1.35;color:#0f1b2d;font-weight:700;overflow:hidden;text-overflow:ellipsis}
+#tbSticky .tx b{display:block;font-size:13px;color:#0e5b48}
+#tbSticky a.go{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:10px;background:#0e5b48;color:#ffffff !important;font-size:13.5px;font-weight:900;text-decoration:none;white-space:nowrap}
+#tbSticky button.x{flex:0 0 auto;width:36px;height:44px;border:0;background:transparent;color:#64748b;font-size:18px;cursor:pointer}
+@media print{#tbSticky{display:none !important}}
+</style>
+<div class="tbf-card">
+  <span class="tbf-kicker">정식판 9,000원 · 1회 결제 · 평생 사용</span>
+  <h2>협찬검수킷 정식판 — 체험판에서 확인하셨다면, 이제 제한 없이 쓰세요.</h2>
+  <p class="tbf-sub">설치·회원가입 없이 파일 하나로 동작합니다. 체험판의 모든 제한이 풀리고, 결제 후 바로 내려받아 지금부터 계속 씁니다.</p>
+  <ul class="tbf-trust">
+    <li>✓ 결제 즉시 다운로드 (크티)</li>
+    <li>✓ 1회 결제 · 평생 사용</li>
+    <li>✓ 설치·회원가입 없음</li>
+    <li>✓ 입력 자료 서버 전송 0</li>
+  </ul>
+  <table class="tbf-cmp">
+    <thead><tr><th>비교</th><th>체험판 (무료)</th><th class="win">정식판 (9,000원)</th></tr></thead>
+    <tbody>
+      <tr><td>가격</td><td>0원</td><td class="win">9,000원 · 1회 결제</td></tr>
+      <tr><td>사용 기간</td><td>무제한</td><td class="win">평생 소장 (파일 1개)</td></tr>
+      <tr><td>기능 제한</td><td>일부 제한·체험판 표시</td><td class="win">모든 제한 해제</td></tr>
+      <tr><td>받는 방법</td><td>지금 이 페이지</td><td class="win">크티 결제 즉시 다운로드 · 코드마켓 평일 24시간 이내 전달</td></tr>
+      <tr><td>설치·회원가입</td><td>없음</td><td class="win">없음 (동일)</td></tr>
+    </tbody>
+  </table>
+  <div class="tbf-btns">
+    <a class="tbf-buy" href="https://ctee.kr/item/store/130422" target="_blank" rel="noopener">크티에서 구매 — 9,000원 (즉시 다운로드) →</a>
+    <a class="tbf-alt" href="https://code-market.kr/resources/협찬검수킷-협찬-콘텐츠-공정위-표시-위험표현-utm-검수-웹앱-kr51" target="_blank" rel="noopener">코드마켓에서 보기</a>
+  </div>
+  <p class="tbf-note">크티: 결제 즉시 다운로드 · 코드마켓: 결제 확인 후 평일 24시간 이내 판매자 전달 · 문의·환불은 판매처 규정 기준입니다.</p>
+  <div class="tbf-faq"><h3>구매 전 자주 묻는 질문</h3><details><summary>정식판은 어떻게 받나요?</summary><p>크티에서는 결제 즉시 다운로드로 받고, 코드마켓에서는 결제 확인 후 평일 24시간 이내에 판매자가 전달합니다. 받은 파일 하나를 브라우저에서 열면 바로 씁니다.</p></details><details><summary>설치나 회원가입이 필요한가요?</summary><p>아니요. 설치·회원가입·로그인 없이 브라우저에서 파일 하나만 열면 됩니다.</p></details><details><summary>어떤 기기에서 쓸 수 있나요?</summary><p>PC·태블릿·휴대폰의 최신 브라우저에서 동작합니다. 현장에서 휴대폰으로 열어 바로 쓸 수 있습니다.</p></details><details><summary>입력한 자료는 서버로 전송되나요?</summary><p>아니요. 모든 계산과 처리는 지금 쓰는 브라우저 안에서만 이루어지고 서버로 전송되지 않습니다.</p></details><details><summary>결제 후 환불·문의는 어떻게 하나요?</summary><p>결제·환불은 판매처(크티·코드마켓)의 규정에 따르며, 상품 문의는 판매처 메시지로 남겨 주세요.</p></details></div>
+</div>
+</section>
+<!--/TB-FUNNEL-->
+
+<!--TB-SIBLINGS-->
+<section class="tbsib" id="siblings" aria-label="함께 쓰는 무료 도구">
+  <h2>함께 쓰는 무료 도구</h2>
+  <p class="tbsib-lead">같이 쓰면 좋은 업무 도구입니다. 모두 설치·회원가입 없이 브라우저에서만 동작하고, 입력한 내용은 서버로 전송되지 않습니다.</p>
+  <div class="tbsib-grid">
+    <a class="tbsib-item" href="https://ellootools.com/quotekit-demo/" target="_blank" rel="noopener"><b>견적킷 QuoteKit</b><span>시공·인테리어 견적서 — 원가·마진·부가세·한글 금액과 A4 견적서 PDF</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/launchcheck/" target="_blank" rel="noopener"><b>LaunchCheck</b><span>출시 전 개인정보 처리방침·AI 고지 초안과 점검 결과</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/receiptkit/" target="_blank" rel="noopener"><b>영수증킷 ReceiptKit</b><span>영수증·카드내역을 경비 CSV로 — 계약서 위험 조항도 표시</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/fieldlog/" target="_blank" rel="noopener"><b>현장로그 FieldLog</b><span>현장 사진을 넣으면 사진+설명이 정리된 A4 작업일지 PDF</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/shiftcheck/" target="_blank" rel="noopener"><b>ShiftCheck</b><span>3교대 근무표의 중복·최소 휴식·주휴 위반을 브라우저에서 검사</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/yearend-kit/" target="_blank" rel="noopener"><b>연말정산 서류 취합</b><span>직원별 제출 현황과 독촉 문구 — 주민등록번호·금액 저장 없음</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/bidmargin/" target="_blank" rel="noopener"><b>낙찰계산킷 BidMargin Kit</b><span>경매 입찰 전 실질 총매입원가·취득세·최대 입찰가 계산</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/sellerpick/" target="_blank" rel="noopener"><b>셀러픽킷 SellerPick Kit</b><span>상품명 SEO·썸네일 규격·마진·손익분기 ROAS·상품 CSV 정리</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/datapick/" target="_blank" rel="noopener"><b>데이터픽킷 DataPick Kit</b><span>SEO 점검·표 추출·CSV 병합·PDF 병합과 텍스트 추출</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/sessionkit/" target="_blank" rel="noopener"><b>회차킷 SessionKit</b><span>학원·필라테스 수강권 회차·출결·홀딩·미납 관리</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/subtitlekit/" target="_blank" rel="noopener"><b>자막픽킷 SubtitlePick Kit</b><span>SRT·VTT 자막 오류 진단·싱크·줄바꿈·용어 일괄 치환</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/orderkit/" target="_blank" rel="noopener"><b>발주변환킷 OrderKit</b><span>의뢰사 주문 표를 5대 택배사 CSV로 — 합포장·수식 방어</span></a>
+  </div>
+  <style>
+.tbsib{max-width:1120px;margin:22px auto 0;padding:0 12px 40px;font-family:inherit;color:#0f172a}
+.tbsib h2{font-size:15px;margin:0 0 6px;color:#0f172a}
+.tbsib .tbsib-lead{font-size:12.5px;color:#51637a;line-height:1.6;margin:0 0 10px}
+.tbsib .tbsib-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tbsib a.tbsib-item{display:block;min-width:0;border:1px solid #d9e3ee;border-radius:12px;background:#fff;padding:11px 13px;text-decoration:none;color:inherit}
+.tbsib a.tbsib-item:hover,.tbsib a.tbsib-item:focus-visible{border-color:#6d28d9}
+.tbsib a.tbsib-item b{display:block;font-size:13.5px;line-height:1.35;color:#0f172a}
+.tbsib a.tbsib-item span{display:block;font-size:12px;line-height:1.55;color:#51637a;margin-top:2px}
+@media(max-width:560px){.tbsib .tbsib-grid{grid-template-columns:1fr}}
+</style>
+</section>
+<!--/TB-SIBLINGS-->
+
+
+<div id="tbSticky" role="complementary" aria-label="정식판 구매">
+  <div class="in">
+    <div class="tx">협찬검수킷 정식판<b>9,000원 · 결제 즉시 다운로드</b></div>
+    <a class="go" href="https://ctee.kr/item/store/130422" target="_blank" rel="noopener">정식판 구매 →</a>
+    <button class="x" type="button" aria-label="닫기">×</button>
+  </div>
+</div>
+<script>
+(function(){
+  try{
+    var bar=document.getElementById('tbSticky'); if(!bar) return;
+    var closed=false;
+    var xb=bar.querySelector('.x'); if(xb) xb.addEventListener('click',function(){closed=true;bar.classList.remove('on');});
+    function vis(el){ if(!el) return false; var r=el.getBoundingClientRect(); return r.top < window.innerHeight && r.bottom > 0; }
+    function upd(){
+      if(closed){return;}
+      var y=window.scrollY||document.documentElement.scrollTop||0;
+      var show=(y>420) && !vis(document.getElementById('tbFunnel')) && !vis(document.getElementById('notify'));
+      if(show) bar.classList.add('on'); else bar.classList.remove('on');
+    }
+    window.addEventListener('scroll',upd,{passive:true});
+    window.addEventListener('resize',upd);
+    upd();
+  }catch(e){}
+})();
+</script>
+<!--/TB-STICKY-->
+
+<!--ELLOO-BRAND-FOOTER-->
+<style>@media print{#ellooBrandFooter{display:none!important}}</style>
+<div id="ellooBrandFooter" style="max-width:1120px;margin:18px auto 0;padding:14px 14px 20px;border-top:1px solid #e2e8f0;color:#64748b;font-family:system-ui,-apple-system,'Malgun Gothic','Apple SD Gothic Neo',sans-serif;font-size:12.5px;line-height:1.7;text-align:center">
+  <b style="color:#0f172a">엘루툴즈 (Elloo Tools)</b> · 공식 사이트 <a href="https://ellootools.com" style="color:#0e5b48;font-weight:700;text-decoration:underline">ellootools.com</a> · 문의 <a href="mailto:ellootools@gmail.com" style="color:#0e5b48;text-decoration:underline">ellootools@gmail.com</a>
+</div>
+<!--/ELLOO-BRAND-FOOTER-->
+</body>
+</html>

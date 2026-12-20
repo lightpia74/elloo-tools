@@ -1,0 +1,1993 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>복비세금킷 BrokerTaxKit — 중개보수·취득세·등기비용·양도소득세·잔금 자금계획 계산기 · A4 거래비용 견적서</title>
+<meta name="description" content="부동산 매수·임차·매도·공인중개사 상담용 통합 계산기. 법정 중개보수(복비) 상한요율(매매·임대차·오피스텔·상가·토지, 월세 환산보증금), 취득세·지방교육세·농어촌특별세(1~3주택·6~9억 누진·생애최초 감면), 국민주택채권·인지세·등기수수료·법무사 보수, 양도소득세 추정, 잔금일 부대비용 총합과 자기자본/대출 자금계획표, A4 거래비용 견적·자금계획서 인쇄, CSV·JSON 백업. 설치 0·서버 전송 0·외부 CDN 0.">
+<link rel="icon" type="image/webp" href="data:image/webp;base64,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">
+<style>
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#eef2ef;color:#15261f;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;font-size:14px;line-height:1.55}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3{margin:0}
+a{color:#0e5b48}
+.wrap{max-width:1120px;margin:0 auto;padding:0 12px}
+.top{background:linear-gradient(160deg,#0a2d26 0%,#0f5645 55%,#1b7a63 100%);color:#fff;padding:16px 0 18px;margin-bottom:14px}
+.top .wrap{max-width:1120px}
+.brandline{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.brandlogo{width:42px;height:42px;border-radius:12px;background:#fff;display:inline-flex;align-items:center;justify-content:center;padding:2px;flex:0 0 auto;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.brandlogo img.elloo,.elloo{width:36px;height:36px;aspect-ratio:1/1;object-fit:contain;display:block;border-radius:8px}
+.brand{font-size:19px;font-weight:900;letter-spacing:-.01em}
+.branden{font-size:13px;font-weight:700;color:#bfe3d6;letter-spacing:.02em}
+.ver{font-size:11.5px;color:#9cccc0;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:2px 9px}
+.tag-demo{font-size:11.5px;font-weight:800;background:#ffcf5c;color:#3d2a00;border-radius:999px;padding:2px 10px}
+.top h1{font-size:22px;letter-spacing:-.02em;margin:10px 0 6px;line-height:1.3}
+.top .lead{margin:0 0 10px;color:#d9ece5;font-size:13.5px;line-height:1.65;max-width:920px}
+.top .lead b{color:#fff}
+.toprow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.privacy{font-size:12px;color:#b7dbcf;border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:3px 11px}
+.why{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.why>div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:11px;padding:9px 11px}
+.why b{display:block;font-size:12.5px;color:#fff}
+.why span{display:block;font-size:11.5px;color:#c6e0d7;line-height:1.5;margin-top:1px}
+.demo-banner{margin-top:10px;background:rgba(255,207,92,.14);border:1px solid rgba(255,207,92,.55);border-radius:11px;padding:9px 12px;font-size:12.5px;color:#fff3d6;line-height:1.6}
+.demo-banner b{color:#ffe39b}
+.card{background:#fff;border:1px solid #d9e2dd;border-radius:15px;padding:14px 16px 16px;margin:0 0 14px;box-shadow:0 1px 3px rgba(10,45,38,.05)}
+.card h2{font-size:17px;letter-spacing:-.01em;margin-bottom:4px;color:#0a2d26}
+.card .sub{margin:0 0 10px;font-size:12.5px;color:#5a6c64;line-height:1.6}
+.badge{display:inline-block;font-size:11.5px;font-weight:800;background:#e4f0ec;color:#0e5b48;border-radius:999px;padding:1px 9px;vertical-align:middle}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end}
+.row[hidden],.field[hidden]{display:none}
+.field{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1 1 170px;margin-top:6px}
+.field label,.lbl{font-size:12px;font-weight:700;color:#3a4c44}
+input[type=text],input[type=email],input[type=date],input[type=month],input[type=time],input[type=number],select,textarea{width:100%;border:1px solid #c3d1ca;border-radius:9px;padding:8px 10px;font-size:14px;background:#fff;min-height:40px}
+textarea{resize:vertical;line-height:1.6;min-height:54px}
+input:focus,select:focus,textarea:focus{outline:2px solid #1b7a63;outline-offset:-1px;border-color:#1b7a63}
+button{cursor:pointer}
+.primary{background:#0e5b48;color:#fff;border:1px solid #0a4637;border-radius:10px;padding:9px 15px;font-weight:800;min-height:42px}
+.primary:hover{background:#0b4b3b}
+.ghost{background:#fff;color:#0e5b48;border:1px solid #b7cbc2;border-radius:10px;padding:8px 13px;font-weight:700;min-height:40px}
+.ghost:hover{background:#f1f7f4}
+.danger{background:#b0261c;color:#fff;border:1px solid #8f1d15;border-radius:10px;padding:8px 14px;font-weight:800;min-height:40px}
+.sm{padding:6px 11px;min-height:34px;font-size:12.5px;border-radius:9px}
+.btnlike{display:inline-flex;align-items:center;justify-content:center;background:#fff;color:#0e5b48;border:1px solid #b7cbc2;border-radius:10px;padding:8px 13px;font-weight:700;min-height:40px;cursor:pointer;font-size:13px}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hint{font-size:12px;color:#5a6c64;line-height:1.55}
+.chk{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:#3a4c44;min-height:40px;padding:4px 2px;cursor:pointer}
+.chk input{width:18px;height:18px;min-height:0;accent-color:#0e5b48;flex:0 0 auto}
+.chips{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.chipbtn{border:1px solid #b7cbc2;background:#f4f9f6;color:#0e5b48;border-radius:999px;padding:6px 13px;font-weight:800;font-size:12.5px;min-height:34px}
+.chipbtn.on{background:#0e5b48;color:#fff;border-color:#0a4637}
+.vlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.vempty{border:1px dashed #c6d5ce;border-radius:12px;padding:14px;text-align:center;color:#62736b;font-size:12.5px;margin-top:8px;grid-column:1/-1}
+.ccard{border:1px solid #d5e1db;border-radius:12px;padding:10px 12px;background:#f9fcfb;min-width:0}
+.ccard.active{border-color:#1b7a63;box-shadow:0 0 0 2px rgba(27,122,99,.15);background:#f3faf6}
+.ccard .chead{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.ccard .chead b{font-size:14.5px;font-weight:900;color:#0a2d26;letter-spacing:-.01em}
+.ccard .cmeta{font-size:12px;color:#51637a;line-height:1.55;margin-top:3px;word-break:keep-all}
+.ccard .cact{display:flex;gap:5px;margin-top:7px;flex-wrap:wrap}
+.ccard .cact button{padding:4px 9px;min-height:30px;font-size:11.5px;border-radius:8px}
+.kpi{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:4px 0 8px}
+.kpi>div{border:1px solid #d9e3dd;border-radius:12px;padding:9px 11px;background:#f8fbf9;min-width:0}
+.kpi b{display:block;font-size:11.5px;font-weight:800;color:#5a6c64}
+.kpi strong{display:block;font-size:16px;font-weight:900;letter-spacing:-.02em;color:#0a2d26;line-height:1.3;white-space:nowrap}
+.kpi span{display:block;font-size:11.5px;color:#5a6c64;line-height:1.4;word-break:keep-all}
+.kpi .k-paid{background:#eef8f1;border-color:#bfe0cb}.kpi .k-paid strong{color:#12693c}
+.kpi .k-warn{background:#fff8e8;border-color:#ecd9a4}.kpi .k-warn strong{color:#7a5a00}
+.kpi .k-bad{background:#fdf0ee;border-color:#eab7b0}.kpi .k-bad strong{color:#9b1c12}
+.kpi .k-blue{background:#eef3fb;border-color:#c5d4ea}.kpi .k-blue strong{color:#1c3f73}
+.costgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:6px 0 4px}
+.costgrid>div{border:1px solid #d9e3dd;border-radius:11px;padding:8px 10px;background:#f8fbf9}
+.costgrid b{display:block;font-size:11.5px;color:#5a6c64;font-weight:800}
+.costgrid strong{display:block;font-size:14.5px;font-weight:900;color:#0a2d26;white-space:nowrap}
+.costgrid span{display:block;font-size:11px;color:#5a6c64;line-height:1.4}
+.ledgerwrap{overflow-x:auto;margin-top:8px;border:1px solid #dde6e1;border-radius:11px}
+table.ledger{width:100%;border-collapse:collapse;font-size:12.5px;min-width:680px}
+table.ledger th{background:#f1f7f4;color:#0e5b48;font-weight:800;text-align:left;padding:8px 8px;border-bottom:1px solid #d2e0d9;white-space:nowrap}
+table.ledger td{padding:7px 8px;border-bottom:1px solid #e6ede9;vertical-align:middle}
+table.ledger tr:last-child td{border-bottom:0}
+table.ledger td.num,table.ledger th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+table.ledger td.mid{white-space:nowrap}
+table.ledger tfoot td{background:#f1f7f4;font-weight:800;border-top:1px solid #c8dbd2}
+table.ledger tr.tot td{background:#f1f7f4;font-weight:800}
+table.book{min-width:1320px}
+table.book td,table.book th{padding:6px 7px;font-size:12px}
+.minihead{display:block;font-size:12.5px;font-weight:800;color:#0e5b48;margin:12px 0 4px}
+.infobox{margin-top:8px;background:#fff8e5;border:1px solid #ead9a4;border-radius:10px;padding:8px 11px;font-size:12.5px;color:#6a5208;line-height:1.6}
+.infobox.bad{background:#fdf0ee;border-color:#eab7b0;color:#8a1f15}
+.infobox.ok{background:#eef8f2;border-color:#b9dfc8;color:#175a34}
+.alertbox{margin-top:8px;display:flex;flex-direction:column;gap:6px}
+.alert{border:1px solid #d9e3dd;border-radius:10px;padding:8px 11px;font-size:12.5px;line-height:1.55;background:#f6faf8;color:#2a4038}
+.alert.ok{background:#eef8f2;border-color:#b9dfc8;color:#175a34}
+.alert.warn{background:#fff8e5;border-color:#ead9a4;color:#6a5208}
+.alert.bad{background:#fdf0ee;border-color:#eab7b0;color:#8a1f15}
+.alert.info{background:#eef3fb;border-color:#c5d4ea;color:#1c3f73}
+.confirm{margin-top:10px;background:#fdf3f1;border:1px solid #eab7b0;border-radius:11px;padding:10px 12px;font-size:13px;color:#7c1b12}
+.confirm .row{margin-top:6px}
+.lockcard{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;border:1px dashed #cdd9d3;border-radius:11px;padding:9px 12px;margin-top:8px;background:#f8faf9}
+.lockcard .lk-t b{display:block;font-size:13px;color:#0a2d26}
+.lockcard .lk-d{display:block;font-size:12px;color:#62736b;line-height:1.5}
+.netbox{margin-top:10px;border:1px solid #b9dfc8;background:#eef8f2;border-radius:12px;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.netbox b{display:block;font-size:12.5px;color:#175a34;font-weight:800}
+.netbox strong{font-size:21px;font-weight:900;letter-spacing:-.02em;color:#0e5b48;font-variant-numeric:tabular-nums}
+.netbox span{display:block;font-size:12px;color:#3f6457;line-height:1.5}
+.netbox.warn{border-color:#ecd9a4;background:#fff8e8}
+.netbox.warn b{color:#7a5a00}.netbox.warn strong{color:#7a5a00}.netbox.warn span{color:#6a5208}
+.netbox.bad{border-color:#eab7b0;background:#fdf0ee}
+.netbox.bad b{color:#8b1d13}.netbox.bad strong{color:#9b1c12}.netbox.bad span{color:#7c1b12}
+.disc{max-width:1120px;margin:-2px auto 22px;padding:0 14px;font-size:11.5px;color:#5a6c64;line-height:1.65}
+.disc b{color:#33463e}
+#printRoot{margin:0 auto 30px;max-width:1120px;padding:0 12px}
+.previewHead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 0 8px}
+.previewHead h2{font-size:17px;color:#0a2d26}
+#sheetHost{display:flex;flex-direction:column;gap:10px;align-items:center}
+.sheetWrap{width:100%;overflow-x:auto;display:flex;justify-content:center}
+.sheet{width:210mm;min-height:297mm;background:#fff;color:#111;box-sizing:border-box;padding:9mm 9mm 8mm;position:relative;box-shadow:0 2px 10px rgba(15,30,60,.14);font-family:-apple-system,"Malgun Gothic","Noto Sans KR",sans-serif;font-size:7.6pt;line-height:1.36;flex:0 0 auto}
+.sh-top{display:flex;justify-content:space-between;align-items:flex-start;gap:4mm;border-bottom:2px solid #0a2d26;padding-bottom:1.2mm}
+.sh-title{font-size:16pt;font-weight:900;letter-spacing:.02em;color:#0a2d26;line-height:1.2}
+.sh-sub{font-size:6.4pt;color:#444;margin-top:0.7mm;line-height:1.45}
+.sh-formno{font-size:6.2pt;color:#555;text-align:right;line-height:1.5;white-space:nowrap}
+.sh-info{display:grid;grid-template-columns:repeat(4,1fr);gap:0.8mm 1.6mm;margin:1.4mm 0 1.4mm}
+.sh-info div{border:1px solid #999;border-radius:0.8mm;padding:0.7mm 1.2mm;min-height:7.2mm;background:#fafafa}
+.sh-info b{display:block;font-size:5.8pt;color:#555;font-weight:700}
+.sh-info span{display:block;font-size:7pt;font-weight:800;color:#111;line-height:1.3;word-break:break-all}
+.sh-sec{margin-top:1.5mm;border:1px solid #444;border-radius:0.8mm;padding:1mm 1.4mm}
+.sh-sec h3{font-size:7.4pt;font-weight:900;margin:0 0 0.6mm;color:#0a2d26}
+.sh-tbl{width:100%;border-collapse:collapse;font-size:6.3pt;table-layout:fixed}
+.sh-tbl th{border:1px solid #666;background:#e6e6e6;padding:0.5mm 0.4mm;font-weight:800;text-align:center;line-height:1.22;word-break:keep-all}
+.sh-tbl td{border:1px solid #888;padding:0.5mm 0.8mm;vertical-align:middle;word-break:break-all;overflow-wrap:anywhere;line-height:1.26}
+.sh-tbl td.r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sh-tbl td.c{text-align:center;white-space:nowrap}
+.sh-tbl tfoot td{background:#f1f1f1;font-weight:800}
+.sh-tbl .w-item{width:34mm}
+.sh-tbl .w-amt{width:22mm}
+.sh-kv{width:100%;border-collapse:collapse;font-size:6.5pt;table-layout:fixed}
+.sh-kv td{border:1px solid #999;padding:0.45mm 0.8mm;vertical-align:middle;line-height:1.26;word-break:break-all}
+.sh-kv td.l{background:#f4f4f4;font-weight:800;color:#222;width:23mm}
+.sh-kv td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sh-sumline{font-size:6.5pt;line-height:1.5;color:#111;margin-top:0.4mm}
+.sh-sumline b{font-weight:800}
+.sh-net{margin-top:1.5mm;border:1.4px solid #0a2d26;border-radius:0.8mm;padding:1.3mm 1.8mm;display:flex;align-items:center;justify-content:space-between;gap:3mm;background:#f6faf8}
+.sh-net .sh-net-l{font-size:6.9pt;font-weight:800;color:#0a2d26}
+.sh-net .sh-net-r{text-align:right}
+.sh-net strong{font-size:12.5pt;font-weight:900;color:#0a2d26;letter-spacing:.01em;font-variant-numeric:tabular-nums}
+.sh-net .sh-net-h{font-size:6.2pt;color:#444}
+.sh-note{margin-top:1.4mm;font-size:5.7pt;color:#444;line-height:1.45;border-top:1px dashed #888;padding-top:0.8mm}
+.sh-wm{position:absolute;left:0;right:0;top:45%;text-align:center;font-size:30pt;font-weight:900;color:rgba(176,32,22,.2);transform:rotate(-28deg);pointer-events:none;letter-spacing:.04em;font-family:-apple-system,"Malgun Gothic",sans-serif;white-space:nowrap}
+.pwm{display:none}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:#0a2d26;color:#fff;padding:9px 16px;border-radius:999px;font-size:13px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;z-index:999;max-width:92vw;text-align:center;box-shadow:0 6px 18px rgba(10,20,40,.3)}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.tbsib{max-width:1120px;margin:22px auto 0;padding:0 12px 40px;font-family:inherit;color:#14212b}
+.tbsib h2{font-size:15px;margin:0 0 6px;color:#14212b}
+.tbsib .tbsib-lead{font-size:12.5px;color:#67788a;line-height:1.6;margin:0 0 10px}
+.tbsib .tbsib-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tbsib a.tbsib-item{display:block;min-width:0;border:1px solid #dce4ec;border-radius:12px;background:#fff;padding:11px 13px;text-decoration:none;color:inherit}
+.tbsib a.tbsib-item:hover,.tbsib a.tbsib-item:focus-visible{border-color:#0e5b48}
+.tbsib a.tbsib-item b{display:block;font-size:13.5px;line-height:1.35;color:#14212b}
+.tbsib a.tbsib-item span{display:block;font-size:12px;line-height:1.55;color:#67788a;margin-top:2px}
+@media (max-width:900px){
+  .why{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kpi{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .costgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .vlist{grid-template-columns:1fr}
+}
+@media (max-width:620px){
+  .top h1{font-size:18px}
+  .card{padding:12px 12px 14px}
+  .tbsib .tbsib-grid{grid-template-columns:1fr}
+  .field{flex:1 1 100%}
+  .row .field[style]{flex:1 1 100% !important}
+  .kpi{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .costgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sheetWrap{justify-content:flex-start}
+  .netbox strong{font-size:18px}
+}
+@media print{
+  @page{size:A4;margin:0}
+  html,body{background:#fff !important}
+  body > *:not(#printRoot){display:none !important}
+  #printRoot{display:block !important;max-width:none;margin:0;padding:0}
+  #printRoot .no-print{display:none !important}
+  #sheetHost{display:block}
+  .sheetWrap{display:block;overflow:visible;width:auto;margin:0;break-after:page}
+  .sheetWrap:last-child{break-after:auto}
+  .sheet{width:210mm;min-height:290mm;margin:0;box-shadow:none;border:0;transform:none}
+  .sheet .sh-wm{display:none}
+  .pwm{display:block;position:fixed;left:0;right:0;top:46%;text-align:center;font-size:30pt;font-weight:900;color:rgba(176,32,22,.22);transform:rotate(-28deg);pointer-events:none;z-index:99;letter-spacing:.04em;font-family:-apple-system,"Malgun Gothic",sans-serif;white-space:nowrap}
+}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="wrap">
+    <div class="brandline">
+      <span class="brandlogo"><img class="elloo" id="ellooImg" src="data:image/webp;base64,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" width="36" height="36" alt="엘루 Elloo 로고"></span>
+      <span class="brand">복비세금킷</span>
+      <span class="branden">BrokerTaxKit</span>
+      <span class="ver">v1.0 · 중개보수·취득세·등기비용·양도소득세·잔금 자금계획</span>
+      <!--DEMO-ONLY--><span class="tag-demo">체험판</span><!--/DEMO-ONLY-->
+    </div>
+    <h1>복비·취득세·등기비용·양도세·잔금 자금계획을 한 화면에서 — 고객에게 건네는 A4 견적서까지</h1>
+    <p class="lead">거래 유형(매매·분양권·전세·월세)과 주택 유형·금액·주택 수를 넣으면 <b>법정 중개보수(복비) 상한요율</b>(매매·임대차 구간, 오피스텔 0.5%/0.4%, 상가·토지 0.9%, 월세 환산보증금)과 <b>협의율·부가세</b>, <b>취득세·지방교육세·농어촌특별세</b>(6억~9억 누진·생애최초 200만 원 감면), <b>국민주택채권·인지세·등기수수료·법무사 보수</b>, <b>양도소득세 추정</b>, <b>잔금일 부대비용 총합·자기자본/대출 자금계획</b>을 자동 계산합니다. 여러 시나리오를 나란히 비교하고 <b>A4 부동산 거래비용 견적·자금계획서</b>로 인쇄합니다. 설치 0 · 서버 전송 0 · 이 브라우저에서만 저장.</p>
+    <div class="toprow">
+      <span class="privacy">설치 0 · 회원가입 0 · 서버 전송 0 · 입력 내용은 이 브라우저(localStorage)에만</span>
+      <button class="ghost sm" id="sampleBtn" type="button">예시 불러오기</button>
+    </div>
+    <div class="why">
+      <div><b>법정 중개보수 상한 자동</b><span>매매·임대차 구간 요율과 한도액 · 월세 환산보증금(×100, 5천만 미만 ×70) · 협의율·부가세 비교</span></div>
+      <div><b>취득세·등기비용 자동</b><span>1~3주택·조정지역·85㎡ 초과 · 6억~9억 선형 누진 · 생애최초 200만 원 감면 · 채권·인지세·법무사</span></div>
+      <div><b>양도소득세 추정</b><span>1세대 1주택 12억 비과세 · 고가주택 · 장기보유특별공제 · 다주택 중과 · 지방소득세 10%</span></div>
+      <div><b>잔금 부대비용 · 자금계획</b><span>잔금일 부대비용 총합 · 자기자본/대출 조달 · 부족·여유 · 월 상환액 · A4 견적서</span></div>
+    </div>
+    <!--DEMO-ONLY-->
+    <div class="demo-banner" id="demoBanner"><b>체험판 안내</b> — 체험판은 <b>시나리오 2건</b>까지 저장할 수 있고, 인쇄물에 <b>워터마크</b>가 표시되며, <b>거래비용 비교 CSV·JSON 백업</b>이 잠깁니다. <b>정식판(크티 9,000원 · 1회 결제)</b>은 시나리오 최대 20건, 워터마크 0, CSV·JSON 백업을 제공합니다. <button class="sm ghost" id="demoReset" type="button">처음부터 시작</button><a href="https://ctee.kr/item/store/130829" target="_blank" rel="noopener" style="display:inline-block;margin-left:8px;font-weight:800;text-decoration:underline;white-space:nowrap;color:#0e5b48">정식판 구매 — 9,000원 →</a></div>
+    <!--/DEMO-ONLY-->
+  </div>
+</header>
+
+<section class="card" id="settingsCard">
+  <h2>⓪ 중개사무소 · 상담 정보</h2>
+  <p class="sub">A4 거래비용 견적·자금계획서의 머리말에 찍히는 상담 정보입니다. 공인중개사 상담용이면 사무소명·담당자·연락처를, 개인이 직접 계산할 때는 비워 두어도 됩니다.</p>
+  <div class="row">
+    <div class="field" style="flex:2 1 240px"><label for="sOffice">중개사무소 · 상호</label><input type="text" id="sOffice" maxlength="80" placeholder="예: 한빛공인중개사사무소" autocomplete="off"></div>
+    <div class="field" style="flex:1 1 160px"><label for="sAgent">담당 공인중개사 · 상담자</label><input type="text" id="sAgent" maxlength="40" placeholder="김서연 공인중개사" autocomplete="off"></div>
+    <div class="field" style="flex:1 1 150px"><label for="sTel">연락처</label><input type="text" id="sTel" maxlength="30" placeholder="02-412-0100" autocomplete="off"></div>
+    <div class="field" style="flex:1 1 130px"><label for="sClient">의뢰인 (고객명)</label><input type="text" id="sClient" maxlength="40" placeholder="이도현" autocomplete="off"></div>
+    <div class="field" style="flex:0 1 150px"><label for="sDate">작성일</label><input type="date" id="sDate"></div>
+  </div>
+  <div class="infobox" id="settingsHint">작성일을 비우면 오늘 날짜로 인쇄됩니다. 입력은 즉시 이 브라우저(localStorage)에 저장되며 외부로 전송되지 않습니다.</div>
+</section>
+
+<section class="card" id="scCard">
+  <h2>① 시나리오 목록 <span class="badge" id="scCount">0건</span></h2>
+  <p class="sub">시나리오 카드를 선택해 ②~⑥에서 거래 조건을 입력하면 계산·비교·A4 견적서에 바로 반영됩니다. 카드의 <b>잔금일 필요자금</b>은 자기자본+대출로 마련해야 하는 잔금일 현금입니다.</p>
+  <div class="row">
+    <button type="button" class="primary" id="scNewBtn">＋ 새 시나리오</button>
+    <span class="hint" id="scHint">예: ‘잠실 84㎡ 매매’, ‘마포 전세’, ‘성수 오피스텔 월세’처럼 구분되는 이름을 붙이세요.</span>
+  </div>
+  <div class="vlist" id="scList"></div>
+</section>
+
+<section class="card" id="dealCard">
+  <h2>② 거래 유형 · 금액 · 취득세 조건 <span class="badge">입력 즉시 자동 저장</span></h2>
+  <p class="sub"><b>월세</b>의 중개보수 거래금액은 <b>환산보증금 = 보증금 + 월세×100</b>이며, 이 금액이 <b>5천만 원 미만</b>이면 <b>보증금 + 월세×70</b>으로 계산합니다(공인중개사법 시행규칙 제20조). <b>분양권</b>은 거래금액을 <b>불입금(융자 포함) + 프리미엄</b>으로 입력하세요. <b>오피스텔</b>은 전용 85㎡ 이하·전용 입식 부엌·전용 수세식 화장실·목욕시설을 갖춘 주거용 기준입니다.</p>
+  <div class="row">
+    <div class="field" style="flex:2 1 220px"><label for="dName">시나리오 이름 (필수)</label><input type="text" id="dName" maxlength="80" placeholder="예: 잠실 한빛아파트 84㎡ 매매" autocomplete="off"></div>
+    <div class="field" style="flex:1 1 130px"><label for="dDealType">거래 유형</label><select id="dDealType"><option value="sale">매매</option><option value="presale">분양권</option><option value="jeonse">전세</option><option value="monthly">월세</option></select></div>
+    <div class="field" style="flex:1 1 140px"><label for="dPropType">주택 유형</label><select id="dPropType"><option value="house">주택</option><option value="officetel">오피스텔</option><option value="commercial">상가·토지</option></select></div>
+  </div>
+  <div class="row">
+    <div class="field" style="flex:2 1 220px"><label for="dPrice" id="dPriceLabel">거래금액 (매매가 · 분양가 · 전세금 · 보증금) (원)</label><input type="number" id="dPrice" min="0" step="1000000" inputmode="numeric" placeholder="850000000"></div>
+    <div class="field" id="dMonthlyRow" style="flex:1 1 180px" hidden><label for="dMonthly">월세 (월, 원) — 환산보증금에 반영</label><input type="number" id="dMonthly" min="0" step="10000" inputmode="numeric" placeholder="0"></div>
+    <div class="field" style="flex:1 1 170px"><label for="dHouseCount">보유 주택 수 (이번 취득 포함)</label><select id="dHouseCount"><option value="1">1주택 (표준 1~3%)</option><option value="temp2">일시적 2주택 (표준 1~3%)</option><option value="adj2">조정대상지역 2주택 (8%)</option><option value="3">3주택 이상 (12%)</option></select></div>
+    <div class="field" style="flex:0 1 170px"><label for="dArea85">전용면적</label><select id="dArea85"><option value="0">85㎡ 이하</option><option value="1">85㎡ 초과 (농특세)</option></select></div>
+  </div>
+  <div class="row">
+    <label class="chk" for="dLifeFirst"><input type="checkbox" id="dLifeFirst"> 생애최초 주택 구입 — 취득세 감면 (200만 원 한도)</label>
+    <div class="field" style="flex:2 1 300px"><label for="dMemo">메모</label><input type="text" id="dMemo" maxlength="150" placeholder="예: 잔금 2027-02-20 · 특약 확인" autocomplete="off"></div>
+  </div>
+  <div class="infobox" id="dealHint">취득세는 주택·오피스텔(주거용)은 주택 수에 따라 1~3%(6억 이하 1% · 6~9억 선형 누진 · 9억 초과 3%) / 조정대상지역 2주택 8% / 3주택 이상 12%를 적용하고, 상가·토지는 4% + 지방교육세 0.4% + 농어촌특별세 0.2%를 적용합니다. 전세·월세는 취득세가 없습니다.</div>
+</section>
+
+<section class="card" id="brokerCard">
+  <h2>③ 법정 중개보수(복비) 상한 · 협의율 · 부가세 <span class="badge">공인중개사법 시행규칙 별표 1·2</span></h2>
+  <p class="sub">표의 요율은 <b>한쪽 의뢰인(매수인 또는 임차인)이 낼 수 있는 상한</b>이고, 매도인·매도인(임대인)도 각각 같은 상한만큼 부담합니다. 실제 금액은 상한 이내에서 <b>협의</b>로 정합니다. 부가세는 중개사무소가 <b>일반과세자면 10%</b>, <b>간이과세자면 0~4%</b>, 면세면 0%입니다.</p>
+  <div class="row">
+    <div class="field" style="flex:1 1 170px"><label for="dNegRate">협의율 (%) — 비우거나 0이면 상한요율 그대로</label><input type="number" id="dNegRate" min="0" max="10" step="0.01" inputmode="decimal" placeholder="예: 0.35"></div>
+    <div class="field" style="flex:1 1 220px"><label class="lbl">협의율 빠른 선택 (상한요율 대비)</label><div class="chips" id="negChips"><button type="button" class="chipbtn" data-neg="max">상한요율 그대로</button><button type="button" class="chipbtn" data-neg="90">상한의 90%</button><button type="button" class="chipbtn" data-neg="80">상한의 80%</button><button type="button" class="chipbtn" data-neg="70">상한의 70%</button></div></div>
+    <div class="field" style="flex:1 1 190px"><label for="dVatType">부가세 (중개사무소 과세 유형)</label><select id="dVatType"><option value="general">일반과세자 — 10%</option><option value="simplified">간이과세자 — 0~4% 직접 입력</option><option value="none">면세 — 0%</option></select></div>
+    <div class="field" style="flex:0 1 130px"><label for="dVatRate">간이과세 부가세율 (%)</label><input type="number" id="dVatRate" min="0" max="4" step="0.1" inputmode="decimal" placeholder="4"></div>
+  </div>
+  <div class="kpi" id="brokerKpi"></div>
+  <div class="ledgerwrap">
+    <table class="ledger" id="brokerTable" style="min-width:680px">
+      <thead><tr><th style="width:200px">항목</th><th class="num" style="width:160px">값</th><th>산출 근거</th></tr></thead>
+      <tbody id="brokerBody"></tbody>
+    </table>
+  </div>
+  <div class="infobox" id="brokerNote"></div>
+</section>
+
+<section class="card" id="acqCard">
+  <h2>④ 취득세 · 지방교육세 · 농어촌특별세 · 등기비용</h2>
+  <p class="sub">취득세율은 1주택 6억 원 이하 1% · 6억 초과 9억 원 이하 <b>(취득가액 × 2 ÷ 3억 원 − 3)% 선형 누진</b> · 9억 원 초과 3%입니다. 지방교육세는 1주택 취득세의 10%, 중과(8%·12%)는 0.4%입니다. 농어촌특별세는 전용 85㎡ 초과 시 1주택 0.2% · 2주택 0.6% · 3주택 이상 1.0%입니다. <b>국민주택채권</b>은 시가표준액(공시가격) 기준으로 매입해 즉시 매도할 때의 <b>할인율만큼</b>이 실제 부담입니다.</p>
+  <div class="row">
+    <div class="field" style="flex:1 1 200px"><label for="dStdPrice">시가표준액 (공시가격, 원) — 비우면 거래금액</label><input type="number" id="dStdPrice" min="0" step="1000000" inputmode="numeric" placeholder="560000000"></div>
+    <div class="field" style="flex:1 1 160px"><label for="dRegion">부동산 소재지 (채권 매입률)</label><select id="dRegion"><option value="metro">특별시 · 광역시</option><option value="other">그 밖의 지역</option></select></div>
+    <div class="field" style="flex:0 1 150px"><label for="dDiscount">채권 할인율 (%) — 당일 고시</label><input type="number" id="dDiscount" min="0" max="50" step="0.01" inputmode="decimal" placeholder="10"></div>
+    <div class="field" style="flex:1 1 190px"><label for="dRegMethod">등기 신청 방법 (수수료)</label><select id="dRegMethod"><option value="online">인터넷 전자신청 — 10,000원</option><option value="eform">전자표준양식 — 15,000원</option><option value="visit">등기소 방문 — 18,000원</option></select></div>
+    <label class="chk" for="dLawyer"><input type="checkbox" id="dLawyer" checked> 법무사 대행 (보수 추정 포함)</label>
+  </div>
+  <div class="kpi" id="acqKpi"></div>
+  <b class="minihead">취득세 · 지방교육세 · 농어촌특별세</b>
+  <div class="ledgerwrap">
+    <table class="ledger" id="acqTable" style="min-width:680px">
+      <thead><tr><th style="width:200px">항목</th><th class="num" style="width:150px">금액 (원)</th><th>산출 근거</th></tr></thead>
+      <tbody id="acqBody"></tbody>
+    </table>
+  </div>
+  <b class="minihead">국민주택채권 · 인지세 · 등기수수료 · 법무사 보수</b>
+  <div class="ledgerwrap">
+    <table class="ledger" id="regTable" style="min-width:680px">
+      <thead><tr><th style="width:200px">항목</th><th class="num" style="width:150px">금액 (원)</th><th>산출 근거</th></tr></thead>
+      <tbody id="regBody"></tbody>
+    </table>
+  </div>
+  <div class="infobox" id="acqNote"></div>
+</section>
+
+<section class="card" id="trCard">
+  <h2>⑤ 양도소득세 추정 (매도인)</h2>
+  <p class="sub">양도가액과 보유·거주 기간을 넣으면 <b>양도차익 − 필요경비(취득세 등·중개보수·등기비용·기타) − 장기보유특별공제 − 기본공제 250만 원</b>으로 과세표준을 계산하고 누진세율(6~45%)로 세금을 추정합니다. <b>1세대 1주택</b>은 보유 2년 이상이고 양도가액 12억 원 이하면 <b>비과세</b>, 12억 원을 넘으면 <b>고가주택</b>으로 초과분만 과세합니다.</p>
+  <div class="row">
+    <div class="field" style="flex:1 1 200px"><label for="dSellPrice">예상 양도가액 (원) — 0이면 양도세 계산 안 함</label><input type="number" id="dSellPrice" min="0" step="1000000" inputmode="numeric" placeholder="1350000000"></div>
+    <div class="field" style="flex:0 1 140px"><label for="dHoldYears">보유 기간 (년)</label><input type="number" id="dHoldYears" min="0" max="60" step="1" inputmode="numeric" placeholder="5"></div>
+    <div class="field" style="flex:0 1 140px"><label for="dLiveYears">거주 기간 (년)</label><input type="number" id="dLiveYears" min="0" max="60" step="1" inputmode="numeric" placeholder="3"></div>
+    <label class="chk" for="dMultiHeavy"><input type="checkbox" id="dMultiHeavy"> 조정대상지역 다주택 중과 적용 (2주택 +20%p · 3주택 +30%p · 장특공제 배제)</label>
+  </div>
+  <div class="kpi" id="trKpi"></div>
+  <div class="ledgerwrap">
+    <table class="ledger" id="trTable" style="min-width:680px">
+      <thead><tr><th style="width:200px">항목</th><th class="num" style="width:150px">금액 (원)</th><th>산출 근거</th></tr></thead>
+      <tbody id="trBody"></tbody>
+    </table>
+  </div>
+  <div class="infobox" id="trNote"></div>
+</section>
+
+<section class="card" id="fundCard">
+  <h2>⑥ 잔금일 부대비용 총합 · 자기자본/대출 자금계획표</h2>
+  <p class="sub">잔금일에 내야 하는 <b>잔금(거래금액 − 계약금)</b>과 <b>취득세 등 + 등기비용 + 중개보수 + 기타 취득비</b>를 합친 <b>잔금일 필요자금</b>을 자기자본과 대출로 어떻게 채우는지 보여 줍니다. 대출은 원리금균등분할 또는 원금만기일시 상환으로 월 상환액·총 이자를 추정합니다.</p>
+  <div class="row">
+    <div class="field" style="flex:1 1 170px"><label for="dContract">계약금 (원) — 이미 낸 금액</label><input type="number" id="dContract" min="0" step="1000000" inputmode="numeric" placeholder="85000000"></div>
+    <div class="field" style="flex:1 1 170px"><label for="dEtcCost">기타 취득비 · 초기비용 (원)</label><input type="number" id="dEtcCost" min="0" step="100000" inputmode="numeric" placeholder="2000000"></div>
+    <div class="field" style="flex:1 1 170px"><label for="dEquity">자기자본 (현금, 원)</label><input type="number" id="dEquity" min="0" step="1000000" inputmode="numeric" placeholder="300000000"></div>
+    <div class="field" style="flex:1 1 170px"><label for="dLoan">대출금액 (원)</label><input type="number" id="dLoan" min="0" step="1000000" inputmode="numeric" placeholder="450000000"></div>
+  </div>
+  <div class="row">
+    <div class="field" style="flex:0 1 140px"><label for="dLoanRate">대출 금리 (연, %)</label><input type="number" id="dLoanRate" min="0" max="30" step="0.01" inputmode="decimal" placeholder="4.2"></div>
+    <div class="field" style="flex:0 1 140px"><label for="dLoanTerm">대출 기간 (년)</label><input type="number" id="dLoanTerm" min="1" max="50" step="1" inputmode="numeric" placeholder="30"></div>
+    <div class="field" style="flex:1 1 200px"><label for="dRepay">상환 방식</label><select id="dRepay"><option value="annuity">원리금균등분할상환</option><option value="bullet">원금만기일시상환 (매월 이자)</option></select></div>
+  </div>
+  <div class="netbox" id="closeBox"></div>
+  <div class="costgrid" id="fundKpi"></div>
+  <div class="ledgerwrap">
+    <table class="ledger" id="fundTable" style="min-width:680px">
+      <thead><tr><th style="width:240px">자금계획 항목</th><th class="num" style="width:160px">금액 (원)</th><th>비고</th></tr></thead>
+      <tbody id="fundBody"></tbody>
+    </table>
+  </div>
+  <div class="infobox" id="fundNote"></div>
+</section>
+
+<section class="card" id="cmpCard">
+  <h2>⑦ 다건 비교 시나리오 <span class="badge" id="cmpCount">0건</span></h2>
+  <p class="sub">저장된 모든 시나리오의 부대비용·잔금일 필요자금·자기자본·월 상환액·양도세를 한 표로 비교합니다. 시나리오별 A4 견적서는 ⑧에서 한 번에 인쇄됩니다.</p>
+  <div class="costgrid" id="cmpKpi"></div>
+  <div class="ledgerwrap">
+    <table class="ledger book" id="cmpTable">
+      <thead><tr>
+        <th>No</th><th>시나리오</th><th>거래 유형</th><th>주택 유형</th>
+        <th class="num">거래금액</th><th class="num">중개보수</th><th class="num">취득세 등</th><th class="num">등기비용</th>
+        <th class="num">양도세</th><th class="num">잔금일 부대비용</th><th class="num">잔금일 필요자금</th>
+        <th class="num">자기자본</th><th class="num">대출</th><th class="num">부족/여유</th><th class="num">월 상환액</th>
+      </tr></thead>
+      <tbody id="cmpBody"></tbody>
+      <tfoot id="cmpFoot"></tfoot>
+    </table>
+  </div>
+</section>
+
+<section class="card" id="sheetCard">
+  <h2>⑧ A4 부동산 거래비용 견적 · 자금계획서 인쇄</h2>
+  <p class="sub">시나리오마다 <b>A4 한 장</b>으로 ① 거래 개요 ② 법정 중개보수 ③ 취득세·등기비용 ④ 양도소득세 ⑤ 잔금일 부대비용 총합 ⑥ 자기자본/대출 자금계획표를 인쇄합니다. 인쇄 대화상자에서 용지 A4·여백 없음·배율 100%로 인쇄하거나 ‘PDF로 저장’을 고르세요. 아래 미리보기는 시나리오 순서대로 1쪽씩 이어집니다.</p>
+  <div class="row">
+    <button type="button" class="primary" id="printBtn">A4 견적·자금계획서 인쇄 / PDF 저장</button>
+    <span class="hint" id="printInfo"></span>
+  </div>
+  <div class="infobox" id="fitWarn" hidden></div>
+  <ul class="hint" style="margin:8px 0 0;padding-left:18px">
+    <li>견적서에는 법정 상한요율·상한액, 협의율·절약액, 부가세, 취득세율 구분, 감면, 등기비용, 양도세 산출 근거가 모두 적힙니다.</li>
+    <li>이 견적서는 <b>참고용 견적·자금계획서</b>이며 확정 세액·대출 조건은 관할 지자체(위택스)·세무사·금융기관 확인이 필요합니다.</li>
+  </ul>
+</section>
+
+<section class="card" id="dataCard">
+  <h2>⑨ 저장 · 백업 · 초기화</h2>
+  <p class="sub">모든 자료는 이 브라우저(localStorage)에만 있습니다. 다른 기기로 옮기거나 브라우저 기록을 지우기 전에 백업하세요. CSV는 UTF-8 BOM과 수식 주입 방어가 들어간 엑셀용 거래비용 비교표로 내려받습니다.</p>
+  
+
+  <!--DEMO-ONLY-->
+  <div class="lockcard" id="csvCard"><div class="lk-t"><b>거래비용 비교 CSV</b><span class="lk-d">거래비용 비교 CSV 저장은 정식판 기능입니다(크티 9,000원). 전체 시나리오의 중개보수·취득세·등기·양도세·자금계획을 내려받습니다.</span></div><button type="button" class="ghost sm" data-lock="csv">거래비용 비교 CSV 저장</button></div>
+  <div class="lockcard" id="jsonCard"><div class="lk-t"><b>JSON 백업 · 복원</b><span class="lk-d">JSON 백업·복원은 정식판 기능입니다(크티 9,000원).</span></div><button type="button" class="ghost sm" data-lock="json">JSON 백업</button></div>
+  <!--/DEMO-ONLY-->
+  <div class="row" style="margin-top:10px">
+    <button type="button" class="ghost" id="resetBtn">전체 초기화</button>
+    <span class="hint" style="margin:0">두 번 확인합니다.</span>
+  </div>
+  <div class="confirm" id="resetConfirm" hidden>
+    <b>정말 모든 데이터를 지울까요?</b> 상담 정보·시나리오가 모두 삭제됩니다.
+    <div class="row"><button type="button" class="danger" id="resetYes">삭제</button><button type="button" class="ghost" id="resetNo">취소</button></div>
+  </div>
+</section>
+
+<p class="disc" id="discBottom"><b>이 도구는 부동산 거래비용 계산과 상담을 돕는 참고용 계산 도구이며 법률·세무·대출 자문이 아닙니다.</b> 중개보수 상한요율·한도액은 공인중개사법 시행규칙 별표 1·2(2021.10.19 시행, 오피스텔 별표 2) 기준이고 실제 금액은 상한 이내 협의·시도 조례로 정해집니다. 취득세·지방교육세·농어촌특별세는 지방세법 제11조·제13조의2·제151조와 농어촌특별세법을 단순화한 추정치이며, 생애최초 감면은 지방세특례제한법 제36조의3의 200만 원 한도 감면을 반영합니다(12억 원 이하·무주택 등 요건과 지자체 판단 확인 필요). 국민주택채권 매입률은 주택도시기금법 시행령 별표 기준이고 할인율은 매일 바뀌므로 잔금일 고시 할인율로 다시 계산하세요. 인지세·등기신청수수료·법무사 보수는 인지세법·등기사항증명서 등 수수료규칙·대한법무사협회 보수기준 상한을 참고한 추정치입니다. 양도소득세는 세율·장기보유특별공제·1세대 1주택 비과세·다주택 중과를 단순화한 추정치이므로 실제 세액은 세무대리인·관할 세무서 확인이 필요합니다. 화면의 사무소·의뢰인·금액은 모두 예시이며 실제와 무관합니다. 입력한 내용은 이 브라우저(localStorage)에만 저장되며 서버로 전송되지 않습니다.</p>
+</div>
+
+<div id="printRoot">
+  <div class="previewHead no-print"><h2>A4 부동산 거래비용 견적·자금계획서 미리보기 (시나리오별 1쪽)</h2><button type="button" class="primary sm" id="printBtn2">A4 견적·자금계획서 인쇄 / PDF 저장</button></div>
+  <div id="sheetHost"></div>
+  <!--DEMO-ONLY--><div class="pwm" aria-hidden="true">체험판 — 복비세금킷 정식판 아님</div><!--/DEMO-ONLY-->
+</div>
+
+<!--DEMO-ONLY-->
+<section id="notify" style="max-width:1120px;margin:18px auto 0;padding:0 12px 44px;font-family:inherit">
+  <div style="border:1px solid #d9e3ee;border-radius:14px;background:#f7fafd;padding:16px;font-family:inherit">
+    <h2 style="font-size:16px;margin:0 0 6px;color:#0f172a">정식판 구매 — 9,000원</h2>
+    <p style="font-size:13px;color:#475569;line-height:1.6;margin:0 0 12px">지금 바로 구매할 수 있습니다. <b>1회 결제 · 평생 사용</b> — 체험판의 모든 제한과 워터마크가 사라집니다.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <a href="https://ctee.kr/item/store/130829" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:10px;background:#0e5b48;color:#fff;font-size:14px;font-weight:800;text-decoration:none">크티에서 구매 — 9,000원 (즉시 다운로드) →</a>
+      <a href="https://code-market.kr/resources/복비세금킷-법정-중개보수-복비-상한-취득세-등기비용-양도세-자동-계산-잔금-자금계획표-a4-거래비용--9ul3" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid #c2d0dd;background:#fff;color:#0f172a;font-size:13.5px;font-weight:700;text-decoration:none">코드마켓에서 보기</a>
+    </div>
+    <p style="font-size:12px;color:#64748b;line-height:1.5;margin:10px 0 0">크티: 결제 즉시 다운로드 · 코드마켓: 결제 확인 후 평일 24시간 이내 판매자 전달 · 문의·환불은 판매처 규정 기준입니다.</p>
+  </div>
+</section>
+<script>
+window.__BT_DEMO__ = {
+  maxScenarios: 2,
+  lockLabel: '체험판 잠금',
+  wm: '체험판 — 복비세금킷 정식판 아님',
+  msg: {
+    scenarios: '체험판은 시나리오를 2건까지 저장할 수 있습니다. 정식판(12,000원)은 최대 20건입니다.',
+    csv: '거래비용 비교 CSV 저장은 정식판 기능입니다(크티 9,000원). 체험판에서는 잠겨 있습니다.',
+    json: 'JSON 백업·복원은 정식판 기능입니다(크티 9,000원).',
+    lock: '정식판 기능입니다(크티 9,000원).'
+  }
+};
+</script>
+<!--/DEMO-ONLY-->
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* 복비세금킷 BrokerTaxKit v1.0 — 단일 HTML, 서버 전송 0, localStorage 저장 */
+(function(){
+'use strict';
+var DEMO = true;
+var CFG = window['__BT_DEMO'+'__'] || {};
+var MAX_SC = 20;
+var LIM_SC = CFG.maxScenarios || MAX_SC;
+var WM = CFG.wm || '';
+var MSG = CFG.msg || {};
+var LS_SET = 'brokertax_v1_settings';
+var LS_SC = 'brokertax_v1_scenarios';
+var LS_ACTIVE = 'brokertax_v1_active';
+var TODAY_OVERRIDE = null;
+var MAX_AMOUNT = 9999999999999;
+
+/* ================= 분류 ================= */
+var DEAL_KO = { sale: '매매', presale: '분양권', jeonse: '전세', monthly: '월세' };
+var PROP_KO = { house: '주택', officetel: '오피스텔', commercial: '상가·토지' };
+var HOUSE_KO = { '1': '1주택', 'temp2': '일시적 2주택', 'adj2': '조정대상지역 2주택', '3': '3주택 이상' };
+var REGION_KO = { metro: '특별시·광역시', other: '그 밖의 지역' };
+var REGMETHOD_KO = { online: '인터넷 전자신청', eform: '전자표준양식', visit: '등기소 방문' };
+var REPAY_KO = { annuity: '원리금균등분할', bullet: '원금만기일시' };
+var VAT_KO = { general: '일반과세자 10%', simplified: '간이과세자', none: '면세 0%' };
+
+/* 공인중개사법 시행규칙 별표 1(주택) — 2021.10.19 시행 */
+var BROKER_SALE = [
+  { lt: 50000000, rate: 0.006, cap: 250000, label: '5천만 원 미만' },
+  { lt: 200000000, rate: 0.005, cap: 800000, label: '5천만 원 이상 ~ 2억 원 미만' },
+  { lt: 900000000, rate: 0.004, cap: 0, label: '2억 원 이상 ~ 9억 원 미만' },
+  { lt: 1200000000, rate: 0.005, cap: 0, label: '9억 원 이상 ~ 12억 원 미만' },
+  { lt: 1500000000, rate: 0.006, cap: 0, label: '12억 원 이상 ~ 15억 원 미만' },
+  { lt: Infinity, rate: 0.007, cap: 0, label: '15억 원 이상' }
+];
+var BROKER_LEASE = [
+  { lt: 50000000, rate: 0.005, cap: 200000, label: '5천만 원 미만' },
+  { lt: 100000000, rate: 0.004, cap: 300000, label: '5천만 원 이상 ~ 1억 원 미만' },
+  { lt: 600000000, rate: 0.003, cap: 0, label: '1억 원 이상 ~ 6억 원 미만' },
+  { lt: 1200000000, rate: 0.004, cap: 0, label: '6억 원 이상 ~ 12억 원 미만' },
+  { lt: 1500000000, rate: 0.005, cap: 0, label: '12억 원 이상 ~ 15억 원 미만' },
+  { lt: Infinity, rate: 0.006, cap: 0, label: '15억 원 이상' }
+];
+var OFFICETEL_SALE_RATE = 0.005;
+var OFFICETEL_LEASE_RATE = 0.004;
+var COMMERCIAL_RATE = 0.009;
+var WOLSE_X = 100;
+var WOLSE_SMALL_X = 70;
+var WOLSE_SMALL_LIMIT = 50000000;
+
+var LIFE_FIRST_LIMIT = 2000000;
+var LIFE_FIRST_PRICE_CAP = 1200000000;
+var BASIC_DEDUCTION = 2500000;
+
+/* 양도소득세 누진세율 (2026) */
+var BRACKETS = [
+  { up: 14000000, rate: 0.06, prog: 0 },
+  { up: 50000000, rate: 0.15, prog: 1260000 },
+  { up: 88000000, rate: 0.24, prog: 5760000 },
+  { up: 150000000, rate: 0.35, prog: 15440000 },
+  { up: 300000000, rate: 0.38, prog: 19940000 },
+  { up: 500000000, rate: 0.40, prog: 25940000 },
+  { up: 1000000000, rate: 0.42, prog: 35940000 },
+  { up: Infinity, rate: 0.45, prog: 65940000 }
+];
+
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
+function pad2(n){ return (n < 10 ? '0' : '') + n; }
+function jsRound(x){ return Math.round(Number(x) || 0); }
+function num(n){ var v = jsRound(n); return String(v).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+function numStr(n){ return String(jsRound(n)); }
+function numPlain(v){ return String(v); }
+function pct(v){
+  var r = Math.round((Number(v) || 0) * 10000) / 10000;
+  return String(r);
+}
+function toInt(v){
+  if (v == null) return 0;
+  var s = String(v).replace(/[,\s원₩]/g, '');
+  if (!s) return 0;
+  var n = parseFloat(s);
+  if (!isFinite(n)) return 0;
+  return Math.trunc(n);
+}
+function toNum(v){
+  if (v == null) return 0;
+  var s = String(v).replace(/[,\s]/g, '');
+  if (!s) return 0;
+  var n = parseFloat(s);
+  return isFinite(n) ? n : 0;
+}
+function clamp(v, lo, hi){ v = Number(v) || 0; if (v < lo) return lo; if (v > hi) return hi; return v; }
+function isYmd(s){
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(String(s || ''))) return false;
+  var p = String(s).split('-');
+  var d = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2]));
+  return d.getUTCFullYear() === +p[0] && d.getUTCMonth() === +p[1] - 1 && d.getUTCDate() === +p[2];
+}
+function todayYmd(){
+  if (TODAY_OVERRIDE) return TODAY_OVERRIDE;
+  var d = new Date();
+  return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+}
+function setToday(ymd){
+  if (ymd && isYmd(ymd)) TODAY_OVERRIDE = ymd; else TODAY_OVERRIDE = null;
+  return todayYmd();
+}
+function toKrwWords(n){
+  n = Math.round(Math.abs(Number(n) || 0));
+  if (n === 0) return '영';
+  var DIG = ['', '일', '이', '삼', '사', '오', '육', '칠', '팔', '구'];
+  var UNIT = ['천', '백', '십', ''];
+  var BIG = ['', '만', '억', '조', '경'];
+  var parts = [], i = 0;
+  while (n > 0) {
+    var c = n % 10000;
+    if (c > 0) {
+      var d = [Math.floor(c / 1000) % 10, Math.floor(c / 100) % 10, Math.floor(c / 10) % 10, c % 10];
+      var s = '';
+      for (var j = 0; j < 4; j++) {
+        if (!d[j]) continue;
+        if (d[j] === 1 && j < 3) s += UNIT[j]; else s += DIG[d[j]] + UNIT[j];
+      }
+      parts.unshift(s + BIG[i]);
+    }
+    n = Math.floor(n / 10000);
+    i++;
+  }
+  return parts.join('');
+}
+function isLeaseType(dt){ return dt === 'jeonse' || dt === 'monthly'; }
+
+/* ================= 상태 · 정규화 ================= */
+function defaultSettings(){
+  return { office: '', agent: '', tel: '', client: '', date: '' };
+}
+function defaultScenario(){
+  return {
+    id: '', name: '', dealType: 'sale', propType: 'house',
+    price: 0, monthly: 0,
+    houseCount: '1', area85: false, lifeFirst: false,
+    negRate: 0, vatType: 'general', vatRate: 4,
+    stdPrice: 0, region: 'metro', discountRate: 10, regMethod: 'online', lawyer: true,
+    sellPrice: 0, holdYears: 0, liveYears: 0, multiHeavy: false,
+    contractDeposit: 0, etcCost: 0, equity: 0, loan: 0, loanRate: 4.5, loanTerm: 30, repay: 'annuity',
+    memo: ''
+  };
+}
+function normalizeSettings(s){
+  s = (s && typeof s === 'object') ? s : {};
+  var d = defaultSettings();
+  ['office', 'agent', 'tel', 'client'].forEach(function(k){
+    if (typeof s[k] === 'string') d[k] = s[k].slice(0, k === 'office' ? 80 : 40);
+  });
+  d.tel = d.tel.slice(0, 30);
+  d.date = isYmd(s.date) ? s.date : '';
+  return d;
+}
+function bstr(v){ return (v === true || v === 1 || v === '1' || v === 'true' || v === 'on'); }
+function normalizeScenario(o, i){
+  var d = defaultScenario();
+  o = (o && typeof o === 'object') ? o : {};
+  d.id = (typeof o.id === 'string' && o.id) ? o.id.slice(0, 40) : ('s' + (i + 1));
+  d.name = String(o.name == null ? '' : o.name).slice(0, 80);
+  d.dealType = DEAL_KO[o.dealType] ? o.dealType : 'sale';
+  d.propType = PROP_KO[o.propType] ? o.propType : 'house';
+  d.price = clamp(toInt(o.price), 0, MAX_AMOUNT);
+  d.monthly = clamp(toInt(o.monthly), 0, MAX_AMOUNT);
+  d.houseCount = HOUSE_KO[o.houseCount] ? String(o.houseCount) : '1';
+  d.area85 = bstr(o.area85);
+  d.lifeFirst = bstr(o.lifeFirst);
+  d.negRate = clamp(toNum(o.negRate), 0, 10);
+  d.vatType = (o.vatType === 'simplified' || o.vatType === 'none') ? o.vatType : 'general';
+  d.vatRate = clamp(toNum(o.vatRate), 0, 4);
+  d.stdPrice = clamp(toInt(o.stdPrice), 0, MAX_AMOUNT);
+  d.region = (o.region === 'other') ? 'other' : 'metro';
+  d.discountRate = clamp(o.discountRate == null ? 10 : toNum(o.discountRate), 0, 50);
+  d.regMethod = (o.regMethod === 'eform' || o.regMethod === 'visit') ? o.regMethod : 'online';
+  d.lawyer = (o.lawyer === undefined) ? true : bstr(o.lawyer);
+  d.sellPrice = clamp(toInt(o.sellPrice), 0, MAX_AMOUNT);
+  d.holdYears = clamp(Math.round(toNum(o.holdYears)), 0, 60);
+  d.liveYears = clamp(Math.round(toNum(o.liveYears)), 0, 60);
+  d.multiHeavy = bstr(o.multiHeavy);
+  d.contractDeposit = clamp(toInt(o.contractDeposit), 0, MAX_AMOUNT);
+  d.etcCost = clamp(toInt(o.etcCost), 0, MAX_AMOUNT);
+  d.equity = clamp(toInt(o.equity), 0, MAX_AMOUNT);
+  d.loan = clamp(toInt(o.loan), 0, MAX_AMOUNT);
+  d.loanRate = clamp(o.loanRate == null ? 4.5 : toNum(o.loanRate), 0, 30);
+  d.loanTerm = clamp(Math.round(o.loanTerm == null ? 30 : toNum(o.loanTerm)), 1, 50);
+  d.repay = (o.repay === 'bullet') ? 'bullet' : 'annuity';
+  d.memo = String(o.memo == null ? '' : o.memo).slice(0, 150);
+  return d;
+}
+function normalizeScenarios(arr){
+  if (!Array.isArray(arr)) return [];
+  var out = [], seen = {};
+  arr.forEach(function(o, i){
+    if (!o || typeof o !== 'object') return;
+    var n = normalizeScenario(o, i);
+    if (seen[n.id]) n.id = n.id + '_' + i;
+    seen[n.id] = 1;
+    out.push(n);
+  });
+  return out;
+}
+
+var S = { settings: defaultSettings(), scenarios: [], activeId: '' };
+var delScId = null, delScTimer = null;
+var toastTimer = null, sampleArmed = false, sampleTimer = null;
+var _deferT = null;
+
+function activeScenario(){
+  for (var i = 0; i < S.scenarios.length; i++) if (S.scenarios[i].id === S.activeId) return S.scenarios[i];
+  if (!S.scenarios.length) S.scenarios.push(normalizeScenario({ id: 's1' }, 0));
+  S.activeId = S.scenarios[0].id;
+  return S.scenarios[0];
+}
+function saveSettings(){ try { localStorage.setItem(LS_SET, JSON.stringify(S.settings)); } catch(e){} }
+function saveScenarios(){ try { localStorage.setItem(LS_SC, JSON.stringify(S.scenarios)); } catch(e){} }
+function saveActive(){ try { localStorage.setItem(LS_ACTIVE, S.activeId || ''); } catch(e){} }
+function saveAll(){ saveSettings(); saveScenarios(); saveActive(); }
+function loadState(){
+  var settings = defaultSettings();
+  try { var s = localStorage.getItem(LS_SET); if (s) settings = normalizeSettings(JSON.parse(s)); } catch(e){ settings = defaultSettings(); }
+  var scs = [];
+  try { var a = localStorage.getItem(LS_SC); if (a) scs = normalizeScenarios(JSON.parse(a)); } catch(e){ scs = []; }
+  if (DEMO && scs.length > LIM_SC) scs = scs.slice(0, LIM_SC);
+  if (!scs.length) scs = [ normalizeScenario({ id: 's1' }, 0) ];
+  var aid = '';
+  try { aid = localStorage.getItem(LS_ACTIVE) || ''; } catch(e){}
+  if (!aid || !scs.some(function(x){ return x.id === aid; })) aid = scs[0].id;
+  S = { settings: settings, scenarios: scs, activeId: aid };
+}
+
+/* ================= 계산: 중개보수 ================= */
+function brokerBracket(amount, isLease){
+  var t = isLease ? BROKER_LEASE : BROKER_SALE;
+  for (var i = 0; i < t.length; i++) { if (amount < t[i].lt) return t[i]; }
+  return t[t.length - 1];
+}
+function dealAmountOf(sc){
+  var dt = sc.dealType;
+  if (dt === 'monthly') {
+    var dep = Math.max(0, toInt(sc.price));
+    var mon = Math.max(0, toInt(sc.monthly));
+    var v = dep + mon * WOLSE_X;
+    if (v < WOLSE_SMALL_LIMIT) v = dep + mon * WOLSE_SMALL_X;
+    return v;
+  }
+  return Math.max(0, toInt(sc.price));
+}
+function brokerCalc(sc){
+  var isLease = isLeaseType(sc.dealType);
+  var amount = dealAmountOf(sc);
+  var leaseText = isLease ? '임대차' : '매매';
+  var out = { amount: amount, isLease: isLease, leaseText: leaseText, bracket: '', rate: 0, maxRatePct: 0,
+    cap: 0, raw: 0, feeMax: 0, limited: false, negRatePct: 0, negFee: 0, discount: 0,
+    vatType: sc.vatType, vatRate: 0, vat: 0, total: 0, maxVat: 0, maxTotal: 0, twoSides: 0, small70: false };
+  if (sc.dealType === 'monthly') {
+    var dep = Math.max(0, toInt(sc.price)), mon = Math.max(0, toInt(sc.monthly));
+    if (dep + mon * WOLSE_X < WOLSE_SMALL_LIMIT) out.small70 = true;
+  }
+  if (!(amount > 0)) return out;
+  var rate, cap, label;
+  if (sc.propType === 'house') {
+    var br = brokerBracket(amount, isLease);
+    rate = br.rate; cap = br.cap; label = br.label;
+  } else if (sc.propType === 'officetel') {
+    rate = isLease ? OFFICETEL_LEASE_RATE : OFFICETEL_SALE_RATE;
+    cap = 0;
+    label = '오피스텔 ' + (isLease ? '임대차 0.4%' : '매매 0.5%') + ' (별표 2)';
+  } else {
+    rate = COMMERCIAL_RATE; cap = 0; label = '상가·토지 그 밖의 중개대상물 0.9% 이내 협의';
+  }
+  out.rate = rate;
+  out.maxRatePct = Math.round(rate * 100 * 10000) / 10000;
+  out.cap = cap;
+  out.bracket = label;
+  out.raw = Math.floor(amount * rate + 1e-7);
+  out.feeMax = cap ? Math.min(out.raw, cap) : out.raw;
+  out.limited = !!(cap && out.raw > cap);
+  var negPct = (toNum(sc.negRate) > 0) ? Math.min(toNum(sc.negRate), out.maxRatePct) : out.maxRatePct;
+  out.negRatePct = negPct;
+  out.negFee = Math.min(Math.floor(amount * (negPct / 100) + 1e-7), out.feeMax);
+  out.discount = out.feeMax - out.negFee;
+  var vr = sc.vatType === 'general' ? 10 : (sc.vatType === 'simplified' ? clamp(toNum(sc.vatRate), 0, 4) : 0);
+  out.vatRate = vr;
+  out.vat = jsRound(out.negFee * vr / 100);
+  out.total = out.negFee + out.vat;
+  out.maxVat = jsRound(out.feeMax * vr / 100);
+  out.maxTotal = out.feeMax + out.maxVat;
+  out.twoSides = out.total * 2;
+  return out;
+}
+
+/* ================= 계산: 취득세 ================= */
+function acqCalc(sc){
+  var out = { applicable: false, reason: '', hc: sc.houseCount, acqRate: 0, acqRatePct: 0, baseRaw: 0, discount: 0, base: 0,
+    eduRate: 0, edu: 0, farmRate: 0, farm: 0, area85: !!sc.area85, lifeFirstEligible: false, lifeFirstApplied: false, total: 0 };
+  if (isLeaseType(sc.dealType)) { out.reason = '임차(전세·월세) — 취득세 없음'; return out; }
+  var price = Math.max(0, toInt(sc.price));
+  if (!(price > 0)) { out.reason = '거래금액을 입력하세요'; return out; }
+  out.applicable = true;
+  if (sc.propType === 'commercial') {
+    out.acqRate = 0.04; out.acqRatePct = 4;
+    out.baseRaw = jsRound(price * 0.04); out.base = out.baseRaw;
+    out.eduRate = 0.004; out.edu = jsRound(price * 0.004);
+    out.farmRate = 0.002; out.farm = jsRound(price * 0.002);
+    out.total = out.base + out.edu + out.farm;
+    out.reason = '상가·토지 — 취득세 4% + 지방교육세 0.4% + 농어촌특별세 0.2%';
+    return out;
+  }
+  var hc = sc.houseCount;
+  var rate;
+  if (hc === 'adj2') rate = 0.08;
+  else if (hc === '3') rate = 0.12;
+  else {
+    if (price <= 600000000) rate = 0.01;
+    else if (price <= 900000000) rate = (price * 2 / 300000000 - 3) / 100;
+    else rate = 0.03;
+  }
+  out.acqRate = rate;
+  out.acqRatePct = Math.round(rate * 100 * 10000) / 10000;
+  out.baseRaw = jsRound(price * rate);
+  var eligible = !!sc.lifeFirst && hc === '1' && price <= LIFE_FIRST_PRICE_CAP && (sc.propType === 'house' || sc.propType === 'officetel');
+  out.lifeFirstEligible = eligible;
+  out.discount = eligible ? Math.min(out.baseRaw, LIFE_FIRST_LIMIT) : 0;
+  out.lifeFirstApplied = out.discount > 0;
+  out.base = out.baseRaw - out.discount;
+  if (hc === 'adj2' || hc === '3') {
+    out.eduRate = 0.004; out.edu = jsRound(price * 0.004);
+    out.farmRate = (hc === 'adj2') ? 0.006 : 0.010;
+  } else {
+    out.eduRate = Math.round(rate * 0.1 * 1e6) / 1e6;
+    out.edu = jsRound(out.base * 0.1);
+    out.farmRate = 0.002;
+  }
+  out.farm = sc.area85 ? jsRound(price * out.farmRate) : 0;
+  out.total = out.base + out.edu + out.farm;
+  return out;
+}
+
+/* ================= 계산: 국민주택채권 · 인지세 · 등기비용 ================= */
+function regionRates(std, propType, region){
+  var metro = region === 'metro';
+  std = Math.max(0, toInt(std));
+  if (propType === 'house') {
+    if (std < 20000000) return 0;
+    if (std < 50000000) return 1.3;
+    if (std < 100000000) return metro ? 1.9 : 1.4;
+    if (std < 160000000) return metro ? 2.1 : 1.6;
+    if (std < 260000000) return metro ? 2.3 : 1.8;
+    if (std < 600000000) return metro ? 2.6 : 2.1;
+    return metro ? 3.1 : 2.6;
+  }
+  if (std < 10000000) return 0;
+  if (std < 130000000) return metro ? 1.0 : 0.8;
+  if (std < 250000000) return metro ? 1.6 : 1.4;
+  return metro ? 2.0 : 1.8;
+}
+function stampDuty(price, propType){
+  price = Math.max(0, toInt(price));
+  if (propType === 'house' && price <= 100000000) return 0;
+  if (price <= 10000000) return 0;
+  if (price <= 30000000) return 20000;
+  if (price <= 50000000) return 40000;
+  if (price <= 100000000) return 70000;
+  if (price <= 1000000000) return 150000;
+  return 350000;
+}
+function lawyerBaseFee(x){
+  x = Math.max(0, toInt(x));
+  if (x <= 50000000) return 210000;
+  if (x <= 100000000) return jsRound(210000 + (x - 50000000) * 0.001);
+  if (x <= 300000000) return jsRound(260000 + (x - 100000000) * 0.0009);
+  if (x <= 500000000) return jsRound(440000 + (x - 300000000) * 0.0008);
+  if (x <= 1000000000) return jsRound(600000 + (x - 500000000) * 0.0007);
+  if (x <= 2000000000) return jsRound(950000 + (x - 1000000000) * 0.0005);
+  return jsRound(1450000 + (x - 2000000000) * 0.0004);
+}
+function regFeeOf(method){ return method === 'visit' ? 18000 : (method === 'eform' ? 15000 : 10000); }
+function regCalc(sc){
+  var out = { applicable: false, std: 0, region: sc.region, bondRate: 0, bondAmount: 0, discountRate: 0, bondDiscount: 0,
+    stamp: 0, regFee: 0, regMethod: sc.regMethod, lawyerBase: 0, lawyerExtra: 0, lawyerFee: 0, lawyer: !!sc.lawyer, total: 0 };
+  if (isLeaseType(sc.dealType)) return out;
+  var price = Math.max(0, toInt(sc.price));
+  if (!(price > 0)) return out;
+  out.applicable = true;
+  var std = toInt(sc.stdPrice) > 0 ? toInt(sc.stdPrice) : price;
+  out.std = std;
+  out.bondRate = regionRates(std, sc.propType, sc.region);
+  out.bondAmount = out.bondRate > 0 ? Math.round(std * out.bondRate / 100 / 10000) * 10000 : 0;
+  out.discountRate = clamp(sc.discountRate == null ? 10 : toNum(sc.discountRate), 0, 50);
+  out.bondDiscount = out.bondAmount > 0 ? jsRound(out.bondAmount * out.discountRate / 100) : 0;
+  out.stamp = stampDuty(price, sc.propType);
+  out.regFee = regFeeOf(sc.regMethod);
+  out.lawyerBase = lawyerBaseFee(price);
+  out.lawyerExtra = 50000 + (out.bondAmount > 0 ? 40000 : 0) + 50000;
+  out.lawyerFee = sc.lawyer ? jsRound((out.lawyerBase + out.lawyerExtra) * 1.1) : 0;
+  out.total = out.bondDiscount + out.stamp + out.regFee + out.lawyerFee;
+  return out;
+}
+
+/* ================= 계산: 양도소득세 ================= */
+function bracketOf(base){
+  for (var i = 0; i < BRACKETS.length; i++) { if (base <= BRACKETS[i].up) return BRACKETS[i]; }
+  return BRACKETS[BRACKETS.length - 1];
+}
+function transferCalc(sc, acq, broker, reg){
+  var out = { applicable: false, exempt: false, reason: '', sell: 0, buy: 0, expense: 0, gain: 0, ratio: 0, taxableGain: 0,
+    lthdRate: 0, lthd: 0, basic: 0, base: 0, rate: 0, prog: 0, addRate: 0, calcTax: 0, incomeTax: 0, localTax: 0, totalTax: 0,
+    netProceeds: 0, is1hh: false, hold: 0, live: 0, heavy: false };
+  if (isLeaseType(sc.dealType)) { out.reason = '임차(전세·월세) — 양도소득세 해당 없음'; return out; }
+  var sell = Math.max(0, toInt(sc.sellPrice));
+  if (!(sell > 0)) { out.reason = '예상 양도가액을 입력하면 양도소득세를 추정합니다.'; return out; }
+  var buy = Math.max(0, toInt(sc.price));
+  out.applicable = true;
+  out.sell = sell; out.buy = buy;
+  out.expense = acq.total + broker.total + reg.total + Math.max(0, toInt(sc.etcCost));
+  out.gain = sell - buy - out.expense;
+  out.is1hh = (sc.houseCount === '1');
+  out.hold = clamp(Math.round(toNum(sc.holdYears)), 0, 60);
+  out.live = clamp(Math.round(toNum(sc.liveYears)), 0, 60);
+  out.basic = BASIC_DEDUCTION;
+  if (!(out.gain > 0)) { out.ratio = 0; out.reason = '양도차익이 없어 양도소득세가 없습니다.'; return out; }
+  out.exempt = out.is1hh && out.hold >= 2 && sell <= 1200000000;
+  if (out.exempt) { out.ratio = 0; out.reason = '1세대 1주택 비과세(보유 2년 이상 · 양도가액 12억 원 이하)'; return out; }
+  var taxableGain = out.gain;
+  if (out.is1hh && out.hold >= 2) {
+    out.ratio = (sell - 1200000000) / sell;
+    taxableGain = jsRound(out.gain * out.ratio);
+  } else {
+    out.ratio = 1;
+  }
+  out.taxableGain = taxableGain;
+  out.heavy = !!sc.multiHeavy && (sc.houseCount === 'adj2' || sc.houseCount === '3');
+  if (out.is1hh && out.hold >= 2) {
+    out.lthdRate = Math.min(out.hold, 10) * 0.04 + Math.min(out.live, 10) * 0.04;
+  } else if (!out.heavy && out.hold >= 3) {
+    out.lthdRate = Math.min(out.hold, 15) * 0.02;
+  } else {
+    out.lthdRate = 0;
+  }
+  out.lthdRate = Math.round(out.lthdRate * 10000) / 10000;
+  out.lthd = jsRound(taxableGain * out.lthdRate);
+  out.base = Math.max(0, taxableGain - out.lthd - out.basic);
+  var br = bracketOf(out.base);
+  out.rate = br.rate; out.prog = br.prog;
+  out.addRate = out.heavy ? (sc.houseCount === 'adj2' ? 0.20 : 0.30) : 0;
+  out.calcTax = Math.max(0, out.base * (out.rate + out.addRate) - out.prog);
+  out.incomeTax = jsRound(out.calcTax);
+  out.localTax = jsRound(out.incomeTax * 0.1);
+  out.totalTax = out.incomeTax + out.localTax;
+  out.netProceeds = sell - broker.total - out.totalTax;
+  if (out.heavy) out.reason = '조정대상지역 다주택 중과 — 기본세율 + ' + jsRound(out.addRate * 100) + '%p, 장기보유특별공제 배제';
+  else if (out.is1hh && out.hold >= 2) out.reason = '1세대 1주택 고가주택 — 12억 원 초과분(' + pct(out.ratio * 100) + '%)만 과세';
+  else out.reason = '일반 과세 — 보유 ' + out.hold + '년';
+  return out;
+}
+
+/* ================= 계산: 잔금 자금계획 ================= */
+function fundCalc(sc, acq, broker, reg){
+  var isLease = isLeaseType(sc.dealType);
+  var price = Math.max(0, toInt(sc.price));
+  var etc = Math.max(0, toInt(sc.etcCost));
+  var closing = isLease ? (broker.total + etc) : (acq.total + reg.total + broker.total + etc);
+  var deposit = isLease ? price : 0;
+  var contract = isLease ? 0 : clamp(toInt(sc.contractDeposit), 0, MAX_AMOUNT);
+  var balance = isLease ? 0 : Math.max(0, price - contract);
+  var totalNeed = isLease ? (deposit + closing) : (balance + closing);
+  var equity = Math.max(0, toInt(sc.equity));
+  var loan = Math.max(0, toInt(sc.loan));
+  var funding = equity + loan;
+  var gap = totalNeed - funding;
+  var rate = clamp(toNum(sc.loanRate), 0, 30);
+  var term = clamp(Math.round(toNum(sc.loanTerm) || 30), 1, 50);
+  var n = term * 12, r = rate / 100 / 12;
+  var monthly = 0, totalInterest = 0;
+  if (loan > 0) {
+    if (sc.repay === 'bullet') {
+      monthly = jsRound(loan * r);
+      totalInterest = jsRound(loan * r * n);
+    } else if (r <= 0) {
+      monthly = jsRound(loan / n);
+      totalInterest = 0;
+    } else {
+      var f = Math.pow(1 + r, n);
+      monthly = jsRound(loan * r * f / (f - 1));
+      totalInterest = Math.max(0, jsRound(monthly * n - loan));
+    }
+  }
+  var totalRequired = (isLease ? deposit : price) + closing;
+  var ownRatio = totalRequired > 0 ? Math.round(equity / totalRequired * 1000) / 10 : 0;
+  return { applicable: price > 0, isLease: isLease, price: price, contractDeposit: contract, balance: balance,
+    closingCosts: closing, totalNeed: totalNeed, equity: equity, loan: loan, funding: funding, gap: gap,
+    monthly: monthly, totalInterest: totalInterest, loanRate: rate, loanTerm: term, repay: sc.repay,
+    totalRequired: totalRequired, ownRatio: ownRatio, monthlyRent: isLease ? Math.max(0, toInt(sc.monthly)) : 0 };
+}
+
+function calcScenario(sc){
+  var b = brokerCalc(sc);
+  var a = acqCalc(sc);
+  var r = regCalc(sc);
+  var t = transferCalc(sc, a, b, r);
+  var f = fundCalc(sc, a, b, r);
+  return { sc: sc, broker: b, acq: a, reg: r, transfer: t, fund: f, closingCosts: f.closingCosts };
+}
+function gapLabel(gap){
+  gap = Number(gap) || 0;
+  if (gap > 0) return '부족 ' + num(gap) + '원';
+  if (gap < 0) return '여유 ' + num(-gap) + '원';
+  return '일치';
+}
+function gapPlain(gap){
+  gap = Number(gap) || 0;
+  if (gap > 0) return '부족 ' + gap;
+  if (gap < 0) return '여유 ' + (-gap);
+  return '일치 0';
+}
+
+/* ================= 예시 ================= */
+function sampleState(){
+  return {
+    settings: { office: '한빛공인중개사사무소', agent: '김서연 공인중개사', tel: '02-412-0100', client: '이도현', date: todayYmd() },
+    scenarios: [
+      { id: 's1', name: '잠실 한빛아파트 84㎡ 매매', dealType: 'sale', propType: 'house', price: 850000000, monthly: 0,
+        houseCount: '1', area85: false, lifeFirst: false, negRate: 0, vatType: 'general', vatRate: 4,
+        stdPrice: 560000000, region: 'metro', discountRate: 10, regMethod: 'online', lawyer: true,
+        sellPrice: 1350000000, holdYears: 5, liveYears: 3, multiHeavy: false,
+        contractDeposit: 85000000, etcCost: 2000000, equity: 300000000, loan: 450000000, loanRate: 4.2, loanTerm: 30, repay: 'annuity',
+        memo: '잔금 2027-02-20 · 1주택 고가주택 양도 계획' },
+      { id: 's2', name: '마포 래미안 59㎡ 전세', dealType: 'jeonse', propType: 'house', price: 520000000, monthly: 0,
+        houseCount: '1', area85: false, lifeFirst: false, negRate: 0, vatType: 'general', vatRate: 4,
+        stdPrice: 0, region: 'metro', discountRate: 10, regMethod: 'online', lawyer: true,
+        sellPrice: 0, holdYears: 0, liveYears: 0, multiHeavy: false,
+        contractDeposit: 0, etcCost: 500000, equity: 220000000, loan: 300000000, loanRate: 3.8, loanTerm: 2, repay: 'annuity',
+        memo: '전세자금대출 3억 · 임대차 0.3% 상한' },
+      { id: 's3', name: '송파 헬리오시티 분양권 101㎡ (85㎡ 초과 · 생애최초)', dealType: 'presale', propType: 'house', price: 620000000, monthly: 0,
+        houseCount: '1', area85: true, lifeFirst: true, negRate: 0.35, vatType: 'simplified', vatRate: 4,
+        stdPrice: 500000000, region: 'metro', discountRate: 10, regMethod: 'eform', lawyer: true,
+        sellPrice: 700000000, holdYears: 4, liveYears: 0, multiHeavy: false,
+        contractDeposit: 62000000, etcCost: 1500000, equity: 150000000, loan: 380000000, loanRate: 4.5, loanTerm: 30, repay: 'annuity',
+        memo: '협의율 0.35% · 간이과세자 4% · 생애최초 200만 감면' },
+      { id: 's4', name: '강남 리더스 84㎡ 매매 (조정대상지역 2주택 · 다주택 중과)', dealType: 'sale', propType: 'house', price: 1050000000, monthly: 0,
+        houseCount: 'adj2', area85: true, lifeFirst: false, negRate: 0, vatType: 'general', vatRate: 4,
+        stdPrice: 700000000, region: 'metro', discountRate: 10, regMethod: 'visit', lawyer: true,
+        sellPrice: 1200000000, holdYears: 3, liveYears: 0, multiHeavy: true,
+        contractDeposit: 105000000, etcCost: 2000000, equity: 200000000, loan: 600000000, loanRate: 4.0, loanTerm: 30, repay: 'annuity',
+        memo: '조정지역 2주택 8% · 중과 +20%p · 장특공제 배제' }
+    ]
+  };
+}
+
+/* ================= 렌더: 시나리오 목록 ================= */
+function priceShort(sc){
+  var v = Math.max(0, toInt(sc.price));
+  if (!v) return '금액 미입력';
+  var eok = Math.floor(v / 100000000);
+  var man = Math.round((v % 100000000) / 10000);
+  var s = (eok ? eok + '억 ' : '') + (man ? num(man) + '만' : (eok ? '' : '0')) + '원';
+  if (sc.dealType === 'monthly') s += ' / 월세 ' + num(sc.monthly) + '원';
+  return s.trim();
+}
+function renderScenarios(){
+  var host = $('scList');
+  $('scCount').textContent = S.scenarios.length + '건' + (DEMO ? ' / ' + LIM_SC + '건' : '');
+  if (!S.scenarios.length) { host.innerHTML = '<div class="vempty">저장된 시나리오가 없습니다. [＋ 새 시나리오]를 눌러 시작하세요.</div>'; return; }
+  host.innerHTML = S.scenarios.map(function(sc){
+    var c = calcScenario(sc);
+    var active = (sc.id === S.activeId);
+    var f = c.fund;
+    return '<div class="ccard' + (active ? ' active' : '') + '" data-id="' + esc(sc.id) + '">' +
+      '<div class="chead"><b>' + esc(sc.name || '(이름 없음)') + '</b>' + (active ? ' <span class="badge">편집 중</span>' : '') + '</div>' +
+      '<div class="cmeta">' + esc(DEAL_KO[sc.dealType]) + ' · ' + esc(PROP_KO[sc.propType]) + ' · ' + esc(HOUSE_KO[sc.houseCount]) + ' · ' + esc(priceShort(sc)) + '</div>' +
+      '<div class="cmeta">부대비용 ' + num(c.closingCosts) + '원 · 잔금일 필요자금 <b>' + num(f.totalNeed) + '원</b> · ' + esc(gapLabel(f.gap)) + '</div>' +
+      '<div class="cact"><button type="button" class="ghost sm" data-sact="load" data-id="' + esc(sc.id) + '">불러오기</button>' +
+      '<button type="button" class="ghost sm" data-sact="dup" data-id="' + esc(sc.id) + '">복제</button>' +
+      '<button type="button" class="ghost sm" data-sact="del" data-id="' + esc(sc.id) + '">' + (delScId === sc.id ? '삭제 확인?' : '삭제') + '</button></div></div>';
+  }).join('');
+}
+function syncFormUI(){
+  var s = S.settings, sc = activeScenario();
+  $('sOffice').value = s.office || '';
+  $('sAgent').value = s.agent || '';
+  $('sTel').value = s.tel || '';
+  $('sClient').value = s.client || '';
+  $('sDate').value = s.date || '';
+  $('dName').value = sc.name || '';
+  $('dDealType').value = sc.dealType;
+  $('dPropType').value = sc.propType;
+  $('dPrice').value = sc.price ? String(sc.price) : '';
+  $('dMonthly').value = sc.monthly ? String(sc.monthly) : '';
+  $('dHouseCount').value = sc.houseCount;
+  $('dArea85').value = sc.area85 ? '1' : '0';
+  $('dLifeFirst').checked = !!sc.lifeFirst;
+  $('dMemo').value = sc.memo || '';
+  $('dNegRate').value = sc.negRate ? String(sc.negRate) : '';
+  $('dVatType').value = sc.vatType;
+  $('dVatRate').value = (sc.vatType === 'simplified') ? String(sc.vatRate) : '';
+  $('dStdPrice').value = sc.stdPrice ? String(sc.stdPrice) : '';
+  $('dRegion').value = sc.region;
+  $('dDiscount').value = String(sc.discountRate);
+  $('dRegMethod').value = sc.regMethod;
+  $('dLawyer').checked = !!sc.lawyer;
+  $('dSellPrice').value = sc.sellPrice ? String(sc.sellPrice) : '';
+  $('dHoldYears').value = sc.holdYears ? String(sc.holdYears) : '';
+  $('dLiveYears').value = sc.liveYears ? String(sc.liveYears) : '';
+  $('dMultiHeavy').checked = !!sc.multiHeavy;
+  $('dContract').value = sc.contractDeposit ? String(sc.contractDeposit) : '';
+  $('dEtcCost').value = sc.etcCost ? String(sc.etcCost) : '';
+  $('dEquity').value = sc.equity ? String(sc.equity) : '';
+  $('dLoan').value = sc.loan ? String(sc.loan) : '';
+  $('dLoanRate').value = String(sc.loanRate);
+  $('dLoanTerm').value = String(sc.loanTerm);
+  $('dRepay').value = sc.repay;
+  $('dMonthlyRow').hidden = (sc.dealType !== 'monthly');
+  $('dPriceLabel').textContent = (sc.dealType === 'sale' || sc.dealType === 'presale')
+    ? '거래금액 (매매가 · 분양가) (원)' : (sc.dealType === 'jeonse' ? '전세금 (보증금) (원)' : '보증금 (원)');
+  var b = brokerCalc(sc);
+  var chips = document.querySelectorAll('#negChips .chipbtn');
+  Array.prototype.forEach.call(chips, function(ch){
+    var on = false;
+    var k = ch.getAttribute('data-neg');
+    if (k === 'max') on = !(toNum(sc.negRate) > 0);
+    else if (toNum(sc.negRate) > 0 && b.maxRatePct > 0) {
+      var want = Math.round(b.maxRatePct * (Number(k) / 100) * 100) / 100;
+      on = Math.abs(toNum(sc.negRate) - want) < 0.005;
+    }
+    ch.className = 'chipbtn' + (on ? ' on' : '');
+  });
+}
+
+/* ================= 렌더: 중개보수 ================= */
+function kpiHtml(list){
+  return list.map(function(x){ return '<div class="' + (x.cls || '') + '"><b>' + x.b + '</b><strong>' + x.v + '</strong><span>' + x.sp + '</span></div>'; }).join('');
+}
+function rowHtml3(label, value, basis, total){
+  return '<tr' + (total ? ' class="tot"' : '') + '><td>' + esc(label) + '</td><td class="num">' + esc(value) + '</td><td class="hint">' + esc(basis) + '</td></tr>';
+}
+function renderBroker(sc, c){
+  var b = c.broker;
+  if (!(b.amount > 0)) {
+    $('brokerKpi').innerHTML = '';
+    $('brokerBody').innerHTML = '<tr><td colspan="3" class="hint">거래금액을 입력하면 법정 중개보수 상한·협의율·부가세를 계산합니다.</td></tr>';
+    $('brokerNote').textContent = '월세는 환산보증금(보증금 + 월세×100, 5천만 원 미만이면 ×70)이 거래금액입니다.';
+    return;
+  }
+  $('brokerKpi').innerHTML = kpiHtml([
+    { cls: 'k-blue', b: '중개보수 거래금액', v: num(b.amount) + '원', sp: (sc.dealType === 'monthly') ? ('환산보증금' + (b.small70 ? ' (5천만 미만 ×70)' : ' (×100)')) : (b.isLease ? '전세금 (보증금)' : '매매금액') },
+    { b: '상한요율', v: pct(b.maxRatePct) + '%', sp: b.bracket },
+    { cls: 'k-warn', b: '법정 상한액', v: num(b.feeMax) + '원', sp: b.limited ? ('한도액 ' + num(b.cap) + '원 적용') : '거래금액 × 상한요율' },
+    { b: '협의 중개보수', v: num(b.negFee) + '원', sp: '협의율 ' + pct(b.negRatePct) + '%' + (b.discount > 0 ? ' · 절감 ' + num(b.discount) + '원' : '') },
+    { b: '부가세', v: num(b.vat) + '원', sp: VAT_KO[sc.vatType] + (sc.vatType === 'simplified' ? (' ' + pct(b.vatRate) + '%') : '') },
+    { cls: 'k-paid', b: '중개보수 합계 (한쪽)', v: num(b.total) + '원', sp: '매도·매수(임대·임차) 양측 ' + num(b.twoSides) + '원' }
+  ]);
+  var amountBasis;
+  if (sc.dealType === 'monthly') {
+    amountBasis = '보증금 ' + num(sc.price) + '원 + 월세 ' + num(sc.monthly) + '원 × ' + (b.small70 ? '70' : '100') + ' = ' + num(b.amount) + '원' + (b.small70 ? ' (5천만 원 미만 특례)' : '');
+  } else if (sc.dealType === 'jeonse') {
+    amountBasis = '전세금(보증금) ' + num(sc.price) + '원';
+  } else if (sc.dealType === 'presale') {
+    amountBasis = '분양권 거래금액(불입금+프리미엄) ' + num(sc.price) + '원';
+  } else {
+    amountBasis = '매매금액 ' + num(sc.price) + '원';
+  }
+  var rows = [];
+  rows.push(rowHtml3('거래금액', num(b.amount) + '원', amountBasis));
+  rows.push(rowHtml3('상한요율 구간', b.bracket, b.isLease ? '공인중개사법 시행규칙 별표 1 — 임대차 등' : '공인중개사법 시행규칙 별표 1 — 매매·교환'));
+  rows.push(rowHtml3('상한요율', pct(b.maxRatePct) + '%', '시·도 조례도 같은 요율표 — 상한 이내에서 협의'));
+  rows.push(rowHtml3('한도액', b.cap ? num(b.cap) + '원' : '없음', b.cap ? (b.limited ? '거래금액×상한요율 ' + num(b.raw) + '원 > 한도액 → 한도액 적용' : '거래금액×상한요율 ' + num(b.raw) + '원 ≤ 한도액') : '이 구간은 한도액 없음'));
+  rows.push(rowHtml3('법정 상한액 (한쪽 기준)', num(b.feeMax) + '원', '거래금액 ' + num(b.amount) + '원 × ' + pct(b.maxRatePct) + '%' + (b.limited ? ' → 한도액 ' + num(b.cap) + '원' : ' = ' + num(b.raw) + '원')));
+  rows.push(rowHtml3('협의율', pct(b.negRatePct) + '%', (toNum(sc.negRate) > 0 ? '직접 입력 (상한 ' + pct(b.maxRatePct) + '% 이내)' : '입력 없음 → 상한요율 그대로')));
+  rows.push(rowHtml3('협의 중개보수', num(b.negFee) + '원', '거래금액 × 협의율 ' + pct(b.negRatePct) + '%' + (b.discount > 0 ? ' (상한액 − ' + num(b.discount) + '원)' : '')));
+  rows.push(rowHtml3('상한 대비 절감액', num(b.discount) + '원', '법정 상한액 ' + num(b.feeMax) + '원 − 협의 중개보수 ' + num(b.negFee) + '원'));
+  rows.push(rowHtml3('부가세', num(b.vat) + '원', VAT_KO[sc.vatType] + ' — 부가세율 ' + pct(b.vatRate) + '% × 중개보수 ' + num(b.negFee) + '원 (원 미만 반올림)'));
+  rows.push(rowHtml3('중개보수 합계 (한쪽 기준)', num(b.total) + '원', '협의 중개보수 ' + num(b.negFee) + '원 + 부가세 ' + num(b.vat) + '원', true));
+  rows.push(rowHtml3('양측 합계 (참고)', num(b.twoSides) + '원', '매도인·매수인(임대인·임차인)이 각각 같은 금액을 부담하는 경우 합계'));
+  rows.push(rowHtml3('상한 대비 총액 (참고)', num(b.maxTotal) + '원', '법정 상한액 ' + num(b.feeMax) + '원 + 부가세 ' + num(b.maxVat) + '원 — 협의 전 상한 총액'));
+  $('brokerBody').innerHTML = rows.join('');
+  $('brokerNote').textContent = '이 금액은 한쪽 의뢰인(매수인 또는 임차인)이 부담하는 몫의 상한이며, 매도인(임대인)도 같은 상한만큼 따로 부담합니다. 부가세는 중개사무소가 일반과세자면 10%, 간이과세자면 0~4%, 면세면 0%입니다. 실제 금액은 상한 이내에서 협의로 정하고, 상한을 넘는 금액은 약정해도 무효입니다.';
+}
+
+/* ================= 렌더: 취득세·등기비용 ================= */
+function renderAcq(sc, c){
+  var a = c.acq, r = c.reg;
+  if (!a.applicable) {
+    $('acqKpi').innerHTML = kpiHtml([
+      { b: '취득세', v: '—', sp: a.reason || '취득세 없음' },
+      { b: '취득세율', v: '—', sp: '임차' },
+      { b: '생애최초 감면', v: '—', sp: '주택 취득 시 적용' },
+      { b: '지방교육세', v: '—', sp: '취득세 부가' },
+      { b: '농어촌특별세', v: '—', sp: '85㎡ 초과' },
+      { b: '취득세 등 합계', v: '—', sp: '임차 — 없음' }
+    ]);
+    $('acqBody').innerHTML = '<tr><td colspan="3" class="hint">' + esc(a.reason || '취득세 없음') + ' — 전세·월세는 취득세가 발생하지 않습니다.</td></tr>';
+    $('regBody').innerHTML = '<tr><td colspan="3" class="hint">임차(전세·월세) — 등기비용 해당 없음 (전세권 설정 등기·등록면허세는 별도)</td></tr>';
+    $('acqNote').textContent = '임차(전세·월세) 거래는 취득세·지방교육세·농어촌특별세와 소유권이전 등기비용이 발생하지 않습니다. 임차 초기자금은 ⑥ 잔금 자금계획에서 보증금 + 중개보수 + 기타 초기비용으로 계산합니다.';
+    return;
+  }
+  $('acqKpi').innerHTML = kpiHtml([
+    { cls: 'k-blue', b: '취득세율', v: pct(a.acqRatePct) + '%', sp: (sc.propType === 'commercial' ? '상가·토지 4%' : HOUSE_KO[sc.houseCount]) },
+    { b: '취득세 산출', v: num(a.baseRaw) + '원', sp: '거래금액 × ' + pct(a.acqRatePct) + '%' },
+    { cls: a.lifeFirstApplied ? 'k-paid' : '', b: '생애최초 감면', v: num(a.discount) + '원', sp: a.lifeFirstApplied ? '취득세에서 200만 원 이내 공제' : (sc.lifeFirst ? '요건 미충족(1주택·12억 이하)' : '해당 없음') },
+    { b: '지방교육세', v: num(a.edu) + '원', sp: (sc.houseCount === 'adj2' || sc.houseCount === '3') ? '중과 구간 0.4%' : '취득세의 10%' },
+    { b: '농어촌특별세', v: num(a.farm) + '원', sp: a.area85 ? ('85㎡ 초과 · ' + pct(a.farmRate * 100) + '%') : '85㎡ 이하 — 없음' },
+    { cls: 'k-warn', b: '취득세 등 합계', v: num(a.total) + '원', sp: '취득세 + 지방교육세 + 농특세' }
+  ]);
+  var ar = [];
+  ar.push(rowHtml3('취득세율', pct(a.acqRatePct) + '%', acqRateText(sc, a)));
+  ar.push(rowHtml3('취득세 산출', num(a.baseRaw) + '원', '거래금액 ' + num(sc.price) + '원 × ' + pct(a.acqRatePct) + '% = ' + num(a.baseRaw) + '원'));
+  ar.push(rowHtml3('생애최초 감면', num(a.discount) + '원', a.lifeFirstApplied ? '지방세특례제한법 제36조의3 — 산출세액에서 200만 원 공제 (12억 원 이하·무주택 1주택)' : (sc.lifeFirst ? '요건 미충족 — 1주택·취득가액 12억 원 이하일 때만 감면' : '해당 없음')));
+  ar.push(rowHtml3('취득세', num(a.base) + '원', num(a.baseRaw) + '원 − 감면 ' + num(a.discount) + '원'));
+  ar.push(rowHtml3('지방교육세', num(a.edu) + '원', (sc.houseCount === 'adj2' || sc.houseCount === '3') ? '거래금액 ' + num(sc.price) + '원 × 0.4%' : '취득세 ' + num(a.base) + '원 × 10%'));
+  ar.push(rowHtml3('농어촌특별세', num(a.farm) + '원', a.area85 ? ('거래금액 ' + num(sc.price) + '원 × ' + pct(a.farmRate * 100) + '% (전용 85㎡ 초과)') : '전용 85㎡ 이하 — 비과세'));
+  ar.push(rowHtml3('취득세 등 합계', num(a.total) + '원', num(a.base) + ' + ' + num(a.edu) + ' + ' + num(a.farm), true));
+  $('acqBody').innerHTML = ar.join('');
+  var rr = [];
+  rr.push(rowHtml3('시가표준액 (채권 기준)', num(r.std) + '원', toInt(sc.stdPrice) > 0 ? '입력한 시가표준액(공시가격)' : '비어 있어 거래금액으로 계산'));
+  rr.push(rowHtml3('국민주택채권 매입액', num(r.bondAmount) + '원', '시가표준액 × 매입률 ' + pct(r.bondRate) + '% (' + REGION_KO[sc.region] + (r.bondRate === 0 ? ' · 매입 의무 없음' : '') + ')' + (r.bondAmount > 0 ? ' · 1만 원 미만 반올림' : '')));
+  rr.push(rowHtml3('채권 할인비용', num(r.bondDiscount) + '원', '매입액 ' + num(r.bondAmount) + '원 × 할인율 ' + pct(r.discountRate) + '% — 즉시 매도 시 실제 부담'));
+  rr.push(rowHtml3('인지세', num(r.stamp) + '원', stampText(sc.propType, sc.price, r.stamp)));
+  rr.push(rowHtml3('등기신청수수료', num(r.regFee) + '원', REGMETHOD_KO[sc.regMethod] + ' — ' + num(r.regFee) + '원'));
+  rr.push(rowHtml3('법무사 보수 (추정)', num(r.lawyerFee) + '원', sc.lawyer ? ('기본보수 상한 ' + num(r.lawyerBase) + '원 + 신고·채권·거래신고 대행 ' + num(r.lawyerExtra) + '원 × 부가세 10%') : '셀프 등기 — 법무사 보수 없음'));
+  rr.push(rowHtml3('등기비용 합계', num(r.total) + '원', '채권 할인 ' + num(r.bondDiscount) + ' + 인지세 ' + num(r.stamp) + ' + 등기수수료 ' + num(r.regFee) + ' + 법무사 ' + num(r.lawyerFee), true));
+  $('regBody').innerHTML = rr.join('');
+  $('acqNote').textContent = '취득세율은 지방세법 제11조·제13조의2를 단순화한 값입니다. 6억 초과 9억 원 이하 1주택은 (취득가액 × 2 ÷ 3억 원 − 3)%의 선형 누진입니다. 생애최초 감면은 지방세특례제한법 제36조의3의 200만 원 한도 감면(12억 원 이하·무주택 1주택)이며 지방교육세는 감면 후 취득세의 10%로 계산합니다. 국민주택채권 할인율은 매일 바뀌므로 잔금일 고시 할인율로 바꿔 계산하세요. 법무사 보수는 대한법무사협회 보수기준 상한에 대행료·부가세를 더한 추정치입니다.';
+}
+function acqRateText(sc, a){
+  if (sc.propType === 'commercial') return '상가·토지 — 취득세 4% + 지방교육세 0.4% + 농어촌특별세 0.2%';
+  if (sc.houseCount === 'adj2') return '조정대상지역 2주택 중과 — 취득세 8% + 지방교육세 0.4% + 농어촌특별세 0.6%(85㎡ 초과)';
+  if (sc.houseCount === '3') return '3주택 이상 중과 — 취득세 12% + 지방교육세 0.4% + 농어촌특별세 1.0%(85㎡ 초과)';
+  var p = toInt(sc.price);
+  var tail = sc.houseCount === 'temp2' ? ' · 일시적 2주택(기존 주택 기한 내 처분 조건)' : '';
+  if (p <= 600000000) return '1주택 6억 원 이하 — 1%' + tail;
+  if (p <= 900000000) return '1주택 6억 초과 ~ 9억 이하 — (취득가액 × 2 ÷ 3억 원 − 3)% = ' + pct(a.acqRatePct) + '%' + tail;
+  return '1주택 9억 원 초과 — 3%' + tail;
+}
+function stampText(propType, price, stamp){
+  price = toInt(price);
+  if (propType === 'house' && price <= 100000000) return '주택 1억 원 이하 — 인지세 비과세 (인지세법 제6조)';
+  if (price <= 10000000) return '1천만 원 이하 — 비과세';
+  if (price <= 30000000) return '1천만~3천만 원 — 2만 원';
+  if (price <= 50000000) return '3천만~5천만 원 — 4만 원';
+  if (price <= 100000000) return '5천만~1억 원 — 7만 원';
+  if (price <= 1000000000) return '1억~10억 원 — 15만 원';
+  return '10억 원 초과 — 35만 원';
+}
+
+/* ================= 렌더: 양도소득세 ================= */
+function renderTransfer(sc, c){
+  var t = c.transfer;
+  if (!t.applicable) {
+    $('trKpi').innerHTML = '';
+    $('trBody').innerHTML = '<tr><td colspan="3" class="hint">' + esc(t.reason || '양도소득세 해당 없음') + '</td></tr>';
+    $('trNote').textContent = t.reason || '매도(양도) 계획이 있는 매매·분양권 시나리오에서 예상 양도가액을 입력하면 양도소득세를 추정합니다.';
+    return;
+  }
+  $('trKpi').innerHTML = kpiHtml([
+    { cls: 'k-blue', b: '양도가액', v: num(t.sell) + '원', sp: '취득가액 ' + num(t.buy) + '원' },
+    { b: '양도차익', v: num(t.gain) + '원', sp: '필요경비 ' + num(t.expense) + '원 차감' },
+    { b: '장기보유특별공제', v: num(t.lthd) + '원', sp: '공제율 ' + pct(t.lthdRate * 100) + '%' },
+    { cls: 'k-warn', b: '과세표준', v: num(t.base) + '원', sp: t.exempt ? '1세대 1주택 비과세' : ('세율 ' + pct(t.rate * 100) + '%' + (t.addRate ? ' + 중과 ' + pct(t.addRate * 100) + '%p' : '')) },
+    { cls: 'k-bad', b: '양도소득세', v: num(t.incomeTax) + '원', sp: '지방소득세 ' + num(t.localTax) + '원' },
+    { cls: 'k-bad', b: '양도세 합계', v: num(t.totalTax) + '원', sp: t.exempt ? '비과세 — 0원' : '소득세 + 지방소득세 10%' }
+  ]);
+  var rows = [];
+  rows.push(rowHtml3('양도가액', num(t.sell) + '원', '예상 양도가액'));
+  rows.push(rowHtml3('취득가액', num(t.buy) + '원', '취득 당시 거래금액(매매가·분양가)'));
+  rows.push(rowHtml3('필요경비', num(t.expense) + '원', '취득세 등 ' + num(c.acq.total) + ' + 등기비용 ' + num(c.reg.total) + ' + 중개보수 ' + num(c.broker.total) + ' + 기타 ' + num(sc.etcCost)));
+  rows.push(rowHtml3('양도차익', num(t.gain) + '원', num(t.sell) + ' − ' + num(t.buy) + ' − ' + num(t.expense)));
+  if (t.exempt) {
+    rows.push(rowHtml3('비과세 판정', '1세대 1주택 비과세', '보유 ' + t.hold + '년(2년 이상) · 양도가액 ' + num(t.sell) + '원(12억 원 이하) → 양도소득세 0원', true));
+  } else {
+    rows.push(rowHtml3('과세 구분', t.heavy ? '다주택 중과' : (t.is1hh ? '1세대 1주택 고가주택' : '일반 과세'), t.reason));
+    if (t.is1hh && t.hold >= 2) rows.push(rowHtml3('과세 양도차익', num(t.taxableGain) + '원', '양도차익 ' + num(t.gain) + '원 × 12억 원 초과비율 ' + pct(t.ratio * 100) + '% (' + num(t.sell - 1200000000) + ' ÷ ' + num(t.sell) + ')'));
+    else rows.push(rowHtml3('과세 양도차익', num(t.taxableGain) + '원', '양도차익 전액'));
+    rows.push(rowHtml3('장기보유특별공제', num(t.lthd) + '원', t.is1hh ? ('보유 ' + Math.min(t.hold, 10) + '년×4% + 거주 ' + Math.min(t.live, 10) + '년×4% = ' + pct(t.lthdRate * 100) + '%') : (t.heavy ? '다주택 중과 — 장기보유특별공제 배제' : ('보유 ' + Math.min(t.hold, 15) + '년×2% = ' + pct(t.lthdRate * 100) + '% (3년 이상)'))) );
+    rows.push(rowHtml3('기본공제', num(t.basic) + '원', '양도소득 기본공제 연 250만 원'));
+    rows.push(rowHtml3('과세표준', num(t.base) + '원', num(t.taxableGain) + ' − ' + num(t.lthd) + ' − ' + num(t.basic)));
+    rows.push(rowHtml3('적용 세율', pct(t.rate * 100) + '%' + (t.addRate ? ' + ' + pct(t.addRate * 100) + '%p' : ''), '누진세율 구간 (누진공제 ' + num(t.prog) + '원)'));
+    rows.push(rowHtml3('산출세액', num(t.calcTax) + '원', num(t.base) + ' × ' + pct((t.rate + t.addRate) * 100) + '% − ' + num(t.prog)));
+    rows.push(rowHtml3('양도소득세', num(t.incomeTax) + '원', '산출세액 원 미만 반올림'));
+    rows.push(rowHtml3('지방소득세', num(t.localTax) + '원', '양도소득세 ' + num(t.incomeTax) + '원 × 10%'));
+    rows.push(rowHtml3('양도세 합계', num(t.totalTax) + '원', num(t.incomeTax) + ' + ' + num(t.localTax), true));
+    rows.push(rowHtml3('매도 정산 참고 (순수령액)', num(t.netProceeds) + '원', '양도가액 ' + num(t.sell) + ' − 매도 중개보수 ' + num(c.broker.total) + ' − 양도세 ' + num(t.totalTax)));
+  }
+  $('trBody').innerHTML = rows.join('');
+  $('trNote').textContent = '양도소득세는 세율(6~45% 누진)·장기보유특별공제·1세대 1주택 비과세(보유 2년 이상·양도가액 12억 원 이하)·고가주택 초과분 과세·다주택 중과(조정대상지역 2주택 +20%p·3주택 +30%p, 장특공제 배제)를 단순화한 추정치입니다. 1세대 1주택 비과세는 취득 당시 조정대상지역 여부 등 추가 요건이 있으므로 실제 세액은 세무대리인·관할 세무서 확인이 필요합니다.';
+}
+
+/* ================= 렌더: 잔금 자금계획 ================= */
+function renderFund(sc, c){
+  var f = c.fund;
+  if (!(f.price > 0)) {
+    $('closeBox').innerHTML = '<div><b>잔금일 부대비용 총합</b><span>거래금액을 입력하면 계산됩니다.</span></div><strong>—</strong>';
+    $('closeBox').className = 'netbox';
+    $('fundKpi').innerHTML = '';
+    $('fundBody').innerHTML = '<tr><td colspan="3" class="hint">거래금액을 입력하면 잔금일 부대비용 총합과 자기자본/대출 자금계획을 계산합니다.</td></tr>';
+    $('fundNote').textContent = '';
+    return;
+  }
+  var cls = f.gap > 0 ? 'bad' : (f.gap < 0 ? 'paid' : '');
+  $('closeBox').className = 'netbox' + (f.gap > 0 ? ' bad' : (f.gap < 0 ? '' : ' warn'));
+  $('closeBox').innerHTML = '<div><b>잔금일 부대비용 총합</b><span>' +
+    (f.isLease ? ('중개보수 ' + num(c.broker.total) + '원 + 기타 초기비용 ' + num(sc.etcCost) + '원') :
+      ('취득세 등 ' + num(c.acq.total) + '원 + 등기비용 ' + num(c.reg.total) + '원 + 중개보수 ' + num(c.broker.total) + '원 + 기타 ' + num(sc.etcCost) + '원')) +
+    ' · 잔금일 필요자금 ' + num(f.totalNeed) + '원 · ' + esc(gapLabel(f.gap)) + '</span></div><strong>' + num(f.closingCosts) + '원</strong>';
+  $('fundKpi').innerHTML = [
+    { b: f.isLease ? '입주 초기 필요자금' : '잔금일 필요자금', v: num(f.totalNeed) + '원', sp: f.isLease ? ('보증금 + 초기 부대비용') : ('잔금 ' + num(f.balance) + ' + 부대비용 ' + num(f.closingCosts)) },
+    { b: '자기자본', v: num(f.equity) + '원', sp: '자기자본 비율 ' + pct(f.ownRatio) + '%' },
+    { b: '대출금액', v: num(f.loan) + '원', sp: '연 ' + pct(f.loanRate) + '% · ' + f.loanTerm + '년 ' + REPAY_KO[f.repay] },
+    { b: '부족 / 여유', v: gapLabel(f.gap), sp: '조달 합계 ' + num(f.funding) + '원 − 필요자금' }
+  ].map(function(x){ return '<div><b>' + x.b + '</b><strong>' + x.v + '</strong><span>' + x.sp + '</span></div>'; }).join('');
+  var rows = [];
+  if (f.isLease) {
+    rows.push(rowHtml3('보증금 (거래금액)', num(f.price) + '원', sc.dealType === 'monthly' ? ('월세 ' + num(sc.monthly) + '원 별도') : '전세금'));
+    rows.push(rowHtml3('초기 부대비용', num(f.closingCosts) + '원', '중개보수 ' + num(c.broker.total) + '원 + 기타 ' + num(sc.etcCost) + '원'));
+    rows.push(rowHtml3('입주 초기 필요자금', num(f.totalNeed) + '원', '보증금 ' + num(f.price) + ' + 초기 부대비용 ' + num(f.closingCosts), true));
+  } else {
+    rows.push(rowHtml3('거래금액 (매매가·분양가)', num(f.price) + '원', '시나리오 거래금액'));
+    rows.push(rowHtml3('계약금 (기납)', num(f.contractDeposit) + '원', '이미 낸 계약금'));
+    rows.push(rowHtml3('잔금', num(f.balance) + '원', '거래금액 ' + num(f.price) + ' − 계약금 ' + num(f.contractDeposit)));
+    rows.push(rowHtml3('취득세 등', num(c.acq.total) + '원', '취득세 + 지방교육세 + 농어촌특별세'));
+    rows.push(rowHtml3('등기비용', num(c.reg.total) + '원', '채권 할인 + 인지세 + 등기수수료 + 법무사 보수'));
+    rows.push(rowHtml3('중개보수 (한쪽)', num(c.broker.total) + '원', '협의 중개보수 ' + num(c.broker.negFee) + ' + 부가세 ' + num(c.broker.vat)));
+    rows.push(rowHtml3('기타 취득비', num(sc.etcCost) + '원', '이사·인테리어·대출 부대비용 등'));
+    rows.push(rowHtml3('잔금일 필요자금', num(f.totalNeed) + '원', '잔금 ' + num(f.balance) + ' + 부대비용 ' + num(f.closingCosts), true));
+  }
+  rows.push(rowHtml3('자기자본', num(f.equity) + '원', '총 소요자금 ' + num(f.totalRequired) + '원 대비 ' + pct(f.ownRatio) + '%'));
+  rows.push(rowHtml3('대출금액', num(f.loan) + '원', '연 ' + pct(f.loanRate) + '% · ' + f.loanTerm + '년 · ' + REPAY_KO[f.repay]));
+  rows.push(rowHtml3('조달 합계', num(f.funding) + '원', '자기자본 ' + num(f.equity) + ' + 대출 ' + num(f.loan)));
+  rows.push(rowHtml3('부족 / 여유', gapLabel(f.gap), f.gap > 0 ? '필요자금 − 조달 합계' : (f.gap < 0 ? '조달 합계 − 필요자금' : '필요자금 = 조달 합계'), true));
+  rows.push(rowHtml3('월 상환액', num(f.monthly) + '원', f.repay === 'bullet' ? '대출금액 × 연 ' + pct(f.loanRate) + '% ÷ 12 (원금 만기 일시)' : ('원리금균등분할 — 대출 ' + num(f.loan) + '원 · ' + f.loanTerm + '년 × 12개월')));
+  rows.push(rowHtml3('총 이자', num(f.totalInterest) + '원', f.repay === 'bullet' ? '월 이자 × ' + (f.loanTerm * 12) + '개월' : '월 상환액 × ' + (f.loanTerm * 12) + '개월 − 대출금액'));
+  if (f.isLease && f.monthlyRent > 0) {
+    rows.push(rowHtml3('월 주거비 (참고)', num(f.monthly + f.monthlyRent) + '원', '월세 ' + num(f.monthlyRent) + '원 + 대출 월 상환액 ' + num(f.monthly) + '원'));
+  }
+  $('fundBody').innerHTML = rows.join('');
+  $('fundNote').textContent = (f.gap > 0 ? ('잔금일 필요자금이 조달 합계보다 ' + num(f.gap) + '원 부족합니다. 자기자본을 늘리거나 대출금액을 조정하세요. ') : (f.gap < 0 ? ('조달 합계가 필요자금보다 ' + num(-f.gap) + '원 많습니다(여유). ') : '필요자금과 조달 합계가 일치합니다. ')) +
+    '대출 월 상환액·총 이자는 입력한 금리·기간·상환방식 기준 추정치이며 실제 대출 한도·금리·인지세·근저당 설정비용은 금융기관 확인이 필요합니다.';
+}
+
+/* ================= 렌더: 다건 비교 ================= */
+function renderCompare(){
+  var cs = S.scenarios.map(function(sc){ return calcScenario(sc); });
+  $('cmpCount').textContent = S.scenarios.length + '건';
+  var tot = { closing: 0, need: 0, equity: 0, loan: 0, gap: 0, tax: 0, monthly: 0 };
+  cs.forEach(function(c){
+    tot.closing += c.closingCosts; tot.need += c.fund.totalNeed; tot.equity += c.fund.equity;
+    tot.loan += c.fund.loan; tot.gap += Math.max(0, c.fund.gap); tot.tax += c.transfer.totalTax; tot.monthly += c.fund.monthly;
+  });
+  $('cmpKpi').innerHTML = [
+    { b: '시나리오', v: S.scenarios.length + '건', sp: '최대 ' + MAX_SC + '건' + (DEMO ? ' (현재 한도 ' + LIM_SC + '건)' : '') },
+    { b: '잔금일 부대비용 합계', v: num(tot.closing) + '원', sp: '취득세 등·등기·중개보수·기타' },
+    { b: '잔금일 필요자금 합계', v: num(tot.need) + '원', sp: '자기자본 ' + num(tot.equity) + ' + 대출 ' + num(tot.loan) },
+    { b: '부족 합계 · 양도세 합계', v: num(tot.gap) + '원', sp: '양도세 ' + num(tot.tax) + '원 · 월 상환 ' + num(tot.monthly) + '원' }
+  ].map(function(x){ return '<div><b>' + x.b + '</b><strong>' + x.v + '</strong><span>' + x.sp + '</span></div>'; }).join('');
+  if (!S.scenarios.length) {
+    $('cmpBody').innerHTML = '<tr><td colspan="15" class="vempty">시나리오가 없습니다. [＋ 새 시나리오]를 눌러 추가하세요.</td></tr>';
+    $('cmpFoot').innerHTML = '';
+    return;
+  }
+  $('cmpBody').innerHTML = cs.map(function(c, i){
+    var sc = c.sc, f = c.fund;
+    return '<tr data-id="' + esc(sc.id) + '"><td class="c">' + (i + 1) + '</td><td><b>' + esc(sc.name || '(이름 없음)') + '</b></td>' +
+      '<td>' + esc(DEAL_KO[sc.dealType]) + '</td><td>' + esc(PROP_KO[sc.propType]) + '</td>' +
+      '<td class="num">' + num(sc.price) + '</td><td class="num">' + num(c.broker.total) + '</td><td class="num">' + num(c.acq.total) + '</td>' +
+      '<td class="num">' + num(c.reg.total) + '</td><td class="num">' + num(c.transfer.totalTax) + '</td>' +
+      '<td class="num"><b>' + num(c.closingCosts) + '</b></td><td class="num"><b>' + num(f.totalNeed) + '</b></td>' +
+      '<td class="num">' + num(f.equity) + '</td><td class="num">' + num(f.loan) + '</td>' +
+      '<td class="num" style="' + (f.gap > 0 ? 'color:#9b1c12;font-weight:800' : 'color:#12693c;font-weight:800') + '">' + esc(gapLabel(f.gap)) + '</td>' +
+      '<td class="num">' + num(f.monthly) + '</td></tr>';
+  }).join('');
+  $('cmpFoot').innerHTML = '<tr><td colspan="5">합계 (' + S.scenarios.length + '건)</td><td class="num">' + num(cs.reduce(function(a, c){ return a + c.broker.total; }, 0)) + '</td>' +
+    '<td class="num">' + num(cs.reduce(function(a, c){ return a + c.acq.total; }, 0)) + '</td><td class="num">' + num(cs.reduce(function(a, c){ return a + c.reg.total; }, 0)) + '</td>' +
+    '<td class="num">' + num(tot.tax) + '</td><td class="num">' + num(tot.closing) + '</td><td class="num">' + num(tot.need) + '</td>' +
+    '<td class="num">' + num(tot.equity) + '</td><td class="num">' + num(tot.loan) + '</td><td class="num">' + num(tot.gap) + ' 부족</td><td class="num">' + num(tot.monthly) + '</td></tr>';
+}
+
+/* ================= A4 견적·자금계획서 ================= */
+function shInfo(label, val){
+  return '<div><b>' + esc(label) + '</b><span>' + esc(val == null || val === '' ? '-' : val) + '</span></div>';
+}
+function shKv(label1, val1, label2, val2){
+  return '<tr><td class="l">' + esc(label1) + '</td><td class="n">' + esc(val1) + '</td><td class="l">' + esc(label2) + '</td><td class="n">' + esc(val2) + '</td></tr>';
+}
+function sheetHtml(sc, c, idx, total){
+  var st = S.settings;
+  var b = c.broker, a = c.acq, r = c.reg, t = c.transfer, f = c.fund;
+  var h = '<div class="sh-top">' +
+    '<div><div class="sh-title">부동산 거래비용 견적 · 자금계획서</div>' +
+    '<div class="sh-sub">복비세금킷 BrokerTaxKit v1.0 — 법정 중개보수 상한 · 취득세·등기비용 · 양도소득세 · 잔금일 자금계획 (참고용 견적서)</div></div>' +
+    '<div class="sh-formno">BrokerTaxKit v1.0<br>작성일 ' + esc(st.date || todayYmd()) + '<br>견적번호 SC-' + pad2(idx + 1) + '<br>' + (idx + 1) + ' / ' + total + '쪽</div></div>' +
+    '<div class="sh-info">' +
+    shInfo('중개사무소', st.office || '-') + shInfo('담당 공인중개사', st.agent || '-') + shInfo('연락처', st.tel || '-') + shInfo('의뢰인', st.client || '-') +
+    shInfo('시나리오', sc.name || '(이름 없음)') + shInfo('거래 유형', DEAL_KO[sc.dealType]) + shInfo('주택 유형', PROP_KO[sc.propType]) + shInfo('거래금액', num(sc.price) + '원' + (sc.dealType === 'monthly' ? ' / 월세 ' + num(sc.monthly) + '원' : '')) +
+    shInfo('보유 주택 수', HOUSE_KO[sc.houseCount]) + shInfo('전용면적', sc.area85 ? '85㎡ 초과' : '85㎡ 이하') + shInfo('생애최초 감면', sc.lifeFirst ? '신청(200만 원 한도)' : '해당 없음') + shInfo('중개보수 거래금액', num(b.amount) + '원') +
+    '</div>';
+
+  /* 1. 중개보수 */
+  h += '<div class="sh-sec"><h3>1. 법정 중개보수(복비) — 상한요율 · 협의율 · 부가세 (한쪽 의뢰인 기준)</h3>' +
+    '<table class="sh-kv">' +
+    shKv('거래금액', num(b.amount) + '원', '상한요율 구간', b.bracket || '-') +
+    shKv('상한요율', pct(b.maxRatePct) + '%', '한도액', b.cap ? num(b.cap) + '원' : '없음') +
+    shKv('법정 상한액', num(b.feeMax) + '원', '협의율', pct(b.negRatePct) + '%') +
+    shKv('협의 중개보수', num(b.negFee) + '원', '상한 대비 절감', num(b.discount) + '원') +
+    shKv('부가세 (' + pct(b.vatRate) + '%)', num(b.vat) + '원', '중개보수 합계', num(b.total) + '원') +
+    shKv('양측 합계(참고)', num(b.twoSides) + '원', '상한 기준 총액', num(b.maxTotal) + '원') +
+    '</table>' +
+    (sc.dealType === 'monthly' ? ('<div class="sh-sumline">월세 환산보증금 = 보증금 ' + num(sc.price) + '원 + 월세 ' + num(sc.monthly) + '원 × ' + (b.small70 ? '70 (5천만 원 미만 특례)' : '100') + ' = <b>' + num(b.amount) + '원</b></div>') : '') +
+    '</div>';
+
+  /* 2. 취득세·등기 */
+  if (a.applicable) {
+    h += '<div class="sh-sec"><h3>2. 취득세 · 지방교육세 · 농어촌특별세 및 등기비용</h3>' +
+      '<table class="sh-kv">' +
+      shKv('취득세율', pct(a.acqRatePct) + '%', '취득세 산출', num(a.baseRaw) + '원') +
+      shKv('생애최초 감면', num(a.discount) + '원', '취득세', num(a.base) + '원') +
+      shKv('지방교육세', num(a.edu) + '원', '농어촌특별세', num(a.farm) + '원') +
+      shKv('취득세 등 합계', num(a.total) + '원', '시가표준액', num(r.std) + '원') +
+      shKv('국민주택채권 매입액', num(r.bondAmount) + '원', '매입률(지역)', pct(r.bondRate) + '% · ' + REGION_KO[sc.region]) +
+      shKv('채권 할인비용 (' + pct(r.discountRate) + '%)', num(r.bondDiscount) + '원', '인지세', num(r.stamp) + '원') +
+      shKv('등기신청수수료', num(r.regFee) + '원', '법무사 보수(추정)', num(r.lawyerFee) + '원') +
+      shKv('등기비용 합계', num(r.total) + '원', '등기 방식', REGMETHOD_KO[sc.regMethod] + (sc.lawyer ? ' · 법무사 대행' : ' · 셀프 등기')) +
+      '</table></div>';
+  } else {
+    h += '<div class="sh-sec"><h3>2. 취득세 · 등기비용</h3><div class="sh-sumline">임차(전세·월세) 거래 — 취득세·지방교육세·농어촌특별세와 소유권이전 등기비용은 발생하지 않습니다.</div></div>';
+  }
+
+  /* 3. 양도소득세 */
+  h += '<div class="sh-sec"><h3>3. 양도소득세 추정 (매도인)</h3>';
+  if (!t.applicable) {
+    h += '<div class="sh-sumline">' + esc(t.reason || '양도소득세 해당 없음') + '</div></div>';
+  } else if (t.exempt) {
+    h += '<table class="sh-kv">' +
+      shKv('양도가액', num(t.sell) + '원', '취득가액', num(t.buy) + '원') +
+      shKv('필요경비', num(t.expense) + '원', '양도차익', num(t.gain) + '원') +
+      shKv('비과세 판정', '1세대 1주택 비과세', '양도소득세 합계', '0원') +
+      '</table><div class="sh-sumline">보유 ' + t.hold + '년(2년 이상) · 양도가액 ' + num(t.sell) + '원(12억 원 이하) → 1세대 1주택 비과세로 양도소득세가 없습니다.</div></div>';
+  } else if (!(t.gain > 0)) {
+    h += '<table class="sh-kv">' + shKv('양도가액', num(t.sell) + '원', '취득가액', num(t.buy) + '원') +
+      shKv('필요경비', num(t.expense) + '원', '양도차익', num(t.gain) + '원') +
+      '</table><div class="sh-sumline">양도차익이 없어 양도소득세가 없습니다.</div></div>';
+  } else {
+    h += '<table class="sh-kv">' +
+      shKv('양도가액', num(t.sell) + '원', '취득가액', num(t.buy) + '원') +
+      shKv('필요경비', num(t.expense) + '원', '양도차익', num(t.gain) + '원') +
+      shKv('과세 구분', t.heavy ? '다주택 중과' : (t.is1hh ? '1세대 1주택 고가주택' : '일반 과세'), '과세 양도차익', num(t.taxableGain) + '원') +
+      shKv('장기보유특별공제 (' + pct(t.lthdRate * 100) + '%)', num(t.lthd) + '원', '기본공제', num(t.basic) + '원') +
+      shKv('과세표준', num(t.base) + '원', '세율', pct(t.rate * 100) + '%' + (t.addRate ? ' + 중과 ' + pct(t.addRate * 100) + '%p' : '')) +
+      shKv('양도소득세', num(t.incomeTax) + '원', '지방소득세(10%)', num(t.localTax) + '원') +
+      shKv('양도세 합계', num(t.totalTax) + '원', '매도 정산 참고(순수령)', num(t.netProceeds) + '원') +
+      '</table></div>';
+  }
+
+  /* 4. 잔금 부대비용·자금계획 */
+  if (f.price > 0) {
+    h += '<div class="sh-sec"><h3>4. 잔금일 부대비용 총합 및 자기자본 · 대출 자금계획</h3>' +
+      '<table class="sh-kv">' +
+      shKv('잔금일 부대비용 총합', num(f.closingCosts) + '원', f.isLease ? '보증금' : '잔금', num(f.isLease ? f.price : f.balance) + '원') +
+      (f.isLease ? shKv('초기 부대비용', num(f.closingCosts) + '원', '입주 초기 필요자금', num(f.totalNeed) + '원') :
+        (shKv('계약금(기납)', num(f.contractDeposit) + '원', '취득세 등', num(a.total) + '원') +
+         shKv('등기비용', num(r.total) + '원', '중개보수·기타', num(b.total + toInt(sc.etcCost)) + '원') +
+         shKv('잔금일 필요자금', num(f.totalNeed) + '원', '자기자본', num(f.equity) + '원'))) +
+      shKv('대출금액', num(f.loan) + '원', '조달 합계', num(f.funding) + '원') +
+      shKv('부족 / 여유', gapLabel(f.gap), '자기자본 비율', pct(f.ownRatio) + '%') +
+      shKv('월 상환액(' + REPAY_KO[f.repay] + ')', num(f.monthly) + '원', '총 이자', num(f.totalInterest) + '원') +
+      (f.isLease && f.monthlyRent > 0 ? shKv('월세', num(f.monthlyRent) + '원', '월 주거비(참고)', num(f.monthly + f.monthlyRent) + '원') : '') +
+      '</table></div>';
+    h += '<div class="sh-net"><div><div class="sh-net-l">잔금일 부대비용 총합 = ' + (f.isLease ? '중개보수 + 기타 초기비용' : '취득세 등 + 등기비용 + 중개보수 + 기타') + '</div>' +
+      '<div class="sh-net-h">잔금일 필요자금 ' + num(f.totalNeed) + '원 · ' + esc(gapLabel(f.gap)) + ' · 월 상환액 ' + num(f.monthly) + '원</div></div>' +
+      '<div class="sh-net-r"><strong>' + num(f.closingCosts) + '원</strong></div></div>';
+  }
+  h += '<div class="sh-note">※ 이 견적서는 입력값을 기준으로 복비세금킷 BrokerTaxKit v1.0이 자동 계산한 참고 자료이며 법률·세무·대출 자문이 아닙니다. 중개보수 상한요율·한도액은 공인중개사법 시행규칙 별표 1·2(2021.10.19 시행) 기준이며 실제 금액은 상한 이내 협의·시도 조례로 정해집니다. 취득세·지방교육세·농어촌특별세는 지방세법·농어촌특별세법을, 생애최초 감면은 지방세특례제한법 제36조의3(200만 원 한도)을 단순화한 추정치입니다. 국민주택채권 할인율은 잔금일 고시 할인율로 다시 계산하세요. 인지세·등기수수료·법무사 보수는 인지세법·수수료규칙·대한법무사협회 보수기준 상한을 참고한 추정치입니다. 양도소득세는 세율·장기보유특별공제·1세대 1주택 비과세·다주택 중과를 단순화한 추정치이므로 실제 세액은 세무대리인·관할 세무서 확인이 필요합니다. · 입력 내용은 이 브라우저에만 저장되며 서버로 전송되지 않습니다.</div>';
+  return h;
+}
+var LAST_SHEETS = 0;
+function renderSheet(){
+  var host = $('sheetHost');
+  if (!S.scenarios.length) { host.innerHTML = ''; LAST_SHEETS = 0; return fitCheck(); }
+  var total = S.scenarios.length;
+  host.innerHTML = S.scenarios.map(function(sc, i){
+    var c = calcScenario(sc);
+    return '<div class="sheetWrap"><div class="sheet" data-sid="' + esc(sc.id) + '">' + sheetHtml(sc, c, i, total) + (WM ? '<div class="sh-wm">' + esc(WM) + '</div>' : '') + '</div></div>';
+  }).join('');
+  LAST_SHEETS = total;
+  return fitCheck();
+}
+function fitCheck(){
+  var wraps = document.querySelectorAll('#sheetHost .sheetWrap');
+  var n = wraps.length, total = 0, maxP = 0;
+  Array.prototype.forEach.call(wraps, function(w){
+    var sh = w.querySelector('.sheet');
+    var p = Math.max(1, Math.ceil((sh.scrollHeight - 8) / 1122));
+    total += p;
+    if (p > maxP) maxP = p;
+  });
+  if (!n) total = 1;
+  $('printInfo').textContent = 'A4 210×297mm · 시나리오 ' + LAST_SHEETS + '건 · 예상 ' + total + '쪽';
+  var fw = $('fitWarn');
+  if (n && total > n) {
+    fw.hidden = false; fw.className = 'infobox bad';
+    fw.textContent = '예상 ' + total + '쪽으로 시나리오 수(' + n + '건)보다 많습니다. 긴 산출 내역으로 한 장을 넘는 시나리오가 있으니 미리보기에서 잘림이 없는지 확인하세요.';
+  } else if (n) {
+    fw.hidden = false; fw.className = 'infobox ok';
+    fw.textContent = '시나리오 ' + n + '건 — 각 1쪽(A4)에 들어갑니다. 인쇄 미리보기에서 잘림이 없는지 한 번 확인하세요.';
+  } else { fw.hidden = true; }
+  return { pages: maxP, total: total, sheets: n };
+}
+
+/* ================= 저장 · CSV · JSON ================= */
+function csvSafe(v){
+  var s = String(v == null ? '' : v);
+  if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+  if (/[",\r\n]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
+  return s;
+}
+var CSV_HEAD = ['No', '시나리오', '거래유형', '주택유형', '거래금액', '월세', '환산보증금', '주택수', '전용면적85초과', '생애최초',
+  '중개보수구간', '상한요율(%)', '법정상한액', '협의율(%)', '협의중개보수', '부가세율(%)', '부가세', '중개보수합계',
+  '취득세율(%)', '취득세', '생애최초감면', '지방교육세', '농어촌특별세', '취득세합계',
+  '국민주택채권매입액', '채권할인비용', '인지세', '등기신청수수료', '법무사보수', '등기비용합계', '기타취득비', '잔금일부대비용총합',
+  '양도가액', '양도차익', '장기보유특별공제', '양도세과세표준', '양도소득세', '양도세지방소득세', '양도세합계',
+  '잔금', '잔금일필요자금', '자기자본', '대출금액', '부족여유', '월상환액', '총이자'];
+function buildCompareCsv(){
+  var lines = [CSV_HEAD.map(csvSafe).join(',')];
+  var tot = { closing: 0, need: 0, equity: 0, loan: 0, gap: 0, tax: 0 };
+  S.scenarios.forEach(function(sc, idx){
+    var c = calcScenario(sc);
+    var b = c.broker, a = c.acq, r = c.reg, t = c.transfer, f = c.fund;
+    var row = [String(idx + 1), sc.name, DEAL_KO[sc.dealType], PROP_KO[sc.propType], numStr(sc.price), numStr(sc.monthly),
+      numStr(b.amount), HOUSE_KO[sc.houseCount], sc.area85 ? '초과' : '이하', sc.lifeFirst ? 'Y' : 'N',
+      b.bracket, numPlain(b.maxRatePct), numStr(b.feeMax), numPlain(b.negRatePct), numStr(b.negFee), numPlain(b.vatRate), numStr(b.vat), numStr(b.total),
+      numPlain(a.acqRatePct), numStr(a.base), numStr(a.discount), numStr(a.edu), numStr(a.farm), numStr(a.total),
+      numStr(r.bondAmount), numStr(r.bondDiscount), numStr(r.stamp), numStr(r.regFee), numStr(r.lawyerFee), numStr(r.total), numStr(sc.etcCost), numStr(c.closingCosts),
+      numStr(t.sell), numStr(t.gain), numStr(t.lthd), numStr(t.base), numStr(t.incomeTax), numStr(t.localTax), numStr(t.totalTax),
+      numStr(f.balance), numStr(f.totalNeed), numStr(f.equity), numStr(f.loan), gapPlain(f.gap), numStr(f.monthly), numStr(f.totalInterest)];
+    lines.push(row.map(csvSafe).join(','));
+    tot.closing += c.closingCosts; tot.need += f.totalNeed; tot.equity += f.equity; tot.loan += f.loan;
+    tot.gap += Math.max(0, f.gap); tot.tax += t.totalTax;
+  });
+  lines.push('');
+  lines.push(['[요약]', '작성일', S.settings.date || todayYmd(), '시나리오', S.scenarios.length + '건'].map(csvSafe).join(','));
+  lines.push(['[요약]', '잔금일 부대비용 합계', tot.closing + '원', '잔금일 필요자금 합계', tot.need + '원', '양도세 합계', tot.tax + '원'].map(csvSafe).join(','));
+  lines.push(['[요약]', '자기자본 합계', tot.equity + '원', '대출 합계', tot.loan + '원', '부족 합계', tot.gap + '원'].map(csvSafe).join(','));
+  return '\ufeff' + lines.join('\r\n') + '\r\n';
+}
+function jsonPayload(){
+  return { app: 'brokertax-kit', v: 1, exportedAt: new Date().toISOString(), settings: S.settings, activeId: S.activeId, scenarios: S.scenarios };
+}
+function downloadText(name, text, mime){
+  var blob = new Blob([text], { type: (mime || 'text/plain') + ';charset=utf-8' });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url; a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ try { URL.revokeObjectURL(url); } catch(e){} }, 1500);
+}
+function exportCsv(){
+  if (DEMO) return;
+  downloadText('BrokerTaxKit_거래비용비교_' + todayYmd() + '.csv', buildCompareCsv(), 'text/csv');
+  toast('거래비용 비교 CSV를 내려받았습니다 (' + S.scenarios.length + '건).');
+}
+function exportJson(){
+  if (DEMO) return;
+  downloadText('BrokerTaxKit_백업_' + todayYmd() + '.json', JSON.stringify(jsonPayload(), null, 2), 'application/json');
+  toast('JSON 백업을 내려받았습니다.');
+}
+function importJsonText(text){
+  var o;
+  try { o = JSON.parse(String(text)); } catch(e){ toast('JSON 파일을 읽을 수 없습니다.'); return false; }
+  if (!o || typeof o !== 'object' || o.app !== 'brokertax-kit') { toast('이 도구의 JSON 백업 파일이 아닙니다.'); return false; }
+  if (o.v !== 1) { toast('지원하지 않는 백업 버전입니다.'); return false; }
+  if (!Array.isArray(o.scenarios) || !o.scenarios.length) { toast('백업 파일에 시나리오 자료가 없습니다.'); return false; }
+  var scs = normalizeScenarios(o.scenarios);
+  if (DEMO && scs.length > LIM_SC) scs = scs.slice(0, LIM_SC);
+  if (!scs.length) { toast('백업 파일에 시나리오 자료가 없습니다.'); return false; }
+  var aid = (typeof o.activeId === 'string' && scs.some(function(x){ return x.id === o.activeId; })) ? o.activeId : scs[0].id;
+  S = { settings: normalizeSettings(o.settings), scenarios: scs, activeId: aid };
+  delScId = null;
+  saveAll();
+  syncFormUI(); renderAll();
+  toast('JSON 백업을 복원했습니다 (시나리오 ' + S.scenarios.length + '건).');
+  return true;
+}
+function resetAll(){
+  try { localStorage.removeItem(LS_SET); localStorage.removeItem(LS_SC); localStorage.removeItem(LS_ACTIVE); } catch(e){}
+  S = { settings: normalizeSettings({}), scenarios: [ normalizeScenario({ id: 's1' }, 0) ], activeId: 's1' };
+  delScId = null;
+  saveAll();
+  syncFormUI(); renderAll();
+  toast('모든 데이터를 초기화했습니다.');
+}
+
+/* ================= 시나리오 조작 ================= */
+function nextScId(){
+  var n = S.scenarios.length + 1, id;
+  do { id = 's' + n; n++; } while (S.scenarios.some(function(x){ return x.id === id; }));
+  return id;
+}
+function addScenario(){
+  if (S.scenarios.length >= LIM_SC) {
+    toast(MSG.scenarios || ('시나리오는 최대 ' + LIM_SC + '건까지 저장할 수 있습니다.'));
+    return false;
+  }
+  var id = nextScId();
+  var sc = normalizeScenario({ id: id }, S.scenarios.length);
+  S.scenarios.push(sc);
+  S.activeId = id;
+  saveAll();
+  syncFormUI(); renderAll();
+  toast('새 시나리오를 추가했습니다. ②에서 이름과 거래 조건을 입력하세요.');
+  return true;
+}
+function loadScenario(id){
+  if (!S.scenarios.some(function(x){ return x.id === id; })) return false;
+  S.activeId = id; delScId = null;
+  saveActive(); syncFormUI(); renderAll();
+  return true;
+}
+function duplicateScenario(id){
+  var src = null;
+  S.scenarios.forEach(function(x){ if (x.id === id) src = x; });
+  if (!src) return false;
+  if (S.scenarios.length >= LIM_SC) {
+    toast(MSG.scenarios || ('시나리오는 최대 ' + LIM_SC + '건까지 저장할 수 있습니다.'));
+    return false;
+  }
+  var copy = JSON.parse(JSON.stringify(src));
+  copy.id = nextScId();
+  copy.name = (src.name || '시나리오') + ' (복사)';
+  S.scenarios.push(normalizeScenario(copy, S.scenarios.length));
+  S.activeId = copy.id;
+  saveAll(); syncFormUI(); renderAll();
+  toast(copy.name + ' 시나리오를 복제했습니다.');
+  return true;
+}
+function deleteScenario(id){
+  var idx = -1;
+  S.scenarios.forEach(function(x, i){ if (x.id === id) idx = i; });
+  if (idx < 0) return false;
+  if (delScId !== id) {
+    delScId = id; renderScenarios();
+    clearTimeout(delScTimer);
+    delScTimer = setTimeout(function(){ delScId = null; renderScenarios(); }, 4000);
+    return false;
+  }
+  S.scenarios.splice(idx, 1);
+  delScId = null; clearTimeout(delScTimer);
+  if (S.activeId === id || !S.scenarios.some(function(x){ return x.id === S.activeId; })) {
+    S.activeId = S.scenarios.length ? S.scenarios[Math.max(0, idx - 1)].id : '';
+  }
+  if (!S.scenarios.length) { S.scenarios.push(normalizeScenario({ id: 's1' }, 0)); S.activeId = 's1'; }
+  saveAll(); syncFormUI(); renderAll();
+  toast('시나리오를 삭제했습니다.');
+  return true;
+}
+
+/* ================= 공통 갱신 · 토스트 · 인쇄 ================= */
+var FMAP = {
+  dName: ['name', 'str'], dDealType: ['dealType', 'sel'], dPropType: ['propType', 'sel'],
+  dPrice: ['price', 'int'], dMonthly: ['monthly', 'int'], dHouseCount: ['houseCount', 'sel'], dArea85: ['area85', 'area'],
+  dLifeFirst: ['lifeFirst', 'bool'], dMemo: ['memo', 'str'],
+  dNegRate: ['negRate', 'num'], dVatType: ['vatType', 'sel'], dVatRate: ['vatRate', 'num'],
+  dStdPrice: ['stdPrice', 'int'], dRegion: ['region', 'sel'], dDiscount: ['discountRate', 'num'], dRegMethod: ['regMethod', 'sel'], dLawyer: ['lawyer', 'bool'],
+  dSellPrice: ['sellPrice', 'int'], dHoldYears: ['holdYears', 'int'], dLiveYears: ['liveYears', 'int'], dMultiHeavy: ['multiHeavy', 'bool'],
+  dContract: ['contractDeposit', 'int'], dEtcCost: ['etcCost', 'int'], dEquity: ['equity', 'int'], dLoan: ['loan', 'int'],
+  dLoanRate: ['loanRate', 'num'], dLoanTerm: ['loanTerm', 'int'], dRepay: ['repay', 'sel']
+};
+var SMAP = { sOffice: ['office', 'str'], sAgent: ['agent', 'str'], sTel: ['tel', 'str'], sClient: ['client', 'str'], sDate: ['date', 'ymd'] };
+function applyField(id, el){
+  var sc = activeScenario(), m = FMAP[id];
+  if (!m) return;
+  var k = m[0], t = m[1];
+  if (t === 'str') sc[k] = String(el.value == null ? '' : el.value).slice(0, (id === 'dMemo') ? 150 : 80);
+  else if (t === 'int') sc[k] = clamp(toInt(el.value), 0, MAX_AMOUNT);
+  else if (t === 'num') sc[k] = Math.max(0, toNum(el.value));
+  else if (t === 'bool') sc[k] = !!el.checked;
+  else if (t === 'area') sc[k] = (el.value === '1');
+  else if (t === 'sel') sc[k] = el.value;
+  if (id === 'dNegRate') sc.negRate = clamp(sc.negRate, 0, 10);
+  if (id === 'dVatRate') sc.vatRate = clamp(sc.vatRate, 0, 4);
+  if (id === 'dDiscount') sc.discountRate = clamp(sc.discountRate, 0, 50);
+  if (id === 'dLoanRate') sc.loanRate = clamp(sc.loanRate, 0, 30);
+  if (id === 'dLoanTerm') sc.loanTerm = clamp(Math.round(sc.loanTerm || 30), 1, 50);
+  if (id === 'dHoldYears' || id === 'dLiveYears') sc[k] = clamp(Math.round(sc[k]), 0, 60);
+  saveScenarios();
+}
+function applySetting(id, el){
+  var m = SMAP[id];
+  if (!m) return;
+  var v = String(el.value == null ? '' : el.value);
+  S.settings[m[0]] = (m[1] === 'ymd') ? (isYmd(v) ? v : '') : v.slice(0, id === 'sOffice' ? 80 : (id === 'sTel' ? 30 : 40));
+  saveSettings();
+}
+function refreshComputed(){
+  var sc = activeScenario();
+  var c = calcScenario(sc);
+  renderScenarios();
+  renderBroker(sc, c);
+  renderAcq(sc, c);
+  renderTransfer(sc, c);
+  renderFund(sc, c);
+  renderCompare();
+  renderSheet();
+  var chips = document.querySelectorAll('#negChips .chipbtn');
+  Array.prototype.forEach.call(chips, function(ch){
+    var on = false, k = ch.getAttribute('data-neg');
+    if (k === 'max') on = !(toNum(sc.negRate) > 0);
+    else if (toNum(sc.negRate) > 0 && c.broker.maxRatePct > 0) {
+      var want = Math.round(c.broker.maxRatePct * (Number(k) / 100) * 100) / 100;
+      on = Math.abs(toNum(sc.negRate) - want) < 0.005;
+    }
+    ch.className = 'chipbtn' + (on ? ' on' : '');
+  });
+}
+function scheduleRefresh(){
+  clearTimeout(_deferT);
+  _deferT = setTimeout(function(){ refreshComputed(); }, 0);
+}
+function renderAll(){
+  syncFormUI();
+  refreshComputed();
+}
+function toast(msg){
+  var t = $('toast');
+  t.textContent = String(msg == null ? '' : msg);
+  t.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove('on'); }, 2800);
+}
+function doPrint(){ try { window.print(); } catch(e){} }
+
+/* ================= 이벤트 ================= */
+function bind(){
+  Object.keys(FMAP).forEach(function(id){
+    var el = $(id);
+    if (!el) return;
+    var t = FMAP[id][1];
+    if (t === 'sel' || t === 'bool' || t === 'area') {
+      el.addEventListener('change', function(){ applyField(id, el); syncFormUI(); refreshComputed(); });
+    } else {
+      el.addEventListener('input', function(){ applyField(id, el); refreshComputed(); });
+      el.addEventListener('change', function(){ applyField(id, el); scheduleRefresh(); });
+    }
+  });
+  Object.keys(SMAP).forEach(function(id){
+    var el = $(id);
+    if (!el) return;
+    el.addEventListener('input', function(){ applySetting(id, el); scheduleRefresh(); });
+    el.addEventListener('change', function(){ applySetting(id, el); scheduleRefresh(); });
+  });
+  $('negChips').addEventListener('click', function(ev){
+    var b = ev.target && ev.target.closest ? ev.target.closest('button[data-neg]') : null;
+    if (!b) return;
+    var sc = activeScenario();
+    var c = brokerCalc(sc);
+    var k = b.getAttribute('data-neg');
+    if (k === 'max' || !(c.maxRatePct > 0)) sc.negRate = 0;
+    else sc.negRate = Math.round(c.maxRatePct * (Number(k) / 100) * 100) / 100;
+    saveScenarios();
+    syncFormUI(); refreshComputed();
+    toast(sc.negRate > 0 ? ('협의율 ' + pct(sc.negRate) + '%로 설정했습니다 (상한 ' + pct(c.maxRatePct) + '%).') : '협의율을 비워 상한요율 그대로 계산합니다.');
+  });
+  $('scNewBtn').addEventListener('click', addScenario);
+  $('scList').addEventListener('click', function(ev){
+    var b = ev.target && ev.target.closest ? ev.target.closest('button[data-sact]') : null;
+    if (!b) return;
+    var id = b.getAttribute('data-id'), act = b.getAttribute('data-sact');
+    if (act === 'load') loadScenario(id);
+    else if (act === 'dup') duplicateScenario(id);
+    else if (act === 'del') deleteScenario(id);
+  });
+  $('printBtn').addEventListener('click', doPrint);
+  $('printBtn2').addEventListener('click', doPrint);
+  $('sampleBtn').addEventListener('click', onSampleClick);
+  $('resetBtn').addEventListener('click', function(){ $('resetConfirm').hidden = false; });
+  $('resetYes').addEventListener('click', function(){ $('resetConfirm').hidden = true; resetAll(); });
+  $('resetNo').addEventListener('click', function(){ $('resetConfirm').hidden = true; });
+  var csvBtn = $('csvBtn'); if (csvBtn) csvBtn.addEventListener('click', exportCsv);
+  var jsonBtn = $('jsonBtn'); if (jsonBtn) jsonBtn.addEventListener('click', exportJson);
+  var jsonFile = $('jsonFile');
+  if (jsonFile) jsonFile.addEventListener('change', function(){
+    var f = jsonFile.files && jsonFile.files[0];
+    if (!f) return;
+    var fr = new FileReader();
+    fr.onload = function(){ importJsonText(String(fr.result || '')); jsonFile.value = ''; };
+    fr.onerror = function(){ toast('파일을 읽을 수 없습니다.'); jsonFile.value = ''; };
+    fr.readAsText(f);
+  });
+  document.addEventListener('click', function(ev){
+    var el = ev.target && ev.target.closest ? ev.target.closest('[data-lock]') : null;
+    if (el) toast(MSG[el.getAttribute('data-lock')] || MSG.lock || '잠겨 있습니다.');
+  });
+  var dr = $('demo' + 'Reset');
+  if (dr) dr.addEventListener('click', function(){
+    try { localStorage.removeItem(LS_SET); localStorage.removeItem(LS_SC); localStorage.removeItem(LS_ACTIVE); } catch(e){}
+    location.reload();
+  });
+  var rz = null;
+  window.addEventListener('resize', function(){ clearTimeout(rz); rz = setTimeout(fitCheck, 90); });
+}
+function onSampleClick(){
+  var sc = activeScenario();
+  var hasData = S.scenarios.length > 1 || !!(sc && (sc.name || sc.price)) || !!(S.settings.office || S.settings.client);
+  if (hasData && !sampleArmed) {
+    sampleArmed = true;
+    toast('한 번 더 누르면 예시로 바꿉니다 — 지금 입력한 자료는 사라집니다.');
+    clearTimeout(sampleTimer);
+    sampleTimer = setTimeout(function(){ sampleArmed = false; }, 4000);
+    return;
+  }
+  sampleArmed = false; clearTimeout(sampleTimer);
+  applySample();
+}
+function applySample(){
+  var s = sampleState();
+  var scs = normalizeScenarios(s.scenarios);
+  if (DEMO) scs = scs.slice(0, LIM_SC);
+  S = { settings: normalizeSettings(s.settings), scenarios: scs, activeId: scs[0].id };
+  delScId = null;
+  saveAll(); syncFormUI(); renderAll();
+  toast('예시를 불러왔습니다 — 시나리오 ' + S.scenarios.length + '건');
+  return true;
+}
+
+function init(){
+  loadState();
+  bind();
+  syncFormUI();
+  refreshComputed();
+  window.__BT__ = {
+    isDemo: function(){ return DEMO; },
+    state: function(){ return S; },
+    activeScenario: activeScenario,
+    calcScenario: calcScenario,
+    brokerCalc: brokerCalc,
+    acqCalc: acqCalc,
+    regCalc: regCalc,
+    transferCalc: transferCalc,
+    fundCalc: fundCalc,
+    dealAmountOf: dealAmountOf,
+    brokerBracket: brokerBracket,
+    regionRates: regionRates,
+    stampDuty: stampDuty,
+    lawyerBaseFee: lawyerBaseFee,
+    bracketOf: bracketOf,
+    buildCompareCsv: buildCompareCsv,
+    csvSafe: csvSafe,
+    jsonPayload: jsonPayload,
+    importJsonText: importJsonText,
+    applySample: applySample,
+    sampleState: sampleState,
+    resetAll: resetAll,
+    addScenario: addScenario,
+    loadScenario: loadScenario,
+    duplicateScenario: duplicateScenario,
+    deleteScenario: deleteScenario,
+    renderAll: renderAll,
+    refreshComputed: refreshComputed,
+    fitCheck: fitCheck,
+    setToday: setToday,
+    todayYmd: todayYmd,
+    toKrwWords: toKrwWords,
+    num: num,
+    pct: pct,
+    normalizeScenario: normalizeScenario,
+    normalizeScenarios: normalizeScenarios,
+    normalizeSettings: normalizeSettings,
+    DEAL_KO: DEAL_KO, PROP_KO: PROP_KO, HOUSE_KO: HOUSE_KO, CSV_HEAD: CSV_HEAD,
+    LS_SET: LS_SET, LS_SC: LS_SC, LS_ACTIVE: LS_ACTIVE, LIM_SC: LIM_SC, MAX_SC: MAX_SC
+  };
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+else init();
+})();
+
+</script>
+<!--TB-FUNNEL-->
+<section class="tbf" id="tbFunnel" aria-label="정식판 구매 안내">
+<style>
+.tbf{max-width:1120px;margin:18px auto 0;padding:0 12px 8px;font-family:inherit;color:#0f1b2d;line-height:1.6;text-align:left}
+.tbf *{box-sizing:border-box}
+.tbf-card{border:1px solid #d9e3ee;border-radius:16px;background:#ffffff;padding:18px 16px;box-shadow:0 8px 22px rgba(15,27,45,.06)}
+.tbf-kicker{display:inline-block;font-size:12px;font-weight:800;color:#0e5b48;background:#e8f7f0;border:1px solid #bfe3d4;border-radius:999px;padding:4px 10px;margin:0 0 10px}
+.tbf h2{font-size:20px;line-height:1.3;margin:0 0 6px;letter-spacing:-.02em;color:#0f1b2d}
+.tbf-sub{font-size:13.5px;color:#475569;margin:0 0 12px}
+.tbf-trust{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:0;margin:0 0 14px}
+.tbf-trust li{font-size:12.5px;font-weight:700;color:#0f1b2d;background:#f3f7fb;border:1px solid #dbe5f0;border-radius:10px;padding:8px 10px;min-width:0;word-break:keep-all}
+.tbf-cmp{width:100%;border-collapse:collapse;margin:0 0 14px;font-size:12.5px;table-layout:fixed}
+.tbf-cmp th,.tbf-cmp td{border:1px solid #dbe5f0;padding:8px 8px;text-align:left;vertical-align:top;word-break:keep-all;overflow-wrap:anywhere}
+.tbf-cmp thead th{background:#f3f7fb;font-size:12px}
+.tbf-cmp th:first-child{width:24%}
+.tbf-cmp .win{background:#f1fbf6;font-weight:800;color:#0e5b48}
+.tbf-btns{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 8px}
+.tbf-btns a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 18px;border-radius:12px;font-size:14.5px;font-weight:900;text-decoration:none;text-align:center;line-height:1.35}
+.tbf-buy{flex:1 1 260px;background:#0e5b48;color:#ffffff !important}
+.tbf-alt{flex:1 1 160px;border:1px solid #c2d0dd;background:#ffffff;color:#0f1b2d !important}
+.tbf-note{font-size:11.5px;color:#64748b;margin:0}
+.tbf-faq{margin:14px 0 0;border-top:1px dashed #d9e3ee;padding-top:12px}
+.tbf-faq h3{font-size:15px;margin:0 0 6px;color:#0f1b2d}
+.tbf-faq details{border:1px solid #dbe5f0;border-radius:10px;padding:10px 12px;margin:6px 0;background:#fbfdff}
+.tbf-faq summary{font-size:13px;font-weight:800;cursor:pointer;color:#0f1b2d}
+.tbf-faq details p{font-size:12.5px;color:#475569;margin:6px 0 0}
+@media(max-width:600px){.tbf-trust{grid-template-columns:1fr}.tbf h2{font-size:18px}.tbf-cmp{font-size:11.5px}.tbf-cmp th,.tbf-cmp td{padding:6px 6px}}
+#tbSticky{position:fixed;left:0;right:0;bottom:0;z-index:9999;display:none;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid #d9e3ee;box-shadow:0 -6px 18px rgba(15,27,45,.12);font-family:inherit;text-align:left}
+#tbSticky.on{display:block}
+#tbSticky .in{max-width:1120px;margin:0 auto;display:flex;align-items:center;gap:8px}
+#tbSticky .tx{flex:1 1 auto;min-width:0;font-size:12px;line-height:1.35;color:#0f1b2d;font-weight:700;overflow:hidden;text-overflow:ellipsis}
+#tbSticky .tx b{display:block;font-size:13px;color:#0e5b48}
+#tbSticky a.go{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:10px;background:#0e5b48;color:#ffffff !important;font-size:13.5px;font-weight:900;text-decoration:none;white-space:nowrap}
+#tbSticky button.x{flex:0 0 auto;width:36px;height:44px;border:0;background:transparent;color:#64748b;font-size:18px;cursor:pointer}
+@media print{#tbSticky{display:none !important}}
+</style>
+<div class="tbf-card">
+  <span class="tbf-kicker">정식판 9,000원 · 1회 결제 · 평생 사용</span>
+  <h2>복비세금킷 정식판 — 체험판에서 확인하셨다면, 이제 제한 없이 쓰세요.</h2>
+  <p class="tbf-sub">설치·회원가입 없이 파일 하나로 동작합니다. 체험판의 모든 제한이 풀리고, 결제 후 바로 내려받아 지금부터 계속 씁니다.</p>
+  <ul class="tbf-trust">
+    <li>✓ 결제 즉시 다운로드 (크티)</li>
+    <li>✓ 1회 결제 · 평생 사용</li>
+    <li>✓ 설치·회원가입 없음</li>
+    <li>✓ 입력 자료 서버 전송 0</li>
+  </ul>
+  <table class="tbf-cmp">
+    <thead><tr><th>비교</th><th>체험판 (무료)</th><th class="win">정식판 (9,000원)</th></tr></thead>
+    <tbody>
+      <tr><td>가격</td><td>0원</td><td class="win">9,000원 · 1회 결제</td></tr>
+      <tr><td>사용 기간</td><td>무제한</td><td class="win">평생 소장 (파일 1개)</td></tr>
+      <tr><td>기능 제한</td><td>일부 제한·체험판 표시</td><td class="win">모든 제한 해제</td></tr>
+      <tr><td>받는 방법</td><td>지금 이 페이지</td><td class="win">크티 결제 즉시 다운로드 · 코드마켓 평일 24시간 이내 전달</td></tr>
+      <tr><td>설치·회원가입</td><td>없음</td><td class="win">없음 (동일)</td></tr>
+    </tbody>
+  </table>
+  <div class="tbf-btns">
+    <a class="tbf-buy" href="https://ctee.kr/item/store/130829" target="_blank" rel="noopener">크티에서 구매 — 9,000원 (즉시 다운로드) →</a>
+    <a class="tbf-alt" href="https://code-market.kr/resources/복비세금킷-법정-중개보수-복비-상한-취득세-등기비용-양도세-자동-계산-잔금-자금계획표-a4-거래비용--9ul3" target="_blank" rel="noopener">코드마켓에서 보기</a>
+  </div>
+  <p class="tbf-note">크티: 결제 즉시 다운로드 · 코드마켓: 결제 확인 후 평일 24시간 이내 판매자 전달 · 문의·환불은 판매처 규정 기준입니다.</p>
+  <div class="tbf-faq"><h3>구매 전 자주 묻는 질문</h3><details><summary>정식판은 어떻게 받나요?</summary><p>크티에서는 결제 즉시 다운로드로 받고, 코드마켓에서는 결제 확인 후 평일 24시간 이내에 판매자가 전달합니다. 받은 파일 하나를 브라우저에서 열면 바로 씁니다.</p></details><details><summary>설치나 회원가입이 필요한가요?</summary><p>아니요. 설치·회원가입·로그인 없이 브라우저에서 파일 하나만 열면 됩니다.</p></details><details><summary>어떤 기기에서 쓸 수 있나요?</summary><p>PC·태블릿·휴대폰의 최신 브라우저에서 동작합니다. 현장에서 휴대폰으로 열어 바로 쓸 수 있습니다.</p></details><details><summary>입력한 자료는 서버로 전송되나요?</summary><p>아니요. 모든 계산과 처리는 지금 쓰는 브라우저 안에서만 이루어지고 서버로 전송되지 않습니다.</p></details><details><summary>결제 후 환불·문의는 어떻게 하나요?</summary><p>결제·환불은 판매처(크티·코드마켓)의 규정에 따르며, 상품 문의는 판매처 메시지로 남겨 주세요.</p></details></div>
+</div>
+</section>
+<!--/TB-FUNNEL-->
+
+<!--TB-SIBLINGS-->
+<section class="tbsib" id="siblings" aria-label="함께 쓰는 무료 도구">
+  <h2>함께 쓰는 무료 도구</h2>
+  <p class="tbsib-lead">같이 쓰면 좋은 도구입니다. 모두 설치·회원가입 없이 브라우저에서만 동작하고, 입력 내용은 서버로 전송되지 않습니다.</p>
+  <div class="tbsib-grid">
+    <a class="tbsib-item" href="https://ellootools.com/quotekit-demo/" target="_blank" rel="noopener"><b>견적킷 QuoteKit</b><span>시공·인테리어 견적서 — 원가·마진·부가세·한글 금액과 A4 견적서 PDF</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/launchcheck/" target="_blank" rel="noopener"><b>LaunchCheck</b><span>출시 전 개인정보 처리방침·AI 고지 초안과 점검 결과</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/receiptkit/" target="_blank" rel="noopener"><b>영수증킷 ReceiptKit</b><span>영수증·카드내역을 경비 CSV로 — 계약서 위험 조항도 표시</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/fieldlog/" target="_blank" rel="noopener"><b>현장로그 FieldLog</b><span>현장 사진을 넣으면 사진+설명이 정리된 A4 작업일지 PDF</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/shiftcheck/" target="_blank" rel="noopener"><b>ShiftCheck</b><span>3교대 근무표의 중복·최소 휴식·주휴 위반을 브라우저에서 검사</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/yearend-kit/" target="_blank" rel="noopener"><b>연말정산 서류 취합</b><span>직원별 제출 현황과 독촉 문구 — 주민등록번호·금액 저장 없음</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/bidmargin/" target="_blank" rel="noopener"><b>낙찰계산킷 BidMargin Kit</b><span>경매 입찰 전 실질 총매입원가·취득세·최대 입찰가 계산</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/sellerpick/" target="_blank" rel="noopener"><b>셀러픽킷 SellerPick Kit</b><span>상품명 SEO·썸네일 규격·마진·손익분기 ROAS·상품 CSV 정리</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/datapick/" target="_blank" rel="noopener"><b>데이터픽킷 DataPick Kit</b><span>SEO 점검·표 추출·CSV 병합·PDF 병합과 텍스트 추출</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/orderkit/" target="_blank" rel="noopener"><b>발주변환킷 OrderKit</b><span>의뢰사 주문 표를 5대 택배사 CSV로 — 합포장·수식 방어</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/sessionkit/" target="_blank" rel="noopener"><b>회차킷 SessionKit</b><span>학원·필라테스 수강권 회차·출결·홀딩·미납 관리</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/subtitlekit/" target="_blank" rel="noopener"><b>자막픽킷 SubtitlePick Kit</b><span>SRT·VTT 자막 오류 진단·싱크·줄바꿈·용어 일괄 치환</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/adcheck/" target="_blank" rel="noopener"><b>협찬검수킷 AdCheckKit</b><span>공정위 표시 문구·위험 표현 87종·UTM/QR·해시태그 검수</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/rentkit/" target="_blank" rel="noopener"><b>임대정산킷 RentKit</b><span>호실 계약·관리비 안분·월세 수납·퇴실 정산 — 개인 임대인</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/laborcheck/" target="_blank" rel="noopener"><b>노무계약킷 LaborCheckKit</b><span>주휴·연차·퇴직금·4대보험 실수령·표준근로계약서 A4 인쇄</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/detailcut/" target="_blank" rel="noopener"><b>상세컷킷 DetailCutKit</b><span>상세페이지 긴 이미지 자동 분할·여백 트리밍·용량 최적화</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/clubsplit/" target="_blank" rel="noopener"><b>총무정산킷 ClubSplitKit</b><span>동호회·모임 회비·지출 더치페이·미납 독촉문·A4 정산표</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/lessonroll/" target="_blank" rel="noopener"><b>회차출결킷 LessonRollKit</b><span>공부방·PT·미용실 회차권 차감·보강·재등록 문자</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/freebill/" target="_blank" rel="noopener"><b>프리랜서정산킷 FreeBillKit</b><span>3.3% 원천징수·분할 입금·미수금 독촉·A4 견적서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/sitedoc/" target="_blank" rel="noopener"><b>현장공무킷 SiteDocKit</b><span>작업일보·일용직 노무비(15만 원 공제)·자재검수·A4 사진대지</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/menumargin/" target="_blank" rel="noopener"><b>메뉴마진킷 MenuMarginKit</b><span>카페·음식점 메뉴 원가·배달 수수료 반영 실마진과 목표 마진 역산</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/shiftroster/" target="_blank" rel="noopener"><b>교대근무킷 ShiftRosterKit</b><span>3교대 근무표·주휴·야간·연장수당·4대보험·A4 급여명세서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/receipt2csv/" target="_blank" rel="noopener"><b>Receipt2CSV (EN)</b><span>영수증 사진을 QuickBooks·Xero용 CSV로 바꾸는 글로벌 도구</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/importmargin/" target="_blank" rel="noopener"><b>직구마진킷 ImportMarginKit</b><span>해외구매대행 원가·관세·부가세·마켓 수수료·마진 계산</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/docform/" target="_blank" rel="noopener"><b>서식문서킷 DocFormKit</b><span>재직·경력·퇴직증명서·위임장·차용증·합의서 12종 A4 문서 즉시 인쇄</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/aptadmin/" target="_blank" rel="noopener"><b>단지관리킷 AptAdminKit</b><span>아파트 시설점검·하자보수·장기수선충당금·비교견적·A4 보고서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/revisit/" target="_blank" rel="noopener"><b>예약리콜킷 RevisitKit</b><span>미용실·네일 1인샵 시술 주기 리콜·정액권 잔액·카톡 문구 관리</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/localpdf/" target="_blank" rel="noopener"><b>로컬PDF킷 LocalPDFKit</b><span>PDF 합치기·나누기·회전·워터마크·이미지 PDF — 서버 업로드 0</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/cardnews/" target="_blank" rel="noopener"><b>카드뉴스킷 CardNewsKit</b><span>1080×1080·1080×1350 인스타·블로그 카드뉴스 제작과 PNG·ZIP 저장</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/biztrip/" target="_blank" rel="noopener"><b>출장경비킷 BizTripKit</b><span>출장 유류비·통행료·숙박·식대 정산과 A4 지출결의서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/giftledger/" target="_blank" rel="noopener"><b>경조사맞교환킷 GiftLedgerKit</b><span>축의금·부의금 장부, 사람별 주고받은 내역 검색과 내 행사 정산</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/propbrief/" target="_blank" rel="noopener"><b>부동산브리핑킷 PropBriefKit</b><span>매물 비교·취득세·중개보수·대출 한도·수익률 계산과 A4 매물 브리핑서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/seatplan/" target="_blank" rel="noopener"><b>행사좌석킷 SeatPlanKit</b><span>결혼식·세미나 하객 좌석 배치·정원 초과 경고·A4 좌석 배치도·안내 명단표 인쇄</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/blurkit/" target="_blank" rel="noopener"><b>사진가림킷 PhotoBlurKit</b><span>얼굴·번호판·주소·계좌번호 가림 + EXIF 위치정보 자동 삭제</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/wagereverse/" target="_blank" rel="noopener"><b>인건비역산킷 WageReverseKit</b><span>실수령액에서 세전 월급·사업주 4대보험·퇴직충당금 역산과 A4 인건비 내역서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/careguide/" target="_blank" rel="noopener"><b>시술안내킷 CareGuideKit</b><span>피부·네일·헤어·필라테스 시술 후 주의사항과 재방문 안내문·A4 안내지</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/freightrate/" target="_blank" rel="noopener"><b>운임단가킷 FreightRateKit</b><span>화물·용달·택배 운임·부피중량·팔레트 적재 계산과 A4 운임 견적서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/tripsplit/" target="_blank" rel="noopener"><b>여행정산킷 TripSplitKit</b><span>다통화 여행 경비·멤버 가중치·최소 송금 경로와 A4 정산서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/foodlabel/" target="_blank" rel="noopener"><b>식자재라벨킷 FoodLabelKit</b><span>식품 표시사항·알레르기 19종·소비기한·영양성분 A4 라벨지 인쇄</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/utmkit/" target="_blank" rel="noopener"><b>마케팅링크킷 UTMKit</b><span>인스타·블로그·유튜브·카톡 UTM 링크 8채널 일괄 생성·규칙 검증·QR 코드</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/legalnotice/" target="_blank" rel="noopener"><b>내용증명킷 LegalNoticeKit</b><span>상황별 8대 내용증명 자동 작성·지연이자 계산·우체국 A4 3통 인쇄</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/studyloop/" target="_blank" rel="noopener"><b>회독오답킷 StudyLoopKit</b><span>에빙하우스 복습(D+1·3·7·14·30)·교재 회독 진도·오답 원인 분석·A4 오답 시험지</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/sitegantt/" target="_blank" rel="noopener"><b>공정일정킷 SiteGanttKit</b><span>공사 공정표 간트차트 자동 생성·휴일 제외·A4 공정표 인쇄</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/grouppay/" target="_blank" rel="noopener"><b>공구입금킷 GroupPayKit</b><span>공구 주문·은행 입금 자동 대조·미입금 독촉 문자·송장 CSV·A4 정산 대장</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/stockexpiry/" target="_blank" rel="noopener"><b>재고기한킷 StockExpiryKit</b><span>재고 입출고·유통기한 D-Day 경보·안전재고 부족·FIFO 출고·A4 발주서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/drivelog/" target="_blank" rel="noopener"><b>차량운행킷 DriveLogKit</b><span>업무용 승용차 운행기록부 자동 작성·업무사용비율·연 1,500만 원 한도 경보·A4 인쇄</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/auctionbid/" target="_blank" rel="noopener"><b>경매역산킷 AuctionBidKit</b><span>경매 입찰 전 배당표·인수권리(대항력)·취득세·최대 입찰가 역산</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/weddingbudget/" target="_blank" rel="noopener"><b>웨딩예산킷 WeddingBudgetKit</b><span>결혼 예산·납부 일정·축의금 회수율·양가 분담·A4 정산표</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/returncs/" target="_blank" rel="noopener"><b>반품정산킷 ReturnCSKit</b><span>귀책별 왕복택배비·부분환불액·고객 CS 답변 문구·A4 정산서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/paystub/" target="_blank" rel="noopener"><b>급여명세킷 PayStubKit</b><span>4대보험·간이세액 자동 급여명세서·연장·야간·휴일·주휴수당·A4 임금명세서</span></a>
+  </div>
+</section>
+<!--/TB-SIBLINGS-->
+
+
+<div id="tbSticky" role="complementary" aria-label="정식판 구매">
+  <div class="in">
+    <div class="tx">복비세금킷 정식판<b>9,000원 · 결제 즉시 다운로드</b></div>
+    <a class="go" href="https://ctee.kr/item/store/130829" target="_blank" rel="noopener">정식판 구매 →</a>
+    <button class="x" type="button" aria-label="닫기">×</button>
+  </div>
+</div>
+<script>
+(function(){
+  try{
+    var bar=document.getElementById('tbSticky'); if(!bar) return;
+    var closed=false;
+    var xb=bar.querySelector('.x'); if(xb) xb.addEventListener('click',function(){closed=true;bar.classList.remove('on');});
+    function vis(el){ if(!el) return false; var r=el.getBoundingClientRect(); return r.top < window.innerHeight && r.bottom > 0; }
+    function upd(){
+      if(closed){return;}
+      var y=window.scrollY||document.documentElement.scrollTop||0;
+      var show=(y>420) && !vis(document.getElementById('tbFunnel')) && !vis(document.getElementById('notify'));
+      if(show) bar.classList.add('on'); else bar.classList.remove('on');
+    }
+    window.addEventListener('scroll',upd,{passive:true});
+    window.addEventListener('resize',upd);
+    upd();
+  }catch(e){}
+})();
+</script>
+<!--/TB-STICKY-->
+
+<!--ELLOO-BRAND-FOOTER-->
+<style>@media print{#ellooBrandFooter{display:none!important}}</style>
+<div id="ellooBrandFooter" style="max-width:1120px;margin:18px auto 0;padding:14px 14px 20px;border-top:1px solid #e2e8f0;color:#64748b;font-family:system-ui,-apple-system,'Malgun Gothic','Apple SD Gothic Neo',sans-serif;font-size:12.5px;line-height:1.7;text-align:center">
+  <b style="color:#0f172a">엘루툴즈 (Elloo Tools)</b> · 공식 사이트 <a href="https://ellootools.com" style="color:#0e5b48;font-weight:700;text-decoration:underline">ellootools.com</a> · 문의 <a href="mailto:ellootools@gmail.com" style="color:#0e5b48;text-decoration:underline">ellootools@gmail.com</a>
+</div>
+<!--/ELLOO-BRAND-FOOTER-->
+</body>
+</html>

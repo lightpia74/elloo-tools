@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Freelance Tax &amp; Quarterly Reserve Kit v1.0 — 1099 &amp; self-employment tax, quarterly estimates &amp; reserve tracker (single HTML)</title>
+<meta name="description" content="Estimate US federal income tax, self-employment tax, QBI and state tax on freelance profit, calculate quarterly estimated tax (Form 1040-ES) due dates and safe harbor, and track income, deductions and a per-quarter tax reserve — 100% offline in one HTML file.">
+<link rel="icon" type="image/webp" href="data:image/webp;base64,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">
+<style>:root{--ink:#0f1b2d;--ink2:#334155;--muted:#64748b;--line:#e2e8f0;--bg:#f4f7fb;--surface:#fff;--navy:#0b1b33;--brand:#0e9f6e;--brand-d:#0a7a55;--brand-soft:#e7f7f1;--amber:#b45309;--amber-bg:#fef3c7;--red:#b91c1c;--red-bg:#fee2e2;--go:#047857;--go-bg:#d1fae5;--watch:#92400e;--watch-bg:#fef3c7;--radius:16px;--shadow:0 1px 2px rgba(15,27,45,.04),0 8px 24px rgba(15,27,45,.06);--font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}*{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.6;overflow-wrap:anywhere}h1,h2,h3,h4{line-height:1.3;margin:0;letter-spacing:-.02em}p{margin:0}button{font-family:inherit;cursor:pointer}img{max-width:100%}.wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 18px}.muted{color:var(--muted)}.small{font-size:12px}.pos{color:#047857;font-weight:800}.neg{color:#b91c1c;font-weight:800}.site-header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}.header-in{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:62px;padding-top:6px;padding-bottom:6px}.brand{display:flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none;min-width:0}.brand-txt{display:flex;flex-direction:column;min-width:0}.brand-name{font-weight:800;font-size:16.5px;letter-spacing:-.03em;line-height:1.15}.brand-sub{font-size:10.5px;color:var(--muted);font-weight:600;letter-spacing:.02em}.ellooBadge{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:40px;height:40px;padding:2px;border-radius:10px;background:#fff;border:1px solid var(--line);line-height:0;overflow:hidden}.ellooBadge img.elloo{display:block;width:34px;height:34px;aspect-ratio:1/1;object-fit:contain;border-radius:8px}.top-nav{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.top-nav a{color:var(--ink2);font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap}.top-nav a:hover{color:var(--brand-d)}.header-right{display:flex;align-items:center;gap:8px;min-width:0;flex-wrap:wrap;justify-content:flex-end}.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:11px;border:1px solid transparent;font-weight:700;font-size:14px;padding:10px 15px;line-height:1.25;text-decoration:none;transition:.15s ease}.btn:hover{transform:translateY(-1px)}.btn:disabled{opacity:.5;cursor:default;transform:none}.btn-primary{background:var(--brand);color:#fff;box-shadow:0 5px 14px rgba(14,159,110,.25)}.btn-primary:hover{background:var(--brand-d)}.btn-dark{background:var(--navy);color:#fff}.btn-ghost{background:#fff;border-color:#cbd5e1;color:var(--ink)}.btn-ghost:hover{border-color:#94a3b8;background:#f8fafc}.btn-danger{background:#fff;border-color:#fca5a5;color:var(--red)}.btn-sm{padding:6px 10px;font-size:12.5px;border-radius:9px}.btn-lg{padding:13px 20px;font-size:15.5px;border-radius:13px}.legal-bar{background:#fffbeb;border-bottom:1px solid #fde68a;color:#713f12;font-size:11.5px;line-height:1.6;padding:8px 0}.legal-bar strong{color:#78350f;margin-right:4px}.legal-bar a{color:#92400e;font-weight:800;text-decoration:underline;white-space:nowrap}.legal-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:6px}.legal-strip div{background:rgba(255,255,255,.55);border:1px solid #fde68a;border-radius:9px;padding:6px 9px;font-size:11px;line-height:1.5}.legal-strip b{display:block;color:#78350f;font-size:11.5px}.hero{background:radial-gradient(1000px 420px at 88% -10%,rgba(16,185,129,.24),transparent 60%),radial-gradient(760px 380px at -5% 110%,rgba(37,99,235,.16),transparent 60%),linear-gradient(160deg,#0b1b33 0,#10294a 58%,#0e3b3a 100%);color:#fff;padding:38px 0 32px}.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:28px;align-items:center}.eyebrow{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:700;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22)}.eyebrow .dot{width:7px;height:7px;border-radius:50%;background:#34d399;box-shadow:0 0 0 4px rgba(52,211,153,.22)}.hero h1{font-size:clamp(24px,3.3vw,35px);font-weight:800;margin:14px 0 10px;letter-spacing:-.035em}.hero h1 em{font-style:normal;color:#6ee7b7}.hero-sub{color:#cbd5e1;font-size:14.5px;max-width:650px}.hero-pills{display:flex;flex-wrap:wrap;gap:6px;margin:15px 0 17px}.hero-pills span{font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#e2e8f0}.hero-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.hero-actions .btn-ghost{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.28);color:#fff}.hero-note{font-size:11.5px;color:#94a3b8;margin-top:12px;line-height:1.55}.hero-panel{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:16px}.hero-panel strong{display:block;font-size:14px;margin-bottom:8px}.hero-panel ul{margin:0;padding:0;list-style:none;display:grid;gap:7px}.hero-panel li{font-size:12.5px;color:#dbe4ee;line-height:1.45;padding-left:20px;position:relative}.hero-panel li::before{content:"\2713";position:absolute;left:0;top:0;color:#6ee7b7;font-weight:900}.hero-panel .hb{margin-top:10px;padding-top:9px;border-top:1px solid rgba(255,255,255,.14);font-size:11px;color:#94a3b8}main{padding-bottom:24px}.block{padding:18px 0 0}.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px}.sec-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}.sec-head h2{font-size:19px;letter-spacing:-.025em}.sec-head .sub{font-size:12.5px;color:var(--muted);margin-top:3px;max-width:760px}.chip{display:inline-flex;align-items:center;font-size:11.5px;font-weight:800;color:var(--brand-d);background:var(--brand-soft);border:1px solid #bfe3d4;border-radius:999px;padding:4px 10px;white-space:nowrap}.chip.warn{color:#92400e;background:var(--watch-bg);border-color:#fcd34d}.sec-h{font-size:13px;font-weight:800;color:var(--ink2);margin:14px 0 7px;letter-spacing:-.01em}.sub{font-size:12.5px;color:var(--muted)}.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.kpi{border:1px solid var(--line);border-radius:13px;padding:11px 12px;background:#fbfdff;min-width:0}.kpi .k{font-size:11px;font-weight:800;color:var(--muted);letter-spacing:.02em;text-transform:uppercase}.kpi .v{font-size:21px;font-weight:900;letter-spacing:-.03em;margin-top:2px;line-height:1.2}.kpi .s{font-size:11px;color:var(--muted);margin-top:2px;line-height:1.4}.kpi.good{background:#f1fbf6;border-color:#bfe3d4}.kpi.warn{background:#fffbeb;border-color:#fde68a}.kpi.bad{background:#fef2f2;border-color:#fecaca}.progress{height:11px;border-radius:999px;background:#e6edf5;overflow:hidden;margin-top:8px}.progress>i{display:block;height:100%;background:linear-gradient(90deg,#34d399,#0e9f6e);border-radius:999px}.formgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.formgrid.three{grid-template-columns:repeat(3,minmax(0,1fr))}.fld{display:flex;flex-direction:column;gap:4px;min-width:0}.fld label{font-size:11.5px;font-weight:800;color:var(--ink2)}.fld input,.fld select{border:1px solid #cbd5e1;border-radius:10px;padding:9px 10px;font-size:13.5px;font-family:inherit;width:100%;background:#fff;color:var(--ink);min-height:40px}.fld input:focus,.fld select:focus{outline:2px solid rgba(14,159,110,.35);border-color:var(--brand)}.fld .hint{font-size:10.5px;color:var(--muted);line-height:1.4}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row.mt{margin-top:10px}.tablewrap{width:100%;overflow-x:auto;border:1px solid var(--line);border-radius:12px}table.grid{width:100%;border-collapse:collapse;font-size:12.5px;min-width:560px}table.grid th,table.grid td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:middle}table.grid thead th{background:#f3f7fb;font-size:11px;text-transform:uppercase;letter-spacing:.03em;color:var(--muted);position:sticky;top:0}table.grid tbody tr:last-child td{border-bottom:0}table.grid td.num,table.grid th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}table.grid tr.total td{font-weight:800;background:#f8fafc}table.grid input{width:100%;border:1px solid #cbd5e1;border-radius:8px;padding:5px 7px;font-size:12.5px;font-family:inherit;text-align:right}.empty{padding:18px 12px;text-align:center;color:var(--muted);font-size:12.5px;border:1px dashed #cbd5e1;border-radius:12px;margin-top:8px}.del{border:1px solid #fca5a5;background:#fff;color:var(--red);border-radius:8px;font-size:11.5px;font-weight:800;padding:4px 8px}.tag{display:inline-block;font-size:10.5px;font-weight:800;border-radius:999px;padding:2px 8px;background:#eef2f7;color:var(--ink2);white-space:nowrap}.tag.go{background:var(--go-bg);color:var(--go)}.tag.review{background:var(--watch-bg);color:var(--watch)}.tag.no{background:var(--red-bg);color:var(--red)}.result{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.res{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fbfdff;min-width:0}.res .k{font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.02em}.res .v{font-size:18px;font-weight:900;letter-spacing:-.02em}.res .s{font-size:10.5px;color:var(--muted);line-height:1.4}.callout{border:1px solid #bfe3d4;background:#f1fbf6;border-radius:12px;padding:10px 12px;font-size:12.5px;line-height:1.55;color:#0b3b2e}.callout.warn{border-color:#fde68a;background:#fffbeb;color:#713f12}.callout b{font-weight:800}.tips{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.tips li{font-size:12px;line-height:1.5;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:#fbfdff}.tips li b{display:block;font-size:12.5px;color:var(--ink)}#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(20px);z-index:2000;background:#0f1b2d;color:#fff;font-size:13px;font-weight:700;padding:10px 16px;border-radius:11px;box-shadow:0 10px 28px rgba(15,27,45,.35);opacity:0;pointer-events:none;transition:.2s ease;max-width:min(92vw,560px);text-align:center;line-height:1.45}#toast.on{opacity:1;transform:translateX(-50%) translateY(0)}.gate{position:fixed;inset:0;z-index:1000;background:rgba(8,17,31,.72);display:flex;align-items:center;justify-content:center;padding:14px}.gate[hidden]{display:none}.gate-box{width:100%;max-width:640px;background:#fff;border-radius:18px;padding:20px;box-shadow:0 24px 60px rgba(0,0,0,.35);max-height:calc(100vh - 32px);overflow:auto}.gate-head{display:flex;align-items:center;gap:11px;margin-bottom:11px}.gate-head img{width:44px;height:44px;border-radius:11px;border:1px solid var(--line);background:#fff;padding:2px;object-fit:contain;flex:0 0 auto}.gate-head strong{display:block;font-size:17px;letter-spacing:-.03em}.gate-head span{display:block;font-size:11.5px;color:var(--muted)}.gate-items{display:grid;gap:7px;margin-bottom:10px}.gate-items div{border:1px solid #fde68a;background:#fffbeb;border-radius:11px;padding:9px 11px}.gate-items b{display:block;font-size:12.5px;color:#78350f}.gate-items p{font-size:11.5px;color:#5b4300;line-height:1.55;margin-top:2px}.gate-agree{display:flex;gap:8px;align-items:flex-start;font-size:12px;line-height:1.5;color:var(--ink2);margin:6px 0 10px;cursor:pointer}.gate-agree input{margin-top:3px;width:17px;height:17px;flex:0 0 auto}.gate-note{font-size:10.5px;color:var(--muted);margin-top:7px;line-height:1.5}.disclaimer{border:1px solid var(--line);border-radius:var(--radius);background:#fff;padding:18px;box-shadow:var(--shadow)}.disclaimer h2{font-size:18px;margin-bottom:8px}.disclaimer h3{font-size:14px;margin:12px 0 4px}.disclaimer p{font-size:12.5px;color:var(--ink2);line-height:1.65}.site-footer{border-top:1px solid var(--line);margin-top:22px;padding:16px 0 30px;color:var(--muted);font-size:11.5px;line-height:1.65}.site-footer b{color:var(--ink2)}#printRoot{display:none}@media print{@page{size:A4;margin:12mm}body{background:#fff}.site-header,.legal-bar,.hero,#tbSticky,.btn,.gate,#toast,.site-footer,main>.block{display:none !important}#printRoot{display:block !important}#printArea{font-size:11px;color:#000}.pr-head{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #0f1b2d;padding-bottom:6px;margin-bottom:10px}.pr-head h1{font-size:18px;letter-spacing:-.02em}.pr-head .meta{font-size:10px;color:#475569;text-align:right;line-height:1.45}.pr-sec{margin-top:12px}.pr-sec h2{font-size:12.5px;border-left:4px solid #0e9f6e;padding-left:7px;margin-bottom:5px}.pr-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.pr-kpi{border:1px solid #cbd5e1;border-radius:6px;padding:5px 7px}.pr-kpi .k{font-size:8.5px;color:#475569}.pr-kpi .v{font-size:12.5px;font-weight:800}table.pr{width:100%;border-collapse:collapse;font-size:9.5px}table.pr th,table.pr td{border:1px solid #cbd5e1;padding:3px 5px;text-align:left;vertical-align:top}table.pr th{background:#f1f5f9}table.pr td.num,table.pr th.num{text-align:right;font-variant-numeric:tabular-nums}.pr-note{font-size:8.5px;color:#475569;margin-top:5px;line-height:1.5}.pr-wm{position:fixed;inset:0;pointer-events:none;z-index:9999;overflow:hidden}.pr-wm span{position:absolute;top:46%;left:50%;transform:translate(-50%,-50%) rotate(-28deg);font-size:42px;font-weight:900;color:rgba(190,18,60,.13);white-space:nowrap;letter-spacing:.02em}.pr-wm.pr-wm-buyer span{top:30%;font-size:15px;color:rgba(15,27,45,.16);transform:translate(-50%,-50%) rotate(-18deg)}.pr-wm.pr-wm-buyer span:nth-child(2){top:66%;transform:translate(-50%,-50%) rotate(-18deg)}}@media(max-width:980px){.hero-grid{grid-template-columns:1fr;gap:16px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.formgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.result{grid-template-columns:repeat(2,minmax(0,1fr))}.top-nav{display:none}}@media(max-width:600px){.wrap{padding:0 12px}.card{padding:14px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.kpi .v{font-size:18px}.formgrid,.formgrid.three{grid-template-columns:1fr}.result{grid-template-columns:1fr}.legal-strip{grid-template-columns:1fr}.tips{grid-template-columns:1fr}.brand-sub{display:none}.hero{padding:26px 0 22px}.hero h1{font-size:23px}table.grid{min-width:520px}}</style>
+
+</head>
+<body class="">
+
+
+<!-- Legal consent gate (shared) -->
+<div id="consentGate" class="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle" hidden>
+  <div class="gate-box">
+    <div class="gate-head">
+      <img id="gateLogo" src="data:image/webp;base64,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" alt="Elloo mascot" width="44" height="44">
+      <div><strong id="gateTitle">Freelance Tax &amp; Quarterly Reserve Kit v1.0</strong><span>Informational calculator software — read before you start</span></div>
+    </div>
+    <div class="gate-items">
+      <div><b>1. Not tax, legal or financial advice</b><p>This tool is a plain arithmetic and record-keeping program. It is not a CPA, Enrolled Agent, tax preparer, attorney or financial adviser, and it does not prepare or file tax returns, provide tax opinions or offer individualized advice.</p></div>
+      <div><b>2. Estimates only — verify with official sources</b><p>Federal brackets, self-employment tax, QBI, standard deduction and state rates are simplified assumptions you enter or accept. Tax law changes every year (IRS Rev. Proc., inflation adjustments, credits, state rules). Every figure is an estimate and may differ from your actual liability — check IRS Form 1040-ES, Schedule C, Schedule SE and a qualified tax professional.</p></div>
+      <div><b>3. Limitation of liability</b><p>LTRIP CO., LTD. is not liable for any direct or indirect loss, underpayment penalty, interest, late fee or decision made in reliance on this tool. You are responsible for verifying all figures and for filing and paying your own taxes.</p></div>
+    </div>
+    <label class="gate-agree" for="agreeChk"><input type="checkbox" id="agreeChk"> <span>I have read all three notices (not advice / estimates only / limitation of liability) and understand this is <b>informational calculator software</b>, not tax, legal or financial advice.</span></label>
+    <button type="button" id="agreeBtn" class="btn btn-primary btn-lg" disabled>Agree &amp; start</button>
+    <p class="gate-note">You cannot use the tool without agreeing. Your consent is stored in this browser (localStorage) only and is never sent to a server.</p>
+  </div>
+</div>
+
+
+<div id="appShell">
+
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="brand" href="#top" aria-label="Freelance Tax and Quarterly Reserve Kit home">
+      <span class="ellooBadge"><img class="elloo" id="ellooImg" src="data:image/webp;base64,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" width="34" height="34" alt="Elloo mascot"></span>
+      <span class="brand-txt">
+        <span class="brand-name">Freelance Tax &amp; Quarterly Reserve Kit <small style="font-weight:700;color:var(--muted)">v1.0</small></span>
+        <span class="brand-sub">1099 &amp; self-employment tax · quarterly estimates · reserve tracker · offline HTML</span>
+      </span>
+    </a>
+    <div class="header-right">
+      
+
+      <nav class="top-nav" aria-label="Sections">
+        <a href="#dashSection">Dashboard</a>
+        <a href="#incomeSection">Income</a>
+        <a href="#expenseSection">Expenses</a>
+        <a href="#calcSection">Tax calculator</a>
+        <a href="#invoiceSection">Set-aside</a>
+        <a href="#exportSection">Export</a>
+        <a href="#disclaimer">Disclaimer</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<!-- Top legal notice -->
+<div class="legal-bar" id="legalNotice" role="note" aria-label="Legal summary">
+  <div class="wrap">
+    <strong>Legal notice</strong> This is <b>informational calculator software</b> — not a CPA, EA, attorney or financial adviser, and it does not prepare or file tax returns. Every tax figure is an <b>estimate</b> based on simplified 2025 IRS brackets and the assumptions you enter; tax law and your actual liability may differ. Verify with IRS Form 1040-ES, Schedule C, Schedule SE and a qualified tax professional. LTRIP CO., LTD. is not liable for penalties, interest or decisions made in reliance on this tool. <a href="#disclaimer">Full disclaimer</a>
+    <div class="legal-strip">
+      <div><b>1. Not tax / legal advice</b>Plain arithmetic and record-keeping software — not a preparer, CPA or adviser.</div>
+      <div><b>2. Estimates only</b>Simplified brackets and your assumptions — verify with IRS forms and a professional.</div>
+      <div><b>3. Limitation of liability</b>No liability for penalties, interest, underpayment or decisions.</div>
+    </div>
+  </div>
+</div>
+
+<div id="demoBanner" style="max-width:1180px;margin:10px auto 0;padding:0 12px;box-sizing:border-box"><div style="border:1px solid #f2c65c;background:#fff8e1;color:#5b4300;border-radius:12px;padding:10px 13px;font-size:12.5px;line-height:1.65">Free trial: <b>4 income</b> and <b>4 expense</b> rows, CSV/JSON export &amp; restore locked, trial watermark on A4 prints. Full version is <b>$19 · one-time · yours forever</b> — <a href="https://buy.polar.sh/polar_cl_4vVH9xa5NHzk1hUoN27uUPIjD3EMCDShNi0To06erBT" target="_blank" rel="noopener" style="color:#7a4b00;font-weight:800">Get the full version — $19 →</a></div></div>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow"><span class="dot"></span> Elloo Tools · Freelancer finance series</span>
+        <h1>Know your tax bill <em>every quarter</em> — not on April 14.</h1>
+        <p class="hero-sub">Estimate <b>federal income tax, self-employment tax, QBI and state tax</b> on your freelance profit, calculate your <b>quarterly estimated tax (Form 1040-ES)</b> with safe-harbor rules and due dates, and keep a per-quarter <b>tax reserve</b> — plus income, deductions and CSV/JSON exports. One HTML file, zero install, 100% browser-local.</p>
+        <div class="hero-pills">
+          <span>📊 Quarterly estimated tax &amp; safe harbor</span>
+          <span>🧾 1099 income &amp; deduction ledger</span>
+          <span>🏦 Self-employment tax + QBI</span>
+          <span>🎯 Per-quarter reserve tracker</span>
+        </div>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-primary btn-lg" id="heroSampleBtn">Load sample business</button>
+          <a href="#calcSection" class="btn btn-ghost btn-lg">Open tax calculator</a>
+          <span class="small" id="netBadge" style="color:#94a3b8">External requests: 0 · 100% local</span>
+        </div>
+        <p class="hero-note">Every number is an estimate from simplified assumptions and is not tax, legal or financial advice. Confirm with IRS Form 1040-ES, Schedule C, Schedule SE and a tax professional.</p>
+      </div>
+      <aside class="hero-panel" aria-label="What is included">
+        <strong>v1.0 — what is inside</strong>
+        <ul>
+          <li><b>Quarterly estimated tax</b> — federal brackets (Single / MFJ / HoH), self-employment tax, QBI, state rate, credits, safe harbor</li>
+          <li><b>Income &amp; expense ledger</b> — 1099 / platform income, deductible business expenses, business-use %</li>
+          <li><b>Reserve dashboard</b> — reserve rate, target vs. set aside, gap, safe-to-spend, per-quarter due dates</li>
+          <li><b>Invoice set-aside &amp; what-if</b> — reserve per invoice, tax saved by an extra deduction</li>
+          <li><b>Exports</b> — A4 tax reserve report, CSV ledgers, JSON backup &amp; restore</li>
+        </ul>
+        <div class="hb">Sample business included — try it without entering anything. Your data stays in this browser's localStorage.</div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- DASHBOARD -->
+  <section class="block" id="dashSection">
+    <div class="wrap">
+      <div class="card">
+        <div class="sec-head">
+          <div><h2>Tax reserve dashboard</h2><p class="sub">What you have earned this year, what you owe, and how much you have actually set aside. Updates as you add income, expenses and settings.</p></div>
+          <span class="chip" id="dashYearChip">Tax year</span>
+        </div>
+        <div class="kpis">
+          <div class="kpi"><div class="k">Net profit (YTD)</div><div class="v" id="kpiProfit">$0</div><div class="s" id="kpiProfitSub">Income − deductible expenses</div></div>
+          <div class="kpi"><div class="k">Estimated annual tax</div><div class="v" id="kpiTax">$0</div><div class="s" id="kpiTaxSub">Federal + SE + state − credits</div></div>
+          <div class="kpi"><div class="k">Effective tax rate</div><div class="v" id="kpiRate">0%</div><div class="s" id="kpiRateSub">Total tax ÷ total income</div></div>
+          <div class="kpi"><div class="k">Reserve rate</div><div class="v" id="kpiReserveRate">0%</div><div class="s" id="kpiReserveRateSub">Of every dollar of profit</div></div>
+          <div class="kpi"><div class="k">Reserve target</div><div class="v" id="kpiReserve">$0</div><div class="s" id="kpiReserveSub">Tax to keep aside</div></div>
+          <div class="kpi good"><div class="k">Set aside</div><div class="v" id="kpiSetAside">$0</div><div class="s" id="kpiSetAsideSub">Per-quarter entries below</div></div>
+          <div class="kpi" id="kpiGapCard"><div class="k">Reserve gap</div><div class="v" id="kpiGap">$0</div><div class="s" id="kpiGapSub">Target − set aside</div></div>
+          <div class="kpi"><div class="k">Profit above reserve</div><div class="v" id="kpiSafe">$0</div><div class="s" id="kpiSafeSub">Cash you can safely spend</div></div>
+        </div>
+        <div class="progress" aria-hidden="true"><i id="dashProgress" style="width:0%"></i></div>
+        <p class="sub" id="dashProgressText" style="margin-top:5px">0% of the reserve target is set aside.</p>
+        <h3 class="sec-h">Quarterly estimated tax — installment &amp; due dates</h3>
+        <div class="tablewrap">
+          <table class="grid">
+            <thead><tr><th>Quarter</th><th>IRS due date</th><th class="num">Income</th><th class="num">Deductible expenses</th><th class="num">Profit</th><th class="num">Reserve target</th><th class="num">Set aside</th><th class="num">Gap</th><th>Status</th></tr></thead>
+            <tbody id="qTableBody"></tbody>
+          </table>
+        </div>
+        <p class="sub" id="dashNote" style="margin-top:8px"></p>
+        <div class="row mt"><button type="button" class="btn btn-primary" id="kpiCalcBtn">Estimate with calculator</button><button type="button" class="btn btn-ghost" id="sampleBtn">Load sample business</button><button type="button" class="btn btn-ghost" id="resetBtn">Clear all entries</button><span class="small muted" id="updatedAt"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INCOME -->
+  <section class="block" id="incomeSection">
+    <div class="wrap">
+      <div class="card">
+        <div class="sec-head">
+          <div><h2>1 · Income ledger</h2><p class="sub">Add every payment you receive as a freelancer or sole proprietor — 1099 clients, platform payouts, royalties, product sales. Use the date you received the payment.</p></div>
+          <span class="chip" id="incCount">0 entries</span>
+        </div>
+        <div class="formgrid">
+          <div class="fld"><label for="incDate">Date received</label><input type="date" id="incDate"></div>
+          <div class="fld"><label for="incSource">Client / source</label><input type="text" id="incSource" placeholder="e.g. Northwind Studio" maxlength="80"></div>
+          <div class="fld"><label for="incCategory">Category</label>
+            <select id="incCategory">
+              <option>Client / 1099</option>
+              <option>Platform payout</option>
+              <option>Consulting</option>
+              <option>Royalty / affiliate</option>
+              <option>Product sales</option>
+              <option>Other income</option>
+            </select>
+          </div>
+          <div class="fld"><label for="incAmount">Amount (USD)</label><input type="number" id="incAmount" min="0" step="0.01" placeholder="0.00" inputmode="decimal"></div>
+          <div class="fld" style="grid-column:span 3"><label for="incNote">Note (optional)</label><input type="text" id="incNote" placeholder="Invoice #, project, …" maxlength="120"></div>
+          <div class="fld" style="justify-content:flex-end"><button type="button" class="btn btn-primary" id="incAddBtn">Add income</button></div>
+        </div>
+        <p class="sub" id="demoLimitNote" hidden></p>
+        <div class="tablewrap" style="margin-top:10px">
+          <table class="grid">
+            <thead><tr><th>Date</th><th>Source</th><th>Category</th><th>Note</th><th class="num">Amount</th><th></th></tr></thead>
+            <tbody id="incomeList"></tbody>
+            <tfoot><tr class="total"><td colspan="4">Total income</td><td class="num" id="incTotal">$0</td><td></td></tr></tfoot>
+          </table>
+        </div>
+        <div class="empty" id="incomeEmpty">No income yet. Add your first payment above, or click “Load sample business”.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPENSES -->
+  <section class="block" id="expenseSection">
+    <div class="wrap">
+      <div class="card">
+        <div class="sec-head">
+          <div><h2>2 · Expense &amp; deduction ledger</h2><p class="sub">Track ordinary and necessary business expenses. Enter the business-use percentage for mixed-use items (internet, phone, home office) and the deductible amount is calculated for you.</p></div>
+          <span class="chip" id="expCount">0 entries</span>
+        </div>
+        <div class="formgrid">
+          <div class="fld"><label for="expDate">Date</label><input type="date" id="expDate"></div>
+          <div class="fld"><label for="expVendor">Vendor / item</label><input type="text" id="expVendor" placeholder="e.g. Adobe Creative Cloud" maxlength="80"></div>
+          <div class="fld"><label for="expCategory">Category</label>
+            <select id="expCategory">
+              <option>Software &amp; subscriptions</option>
+              <option>Equipment</option>
+              <option>Home office</option>
+              <option>Internet &amp; phone</option>
+              <option>Travel &amp; mileage</option>
+              <option>Professional services</option>
+              <option>Marketing &amp; ads</option>
+              <option>Education</option>
+              <option>Insurance</option>
+              <option>Contractors</option>
+              <option>Bank &amp; fees</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="fld"><label for="expAmount">Amount (USD)</label><input type="number" id="expAmount" min="0" step="0.01" placeholder="0.00" inputmode="decimal"></div>
+          <div class="fld"><label for="expBizPct">Business use %</label><input type="number" id="expBizPct" min="0" max="100" step="1" value="100" inputmode="decimal"></div>
+          <div class="fld" style="grid-column:span 2"><label for="expNote">Note (optional)</label><input type="text" id="expNote" placeholder="Receipt, purpose, …" maxlength="120"></div>
+          <div class="fld" style="justify-content:flex-end"><button type="button" class="btn btn-primary" id="expAddBtn">Add expense</button></div>
+        </div>
+        <div class="tablewrap" style="margin-top:10px">
+          <table class="grid">
+            <thead><tr><th>Date</th><th>Vendor</th><th>Category</th><th class="num">Amount</th><th class="num">Biz %</th><th class="num">Deductible</th><th></th></tr></thead>
+            <tbody id="expList"></tbody>
+            <tfoot><tr class="total"><td colspan="5">Total deductible expenses</td><td class="num" id="expTotal">$0</td><td></td></tr></tfoot>
+          </table>
+        </div>
+        <div class="empty" id="expEmpty">No expenses yet. Add your first business expense above.</div>
+        <h3 class="sec-h">By category</h3>
+        <div id="expCatSummary" class="kpis" style="grid-template-columns:repeat(3,minmax(0,1fr))"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAX CALCULATOR -->
+  <section class="block" id="calcSection">
+    <div class="wrap">
+      <div class="card">
+        <div class="sec-head">
+          <div><h2>3 · Quarterly estimated tax calculator</h2><p class="sub">Uses your net profit from the ledgers above. Defaults follow 2025 IRS brackets and standard deduction (Rev. Proc. 2024-40); self-employment tax is 15.3% on 92.35% of profit (Social Security capped at $176,100 of wages). Change any assumption — results update live.</p></div>
+          <span class="chip" id="calcChip">Estimate</span>
+        </div>
+        <h3 class="sec-h">Your situation</h3>
+        <div class="formgrid">
+          <div class="fld"><label for="setFiling">Filing status</label>
+            <select id="setFiling">
+              <option value="single">Single</option>
+              <option value="mfj">Married filing jointly</option>
+              <option value="hoh">Head of household</option>
+            </select>
+          </div>
+          <div class="fld"><label for="setW2">W-2 wages (annual)</label><input type="number" id="setW2" min="0" step="100" inputmode="decimal" placeholder="0"><span class="hint">Other job or spouse wages</span></div>
+          <div class="fld"><label for="setOtherIncome">Other income (annual)</label><input type="number" id="setOtherIncome" min="0" step="100" inputmode="decimal" placeholder="0"><span class="hint">Interest, dividends, rent</span></div>
+          <div class="fld"><label for="setStateRate">State income tax rate (%)</label><input type="number" id="setStateRate" min="0" max="15" step="0.01" inputmode="decimal" placeholder="0"><span class="hint">Flat estimate; 0 for no-income-tax states</span></div>
+          <div class="fld"><label for="setRetirement">Above-the-line retirement</label><input type="number" id="setRetirement" min="0" step="100" inputmode="decimal" placeholder="0"><span class="hint">Solo 401(k), SEP-IRA, HSA</span></div>
+          <div class="fld"><label for="setCredits">Tax credits</label><input type="number" id="setCredits" min="0" step="100" inputmode="decimal" placeholder="0"><span class="hint">Child, education, EV…</span></div>
+          <div class="fld"><label for="setPriorTax">Prior-year total tax</label><input type="number" id="setPriorTax" min="0" step="100" inputmode="decimal" placeholder="0"><span class="hint">For safe harbor (100% / 110%)</span></div>
+          <div class="fld"><label for="setPriorAgi">Prior-year AGI</label><input type="number" id="setPriorAgi" min="0" step="100" inputmode="decimal" placeholder="0"><span class="hint">Over $150,000 → 110% rule</span></div>
+          <div class="fld"><label for="setPayments">Payments &amp; withholding so far</label><input type="number" id="setPayments" min="0" step="100" inputmode="decimal" placeholder="0"><span class="hint">Estimated payments already made</span></div>
+          <div class="fld"><label for="setFlatRate">Flat federal rate override (%)</label><input type="number" id="setFlatRate" min="0" max="60" step="0.01" inputmode="decimal" placeholder="0 = use brackets"><span class="hint">Use your own effective rate instead of brackets</span></div>
+          <div class="fld" style="justify-content:flex-end"><label style="display:flex;gap:7px;align-items:center;font-weight:700"><input type="checkbox" id="setQbi" checked style="width:17px;height:17px"> Apply 20% QBI deduction</label><span class="hint">Simplified — income limits not modeled</span></div>
+          <div class="fld" style="justify-content:flex-end"><button type="button" class="btn btn-ghost" id="settingsResetBtn">Reset assumptions</button></div>
+        </div>
+
+        <h3 class="sec-h">Estimated annual tax</h3>
+        <div class="result">
+          <div class="res"><div class="k">Total estimated tax</div><div class="v" id="resTotal">$0</div><div class="s">Federal + SE + state − credits</div></div>
+          <div class="res"><div class="k">Federal income tax</div><div class="v" id="resFed">$0</div><div class="s" id="resFedSub">Taxable income × brackets</div></div>
+          <div class="res"><div class="k">Self-employment tax</div><div class="v" id="resSe">$0</div><div class="s" id="resSeSub">12.4% SS + 2.9% Medicare + 0.9%</div></div>
+          <div class="res"><div class="k">State income tax</div><div class="v" id="resState">$0</div><div class="s" id="resStateSub">Flat rate on taxable income</div></div>
+          <div class="res"><div class="k">QBI deduction (20%)</div><div class="v" id="resQbi">$0</div><div class="s">Reduces taxable income</div></div>
+          <div class="res"><div class="k">Marginal rate on next $1,000</div><div class="v" id="resMarginal">0%</div><div class="s">Federal + SE + state combined</div></div>
+        </div>
+        <div class="row mt">
+          <span class="tag" id="resAgiTag">AGI $0</span>
+          <span class="tag" id="resTaxableTag">Taxable income $0</span>
+          <span class="tag" id="resHalfSeTag">Half SE tax deduction $0</span>
+          <span class="tag" id="resEffTag">Effective rate 0%</span>
+        </div>
+
+        <h3 class="sec-h">Quarterly payment plan</h3>
+        <div class="result">
+          <div class="res"><div class="k">Required annual payment</div><div class="v" id="resRequired">$0</div><div class="s" id="resRequiredSub">90% of this year or safe harbor</div></div>
+          <div class="res"><div class="k">Paid / withheld so far</div><div class="v" id="resPaid">$0</div><div class="s">From your inputs above</div></div>
+          <div class="res"><div class="k">Remaining to pay</div><div class="v" id="resRemaining">$0</div><div class="s" id="resRemainingSub">Split over remaining quarters</div></div>
+        </div>
+        <div class="callout" id="resSafeHarbor" style="margin-top:10px"></div>
+        <div class="callout warn" style="margin-top:8px">Safe harbor rule: pay at least <b>90% of this year's tax</b> or <b>100% of last year's tax</b> (110% if prior-year AGI exceeded $150,000) through four equal installments to avoid an underpayment penalty — even if you end up owing more in April. Line 15 estimate, not tax advice.</div>
+
+        <h3 class="sec-h">Common freelancer deductions to review</h3>
+        <ul class="tips">
+          <li><b>Home office</b>Simplified method: up to 300 sq ft × $5/sq ft (max $1,500) — or actual method with depreciation.</li>
+          <li><b>Business mileage</b>Standard mileage rate per business mile (rate changes yearly — check IRS) + tolls and parking.</li>
+          <li><b>Health insurance premiums</b>Self-employed health insurance deduction for you and your family (above the line).</li>
+          <li><b>Retirement contributions</b>Solo 401(k) / SEP-IRA contributions reduce taxable income and the QBI deduction base.</li>
+          <li><b>Software &amp; equipment</b>Subscriptions, cloud, computers; Section 179 / bonus depreciation for equipment.</li>
+          <li><b>Education &amp; professional</b>Courses, books, certifications that maintain or improve your current work skills.</li>
+        </ul>
+        <p class="sub" style="margin-top:8px">Not exhaustive and not tailored to you. Keep receipts and check IRS Publication 535 and a tax professional.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- INVOICE SET-ASIDE -->
+  <section class="block" id="invoiceSection">
+    <div class="wrap">
+      <div class="card">
+        <div class="sec-head">
+          <div><h2>4 · Invoice set-aside &amp; what-if calculator</h2><p class="sub">When a payment lands, move your reserve rate out of it right away. And see how much an extra deduction saves at your marginal rate.</p></div>
+          <span class="chip" id="invRateChip">Reserve rate 0%</span>
+        </div>
+        <div class="formgrid three">
+          <div class="fld"><label for="invAmount">Invoice / payment amount (USD)</label><input type="number" id="invAmount" min="0" step="10" value="2500" inputmode="decimal"></div>
+          <div class="fld"><label for="whatIfAmount">Extra deduction to test (USD)</label><input type="number" id="whatIfAmount" min="0" step="100" value="3000" inputmode="decimal"></div>
+          <div class="fld" style="justify-content:flex-end"><button type="button" class="btn btn-ghost" id="whatIfResetBtn">Reset to defaults</button></div>
+        </div>
+        <div class="result" style="margin-top:10px">
+          <div class="res"><div class="k">Reserve from this payment</div><div class="v" id="invReserve">$0</div><div class="s" id="invReserveSub">At your reserve rate</div></div>
+          <div class="res"><div class="k">Take-home after reserve</div><div class="v" id="invTakeHome">$0</div><div class="s">Payment − reserve</div></div>
+          <div class="res"><div class="k">Tax saved by extra deduction</div><div class="v" id="whatIfSaved">$0</div><div class="s" id="whatIfSavedSub">At your marginal rate</div></div>
+        </div>
+        <div class="callout" id="whatIfNote" style="margin-top:10px"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPORT -->
+  <section class="block" id="exportSection">
+    <div class="wrap">
+      <div class="card">
+        <div class="sec-head">
+          <div><h2>5 · Report, export &amp; backup</h2><p class="sub">Print an A4 tax reserve report, export ledgers as CSV (UTF-8 BOM, Excel-ready), or back up everything to JSON.</p></div>
+          <span class="chip" id="dataSummary">0 income · 0 expenses</span>
+        </div>
+        <div class="row">
+          <button type="button" class="btn btn-primary" id="printReportBtn">Print A4 report</button>
+          <button type="button" class="btn btn-ghost" id="csvIncomeBtn" data-lock="csv">Income CSV</button>
+          <button type="button" class="btn btn-ghost" id="csvExpenseBtn" data-lock="csv">Expense CSV</button>
+          <button type="button" class="btn btn-ghost" id="csvQuarterBtn" data-lock="csv">Quarterly CSV</button>
+          <button type="button" class="btn btn-ghost" id="jsonBackupBtn" data-lock="json">JSON backup</button>
+          
+
+          <button type="button" class="btn btn-danger" id="resetAllBtn">Reset everything</button>
+        </div>
+        <div class="row mt" id="resetConfirm" hidden>
+          <span class="small">This deletes every income, expense, reserve entry and setting in this browser. Continue?</span>
+          <button type="button" class="btn btn-sm btn-danger" id="resetYes">Yes, reset</button>
+          <button type="button" class="btn btn-sm btn-ghost" id="resetNo">Cancel</button>
+        </div>
+        <p class="sub" id="exportNote" style="margin-top:8px">Files download straight from this browser; nothing is uploaded. CSV uses UTF-8 BOM + CRLF and guards against formula injection.</p>
+      </div>
+    </div>
+  </section>
+
+  
+  <section class="tbf" id="tbFunnel" aria-label="Full version" style="max-width:1180px;margin:8px auto 0;padding:0 12px 12px;color:#0f1b2d">
+    <style>
+    .tbf *{box-sizing:border-box}
+    .tbf-card{border:1px solid #d9e3ee;border-radius:16px;background:#fff;padding:18px 16px;box-shadow:0 8px 22px rgba(15,27,45,.06)}
+    .tbf-kicker{display:inline-block;font-size:12px;font-weight:800;color:#0e5b48;background:#e8f7f0;border:1px solid #bfe3d4;border-radius:999px;padding:4px 10px;margin:0 0 10px}
+    .tbf h2{font-size:20px;line-height:1.3;margin:0 0 6px;letter-spacing:-.02em;color:#0f1b2d}
+    .tbf-sub{font-size:13.5px;color:#475569;margin:0 0 12px}
+    .tbf-trust{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:0;margin:0 0 14px}
+    .tbf-trust li{font-size:12.5px;font-weight:700;color:#0f1b2d;background:#f3f7fb;border:1px solid #dbe5f0;border-radius:10px;padding:8px 10px;min-width:0;word-break:keep-all}
+    .tbf-cmp{width:100%;border-collapse:collapse;margin:0 0 14px;font-size:12.5px;table-layout:fixed}
+    .tbf-cmp th,.tbf-cmp td{border:1px solid #dbe5f0;padding:8px 8px;text-align:left;vertical-align:top;word-break:keep-all;overflow-wrap:anywhere}
+    .tbf-cmp thead th{background:#f3f7fb;font-size:12px}
+    .tbf-cmp th:first-child{width:22%}
+    .tbf-cmp .win{background:#f1fbf6;font-weight:800;color:#0e5b48}
+    .tbf-btns{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 8px}
+    .tbf-btns a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 18px;border-radius:12px;font-size:14.5px;font-weight:900;text-decoration:none;text-align:center;line-height:1.35}
+    .tbf-buy{flex:1 1 260px;background:#0e5b48;color:#fff !important}
+    .tbf-alt{flex:1 1 160px;border:1px solid #c2d0dd;background:#fff;color:#0f1b2d !important}
+    .tbf-note{font-size:11.5px;color:#64748b;margin:0}
+    .tbf-faq{margin:14px 0 0;border-top:1px dashed #d9e3ee;padding-top:12px}
+    .tbf-faq h3{font-size:15px;margin:0 0 6px;color:#0f1b2d}
+    .tbf-faq details{border:1px solid #dbe5f0;border-radius:10px;padding:10px 12px;margin:6px 0;background:#fbfdff}
+    .tbf-faq summary{font-size:13px;font-weight:800;cursor:pointer;color:#0f1b2d}
+    .tbf-faq details p{font-size:12.5px;color:#475569;margin:6px 0 0}
+    @media(max-width:600px){.tbf-trust{grid-template-columns:1fr}.tbf h2{font-size:18px}.tbf-cmp{font-size:11.5px}.tbf-cmp th,.tbf-cmp td{padding:6px 6px}}
+    </style>
+    <div class="tbf-card">
+      <span class="tbf-kicker">Full version $19 · one-time · yours forever</span>
+      <h2>Freelance Tax &amp; Quarterly Reserve Kit — remove every limit.</h2>
+      <p class="tbf-sub">One HTML file, no install or account. The full version removes the trial's 4-row ledgers and unlocks CSV/JSON export, JSON restore, unlimited entries and a watermark-free A4 report with your buyer license.</p>
+      <ul class="tbf-trust">
+        <li>✓ Instant download after checkout (ZIP)</li>
+        <li>✓ One-time $19 · lifetime v1.0 access</li>
+        <li>✓ No install · no account · no cloud</li>
+        <li>✓ Your data never leaves your browser</li>
+      </ul>
+      <table class="tbf-cmp">
+        <thead><tr><th>Compare</th><th>Free trial</th><th class="win">Full version ($19)</th></tr></thead>
+        <tbody>
+          <tr><td>Price</td><td>$0</td><td class="win">$19 · one-time</td></tr>
+          <tr><td>Income &amp; expense rows</td><td>4 income + 4 expenses</td><td class="win">Unlimited</td></tr>
+          <tr><td>Quarterly tax calculator</td><td>Full</td><td class="win">Full</td></tr>
+          <tr><td>CSV exports</td><td>Locked</td><td class="win">Income, expense &amp; quarterly CSV</td></tr>
+          <tr><td>JSON backup &amp; restore</td><td>Locked</td><td class="win">Backup + restore JSON</td></tr>
+          <tr><td>A4 report PDF</td><td>“Trial version” watermark</td><td class="win">Clean report · buyer-only license</td></tr>
+          <tr><td>License</td><td>None (free trial)</td><td class="win">Email + order number · up to 2 devices · offline</td></tr>
+          <tr><td>Delivery</td><td>This page</td><td class="win">Instant ZIP download after checkout</td></tr>
+        </tbody>
+      </table>
+      <div class="tbf-btns">
+        <a class="tbf-buy" id="buyLink" href="https://buy.polar.sh/polar_cl_4vVH9xa5NHzk1hUoN27uUPIjD3EMCDShNi0To06erBT" target="_blank" rel="noopener">Get the full version — $19 →</a>
+      </div>
+      <p class="tbf-note">Instant download after checkout · 100% offline after download · Not tax, legal or financial advice — estimates only.</p>
+      <div class="tbf-faq">
+        <h3>Frequently asked questions</h3>
+        <details><summary>What do I get after checkout?</summary><p>A ZIP with index.html (the full unlimited app), UserGuide.txt and UserGuide.pdf. Unzip it and double-click index.html in any modern browser — that is all.</p></details>
+        <details><summary>Do I need an account or internet?</summary><p>No account and no sign-up. Only the first license activation needs internet; after that the app opens offline and saves everything in your browser's localStorage.</p></details>
+        <details><summary>How accurate is the estimate?</summary><p>It applies 2025 federal brackets, standard deduction, 15.3% self-employment tax on 92.35% of profit, a simplified 20% QBI deduction and your state rate. It is a planning estimate — your return may differ. Always confirm with Form 1040-ES, Schedule C, Schedule SE and a tax professional.</p></details>
+        <details><summary>Does it file my taxes?</summary><p>No. It never connects to the IRS or any bank and does not file anything. It calculates reserve targets and quarterly amounts; you make the payments yourself.</p></details>
+        <details><summary>Can I use it on more than one device?</summary><p>Yes — one license activates on up to 2 devices (first activation online, later offline). A 3rd device is blocked. To replace a device, email <a href="mailto:ellootools@gmail.com">ellootools@gmail.com</a> (from the email you used at checkout).</p></details>
+        <details><summary>Is my financial data private?</summary><p>Yes. There is no network code, no analytics, no CDN and no font request. Your entries stay in this browser's localStorage and in files you export yourself.</p></details>
+      </div>
+    </div>
+  </section>
+  <section class="block" id="notify" style="max-width:1180px;margin:0 auto;padding:0 12px 12px">
+    <div class="card">
+      <h2 style="font-size:16px">Get update notes (optional)</h2>
+      <p class="sub">Leave your email to hear about tax-year updates. Sent through a Google Form.</p>
+      <form class="wlform" id="waitlist" action="https://docs.google.com/forms/d/e/1FAIpQLSfe7_yPEbS0BcstMWW1rj_3cm5A-BcM7YhglV_HrN8o5bDCvA/formResponse" method="post" target="_blank" style="display:flex;gap:7px;flex-wrap:wrap;margin-top:8px">
+        <input id="wlEmail" type="email" name="entry.1834814202" required autocomplete="email" placeholder="name@example.com" style="flex:1 1 220px;border:1px solid #cbd5e1;border-radius:9px;padding:9px 10px;font-size:13.5px">
+        <button type="submit" class="btn btn-sm btn-primary">Notify me</button>
+      </form>
+    </div>
+  </section>
+  
+
+  <!-- DISCLAIMER -->
+  <section class="block" id="disclaimer">
+    <div class="wrap">
+      <div class="disclaimer">
+        <h2>Legal disclaimer (full text)</h2>
+        <p>Freelance Tax &amp; Quarterly Reserve Kit (“this tool”) is <b>informational calculator and record-keeping software</b> published by <b>LTRIP CO., LTD.</b> Read the four points below before using it.</p>
+        <h3>1. Not tax, legal or financial advice</h3>
+        <p>This tool performs arithmetic and organizes the numbers you enter. It is not a certified public accountant, Enrolled Agent, tax return preparer, attorney, tax adviser or financial adviser, and it does not provide tax opinions, individualized recommendations, return preparation or filing services, or representation before the IRS or any state agency.</p>
+        <h3>2. Estimates only — verify with official sources</h3>
+        <p>Federal income tax brackets, the standard deduction, self-employment tax (12.4% Social Security up to the annual wage base plus 2.9% Medicare and the 0.9% additional Medicare tax), the simplified 20% QBI deduction, safe-harbor percentages and state tax rates are <b>simplified assumptions</b> built into the tool or entered by you. Tax law and inflation-adjusted figures change every year, phase-outs and limits (QBI thresholds, additional Medicare, credits, state add-backs) are not modeled, and your actual liability may be materially different. Every result is an <b>estimate</b>. Verify with IRS Form 1040-ES, Schedule C, Schedule SE, current IRS instructions and a qualified tax professional before paying or filing.</p>
+        <h3>3. Limitation of liability</h3>
+        <p>To the maximum extent permitted by law, <b>LTRIP CO., LTD. disclaims all liability</b> for any direct, indirect, incidental or consequential loss, underpayment or late-payment penalty, interest, fee, audit adjustment or decision made in reliance on this tool or its outputs. You are solely responsible for verifying all figures, making payments on time and filing your returns.</p>
+        <h3>4. Copyright and no copying or redistribution</h3>
+        <p>Copyright © 2026 LTRIP CO., LTD. All rights reserved. The licensed copy is for the buyer's personal use only. Copying, distributing, selling, renting, sharing or reselling the file, code or screens is prohibited and may violate copyright law. Licensed copies display the buyer email, order number and device as a watermark on screen and on printed reports, and a license may be activated on up to 2 devices.</p>
+        <p style="margin-top:8px">This tool stores data only in your browser's localStorage and never sends it to a server. Operator: LTRIP CO., LTD. · Business Registration No. 844-88-02027.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <b>Freelance Tax &amp; Quarterly Reserve Kit v1.0</b> · Informational calculator software · Operated by LTRIP CO., LTD. (Business Registration No. 844-88-02027) · Support: <a href="mailto:ellootools@gmail.com">ellootools@gmail.com</a> · No install, no account, no external CDN, fonts or trackers. All entries are stored only in this browser's localStorage.<br>
+      Not tax, legal or financial advice. All figures are estimates based on simplified assumptions and may differ from your actual tax liability. Verify with IRS forms and a qualified tax professional. LTRIP CO., LTD. is not liable for any loss, penalty or interest arising from use of this tool. © <span id="yearNow">2026</span> LTRIP CO., LTD. Unauthorized copying, distribution or resale is prohibited.
+      
+
+    </div>
+  </footer>
+</main>
+</div>
+
+<!-- Print area -->
+<div id="printRoot"><div id="printArea"></div></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+
+<div id="tbSticky" role="complementary" aria-label="Get the full version">
+  <div class="in">
+    <div class="tx">Freelance Tax &amp; Quarterly Reserve Kit<b>$19 · one-time · instant download</b></div>
+    <a class="go" id="buyCta" href="https://buy.polar.sh/polar_cl_4vVH9xa5NHzk1hUoN27uUPIjD3EMCDShNi0To06erBT" target="_blank" rel="noopener">Get full version →</a>
+    <button class="x" type="button" aria-label="Close">×</button>
+  </div>
+</div>
+<style>
+#tbSticky{position:fixed;left:0;right:0;bottom:0;z-index:9999;display:none;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid #d9e3ee;box-shadow:0 -6px 18px rgba(15,27,45,.12);text-align:left}
+#tbSticky.on{display:block}
+#tbSticky .in{max-width:1120px;margin:0 auto;display:flex;align-items:center;gap:8px}
+#tbSticky .tx{flex:1 1 auto;min-width:0;font-size:12px;line-height:1.35;color:#0f1b2d;font-weight:700;overflow:hidden;text-overflow:ellipsis}
+#tbSticky .tx b{display:block;font-size:13px;color:#0e5b48}
+#tbSticky a.go{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:10px;background:#0e5b48;color:#fff !important;font-size:13.5px;font-weight:900;text-decoration:none;white-space:nowrap}
+#tbSticky button.x{flex:0 0 auto;width:36px;height:44px;border:0;background:transparent;color:#64748b;font-size:18px;cursor:pointer}
+@media print{#tbSticky{display:none !important}}
+</style>
+<script>
+(function(){
+  try{
+    var bar=document.getElementById('tbSticky'); if(!bar) return;
+    var closed=false;
+    var xb=bar.querySelector('.x'); if(xb) xb.addEventListener('click',function(){closed=true;bar.classList.remove('on');});
+    function vis(el){ if(!el) return false; var r=el.getBoundingClientRect(); return r.top < window.innerHeight && r.bottom > 0; }
+    function upd(){
+      if(closed){return;}
+      var y=window.scrollY||document.documentElement.scrollTop||0;
+      var show=(y>420) && !vis(document.getElementById('tbFunnel')) && !vis(document.getElementById('notify'));
+      if(show) bar.classList.add('on'); else bar.classList.remove('on');
+    }
+    window.addEventListener('scroll',upd,{passive:true});
+    window.addEventListener('resize',upd);
+    upd();
+  }catch(e){}
+})();
+</script>
+<script>
+window['__FT_DEMO'+'_LIMITS__']={maxIncome:4,maxExpense:4};
+window['__FT_DEMO'+'_MSG__']={
+  incomeLimit:'The free trial keeps up to 4 income rows. The full version ($19) unlocks unlimited rows.',
+  expenseLimit:'The free trial keeps up to 4 expense rows. The full version ($19) unlocks unlimited rows.',
+  csv:'CSV export is locked in the trial. Unlock it in the full version ($19).',
+  json:'JSON backup is locked in the trial. Unlock it in the full version ($19).',
+  restore:'JSON restore is locked in the trial. Unlock it in the full version ($19).',
+  extra:'Trial limit — the full version ($19) removes every limit.'
+};
+</script>
+
+
+<script>var DEMO_FLAG=true;</script>
+<script>window.__FT_SAMPLE__={
+  "name": "Maya Chen — Independent Designer (sample)",
+  "settings": {
+    "filing": "single",
+    "w2Wages": 0,
+    "otherIncome": 0,
+    "stateRate": 5.0,
+    "retirement": 0,
+    "credits": 0,
+    "priorYearTax": 9000,
+    "priorAgi": 68000,
+    "paymentsYtd": 8000,
+    "flatRate": 0,
+    "qbiOn": true
+  },
+  "incomes": [
+    {"id": "i1", "date": "2026-01-12", "source": "Northwind Studio", "category": "Client / 1099", "amount": 8500, "note": "Brand refresh — invoice 1041"},
+    {"id": "i2", "date": "2026-02-03", "source": "Pixelforge LLC", "category": "Client / 1099", "amount": 6200, "note": "Landing page — invoice 1042"},
+    {"id": "i3", "date": "2026-03-19", "source": "Template shop payout", "category": "Platform payout", "amount": 420, "note": "March payout"},
+    {"id": "i4", "date": "2026-04-08", "source": "Northwind Studio", "category": "Client / 1099", "amount": 7800, "note": "Phase 2 — invoice 1048"},
+    {"id": "i5", "date": "2026-05-21", "source": "Brightside Agency", "category": "Consulting", "amount": 5400, "note": "Design system audit"},
+    {"id": "i6", "date": "2026-06-30", "source": "Course sales", "category": "Product sales", "amount": 1900, "note": "Online workshop"}
+  ],
+  "expenses": [
+    {"id": "e1", "date": "2026-01-20", "vendor": "Adobe Creative Cloud", "category": "Software & subscriptions", "amount": 660, "bizPct": 100, "note": "Annual plan"},
+    {"id": "e2", "date": "2026-02-14", "vendor": "MacBook Pro", "category": "Equipment", "amount": 2400, "bizPct": 100, "note": "Work computer"},
+    {"id": "e3", "date": "2026-03-02", "vendor": "Home office share", "category": "Home office", "amount": 1800, "bizPct": 100, "note": "Dedicated studio room — annual"},
+    {"id": "e4", "date": "2026-04-15", "vendor": "Google Workspace", "category": "Software & subscriptions", "amount": 144, "bizPct": 100, "note": "Annual billing"},
+    {"id": "e5", "date": "2026-05-06", "vendor": "Design conference", "category": "Education", "amount": 650, "bizPct": 100, "note": "Ticket + materials"},
+    {"id": "e6", "date": "2026-06-18", "vendor": "Fiber internet & phone", "category": "Internet & phone", "amount": 720, "bizPct": 80, "note": "80% business use"}
+  ],
+  "reserves": {"1": 2000, "2": 2500, "3": 0, "4": 0}
+}
+;</script>
+<script>(function(){'use strict';var DEMO=(typeof DEMO_FLAG!=='undefined')?!!DEMO_FLAG:false;var LS={state:'freelancetax_v1_state',agreed:'freelancetax_v1_agreed'};var DEMO_LIMITS=window['__FT_DEMO'+'_LIMITS__']||null;var DEMO_MSG=window['__FT_DEMO'+'_MSG__']||null;var BRACKETS={single:[[11925,0.10],[48475,0.12],[103350,0.22],[197300,0.24],[250525,0.32],[626350,0.35],[Infinity,0.37]],mfj:[[23850,0.10],[96950,0.12],[206700,0.22],[394600,0.24],[501050,0.32],[751600,0.35],[Infinity,0.37]],hoh:[[17000,0.10],[64850,0.12],[103350,0.22],[197300,0.24],[250525,0.32],[626350,0.35],[Infinity,0.37]]};var STD_DED={single:15000,mfj:30000,hoh:22500};var ADDL_MEDICARE_THRESHOLD={single:200000,mfj:250000,hoh:200000};var SS_WAGE_BASE=176100;var SE_FACTOR=0.9235;var FILING_LABEL={single:'Single',mfj:'Married filing jointly',hoh:'Head of household'};var DEFAULT_SETTINGS={filing:'single',w2Wages:0,otherIncome:0,stateRate:0,retirement:0,credits:0,priorYearTax:0,priorAgi:0,paymentsYtd:0,flatRate:0,qbiOn:true};var state=null;var lastCalc=null;var sliced={inc:0,exp:0};function el(id){return document.getElementById(id);}
+function val(id){var e=el(id);return e?String(e.value==null?'':e.value):'';}
+function num(v){var n=parseFloat(String(v==null?'':v).replace(/[$,\s%]/g,''));return isFinite(n)?n:0;}
+function round2(x){return Math.round((Number(x)+1e-9)*100)/100;}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
+function fmtMoney(n){n=Math.round((Number(n)||0)*100)/100;var neg=n<0;var total=Math.round(Math.abs(n)*100);var whole=Math.floor(total/100);var cents=total%100;var ws=String(whole).replace(/\B(?=(\d{3})+(?!\d))/g,',');var out='$'+ws;if(cents)out+='.'+(cents<10?'0':'')+cents;return(neg?'-':'')+out;}
+function fmtPct(n,d){var v=Number(n)||0;return v.toFixed(d==null?1:d)+'%';}
+function todayStr(){var d=new Date();var m=d.getMonth()+1,day=d.getDate();return d.getFullYear()+'-'+(m<10?'0':'')+m+'-'+(day<10?'0':'')+day;}
+function uid(prefix){return prefix+Date.now().toString(36)+Math.floor(Math.random()*46656).toString(36);}
+function toast(msg){var t=el('toast');if(!t)return;t.textContent=msg;t.classList.add('on');clearTimeout(toast._t);toast._t=setTimeout(function(){t.classList.remove('on');},2600);}
+function freshState(){return{settings:JSON.parse(JSON.stringify(DEFAULT_SETTINGS)),incomes:[],expenses:[],reserves:{'1':0,'2':0,'3':0,'4':0},updatedAt:''};}
+function normalizeState(raw){var s=freshState();if(!raw||typeof raw!=='object')return s;var rs=raw.settings||{};var k;for(k in DEFAULT_SETTINGS){if(!Object.prototype.hasOwnProperty.call(DEFAULT_SETTINGS,k))continue;if(k==='filing'){s.settings.filing=BRACKETS[rs.filing]?rs.filing:'single';}else if(k==='qbiOn'){s.settings.qbiOn=rs.qbiOn===undefined?true:!!rs.qbiOn;}else{s.settings[k]=Math.max(0,num(rs[k]));}}
+if(Array.isArray(raw.incomes)){s.incomes=raw.incomes.map(function(it){return{id:String(it.id||uid('i')),date:cleanDate(it.date),source:String(it.source||'').slice(0,80),category:String(it.category||'Client / 1099').slice(0,40),amount:Math.max(0,num(it.amount)),note:String(it.note||'').slice(0,120)};});}
+if(Array.isArray(raw.expenses)){s.expenses=raw.expenses.map(function(it){var pct=it.bizPct===undefined?100:num(it.bizPct);return{id:String(it.id||uid('e')),date:cleanDate(it.date),vendor:String(it.vendor||'').slice(0,80),category:String(it.category||'Other').slice(0,40),amount:Math.max(0,num(it.amount)),bizPct:Math.min(100,Math.max(0,pct)),note:String(it.note||'').slice(0,120)};});}
+var rv=raw.reserves||{};var q;for(q=1;q<=4;q++)s.reserves[String(q)]=Math.max(0,num(rv[String(q)]));s.updatedAt=String(raw.updatedAt||'');return s;}
+function cleanDate(d){var s=String(d==null?'':d).trim();return/^\d{4}-\d{2}-\d{2}$/.test(s)?s:todayStr();}
+function loadLS(){try{var raw=localStorage.getItem(LS.state);state=raw?normalizeState(JSON.parse(raw)):freshState();}catch(e){state=freshState();}}
+function saveState(){state.updatedAt=new Date().toISOString();try{localStorage.setItem(LS.state,JSON.stringify(state));}catch(e){}
+var u=el('updatedAt');if(u)u.textContent='Saved '+state.updatedAt.slice(11,16)+' UTC';}
+function isAgreed(){try{return localStorage.getItem(LS.agreed)==='1';}catch(e){return false;}}
+function agree(){try{localStorage.setItem(LS.agreed,'1');}catch(e){}}
+function bracketTax(taxable,filing){var b=BRACKETS[filing]||BRACKETS.single;var tax=0,lower=0,i;for(i=0;i<b.length;i++){var cap=b[i][0],rate=b[i][1];if(taxable>lower){var hi=Math.min(taxable,cap);tax+=(hi-lower)*rate;lower=cap;}else break;}
+return tax;}
+function coreTax(profit,s){profit=Math.max(0,num(profit));var filing=BRACKETS[s.filing]?s.filing:'single';var seBase=profit*SE_FACTOR;var w2=Math.max(0,num(s.w2Wages));var ssRemain=Math.max(0,SS_WAGE_BASE-Math.min(SS_WAGE_BASE,w2));var ssTax=Math.min(seBase,ssRemain)*0.124;var medicare=seBase*0.029;var addlBase=Math.max(0,w2+profit-ADDL_MEDICARE_THRESHOLD[filing]);var addlMedicare=addlBase*0.009;var seTax=round2(ssTax+medicare+addlMedicare);var halfSe=round2(seTax/2);var retirement=Math.max(0,num(s.retirement));var otherIncome=Math.max(0,num(s.otherIncome));var agi=round2(w2+otherIncome+profit-halfSe-retirement);var std=STD_DED[filing];var taxableBeforeQbi=Math.max(0,round2(agi-std));var qbiDed=0;if(s.qbiOn){var qbiBase=Math.max(0,profit-halfSe-retirement);qbiDed=round2(0.2*Math.min(qbiBase,taxableBeforeQbi));}
+var taxable=Math.max(0,round2(taxableBeforeQbi-qbiDed));var flat=Math.max(0,num(s.flatRate));var fedTax=flat>0?round2(taxable*flat/100):round2(bracketTax(taxable,filing));var stateRate=Math.max(0,num(s.stateRate));var stateTax=round2(Math.max(0,taxable*stateRate/100));var credits=Math.max(0,num(s.credits));var totalTax=Math.max(0,round2(fedTax+seTax+stateTax-credits));var totalIncome=w2+otherIncome+profit;var effRate=totalIncome>0?(totalTax/totalIncome*100):0;var priorTax=Math.max(0,num(s.priorYearTax));var priorAgi=Math.max(0,num(s.priorAgi));var harborMult=priorAgi>150000?1.10:1.00;var safeHarbor=priorTax>0?round2(priorTax*harborMult):0;var ninety=round2(totalTax*0.9);var required=safeHarbor>0?Math.min(ninety,safeHarbor):ninety;var paid=Math.max(0,num(s.paymentsYtd));var remaining=Math.max(0,round2(required-paid));return{profit:profit,filing:filing,seBase:seBase,ssTax:round2(ssTax),medicare:round2(medicare),addlMedicare:round2(addlMedicare),seTax:seTax,halfSe:halfSe,agi:agi,standardDeduction:std,taxableBeforeQbi:taxableBeforeQbi,qbiDed:qbiDed,taxable:taxable,fedTax:fedTax,stateTax:stateTax,credits:credits,totalTax:totalTax,totalIncome:totalIncome,effRate:effRate,safeHarbor:safeHarbor,harborMult:harborMult,ninety:ninety,required:required,paid:paid,remaining:remaining};}
+function computeTax(profit,s){var c=coreTax(profit,s);var next=coreTax(Math.max(0,num(profit))+1000,s);c.marginal=Math.max(0,round2((next.totalTax-c.totalTax))/1000*100);return c;}
+function ledgerTotals(){var inc=0,exp=0,i;for(i=0;i<state.incomes.length;i++)inc+=num(state.incomes[i].amount);for(i=0;i<state.expenses.length;i++)exp+=num(state.expenses[i].amount)*num(state.expenses[i].bizPct)/100;inc=round2(inc);exp=round2(exp);return{income:inc,expenses:exp,profit:round2(inc-exp)};}
+function quarterOf(dateStr){var m=parseInt(String(dateStr).slice(5,7),10);if(!isFinite(m)||m<1)return 1;return Math.min(4,Math.max(1,Math.ceil(m/3)));}
+function quarterRows(){var c=lastCalc||computeTax(ledgerTotals().profit,state.settings);var rate=c.profit>0?(c.totalTax/c.profit*100):0;var rows=[],q;for(q=1;q<=4;q++)rows.push({q:q,income:0,expenses:0,setAside:Math.max(0,num(state.reserves[String(q)]))});var i;for(i=0;i<state.incomes.length;i++)rows[quarterOf(state.incomes[i].date)-1].income+=num(state.incomes[i].amount);for(i=0;i<state.expenses.length;i++)rows[quarterOf(state.expenses[i].date)-1].expenses+=num(state.expenses[i].amount)*num(state.expenses[i].bizPct)/100;for(q=0;q<4;q++){var r=rows[q];r.income=round2(r.income);r.expenses=round2(r.expenses);r.profit=round2(r.income-r.expenses);r.target=round2(r.profit*rate/100);r.gap=round2(r.target-r.setAside);r.status=r.profit<=0?'No profit':(r.gap<=0.5?'Covered':(r.setAside>0?'Partial':'Gap'));}
+return{rows:rows,rate:rate};}
+function quarterDueDates(year){return[{q:1,label:'Q1 · Apr 15, '+year,iso:year+'-04-15'},{q:2,label:'Q2 · Jun 15, '+year,iso:year+'-06-15'},{q:3,label:'Q3 · Sep 15, '+year,iso:year+'-09-15'},{q:4,label:'Q4 · Jan 15, '+(year+1),iso:(year+1)+'-01-15'}];}
+function remainingQuarters(year){var now=new Date();var dates=[year+'-04-15',year+'-06-15',year+'-09-15',(year+1)+'-01-15'];var today=todayStr(),n=0,i;for(i=0;i<dates.length;i++)if(dates[i]>=today)n++;return Math.max(1,n);}
+function renderDash(){var t=ledgerTotals();var c=lastCalc=computeTax(t.profit,state.settings);var rate=c.profit>0?(c.totalTax/c.profit*100):0;var qr=quarterRows();var setAside=0,i;for(i=1;i<=4;i++)setAside+=num(state.reserves[String(i)]);setAside=round2(setAside);var gap=round2(c.totalTax-setAside);var safe=Math.max(0,round2(t.profit-Math.max(setAside,c.totalTax)));var year=new Date().getFullYear();if(el('dashYearChip'))el('dashYearChip').textContent='Tax year '+year+' · '+FILING_LABEL[c.filing];if(el('kpiProfit'))el('kpiProfit').textContent=fmtMoney(t.profit);if(el('kpiProfitSub'))el('kpiProfitSub').textContent='Income '+fmtMoney(t.income)+' − expenses '+fmtMoney(t.expenses);if(el('kpiTax'))el('kpiTax').textContent=fmtMoney(c.totalTax);if(el('kpiTaxSub'))el('kpiTaxSub').textContent='Fed '+fmtMoney(c.fedTax)+' · SE '+fmtMoney(c.seTax)+' · State '+fmtMoney(c.stateTax);if(el('kpiRate'))el('kpiRate').textContent=fmtPct(c.effRate,1);if(el('kpiRateSub'))el('kpiRateSub').textContent='Total tax ÷ total income '+fmtMoney(c.totalIncome);if(el('kpiReserveRate'))el('kpiReserveRate').textContent=fmtPct(rate,1);if(el('kpiReserveRateSub'))el('kpiReserveRateSub').textContent='Hold this % of every profit dollar';if(el('kpiReserve'))el('kpiReserve').textContent=fmtMoney(c.totalTax);if(el('kpiReserveSub'))el('kpiReserveSub').textContent='Estimated tax to keep aside';if(el('kpiSetAside'))el('kpiSetAside').textContent=fmtMoney(setAside);if(el('kpiSetAsideSub'))el('kpiSetAsideSub').textContent='Sum of quarterly set-aside below';if(el('kpiGap'))el('kpiGap').textContent=fmtMoney(gap);if(el('kpiGapSub'))el('kpiGapSub').textContent=gap>0.5?'Still to set aside':(gap<-0.5?'Set aside exceeds target':'Fully reserved');var gc=el('kpiGapCard');if(gc)gc.className='kpi '+(gap>0.5?(setAside>0?'warn':'bad'):'good');if(el('kpiSafe'))el('kpiSafe').textContent=fmtMoney(safe);if(el('kpiSafeSub'))el('kpiSafeSub').textContent='Profit beyond the full tax reserve';var pct=c.totalTax>0?Math.min(100,(setAside/c.totalTax)*100):(t.profit>0?100:0);if(el('dashProgress'))el('dashProgress').style.width=pct.toFixed(1)+'%';if(el('dashProgressText'))el('dashProgressText').textContent=pct.toFixed(0)+'% of the '+fmtMoney(c.totalTax)+' reserve target is set aside ('+fmtMoney(setAside)+').';if(el('dashNote'))el('dashNote').textContent='Reserve rate = estimated annual tax ÷ net profit ('+fmtPct(rate,1)+' on '+fmtMoney(t.profit)+' profit). Required annual payment for Form 1040-ES: '+fmtMoney(c.required)+' · paid so far '+fmtMoney(c.paid)+' · remaining '+fmtMoney(c.remaining)+' across '+remainingQuarters(year)+' quarter(s).';if(el('calcChip'))el('calcChip').textContent='Estimate · '+fmtPct(c.effRate,1)+' effective';var body=el('qTableBody');if(body){var due=quarterDueDates(year);var html='';for(i=0;i<qr.rows.length;i++){var r=qr.rows[i];var tagCls=r.status==='Covered'?'go':(r.status==='No profit'?'':(r.status==='Partial'?'review':'no'));html+='<tr>'+'<td><b>'+esc(due[i].label.split(' · ')[0])+'</b></td>'+'<td>'+esc(due[i].label.split(' · ')[1])+'</td>'+'<td class="num">'+esc(fmtMoney(r.income))+'</td>'+'<td class="num">'+esc(fmtMoney(r.expenses))+'</td>'+'<td class="num">'+esc(fmtMoney(r.profit))+'</td>'+'<td class="num">'+esc(fmtMoney(r.target))+'</td>'+'<td class="num"><input type="number" class="q-set" data-q="'+r.q+'" min="0" step="10" value="'+(r.setAside||0)+'" aria-label="Set aside for Q'+r.q+'"></td>'+'<td class="num">'+esc(fmtMoney(r.gap))+'</td>'+'<td><span class="tag '+tagCls+'">'+esc(r.status)+'</span></td>'+'</tr>';}
+body.innerHTML=html;}
+renderInvoice();}
+function visibleIncomes(){if(DEMO&&DEMO_LIMITS&&state.incomes.length>DEMO_LIMITS.maxIncome)return state.incomes.slice(0,DEMO_LIMITS.maxIncome);return state.incomes;}
+function visibleExpenses(){if(DEMO&&DEMO_LIMITS&&state.expenses.length>DEMO_LIMITS.maxExpense)return state.expenses.slice(0,DEMO_LIMITS.maxExpense);return state.expenses;}
+function renderIncome(){var list=visibleIncomes();var body=el('incomeList');var total=0,i;if(body){var html='';for(i=0;i<list.length;i++){var it=list[i];total+=num(it.amount);html+='<tr>'+'<td>'+esc(it.date)+'</td>'+'<td><b>'+esc(it.source||'—')+'</b></td>'+'<td><span class="tag">'+esc(it.category)+'</span></td>'+'<td>'+esc(it.note||'')+'</td>'+'<td class="num"><b>'+esc(fmtMoney(it.amount))+'</b></td>'+'<td><button type="button" class="del" data-del-in="'+esc(it.id)+'" aria-label="Delete income">Delete</button></td>'+'</tr>';}
+body.innerHTML=html;var allT=0;for(i=0;i<state.incomes.length;i++)allT+=num(state.incomes[i].amount);if(el('incTotal'))el('incTotal').textContent=fmtMoney(allT);if(el('incCount'))el('incCount').textContent=state.incomes.length+(state.incomes.length===1?' entry':' entries');if(el('incomeEmpty'))el('incomeEmpty').hidden=state.incomes.length>0;var note=el('demoLimitNote');if(note){var incCut=DEMO&&DEMO_LIMITS?Math.max(sliced.inc,state.incomes.length-DEMO_LIMITS.maxIncome):0;var expCut=DEMO&&DEMO_LIMITS?Math.max(sliced.exp,state.expenses.length-DEMO_LIMITS.maxExpense):0;if(DEMO&&DEMO_LIMITS&&incCut>0){note.hidden=false;note.textContent='Showing '+DEMO_LIMITS.maxIncome+' of '+(DEMO_LIMITS.maxIncome+incCut)+' income rows ('+incCut+' hidden). '+(DEMO_MSG?DEMO_MSG.incomeLimit:'');}else if(DEMO&&DEMO_LIMITS&&expCut>0){note.hidden=false;note.textContent='Showing '+DEMO_LIMITS.maxExpense+' of '+(DEMO_LIMITS.maxExpense+expCut)+' expense rows ('+expCut+' hidden). '+(DEMO_MSG?DEMO_MSG.expenseLimit:'');}else{note.hidden=true;note.textContent='';}}}}
+function addIncome(){if(DEMO&&DEMO_LIMITS&&state.incomes.length>=DEMO_LIMITS.maxIncome){toast(DEMO_MSG?DEMO_MSG.incomeLimit:'Row limit reached.');return;}
+var amount=Math.max(0,num(val('incAmount')));if(amount<=0){toast('Enter an income amount greater than 0.');return;}
+var src=val('incSource').trim()||'Unnamed client';state.incomes.push({id:uid('i'),date:cleanDate(val('incDate')||todayStr()),source:src.slice(0,80),category:val('incCategory')||'Client / 1099',amount:round2(amount),note:val('incNote').trim().slice(0,120)});state.incomes.sort(function(a,b){return String(a.date).localeCompare(String(b.date));});if(el('incAmount'))el('incAmount').value='';if(el('incNote'))el('incNote').value='';saveState();renderAll();toast('Income added: '+fmtMoney(amount));}
+function deleteIncome(id){state.incomes=state.incomes.filter(function(x){return x.id!==id;});saveState();renderAll();}
+function renderExpenses(){var list=visibleExpenses();var body=el('expList');var i;if(body){var html='';for(i=0;i<list.length;i++){var it=list[i];var ded=round2(num(it.amount)*num(it.bizPct)/100);html+='<tr>'+'<td>'+esc(it.date)+'</td>'+'<td><b>'+esc(it.vendor||'—')+'</b><div class="small muted">'+esc(it.note||'')+'</div></td>'+'<td><span class="tag">'+esc(it.category)+'</span></td>'+'<td class="num">'+esc(fmtMoney(it.amount))+'</td>'+'<td class="num">'+esc(num(it.bizPct))+'%</td>'+'<td class="num"><b>'+esc(fmtMoney(ded))+'</b></td>'+'<td><button type="button" class="del" data-del-ex="'+esc(it.id)+'" aria-label="Delete expense">Delete</button></td>'+'</tr>';}
+body.innerHTML=html;var allDed=0,allAmt=0;for(i=0;i<state.expenses.length;i++){allAmt+=num(state.expenses[i].amount);allDed+=num(state.expenses[i].amount)*num(state.expenses[i].bizPct)/100;}
+if(el('expTotal'))el('expTotal').textContent=fmtMoney(allDed);if(el('expCount'))el('expCount').textContent=state.expenses.length+(state.expenses.length===1?' entry':' entries')+' · '+fmtMoney(allAmt)+' gross';if(el('expEmpty'))el('expEmpty').hidden=state.expenses.length>0;}
+var host=el('expCatSummary');if(host){var map={};for(i=0;i<state.expenses.length;i++){var e2=state.expenses[i];var k=e2.category||'Other';map[k]=(map[k]||0)+num(e2.amount)*num(e2.bizPct)/100;}
+var keys=Object.keys(map).sort(function(a,b){return map[b]-map[a];});var h='';if(!keys.length)h='<div class="sub">No expenses yet.</div>';for(i=0;i<keys.length&&i<6;i++){h+='<div class="kpi"><div class="k">'+esc(keys[i])+'</div><div class="v" style="font-size:16px">'+esc(fmtMoney(map[keys[i]]))+'</div></div>';}
+host.innerHTML=h;}}
+function addExpense(){if(DEMO&&DEMO_LIMITS&&state.expenses.length>=DEMO_LIMITS.maxExpense){toast(DEMO_MSG?DEMO_MSG.expenseLimit:'Row limit reached.');return;}
+var amount=Math.max(0,num(val('expAmount')));if(amount<=0){toast('Enter an expense amount greater than 0.');return;}
+var pct=Math.min(100,Math.max(0,num(val('expBizPct')===''?100:val('expBizPct'))));var vendor=val('expVendor').trim()||'Unnamed vendor';state.expenses.push({id:uid('e'),date:cleanDate(val('expDate')||todayStr()),vendor:vendor.slice(0,80),category:val('expCategory')||'Other',amount:round2(amount),bizPct:pct,note:val('expNote').trim().slice(0,120)});state.expenses.sort(function(a,b){return String(a.date).localeCompare(String(b.date));});if(el('expAmount'))el('expAmount').value='';if(el('expNote'))el('expNote').value='';saveState();renderAll();toast('Expense added: '+fmtMoney(amount)+' ('+pct+'% business)');}
+function deleteExpense(id){state.expenses=state.expenses.filter(function(x){return x.id!==id;});saveState();renderAll();}
+var SET_FIELDS=[['setW2','w2Wages'],['setOtherIncome','otherIncome'],['setStateRate','stateRate'],['setRetirement','retirement'],['setCredits','credits'],['setPriorTax','priorYearTax'],['setPriorAgi','priorAgi'],['setPayments','paymentsYtd'],['setFlatRate','flatRate']];function applySettingsToUi(){var s=state.settings;if(el('setFiling'))el('setFiling').value=s.filing;var i;for(i=0;i<SET_FIELDS.length;i++){var e2=el(SET_FIELDS[i][0]);if(e2)e2.value=s[SET_FIELDS[i][1]]?s[SET_FIELDS[i][1]]:'';}
+if(el('setQbi'))el('setQbi').checked=!!s.qbiOn;}
+function readSettingsFromUi(){var s=state.settings;if(el('setFiling'))s.filing=BRACKETS[val('setFiling')]?val('setFiling'):'single';var i;for(i=0;i<SET_FIELDS.length;i++){var e2=el(SET_FIELDS[i][0]);if(e2)s[SET_FIELDS[i][1]]=Math.max(0,num(e2.value));}
+if(el('setQbi'))s.qbiOn=!!el('setQbi').checked;}
+function renderCalc(){var t=ledgerTotals();var c=lastCalc=computeTax(t.profit,state.settings);if(el('resTotal'))el('resTotal').textContent=fmtMoney(c.totalTax);if(el('resFed'))el('resFed').textContent=fmtMoney(c.fedTax);if(el('resFedSub'))el('resFedSub').textContent='Taxable '+fmtMoney(c.taxable)+(num(state.settings.flatRate)>0?' × flat '+fmtPct(num(state.settings.flatRate),2):' × '+FILING_LABEL[c.filing]+' brackets');if(el('resSe'))el('resSe').textContent=fmtMoney(c.seTax);if(el('resSeSub'))el('resSeSub').textContent='SS '+fmtMoney(c.ssTax)+' · Medicare '+fmtMoney(c.medicare)+' · extra 0.9% '+fmtMoney(c.addlMedicare);if(el('resState'))el('resState').textContent=fmtMoney(c.stateTax);if(el('resStateSub'))el('resStateSub').textContent='State rate '+fmtPct(num(state.settings.stateRate),2)+' × taxable income';if(el('resQbi'))el('resQbi').textContent=fmtMoney(c.qbiDed);if(el('resMarginal'))el('resMarginal').textContent=fmtPct(c.marginal,1);if(el('resAgiTag'))el('resAgiTag').textContent='AGI '+fmtMoney(c.agi);if(el('resTaxableTag'))el('resTaxableTag').textContent='Taxable income '+fmtMoney(c.taxable);if(el('resHalfSeTag'))el('resHalfSeTag').textContent='Half SE tax deduction '+fmtMoney(c.halfSe);if(el('resEffTag'))el('resEffTag').textContent='Effective rate '+fmtPct(c.effRate,1);if(el('resRequired'))el('resRequired').textContent=fmtMoney(c.required);if(el('resRequiredSub'))el('resRequiredSub').textContent='Lesser of 90% of this year ('+fmtMoney(c.ninety)+')'+(c.safeHarbor>0?' or prior-year safe harbor ('+fmtMoney(c.safeHarbor)+')':' — enter prior-year tax for safe harbor');if(el('resPaid'))el('resPaid').textContent=fmtMoney(c.paid);if(el('resRemaining'))el('resRemaining').textContent=fmtMoney(c.remaining);var nq=remainingQuarters(new Date().getFullYear());if(el('resRemainingSub'))el('resRemainingSub').textContent='About '+fmtMoney(c.remaining/nq)+' per remaining quarter ('+nq+' left)';if(el('resSafeHarbor')){var y=new Date().getFullYear();var msg='<b>Safe harbor:</b> 90% of this year\'s estimated tax = '+fmtMoney(c.ninety)+'. ';if(c.safeHarbor>0){msg+='Prior-year tax × '+(c.harborMult===1.1?'110%':'100%')+' = '+fmtMoney(c.safeHarbor)+' (prior AGI '+fmtMoney(num(state.settings.priorAgi))+(c.harborMult===1.1?' > $150,000':' ≤ $150,000')+'). ';msg+='Required annual payment = <b>'+fmtMoney(c.required)+'</b> (the smaller). ';}else{msg+='No prior-year tax entered, so the requirement defaults to 90% of this year: <b>'+fmtMoney(c.required)+'</b>. ';}
+msg+='Remaining '+fmtMoney(c.remaining)+' ÷ '+nq+' quarter(s) ≈ <b>'+fmtMoney(c.remaining/nq)+'</b> per installment. Next due dates: '+quarterDueDates(y).map(function(d){return d.label;}).join(' · ')+'.';el('resSafeHarbor').innerHTML=msg;}
+renderInvoice();}
+function renderInvoice(){var c=lastCalc||computeTax(ledgerTotals().profit,state.settings);var rate=c.profit>0?(c.totalTax/c.profit*100):0;var inv=Math.max(0,num(val('invAmount')));var reserve=round2(inv*rate/100);var take=round2(inv-reserve);if(el('invRateChip'))el('invRateChip').textContent='Reserve rate '+fmtPct(rate,1);if(el('invReserve'))el('invReserve').textContent=fmtMoney(reserve);if(el('invReserveSub'))el('invReserveSub').textContent=fmtPct(rate,1)+' of '+fmtMoney(inv);if(el('invTakeHome'))el('invTakeHome').textContent=fmtMoney(take);var extra=Math.max(0,num(val('whatIfAmount')));var saved=round2(extra*c.marginal/100);var newTax=Math.max(0,round2(c.totalTax-saved));if(el('whatIfSaved'))el('whatIfSaved').textContent=fmtMoney(saved);if(el('whatIfSavedSub'))el('whatIfSavedSub').textContent='Marginal rate '+fmtPct(c.marginal,1);if(el('whatIfNote')){el('whatIfNote').innerHTML='An extra <b>'+esc(fmtMoney(extra))+'</b> deduction (Solo 401(k), SEP-IRA, HSA, equipment, mileage…) saves about <b>'+esc(fmtMoney(saved))+'</b> in combined federal + SE + state tax at your marginal rate of '+esc(fmtPct(c.marginal,1))+'. Estimated tax would fall from '+esc(fmtMoney(c.totalTax))+' to <b>'+esc(fmtMoney(newTax))+'</b>.';}}
+function csvSafe(v){var s=String(v==null?'':v);if(/^[=+\-@\t\r]/.test(s))s="'"+s;if(/[",\r\n]/.test(s))s='"'+s.replace(/"/g,'""')+'"';return s;}
+function buildIncomeCsvText(){var lines=['Date,Source,Category,Amount,Note'];var i;for(i=0;i<state.incomes.length;i++){var it=state.incomes[i];lines.push([it.date,csvSafe(it.source),csvSafe(it.category),num(it.amount).toFixed(2),csvSafe(it.note)].join(','));}
+return'\ufeff'+lines.join('\r\n')+'\r\n';}
+function buildExpenseCsvText(){var lines=['Date,Vendor,Category,Amount,BusinessUsePct,Deductible,Note'];var i;for(i=0;i<state.expenses.length;i++){var it=state.expenses[i];var ded=round2(num(it.amount)*num(it.bizPct)/100);lines.push([it.date,csvSafe(it.vendor),csvSafe(it.category),num(it.amount).toFixed(2),num(it.bizPct),ded.toFixed(2),csvSafe(it.note)].join(','));}
+return'\ufeff'+lines.join('\r\n')+'\r\n';}
+function buildQuarterCsvText(){var qr=quarterRows();var year=new Date().getFullYear();var due=quarterDueDates(year);var lines=['Quarter,DueDate,Income,DeductibleExpenses,Profit,ReserveRatePct,ReserveTarget,SetAside,Gap,Status'];var i;for(i=0;i<qr.rows.length;i++){var r=qr.rows[i];lines.push(['Q'+r.q,due[i].iso,r.income.toFixed(2),r.expenses.toFixed(2),r.profit.toFixed(2),qr.rate.toFixed(2),r.target.toFixed(2),r.setAside.toFixed(2),r.gap.toFixed(2),csvSafe(r.status)].join(','));}
+var c=lastCalc||computeTax(ledgerTotals().profit,state.settings);lines.push('');lines.push('Summary');lines.push('NetProfit,'+ledgerTotals().profit.toFixed(2));lines.push('EstimatedTotalTax,'+c.totalTax.toFixed(2));lines.push('FederalIncomeTax,'+c.fedTax.toFixed(2));lines.push('SelfEmploymentTax,'+c.seTax.toFixed(2));lines.push('StateIncomeTax,'+c.stateTax.toFixed(2));lines.push('QBIDeduction,'+c.qbiDed.toFixed(2));lines.push('RequiredAnnualPayment,'+c.required.toFixed(2));lines.push('PaidSoFar,'+c.paid.toFixed(2));lines.push('Remaining,'+c.remaining.toFixed(2));lines.push('MarginalRatePct,'+c.marginal.toFixed(2));return'\ufeff'+lines.join('\r\n')+'\r\n';}
+function exportJsonText(){return JSON.stringify({app:'freelancetax',version:'1.0',exportedAt:new Date().toISOString(),settings:state.settings,incomes:state.incomes,expenses:state.expenses,reserves:state.reserves},null,1);}
+function importJsonText(text){var raw=JSON.parse(text);var src=raw&&raw.settings?raw:(raw&&raw.state?raw.state:null);if(!src||typeof src!=='object'||(!Array.isArray(src.incomes)&&!Array.isArray(src.expenses)&&!src.settings)){throw new Error('Not a Freelance Tax backup file.');}
+state=normalizeState(src);sliced.inc=0;sliced.exp=0;if(DEMO&&DEMO_LIMITS){state.incomes=state.incomes.slice(0,DEMO_LIMITS.maxIncome);state.expenses=state.expenses.slice(0,DEMO_LIMITS.maxExpense);}
+saveState();applySettingsToUi();renderAll();}
+function download(filename,text,mime){try{var blob=new Blob([text],{type:mime||'text/plain;charset=utf-8'});var url=URL.createObjectURL(blob);var a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();setTimeout(function(){document.body.removeChild(a);URL.revokeObjectURL(url);},400);}catch(e){toast('Download is not available in this browser.');}}
+function printWatermarkHtml(){return'<div class="pr-wm pr-wm-trial"><span>TRIAL VERSION — not for commercial use</span></div>';}
+function buildReportHTML(){var t=ledgerTotals();var c=lastCalc=computeTax(t.profit,state.settings);var qr=quarterRows();var year=new Date().getFullYear();var due=quarterDueDates(year);var setAside=0,i;for(i=1;i<=4;i++)setAside+=num(state.reserves[String(i)]);var h=printWatermarkHtml();h+='<div class="pr-head"><div><h1>Freelance Tax &amp; Quarterly Reserve Report</h1><div class="meta">Tax year '+year+' · '+esc(FILING_LABEL[c.filing])+' · Estimate only — not tax advice</div></div>'+'<div class="meta">Generated '+esc(todayStr())+'<br>LTRIP CO., LTD. · Freelance Tax &amp; Quarterly Reserve Kit v1.0</div></div>';h+='<div class="pr-sec"><h2>Summary</h2><div class="pr-kpis">'+'<div class="pr-kpi"><div class="k">Net profit</div><div class="v">'+esc(fmtMoney(t.profit))+'</div></div>'+'<div class="pr-kpi"><div class="k">Estimated annual tax</div><div class="v">'+esc(fmtMoney(c.totalTax))+'</div></div>'+'<div class="pr-kpi"><div class="k">Reserve set aside</div><div class="v">'+esc(fmtMoney(setAside))+'</div></div>'+'<div class="pr-kpi"><div class="k">Reserve gap</div><div class="v">'+esc(fmtMoney(c.totalTax-setAside))+'</div></div>'+'</div></div>';h+='<div class="pr-sec"><h2>Tax breakdown (estimate)</h2><table class="pr"><tbody>'+'<tr><th>Income (ledger)</th><td class="num">'+esc(fmtMoney(t.income))+'</td><th>Deductible expenses</th><td class="num">'+esc(fmtMoney(t.expenses))+'</td></tr>'+'<tr><th>Federal income tax</th><td class="num">'+esc(fmtMoney(c.fedTax))+'</td><th>Self-employment tax</th><td class="num">'+esc(fmtMoney(c.seTax))+'</td></tr>'+'<tr><th>State income tax</th><td class="num">'+esc(fmtMoney(c.stateTax))+'</td><th>QBI deduction</th><td class="num">'+esc(fmtMoney(c.qbiDed))+'</td></tr>'+'<tr><th>Half SE tax deduction</th><td class="num">'+esc(fmtMoney(c.halfSe))+'</td><th>Taxable income</th><td class="num">'+esc(fmtMoney(c.taxable))+'</td></tr>'+'<tr><th>Tax credits</th><td class="num">'+esc(fmtMoney(c.credits))+'</td><th>Effective rate / marginal</th><td class="num">'+esc(fmtPct(c.effRate,1)+' / '+fmtPct(c.marginal,1))+'</td></tr>'+'<tr><th>Required annual payment (Form 1040-ES)</th><td class="num">'+esc(fmtMoney(c.required))+'</td><th>Paid so far / remaining</th><td class="num">'+esc(fmtMoney(c.paid)+' / '+fmtMoney(c.remaining))+'</td></tr>'+'</tbody></table></div>';h+='<div class="pr-sec"><h2>Quarterly reserve schedule</h2><table class="pr"><thead><tr><th>Quarter</th><th>Due date</th><th class="num">Income</th><th class="num">Expenses</th><th class="num">Profit</th><th class="num">Reserve target</th><th class="num">Set aside</th><th class="num">Gap</th><th>Status</th></tr></thead><tbody>';for(i=0;i<qr.rows.length;i++){var r=qr.rows[i];h+='<tr><td>Q'+r.q+'</td><td>'+esc(due[i].iso)+'</td><td class="num">'+esc(fmtMoney(r.income))+'</td><td class="num">'+esc(fmtMoney(r.expenses))+'</td><td class="num">'+esc(fmtMoney(r.profit))+'</td><td class="num">'+esc(fmtMoney(r.target))+'</td><td class="num">'+esc(fmtMoney(r.setAside))+'</td><td class="num">'+esc(fmtMoney(r.gap))+'</td><td>'+esc(r.status)+'</td></tr>';}
+h+='</tbody></table></div>';var rows='',j;for(j=0;j<state.incomes.length;j++){var it=state.incomes[j];rows+='<tr><td>'+esc(it.date)+'</td><td>'+esc(it.source)+'</td><td>'+esc(it.category)+'</td><td class="num">'+esc(fmtMoney(it.amount))+'</td></tr>';}
+if(!rows)rows='<tr><td colspan="4">No income entries.</td></tr>';h+='<div class="pr-sec"><h2>Income</h2><table class="pr"><thead><tr><th>Date</th><th>Source</th><th>Category</th><th class="num">Amount</th></tr></thead><tbody>'+rows+'</tbody></table></div>';rows='';for(j=0;j<state.expenses.length;j++){var ex=state.expenses[j];rows+='<tr><td>'+esc(ex.date)+'</td><td>'+esc(ex.vendor)+'</td><td>'+esc(ex.category)+'</td><td class="num">'+esc(fmtMoney(ex.amount))+'</td><td class="num">'+esc(num(ex.bizPct))+'%</td><td class="num">'+esc(fmtMoney(num(ex.amount)*num(ex.bizPct)/100))+'</td></tr>';}
+if(!rows)rows='<tr><td colspan="6">No expense entries.</td></tr>';h+='<div class="pr-sec"><h2>Deductible expenses</h2><table class="pr"><thead><tr><th>Date</th><th>Vendor</th><th>Category</th><th class="num">Amount</th><th class="num">Biz %</th><th class="num">Deductible</th></tr></thead><tbody>'+rows+'</tbody></table></div>';h+='<p class="pr-note">Estimate only — not tax, legal or financial advice. Federal brackets and assumptions follow 2025 IRS Rev. Proc. 2024-40; self-employment tax 15.3% on 92.35% of profit (Social Security wage base $176,100); simplified 20% QBI deduction; state rate as entered. Tax law changes every year and your actual liability may differ. Verify with IRS Form 1040-ES, Schedule C, Schedule SE and a qualified tax professional before paying or filing. LTRIP CO., LTD. is not liable for penalties, interest or decisions made in reliance on this tool.</p>';return h;}
+function printNow(){var area=el('printArea');if(area)area.innerHTML=buildReportHTML();try{window.print();}catch(e){}}
+function loadSample(){var s=window.__FT_SAMPLE__;if(!s){toast('Sample data not available.');return;}
+state=normalizeState(JSON.parse(JSON.stringify(s)));if(DEMO&&DEMO_LIMITS){sliced.inc=Math.max(0,state.incomes.length-DEMO_LIMITS.maxIncome);sliced.exp=Math.max(0,state.expenses.length-DEMO_LIMITS.maxExpense);state.incomes=state.incomes.slice(0,DEMO_LIMITS.maxIncome);state.expenses=state.expenses.slice(0,DEMO_LIMITS.maxExpense);}
+saveState();applySettingsToUi();renderAll();toast('Sample business loaded (first '+(DEMO_LIMITS?DEMO_LIMITS.maxIncome:4)+' income & expense rows).');}
+function resetAllData(){sliced.inc=0;sliced.exp=0;state=freshState();saveState();applySettingsToUi();renderAll();toast('All entries and settings cleared.');}
+function bindEvents(){var chk=el('agreeChk'),btn=el('agreeBtn');if(chk&&btn){chk.addEventListener('change',function(){btn.disabled=!chk.checked;});btn.addEventListener('click',function(){if(!chk.checked)return;agree();var cg=el('consentGate');if(cg)cg.hidden=true;toast('Disclaimer accepted. Everything runs in this browser only.');});}
+if(el('incAddBtn'))el('incAddBtn').addEventListener('click',addIncome);if(el('expAddBtn'))el('expAddBtn').addEventListener('click',addExpense);['incAmount','incSource'].forEach(function(id){var e2=el(id);if(e2)e2.addEventListener('keydown',function(ev){if(ev.key==='Enter'){ev.preventDefault();addIncome();}});});['expAmount','expVendor'].forEach(function(id){var e2=el(id);if(e2)e2.addEventListener('keydown',function(ev){if(ev.key==='Enter'){ev.preventDefault();addExpense();}});});if(el('incomeList'))el('incomeList').addEventListener('click',function(ev){var t=ev.target;if(t&&t.getAttribute&&t.getAttribute('data-del-in'))deleteIncome(t.getAttribute('data-del-in'));});if(el('expList'))el('expList').addEventListener('click',function(ev){var t=ev.target;if(t&&t.getAttribute&&t.getAttribute('data-del-ex'))deleteExpense(t.getAttribute('data-del-ex'));});if(el('qTableBody')){el('qTableBody').addEventListener('change',function(ev){var t=ev.target;if(!t||!t.classList||!t.classList.contains('q-set'))return;var q=t.getAttribute('data-q');if(q&&/^[1-4]$/.test(q)){state.reserves[q]=Math.max(0,num(t.value));saveState();renderAll();}});}
+var ids=['setFiling','setQbi'].concat(SET_FIELDS.map(function(x){return x[0];}));ids.forEach(function(id){var e2=el(id);if(!e2)return;var evName=(e2.tagName==='SELECT'||e2.type==='checkbox')?'change':'input';e2.addEventListener(evName,function(){readSettingsFromUi();saveState();renderCalc();renderDash();});});if(el('settingsResetBtn'))el('settingsResetBtn').addEventListener('click',function(){state.settings=JSON.parse(JSON.stringify(DEFAULT_SETTINGS));saveState();applySettingsToUi();renderAll();toast('Assumptions reset to 2025 defaults.');});['invAmount','whatIfAmount'].forEach(function(id){var e2=el(id);if(e2)e2.addEventListener('input',function(){renderInvoice();});});if(el('whatIfResetBtn'))el('whatIfResetBtn').addEventListener('click',function(){if(el('invAmount'))el('invAmount').value='2500';if(el('whatIfAmount'))el('whatIfAmount').value='3000';renderInvoice();});if(el('sampleBtn'))el('sampleBtn').addEventListener('click',loadSample);if(el('heroSampleBtn'))el('heroSampleBtn').addEventListener('click',loadSample);if(el('kpiCalcBtn'))el('kpiCalcBtn').addEventListener('click',function(){var c=el('calcSection');if(c&&c.scrollIntoView){try{c.scrollIntoView({behavior:'smooth',block:'start'});}catch(e){c.scrollIntoView();}}});if(el('resetBtn'))el('resetBtn').addEventListener('click',function(){if(el('resetConfirm')){el('resetConfirm').hidden=false;try{el('resetConfirm').scrollIntoView({block:'center'});}catch(e){}}});if(el('printReportBtn'))el('printReportBtn').addEventListener('click',printNow);if(el('csvIncomeBtn'))el('csvIncomeBtn').addEventListener('click',function(){if(DEMO){toast(DEMO_MSG?DEMO_MSG.csv:'Locked.');return;}
+download('freelancetax_income_'+todayStr()+'.csv',buildIncomeCsvText(),'text/csv;charset=utf-8');});if(el('csvExpenseBtn'))el('csvExpenseBtn').addEventListener('click',function(){if(DEMO){toast(DEMO_MSG?DEMO_MSG.csv:'Locked.');return;}
+download('freelancetax_expenses_'+todayStr()+'.csv',buildExpenseCsvText(),'text/csv;charset=utf-8');});if(el('csvQuarterBtn'))el('csvQuarterBtn').addEventListener('click',function(){if(DEMO){toast(DEMO_MSG?DEMO_MSG.csv:'Locked.');return;}
+download('freelancetax_quarters_'+todayStr()+'.csv',buildQuarterCsvText(),'text/csv;charset=utf-8');});if(el('jsonBackupBtn'))el('jsonBackupBtn').addEventListener('click',function(){if(DEMO){toast(DEMO_MSG?DEMO_MSG.json:'Locked.');return;}
+download('freelancetax_backup_'+todayStr()+'.json',exportJsonText(),'application/json;charset=utf-8');});if(el('restoreBtn'))el('restoreBtn').addEventListener('click',function(){if(DEMO){toast(DEMO_MSG?DEMO_MSG.restore:'Locked.');return;}
+if(el('restoreInput'))el('restoreInput').click();});if(el('restoreInput'))el('restoreInput').addEventListener('change',function(){var f=el('restoreInput').files&&el('restoreInput').files[0];if(!f)return;var rd=new FileReader();rd.onload=function(){try{importJsonText(String(rd.result||''));toast('Backup restored.');}
+catch(e){toast('Could not read that file: '+(e&&e.message?e.message:'invalid JSON'));}
+try{el('restoreInput').value='';}catch(e2){}};rd.readAsText(f);});if(el('resetAllBtn'))el('resetAllBtn').addEventListener('click',function(){if(el('resetConfirm'))el('resetConfirm').hidden=false;});if(el('resetNo'))el('resetNo').addEventListener('click',function(){if(el('resetConfirm'))el('resetConfirm').hidden=true;});if(el('resetYes'))el('resetYes').addEventListener('click',function(){if(el('resetConfirm'))el('resetConfirm').hidden=true;resetAllData();});if(el('yearNow'))el('yearNow').textContent=String(new Date().getFullYear());var dls=document.querySelectorAll('[data-lock]');for(var i=0;i<dls.length;i++){dls[i].addEventListener('click',function(ev){if(!DEMO)return;ev.preventDefault();ev.stopImmediatePropagation();var kind=this.getAttribute('data-lock');toast(kind==='json'?(DEMO_MSG?DEMO_MSG.json:'Locked.'):kind==='import'?(DEMO_MSG?DEMO_MSG.restore:'Locked.'):(DEMO_MSG?DEMO_MSG.csv:'Locked.'));},true);}}
+function initFormDefaults(){var t=todayStr();if(el('incDate'))el('incDate').value=t;if(el('expDate'))el('expDate').value=t;if(el('expBizPct'))el('expBizPct').value='100';if(el('invAmount'))el('invAmount').value='2500';if(el('whatIfAmount'))el('whatIfAmount').value='3000';}
+function renderExportSummary(){var t=ledgerTotals();if(el('dataSummary'))el('dataSummary').textContent=state.incomes.length+' income · '+state.expenses.length+' expenses · net '+fmtMoney(t.profit);}
+function renderAll(){renderDash();renderIncome();renderExpenses();renderCalc();renderExportSummary();}
+function startApp(){var cg=el('consentGate');if(cg){if(isAgreed())cg.hidden=true;else{cg.hidden=false;if(el('agreeBtn'))el('agreeBtn').disabled=!(el('agreeChk')&&el('agreeChk').checked);}}
+applySettingsToUi();renderAll();}
+var FT=window.FT={version:'1.0',isDemo:function(){return DEMO;},getState:function(){return state;},getSettings:function(){return state.settings;},loadSample:loadSample,resetAllData:resetAllData,addIncome:addIncome,addExpense:addExpense,computeTax:computeTax,computeForCurrent:function(){return computeTax(ledgerTotals().profit,state.settings);},ledgerTotals:ledgerTotals,quarterRows:quarterRows,quarterDueDates:quarterDueDates,bracketTax:bracketTax,buildIncomeCsvText:buildIncomeCsvText,buildExpenseCsvText:buildExpenseCsvText,buildQuarterCsvText:buildQuarterCsvText,exportJsonText:exportJsonText,importJsonText:importJsonText,buildReportHTML:buildReportHTML,printNow:printNow,fmtMoney:fmtMoney,fmtPct:fmtPct,csvSafe:csvSafe,normalizeState:normalizeState,saveState:saveState};loadLS();initFormDefaults();bindEvents();startApp();})();</script>
+<!--TB-SIBLINGS-->
+<section class="tbsib" id="siblings" aria-label="More free tools">
+  <style>*{box-sizing:border-box}
+.tbsib{max-width:1180px;margin:22px auto 0;padding:0 12px 40px;color:#10202f;font-family:inherit}
+.tbsib h2{font-size:15px;margin:0 0 6px}
+.tbsib .tbsib-lead{font-size:12.5px;color:#66788b;line-height:1.6;margin:0 0 10px}
+.tbsib .tbsib-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tbsib a.tbsib-item{display:block;min-width:0;border:1px solid #dbe4ec;border-radius:12px;background:#fff;padding:11px 13px;text-decoration:none;color:inherit}
+.tbsib a.tbsib-item:hover{border-color:#0e9f6e}
+.tbsib a.tbsib-item b{display:block;font-size:13px;line-height:1.35;color:#10202f}
+.tbsib a.tbsib-item span{display:block;font-size:12px;line-height:1.55;color:#66788b;margin-top:2px}
+@media(max-width:620px){.tbsib .tbsib-grid{grid-template-columns:1fr}}
+@media print{.tbsib{display:none !important}}
+</style>
+  <h2>More free tools</h2>
+  <p class="tbsib-lead">Tools that go well together. All run in your browser with no install or account, and nothing you type is sent to a server.</p>
+  <div class="tbsib-grid">
+    <a class="tbsib-item" href="https://ellootools.com/solobizos/" target="_blank" rel="noopener"><b>SoloBiz OS (EN)</b><span>Freelancer CRM, projects, invoices & estimated tax in one file</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/freelancepm/" target="_blank" rel="noopener"><b>FreelancePM Pro (EN)</b><span>Client, project, time & invoice OS for freelancers in one HTML file</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/moneyflowone/" target="_blank" rel="noopener"><b>MoneyFlow One (EN)</b><span>Multi-currency budget, subscription & net worth tracker</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/creatorprofit/" target="_blank" rel="noopener"><b>CreatorProfit OS (EN)</b><span>Multi-channel creator income, brand deals, content ROI & tax reserve</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/sellerprofit/" target="_blank" rel="noopener"><b>SellerProfit Pro (EN)</b><span>Amazon, Shopify, Etsy & eBay fees, margins and break-even price</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/propadmin/" target="_blank" rel="noopener"><b>PropAdmin Pro (EN)</b><span>Landlord & rental property manager: rent ledger, Schedule E, PDF statements</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/receipt2csv/" target="_blank" rel="noopener"><b>Receipt2CSV (EN)</b><span>Paste receipts, get a clean expense CSV for QuickBooks & Xero</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/craftcost/" target="_blank" rel="noopener"><b>CraftCost Studio (EN)</b><span>Material, BOM, margin & order OS for Etsy and handmade makers</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/debtzero/" target="_blank" rel="noopener"><b>DebtZero Planner (EN)</b><span>Debt payoff simulator: Snowball vs Avalanche, extra payments & debt-free date</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/focusblock/" target="_blank" rel="noopener"><b>FocusBlock ADHD OS (EN)</b><span>Brain dump, Pick ONE next step, visual timer & micro-steps</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/localpdf/" target="_blank" rel="noopener"><b>LocalPDF Studio (EN)</b><span>Merge, split, rotate, watermark & sanitize PDFs in your browser</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/biztemplates-en/" target="_blank" rel="noopener"><b>Business Templates OS (EN)</b><span>12 practical business templates in one offline HTML file</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/aiplaybook-en/" target="_blank" rel="noopener"><b>AI Work Playbook (EN)</b><span>63 practical AI prompts for 7 roles — auto-fill variables, one-click copy</span></a>
+  </div>
+</section>
+<!--/TB-SIBLINGS-->
+
+
+<!--ELLOO-BRAND-FOOTER-->
+<style>@media print{#ellooBrandFooter{display:none!important}}</style>
+<div id="ellooBrandFooter" style="max-width:1120px;margin:18px auto 0;padding:14px 14px 20px;border-top:1px solid #e2e8f0;color:#64748b;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;font-size:12.5px;line-height:1.7;text-align:center">
+  <b style="color:#0f172a">Elloo Tools</b> · Official site <a href="https://ellootools.com/en/" style="color:#0e5b48;font-weight:700;text-decoration:underline">ellootools.com/en</a> · Contact <a href="mailto:ellootools@gmail.com" style="color:#0e5b48;text-decoration:underline">ellootools@gmail.com</a>
+</div>
+<!--/ELLOO-BRAND-FOOTER-->
+</body>
+</html>

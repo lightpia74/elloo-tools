@@ -1,0 +1,1647 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>예약리콜킷 — 미용실·네일·피부·필라테스 1인샵 시술 주기·정액권 잔액·리콜 카톡 문구 (RevisitKit)</title>
+<meta name="description" content="미용실·네일·속눈썹·피부관리실·1인 필라테스/공방 원장님용 고객 시술 이력·정액권 잔액·재방문 주기 관리 웹앱. 시술일+권장 주기로 D-3~경과 리콜 대상자를 자동 추출하고 친근·정중·이벤트 3톤 카톡 안부·재예약 문구를 1클릭 복사합니다. 고객 카드 A4 인쇄·월별 매출·CSV·JSON 백업, 설치 0·서버 전송 0.">
+<style>
+  :root{--ink:#0f1b2d;--ink2:#3a4b61;--muted:#66788c;--line:#dbe2ec;--line2:#c3cedd;--bg:#f1f4f9;--card:#fff;--accent:#1d4f91;--accent2:#173e73;--ok:#0f7b4f;--okbg:#e6f6ee;--warn:#9a5405;--warnbg:#fdf1e1;--bad:#b42318;--badbg:#fdecea;--info:#0b5cad;--infobg:#e8f1fb;--shadow:0 1px 2px rgba(16,32,46,.05),0 10px 26px rgba(16,32,46,.06)}
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-text-size-adjust:100%;overflow-wrap:anywhere}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 12px 90px}
+  header.top{background:linear-gradient(135deg,#0d1a33 0%,#1b3765 56%,#1d4f91 100%);color:#fff;padding:16px 12px}
+  header.top .wrap{padding:0;max-width:1176px}
+  .brandline{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .brand{display:inline-block;font-size:12.5px;font-weight:900;color:#12305c;background:#fff;border-radius:7px;padding:3px 9px;letter-spacing:.02em}
+  .branden{font-size:11.5px;font-weight:800;color:#bcd3f3;letter-spacing:.05em}
+  .ver{font-size:10.5px;font-weight:800;color:#dbe8fb;background:rgba(255,255,255,.14);border-radius:999px;padding:2px 8px}
+  header.top h1{font-size:21px;margin:8px 0 5px;letter-spacing:-.02em;line-height:1.3}
+  .lead{font-size:13px;color:#d2e0f3;margin:0;line-height:1.68;max-width:980px}
+  .lead b{color:#fff}
+  .toprow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:11px}
+  header.top button.primary{background:#fff;border-color:#fff;color:#12305c}
+  header.top button.primary:hover{background:#eef4fc}
+  .privacy{display:inline-block;font-size:12px;font-weight:800;color:#c5f3dd;background:rgba(255,255,255,.12);border-radius:999px;padding:4px 10px}
+  .quickstart{margin-top:10px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#e2ebf5;border-radius:10px;padding:8px 12px;font-size:12.5px;line-height:1.65}
+  .quickstart b{color:#fff;margin-right:6px}
+  .why{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+  .why div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:8px 10px;min-width:0}
+  .why b{display:block;font-size:12.5px;color:#fff;font-weight:900}
+  .why span{display:block;font-size:11px;color:#cfe0f3;line-height:1.5;margin-top:2px}
+  .disc{font-size:11.5px;color:#7a5a12;background:#fff8e6;border:1px solid #efd48a;border-radius:8px;padding:7px 10px;line-height:1.6;margin:10px 0 0}
+  header.top .disc{color:#ffe9b8;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18)}
+  .card{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0;box-shadow:var(--shadow)}
+  h2{font-size:15px;margin:0 0 8px;letter-spacing:-.01em}
+  h3{font-size:13px;margin:12px 0 6px}
+  .sub{font-size:12px;color:var(--muted);line-height:1.6;margin:0 0 8px}
+  .sub b{color:var(--ink2)}
+  .layout{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:0 14px;align-items:start}
+  .col-l,.col-r{min-width:0}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}
+  label{display:block;font-size:12px;font-weight:700;color:var(--ink2);margin-bottom:4px}
+  .field{flex:1 1 140px;min-width:0}
+  .field.wide{flex:2 1 220px}
+  input[type=text],input[type=email],input[type=number],input[type=month],input[type=date],select,textarea{width:100%;font:inherit;font-size:14px;padding:9px 10px;border:1px solid var(--line2);border-radius:9px;background:#fff;color:var(--ink);min-width:0}
+  textarea{min-height:60px;resize:vertical;line-height:1.55}
+  input:focus-visible,button:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  button{font:inherit;font-weight:800;border-radius:10px;border:1px solid var(--line2);background:#fff;color:var(--ink);padding:9px 13px;cursor:pointer;min-height:42px}
+  button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  button.primary:hover{background:var(--accent2)}
+  button.ghost{background:#fff}
+  button.sm{min-height:32px;padding:4px 9px;font-size:12px;font-weight:800;border-radius:8px}
+  button.big{min-height:46px;padding:11px 18px;font-size:14.5px}
+  button:active{transform:translateY(1px)}
+  button:disabled{opacity:.45;cursor:not-allowed}
+  .hint{font-size:11.5px;color:var(--muted);line-height:1.6;margin:7px 0 0}
+  .hint b{color:var(--ink2)}
+  .tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0 0}
+  .tab{display:flex;flex-direction:column;align-items:flex-start;gap:1px;border:1px solid var(--line2);background:#fff;border-radius:13px;padding:10px 12px;text-align:left;cursor:pointer;min-height:62px;font:inherit;color:var(--ink);position:relative}
+  .tab i{font-style:normal;font-size:11px;font-weight:900;color:var(--accent);background:#e9f1fb;border-radius:6px;padding:1px 6px;position:absolute;right:9px;top:9px}
+  .tab b{font-size:13.5px;font-weight:900;letter-spacing:-.02em;padding-right:26px}
+  .tab span{font-size:11px;color:var(--muted);font-weight:700}
+  .tab.on{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 8px 18px rgba(29,79,145,.26)}
+  .tab.on span{color:#d6e2f7}
+  .tab.on i{background:rgba(255,255,255,.22);color:#fff}
+  .tabpane{display:none}
+  .tabpane.on{display:block}
+  .tblwrap{overflow-x:auto;max-width:100%}
+  .filechip{display:inline-flex;align-items:center;cursor:pointer;margin:0;background:#fff;border:1px solid var(--line2);border-radius:999px;padding:7px 12px;font-size:12.5px;font-weight:800;min-height:36px}
+  .filechip input{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+  table.data{width:100%;border-collapse:collapse;font-size:12.5px}
+  table.data th,table.data td{padding:6px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+  table.data th{font-size:11px;color:var(--muted);font-weight:800;white-space:nowrap;background:#f7fafd}
+  table.data td.num,table.data th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  table.data td.nw,table.data th.nw{white-space:nowrap}
+  table.data.recall{min-width:800px}
+  table.data.cust{min-width:720px}
+  table.data.vbal{min-width:640px}
+  table.data.vledger{min-width:640px}
+  table.data.rev{min-width:640px}
+  table.data tr.selrow td{background:#eef4fc}
+  .cycle-tbl input{min-width:90px;padding:7px 8px}
+  .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+  .kpis.kpis5{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .kpi{border:1px solid var(--line);border-radius:11px;padding:9px 10px;min-width:0;background:#fff}
+  .kpi span{display:block;font-size:11px;color:var(--muted);font-weight:800}
+  .kpi b{display:block;font-size:16.5px;font-variant-numeric:tabular-nums;letter-spacing:-.02em;margin-top:1px}
+  .kpi i{display:block;font-style:normal;font-size:10.5px;color:var(--muted);line-height:1.4;margin-top:2px}
+  .kpi.hero{background:#17315a;border-color:#17315a;color:#fff}
+  .kpi.hero span,.kpi.hero i{color:#b9cdea}
+  .kpi.hero b{color:#fff}
+  .badge{display:inline-block;font-size:10.5px;font-weight:900;border-radius:999px;padding:2px 7px;white-space:nowrap}
+  .badge.mute{background:#eef2f7;color:var(--muted)}
+  .badge.info{background:var(--infobg);color:var(--info)}
+  .badge.overdue{background:var(--badbg);color:var(--bad)}
+  .badge.due{background:var(--warnbg);color:var(--warn)}
+  .badge.upcoming{background:var(--infobg);color:var(--info)}
+  .badge.low{background:var(--warnbg);color:var(--warn)}
+  .badge.bad{background:var(--badbg);color:var(--bad)}
+  .badge.okv{background:var(--okbg);color:var(--ok)}
+  .undobar{margin-top:10px;background:#eef4fc;border:1px solid #bdd3ee;border-radius:10px;padding:8px 11px;font-size:12.5px;font-weight:700;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .lockcard{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border:1px dashed #c2d0dd;border-radius:11px;padding:10px 12px;margin-top:10px;background:#f9fbfd}
+  .lockcard .lk-t{flex:1 1 220px;min-width:0}
+  .lockcard b{display:block;font-size:13px}
+  .lockcard .lk-d{display:block;font-size:11.5px;color:var(--muted);line-height:1.5;margin-top:2px}
+  .empty{padding:12px 6px;color:var(--muted);font-size:12.5px;line-height:1.7}
+  .outbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+  .preview{margin-top:10px;background:#f3f8fd;border:1px solid #bdd3ee;border-radius:11px;padding:11px 13px;font-size:13px;line-height:1.7;color:var(--ink2)}
+  .preview b{color:var(--ink)}
+  .preview div+div{margin-top:3px}
+  .demo-banner{background:#fff8e6;border:1px solid #efd48a;color:#7a5a12;border-radius:11px;padding:10px 12px;font-size:12.5px;line-height:1.6;margin-top:12px;font-weight:700}
+  .fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .field.full{grid-column:1/-1}
+  .req{color:var(--bad);font-weight:900}
+  .auto{font-size:10px;font-weight:800;color:var(--accent);background:#e9f1fb;border-radius:5px;padding:1px 5px;margin-left:3px}
+  .chk{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:700;color:var(--ink2);margin:0}
+  .chk input{width:18px;height:18px;min-height:0;padding:0;flex:0 0 auto}
+  .chk.inl{display:inline-flex;margin-left:4px}
+  details.cyc{margin-top:10px;border:1px solid var(--line);border-radius:11px;padding:8px 11px;background:#fbfdff}
+  details.cyc summary{cursor:pointer;font-size:12.5px;font-weight:800;color:var(--ink2)}
+  details.cyc .row{margin-top:8px}
+  .msggrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+  .msg{border:1px solid var(--line);border-radius:11px;padding:10px;background:#fbfdff;min-width:0;display:flex;flex-direction:column}
+  .msg-h{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px}
+  .msg-h b{font-size:12.5px}
+  .msg-t{white-space:pre-wrap;font-size:12.5px;line-height:1.65;color:var(--ink2);background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 10px;flex:1 1 auto;min-height:120px}
+  #toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%) translateY(20px);background:#0f1b2d;color:#fff;font-size:13px;font-weight:700;border-radius:10px;padding:10px 15px;max-width:min(92vw,560px);line-height:1.5;box-shadow:0 8px 22px rgba(0,0,0,.28);opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;z-index:60}
+  #toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+  #printHost{display:none}
+  #sheet{background:#fff;color:#111}
+  #sheet .wm{display:block;text-align:center;font-size:11.5px;font-weight:900;color:#b42318;border:1.5px dashed #b42318;border-radius:6px;padding:5px 8px;margin:0 0 10px;letter-spacing:.02em}
+
+  /* ---------------- A4 고객 카드(인쇄 공통) ---------------- */
+  .doc{padding:40px 44px 36px;min-height:1080px;color:#111;font-family:'Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;font-size:12.5px;line-height:1.65;display:flex;flex-direction:column;background:#fff}
+  .doc .dno{text-align:right;font-size:11px;color:#555;letter-spacing:.02em}
+  .doc .dshop{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #1b3765;padding-bottom:8px;margin-bottom:10px}
+  .doc .dshop b{font-size:15px;color:#12305c}
+  .doc .dshop span{font-size:11px;color:#555}
+  .doc .dtitle{font-size:24px;font-weight:800;text-align:center;letter-spacing:.2em;margin:8px 0 12px;padding-left:.2em}
+  .doc .dt{width:100%;border-collapse:collapse;margin:6px 0 10px;font-size:11.5px;table-layout:fixed}
+  .doc .dt th,.doc .dt td{border:1px solid #b9c2ce;padding:5px 7px;vertical-align:top;text-align:left;word-break:break-word}
+  .doc .dt th{background:#f3f5f8;width:92px;font-weight:700;color:#333;white-space:normal}
+  .doc .dt td{width:auto}
+  .doc .dt td.c{text-align:center}
+  .doc .dt td.r,.doc .dt th.r{text-align:right;white-space:nowrap}
+  .doc .dt th.c{text-align:center}
+  .doc .dsec{font-size:12.5px;margin:12px 0 4px;padding-left:6px;border-left:3px solid #1b3765;color:#12305c}
+  .doc .dbox{border:1px solid #b9c2ce;padding:8px 10px;margin:4px 0 8px;white-space:pre-wrap;line-height:1.7;min-height:36px;font-size:11.5px}
+  .doc .dbox b{display:block;font-size:10.5px;color:#444;margin-bottom:2px;letter-spacing:.04em}
+  .doc .dnote{font-size:9.5px;color:#555;line-height:1.6;margin-top:10px;border-top:1px solid #d5dbe3;padding-top:6px}
+  .doc .dmb{margin-top:auto;text-align:right;font-size:11px;color:#444;padding-top:12px}
+  .doc .dwarn{color:#b42318;font-weight:800}
+
+  @media(max-width:1000px){
+    .layout{grid-template-columns:minmax(0,1fr)}
+    .why{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .msggrid{grid-template-columns:minmax(0,1fr)}
+    .kpis.kpis5{grid-template-columns:repeat(3,minmax(0,1fr))}
+  }
+  @media(max-width:700px){
+    .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .kpis.kpis5{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .tab span{display:none}
+    .tab{min-height:52px;padding:8px 10px}
+    .tab b{font-size:12.5px}
+    .tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media(max-width:520px){
+    .fgrid{grid-template-columns:minmax(0,1fr)}
+    .why{grid-template-columns:repeat(2,minmax(0,1fr))}
+    header.top h1{font-size:18px}
+  }
+  @page{size:A4;margin:12mm}
+  @media print{
+    html,body{background:#fff !important;margin:0 !important;padding:0 !important}
+    body > header.top, body > .wrap > *:not(#printHost), body > #toast, body > #notify, body > .tbsib, body > script{display:none !important}
+    .wrap{display:block !important;max-width:none !important;width:auto !important;margin:0 !important;padding:0 !important}
+    #printHost{display:block !important}
+    #sheet{display:block !important;width:auto !important;max-width:none !important;border:0 !important;padding:0 !important;margin:0 !important;box-shadow:none !important;background:#fff !important}
+    #sheet .doc{min-height:auto;padding:0;font-size:9.8pt;line-height:1.55}
+    #sheet .dtitle{font-size:18pt;margin-top:4px}
+    #sheet .dshop b{font-size:12pt}
+    #sheet .dt{font-size:9pt}
+    #sheet .dt th,#sheet .dt td{padding:3px 5px}
+    #sheet .dsec{font-size:10pt}
+    #sheet .dbox{font-size:9pt}
+    #sheet .dnote{font-size:8pt}
+    #sheet .wm{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    #sheet .dt th,#sheet .dt th{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    tr,td,th{page-break-inside:avoid;break-inside:avoid}
+  }
+</style>
+<link rel="icon" type="image/webp" href="data:image/webp;base64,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">
+<style id="ellooLogoStyle">
+.ellooBadge{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:40px;height:40px;padding:2px;border-radius:10px;background:#fff;box-sizing:border-box;line-height:0;vertical-align:middle;overflow:hidden;margin-right:2px}
+.ellooBadge img.elloo{display:block;width:36px;height:36px;aspect-ratio:1/1;object-fit:contain;border-radius:8px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="brandline"><span class="ellooBadge" id="ellooBadge"><img class="elloo" id="ellooImg" src="data:image/webp;base64,UklGRmAJAABXRUJQVlA4IFQJAACQMgCdASqgAKAAPjEWiUMiISEU2vVcIAMEsYBqCQm/iO4dKD5TzmrD/d/xHzC5nuz2eJ5gH6jdPnzLebL6W/QA/aXrWfQe8uH2TP7t/1P279pTVO1LemY9++1ugV9fv3P5Vcpuwz8wFjMK99ADxTtDr1b/5PcJ/XL/jdi30cv2ZOI0V0iKxePDonU7WH5YG12IbB9qqEU4T3+EmtXL5oM2mgyyCuNsG2wW3ExllTN9uEwVBfhbJbeoWCnvBEvTbbfmnsWA0c6gzh+/0VyxO6Xjl0sXuyI9uJM2RMf8Uaamqj9OHNWChc7OgILsqKeFfuXe++wv6D52WyV2Ye5DqqXyxJDCv+JOIpl9C6TyBOTRBod/iNKHEk/xoKIXSN6d1QOalUxgYu9vWhf5v83/AsUMsglIcVD+ypszKY8wBxez9w8t3kdkT5bUxGsEX4Ewqd2YgXoA+xKCRe+/UGw43jwHGuSg2OsBcl9/cJBBkUja266Vo2sofw+4ywSel0dbtYCz5fvkHAiqQm6PTj9reESTy3noPnRnAVi36gHWIAD+/t14AAB5FiWDW6cGRls6VBJS9PsLY8xntJR2OI51z/mMyHYZ4qDvDN8xlxleqKmwtbhqBcDzxWEqZ50BxVrO4dgYvefWunqOBQ4di/Dfz7sBrt/8xmQ7DPFRWyaXlV2cQ1n+rtRAqBlDjRrtogQTPks+Nkr0Kmo1a1w0qzSCo8lRLris/CNAqoUEJII63AGypYKXPS2w9SbQjPEWaQxNG8ulBTtqHKvdcx4tEhesT/K64MHTJ2BfeMnvi8m7flTL02smZOQuRNyXfl7Nt2p01wh8dLsfZ8F+3p7FtazoZu2ZUNbF8vIjXgLGOVjnpqTnRS8v+P29Myr9PEXGozuHnyp5cAbF4R6m7Nci10kbvHQnsIhSQcP59N1ceVplh9SfBRenM+V2MnIyDQoafISKLqmfXh4NAVaxa2aHg0Qm19krobE3Q5/zSE6eVhYqjnAy60iAGD7B5KDdckLqftH88Ys24KMAHgNqA+meSoXYtcLkWaqFjIyV8hyyItLwnrTEL9AOYwwGTQUk4a+ntLX1ufii52wbY4UOxhNjhVb/6INwXLLQY9+MSGqBvNO6T6eM6qj0vcwjC3KCCRYa8nV2OrtdO7DQ4ZoJ/RuWOu7tKIeVLFBAKJ1HxSq+a5MptIsCZX1yyUIAealIPL/GSK4UqR1KBvdOILI48N+91jF2Vaes6xVmABzfByIXcgJAAL5l7vWVM+a6t6sKZ/SYhpuUoqPLJUdyosXxjsoh/96BlHgsvHepjITfLbWWLZ/n8Z/xeXQrhDPZb7riJV02d0crQWZIARSOhBsq18mItTTGx0B6fO8OWu6qFwSWrVMnI2eoNCfUxeCAzBHLCaWb/c5cUKtH7X+z5hkz9n0HvMSQncDK8YaJb2yc3dzAH5/Qppek8B9dkbmFvj5Labf8hKYr1mgAtn3yOAXazqe+vOISVVLzhk9Z5ME7J41D/zcV9JpUSy3sKDaacxJ6lgHS9VZXfh4IICjo41I86haLJxsm7eL/fuLdrr6uMKEtugR/sanV2ftfV2kYdbFb7NWC0QfScVThuk3duxaQiEuL4jC3ntg3P4rtstzjY3THMnC5R/jgNP2lSd/RN3nzWepm7+CtVzDgzVgR1PbcjxwgW0dJ/BunbVDHR9HzpjrZSDSKY6JCG+NiYG35mx/IqrM7MYdmD2HrusmSUhTsy11sxPSWZ0H90j8wv1i47t7JaT8pYQy/BfyQxCsawZsnq6vV/vGjFepG09heakic+nGjY6wYvxLQXsDGuZVWAyVXtpuGi+Lv81559EnMeserwJlH9slq47RuFc9IlR1lz8nk/4Y/192tkdXi5eiRFZEicKKP9Q2W226059Zf/bLKARdVNLy1UK0W0wf108qmNJeOC6O8t9PCbJ0mcwEkFVLsyi8ivMw/Dp8yH51rTAoQogTfD72tJpkC7AMALmWI2eE3790kdSP+ffR5KkqqRpiodjM/oYyMDJwtGqypLuhQH6neXKT83WyTyfhVWfMGtUv5aHi3pjAeEKLwZUvCA3m23Q4mneGXCYmswZWgq9utyRqS+wiAGqRFw1Z/8JYCPTMNEtA5ZE3RKAlrVzBfe1UKEEQSPuamgHD+7P29O4I0+jP6sUNUADmHmwwodM62oemzCs39oP7tTis+rMv7ianA9g/l6L/9A6q4fiY+YF1naPkUX04nyqxglYuP2xA4oEAqnPCzKPxdRQuvz8CgBPYpAcyyouvZajMC0zON+QtyQjckjmf/kt9QjAPikuGneCkrpxZZyyfApm56aXXBZLmsa+PqSqWVnUW+AeAYQ2EhJD8tj4IyjBAGWqFe/Ig6NBeJIu5sYPfQZHtfmk7asE1UF1aWeLWPc032sZSrEl989sODQSTQ00DkLPFJ9YeJB0TULK8Nj1IyZ/sx0FCg0TePISwWTljR+OC/Ly7AxLODurrrpy1PfUZjFLbdvp7hJEXqWfSystLy1whvaqmbzMaBP/fi0eF37k8Y1p/9DAq3FisVvYYmjfsEQuWY0dKaUoNTPNHR3Az5KdB4mWSd89QNqNGyEj+diqafuNYN26qRXuNhh2Cd6aEKY5HhtZn688ToQICTblyU+eGesesyrVFngx3TgiOGCQx6JvWUbzJE27U5ynrPgOAuJzln5ynQi/4fsSIKsaFu9l2X9APZZb9h+cWlWYETgPlj7WkAZz9OByLvj/TfzaKu3UDJijM/K7fHXVsQoORfTSH3d/QmeKnZE+6b/o5zK0mlj2mGugslvrhIXtBF5L+tnVXL4DWbg+yrH/Ab5FVk/xQ5SxUsM7UbtLfLSVEUBgs57u+XliDdKetSv+zbBhw8kLD1QSoN8Epi//vDjM3vuagtZtqYIP9xKoYzShyenFzBl4NgJPZR5xn8JN9EXNbqO0lvL1+GbVF/y5Ui+W+n/RKl6J3nXfLIJUJVmbkosVYC4WDIHU3d5gTvzXLm3Xu9FMpN6KoIllnLwuYY5Rvz78vqgXPDG7ZnInLVI6BYyMq+FCA/OtvOgaKnAjaoP73/M0WD+4HwXyxKAa/Z/OAyr1nY7TSwDnvQIE7gw3CgCBF0Fm/OuhYc1RxfeTuoNp2fvfpwKIjPq/uA5+k2fe4gYHa9dpsuU7r9bZWDo5U6T3jAAAA=" width="36" height="36" alt="엘루 Elloo 로고"></span><span class="brand">예약리콜킷</span><span class="branden">RevisitKit</span><span class="ver">v1.0</span></div>
+  <h1>고객 시술 이력·정액권 잔액·재방문 주기로 — 오늘 연락할 리콜 대상과 카톡 안부·재예약 문구까지</h1>
+  <p class="lead">미용실·네일·속눈썹·피부관리실·1인 필라테스/공방 원장님이 월 구독 CRM 없이, <b>고객별 시술 이력</b>과 <b>정액권·선불권 잔액</b>, <b>시술별 재방문 주기</b>(펌 60일 · 젤네일 21일 · 커트 30일)를 기준으로 <b>오늘 연락할 리콜 대상자</b>를 자동으로 추출하고, 고객명·최근 시술명·경과일·정액권 잔액·혜택 문구를 자동으로 넣은 <b>친근·정중·이벤트 3가지 톤의 카톡 안부·재예약 문구</b>를 1클릭 복사합니다. 고객 카드 A4 인쇄·월별 매출·CSV·JSON 백업까지. 설치·회원가입 없이 HTML 파일 하나로 동작하며 입력한 내용은 브라우저에만 저장되고 서버로 전송되지 않습니다.</p>
+  <div class="toprow">
+    <button class="primary big" id="sample" type="button">예시로 채워 보기 (고객 예시)</button>
+    <span class="privacy">100% 브라우저 로컬 · 서버 전송 0</span>
+  </div>
+  <div class="quickstart"><b>10초 사용법</b>① [예시로 채워 보기] → ② [오늘의 리콜]에서 경과·도래 고객 확인 → ③ [문구] → 톤 고르고 [복사] → 카톡에 붙여넣기 → ④ [고객·시술]에서 시술 기록·메모 → ⑤ [정액권]에서 충전·차감 → ⑥ [매출·백업]에서 CSV·JSON 백업.</div>
+  <div class="why" aria-label="예약리콜킷의 4가지 약속">
+    <div><b>오늘의 리콜</b><span>시술일 + 권장 주기로 D-3~경과 자동 추출, 경과→도래→예정 정렬과 배지</span></div>
+    <div><b>카톡 문구 3종</b><span>친근·정중·이벤트 — 고객명·시술명·경과일·잔액·혜택 자동 치환, 1클릭 복사</span></div>
+    <div><b>정액권 원장</b><span>충전·차감·잔액 실시간, 잔액 부족 알림, 염색약 배합·컬러·주의사항 메모</span></div>
+    <div><b>고객 카드 A4 · CSV · JSON</b><span>@media print 고객 카드, 매출·이력 CSV(수식 방어), JSON 백업</span></div>
+  </div>
+  <p class="disc" id="discTop">이 도구는 매장 내부 고객 관리용 보조 도구이며 의료·법률 자문이 아닙니다. 카톡·문자 발송은 직접 하시고, 시술 주기·혜택 문구는 매장 기준에 맞게 수정하세요. 입력한 고객 정보·시술·정액권 기록은 이 브라우저에만 저장되며 서버로 전송되지 않습니다. 브라우저 저장 데이터를 지우면 기록이 사라지니 [매출·백업]에서 JSON 백업을 주기적으로 받아 두세요. 연락처·주민등록번호는 입력하지 않습니다.</p>
+</div></header>
+
+<div class="wrap">
+<!--DEMO-ONLY-->
+  <script>
+  window.__RK_DEMO_MSG__={
+    wm:"체험판 — 예약리콜킷 정식판 아님",
+    lockedTag:"정식판",
+    cust:"체험판은 고객 5명까지 등록할 수 있습니다 (정식판은 무제한 · 크티 9,000원)",
+    csv:"CSV 내보내기는 정식판 기능입니다 (크티 9,000원)",
+    backup:"JSON 백업·복원은 정식판 기능입니다 (크티 9,000원)",
+    sample:"예시 데이터를 채웠습니다 — 고객 5명의 리콜·정액권·매출·문구를 둘러보세요 (체험판: 고객 5명 제한)"
+  };
+  </script>
+  <div class="demo-banner" id="demoBanner">체험판 — <b>고객 5명</b>까지 등록할 수 있고 인쇄물에는 <b>워터마크</b>가 표시되며 <b>CSV·JSON 백업</b>은 잠겨 있습니다. 정식판(지금 판매 중, <b>9,000원 · 1회 결제</b>)은 고객 무제한·워터마크 없는 인쇄·CSV 4종·JSON 백업입니다. 아래 <a href="https://ctee.kr/item/store/130506" target="_blank" rel="noopener" style="color:#7a4b00;font-weight:800">정식판 구매 — 9,000원 →</a></div>
+<!--/DEMO-ONLY-->
+
+  <div class="card" id="settingsBar">
+    <h2>샵 기본 정보 <span class="badge mute" style="vertical-align:1px">문구·고객 카드에 자동 반영</span></h2>
+    <div class="fgrid">
+      <div class="field"><label for="setShop">샵 이름</label><input id="setShop" type="text" placeholder="예: 살롱 하늘" autocomplete="off"></div>
+      <div class="field"><label for="setOwner">원장 이름</label><input id="setOwner" type="text" placeholder="예: 김소연" autocomplete="off"></div>
+      <div class="field"><label for="setLow">정액권 잔액 부족 알림 기준(원)</label><input id="setLow" type="number" min="1" step="1000" placeholder="예: 30000"></div>
+      <div class="field"><label for="setBenefit">기본 혜택·할인 문구 <span class="auto">문구에 자동 치환</span></label><input id="setBenefit" type="text" placeholder="예: 12월 재방문 시 클리닉 20% 할인" autocomplete="off"></div>
+    </div>
+    <details class="cyc" id="cycleDetails">
+      <summary>시술별 권장 주기 · 기본 금액 (커트 30일 · 펌 60일 · 젤네일 21일 · 속눈썹 28일 …)</summary>
+      <div id="cycleGrid" style="margin-top:8px"></div>
+      <div class="row">
+        <div class="field"><label for="newSvcName">새 시술 이름</label><input id="newSvcName" type="text" placeholder="예: 두피관리" autocomplete="off"></div>
+        <div class="field" style="flex:0 1 130px"><label for="newSvcCycle">권장 주기(일)</label><input id="newSvcCycle" type="number" min="1" step="1" placeholder="예: 14"></div>
+        <div class="field" style="flex:0 1 150px"><label for="newSvcPrice">기본 금액(원)</label><input id="newSvcPrice" type="number" min="0" step="1000" placeholder="예: 40000"></div>
+        <button type="button" class="ghost" id="svcAdd">시술 추가</button>
+      </div>
+      <p class="hint">주기를 바꾸면 새로 추가하는 고객·시술 기록의 기본 주기로 적용됩니다. 이미 등록된 고객의 주기는 [고객·시술]의 고객 수정이나 새 시술 기록에서 바꿀 수 있습니다.</p>
+    </details>
+    <p class="hint">혜택 문구를 비우면 카톡 문구에서 혜택 줄이 빠집니다. 연락처·계좌번호는 문구에 넣지 않습니다.</p>
+  </div>
+
+  <div id="undoBar"></div>
+
+  <div class="tabs" id="mainTabs" role="tablist" aria-label="단계">
+    <button class="tab on" id="tab-recall" type="button" role="tab" aria-selected="true" aria-controls="pane-recall" data-tab="recall"><i>1</i><b>오늘의 리콜</b><span>D-3~경과 대상 · 카톡 문구 3종</span></button>
+    <button class="tab" id="tab-cust" type="button" role="tab" aria-selected="false" aria-controls="pane-cust" data-tab="cust"><i>2</i><b>고객·시술</b><span>고객 추가 · 시술 이력 · 메모</span></button>
+    <button class="tab" id="tab-voucher" type="button" role="tab" aria-selected="false" aria-controls="pane-voucher" data-tab="voucher"><i>3</i><b>정액권</b><span>충전·차감 원장 · 잔액 부족 알림</span></button>
+    <button class="tab" id="tab-data" type="button" role="tab" aria-selected="false" aria-controls="pane-data" data-tab="data"><i>4</i><b>매출·백업</b><span>월별 매출 · CSV · JSON</span></button>
+  </div>
+
+  <!-- ================= 1. 오늘의 리콜 ================= -->
+  <section class="tabpane on" id="pane-recall" role="tabpanel" aria-labelledby="tab-recall">
+    <div class="card">
+      <h2>오늘의 리콜 <span class="badge info" style="vertical-align:1px">기준일 <span id="todayLabel"></span></span></h2>
+      <p class="sub">시술일 + 권장 주기로 <b>D-3 ~ 경과</b> 고객을 자동 추출하여 <b>경과 → 도래 → 예정</b> 순으로 정렬합니다.</p>
+      <div class="kpis" id="recallKpis"></div>
+      <div class="row" style="margin-top:8px">
+        <label class="chk inl"><input type="checkbox" id="recallOnly"> 연락 대상(경과·도래)만 보기</label>
+        <span class="hint" id="recallCount" style="margin:0 0 6px"></span>
+      </div>
+      <div class="tblwrap" id="recallTable" style="margin-top:6px"></div>
+      <p class="hint">상태 배지: <b>경과</b>(권장일 지남) · <b>도래</b>(D-3 ~ D-0) · <b>예정</b>(D-4 이상). [문구]를 누르면 아래 카톡 문구가 그 고객으로 바뀌고, [카드]는 고객 카드 A4 인쇄를 엽니다.</p>
+    </div>
+
+    <div class="card" id="msgCard">
+      <h2>1클릭 카톡 안부·재예약 문구</h2>
+      <p class="sub">고객명·최근 시술명·경과일·정액권 잔액·혜택 문구를 자동으로 넣어 <b>친근 / 정중 / 이벤트</b> 3가지 톤을 만듭니다. [복사] 후 카톡에 붙여넣으세요.</p>
+      <div class="row">
+        <div class="field wide"><label for="msgCust">문구를 만들 고객</label><select id="msgCust"></select></div>
+        <div class="field wide" id="msgMeta"></div>
+      </div>
+      <div class="msggrid" id="msgGrid">
+        <div class="msg">
+          <div class="msg-h"><b>친근한 톤</b><button type="button" class="sm primary" data-copy="friendly">복사</button></div>
+          <div class="msg-t" id="msg_friendly"></div>
+        </div>
+        <div class="msg">
+          <div class="msg-h"><b>정중한 톤</b><button type="button" class="sm primary" data-copy="polite">복사</button></div>
+          <div class="msg-t" id="msg_polite"></div>
+        </div>
+        <div class="msg">
+          <div class="msg-h"><b>이벤트 톤</b><button type="button" class="sm primary" data-copy="event">복사</button></div>
+          <div class="msg-t" id="msg_event"></div>
+        </div>
+      </div>
+      <p class="hint" id="msgHint">연락처·계좌번호는 문구에 넣지 않습니다. [복사]는 이 브라우저에서만 동작하며 외부로 전송하지 않습니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 2. 고객·시술 ================= -->
+  <section class="tabpane" id="pane-cust" role="tabpanel" aria-labelledby="tab-cust">
+    <div class="card" id="custFormCard">
+      <h2 id="custFormTitle">고객 추가</h2>
+      <p class="sub">고객명과 최근 시술, 시술일, 권장 주기를 넣으면 오늘의 리콜 대상이 자동 계산됩니다. 시술 상세 메모에는 염색약 배합·컬러·주의사항을 적어 두세요.</p>
+      <div class="fgrid">
+        <div class="field"><label for="cfName">고객명 <span class="req">*</span></label><input id="cfName" type="text" autocomplete="off" placeholder="예: 김하늘"></div>
+        <div class="field"><label for="cfService">최근 시술 <span class="req">*</span></label><select id="cfService"></select></div>
+        <div class="field"><label for="cfDate">시술일 <span class="req">*</span></label><input id="cfDate" type="date"></div>
+        <div class="field"><label for="cfCycle">권장 주기(일) <span class="req">*</span></label><input id="cfCycle" type="number" min="1" step="1" placeholder="예: 30"></div>
+        <div class="field"><label for="cfAmount">시술 금액(원)</label><input id="cfAmount" type="number" min="0" step="1000" placeholder="예: 55000"></div>
+        <div class="field"><label for="cfPay">결제수단</label><select id="cfPay"><option value="card">카드</option><option value="cash">현금</option><option value="voucher">정액권</option></select></div>
+        <div class="field full"><label for="cfMemo">시술 상세 메모 <span class="auto">염색약 배합 · 컬러 · 주의사항</span></label><textarea id="cfMemo" rows="2" placeholder="예: 6/7 애쉬브라운 30g+20g, 두피 민감 — 자극 적은 약제 사용"></textarea></div>
+      </div>
+      <div class="outbar">
+        <button type="button" class="primary big" id="cfSave">고객 저장</button>
+        <button type="button" class="ghost" id="cfCancel">입력 지우기</button>
+      </div>
+      <p class="hint" id="cfHint">시술 금액을 0원으로 두면 매출 집계에 잡히지 않습니다. 결제수단을 '정액권'으로 저장하면 정액권 잔액에서 자동 차감됩니다(잔액 부족 시 저장되지 않습니다).</p>
+    </div>
+
+    <div class="card">
+      <h2>고객 목록 <span class="badge mute" id="custCountBadge"></span></h2>
+      <p class="sub">리콜 우선순위(경과 → 도래 → 예정) 순으로 표시합니다. [선택]은 아래 상세·시술 이력, [수정]은 위 폼으로 불러오기, [삭제]는 [되돌리기]와 함께 삭제됩니다.</p>
+      <div class="tblwrap" id="custTable"></div>
+    </div>
+
+    <div class="card" id="custDetailCard">
+      <div class="pvhead" style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px"><h2 id="custDetailTitle" style="margin:0">고객 상세</h2><button type="button" class="ghost sm" id="custPrint">고객 카드 A4 인쇄</button></div>
+      <div id="custDetail"></div>
+      <h3>시술 기록 추가 <span class="badge mute">저장하면 최근 시술·시술일·주기가 갱신됩니다</span></h3>
+      <div class="fgrid">
+        <div class="field"><label for="vfDate">시술일 <span class="req">*</span></label><input id="vfDate" type="date"></div>
+        <div class="field"><label for="vfService">시술 <span class="req">*</span></label><select id="vfService"></select></div>
+        <div class="field"><label for="vfAmount">금액(원)</label><input id="vfAmount" type="number" min="0" step="1000" placeholder="예: 55000"></div>
+        <div class="field"><label for="vfPay">결제수단</label><select id="vfPay"><option value="card">카드</option><option value="cash">현금</option><option value="voucher">정액권</option></select></div>
+        <div class="field full"><label for="vfMemo">시술 메모</label><input id="vfMemo" type="text" placeholder="예: 6/7 애쉬브라운, 뿌리 2cm"></div>
+      </div>
+      <div class="outbar">
+        <button type="button" class="primary" id="vfSave">시술 기록 저장</button>
+        <button type="button" class="ghost" id="vfReset">초기화</button>
+      </div>
+      <p class="hint">시술 기록은 고객의 시술 이력과 월별 매출에 함께 반영됩니다. 결제수단이 '정액권'이면 잔액에서 차감하며, 잔액이 부족하면 저장되지 않습니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 3. 정액권 ================= -->
+  <section class="tabpane" id="pane-voucher" role="tabpanel" aria-labelledby="tab-voucher">
+    <div class="card">
+      <h2>정액권 · 선불권 현황</h2>
+      <p class="sub">고객별 충전액·차감액·남은 잔액을 실시간으로 계산합니다. 잔액이 알림 기준 이하이면 <b>잔액 부족</b>, 0원이면 <b>소진</b> 배지가 표시됩니다.</p>
+      <div class="kpis" id="voucherKpis"></div>
+      <div class="tblwrap" id="voucherBalTable" style="margin-top:8px"></div>
+    </div>
+    <div class="card">
+      <h2>충전 · 차감 기록</h2>
+      <div class="fgrid">
+        <div class="field"><label for="vcCust">고객 <span class="req">*</span></label><select id="vcCust"></select></div>
+        <div class="field"><label for="vcType">구분 <span class="req">*</span></label><select id="vcType"><option value="charge">충전</option><option value="use">차감</option></select></div>
+        <div class="field"><label for="vcDate">날짜 <span class="req">*</span></label><input id="vcDate" type="date"></div>
+        <div class="field"><label for="vcAmount">금액(원) <span class="req">*</span></label><input id="vcAmount" type="number" min="0" step="1000" placeholder="예: 100000"></div>
+        <div class="field full"><label for="vcMemo">메모</label><input id="vcMemo" type="text" placeholder="예: 10회권 충전 / 클리닉 차감"></div>
+      </div>
+      <div class="outbar">
+        <button type="button" class="primary" id="vcSave">정액권 기록 저장</button>
+        <span class="hint" id="vcHint" style="margin:0"></span>
+      </div>
+      <div class="tblwrap" id="voucherLedgerTable" style="margin-top:10px"></div>
+    </div>
+  </section>
+
+  <!-- ================= 4. 매출·백업 ================= -->
+  <section class="tabpane" id="pane-data" role="tabpanel" aria-labelledby="tab-data">
+    <div class="card">
+      <h2>월별 매출 <span class="badge mute">시술 기록 기준</span></h2>
+      <div class="row">
+        <div class="field" style="flex:0 1 190px"><label for="revMonth">조회 월</label><input id="revMonth" type="month"></div>
+        <span class="hint" id="revHint" style="margin:0 0 9px"></span>
+      </div>
+      <div class="kpis kpis5" id="revKpis"></div>
+      <div class="tblwrap" id="revTable" style="margin-top:8px"></div>
+      <p class="hint">매출은 시술 기록의 금액을 결제수단(카드/현금/정액권)별로 합산합니다. 정액권 충전액은 선수금이므로 매출과 따로 표시합니다.</p>
+    </div>
+
+<!--DEMO-ONLY-->
+    <div class="card">
+      <h2>CSV · JSON 백업</h2>
+      <p class="sub">CSV 내보내기와 JSON 백업·복원은 정식판 기능입니다.</p>
+      <div class="lockcard"><div class="lk-t"><b>🔒 CSV 4종 내보내기</b><span class="lk-d">고객·리콜 현황, 시술 이력, 정액권 원장, 월별 매출을 CSV로 내려받습니다(UTF-8 BOM · 수식 방어).</span></div><button type="button" class="ghost sm" data-lock="csv">정식판에서 사용</button></div>
+      <div class="lockcard"><div class="lk-t"><b>🔒 JSON 백업 · 복원</b><span class="lk-d">고객·시술·정액권·설정을 JSON 파일 하나로 백업하고 다른 기기에서 복원합니다.</span></div><button type="button" class="ghost sm" data-lock="backup">정식판에서 사용</button></div>
+    </div>
+<!--/DEMO-ONLY-->
+
+  </section>
+
+  <p class="disc" id="discBottom">이 도구는 매장 내부 고객 관리용 보조 도구이며 의료·법률 자문이 아닙니다. 입력한 고객 정보·시술 이력·정액권 기록은 <b>이 브라우저에만 저장되고 서버로 전송되지 않습니다</b>. 브라우저 저장 데이터를 지우거나 다른 기기로 옮기면 자료가 사라지니 JSON 백업을 주기적으로 받아 두세요. 연락처·주민등록번호·계좌번호는 입력하지 마세요.</p>
+
+  <div id="printHost" aria-hidden="true"><div class="sheet" id="sheet"></div></div>
+</div>
+
+<!--DEMO-ONLY-->
+<!--TB-WAITLIST-->
+<section id="notify" style="max-width:1200px;margin:18px auto 0;padding:0 12px 44px;font-family:inherit">
+  <div style="border:1px solid #d9e3ee;border-radius:14px;background:#f7fafd;padding:16px;font-family:inherit">
+    <h2 style="font-size:16px;margin:0 0 6px;color:#0f172a">정식판 구매 — 9,000원</h2>
+    <p style="font-size:13px;color:#475569;line-height:1.6;margin:0 0 12px">지금 바로 구매할 수 있습니다. <b>1회 결제 · 평생 사용</b> — 체험판의 모든 제한과 워터마크가 사라집니다.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <a href="https://ctee.kr/item/store/130506" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:10px;background:#0e5b48;color:#fff;font-size:14px;font-weight:800;text-decoration:none">크티에서 구매 — 9,000원 (즉시 다운로드) →</a>
+      <a href="https://code-market.kr/resources/예약리콜킷-미용실-네일-피부-1인샵-시술-주기-리콜-정액권-잔액-카톡-안부-문구-웹앱-8qo9" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid #c2d0dd;background:#fff;color:#0f172a;font-size:13.5px;font-weight:700;text-decoration:none">코드마켓에서 보기</a>
+    </div>
+    <p style="font-size:12px;color:#64748b;line-height:1.5;margin:10px 0 0">크티: 결제 즉시 다운로드 · 코드마켓: 결제 확인 후 평일 24시간 이내 판매자 전달 · 문의·환불은 판매처 규정 기준입니다.</p>
+  </div>
+</section>
+<!--/TB-WAITLIST-->
+<!--/DEMO-ONLY-->
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+var DEMO=true;
+var DM=window['__RK_DEMO'+'_MSG__']||{};
+var DEMO_MAX_CUSTOMERS=5;
+var DEFAULT_LOW=30000;
+var LS_SET='revisit_v1_settings', LS_CYC='revisit_v1_cycles', LS_CUST='revisit_v1_customers', LS_VIS='revisit_v1_visits', LS_VOU='revisit_v1_vouchers';
+var PAY_LABEL={card:'카드', cash:'현금', voucher:'정액권'};
+var STATUS_KO={overdue:'경과', due:'도래', upcoming:'예정', none:'없음'};
+var TONE_KO={friendly:'친근', polite:'정중', event:'이벤트'};
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function nl2br(s){return String(s).replace(/\r\n|\r|\n/g,'<br>')}
+function has(v){return String(v==null?'':v).trim()!==''}
+function num(v){var s=String(v==null?'':v).replace(/,/g,'').replace(/[^0-9.\-]/g,'');var n=parseFloat(s);return isFinite(n)?n:0}
+function intval(v){return Math.floor(Math.abs(num(v)))}
+function comma(n){n=Math.round(num(n));return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,',')}
+function pad2(n){return (n<10?'0':'')+n}
+function newId(p){return p+Date.now().toString(36)+Math.floor(Math.random()*46656).toString(36)}
+var toastTimer=null;
+function toast(msg){var t=$('toast');if(!t)return;t.textContent=msg;t.className='on';clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.className=''},3000)}
+
+/* ---------------- 날짜 ---------------- */
+function parseDate(s){
+  var m=/^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(String(s==null?'':s).trim());
+  if(!m)return null;
+  var d=new Date(Date.UTC(+m[1],+m[2]-1,+m[3]));
+  if(isNaN(d.getTime()))return null;
+  if(d.getUTCMonth()!==+m[2]-1||d.getUTCDate()!==+m[3])return null;
+  return d;
+}
+function iso(d){return d.getUTCFullYear()+'-'+pad2(d.getUTCMonth()+1)+'-'+pad2(d.getUTCDate())}
+function todayDate(){
+  if(S.todayOverride){var o=parseDate(S.todayOverride);if(o)return o}
+  var d=new Date();
+  return new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));
+}
+function todayIso(){return iso(todayDate())}
+function addDays(isoStr, n){
+  var d=parseDate(isoStr); if(!d)return '';
+  return iso(new Date(d.getTime()+Math.round(num(n))*86400000));
+}
+function daysBetween(a, b){
+  var da=parseDate(a), db=parseDate(b);
+  if(!da||!db)return null;
+  return Math.round((db.getTime()-da.getTime())/86400000);
+}
+function longDate(s){
+  var d=parseDate(s);
+  if(!d)return '○○○○년 ○○월 ○○일';
+  return d.getUTCFullYear()+'년 '+(d.getUTCMonth()+1)+'월 '+d.getUTCDate()+'일';
+}
+function statusKo(st){return STATUS_KO[st]||'없음'}
+
+/* ---------------- 시술 주기 기본값 ---------------- */
+function defaultCycles(){return [
+  {id:'cut', name:'커트', cycle:30, price:30000},
+  {id:'perm', name:'펌', cycle:60, price:120000},
+  {id:'dye', name:'염색', cycle:45, price:110000},
+  {id:'clinic', name:'클리닉', cycle:30, price:50000},
+  {id:'nail', name:'젤네일', cycle:21, price:55000},
+  {id:'lash', name:'속눈썹', cycle:28, price:60000},
+  {id:'skin', name:'피부관리', cycle:30, price:90000},
+  {id:'wax', name:'왁싱', cycle:28, price:40000}
+]}
+function cycleByName(name){var arr=S.cycles||[];for(var i=0;i<arr.length;i++)if(arr[i].name===name)return arr[i];return null}
+function cycleOf(name){var c=cycleByName(name);return c?intval(c.cycle)||30:30}
+function priceOf(name){var c=cycleByName(name);return c?intval(c.price)||0:0}
+
+/* ---------------- 상태 ---------------- */
+var S={settings:null, cycles:[], customers:[], visits:[], vouchers:[], curCust:null, msgCust:null, editId:null, todayOverride:null, lastDeleted:null, lastPrint:null, lastCopied:null, _resetArm:false};
+function loadLS(k,def){try{var r=localStorage.getItem(k);if(!r)return def;var v=JSON.parse(r);return v==null?def:v}catch(e){return def}}
+function saveLS(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
+function saveSettings(){saveLS(LS_SET,S.settings)}
+function saveCycles(){saveLS(LS_CYC,S.cycles)}
+function saveCustomers(){saveLS(LS_CUST,S.customers)}
+function saveVisits(){saveLS(LS_VIS,S.visits)}
+function saveVouchers(){saveLS(LS_VOU,S.vouchers)}
+function saveAll(){saveSettings();saveCycles();saveCustomers();saveVisits();saveVouchers()}
+function defaultSettings(){return {shop:'○○살롱', owner:'원장', benefit:'', lowAlert:DEFAULT_LOW}}
+function lowAlert(){var n=intval(S.settings&&S.settings.lowAlert);return n>0?n:DEFAULT_LOW}
+function custById(id){for(var i=0;i<S.customers.length;i++)if(S.customers[i].id===id)return S.customers[i];return null}
+
+/* ---------------- 리콜 계산 ---------------- */
+function recallInfo(c, todayStr){
+  todayStr=todayStr||todayIso();
+  c=c||{};
+  var date=c.date||'', cycle=intval(c.cycle)||0;
+  if(!parseDate(date)||cycle<=0) return {remain:null, elapsed:null, dueDate:'', status:'none', label:'시술일 없음'};
+  var due=addDays(date, cycle);
+  var remain=daysBetween(todayStr, due);
+  var elapsed=daysBetween(date, todayStr);
+  var status, label;
+  if(remain<0){ status='overdue'; label='경과 '+(-remain)+'일'; }
+  else if(remain<=3){ status='due'; label=(remain===0?'D-0 오늘':'D-'+remain); }
+  else { status='upcoming'; label='D-'+remain; }
+  return {remain:remain, elapsed:elapsed, dueDate:due, status:status, label:label};
+}
+function recallList(todayStr){
+  var t=todayStr||todayIso();
+  var rank={overdue:0, due:1, upcoming:2, none:3};
+  var arr=S.customers.map(function(c){return {c:c, info:recallInfo(c,t)}});
+  arr.sort(function(a,b){
+    var ra=rank[a.info.status], rb=rank[b.info.status];
+    if(ra!==rb)return ra-rb;
+    if(a.info.remain!==b.info.remain){
+      if(a.info.remain==null)return 1;
+      if(b.info.remain==null)return -1;
+      return a.info.remain-b.info.remain;
+    }
+    return String(a.c.name).localeCompare(String(b.c.name),'ko');
+  });
+  return arr;
+}
+function recallSummary(todayStr){
+  var out={overdue:0, due:0, upcoming:0, none:0, target:0};
+  recallList(todayStr).forEach(function(it){ out[it.info.status]=(out[it.info.status]||0)+1; });
+  out.target=out.overdue+out.due;
+  return out;
+}
+
+/* ---------------- 정액권 ---------------- */
+function vouchersOf(custId){return S.vouchers.filter(function(v){return v.custId===custId})}
+function voucherBalance(custId){
+  var b=0;
+  S.vouchers.forEach(function(v){ if(v.custId!==custId)return; if(v.type==='charge')b+=intval(v.amount); else b-=intval(v.amount); });
+  return b;
+}
+function hadVoucher(custId){return S.vouchers.some(function(v){return v.custId===custId && v.type==='charge'})}
+function voucherStatus(balance){
+  if(balance<=0)return 'empty';
+  if(balance<=lowAlert())return 'low';
+  return 'ok';
+}
+function voucherTotals(){
+  var charged=0, used=0;
+  S.vouchers.forEach(function(v){ if(v.type==='charge')charged+=intval(v.amount); else used+=intval(v.amount); });
+  return {charged:charged, used:used, balance:charged-used};
+}
+function voucherAfterMap(){
+  var idx={}; S.vouchers.forEach(function(v,i){idx[v.id]=i});
+  var arr=S.vouchers.slice().sort(function(a,b){ if(a.date!==b.date)return a.date<b.date?-1:1; return idx[a.id]-idx[b.id]; });
+  var bal={}, map={};
+  arr.forEach(function(v){ var c=v.custId; bal[c]=bal[c]||0; if(v.type==='charge')bal[c]+=intval(v.amount); else bal[c]-=intval(v.amount); map[v.id]=bal[c]; });
+  return map;
+}
+function addVoucher(custId, type, amount, date, memo){
+  var c=custById(custId);
+  if(!c)return {ok:false, msg:'고객을 선택하세요'};
+  if(type!=='charge'&&type!=='use')return {ok:false, msg:'구분이 올바르지 않습니다'};
+  var amt=intval(amount);
+  if(!(amt>0))return {ok:false, msg:'금액은 1원 이상이어야 합니다'};
+  if(!parseDate(date))return {ok:false, msg:'날짜를 확인하세요'};
+  if(type==='use'){
+    var bal=voucherBalance(custId);
+    if(amt>bal)return {ok:false, msg:'정액권 잔액이 부족합니다 (잔액 '+comma(bal)+'원 · 요청 '+comma(amt)+'원)'};
+  }
+  var e={id:newId('v'), custId:custId, date:date, type:type, amount:amt, memo:String(memo||'').trim(), at:new Date().toISOString()};
+  S.vouchers.push(e);
+  saveVouchers();
+  renderAfterChange();
+  return {ok:true, id:e.id, balance:voucherBalance(custId)};
+}
+
+/* ---------------- 고객 · 시술 ---------------- */
+function addCustomer(data){
+  data=data||{};
+  var name=String(data.name||'').trim();
+  if(!name)return {ok:false, msg:'고객명을 입력하세요'};
+  if(S.customers.some(function(c){return c.name===name}))return {ok:false, msg:'같은 이름의 고객이 이미 있습니다'};
+  var service=String(data.service||'').trim();
+  if(!service)return {ok:false, msg:'최근 시술을 선택하세요'};
+  if(!parseDate(data.date))return {ok:false, msg:'시술일을 확인하세요'};
+  var cycle=intval(data.cycle); if(!(cycle>0))cycle=cycleOf(service)||30;
+  var amount=intval(data.amount||0);
+  var pay=PAY_LABEL[data.pay]?data.pay:'card';
+  if(pay==='voucher' && amount>0)return {ok:false, msg:'정액권 잔액이 부족합니다 (잔액 0원 · 요청 '+comma(amount)+'원) — [정액권]에서 먼저 충전하세요'};
+  if(DEMO && S.customers.length>=DEMO_MAX_CUSTOMERS)return {ok:false, msg:DM.cust||'고객 한도에 도달했습니다'};
+  var memo=String(data.memo||'').trim();
+  var c={id:newId('c'), name:name, service:service, date:data.date, cycle:cycle, memo:memo};
+  S.customers.push(c);
+  if(amount>0){
+    S.visits.push({id:newId('s'), custId:c.id, date:data.date, service:service, amount:amount, pay:pay, memo:''});
+  }
+  saveCustomers(); saveVisits();
+  renderAfterChange();
+  return {ok:true, id:c.id};
+}
+function updateCustomer(id, data){
+  data=data||{};
+  var c=custById(id); if(!c)return {ok:false, msg:'고객을 찾을 수 없습니다'};
+  var name=String(data.name||'').trim();
+  if(!name)return {ok:false, msg:'고객명을 입력하세요'};
+  if(S.customers.some(function(x){return x.id!==id && x.name===name}))return {ok:false, msg:'같은 이름의 고객이 이미 있습니다'};
+  var service=String(data.service||'').trim();
+  if(!service)return {ok:false, msg:'최근 시술을 선택하세요'};
+  if(!parseDate(data.date))return {ok:false, msg:'시술일을 확인하세요'};
+  var cycle=intval(data.cycle); if(!(cycle>0))cycle=cycleOf(service)||30;
+  c.name=name; c.service=service; c.date=data.date; c.cycle=cycle; c.memo=String(data.memo||'').trim();
+  saveCustomers();
+  renderAfterChange();
+  return {ok:true, id:id};
+}
+function addVisit(custId, data){
+  data=data||{};
+  var c=custById(custId); if(!c)return {ok:false, msg:'고객을 선택하세요'};
+  var service=String(data.service||'').trim(); if(!service)return {ok:false, msg:'시술을 선택하세요'};
+  var date=String(data.date||''); if(!parseDate(date))return {ok:false, msg:'시술일을 확인하세요'};
+  var amount=intval(data.amount||0);
+  var pay=PAY_LABEL[data.pay]?data.pay:'card';
+  if(pay==='voucher' && amount>0){
+    var bal=voucherBalance(custId);
+    if(amount>bal)return {ok:false, msg:'정액권 잔액이 부족합니다 (잔액 '+comma(bal)+'원 · 요청 '+comma(amount)+'원)'};
+  }
+  var cycle=intval(data.cycle); if(!(cycle>0))cycle=cycleOf(service)||intval(c.cycle)||30;
+  var memo=String(data.memo||'').trim();
+  var v={id:newId('s'), custId:custId, date:date, service:service, amount:amount, pay:pay, memo:memo};
+  S.visits.push(v);
+  if(pay==='voucher' && amount>0){
+    S.vouchers.push({id:newId('v'), custId:custId, date:date, type:'use', amount:amount, memo:'시술 차감 — '+service, at:new Date().toISOString()});
+  }
+  if(!c.date || date>=c.date){
+    c.service=service; c.date=date; c.cycle=cycle;
+    if(memo)c.memo=memo;
+  }
+  saveCustomers(); saveVisits(); saveVouchers();
+  renderAfterChange();
+  return {ok:true, id:v.id, balance:voucherBalance(custId)};
+}
+function visitsOf(custId){
+  var idx={}; S.visits.forEach(function(v,i){idx[v.id]=i});
+  return S.visits.filter(function(v){return v.custId===custId}).sort(function(a,b){ if(a.date!==b.date)return a.date<b.date?1:-1; return idx[b.id]-idx[a.id]; });
+}
+function deleteCustomer(id){
+  var idx=-1; for(var i=0;i<S.customers.length;i++)if(S.customers[i].id===id){idx=i;break}
+  if(idx<0)return {ok:false, msg:'고객을 찾을 수 없습니다'};
+  var c=S.customers[idx];
+  var vs=S.visits.filter(function(v){return v.custId===id});
+  var vv=S.vouchers.filter(function(v){return v.custId===id});
+  S.customers.splice(idx,1);
+  S.visits=S.visits.filter(function(v){return v.custId!==id});
+  S.vouchers=S.vouchers.filter(function(v){return v.custId!==id});
+  S.lastDeleted={cust:c, idx:idx, visits:vs, vouchers:vv};
+  if(S.curCust===id) S.curCust=S.customers.length?recallList()[0].c.id:null;
+  if(S.msgCust===id) S.msgCust=S.customers.length?recallList()[0].c.id:null;
+  saveCustomers(); saveVisits(); saveVouchers();
+  renderAfterChange(); renderUndo();
+  if(S.curCust){ fillVisitDefaults(); renderDetail(); }
+  toast('고객을 삭제했습니다 — '+c.name+' (시술 '+vs.length+'건 · 정액권 '+vv.length+'건)');
+  return {ok:true};
+}
+function undoDelete(){
+  if(!S.lastDeleted)return false;
+  var u=S.lastDeleted; S.lastDeleted=null;
+  S.customers.splice(Math.min(u.idx,S.customers.length),0,u.cust);
+  S.visits=S.visits.concat(u.visits);
+  S.vouchers=S.vouchers.concat(u.vouchers);
+  S.curCust=u.cust.id; S.msgCust=u.cust.id;
+  saveCustomers(); saveVisits(); saveVouchers();
+  renderAfterChange(); renderUndo(); fillVisitDefaults(); renderDetail();
+  toast('삭제를 되돌렸습니다 — '+u.cust.name);
+  return true;
+}
+
+/* ---------------- 카톡 문구 ---------------- */
+function msgVars(custId){
+  var c=custById(custId); if(!c)return null;
+  var info=recallInfo(c);
+  var st=S.settings||{};
+  return {
+    c:c, name:c.name, service:c.service, date:c.date, cycle:intval(c.cycle),
+    elapsed:(info.elapsed==null?0:Math.max(0,info.elapsed)),
+    balance:voucherBalance(c.id),
+    shop:String(st.shop||'○○살롱'), owner:String(st.owner||'원장'),
+    benefit:String(st.benefit||'').trim()
+  };
+}
+function fillMsg(t, v){
+  return String(t).replace(/\{name\}/g,v.name).replace(/\{shop\}/g,v.shop).replace(/\{owner\}/g,v.owner)
+    .replace(/\{service\}/g,v.service).replace(/\{elapsed\}/g,String(v.elapsed)).replace(/\{cycle\}/g,String(v.cycle))
+    .replace(/\{date\}/g,v.date);
+}
+function buildMessages(custId){
+  var v=msgVars(custId);
+  if(!v)return {friendly:'', polite:'', event:''};
+  var vf=v.balance>0?('정액권 잔액 '+comma(v.balance)+'원 남아 있어요.'):'';
+  var vp=v.balance>0?('정액권 잔액은 '+comma(v.balance)+'원입니다.'):'';
+  var ve=v.balance>0?('정액권 잔액 '+comma(v.balance)+'원 사용 가능!'):'';
+  var friendly=[
+    '{name}님 안녕하세요~ {shop} {owner}예요 :)',
+    '지난번 {service} 하시고 오늘로 {elapsed}일 됐어요. {service} 권장 주기는 {cycle}일이에요.',
+    vf, v.benefit,
+    '편한 시간 있으시면 편하게 답장 주세요. 예약 잡아드릴게요!'
+  ].filter(has).map(function(t){return fillMsg(t,v)}).join('\n');
+  var polite=[
+    '{name} 고객님, 안녕하세요. {shop} {owner}입니다.',
+    '{date} {service} 시술 후 {elapsed}일이 지났습니다. {service} 권장 주기는 {cycle}일입니다.',
+    vp, v.benefit,
+    '재방문을 원하시면 편한 날짜와 시간을 회신해 주세요. 감사합니다.'
+  ].filter(has).map(function(t){return fillMsg(t,v)}).join('\n');
+  var event=[
+    '[이벤트] {name}님, {shop} {owner}입니다!',
+    '{service} 시술 후 {elapsed}일 — 지금이 {service} 받기 좋은 타이밍이에요. (권장 주기 {cycle}일)',
+    ve, v.benefit,
+    '이번 주 예약하시면 바로 잡아드릴게요!'
+  ].filter(has).map(function(t){return fillMsg(t,v)}).join('\n');
+  return {friendly:friendly, polite:polite, event:event};
+}
+function copyText(text){
+  try{
+    var ta=document.createElement('textarea');
+    ta.value=text; ta.setAttribute('readonly','');
+    ta.style.position='fixed'; ta.style.left='-9999px'; ta.style.top='0';
+    document.body.appendChild(ta);
+    ta.focus(); ta.select();
+    var ok=false;
+    try{ ok=document.execCommand('copy'); }catch(e){ ok=false; }
+    document.body.removeChild(ta);
+    if(!ok && navigator.clipboard && navigator.clipboard.writeText){
+      try{ navigator.clipboard.writeText(text).catch(function(){}); }catch(e2){}
+    }
+    return true;
+  }catch(err){ return false; }
+}
+function copyMessage(tone, custId){
+  var id=custId||S.msgCust;
+  var msgs=buildMessages(id);
+  var text=msgs[tone]||'';
+  if(!text)return {ok:false, msg:'복사할 문구가 없습니다'};
+  var ok=copyText(text);
+  S.lastCopied={tone:tone, custId:id, text:text, ok:ok};
+  toast((TONE_KO[tone]||'')+' 톤 문구를 복사했습니다 — 카톡에 붙여넣으세요');
+  return {ok:true, tone:tone, custId:id, text:text};
+}
+
+/* ---------------- 매출 ---------------- */
+function monthRevenue(ym){
+  ym=ym||todayIso().slice(0,7);
+  var out={ym:ym, count:0, total:0, card:0, cash:0, voucher:0, charge:0};
+  S.visits.forEach(function(v){
+    if(String(v.date||'').slice(0,7)!==ym)return;
+    var a=intval(v.amount);
+    out.count++; out.total+=a;
+    if(v.pay==='card')out.card+=a; else if(v.pay==='cash')out.cash+=a; else if(v.pay==='voucher')out.voucher+=a;
+  });
+  S.vouchers.forEach(function(v){ if(String(v.date||'').slice(0,7)===ym && v.type==='charge')out.charge+=intval(v.amount); });
+  return out;
+}
+function revenueMonths(){
+  var set={};
+  S.visits.forEach(function(v){ if(v.date)set[String(v.date).slice(0,7)]=1; });
+  S.vouchers.forEach(function(v){ if(v.date&&v.type==='charge')set[String(v.date).slice(0,7)]=1; });
+  return Object.keys(set).sort().reverse().map(function(ym){ var r=monthRevenue(ym); r.ym=ym; return r; });
+}
+
+/* ---------------- CSV · 백업 ---------------- */
+function sanitizeCell(v){
+  if(typeof v==='number'&&isFinite(v))return String(v);
+  var s=String(v==null?'':v);
+  if(/^[=+\-@\t\r]/.test(s))s="'"+s;
+  if(/[",\r\n]/.test(s))s='"'+s.replace(/"/g,'""')+'"';
+  return s;
+}
+function toCsv(rows){
+  return '\uFEFF'+rows.map(function(r){return r.map(sanitizeCell).join(',')}).join('\r\n');
+}
+function csvCustomers(){
+  var rows=[['고객명','최근 시술','시술일','권장 주기(일)','다음 권장일','D-day(음수=경과)','상태','정액권 잔액(원)','시술 상세 메모']];
+  recallList().forEach(function(it){
+    var c=it.c, info=it.info;
+    rows.push([c.name, c.service, c.date, intval(c.cycle), info.dueDate||'', info.remain==null?'':info.remain, statusKo(info.status), voucherBalance(c.id), c.memo||'']);
+  });
+  return toCsv(rows);
+}
+function sortedVisitsDesc(){
+  var idx={}; S.visits.forEach(function(v,i){idx[v.id]=i});
+  return S.visits.slice().sort(function(a,b){ if(a.date!==b.date)return a.date<b.date?1:-1; return idx[b.id]-idx[a.id]; });
+}
+function csvVisits(){
+  var rows=[['시술일','고객명','시술','금액(원)','결제수단','메모']];
+  sortedVisitsDesc().forEach(function(v){
+    var c=custById(v.custId);
+    rows.push([v.date, c?c.name:'(삭제된 고객)', v.service, intval(v.amount), PAY_LABEL[v.pay]||v.pay, v.memo||'']);
+  });
+  return toCsv(rows);
+}
+function csvVouchers(){
+  var rows=[['날짜','고객명','구분','금액(원)','처리 후 잔액(원)','메모']];
+  var after=voucherAfterMap();
+  var idx={}; S.vouchers.forEach(function(v,i){idx[v.id]=i});
+  var arr=S.vouchers.slice().sort(function(a,b){ if(a.date!==b.date)return a.date<b.date?-1:1; return idx[a.id]-idx[b.id]; });
+  arr.forEach(function(v){
+    var c=custById(v.custId);
+    rows.push([v.date, c?c.name:'(삭제된 고객)', v.type==='charge'?'충전':'차감', intval(v.amount), after[v.id]==null?0:after[v.id], v.memo||'']);
+  });
+  return toCsv(rows);
+}
+function csvRevenue(){
+  var rows=[['월','시술 건수','매출 합계(원)','카드(원)','현금(원)','정액권(원)','정액권 충전(원)']];
+  var ms=revenueMonths();
+  var t={count:0,total:0,card:0,cash:0,voucher:0,charge:0};
+  ms.forEach(function(m){
+    rows.push([m.ym, m.count, m.total, m.card, m.cash, m.voucher, m.charge]);
+    t.count+=m.count; t.total+=m.total; t.card+=m.card; t.cash+=m.cash; t.voucher+=m.voucher; t.charge+=m.charge;
+  });
+  rows.push(['합계', t.count, t.total, t.card, t.cash, t.voucher, t.charge]);
+  return toCsv(rows);
+}
+function backupObj(){
+  return {app:'revisit', v:1, exportedAt:new Date().toISOString(), settings:S.settings, cycles:S.cycles, customers:S.customers, visits:S.visits, vouchers:S.vouchers};
+}
+function restoreBackup(text){
+  if(DEMO)return {ok:false, msg:DM.backup||'백업·복원은 잠긴 기능입니다'};
+  var o; try{o=JSON.parse(String(text||''))}catch(e){return {ok:false, msg:'백업 파일이 올바른 JSON이 아닙니다'}}
+  if(!o||o.app!=='revisit'||o.v!==1||!Array.isArray(o.customers)||!Array.isArray(o.visits)||!Array.isArray(o.vouchers))return {ok:false, msg:'예약리콜킷 백업 파일이 아닙니다'};
+  var custs=o.customers.filter(function(c){return c&&c.id&&has(c.name)}).map(function(c){
+    return {id:String(c.id), name:String(c.name), service:String(c.service||''), date:String(c.date||''), cycle:intval(c.cycle)||30, memo:String(c.memo||'')};
+  });
+  var ids={}; custs.forEach(function(c){ids[c.id]=1});
+  var vis=o.visits.filter(function(v){return v&&v.id&&ids[v.custId]&&parseDate(v.date)}).map(function(v){
+    return {id:String(v.id), custId:String(v.custId), date:String(v.date), service:String(v.service||''), amount:intval(v.amount), pay:PAY_LABEL[v.pay]?v.pay:'card', memo:String(v.memo||'')};
+  });
+  var vou=o.vouchers.filter(function(v){return v&&v.id&&ids[v.custId]&&parseDate(v.date)&&intval(v.amount)>0&&(v.type==='charge'||v.type==='use')}).map(function(v){
+    return {id:String(v.id), custId:String(v.custId), date:String(v.date), type:v.type, amount:intval(v.amount), memo:String(v.memo||''), at:v.at||''};
+  });
+  var cyc=(Array.isArray(o.cycles)&&o.cycles.length)?o.cycles.filter(function(c){return c&&has(c.name)&&intval(c.cycle)>0}).map(function(c){return {id:String(c.id||newId('cy')), name:String(c.name), cycle:intval(c.cycle), price:intval(c.price)}}):defaultCycles();
+  if(!cyc.length)cyc=defaultCycles();
+  S.settings=Object.assign(defaultSettings(), o.settings||{});
+  S.settings.lowAlert=intval(S.settings.lowAlert)||DEFAULT_LOW;
+  S.cycles=cyc; S.customers=custs; S.visits=vis; S.vouchers=vou;
+  S.lastDeleted=null; S.editId=null; S.lastCopied=null;
+  var top=recallList()[0];
+  S.curCust=top?top.c.id:(custs[0]?custs[0].id:null);
+  S.msgCust=top?top.c.id:null;
+  saveAll();
+  resetCustomerForm(); renderAll(); fillVisitDefaults(); renderDetail();
+  return {ok:true, customers:custs.length, visits:vis.length, vouchers:vou.length};
+}
+function resetAll(){
+  S.settings=defaultSettings(); S.cycles=defaultCycles(); S.customers=[]; S.visits=[]; S.vouchers=[];
+  S.curCust=null; S.msgCust=null; S.lastDeleted=null; S.editId=null; S.lastCopied=null; S._resetArm=false;
+  saveAll();
+  resetCustomerForm(); renderAll();
+  return {ok:true};
+}
+
+/* ---------------- 예시 데이터 ---------------- */
+function sampleData(t){
+  function d(n){return addDays(t,-n)}
+  var customers=[
+    {id:'c1', name:'김하늘', service:'젤네일', date:d(18), cycle:21, memo:'젤 컬러 812 핑크 누드, 손톱 얇음 — 필링 약하게'},
+    {id:'c2', name:'박서준', service:'커트', date:d(34), cycle:30, memo:'옆머리 9mm, 뒤 12mm / 볼륨 살리기'},
+    {id:'c3', name:'이지우', service:'펌', date:d(65), cycle:60, memo:'디지털 펌 2종, 모발 굵고 건조 — 중화 10분'},
+    {id:'c4', name:'최유나', service:'속눈썹', date:d(10), cycle:28, memo:'5D 볼륨 래쉬, 왼쪽 눈 기성 2mm'},
+    {id:'c5', name:'정도윤', service:'피부관리', date:d(30), cycle:30, memo:'진정·수분 관리, 민감성 — 알갱이 스킵'},
+    {id:'c6', name:'강민서', service:'염색', date:d(47), cycle:45, memo:'6/7 애쉬브라운 30g+20g, 두피 민감 — 자극 적은 약제'},
+    {id:'c7', name:'윤채원', service:'클리닉', date:d(27), cycle:30, memo:'단백질 클리닉, 열펌 후 손상 모발'},
+    {id:'c8', name:'한지민', service:'커트', date:d(2), cycle:30, memo:'시스루 뱅, 앞머리 매월 정리'}
+  ];
+  var visits=[
+    {id:'s01', custId:'c3', date:d(65), service:'펌', amount:120000, pay:'card', memo:''},
+    {id:'s02', custId:'c2', date:d(64), service:'커트', amount:30000, pay:'cash', memo:''},
+    {id:'s03', custId:'c4', date:d(38), service:'속눈썹', amount:60000, pay:'voucher', memo:''},
+    {id:'s04', custId:'c5', date:d(60), service:'피부관리', amount:90000, pay:'voucher', memo:''},
+    {id:'s05', custId:'c6', date:d(95), service:'염색', amount:110000, pay:'voucher', memo:'뿌리 염색 포함'},
+    {id:'s06', custId:'c1', date:d(41), service:'젤네일', amount:55000, pay:'voucher', memo:''},
+    {id:'s07', custId:'c2', date:d(34), service:'커트', amount:30000, pay:'cash', memo:''},
+    {id:'s08', custId:'c6', date:d(47), service:'염색', amount:110000, pay:'card', memo:'6/7 애쉬브라운 30g+20g'},
+    {id:'s09', custId:'c1', date:d(18), service:'젤네일', amount:55000, pay:'voucher', memo:''},
+    {id:'s10', custId:'c5', date:d(30), service:'피부관리', amount:90000, pay:'voucher', memo:''},
+    {id:'s11', custId:'c4', date:d(10), service:'속눈썹', amount:60000, pay:'card', memo:''},
+    {id:'s12', custId:'c7', date:d(27), service:'클리닉', amount:50000, pay:'voucher', memo:''},
+    {id:'s13', custId:'c8', date:d(14), service:'클리닉', amount:50000, pay:'voucher', memo:''},
+    {id:'s14', custId:'c8', date:d(2), service:'커트', amount:30000, pay:'cash', memo:''}
+  ];
+  var vouchers=[
+    {id:'v01', custId:'c1', date:d(48), type:'charge', amount:150000, memo:'정액권 15만원 충전'},
+    {id:'v02', custId:'c4', date:d(48), type:'charge', amount:200000, memo:'속눈썹 20만원 충전'},
+    {id:'v03', custId:'c5', date:d(62), type:'charge', amount:300000, memo:'피부관리 30만원 충전'},
+    {id:'v04', custId:'c6', date:d(109), type:'charge', amount:130000, memo:'염색 정액권 충전'},
+    {id:'v05', custId:'c7', date:d(29), type:'charge', amount:100000, memo:'클리닉 10만원 충전'},
+    {id:'v06', custId:'c8', date:d(18), type:'charge', amount:100000, memo:'정액권 10만원 충전'},
+    {id:'v07', custId:'c1', date:d(41), type:'use', amount:55000, memo:'시술 차감 — 젤네일'},
+    {id:'v08', custId:'c4', date:d(38), type:'use', amount:60000, memo:'시술 차감 — 속눈썹'},
+    {id:'v09', custId:'c5', date:d(60), type:'use', amount:90000, memo:'시술 차감 — 피부관리'},
+    {id:'v10', custId:'c6', date:d(95), type:'use', amount:110000, memo:'시술 차감 — 염색'},
+    {id:'v11', custId:'c1', date:d(18), type:'use', amount:55000, memo:'시술 차감 — 젤네일'},
+    {id:'v12', custId:'c5', date:d(30), type:'use', amount:90000, memo:'시술 차감 — 피부관리'},
+    {id:'v13', custId:'c7', date:d(27), type:'use', amount:50000, memo:'시술 차감 — 클리닉'},
+    {id:'v14', custId:'c8', date:d(14), type:'use', amount:50000, memo:'시술 차감 — 클리닉'}
+  ];
+  return {
+    settings:{shop:'살롱 하늘', owner:'김소연', benefit:'12월 재방문 시 클리닉 20% 할인', lowAlert:DEFAULT_LOW},
+    cycles:defaultCycles(),
+    customers:customers, visits:visits, vouchers:vouchers
+  };
+}
+var DEMO_KEEP_IDS=['c1','c2','c5','c6','c8'];
+function loadSample(){
+  var t=todayIso();
+  var sd=sampleData(t);
+  if(DEMO){
+    sd.customers=sd.customers.filter(function(c){return DEMO_KEEP_IDS.indexOf(c.id)>=0});
+    sd.visits=sd.visits.filter(function(v){return DEMO_KEEP_IDS.indexOf(v.custId)>=0});
+    sd.vouchers=sd.vouchers.filter(function(v){return DEMO_KEEP_IDS.indexOf(v.custId)>=0});
+  }
+  S.settings=Object.assign(defaultSettings(), sd.settings);
+  S.cycles=sd.cycles.slice();
+  S.customers=sd.customers; S.visits=sd.visits; S.vouchers=sd.vouchers;
+  S.lastDeleted=null; S.editId=null; S.lastCopied=null;
+  var top=recallList()[0];
+  S.curCust=top?top.c.id:(S.customers[0]?S.customers[0].id:null);
+  S.msgCust=top?top.c.id:null;
+  saveAll();
+  resetCustomerForm(); renderAll(); renderUndo(); fillVisitDefaults(); renderDetail();
+  toast(DEMO?(DM.sample||'예시 데이터를 채웠습니다'):'예시 데이터를 채웠습니다 — 고객 8명의 리콜·정액권·매출·문구를 둘러보세요');
+  return {customers:S.customers.length, visits:S.visits.length, vouchers:S.vouchers.length};
+}
+
+/* ---------------- 고객 카드 A4 ---------------- */
+function wmHtml(){ return DEMO ? '<div class="wm">'+esc(DM.wm||'')+'</div>' : ''; }
+function cardHtml(custId){
+  var c=custById(custId); if(!c)return '<p class="dtxt">고객을 찾을 수 없습니다.</p>';
+  var st=S.settings||{}, t=todayIso(), info=recallInfo(c,t), bal=voucherBalance(c.id);
+  var vs=visitsOf(c.id), vv=vouchersOf(c.id).slice().sort(function(a,b){ if(a.date!==b.date)return a.date<b.date?-1:1; var ia=S.vouchers.indexOf(a), ib=S.vouchers.indexOf(b); return ia-ib; });
+  var after=voucherAfterMap();
+  function td(v){v=String(v==null?'':v).trim();return v?nl2br(esc(v)):'&nbsp;'}
+  var h='<div class="dno">고객 카드 · 기준일 '+esc(t)+'</div>';
+  h+='<div class="dshop"><b>'+esc(st.shop||'○○살롱')+'</b><span>원장 '+esc(st.owner||'')+(has(st.benefit)?(' · 혜택: '+esc(st.benefit)):'')+'</span></div>';
+  h+='<h1 class="dtitle">고 객 카 드</h1>';
+  h+='<table class="dt"><tbody>';
+  h+='<tr><th>고객명</th><td><b>'+esc(c.name)+'</b></td><th>최근 시술</th><td>'+esc(c.service)+'</td></tr>';
+  h+='<tr><th>시술일</th><td>'+esc(c.date)+' ('+esc(String(info.elapsed))+'일 경과)</td><th>권장 주기</th><td>'+esc(String(c.cycle))+'일</td></tr>';
+  h+='<tr><th>다음 권장일</th><td>'+esc(info.dueDate||'—')+'</td><th>리콜 상태</th><td>'+esc(statusKo(info.status))+' · '+esc(info.label)+'</td></tr>';
+  h+='<tr><th>정액권 잔액</th><td colspan="3"><b>'+comma(bal)+'원</b>'+(bal<=0&&hadVoucher(c.id)?' (소진)':(voucherStatus(bal)==='low'?' (잔액 부족)':''))+'</td></tr>';
+  h+='</tbody></table>';
+  h+='<h2 class="dsec">시술 상세 메모</h2>';
+  h+='<div class="dbox">'+(has(c.memo)?nl2br(esc(c.memo)):'<span style="color:#666">메모 없음</span>')+'</div>';
+  h+='<h2 class="dsec">시술 이력 ('+vs.length+'건)</h2>';
+  if(!vs.length)h+='<div class="dbox">시술 기록이 없습니다.</div>';
+  else {
+    h+='<table class="dt"><thead><tr><th class="c" style="width:78px">날짜</th><th style="width:auto">시술</th><th class="r" style="width:84px">금액</th><th class="c" style="width:56px">결제</th><th style="width:auto">메모</th></tr></thead><tbody>';
+    vs.forEach(function(v){ h+='<tr><td class="c">'+esc(v.date)+'</td><td>'+esc(v.service)+'</td><td class="r">'+comma(v.amount)+'원</td><td class="c">'+esc(PAY_LABEL[v.pay]||v.pay)+'</td><td>'+td(v.memo)+'</td></tr>'; });
+    h+='</tbody></table>';
+  }
+  h+='<h2 class="dsec">정액권 원장 ('+vv.length+'건 · 잔액 '+comma(bal)+'원)</h2>';
+  if(!vv.length)h+='<div class="dbox">정액권 기록이 없습니다.</div>';
+  else {
+    h+='<table class="dt"><thead><tr><th class="c" style="width:78px">날짜</th><th class="c" style="width:56px">구분</th><th class="r" style="width:84px">금액</th><th class="r" style="width:88px">처리 후 잔액</th><th style="width:auto">메모</th></tr></thead><tbody>';
+    vv.forEach(function(v){ h+='<tr><td class="c">'+esc(v.date)+'</td><td class="c">'+(v.type==='charge'?'충전':'차감')+'</td><td class="r">'+comma(v.amount)+'원</td><td class="r">'+comma(after[v.id]==null?0:after[v.id])+'원</td><td>'+td(v.memo)+'</td></tr>'; });
+    h+='</tbody></table>';
+  }
+  h+='<div class="dmb">'+esc(longDate(t))+' · '+esc(st.shop||'')+'</div>';
+  h+='<p class="dnote">※ 본 고객 카드는 매장 내부 관리용으로 이 브라우저에서만 생성되었습니다. 시술 주기·혜택 문구는 매장 기준으로 조정하세요. 연락처·주민등록번호는 기록하지 않습니다.</p>';
+  return h;
+}
+function renderCardPrint(custId){
+  var c=custById(custId); if(!c)return false;
+  var sh=$('sheet'); if(!sh)return false;
+  sh.innerHTML=wmHtml()+'<div class="doc">'+cardHtml(custId)+'</div>';
+  S.lastPrint={custId:custId, name:c.name, html:sh.innerHTML, demo:DEMO};
+  return true;
+}
+function printCard(custId){
+  if(!renderCardPrint(custId))return false;
+  try{ window.print(); }catch(e){}
+  return true;
+}
+
+/* ---------------- 렌더: 설정·주기 ---------------- */
+function fillSettings(){
+  var st=S.settings||{};
+  if($('setShop'))$('setShop').value=st.shop||'';
+  if($('setOwner'))$('setOwner').value=st.owner||'';
+  if($('setBenefit'))$('setBenefit').value=st.benefit||'';
+  if($('setLow'))$('setLow').value=st.lowAlert||DEFAULT_LOW;
+}
+function onSettingInput(){
+  if(!S.settings)S.settings=defaultSettings();
+  S.settings.shop=$('setShop')?$('setShop').value:'';
+  S.settings.owner=$('setOwner')?$('setOwner').value:'';
+  S.settings.benefit=$('setBenefit')?$('setBenefit').value:'';
+  var low=intval($('setLow')?$('setLow').value:DEFAULT_LOW);
+  S.settings.lowAlert=low>0?low:DEFAULT_LOW;
+  saveSettings();
+  renderAfterChange();
+}
+function renderCycles(){
+  var host=$('cycleGrid'); if(!host)return;
+  host.innerHTML='<div class="tblwrap"><table class="data cycle-tbl"><thead><tr><th>시술</th><th style="width:120px">권장 주기(일)</th><th style="width:140px">기본 금액(원)</th></tr></thead><tbody>'+
+    S.cycles.map(function(c){
+      return '<tr data-cyc="'+esc(c.id)+'"><td><b>'+esc(c.name)+'</b></td><td><input type="number" min="1" step="1" data-cyc-cycle="'+esc(c.id)+'" value="'+esc(c.cycle)+'" aria-label="'+esc(c.name)+' 권장 주기"></td><td><input type="number" min="0" step="1000" data-cyc-price="'+esc(c.id)+'" value="'+esc(c.price)+'" aria-label="'+esc(c.name)+' 기본 금액"></td></tr>';
+    }).join('')+'</tbody></table></div>';
+}
+function refreshServiceSelects(){
+  var opts=S.cycles.map(function(c){return '<option value="'+esc(c.name)+'">'+esc(c.name)+' ('+esc(c.cycle)+'일'+(c.price?(' · '+comma(c.price)+'원'):'')+')</option>'}).join('');
+  ['cfService','vfService'].forEach(function(id){
+    var el=$(id); if(!el)return;
+    var cur=el.value;
+    el.innerHTML=opts;
+    if(cur && !S.cycles.some(function(c){return c.name===cur})){ ensureServiceOption(el, cur); }
+    if(cur)el.value=cur;
+  });
+}
+function ensureServiceOption(sel, name){
+  if(!sel||!name)return;
+  var found=false;
+  for(var i=0;i<sel.options.length;i++)if(sel.options[i].value===name)found=true;
+  if(!found){ var o=document.createElement('option'); o.value=name; o.textContent=name; sel.appendChild(o); }
+}
+
+/* ---------------- 렌더: 리콜 ---------------- */
+function renderRecall(){
+  var t=todayIso();
+  var sum=recallSummary(t);
+  if($('todayLabel'))$('todayLabel').textContent=longDate(t);
+  var k=$('recallKpis');
+  if(k)k.innerHTML='<div class="kpi hero"><span>오늘 연락 대상</span><b>'+sum.target+'명</b><i>경과 + 도래(D-3~D-0)</i></div>'+
+    '<div class="kpi"><span>경과</span><b>'+sum.overdue+'명</b><i>권장 주기 지남</i></div>'+
+    '<div class="kpi"><span>도래 (3일 내)</span><b>'+sum.due+'명</b><i>D-3 ~ D-0</i></div>'+
+    '<div class="kpi"><span>예정</span><b>'+sum.upcoming+'명</b><i>D-4 이상</i></div>';
+  var only=$('recallOnly')&&$('recallOnly').checked;
+  var list=recallList(t);
+  var shown=only?list.filter(function(it){return it.info.status==='overdue'||it.info.status==='due'}):list;
+  if($('recallCount'))$('recallCount').textContent='전체 '+list.length+'명 · 연락 대상 '+sum.target+'명(경과 '+sum.overdue+' · 도래 '+sum.due+') · 예정 '+sum.upcoming+'명'+(only?' — 연락 대상만 표시 중':'');
+  var host=$('recallTable'); if(!host)return;
+  if(!list.length){ host.innerHTML='<div class="empty">아직 고객이 없습니다. [고객·시술] 탭에서 고객을 추가하거나 위 [예시로 채워 보기]를 눌러 보세요.</div>'; return; }
+  if(!shown.length){ host.innerHTML='<div class="empty">연락 대상(경과·도래) 고객이 없습니다. [연락 대상만 보기]를 해제하면 전체 고객을 볼 수 있습니다.</div>'; return; }
+  host.innerHTML='<table class="data recall"><thead><tr><th>고객명</th><th>최근 시술</th><th class="nw">시술일</th><th class="num">주기</th><th class="nw">다음 권장일</th><th>상태</th><th class="num">정액권 잔액</th><th class="nw">작업</th></tr></thead><tbody>'+
+    shown.map(function(it){
+      var c=it.c, inf=it.info, bal=voucherBalance(c.id), st=voucherStatus(bal), had=hadVoucher(c.id);
+      var vb=bal>0?(comma(bal)+'원'):(had?'0원':'—');
+      var vbadge=(bal>0&&st==='low')?' <span class="badge low">잔액 부족</span>':((had&&bal<=0)?' <span class="badge bad">소진</span>':'');
+      return '<tr data-cid="'+esc(c.id)+'"><td><b>'+esc(c.name)+'</b></td><td>'+esc(c.service)+'</td><td class="nw">'+esc(c.date)+'</td><td class="num">'+esc(c.cycle)+'일</td><td class="nw">'+esc(inf.dueDate||'—')+'</td><td class="nw"><span class="badge '+inf.status+'">'+esc(inf.label)+'</span></td><td class="num">'+vb+vbadge+'</td><td class="nw"><button type="button" class="sm primary" data-act="msg" data-id="'+esc(c.id)+'">문구</button> <button type="button" class="sm ghost" data-act="card" data-id="'+esc(c.id)+'">카드</button></td></tr>';
+    }).join('')+'</tbody></table>';
+}
+
+/* ---------------- 렌더: 메시지 ---------------- */
+function renderMessage(){
+  var sel=$('msgCust'); if(!sel)return;
+  if(!S.customers.length){
+    sel.innerHTML='<option value="">고객 없음</option>';
+    if($('msgMeta'))$('msgMeta').innerHTML='';
+    ['friendly','polite','event'].forEach(function(t){ var el=$('msg_'+t); if(el)el.textContent='고객을 먼저 추가하세요.'; });
+    return;
+  }
+  var list=recallList();
+  if(!S.msgCust||!custById(S.msgCust))S.msgCust=list.length?list[0].c.id:S.customers[0].id;
+  sel.innerHTML=list.map(function(it){
+    return '<option value="'+esc(it.c.id)+'"'+(it.c.id===S.msgCust?' selected':'')+'>'+esc(it.c.name)+' · '+esc(it.c.service)+' · '+esc(it.info.label)+'</option>';
+  }).join('');
+  sel.value=S.msgCust;
+  var c=custById(S.msgCust), inf=recallInfo(c);
+  if($('msgMeta'))$('msgMeta').innerHTML='<label>고객 요약</label><div class="preview" style="margin:0"><b>'+esc(c.name)+'</b> · '+esc(c.service)+' · '+esc(c.date)+' ('+esc(String(inf.elapsed))+'일 경과) · <span class="badge '+inf.status+'">'+esc(inf.label)+'</span> · 정액권 '+comma(voucherBalance(c.id))+'원</div>';
+  var msgs=buildMessages(S.msgCust);
+  ['friendly','polite','event'].forEach(function(t){ var el=$('msg_'+t); if(el)el.textContent=msgs[t]; });
+}
+function selectMsgCust(id){
+  if(!custById(id))return false;
+  S.msgCust=id; renderMessage();
+  var mc=$('msgCard'); if(mc&&mc.scrollIntoView){ try{mc.scrollIntoView({behavior:'smooth',block:'start'})}catch(e){} }
+  return true;
+}
+
+/* ---------------- 렌더: 고객·시술 ---------------- */
+function renderCustomerTable(){
+  var host=$('custTable'); if(!host)return;
+  var badge=$('custCountBadge');
+  if(badge)badge.textContent='총 '+S.customers.length+'명'+(DEMO?(' / '+DEMO_MAX_CUSTOMERS+'명'):'');
+  if(!S.customers.length){ host.innerHTML='<div class="empty">등록된 고객이 없습니다. 위 [고객 추가] 폼에서 첫 고객을 등록하세요.</div>'; return; }
+  host.innerHTML='<table class="data cust"><thead><tr><th>고객명</th><th>최근 시술</th><th class="nw">시술일</th><th class="num">주기</th><th>상태</th><th class="num">정액권</th><th class="nw">작업</th></tr></thead><tbody>'+
+    recallList().map(function(it){
+      var c=it.c, inf=it.info, bal=voucherBalance(c.id);
+      return '<tr data-cid="'+esc(c.id)+'"'+(c.id===S.curCust?' class="selrow"':'')+'><td><b>'+esc(c.name)+'</b></td><td>'+esc(c.service)+'</td><td class="nw">'+esc(c.date)+'</td><td class="num">'+esc(c.cycle)+'일</td><td class="nw"><span class="badge '+inf.status+'">'+esc(inf.label)+'</span></td><td class="num">'+comma(bal)+'원</td><td class="nw"><button type="button" class="sm ghost" data-act="sel" data-id="'+esc(c.id)+'">선택</button> <button type="button" class="sm ghost" data-act="edit" data-id="'+esc(c.id)+'">수정</button> <button type="button" class="sm ghost" data-act="del" data-id="'+esc(c.id)+'">삭제</button></td></tr>';
+    }).join('')+'</tbody></table>';
+}
+function renderDetail(){
+  var host=$('custDetail'); if(!host)return;
+  var c=custById(S.curCust);
+  if(!c){
+    if($('custDetailTitle'))$('custDetailTitle').textContent='고객 상세';
+    host.innerHTML='<div class="empty">고객을 선택하면 시술 이력·정액권 원장·시술 메모가 여기에 표시됩니다.</div>';
+    if($('custPrint'))$('custPrint').disabled=true;
+    return;
+  }
+  if($('custPrint'))$('custPrint').disabled=false;
+  if($('custDetailTitle'))$('custDetailTitle').textContent='고객 상세 — '+c.name;
+  var inf=recallInfo(c), bal=voucherBalance(c.id), st=voucherStatus(bal);
+  var vsBadge=(bal<=0&&hadVoucher(c.id))?' <span class="badge bad">소진</span>':(st==='low'?' <span class="badge low">잔액 부족</span>':'');
+  var h='<div class="kpis" style="margin-bottom:8px">'+
+    '<div class="kpi"><span>최근 시술</span><b style="font-size:14px">'+esc(c.service)+'</b><i>'+esc(c.date)+' · '+esc(String(inf.elapsed))+'일 경과</i></div>'+
+    '<div class="kpi"><span>다음 권장일</span><b style="font-size:14px">'+esc(inf.dueDate||'—')+'</b><i>권장 주기 '+esc(c.cycle)+'일</i></div>'+
+    '<div class="kpi"><span>리콜 상태</span><b style="font-size:14px"><span class="badge '+inf.status+'">'+esc(inf.label)+'</span></b><i>기준일 '+esc(todayIso())+'</i></div>'+
+    '<div class="kpi"><span>정액권 잔액</span><b style="font-size:14px">'+comma(bal)+'원'+vsBadge+'</b><i>충전 − 차감</i></div>'+
+    '</div>';
+  h+='<div class="preview"><div><b>시술 상세 메모</b> '+(has(c.memo)?esc(c.memo):'<span style="color:var(--muted)">메모 없음 — 염색약 배합·컬러·주의사항을 적어 두세요.</span>')+'</div></div>';
+  var vlist=visitsOf(c.id);
+  h+='<h3>시술 이력 <span class="badge mute">'+vlist.length+'건</span></h3>';
+  if(!vlist.length)h+='<div class="empty">시술 기록이 없습니다. 아래 [시술 기록 추가]로 남겨 보세요.</div>';
+  else h+='<div class="tblwrap"><table class="data"><thead><tr><th class="nw">날짜</th><th>시술</th><th class="num">금액</th><th>결제</th><th>메모</th></tr></thead><tbody>'+
+    vlist.map(function(v){ return '<tr><td class="nw">'+esc(v.date)+'</td><td>'+esc(v.service)+'</td><td class="num">'+comma(v.amount)+'원</td><td class="nw">'+esc(PAY_LABEL[v.pay]||v.pay)+'</td><td>'+esc(v.memo||'')+'</td></tr>'; }).join('')+'</tbody></table></div>';
+  var vv=vouchersOf(c.id), after=voucherAfterMap();
+  var idx={}; S.vouchers.forEach(function(v,i){idx[v.id]=i});
+  var vvAsc=vv.slice().sort(function(a,b){ if(a.date!==b.date)return a.date<b.date?-1:1; return idx[a.id]-idx[b.id]; });
+  h+='<h3>정액권 원장 <span class="badge mute">'+vv.length+'건 · 잔액 '+comma(bal)+'원</span></h3>';
+  if(!vv.length)h+='<div class="empty">정액권 기록이 없습니다.</div>';
+  else h+='<div class="tblwrap"><table class="data"><thead><tr><th class="nw">날짜</th><th>구분</th><th class="num">금액</th><th class="num">처리 후 잔액</th><th>메모</th></tr></thead><tbody>'+
+    vvAsc.map(function(v){ return '<tr><td class="nw">'+esc(v.date)+'</td><td class="nw"><span class="badge '+(v.type==='charge'?'okv':'info')+'">'+(v.type==='charge'?'충전':'차감')+'</span></td><td class="num">'+comma(v.amount)+'원</td><td class="num">'+comma(after[v.id]==null?0:after[v.id])+'원</td><td>'+esc(v.memo||'')+'</td></tr>'; }).join('')+'</tbody></table></div>';
+  host.innerHTML=h;
+}
+function renderCustUI(){ renderCustomerTable(); renderDetail(); }
+
+/* ---------------- 렌더: 정액권 ---------------- */
+function renderVoucherUI(){
+  var tot=voucherTotals();
+  var lowN=0; S.customers.forEach(function(c){ if(hadVoucher(c.id)&&voucherBalance(c.id)<=lowAlert())lowN++; });
+  var k=$('voucherKpis');
+  if(k)k.innerHTML='<div class="kpi"><span>총 충전 (누적)</span><b>'+comma(tot.charged)+'원</b><i>정액권 충전 합계</i></div>'+
+    '<div class="kpi"><span>총 차감 (누적)</span><b>'+comma(tot.used)+'원</b><i>시술 차감 합계</i></div>'+
+    '<div class="kpi hero"><span>남은 잔액 합계</span><b>'+comma(tot.balance)+'원</b><i>충전 − 차감</i></div>'+
+    '<div class="kpi"><span>잔액 부족·소진</span><b>'+lowN+'명</b><i>기준 '+comma(lowAlert())+'원 이하</i></div>';
+  var bh=$('voucherBalTable');
+  if(bh){
+    if(!S.customers.length)bh.innerHTML='<div class="empty">고객이 없습니다.</div>';
+    else bh.innerHTML='<table class="data vbal"><thead><tr><th>고객명</th><th class="num">충전</th><th class="num">차감</th><th class="num">남은 잔액</th><th>상태</th><th class="nw">빠른 기록</th></tr></thead><tbody>'+
+      recallList().map(function(it){
+        var c=it.c, ch=0, us=0;
+        vouchersOf(c.id).forEach(function(v){ if(v.type==='charge')ch+=intval(v.amount); else us+=intval(v.amount); });
+        var bal=ch-us, s=voucherStatus(bal), had=ch>0;
+        var bd=(bal<=0&&had)?'<span class="badge bad">소진</span>':(s==='low'?'<span class="badge low">잔액 부족</span>':(had?'<span class="badge okv">정상</span>':'<span class="badge mute">없음</span>'));
+        return '<tr data-cid="'+esc(c.id)+'"><td><b>'+esc(c.name)+'</b></td><td class="num">'+comma(ch)+'원</td><td class="num">'+comma(us)+'원</td><td class="num"><b>'+comma(bal)+'원</b></td><td class="nw">'+bd+'</td><td class="nw"><button type="button" class="sm ghost" data-qv="charge" data-id="'+esc(c.id)+'">충전</button> <button type="button" class="sm ghost" data-qv="use" data-id="'+esc(c.id)+'">차감</button></td></tr>';
+      }).join('')+'</tbody></table>';
+  }
+  var lh=$('voucherLedgerTable');
+  if(lh){
+    var idx={}; S.vouchers.forEach(function(v,i){idx[v.id]=i});
+    var after=voucherAfterMap();
+    var arr=S.vouchers.slice().sort(function(a,b){ if(a.date!==b.date)return a.date<b.date?1:-1; return idx[b.id]-idx[a.id]; });
+    if(!arr.length)lh.innerHTML='<div class="empty">정액권 충전·차감 기록이 없습니다.</div>';
+    else lh.innerHTML='<table class="data vledger"><thead><tr><th class="nw">날짜</th><th>고객명</th><th>구분</th><th class="num">금액</th><th class="num">처리 후 잔액</th><th>메모</th></tr></thead><tbody>'+
+      arr.map(function(v){
+        var c=custById(v.custId);
+        return '<tr data-vid="'+esc(v.id)+'"><td class="nw">'+esc(v.date)+'</td><td>'+esc(c?c.name:'(삭제된 고객)')+'</td><td class="nw"><span class="badge '+(v.type==='charge'?'okv':'info')+'">'+(v.type==='charge'?'충전':'차감')+'</span></td><td class="num">'+comma(v.amount)+'원</td><td class="num">'+comma(after[v.id]==null?0:after[v.id])+'원</td><td>'+esc(v.memo||'')+'</td></tr>';
+      }).join('')+'</tbody></table>';
+  }
+  var sel=$('vcCust');
+  if(sel){
+    var cur=sel.value;
+    sel.innerHTML=S.customers.map(function(c){return '<option value="'+esc(c.id)+'">'+esc(c.name)+'</option>'}).join('')||'<option value="">고객 없음</option>';
+    if(cur&&custById(cur))sel.value=cur;
+    else if(S.customers.length)sel.value=(S.curCust&&custById(S.curCust))?S.curCust:S.customers[0].id;
+  }
+}
+
+/* ---------------- 렌더: 매출·데이터 ---------------- */
+function renderDataUI(){
+  var rm=$('revMonth');
+  var ym=(rm&&/^\d{4}-\d{2}$/.test(rm.value))?rm.value:todayIso().slice(0,7);
+  if(rm&&!rm.value)rm.value=ym;
+  var r=monthRevenue(ym);
+  var k=$('revKpis');
+  if(k)k.innerHTML='<div class="kpi hero"><span>'+esc(ym)+' 매출</span><b>'+comma(r.total)+'원</b><i>시술 '+r.count+'건</i></div>'+
+    '<div class="kpi"><span>카드</span><b>'+comma(r.card)+'원</b><i>카드 결제</i></div>'+
+    '<div class="kpi"><span>현금</span><b>'+comma(r.cash)+'원</b><i>현금 결제</i></div>'+
+    '<div class="kpi"><span>정액권 차감</span><b>'+comma(r.voucher)+'원</b><i>정액권 결제 시술</i></div>'+
+    '<div class="kpi"><span>정액권 충전</span><b>'+comma(r.charge)+'원</b><i>선수금 (매출 아님)</i></div>';
+  if($('revHint'))$('revHint').textContent=ym+' 기준 · 시술 '+r.count+'건 · 매출 '+comma(r.total)+'원 (카드 '+comma(r.card)+' · 현금 '+comma(r.cash)+' · 정액권 '+comma(r.voucher)+')';
+  var rt=$('revTable');
+  if(rt){
+    var ms=revenueMonths();
+    if(!ms.length)rt.innerHTML='<div class="empty">시술 기록이 없습니다.</div>';
+    else rt.innerHTML='<table class="data rev"><thead><tr><th class="nw">월</th><th class="num">시술 건수</th><th class="num">매출 합계</th><th class="num">카드</th><th class="num">현금</th><th class="num">정액권</th><th class="num">정액권 충전</th></tr></thead><tbody>'+
+      ms.map(function(m){ return '<tr'+(m.ym===ym?' class="selrow"':'')+'><td class="nw"><b>'+esc(m.ym)+'</b></td><td class="num">'+m.count+'건</td><td class="num"><b>'+comma(m.total)+'원</b></td><td class="num">'+comma(m.card)+'원</td><td class="num">'+comma(m.cash)+'원</td><td class="num">'+comma(m.voucher)+'원</td><td class="num">'+comma(m.charge)+'원</td></tr>'; }).join('')+'</tbody></table>';
+  }
+  var di=$('dataInfo');
+  if(di){
+    var bytes=0;
+    try{ [LS_SET,LS_CYC,LS_CUST,LS_VIS,LS_VOU].forEach(function(kk){ bytes+=(localStorage.getItem(kk)||'').length }); }catch(e){}
+    di.textContent='고객 '+S.customers.length+'명 · 시술 '+S.visits.length+'건 · 정액권 기록 '+S.vouchers.length+'건 · 브라우저 저장 약 '+(bytes/1024).toFixed(1)+'KB';
+  }
+}
+
+/* ---------------- 렌더: 전체 ---------------- */
+function renderAfterChange(){
+  renderRecall(); renderMessage(); renderCustUI(); renderVoucherUI(); renderDataUI();
+}
+function renderUndo(){
+  var host=$('undoBar'); if(!host)return;
+  if(!S.lastDeleted){ host.innerHTML=''; return; }
+  var u=S.lastDeleted;
+  host.innerHTML='<div class="undobar"><span>고객 「'+esc(u.cust.name)+'」을 삭제했습니다 (시술 '+u.visits.length+'건 · 정액권 '+u.vouchers.length+'건).</span><button type="button" class="sm ghost" id="undoBtn">되돌리기</button></div>';
+}
+function renderAll(){
+  fillSettings(); renderCycles(); refreshServiceSelects();
+  renderAfterChange(); renderUndo();
+  if(S.curCust&&custById(S.curCust))fillVisitDefaults(); else renderDetail();
+}
+
+/* ---------------- 폼: 고객·시술 ---------------- */
+function resetCustomerForm(){
+  S.editId=null;
+  if($('custFormTitle'))$('custFormTitle').textContent='고객 추가';
+  if($('cfSave'))$('cfSave').textContent='고객 저장';
+  if($('cfName'))$('cfName').value='';
+  if($('cfMemo'))$('cfMemo').value='';
+  if($('cfPay'))$('cfPay').value='card';
+  if($('cfDate'))$('cfDate').value=todayIso();
+  refreshServiceSelects();
+  var first=S.cycles.length?S.cycles[0].name:'';
+  if($('cfService')){ if(first)ensureServiceOption($('cfService'),first); $('cfService').value=first; }
+  if($('cfCycle'))$('cfCycle').value=first?String(cycleOf(first)):'';
+  if($('cfAmount'))$('cfAmount').value=first?(String(priceOf(first)||'')):'';
+}
+function readCustomerForm(){
+  return {name:$('cfName')?$('cfName').value:'', service:$('cfService')?$('cfService').value:'', date:$('cfDate')?$('cfDate').value:'', cycle:$('cfCycle')?$('cfCycle').value:'', amount:$('cfAmount')?$('cfAmount').value:0, pay:$('cfPay')?$('cfPay').value:'card', memo:$('cfMemo')?$('cfMemo').value:''};
+}
+function onSaveCustomerForm(){
+  var d=readCustomerForm();
+  var wasEdit=!!S.editId;
+  var r=wasEdit?updateCustomer(S.editId,d):addCustomer(d);
+  if(!r.ok){ toast(r.msg); return r; }
+  resetCustomerForm();
+  S.curCust=r.id; S.msgCust=r.id;
+  renderAll(); selectCust(r.id);
+  toast(wasEdit?'고객 정보를 수정했습니다 — '+d.name:'고객을 저장했습니다 — '+String(d.name).trim());
+  return r;
+}
+function startEdit(id){
+  var c=custById(id); if(!c)return false;
+  S.editId=id;
+  if($('custFormTitle'))$('custFormTitle').textContent='고객 수정 — '+c.name;
+  if($('cfSave'))$('cfSave').textContent='수정 저장';
+  refreshServiceSelects();
+  if($('cfService')){ ensureServiceOption($('cfService'),c.service); $('cfService').value=c.service; }
+  if($('cfName'))$('cfName').value=c.name;
+  if($('cfDate'))$('cfDate').value=c.date||todayIso();
+  if($('cfCycle'))$('cfCycle').value=String(c.cycle||'');
+  if($('cfMemo'))$('cfMemo').value=c.memo||'';
+  if($('cfAmount'))$('cfAmount').value='';
+  if($('cfPay'))$('cfPay').value='card';
+  var card=$('custFormCard'); if(card&&card.scrollIntoView){ try{card.scrollIntoView({behavior:'smooth',block:'start'})}catch(e){} }
+  toast('고객 정보를 불러왔습니다 — 고친 뒤 [수정 저장]을 누르세요');
+  return true;
+}
+function selectCust(id){
+  if(!custById(id))return false;
+  S.curCust=id;
+  fillVisitDefaults();
+  renderCustomerTable(); renderDetail();
+  return true;
+}
+function fillVisitDefaults(){
+  var c=custById(S.curCust);
+  if($('vfDate'))$('vfDate').value=todayIso();
+  if($('vfMemo'))$('vfMemo').value='';
+  if($('vfPay'))$('vfPay').value='card';
+  refreshServiceSelects();
+  var svc=c?c.service:(S.cycles.length?S.cycles[0].name:'');
+  if($('vfService')&&svc){ ensureServiceOption($('vfService'),svc); $('vfService').value=svc; }
+  if($('vfAmount'))$('vfAmount').value=svc?(String(priceOf(svc)||'')):'';
+}
+function onAddVisitForm(){
+  if(!S.curCust){ toast('고객을 먼저 선택하세요'); return {ok:false, msg:'고객을 먼저 선택하세요'}; }
+  var d={date:$('vfDate')?$('vfDate').value:'', service:$('vfService')?$('vfService').value:'', amount:$('vfAmount')?$('vfAmount').value:0, pay:$('vfPay')?$('vfPay').value:'card', memo:$('vfMemo')?$('vfMemo').value:''};
+  var nm=custById(S.curCust).name;
+  var r=addVisit(S.curCust, d);
+  if(!r.ok){ toast(r.msg); return r; }
+  fillVisitDefaults(); renderAll();
+  toast('시술 기록을 저장했습니다 — '+nm+' · '+d.service+(d.pay==='voucher'?(' (정액권 차감, 잔액 '+comma(r.balance)+'원)'):''));
+  return r;
+}
+
+/* ---------------- 폼: 정액권 ---------------- */
+function onSaveVoucherForm(){
+  var custId=$('vcCust')?$('vcCust').value:'';
+  var type=$('vcType')?$('vcType').value:'charge';
+  var amt=$('vcAmount')?$('vcAmount').value:0;
+  var date=$('vcDate')?$('vcDate').value:'';
+  var memo=$('vcMemo')?$('vcMemo').value:'';
+  var nm=(custById(custId)||{}).name||'';
+  var r=addVoucher(custId, type, amt, date, memo);
+  if(!r.ok){ toast(r.msg); return r; }
+  if($('vcAmount'))$('vcAmount').value='';
+  if($('vcMemo'))$('vcMemo').value='';
+  renderAll();
+  toast((type==='charge'?'충전':'차감')+'을 기록했습니다 — '+nm+' · 남은 잔액 '+comma(r.balance)+'원');
+  return r;
+}
+
+/* ---------------- 탭 · 다운로드 · 바인딩 ---------------- */
+function showTab(name){
+  ['recall','cust','voucher','data'].forEach(function(t){
+    var tab=$('tab-'+t), pane=$('pane-'+t);
+    var on=(t===name);
+    if(tab){ tab.classList.toggle('on',on); tab.setAttribute('aria-selected',on?'true':'false'); }
+    if(pane)pane.classList.toggle('on',on);
+  });
+  if(name==='recall')renderRecall();
+  if(name==='cust')renderCustUI();
+  if(name==='voucher')renderVoucherUI();
+  if(name==='data')renderDataUI();
+  return name;
+}
+function download(name, text, mime){
+  try{
+    var blob=new Blob([text],{type:mime||'text/plain;charset=utf-8'});
+    var url=URL.createObjectURL(blob);
+    var a=document.createElement('a'); a.href=url; a.download=name;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function(){URL.revokeObjectURL(url)},1500);
+    return true;
+  }catch(e){ return false; }
+}
+function csvName(part){ return '예약리콜킷_'+part+'_'+todayIso().replace(/-/g,'')+'.csv'; }
+function bind(){
+  if($('sample'))$('sample').addEventListener('click', loadSample);
+  ['setShop','setOwner','setBenefit','setLow'].forEach(function(id){
+    var el=$(id); if(!el)return;
+    el.addEventListener('input', onSettingInput);
+    el.addEventListener('change', onSettingInput);
+  });
+  if($('cycleGrid'))$('cycleGrid').addEventListener('change', function(e){
+    var t=e.target;
+    if(t.matches('[data-cyc-cycle]')){
+      var id=t.getAttribute('data-cyc-cycle'), c=null;
+      S.cycles.forEach(function(x){if(x.id===id)c=x});
+      if(c){ var v=intval(t.value); if(v<1){v=1;t.value=1} c.cycle=v; saveCycles(); refreshServiceSelects(); toast(c.name+' 권장 주기를 '+v+'일로 저장했습니다'); }
+    } else if(t.matches('[data-cyc-price]')){
+      var id2=t.getAttribute('data-cyc-price'), c2=null;
+      S.cycles.forEach(function(x){if(x.id===id2)c2=x});
+      if(c2){ c2.price=intval(t.value); saveCycles(); refreshServiceSelects(); toast(c2.name+' 기본 금액을 '+comma(c2.price)+'원으로 저장했습니다'); }
+    }
+  });
+  if($('svcAdd'))$('svcAdd').addEventListener('click', function(){
+    var name=String($('newSvcName')?$('newSvcName').value:'').trim();
+    var cycle=intval($('newSvcCycle')?$('newSvcCycle').value:0);
+    var price=intval($('newSvcPrice')?$('newSvcPrice').value:0);
+    if(!name){ toast('추가할 시술 이름을 입력하세요'); return; }
+    if(S.cycles.some(function(c){return c.name===name})){ toast('이미 있는 시술 이름입니다'); return; }
+    if(!(cycle>0)){ toast('권장 주기는 1일 이상이어야 합니다'); return; }
+    S.cycles.push({id:newId('cy'), name:name, cycle:cycle, price:price});
+    saveCycles(); renderCycles(); refreshServiceSelects();
+    if($('newSvcName'))$('newSvcName').value='';
+    if($('newSvcCycle'))$('newSvcCycle').value='';
+    if($('newSvcPrice'))$('newSvcPrice').value='';
+    toast('시술을 추가했습니다 — '+name+' ('+cycle+'일)');
+  });
+  if($('mainTabs'))$('mainTabs').addEventListener('click', function(e){ var b=e.target.closest('.tab'); if(!b)return; showTab(b.getAttribute('data-tab')); });
+  if($('recallOnly'))$('recallOnly').addEventListener('change', renderRecall);
+  if($('recallTable'))$('recallTable').addEventListener('click', function(e){
+    var b=e.target.closest('[data-act]'); if(!b)return;
+    var act=b.getAttribute('data-act'), id=b.getAttribute('data-id');
+    if(act==='msg')selectMsgCust(id);
+    else if(act==='card')printCard(id);
+  });
+  if($('msgCust'))$('msgCust').addEventListener('change', function(){ S.msgCust=this.value; renderMessage(); });
+  if($('msgGrid'))$('msgGrid').addEventListener('click', function(e){
+    var b=e.target.closest('[data-copy]'); if(!b)return;
+    copyMessage(b.getAttribute('data-copy'));
+  });
+  if($('cfService'))$('cfService').addEventListener('change', function(){
+    var svc=this.value;
+    if($('cfCycle'))$('cfCycle').value=String(cycleOf(svc));
+    if($('cfAmount'))$('cfAmount').value=String(priceOf(svc)||'');
+  });
+  if($('vfService'))$('vfService').addEventListener('change', function(){
+    var svc=this.value;
+    if($('vfAmount'))$('vfAmount').value=String(priceOf(svc)||'');
+  });
+  if($('cfSave'))$('cfSave').addEventListener('click', onSaveCustomerForm);
+  if($('cfCancel'))$('cfCancel').addEventListener('click', function(){ resetCustomerForm(); toast('입력을 지웠습니다'); });
+  if($('custTable'))$('custTable').addEventListener('click', function(e){
+    var b=e.target.closest('[data-act]'); if(!b)return;
+    var act=b.getAttribute('data-act'), id=b.getAttribute('data-id');
+    if(act==='sel')selectCust(id);
+    else if(act==='edit')startEdit(id);
+    else if(act==='del')deleteCustomer(id);
+  });
+  if($('custPrint'))$('custPrint').addEventListener('click', function(){ if(S.curCust)printCard(S.curCust); });
+  if($('vfSave'))$('vfSave').addEventListener('click', onAddVisitForm);
+  if($('vfReset'))$('vfReset').addEventListener('click', function(){ fillVisitDefaults(); toast('시술 기록 입력을 초기화했습니다'); });
+  if($('voucherBalTable'))$('voucherBalTable').addEventListener('click', function(e){
+    var b=e.target.closest('[data-qv]'); if(!b)return;
+    var qv=b.getAttribute('data-qv'), id=b.getAttribute('data-id');
+    if($('vcCust'))$('vcCust').value=id;
+    if($('vcType'))$('vcType').value=qv;
+    if($('vcDate'))$('vcDate').value=todayIso();
+    if($('vcAmount')){ $('vcAmount').value=''; try{$('vcAmount').focus()}catch(err){} }
+    var card=document.querySelector('#pane-voucher .card:nth-of-type(2)'); if(card&&card.scrollIntoView){ try{card.scrollIntoView({behavior:'smooth',block:'start'})}catch(err2){} }
+    toast((custById(id)||{}).name+' — '+(qv==='charge'?'충전':'차감')+' 금액을 입력하세요');
+  });
+  if($('vcSave'))$('vcSave').addEventListener('click', onSaveVoucherForm);
+  if($('revMonth')){ $('revMonth').addEventListener('input', renderDataUI); $('revMonth').addEventListener('change', renderDataUI); }
+  if($('undoBar'))$('undoBar').addEventListener('click', function(e){ if(e.target.closest('#undoBtn'))undoDelete(); });
+  if($('csvCustomers'))$('csvCustomers').addEventListener('click', function(){ download(csvName('고객리콜'), csvCustomers(), 'text/csv;charset=utf-8'); toast('고객·리콜 CSV를 내려받았습니다'); });
+  if($('csvVisits'))$('csvVisits').addEventListener('click', function(){ download(csvName('시술이력'), csvVisits(), 'text/csv;charset=utf-8'); toast('시술 이력 CSV를 내려받았습니다'); });
+  if($('csvVouchers'))$('csvVouchers').addEventListener('click', function(){ download(csvName('정액권원장'), csvVouchers(), 'text/csv;charset=utf-8'); toast('정액권 원장 CSV를 내려받았습니다'); });
+  if($('csvRevenue'))$('csvRevenue').addEventListener('click', function(){ download(csvName('월별매출'), csvRevenue(), 'text/csv;charset=utf-8'); toast('월별 매출 CSV를 내려받았습니다'); });
+  if($('bkExport'))$('bkExport').addEventListener('click', function(){ download('예약리콜킷_백업_'+todayIso().replace(/-/g,'')+'.json', JSON.stringify(backupObj(),null,2), 'application/json;charset=utf-8'); toast('JSON 백업을 내려받았습니다'); });
+  if($('bkFile'))$('bkFile').addEventListener('change', function(e){
+    var f=(e.target.files||[])[0]; e.target.value=''; if(!f)return;
+    var fr=new FileReader();
+    fr.onload=function(){ var r=restoreBackup(String(fr.result||'')); toast(r.ok?('백업을 복원했습니다 — 고객 '+r.customers+'명 · 시술 '+r.visits+'건'):r.msg); };
+    fr.onerror=function(){ toast('백업 파일을 읽지 못했습니다'); };
+    fr.readAsText(f);
+  });
+  if($('dataReset'))$('dataReset').addEventListener('click', function(){
+    var btn=this;
+    if(!S._resetArm){
+      S._resetArm=true; btn.textContent='정말 초기화? 한 번 더 누르세요';
+      clearTimeout(S._resetT);
+      S._resetT=setTimeout(function(){ S._resetArm=false; if($('dataReset'))$('dataReset').textContent='전체 데이터 초기화'; },4000);
+      return;
+    }
+    S._resetArm=false; clearTimeout(S._resetT); btn.textContent='전체 데이터 초기화';
+    resetAll(); toast('모든 데이터를 초기화했습니다');
+  });
+  document.addEventListener('click', function(e){
+    var lk=e.target.closest('[data-lock]'); if(!lk)return;
+    var k=lk.getAttribute('data-lock');
+    toast(k==='csv'?(DM.csv||'CSV 내보내기는 잠긴 기능입니다'):(DM.backup||'잠긴 기능입니다'));
+  });
+}
+function init(){
+  S.settings=Object.assign(defaultSettings(), loadLS(LS_SET,{})||{});
+  if(!S.settings.shop)S.settings.shop='○○살롱';
+  S.cycles=loadLS(LS_CYC,null);
+  if(!Array.isArray(S.cycles)||!S.cycles.length)S.cycles=defaultCycles();
+  S.cycles=S.cycles.filter(function(c){return c&&has(c.name)&&intval(c.cycle)>0}).map(function(c){return {id:String(c.id||newId('cy')), name:String(c.name), cycle:intval(c.cycle), price:intval(c.price)}});
+  if(!S.cycles.length)S.cycles=defaultCycles();
+  S.customers=loadLS(LS_CUST,[])||[]; if(!Array.isArray(S.customers))S.customers=[];
+  S.visits=loadLS(LS_VIS,[])||[]; if(!Array.isArray(S.visits))S.visits=[];
+  S.vouchers=loadLS(LS_VOU,[])||[]; if(!Array.isArray(S.vouchers))S.vouchers=[];
+  S.customers=S.customers.filter(function(c){return c&&c.id&&has(c.name)});
+  var ids={}; S.customers.forEach(function(c){ids[c.id]=1});
+  S.visits=S.visits.filter(function(v){return v&&v.id&&ids[v.custId]});
+  S.vouchers=S.vouchers.filter(function(v){return v&&v.id&&ids[v.custId]&&intval(v.amount)>0&&(v.type==='charge'||v.type==='use')});
+  if(!(intval(S.settings.lowAlert)>0))S.settings.lowAlert=DEFAULT_LOW;
+  if($('revMonth'))$('revMonth').value=todayIso().slice(0,7);
+  if($('vcDate'))$('vcDate').value=todayIso();
+  resetCustomerForm();
+  var top=recallList()[0];
+  S.curCust=top?top.c.id:null; S.msgCust=top?top.c.id:null;
+  renderAll();
+  fillVisitDefaults();
+  bind();
+  if(DEMO)document.body.classList.add('demo');
+}
+
+window.__RK__={
+  isDemo:function(){return DEMO},
+  state:function(){return S},
+  setToday:function(s){S.todayOverride=s||null; renderAll(); return todayIso()},
+  today:todayIso,
+  parseDate:parseDate, iso:iso, addDays:addDays, daysBetween:daysBetween, longDate:longDate,
+  statusKo:statusKo, PAY_LABEL:PAY_LABEL,
+  defaultSettings:defaultSettings, defaultCycles:defaultCycles, cycleOf:cycleOf, priceOf:priceOf,
+  DEMO_MAX_CUSTOMERS:DEMO_MAX_CUSTOMERS, DEFAULT_LOW:DEFAULT_LOW,
+  recallInfo:recallInfo, recallList:recallList, recallSummary:recallSummary,
+  custById:custById, voucherBalance:voucherBalance, voucherStatus:voucherStatus, voucherAfterMap:voucherAfterMap,
+  voucherTotals:voucherTotals, vouchersOf:vouchersOf, visitsOf:visitsOf, hadVoucher:hadVoucher, lowAlert:lowAlert,
+  addCustomer:addCustomer, updateCustomer:updateCustomer, deleteCustomer:deleteCustomer, undoDelete:undoDelete,
+  addVisit:addVisit, addVoucher:addVoucher,
+  buildMessages:buildMessages, copyMessage:copyMessage, selectMsgCust:selectMsgCust, selectCust:selectCust,
+  monthRevenue:monthRevenue, revenueMonths:revenueMonths,
+  sanitizeCell:sanitizeCell, toCsv:toCsv, csvCustomers:csvCustomers, csvVisits:csvVisits, csvVouchers:csvVouchers, csvRevenue:csvRevenue,
+  backupObj:backupObj, restoreBackup:restoreBackup, resetAll:resetAll, loadSample:loadSample, sampleData:sampleData,
+  cardHtml:cardHtml, renderCardPrint:renderCardPrint, printCard:printCard, lastPrint:function(){return S.lastPrint},
+  renderAll:renderAll, showTab:showTab, download:download,
+  DEMO_KEEP_IDS:DEMO_KEEP_IDS
+};
+
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);
+else init();
+})();
+</script>
+<!--TB-FUNNEL-->
+<section class="tbf" id="tbFunnel" aria-label="정식판 구매 안내">
+<style>
+.tbf{max-width:1120px;margin:18px auto 0;padding:0 12px 8px;font-family:inherit;color:#0f1b2d;line-height:1.6;text-align:left}
+.tbf *{box-sizing:border-box}
+.tbf-card{border:1px solid #d9e3ee;border-radius:16px;background:#ffffff;padding:18px 16px;box-shadow:0 8px 22px rgba(15,27,45,.06)}
+.tbf-kicker{display:inline-block;font-size:12px;font-weight:800;color:#0e5b48;background:#e8f7f0;border:1px solid #bfe3d4;border-radius:999px;padding:4px 10px;margin:0 0 10px}
+.tbf h2{font-size:20px;line-height:1.3;margin:0 0 6px;letter-spacing:-.02em;color:#0f1b2d}
+.tbf-sub{font-size:13.5px;color:#475569;margin:0 0 12px}
+.tbf-trust{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:0;margin:0 0 14px}
+.tbf-trust li{font-size:12.5px;font-weight:700;color:#0f1b2d;background:#f3f7fb;border:1px solid #dbe5f0;border-radius:10px;padding:8px 10px;min-width:0;word-break:keep-all}
+.tbf-cmp{width:100%;border-collapse:collapse;margin:0 0 14px;font-size:12.5px;table-layout:fixed}
+.tbf-cmp th,.tbf-cmp td{border:1px solid #dbe5f0;padding:8px 8px;text-align:left;vertical-align:top;word-break:keep-all;overflow-wrap:anywhere}
+.tbf-cmp thead th{background:#f3f7fb;font-size:12px}
+.tbf-cmp th:first-child{width:24%}
+.tbf-cmp .win{background:#f1fbf6;font-weight:800;color:#0e5b48}
+.tbf-btns{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 8px}
+.tbf-btns a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 18px;border-radius:12px;font-size:14.5px;font-weight:900;text-decoration:none;text-align:center;line-height:1.35}
+.tbf-buy{flex:1 1 260px;background:#0e5b48;color:#ffffff !important}
+.tbf-alt{flex:1 1 160px;border:1px solid #c2d0dd;background:#ffffff;color:#0f1b2d !important}
+.tbf-note{font-size:11.5px;color:#64748b;margin:0}
+.tbf-faq{margin:14px 0 0;border-top:1px dashed #d9e3ee;padding-top:12px}
+.tbf-faq h3{font-size:15px;margin:0 0 6px;color:#0f1b2d}
+.tbf-faq details{border:1px solid #dbe5f0;border-radius:10px;padding:10px 12px;margin:6px 0;background:#fbfdff}
+.tbf-faq summary{font-size:13px;font-weight:800;cursor:pointer;color:#0f1b2d}
+.tbf-faq details p{font-size:12.5px;color:#475569;margin:6px 0 0}
+@media(max-width:600px){.tbf-trust{grid-template-columns:1fr}.tbf h2{font-size:18px}.tbf-cmp{font-size:11.5px}.tbf-cmp th,.tbf-cmp td{padding:6px 6px}}
+#tbSticky{position:fixed;left:0;right:0;bottom:0;z-index:9999;display:none;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid #d9e3ee;box-shadow:0 -6px 18px rgba(15,27,45,.12);font-family:inherit;text-align:left}
+#tbSticky.on{display:block}
+#tbSticky .in{max-width:1120px;margin:0 auto;display:flex;align-items:center;gap:8px}
+#tbSticky .tx{flex:1 1 auto;min-width:0;font-size:12px;line-height:1.35;color:#0f1b2d;font-weight:700;overflow:hidden;text-overflow:ellipsis}
+#tbSticky .tx b{display:block;font-size:13px;color:#0e5b48}
+#tbSticky a.go{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:10px;background:#0e5b48;color:#ffffff !important;font-size:13.5px;font-weight:900;text-decoration:none;white-space:nowrap}
+#tbSticky button.x{flex:0 0 auto;width:36px;height:44px;border:0;background:transparent;color:#64748b;font-size:18px;cursor:pointer}
+@media print{#tbSticky{display:none !important}}
+</style>
+<div class="tbf-card">
+  <span class="tbf-kicker">정식판 9,000원 · 1회 결제 · 평생 사용</span>
+  <h2>예약리콜킷 정식판 — 체험판에서 확인하셨다면, 이제 제한 없이 쓰세요.</h2>
+  <p class="tbf-sub">설치·회원가입 없이 파일 하나로 동작합니다. 체험판의 모든 제한이 풀리고, 결제 후 바로 내려받아 지금부터 계속 씁니다.</p>
+  <ul class="tbf-trust">
+    <li>✓ 결제 즉시 다운로드 (크티)</li>
+    <li>✓ 1회 결제 · 평생 사용</li>
+    <li>✓ 설치·회원가입 없음</li>
+    <li>✓ 입력 자료 서버 전송 0</li>
+  </ul>
+  <table class="tbf-cmp">
+    <thead><tr><th>비교</th><th>체험판 (무료)</th><th class="win">정식판 (9,000원)</th></tr></thead>
+    <tbody>
+      <tr><td>가격</td><td>0원</td><td class="win">9,000원 · 1회 결제</td></tr>
+      <tr><td>사용 기간</td><td>무제한</td><td class="win">평생 소장 (파일 1개)</td></tr>
+      <tr><td>기능 제한</td><td>일부 제한·체험판 표시</td><td class="win">모든 제한 해제</td></tr>
+      <tr><td>받는 방법</td><td>지금 이 페이지</td><td class="win">크티 결제 즉시 다운로드 · 코드마켓 평일 24시간 이내 전달</td></tr>
+      <tr><td>설치·회원가입</td><td>없음</td><td class="win">없음 (동일)</td></tr>
+    </tbody>
+  </table>
+  <div class="tbf-btns">
+    <a class="tbf-buy" href="https://ctee.kr/item/store/130506" target="_blank" rel="noopener">크티에서 구매 — 9,000원 (즉시 다운로드) →</a>
+    <a class="tbf-alt" href="https://code-market.kr/resources/예약리콜킷-미용실-네일-피부-1인샵-시술-주기-리콜-정액권-잔액-카톡-안부-문구-웹앱-8qo9" target="_blank" rel="noopener">코드마켓에서 보기</a>
+  </div>
+  <p class="tbf-note">크티: 결제 즉시 다운로드 · 코드마켓: 결제 확인 후 평일 24시간 이내 판매자 전달 · 문의·환불은 판매처 규정 기준입니다.</p>
+  <div class="tbf-faq"><h3>구매 전 자주 묻는 질문</h3><details><summary>정식판은 어떻게 받나요?</summary><p>크티에서는 결제 즉시 다운로드로 받고, 코드마켓에서는 결제 확인 후 평일 24시간 이내에 판매자가 전달합니다. 받은 파일 하나를 브라우저에서 열면 바로 씁니다.</p></details><details><summary>설치나 회원가입이 필요한가요?</summary><p>아니요. 설치·회원가입·로그인 없이 브라우저에서 파일 하나만 열면 됩니다.</p></details><details><summary>어떤 기기에서 쓸 수 있나요?</summary><p>PC·태블릿·휴대폰의 최신 브라우저에서 동작합니다. 현장에서 휴대폰으로 열어 바로 쓸 수 있습니다.</p></details><details><summary>입력한 자료는 서버로 전송되나요?</summary><p>아니요. 모든 계산과 처리는 지금 쓰는 브라우저 안에서만 이루어지고 서버로 전송되지 않습니다.</p></details><details><summary>결제 후 환불·문의는 어떻게 하나요?</summary><p>결제·환불은 판매처(크티·코드마켓)의 규정에 따르며, 상품 문의는 판매처 메시지로 남겨 주세요.</p></details></div>
+</div>
+</section>
+<!--/TB-FUNNEL-->
+
+<!--TB-SIBLINGS-->
+<section class="tbsib" id="siblings" aria-label="함께 쓰는 무료 도구">
+  <h2>함께 쓰는 무료 도구</h2>
+  <p class="tbsib-lead">같이 쓰면 좋은 업무 도구입니다. 모두 설치·회원가입 없이 브라우저에서만 동작하고, 입력한 내용은 서버로 전송되지 않습니다.</p>
+  <div class="tbsib-grid">
+    <a class="tbsib-item" href="https://ellootools.com/quotekit-demo/" target="_blank" rel="noopener"><b>견적킷 QuoteKit</b><span>시공·인테리어 견적서 — 원가·마진·부가세·한글 금액과 A4 견적서 PDF</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/launchcheck/" target="_blank" rel="noopener"><b>LaunchCheck</b><span>출시 전 개인정보 처리방침·AI 고지 초안과 점검 결과</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/receiptkit/" target="_blank" rel="noopener"><b>영수증킷 ReceiptKit</b><span>영수증·카드내역을 경비 CSV로 — 계약서 위험 조항도 표시</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/fieldlog/" target="_blank" rel="noopener"><b>현장로그 FieldLog</b><span>현장 사진을 넣으면 사진+설명이 정리된 A4 작업일지 PDF</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/shiftcheck/" target="_blank" rel="noopener"><b>ShiftCheck</b><span>3교대 근무표의 중복·최소 휴식·주휴 위반을 브라우저에서 검사</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/yearend-kit/" target="_blank" rel="noopener"><b>연말정산 서류 취합</b><span>직원별 제출 현황과 독촉 문구 — 주민등록번호·금액 저장 없음</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/bidmargin/" target="_blank" rel="noopener"><b>낙찰계산킷 BidMargin Kit</b><span>경매 입찰 전 실질 총매입원가·취득세·최대 입찰가 계산</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/sellerpick/" target="_blank" rel="noopener"><b>셀러픽킷 SellerPick Kit</b><span>상품명 SEO·썸네일 규격·마진·손익분기 ROAS·상품 CSV 정리</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/datapick/" target="_blank" rel="noopener"><b>데이터픽킷 DataPick Kit</b><span>SEO 점검·표 추출·CSV 병합·PDF 병합과 텍스트 추출</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/orderkit/" target="_blank" rel="noopener"><b>발주변환킷 OrderKit</b><span>의뢰사 주문 표를 5대 택배사 CSV로 — 합포장·수식 방어</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/sessionkit/" target="_blank" rel="noopener"><b>회차킷 SessionKit</b><span>학원·필라테스 수강권 회차·출결·홀딩·미납 관리</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/subtitlekit/" target="_blank" rel="noopener"><b>자막픽킷 SubtitlePick Kit</b><span>SRT·VTT 자막 오류 진단·싱크·줄바꿈·용어 일괄 치환</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/adcheck/" target="_blank" rel="noopener"><b>협찬검수킷 AdCheckKit</b><span>공정위 표시 문구·위험 표현 87종·UTM/QR·해시태그 검수</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/rentkit/" target="_blank" rel="noopener"><b>임대정산킷 RentKit</b><span>호실 계약·관리비 안분·월세 수납·퇴실 정산 — 개인 임대인</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/laborcheck/" target="_blank" rel="noopener"><b>노무계약킷 LaborCheckKit</b><span>주휴·연차·퇴직금·4대보험 실수령·표준근로계약서 A4 인쇄</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/detailcut/" target="_blank" rel="noopener"><b>상세컷킷 DetailCutKit</b><span>상세페이지 긴 이미지 자동 분할·여백 트리밍·용량 최적화</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/clubsplit/" target="_blank" rel="noopener"><b>총무정산킷 ClubSplitKit</b><span>동호회·모임 회비·지출 더치페이·미납 독촉문·A4 정산표</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/lessonroll/" target="_blank" rel="noopener"><b>회차출결킷 LessonRollKit</b><span>공부방·PT·미용실 회차권 차감·보강·재등록 문자</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/freebill/" target="_blank" rel="noopener"><b>프리랜서정산킷 FreeBillKit</b><span>3.3% 원천징수·분할 입금·미수금 독촉·A4 견적서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/sitedoc/" target="_blank" rel="noopener"><b>현장공무킷 SiteDocKit</b><span>작업일보·일용직 노무비(15만 원 공제)·자재검수·A4 사진대지</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/menumargin/" target="_blank" rel="noopener"><b>메뉴마진킷 MenuMarginKit</b><span>카페·음식점 메뉴 원가·배달 수수료 반영 실마진과 목표 마진 역산</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/shiftroster/" target="_blank" rel="noopener"><b>교대근무킷 ShiftRosterKit</b><span>3교대 근무표·주휴·야간·연장수당·4대보험·A4 급여명세서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/receipt2csv/" target="_blank" rel="noopener"><b>Receipt2CSV (EN)</b><span>영수증 사진을 QuickBooks·Xero용 CSV로 바꾸는 글로벌 도구</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/importmargin/" target="_blank" rel="noopener"><b>직구마진킷 ImportMarginKit</b><span>해외구매대행 원가·관세·부가세·마켓 수수료·마진 계산</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/docform/" target="_blank" rel="noopener"><b>서식문서킷 DocFormKit</b><span>재직·경력·퇴직증명서·위임장·차용증·합의서 12종 A4 문서 즉시 인쇄</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/aptadmin/" target="_blank" rel="noopener"><b>단지관리킷 AptAdminKit</b><span>아파트 시설점검·하자보수·장기수선충당금·비교견적·A4 보고서</span></a>
+  </div>
+  <style>
+.tbsib{max-width:1120px;margin:22px auto 0;padding:0 12px 40px;font-family:inherit;color:#0f1b2d}
+.tbsib h2{font-size:15px;margin:0 0 6px;color:#0f1b2d}
+.tbsib .tbsib-lead{font-size:12.5px;color:#51637a;line-height:1.6;margin:0 0 10px}
+.tbsib .tbsib-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tbsib a.tbsib-item{display:block;min-width:0;border:1px solid #d9e3ee;border-radius:12px;background:#fff;padding:11px 13px;text-decoration:none;color:inherit}
+.tbsib a.tbsib-item:hover,.tbsib a.tbsib-item:focus-visible{border-color:#1d4f91}
+.tbsib a.tbsib-item b{display:block;font-size:13.5px;line-height:1.35;color:#0f1b2d}
+.tbsib a.tbsib-item span{display:block;font-size:12px;line-height:1.55;color:#51637a;margin-top:2px}
+@media(max-width:560px){.tbsib .tbsib-grid{grid-template-columns:1fr}}
+</style>
+</section>
+<!--/TB-SIBLINGS-->
+
+
+<div id="tbSticky" role="complementary" aria-label="정식판 구매">
+  <div class="in">
+    <div class="tx">예약리콜킷 정식판<b>9,000원 · 결제 즉시 다운로드</b></div>
+    <a class="go" href="https://ctee.kr/item/store/130506" target="_blank" rel="noopener">정식판 구매 →</a>
+    <button class="x" type="button" aria-label="닫기">×</button>
+  </div>
+</div>
+<script>
+(function(){
+  try{
+    var bar=document.getElementById('tbSticky'); if(!bar) return;
+    var closed=false;
+    var xb=bar.querySelector('.x'); if(xb) xb.addEventListener('click',function(){closed=true;bar.classList.remove('on');});
+    function vis(el){ if(!el) return false; var r=el.getBoundingClientRect(); return r.top < window.innerHeight && r.bottom > 0; }
+    function upd(){
+      if(closed){return;}
+      var y=window.scrollY||document.documentElement.scrollTop||0;
+      var show=(y>420) && !vis(document.getElementById('tbFunnel')) && !vis(document.getElementById('notify'));
+      if(show) bar.classList.add('on'); else bar.classList.remove('on');
+    }
+    window.addEventListener('scroll',upd,{passive:true});
+    window.addEventListener('resize',upd);
+    upd();
+  }catch(e){}
+})();
+</script>
+<!--/TB-STICKY-->
+
+<!--ELLOO-BRAND-FOOTER-->
+<style>@media print{#ellooBrandFooter{display:none!important}}</style>
+<div id="ellooBrandFooter" style="max-width:1120px;margin:18px auto 0;padding:14px 14px 20px;border-top:1px solid #e2e8f0;color:#64748b;font-family:system-ui,-apple-system,'Malgun Gothic','Apple SD Gothic Neo',sans-serif;font-size:12.5px;line-height:1.7;text-align:center">
+  <b style="color:#0f172a">엘루툴즈 (Elloo Tools)</b> · 공식 사이트 <a href="https://ellootools.com" style="color:#0e5b48;font-weight:700;text-decoration:underline">ellootools.com</a> · 문의 <a href="mailto:ellootools@gmail.com" style="color:#0e5b48;text-decoration:underline">ellootools@gmail.com</a>
+</div>
+<!--/ELLOO-BRAND-FOOTER-->
+</body>
+</html>

@@ -1,0 +1,2150 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>B2B영업리드자동수집·발송킷 LeadFlowKit — 리드 대량 임포트 · 6단계 파이프라인 · A/B/C 스코어링 · 팔로업 D+3/D+7 경보 · 제안 메일·문자·콜 초안 · A4 주간 보고서 · CSV 2종 · JSON · Python/Apps Script Gmail 초안</title>
+<meta name="description" content="가망고객(리드) 명단을 붙여넣거나 CSV로 올리면 100% 브라우저에서 6단계 영업 파이프라인, 예산·긴급도·의사결정권자·최근 접촉일 기준 A/B/C 리드 스코어링, D+3/D+7 미회신 팔로업 경보, 업종별 맞춤 B2B 제안 메일·문자·콜 오프닝 초안 3종, 가중 파이프라인 금액, A4 1쪽 주간 보고서, CSV 2종, JSON 백업, Python·Google Apps Script Gmail 초안 자동 생성 키트를 제공합니다. 설치 0·서버 전송 0·외부 CDN 0.">
+<link rel="icon" type="image/webp" href="data:image/webp;base64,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">
+<style>
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#eef2ef;color:#15261f;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;font-size:14px;line-height:1.55}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3{margin:0}
+a{color:#0e5b48}
+.wrap{max-width:1120px;margin:0 auto;padding:0 12px}
+.top{background:linear-gradient(160deg,#0a2d26 0%,#0f5645 55%,#1b7a63 100%);color:#fff;padding:16px 0 18px;margin-bottom:14px}
+.top .wrap{max-width:1120px}
+.brandline{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.brandlogo{width:42px;height:42px;border-radius:12px;background:#fff;display:inline-flex;align-items:center;justify-content:center;padding:2px;flex:0 0 auto;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.brandlogo img.elloo,.elloo{width:36px;height:36px;aspect-ratio:100/100;aspect-ratio:1/1;object-fit:contain;display:block;border-radius:8px}
+.brand{font-size:19px;font-weight:900;letter-spacing:-.01em}
+.branden{font-size:13px;font-weight:700;color:#bfe3d6;letter-spacing:.02em}
+.ver{font-size:11.5px;color:#9cccc0;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:2px 9px}
+.tag-demo{font-size:11.5px;font-weight:800;background:#ffcf5c;color:#3d2a00;border-radius:999px;padding:2px 10px}
+.top h1{font-size:22px;letter-spacing:-.02em;margin:10px 0 6px;line-height:1.3}
+.top .lead{margin:0 0 10px;color:#d9ece5;font-size:13.5px;line-height:1.65;max-width:960px}
+.top .lead b{color:#fff}
+.toprow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.privacy{font-size:12px;color:#b7dbcf;border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:3px 11px}
+.why{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.why>div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:11px;padding:9px 11px}
+.why b{display:block;font-size:12.5px;color:#fff}
+.why span{display:block;font-size:11.5px;color:#c6e0d7;line-height:1.5;margin-top:1px}
+.demo-banner{margin-top:10px;background:rgba(255,207,92,.14);border:1px solid rgba(255,207,92,.55);border-radius:11px;padding:9px 12px;font-size:12.5px;color:#fff3d6;line-height:1.6}
+.demo-banner b{color:#ffe39b}
+.card{background:#fff;border:1px solid #d9e2dd;border-radius:15px;padding:14px 16px 16px;margin:0 0 14px;box-shadow:0 1px 3px rgba(10,45,38,.05)}
+.card h2{font-size:17px;letter-spacing:-.01em;margin-bottom:4px;color:#0a2d26}
+.card .sub{margin:0 0 10px;font-size:12.5px;color:#5a6c64;line-height:1.6}
+.badge{display:inline-block;font-size:11.5px;font-weight:800;background:#e4f0ec;color:#0e5b48;border-radius:999px;padding:1px 9px;vertical-align:middle}
+.badge.b7{background:#fdecea;color:#9b1c12}
+.badge.b3{background:#fff2d6;color:#7a5200}
+.badge.bwait{background:#e6eefc;color:#1c3f73}
+.badge.breply{background:#e2f4e9;color:#12693c}
+.badge.bnone{background:#eef0f3;color:#44515e}
+.badge.bclosed{background:#e8e4f4;color:#4a367a}
+.badge.gA{background:#e2f4e9;color:#12693c}
+.badge.gB{background:#fff2d6;color:#7a5200}
+.badge.gC{background:#eef0f3;color:#44515e}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end}
+.row[hidden],.field[hidden]{display:none}
+.field{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1 1 170px;margin-top:6px}
+.field label,.lbl{font-size:12px;font-weight:700;color:#3a4c44}
+input[type=text],input[type=email],input[type=date],input[type=month],input[type=time],input[type=number],select,textarea{width:100%;border:1px solid #c3d1ca;border-radius:9px;padding:8px 10px;font-size:14px;background:#fff;min-height:40px}
+textarea{resize:vertical;line-height:1.6;min-height:54px}
+input:focus,select:focus,textarea:focus{outline:2px solid #1b7a63;outline-offset:-1px;border-color:#1b7a63}
+button{cursor:pointer}
+.primary{background:#0e5b48;color:#fff;border:1px solid #0a4637;border-radius:10px;padding:9px 15px;font-weight:800;min-height:42px}
+.primary:hover{background:#0b4b3b}
+.ghost{background:#fff;color:#0e5b48;border:1px solid #b7cbc2;border-radius:10px;padding:8px 13px;font-weight:700;min-height:40px}
+.ghost:hover{background:#f1f7f4}
+.danger{background:#b0261c;color:#fff;border:1px solid #8f1d15;border-radius:10px;padding:8px 14px;font-weight:800;min-height:40px}
+.sm{padding:6px 11px;min-height:34px;font-size:12.5px;border-radius:9px}
+.btnlike{display:inline-flex;align-items:center;justify-content:center;background:#fff;color:#0e5b48;border:1px solid #b7cbc2;border-radius:10px;padding:8px 13px;font-weight:700;min-height:40px;cursor:pointer;font-size:13px}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hint{font-size:12px;color:#5a6c64;line-height:1.55}
+.chk{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:#3a4c44;min-height:40px}
+.chk input{width:18px;height:18px}
+.chips,.filterbar{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.filterbar{margin-top:4px}
+.chipbtn{border:1px solid #b7cbc2;background:#f4f9f6;color:#0e5b48;border-radius:999px;padding:6px 12px;font-weight:800;font-size:12.5px;min-height:34px}
+.chipbtn.on{background:#0e5b48;color:#fff;border-color:#0a4637}
+.kpi{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:4px 0 8px}
+.kpi>div{border:1px solid #d9e3dd;border-radius:12px;padding:9px 11px;background:#f8fbf9;min-width:0}
+.kpi b{display:block;font-size:11.5px;font-weight:800;color:#5a6c64}
+.kpi strong{display:block;font-size:16px;font-weight:900;letter-spacing:-.02em;color:#0a2d26;line-height:1.3;white-space:nowrap}
+.kpi span{display:block;font-size:11.5px;color:#5a6c64;line-height:1.4;word-break:keep-all}
+.kpi .k-paid{background:#eef8f1;border-color:#bfe0cb}.kpi .k-paid strong{color:#12693c}
+.kpi .k-warn{background:#fff8e8;border-color:#ecd9a4}.kpi .k-warn strong{color:#7a5a00}
+.kpi .k-bad{background:#fdf0ee;border-color:#eab7b0}.kpi .k-bad strong{color:#9b1c12}
+.kpi .k-blue{background:#eef3fb;border-color:#c5d4ea}.kpi .k-blue strong{color:#1c3f73}
+.ledgerwrap{overflow-x:auto;margin-top:8px;border:1px solid #dde6e1;border-radius:11px}
+table.ledger{width:100%;border-collapse:collapse;font-size:12.5px;min-width:680px}
+table.ledger th{background:#f1f7f4;color:#0e5b48;font-weight:800;text-align:left;padding:8px 8px;border-bottom:1px solid #d2e0d9;white-space:nowrap}
+table.ledger td{padding:7px 8px;border-bottom:1px solid #e6ede9;vertical-align:middle}
+table.ledger tr:last-child td{border-bottom:0}
+table.ledger td.num,table.ledger th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+table.ledger td.mid{white-space:nowrap}
+table.ledger tfoot td{background:#f1f7f4;font-weight:800;border-top:1px solid #c8dbd2}
+table.ledger tr.tot td{background:#f1f7f4;font-weight:800}
+table.ledger tr.best td{background:#eef8f1}
+table.ledger tbody tr[data-id]{cursor:pointer}
+table.ledger tbody tr[data-id]:hover td{background:#f5faf8}
+table.ledger tbody tr.sel td{background:#eaf5f0}
+table.ledger tbody tr.ack7 td:first-child{box-shadow:inset 3px 0 0 #b0261c}
+table.ledger tbody tr.ack3 td:first-child{box-shadow:inset 3px 0 0 #d18a00}
+.minihead{display:block;font-size:12.5px;font-weight:800;color:#0e5b48;margin:12px 0 4px}
+.infobox{margin-top:8px;background:#fff8e5;border:1px solid #ead9a4;border-radius:10px;padding:8px 11px;font-size:12.5px;color:#6a5208;line-height:1.6}
+.infobox.bad{background:#fdf0ee;border-color:#eab7b0;color:#8a1f15}
+.infobox.ok{background:#eef8f2;border-color:#b9dfc8;color:#175a34}
+.infobox.blue{background:#eef3fb;border-color:#c5d4ea;color:#1c3f73}
+.alertbox{margin-top:8px;display:flex;flex-direction:column;gap:6px}
+.alert{border:1px solid #d9e3dd;border-radius:10px;padding:8px 11px;font-size:12.5px;line-height:1.55;background:#f6faf8;color:#2a4038}
+.alert.ok{background:#eef8f2;border-color:#b9dfc8;color:#175a34}
+.alert.warn{background:#fff8e5;border-color:#ead9a4;color:#6a5208}
+.alert.bad{background:#fdf0ee;border-color:#eab7b0;color:#8a1f15}
+.alert.info{background:#eef3fb;border-color:#c5d4ea;color:#1c3f73}
+.confirm{margin-top:10px;background:#fdf3f1;border:1px solid #eab7b0;border-radius:11px;padding:10px 12px;font-size:13px;color:#7c1b12}
+.confirm .row{margin-top:6px}
+.lockcard{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;border:1px dashed #cdd9d3;border-radius:11px;padding:9px 12px;margin-top:8px;background:#f8faf9}
+.lockcard .lk-t b{display:block;font-size:13px;color:#0a2d26}
+.lockcard .lk-d{display:block;font-size:12px;color:#62736b;line-height:1.5}
+.disc{max-width:1120px;margin:-2px auto 22px;padding:0 14px;font-size:11.5px;color:#5a6c64;line-height:1.65}
+.disc b{color:#33463e}
+#printRoot{margin:0 auto 30px;max-width:1120px;padding:0 12px}
+.previewHead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 0 8px}
+.previewHead h2{font-size:17px;color:#0a2d26}
+#sheetHost{display:flex;flex-direction:column;gap:10px;align-items:center}
+.sheetWrap{width:100%;overflow-x:auto;display:flex;justify-content:center}
+.sheet{width:210mm;min-height:297mm;background:#fff;color:#111;box-sizing:border-box;padding:10mm 10mm 9mm;position:relative;box-shadow:0 2px 10px rgba(15,30,60,.14);font-family:-apple-system,"Malgun Gothic","Noto Sans KR",sans-serif;font-size:8.2pt;line-height:1.42;flex:0 0 auto}
+.sh-top{display:flex;justify-content:space-between;align-items:flex-start;gap:4mm;border-bottom:2px solid #0a2d26;padding-bottom:1.4mm}
+.sh-title{font-size:16pt;font-weight:900;letter-spacing:.01em;color:#0a2d26;line-height:1.2}
+.sh-sub{font-size:6.6pt;color:#444;margin-top:0.8mm;line-height:1.45}
+.sh-formno{font-size:6.4pt;color:#555;text-align:right;line-height:1.5;white-space:nowrap}
+.sh-kpi{display:grid;grid-template-columns:repeat(6,1fr);gap:1.2mm;margin:1.8mm 0 1.6mm}
+.sh-kpi>div{border:1px solid #888;border-radius:0.9mm;padding:1mm 1.4mm;background:#f8faf9;min-width:0}
+.sh-kpi b{display:block;font-size:5.6pt;color:#555;font-weight:700;line-height:1.25}
+.sh-kpi strong{display:block;font-size:10.2pt;font-weight:900;color:#0a2d26;line-height:1.25;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sh-kpi span{display:block;font-size:5.4pt;color:#555;line-height:1.25}
+.sh-sec2{margin-top:2.2mm}
+.sh-sec2 h3{font-size:7.8pt;font-weight:900;margin:0 0 0.8mm;color:#0a2d26;border-left:2.4mm solid #0a2d26;padding-left:1.4mm;line-height:1.25}
+.sh-tbl2{width:100%;border-collapse:collapse;font-size:7pt;table-layout:fixed}
+.sh-tbl2 th{border:1px solid #666;background:#e6e6e6;padding:0.5mm 0.5mm;font-weight:800;text-align:center;line-height:1.2;word-break:keep-all}
+.sh-tbl2 td{border:1px solid #888;padding:0.72mm 0.9mm;vertical-align:middle;word-break:break-all;overflow-wrap:anywhere;line-height:1.28}
+.sh-tbl2 td.r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sh-tbl2 td.c{text-align:center;white-space:nowrap}
+.sh-tbl2 tr.tot td{background:#f1f1f1;font-weight:800}
+.sh-tbl2 tr.a7 td:first-child{color:#9b1c12;font-weight:900}
+.sh-tbl2 tr.a3 td:first-child{color:#7a5200;font-weight:900}
+.sh-twocol{display:grid;grid-template-columns:1.1fr 1fr;gap:2mm;margin-top:1.8mm}
+.sh-actions{display:flex;flex-direction:column;gap:0.7mm}
+.sh-action{font-size:6.9pt;line-height:1.46;color:#111;border-bottom:1px dotted #bbb;padding-bottom:0.5mm}
+.sh-action b{font-weight:800;color:#0a2d26}
+.sh-sumline{font-size:6.9pt;line-height:1.55;color:#111}
+.sh-sumline b{font-weight:800}
+.sh-2col-sign{display:grid;grid-template-columns:1fr 1fr;gap:2mm;margin-top:2.2mm}
+.sh-2col-sign>div{border:1px solid #666;border-radius:0.8mm;padding:1.4mm 1.8mm;min-height:13mm;font-size:6.8pt;color:#222}
+.sh-foot{display:flex;justify-content:space-between;gap:3mm;margin-top:1.8mm;border-top:1px dashed #888;padding-top:0.9mm;font-size:5.8pt;color:#444;line-height:1.45}
+.sh-wm{position:absolute;left:0;right:0;top:45%;text-align:center;font-size:20pt;font-weight:900;color:rgba(176,32,22,.2);transform:rotate(-28deg);pointer-events:none;letter-spacing:.04em;font-family:-apple-system,"Malgun Gothic",sans-serif;white-space:nowrap}
+.pwm{display:none}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:#0a2d26;color:#fff;padding:9px 16px;border-radius:999px;font-size:13px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;z-index:999;max-width:92vw;text-align:center;box-shadow:0 6px 18px rgba(10,20,40,.3)}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.tbsib{max-width:1120px;margin:22px auto 0;padding:0 12px 40px;font-family:inherit;color:#14212b}
+.tbsib h2{font-size:15px;margin:0 0 6px;color:#14212b}
+.tbsib .tbsib-lead{font-size:12.5px;color:#67788a;line-height:1.6;margin:0 0 10px}
+.tbsib .tbsib-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tbsib a.tbsib-item{display:block;min-width:0;border:1px solid #dce4ec;border-radius:12px;background:#fff;padding:11px 13px;text-decoration:none;color:inherit}
+.tbsib a.tbsib-item:hover,.tbsib a.tbsib-item:focus-visible{border-color:#0e5b48}
+.tbsib a.tbsib-item b{display:block;font-size:13.5px;line-height:1.35;color:#14212b}
+.tbsib a.tbsib-item span{display:block;font-size:12px;line-height:1.55;color:#67788a;margin-top:2px}
+.dropzone{border:2px dashed #9fc4b6;border-radius:14px;background:#f5faf8;padding:16px 14px;text-align:center;transition:background .15s,border-color .15s;margin-top:8px}
+.dropzone.over{background:#e6f5ee;border-color:#0e7a5f}
+.dropzone b{display:block;font-size:14.5px;color:#0a2d26;margin-bottom:4px}
+.dropzone span{display:block;font-size:12.5px;color:#5a6c64;line-height:1.55}
+.dropzone .dz-act{margin-top:9px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.guidebox{margin-top:10px;border:1px solid #d5e1db;border-radius:12px;background:#f9fcfb;padding:10px 12px}
+.guidebox h3{font-size:13.5px;margin:0 0 5px;color:#0a2d26}
+.guidebox ol{margin:4px 0 0;padding-left:20px;font-size:12.5px;color:#3a4c44;line-height:1.65}
+.guidebox pre{background:#0f2a24;color:#d8efe6;border-radius:9px;padding:9px 11px;font-size:11.5px;line-height:1.5;overflow-x:auto;margin:8px 0 0}
+.guidebox .row{margin-top:8px}
+.filerow{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 6px}
+.filepill{font-size:11.5px;font-weight:700;border:1px solid #c7d9d1;border-radius:999px;background:#fff;color:#2a5a4c;padding:2px 9px}
+.payload{margin:8px 0 0;background:#0f2a24;color:#d8efe6;border-radius:11px;padding:10px 12px;font-size:11.5px;line-height:1.5;overflow-x:auto;max-height:280px;white-space:pre}
+/* 파이프라인 퍼널 */
+.funnel{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;margin-top:6px}
+.fstage{border:1px solid #d5e1db;border-radius:12px;background:#f9fcfb;padding:8px 10px;text-align:left;min-width:0;cursor:pointer;display:flex;flex-direction:column;gap:2px}
+.fstage:hover{border-color:#1b7a63}
+.fstage .fs-name{font-size:11.5px;font-weight:800;color:#0e5b48;display:flex;justify-content:space-between;gap:4px;align-items:center}
+.fstage .fs-count{font-size:19px;font-weight:900;color:#0a2d26;line-height:1.15;letter-spacing:-.02em}
+.fstage .fs-val{font-size:11px;color:#3a4c44;line-height:1.4;word-break:keep-all}
+.fstage .fs-bar{height:5px;background:#e3ece8;border-radius:999px;overflow:hidden;margin-top:3px}
+.fstage .fs-bar i{display:block;height:100%;background:#1b7a63}
+.fstage.closed .fs-name{color:#4a367a}
+.fstage.closed .fs-bar i{background:#8b7bc0}
+.fstage.sel{border-color:#0e5b48;box-shadow:0 0 0 2px rgba(14,91,72,.15)}
+.dashgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.panel{border:1px solid #d9e3dd;border-radius:12px;padding:10px 12px;background:#fbfdfc;min-width:0}
+.panel h3{font-size:13px;color:#0a2d26;margin-bottom:6px}
+.gradegrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.gcard{border:1px solid #d9e3dd;border-radius:12px;padding:9px 11px;background:#f8fbf9}
+.gcard b{display:flex;align-items:center;gap:6px;font-size:12px;color:#5a6c64}
+.gcard strong{display:block;font-size:17px;font-weight:900;color:#0a2d26;line-height:1.25}
+.gcard span{display:block;font-size:11.5px;color:#5a6c64;line-height:1.4}
+.gcard.gA{background:#eef8f2;border-color:#b9dfc8}
+.gcard.gB{background:#fff8e8;border-color:#ecd9a4}
+.gcard.gC{background:#f3f5f6;border-color:#d7dee3}
+.followlist{display:flex;flex-direction:column;gap:5px}
+.frow{display:flex;align-items:center;gap:7px;flex-wrap:wrap;border:1px solid #e0e8e4;border-radius:9px;padding:6px 9px;font-size:12.5px;cursor:pointer;background:#fff;min-width:0}
+.frow:hover{border-color:#1b7a63;background:#f6faf8}
+.frow b{font-weight:800;color:#0a2d26}
+.frow .fmeta{color:#5a6c64;font-size:11.5px}
+.frow .fgrow{flex:1 1 auto;min-width:0}
+.fempty{border:1px dashed #c6d5ce;border-radius:10px;padding:12px;text-align:center;color:#62736b;font-size:12.5px}
+/* 점수 내역 */
+.scoregrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:8px}
+.scorebox{border:1px solid #d9e3dd;border-radius:11px;padding:8px 10px;background:#f8fbf9;min-width:0}
+.scorebox b{display:block;font-size:11.5px;color:#5a6c64}
+.scorebox strong{display:block;font-size:16px;font-weight:900;color:#0e5b48}
+.scorebox span{display:block;font-size:11.5px;color:#3a4c44;line-height:1.4}
+.selcard{border:1px solid #cfe0d8;border-radius:12px;background:#f6fbf8;padding:10px 12px;margin-top:6px}
+.selcard .selhead{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.selcard .selhead b{font-size:15.5px;font-weight:900;color:#0a2d26}
+.selcard .selmeta{font-size:12.5px;color:#51637a;line-height:1.55;margin-top:3px;word-break:keep-all}
+/* 제안 초안 */
+.drafttabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 8px}
+.draftgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.draftcard{border:1px solid #d5e1db;border-radius:12px;background:#fbfdfc;padding:10px 11px;min-width:0}
+.draftcard.rec{border-color:#1b7a63;box-shadow:0 0 0 2px rgba(27,122,99,.13);background:#f4faf7}
+.draftcard h3{font-size:13.5px;color:#0a2d26;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.draftblock{margin-top:8px;border-top:1px dashed #d5e1db;padding-top:7px}
+.draftblock .dblabel{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px}
+.draftblock .dblabel b{font-size:11.5px;color:#0e5b48;letter-spacing:.01em}
+.drafttext{margin:0;white-space:pre-wrap;word-break:break-word;font-family:inherit;font-size:12px;line-height:1.55;background:#fff;border:1px solid #e0e8e4;border-radius:8px;padding:8px 9px;color:#1e332b;max-height:230px;overflow:auto}
+.draftsubj{font-weight:800;color:#0a2d26;display:block;margin-bottom:4px}
+.copybtn{padding:4px 9px;min-height:30px;font-size:11.5px;border-radius:8px}
+@media (max-width:900px){
+  .why{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kpi{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .funnel{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .dashgrid{grid-template-columns:1fr}
+  .draftgrid{grid-template-columns:1fr}
+  .scoregrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:620px){
+  .top h1{font-size:18px}
+  .card{padding:12px 12px 14px}
+  .tbsib .tbsib-grid{grid-template-columns:1fr}
+  .field{flex:1 1 100%}
+  .row .field[style]{flex:1 1 100% !important}
+  .kpi{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .funnel{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .gradegrid{grid-template-columns:1fr}
+  .sheetWrap{justify-content:flex-start}
+}
+@media print{
+  @page{size:A4;margin:0}
+  html,body{background:#fff !important}
+  body > *:not(#printRoot){display:none !important}
+  #printRoot{display:block !important;max-width:none;margin:0;padding:0}
+  #printRoot .no-print{display:none !important}
+  #sheetHost{display:block}
+  .sheetWrap{display:block;overflow:visible;width:auto;margin:0;break-after:page}
+  .sheetWrap:last-child{break-after:auto}
+  .sheet{width:210mm;min-height:290mm;margin:0;box-shadow:none;border:0;transform:none}
+  .sheet .sh-wm{display:none}
+  .pwm{display:block;position:fixed;left:0;right:0;top:46%;text-align:center;font-size:20pt;font-weight:900;color:rgba(176,32,22,.22);transform:rotate(-28deg);pointer-events:none;z-index:99;letter-spacing:.04em;font-family:-apple-system,"Malgun Gothic",sans-serif;white-space:nowrap}
+}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="wrap">
+    <div class="brandline">
+      <span class="brandlogo"><img class="elloo" id="ellooImg" src="data:image/webp;base64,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" width="36" height="36" alt="엘루 Elloo 로고"></span>
+      <span class="brand">B2B영업리드자동수집·발송킷</span>
+      <span class="branden">LeadFlowKit</span>
+      <span class="ver">v1.0 · 리드 임포트 · 6단계 파이프라인 · A/B/C 스코어링 · D+3/D+7 팔로업 · 제안 초안 · A4 주간 보고서</span>
+      <!--DEMO-ONLY--><span class="tag-demo">체험판</span><!--/DEMO-ONLY-->
+    </div>
+    <h1>가망고객 리드를 붙여넣으면 점수·파이프라인·제안 메일까지 — 100% 이 브라우저에서</h1>
+    <p class="lead">회사·담당자·연락처·업종·예상 계약금이 담긴 리드 명단을 붙여넣거나 CSV로 올리세요. <b>6단계 영업 파이프라인</b>과 <b>예산·긴급도·의사결정권자·최근 접촉일</b> 기준 <b>A/B/C 리드 스코어링</b>, <b>D+3/D+7 미회신 팔로업 경보</b>, <b>담당자·수주 확률·가중 파이프라인 금액 자동 산출</b>, <b>업종별 맞춤 제안 메일·문자·콜 오프닝 초안 3종</b>, <b>A4 1쪽 주간 파이프라인·예상 매출 보고서</b>, <b>CSV 2종</b>, <b>JSON 백업</b>, <b>Python·Google Apps Script Gmail 초안 자동 생성 키트</b>까지. 설치 0 · 회원가입 0 · 서버 전송 0.</p>
+    <div class="toprow">
+      <span class="privacy">설치 0 · 회원가입 0 · 서버 전송 0 · 리드 명단은 이 브라우저(localStorage)에만</span>
+      <button class="ghost sm" id="sampleBtn" type="button">예시 데이터 불러오기</button>
+    </div>
+    <div class="why">
+      <div><b>대량 붙여넣기 · CSV/TSV 임포트</b><span>회사명·담당자·연락처·이메일·업종·예상금액·메모 자동 인식, 헤더 별칭·금액 단위(만·억)·전화번호 정규화</span></div>
+      <div><b>6단계 파이프라인 · 가중 금액</b><span>발굴 → 접촉 전 → 1차 제안 → 미팅/견적 → 계약 협의 → 수주/보류, 수주 확률·가중 파이프라인 금액 자동 계산</span></div>
+      <div><b>A/B/C 스코어링 · D+3/D+7 경보</b><span>예산 규모·긴급도·의사결정권자·최근 접촉일 100점 채점, 3일·7일 미회신 리드 자동 강조</span></div>
+      <div><b>제안 초안 · 주간 보고서 · 자동화</b><span>1차 콜드메일·D+3 리마인드·견적 후속 메일/문자/콜 초안, A4 1쪽 주간 보고서, CSV 2종·JSON, Gmail 초안 키트</span></div>
+    </div>
+    <!--DEMO-ONLY-->
+    <div class="demo-banner" id="demoBanner"><b>체험판 안내</b> — 체험판은 <b>리드 8건</b>까지 저장할 수 있고, 인쇄물에 <b>워터마크</b>가 표시되며, <b>리드 대장 CSV·파이프라인 요약 CSV·JSON 백업·Gmail 초안 스크립트(ZIP)</b>가 잠깁니다. <b>정식판(크티 29,000원 · 1회 결제 평생 소장)</b>은 리드 무제한, 워터마크 0, CSV 2종·JSON 백업, leadflow_scorer.py·leadflow_drafts.gs를 제공합니다. <button class="sm ghost" id="demoReset" type="button">처음부터 시작</button><a href="https://ctee.kr/item/store/130912" target="_blank" rel="noopener" style="display:inline-block;margin-left:8px;font-weight:800;text-decoration:underline;white-space:nowrap;color:#0e5b48">정식판 구매 — 29,000원 →</a></div>
+    <!--/DEMO-ONLY-->
+  </div>
+</header>
+
+<section class="card" id="settingsCard">
+  <h2>⓪ 우리 회사 · 기준일 설정</h2>
+  <p class="sub">회사명·담당자·직함·연락처·이메일은 <b>제안 메일·문자·콜 초안, Gmail 초안 JSON, A4 보고서</b>에 반영됩니다. <b>기준일</b>을 바꾸면 팔로업 D-day와 주간 보고서의 기준 주(월~일)가 그 날짜 기준으로 다시 계산됩니다.</p>
+  <div class="row">
+    <div class="field" style="flex:2 1 200px"><label for="sCompanyName">우리 회사명</label><input type="text" id="sCompanyName" maxlength="60" placeholder="예: 한빛비즈솔루션" autocomplete="off"></div>
+    <div class="field" style="flex:1 1 130px"><label for="sSellerName">담당자(영업)</label><input type="text" id="sSellerName" maxlength="40" placeholder="예: 김민준" autocomplete="off"></div>
+    <div class="field" style="flex:0 1 120px"><label for="sSellerTitle">직함</label><input type="text" id="sSellerTitle" maxlength="40" placeholder="예: 영업팀장" autocomplete="off"></div>
+    <div class="field" style="flex:1 1 150px"><label for="sPhone">연락처</label><input type="text" id="sPhone" maxlength="30" placeholder="예: 02-555-0184" autocomplete="off"></div>
+    <div class="field" style="flex:1 1 190px"><label for="sEmail">이메일</label><input type="email" id="sEmail" maxlength="80" placeholder="예: minjun.kim@hanbitbiz.kr" autocomplete="off"></div>
+    <div class="field" style="flex:0 1 160px"><label for="sBaseDate">기준일</label><input type="date" id="sBaseDate"></div>
+  </div>
+  <div class="infobox" id="settingsHint">입력한 내용은 이 브라우저(localStorage)에만 저장되며 서버로 전송되지 않습니다. 예시로 채우려면 상단의 <b>예시 데이터 불러오기</b>를 누르세요.</div>
+</section>
+
+<section class="card" id="inputCard">
+  <h2>① 가망고객(리드) 대량 붙여넣기 · CSV/TSV 임포트 <span class="badge">자동 파싱</span></h2>
+  <p class="sub">리드를 한 줄에 하나씩 붙여넣거나 CSV·TSV·TXT 파일을 올리세요. 헤더가 있으면 <b>회사명·담당자·연락처·이메일·업종·유입경로·단계·예상계약금·다음할일·메모</b> 열을 자동으로 찾습니다. 헤더가 없으면 <b>회사명, 담당자, 연락처, 이메일, 업종, 예상계약금, 메모</b> 순서로 읽고, 자유 텍스트는 <code>한빛정밀 | 김도현 | 010-2841-7702 | kim@hanbit.kr | 제조 | 4,800만</code>처럼 <code>|</code>로 구분합니다. 금액은 <code>4,800만</code>·<code>1억 2,000만</code>·<code>48000000</code> 형식을 모두 읽습니다.</p>
+  <div class="row">
+    <div class="field" style="flex:0 1 200px"><label for="impFormat">가져오기 형식</label><select id="impFormat"><option value="auto">자동 감지 (헤더·구분자)</option><option value="csv">CSV/TSV (첫 줄 헤더)</option><option value="headerless">헤더 없는 CSV/TSV</option><option value="plain">자유 텍스트 (| 구분)</option></select></div>
+    <div class="field" style="flex:0 1 150px"><label for="impStage">단계 기본값</label><select id="impStage"><option value="발굴">발굴</option><option value="접촉 전">접촉 전</option><option value="1차 제안">1차 제안</option><option value="미팅/견적">미팅/견적</option><option value="계약 협의">계약 협의</option><option value="수주/보류">수주/보류</option></select></div>
+    <div class="field" style="flex:0 1 160px"><label for="impSource">유입경로 기본값</label><select id="impSource"><option value="직접발굴">직접발굴</option><option value="리드리스트">리드리스트</option><option value="추천">추천</option><option value="웹사이트 문의">웹사이트 문의</option><option value="전시회">전시회</option><option value="콜드메일">콜드메일</option><option value="링크드인">링크드인</option><option value="기타">기타</option></select></div>
+    <div class="field" style="flex:1 1 240px"><label class="lbl">파일 선택</label><div class="row" style="margin-top:0"><label class="btnlike" for="fileInput">CSV·TSV·TXT 파일 선택<input type="file" id="fileInput" accept=".csv,.tsv,.txt,text/csv,text/plain" class="visually-hidden"></label><span class="hint" style="align-self:center">파일은 브라우저 밖으로 전송되지 않습니다.</span></div></div>
+  </div>
+  <div class="dropzone" id="dropZone"><b>여기로 CSV·TSV·TXT 파일을 끌어다 놓으세요</b><span>엑셀은 ‘CSV UTF-8’로 저장한 뒤 올리세요. 같은 회사명·연락처·이메일은 중복으로 건너뜁니다.</span><div class="dz-act"><label class="btnlike sm" for="fileInput">파일 고르기</label></div></div>
+  <div class="row">
+    <div class="field" style="flex:1 1 100%"><label for="impText" class="visually-hidden">붙여넣을 리드 텍스트</label><textarea id="impText" rows="6" placeholder="예) 회사명,담당자,연락처,이메일,업종,예상계약금,메모&#10;한빛정밀,김도현,010-2841-7702,kim.dh@hanbitprecision.kr,제조,4,800만,라인 증설 문의&#10;예) 대성물류 | 박서연 | 02-3488-2190 | park.sy@daesunglogis.co.kr | 물류 | 3,200만"></textarea></div>
+  </div>
+  <div class="row" style="margin-top:6px">
+    <button type="button" class="primary" id="parseBtn">리드 추가하기</button>
+    <button type="button" class="ghost" id="clearInputBtn">입력 지우기</button>
+    <span class="hint" style="flex:1 1 220px">붙여넣은 리드는 아래 보드에 추가되고, 점수·파이프라인·경보·보고서가 즉시 갱신됩니다.</span>
+  </div>
+  <div class="infobox" id="impInfo"></div>
+  <div class="alertbox" id="impErrors"></div>
+</section>
+
+<section class="card" id="dashboardCard">
+  <h2>② 주간 파이프라인 대시보드 <span class="badge" id="dashWeekBadge">2026-12-14 ~ 2026-12-20</span></h2>
+  <p class="sub">기준 주의 <b>활성 리드·가중 파이프라인 금액·이번 주 수주·신규 리드·팔로업 경보</b>를 한눈에 보고, 6단계 퍼널과 등급 분포, D+3/D+7 미회신 리드를 확인합니다. 단계 카드를 누르면 아래 보드가 그 단계로 필터됩니다.</p>
+  <div class="kpi" id="dashKpi"></div>
+  <b class="minihead">6단계 영업 파이프라인 — 건수 · 예정 금액 · 가중 금액</b>
+  <div class="funnel" id="funnelHost"></div>
+  <div class="dashgrid" style="margin-top:10px">
+    <div class="panel"><h3>등급별 리드 분포 (A/B/C)</h3><div class="gradegrid" id="gradeHost"></div></div>
+    <div class="panel"><h3>팔로업 경보 — D+7 · D+3 미회신 우선</h3><div class="followlist" id="followHost"></div></div>
+  </div>
+  <div class="infobox" id="dashboardHint"></div>
+</section>
+
+<section class="card" id="boardCard">
+  <h2>③ 리드 보드 · 스코어링 · 6단계 파이프라인 <span class="badge" id="boardCount">0건</span></h2>
+  <p class="sub">행을 누르면 아래 <b>④ 리드 상세·점수 내역</b>과 <b>⑤ 제안 초안</b>이 그 리드로 열립니다. <b>접촉 기록</b>을 누르면 오늘 날짜로 최근 접촉일이 갱신되고 회신 대기(D+3/D+7 경보)로 전환됩니다. 삭제는 두 번 확인합니다.</p>
+  <div class="filterbar">
+    <button type="button" class="chipbtn on" id="bfAll" data-bf="all">전체</button>
+    <button type="button" class="chipbtn" id="bfActive" data-bf="active">활성</button>
+    <button type="button" class="chipbtn" id="bfA" data-bf="A">A등급</button>
+    <button type="button" class="chipbtn" id="bfB" data-bf="B">B등급</button>
+    <button type="button" class="chipbtn" id="bfC" data-bf="C">C등급</button>
+    <button type="button" class="chipbtn" id="bfAlert7" data-bf="alert7">D+7 경보</button>
+    <button type="button" class="chipbtn" id="bfAlert3" data-bf="alert3">D+3 경보</button>
+    <button type="button" class="chipbtn" id="bfNone" data-bf="none">미접촉</button>
+    <button type="button" class="chipbtn" id="bfWon" data-bf="won">수주</button>
+    <button type="button" class="chipbtn" id="bfHold" data-bf="hold">보류</button>
+    <select id="bfStage" aria-label="단계 필터" style="flex:0 1 140px"><option value="all">모든 단계</option><option value="발굴">발굴</option><option value="접촉 전">접촉 전</option><option value="1차 제안">1차 제안</option><option value="미팅/견적">미팅/견적</option><option value="계약 협의">계약 협의</option><option value="수주/보류">수주/보류</option></select>
+    <input type="text" id="bfSearch" maxlength="80" placeholder="회사·담당자·업종 검색" autocomplete="off" aria-label="리드 검색" style="flex:1 1 150px;min-width:120px">
+    <button type="button" class="ghost sm" id="newLeadBtn">＋ 새 리드 추가</button>
+  </div>
+  <div class="ledgerwrap"><table class="ledger" id="leadTable" style="min-width:1040px"><thead><tr><th style="width:54px">등급</th><th style="width:150px">회사명 · 담당자</th><th style="width:94px">업종</th><th style="width:80px">단계</th><th class="num" style="width:88px">예상계약금</th><th class="num" style="width:48px">확률</th><th class="num" style="width:88px">가중금액</th><th style="width:82px">최근접촉</th><th style="width:96px">팔로업</th><th style="width:110px">관리</th></tr></thead><tbody id="leadBody"></tbody></table></div>
+  <div class="infobox" id="boardHint"></div>
+</section>
+
+<section class="card" id="detailCard">
+  <h2>④ 리드 상세 · 점수 내역 · 편집 <span class="badge" id="editorMode">수정</span></h2>
+  <p class="sub">점수는 <b>예산 규모(30) + 긴급도(25) + 의사결정권자(25) + 최근 접촉일(20)</b> 100점으로 계산합니다. 70점 이상 A, 45점 이상 B, 그 아래 C입니다. <b>수주 확률</b>을 비워 두면 단계 기본값(발굴 10% → 접촉 전 15% → 1차 제안 30% → 미팅/견적 50% → 계약 협의 75%)을 쓰고, <b>가중금액 = 예상계약금 × 수주확률</b>입니다(수주/보류 단계는 0).</p>
+  <div id="detailHost"></div>
+  <div class="row" style="margin-top:8px">
+    <div class="field" style="flex:2 1 200px"><label for="eCompany">회사명 *</label><input type="text" id="eCompany" maxlength="80" placeholder="예: 한빛정밀" autocomplete="off"></div>
+    <div class="field" style="flex:1 1 120px"><label for="eContact">담당자</label><input type="text" id="eContact" maxlength="40" placeholder="예: 김도현" autocomplete="off"></div>
+    <div class="field" style="flex:1 1 140px"><label for="ePhone">연락처</label><input type="text" id="ePhone" maxlength="30" placeholder="010-0000-0000" autocomplete="off"></div>
+    <div class="field" style="flex:1 1 190px"><label for="eEmail">이메일</label><input type="email" id="eEmail" maxlength="80" placeholder="name@company.kr" autocomplete="off"></div>
+    <div class="field" style="flex:1 1 140px"><label for="eIndustry">업종</label><select id="eIndustry"></select></div>
+    <div class="field" style="flex:1 1 130px"><label for="eSource">유입경로</label><select id="eSource"></select></div>
+    <div class="field" style="flex:1 1 120px"><label for="eStage">단계</label><select id="eStage"></select></div>
+    <div class="field" style="flex:0 1 110px"><label for="eOutcome">결과</label><select id="eOutcome"><option value="수주">수주</option><option value="보류">보류</option></select></div>
+    <div class="field" style="flex:1 1 140px"><label for="eDealValue">예상계약금(원)</label><input type="number" id="eDealValue" min="0" step="10000" placeholder="0"></div>
+    <div class="field" style="flex:0 1 130px"><label for="eWinProb">수주확률(%)</label><input type="number" id="eWinProb" min="0" max="100" step="1" placeholder="단계 기본"></div>
+    <div class="field" style="flex:0 1 100px"><label for="eBudget">예산 규모</label><select id="eBudget"><option value="높음">높음</option><option value="보통">보통</option><option value="낮음">낮음</option></select></div>
+    <div class="field" style="flex:0 1 100px"><label for="eUrgency">긴급도</label><select id="eUrgency"><option value="높음">높음</option><option value="보통">보통</option><option value="낮음">낮음</option></select></div>
+    <div class="field" style="flex:0 1 120px"><label for="eLastContact">최근 접촉일</label><input type="date" id="eLastContact"></div>
+    <div class="field" style="flex:0 1 100px"><label class="lbl">의사결정권자</label><label class="chk"><input type="checkbox" id="eDecision"> 권한 있음</label></div>
+    <div class="field" style="flex:0 1 110px"><label class="lbl">회신 대기</label><label class="chk"><input type="checkbox" id="eAwaiting"> 미회신</label></div>
+    <div class="field" style="flex:2 1 200px"><label for="eNextStep">다음 할 일</label><input type="text" id="eNextStep" maxlength="80" placeholder="예: 견적서 v2 발송" autocomplete="off"></div>
+    <div class="field" style="flex:3 1 240px"><label for="eMemo">메모</label><input type="text" id="eMemo" maxlength="300" placeholder="현장·예산·요구사항 메모" autocomplete="off"></div>
+  </div>
+  <div class="row" style="margin-top:9px">
+    <button type="button" class="primary" id="saveLeadBtn">저장</button>
+    <button type="button" class="ghost" id="nextStageBtn">다음 단계로 →</button>
+    <button type="button" class="ghost" id="logContactBtn">접촉 기록(오늘)</button>
+    <button type="button" class="ghost" id="markRepliedBtn">회신 받음</button>
+    <button type="button" class="ghost" id="detailDelBtn" style="color:#9b1c12;border-color:#e0b5ae">삭제</button>
+    <span class="hint" id="detailHint" style="flex:1 1 220px"></span>
+  </div>
+</section>
+
+<section class="card" id="draftsCard">
+  <h2>⑤ 업종·리드별 제안 메일·문자·콜 오프닝 초안 <span class="badge">3종 템플릿 × 메일·문자·콜</span></h2>
+  <p class="sub">선택한 리드의 <b>회사명·담당자·업종·예상계약금·최근 접촉일</b>과 우리 회사 설정을 자동으로 치환합니다. <b>1차 콜드메일 / D+3 리마인드 / 견적 후속</b> 3종마다 메일(제목·본문)·문자·콜 오프닝을 만들며, 초안은 참고용이므로 실제 관계·정책을 확인한 뒤 발송하세요.</p>
+  <div class="replymeta" id="draftMeta">리드를 선택하면 초안이 표시됩니다.</div>
+  <div class="draftgrid" id="draftHost"></div>
+  <div class="infobox" id="draftHint">초안에는 주민번호·계좌번호 같은 민감정보를 넣지 않으며, 이 도구는 메일을 직접 발송하지 않습니다. 복사한 뒤 본인 메일·문자 앱에서 검토 후 보내세요.</div>
+</section>
+
+<section class="card" id="autoCard">
+  <h2>⑥ Gmail 초안·리드 점수 자동화 키트 <span class="badge">Python · Google Apps Script</span></h2>
+  <p class="sub">판매용 ZIP에는 같은 규칙으로 리드 CSV를 채점하는 <code>scripts/leadflow_scorer.py</code>와 Google 스프레드시트 리드를 점수화하고 <b>Gmail 임시보관함에 초안만</b> 만드는 <code>scripts/leadflow_drafts.gs</code>가 들어 있습니다. <b>자동 발송은 하지 않습니다</b> — 초안을 검토한 사람이 직접 발송합니다.</p>
+  <div class="guidebox" id="scriptGuide">
+    <h3>동봉 스크립트 2종 — 설치·실행 순서</h3>
+    <div class="filerow"><span class="filepill">scripts/leadflow_scorer.py — Python 3 표준 라이브러리</span><span class="filepill">scripts/leadflow_drafts.gs — Google Apps Script</span></div>
+    <ol>
+      <li><b>Python 점수 산출</b> — <code>python3 leadflow_scorer.py --input leads.csv --today 2026-12-20 --out pipeline.csv --drafts gmail_drafts.json</code>로 실행합니다. 리드별 점수·등급·팔로업 경보·가중금액과 파이프라인 요약 CSV, Gmail 초안 JSON을 만듭니다. <code>--dry-run</code>이면 파일을 쓰지 않고 요약만 출력하며 외부로 전송하지 않습니다.</li>
+      <li><b>Apps Script 점수·초안</b> — 스프레드시트에 <code>리드대장</code> 시트를 만들고 <code>leadflow_drafts.gs</code>를 붙여넣은 뒤 <code>setupSheet()</code> → <code>scoreLeads()</code>를 실행하면 점수·등급·가중금액·팔로업 열이 채워집니다.</li>
+      <li><b>Gmail 초안 생성(발송 아님)</b> — <code>createGmailDrafts()</code>는 <code>GmailApp.createDraft()</code>로 <b>임시보관함에만</b> 초안을 저장합니다. <code>MAX_DRAFTS_PER_RUN</code> 상한과 <code>MailApp.getRemainingDailyQuota()</code> 안전장치, <code>초안생성일</code> 열 중복 방지가 들어 있습니다. <code>installTrigger()</code>를 한 번 실행하면 매일 오전 8시에 새 리드만 점검합니다.</li>
+      <li><b>발송 안전장치</b> — 이 도구와 스크립트는 자동 발송 기능을 제공하지 않습니다. 초안은 반드시 사람이 열어 확인·수정한 뒤 보내세요. 수신 거부·개인정보 처리 방침과 발송 대량 규제를 지키는 것은 발송자의 책임입니다.</li>
+    </ol>
+  </div>
+  <div class="row" style="margin-top:8px;align-items:center"><b class="minihead" style="margin:0;flex:1 1 240px">Gmail 초안 JSON 미리보기 (자동 발송 아님)</b><button type="button" class="ghost sm" id="gmailCopyBtn">Gmail 초안 JSON 복사</button></div>
+  <div class="infobox" id="gmailInfo"></div>
+  <pre class="payload" id="gmailOut" aria-live="polite"></pre>
+  <!--DEMO-ONLY--><div class="lockcard" id="scriptZipCard"><div class="lk-t"><b>Gmail 초안·점수 스크립트 ZIP</b><span class="lk-d">Gmail 초안 스크립트(ZIP)는 정식판 기능입니다(크티 29,000원). leadflow_scorer.py(Python 3) · leadflow_drafts.gs(Google Apps Script)가 판매용 ZIP에 동봉됩니다.</span></div><button type="button" class="ghost sm" data-lock="script">스크립트 ZIP 받기</button></div><!--/DEMO-ONLY-->
+</section>
+
+<section class="card" id="docCard">
+  <h2>⑦ A4 1쪽 주간 B2B 영업 파이프라인·예상 매출 보고서</h2>
+  <p class="sub">기준 주(월~일)의 핵심 지표 6칸·6단계 파이프라인·등급/업종 요약·우선 팔로업(D+7/D+3)·다음 주 우선 행동을 <b>A4 1쪽</b>으로 정리합니다. 인쇄 대화상자에서 ‘PDF로 저장’을 고르세요.</p>
+  <div class="row">
+    <button type="button" class="primary" id="printBtn">A4 인쇄 / PDF 저장</button>
+    <span class="hint" id="docLegend" style="flex:1 1 260px">보고서 미리보기의 인쇄 버튼은 같은 문서를 사용합니다.</span>
+  </div>
+  <div class="infobox" id="printInfo"></div>
+</section>
+
+<section class="card" id="dataCard">
+  <h2>⑧ 저장 · CSV 2종 · JSON 백업</h2>
+  <p class="sub">모든 자료는 이 브라우저(localStorage)에만 있습니다. <b>리드 대장 CSV</b>와 <b>파이프라인 요약 CSV</b>는 <b>UTF-8 BOM · CRLF · 수식 주입 방어</b>(= + - @ 로 시작하는 문자열 앞 ' 붙임)가 들어간 엑셀용 파일입니다. 다른 기기로 옮기기 전에 JSON으로 백업하세요.</p>
+  
+
+  <!--DEMO-ONLY-->
+  <div class="lockcard" id="csvLeadsCard"><div class="lk-t"><b>리드 대장 CSV</b><span class="lk-d">리드 대장 CSV 저장은 정식판 기능입니다(크티 29,000원). 23열(회사·담당자·연락처·이메일·업종·유입·단계·결과·예상계약금·수주확률·가중금액·예산·긴급도·의사결정권자·최근접촉·회신대기·등록일·점수·등급·팔로업·다음할일·메모)과 [요약] 11줄을 내려받습니다.</span></div><button type="button" class="ghost sm" data-lock="leads">리드 대장 CSV 저장</button></div>
+  <div class="lockcard" id="csvPipelineCard"><div class="lk-t"><b>파이프라인 요약 CSV</b><span class="lk-d">파이프라인 요약 CSV 저장은 정식판 기능입니다(크티 29,000원). 단계별 6행+합계, 등급별 3행+합계, [요약] 15줄을 내려받습니다.</span></div><button type="button" class="ghost sm" data-lock="summary">파이프라인 요약 CSV 저장</button></div>
+  <div class="lockcard" id="jsonCard"><div class="lk-t"><b>JSON 백업 · 복원</b><span class="lk-d">JSON 백업·복원은 정식판 기능입니다(크티 29,000원). 다른 기기로 설정·리드를 옮길 때 사용합니다.</span></div><button type="button" class="ghost sm" data-lock="json">JSON 백업</button></div>
+  <!--/DEMO-ONLY-->
+  <div class="guidebox" id="guideBox">
+    <h3>채점 · 팔로업 · CSV 기준</h3>
+    <ol>
+      <li><b>리드 점수(100점)</b> — 예산 규모(높음 30·보통 18·낮음 8) + 긴급도(높음 25·보통 15·낮음 6) + 의사결정권자(예 25·아니오 8) + 최근 접촉일(0~3일 20·4~7일 14·8~14일 8·15~30일 4·30일 초과/없음 0). 70점 이상 A, 45점 이상 B, 그 아래 C입니다.</li>
+      <li><b>팔로업 D-day</b> — 활성 리드가 최근 접촉일로부터 <b>3일 이상 회신 대기</b>면 D+3 경보, <b>7일 이상</b>이면 D+7 경보입니다. 최근 접촉일이 없으면 미접촉, 회신을 받았으면 회신됨, 수주/보류 단계는 종료입니다.</li>
+      <li><b>수주 확률·가중금액</b> — 수주 확률을 직접 넣지 않으면 단계 기본값(발굴 10%·접촉 전 15%·1차 제안 30%·미팅/견적 50%·계약 협의 75%)을 씁니다. 가중금액 = 예상계약금 × 수주확률(반올림). 수주/보류 단계의 가중금액은 0이고, 활성 단계만 합산합니다.</li>
+      <li><b>보고서 기준 주</b> — 기준일이 속한 월요일~일요일입니다. 이번 주 신규는 등록일이 그 주에 있는 리드, 이번 주 수주는 수주일(종료일)이 그 주에 있는 수주 리드입니다.</li>
+      <li><b>CSV</b> — 리드 대장은 점수 내림차순 23열 + [요약] 11줄, 파이프라인 요약은 단계별·등급별·[요약] 15줄입니다. 모든 셀에 UTF-8 BOM·CRLF·수식 주입 방어를 적용합니다.</li>
+    </ol>
+  </div>
+  <div class="row" style="margin-top:10px">
+    <button type="button" class="ghost" id="resetBtn">전체 초기화</button>
+    <span class="hint" style="margin:0">두 번 확인합니다. 리드·설정이 모두 지워집니다.</span>
+  </div>
+  <div class="confirm" id="resetConfirm" hidden>
+    <b>정말 모든 데이터를 지울까요?</b> 회사 설정·리드·점수·보고서가 모두 삭제됩니다.
+    <div class="row"><button type="button" class="danger" id="resetYes">삭제</button><button type="button" class="ghost" id="resetNo">취소</button></div>
+  </div>
+</section>
+
+<p class="disc" id="discBottom"><b>이 도구는 B2B 영업·시공·대행사·SaaS 팀의 가망고객 관리와 제안 준비를 돕는 참고용 업무 도구입니다.</b> 입력한 리드·설정은 이 브라우저 안에서만 처리하며 어디에도 업로드하지 않습니다. 점수·등급은 입력한 값을 기준으로 한 자동 추정이므로 중요한 의사결정 전에는 원본 정보를 확인하세요. 화면의 회사·리드·수치는 모두 예시이며 실제와 무관합니다.</p>
+</div>
+
+<div id="printRoot">
+  <div class="previewHead no-print"><h2 id="previewTitle">A4 주간 B2B 영업 파이프라인·예상 매출 보고서 미리보기</h2><button type="button" class="primary sm" id="printBtn2">A4 인쇄 / PDF 저장</button></div>
+  <div id="sheetHost"></div>
+  <!--DEMO-ONLY--><div class="pwm" aria-hidden="true">체험판 — B2B영업리드자동수집·발송킷 정식판 아님</div><!--/DEMO-ONLY-->
+</div>
+
+<!--DEMO-ONLY-->
+<section id="notify" style="max-width:1120px;margin:18px auto 0;padding:0 12px 44px;font-family:inherit">
+  <div style="border:1px solid #d9e3ee;border-radius:14px;background:#f7fafd;padding:16px;font-family:inherit">
+    <h2 style="font-size:16px;margin:0 0 6px;color:#0f172a">정식판 구매 — 29,000원</h2>
+    <p style="font-size:13px;color:#475569;line-height:1.6;margin:0 0 12px">지금 바로 구매할 수 있습니다. <b>설치 없이 브라우저에서 즉시 사용 · 1회 결제 평생 소장</b> — 체험판의 모든 제한과 워터마크가 사라집니다.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <a href="https://ctee.kr/item/store/130912" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:10px;background:#0e5b48;color:#fff;font-size:14px;font-weight:800;text-decoration:none">크티에서 구매 — 29,000원 (즉시 다운로드) →</a>
+      <a href="https://code-market.kr/resources/b2b영업리드자동수집-발송킷-리드-스코어링-파이프라인-제안-메일-a4-보고서-aelf" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid #c2d0dd;background:#fff;color:#0f172a;font-size:13.5px;font-weight:700;text-decoration:none">코드마켓에서 보기</a>
+    </div>
+    <p style="font-size:12px;color:#64748b;line-height:1.5;margin:10px 0 0">크티: 결제 즉시 다운로드 · 코드마켓: 결제 확인 후 평일 24시간 이내 판매자 전달 · 문의·환불은 판매처 규정 기준입니다.</p>
+  </div>
+</section>
+<script>
+window.__LF_DEMO__ = {
+  maxLeads: 8,
+  lockLabel: '체험판 잠금',
+  wm: '체험판 — B2B영업리드자동수집·발송킷 정식판 아님',
+  msg: {
+    limitLead: '체험판은 리드 8건까지 저장할 수 있습니다. 정식판(크티 29,000원)은 무제한입니다.',
+    leads: '리드 대장 CSV 저장은 정식판 기능입니다(크티 29,000원). 체험판에서는 잠겨 있습니다.',
+    summary: '파이프라인 요약 CSV 저장은 정식판 기능입니다(크티 29,000원). 체험판에서는 잠겨 있습니다.',
+    json: 'JSON 백업·복원은 정식판 기능입니다(크티 29,000원).',
+    script: 'Gmail 초안 스크립트(ZIP)는 정식판 기능입니다(크티 29,000원).',
+    lock: '정식판 기능입니다(크티 29,000원).'
+  }
+};
+</script>
+<!--/DEMO-ONLY-->
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* B2B영업리드자동수집·발송킷 LeadFlowKit v1.0 — 단일 HTML, 서버 전송 0, localStorage 저장 */
+(function(){
+'use strict';
+var DEMO = true;
+var CFG = window['__LF_DEMO' + '__'] || {};
+var LIM_LEADS = CFG.maxLeads || 99999;
+var WM = CFG.wm || '';
+var MSG = CFG.msg || {};
+var LS_SET = 'leadflow_v1_settings';
+var LS_LEADS = 'leadflow_v1_leads';
+var TODAY_OVERRIDE = null;
+var SAMPLE = {"settings": {"companyName": "한빛비즈솔루션", "sellerName": "김민준", "sellerTitle": "영업팀장", "phone": "02-555-0184", "email": "minjun.kim@hanbitbiz.kr", "baseDate": "2026-12-20"}, "leads": [{"id": "L1", "company": "한빛정밀", "contactName": "김도현", "phone": "010-2841-7702", "email": "kim.dh@hanbitprecision.kr", "industry": "제조", "source": "추천", "stage": "미팅/견적", "outcome": "", "dealValue": 48000000, "winProb": null, "budget": "높음", "urgency": "높음", "decisionMaker": true, "lastContact": "2026-12-13", "awaitingReply": true, "created": "2026-11-24", "closedDate": "", "nextStep": "견적서 v2 발송·납기 확정", "memo": "기존 2호기 라인 증설 문의"}, {"id": "L2", "company": "대성물류", "contactName": "박서연", "phone": "02-3488-2190", "email": "park.sy@daesunglogis.co.kr", "industry": "물류·운송", "source": "리드리스트", "stage": "1차 제안", "outcome": "", "dealValue": 32000000, "winProb": null, "budget": "높음", "urgency": "보통", "decisionMaker": false, "lastContact": "2026-12-16", "awaitingReply": true, "created": "2026-12-01", "closedDate": "", "nextStep": "제안서 회신 확인·담당 임원 연결", "memo": "물류센터 3곳 통합 운영"}, {"id": "L3", "company": "대하건설", "contactName": "이정훈", "phone": "010-5540-3321", "email": "jh.lee@daehacon.kr", "industry": "건설·시공", "source": "웹사이트 문의", "stage": "계약 협의", "outcome": "", "dealValue": 90000000, "winProb": null, "budget": "높음", "urgency": "높음", "decisionMaker": true, "lastContact": "2026-12-19", "awaitingReply": true, "created": "2026-12-02", "closedDate": "", "nextStep": "계약서 초안 검토 회신 요청", "memo": "현장 2개소 동시 적용"}, {"id": "L4", "company": "미래테크", "contactName": "최유진", "phone": "010-7712-9088", "email": "yj.choi@miraetech.kr", "industry": "IT·SaaS", "source": "링크드인", "stage": "발굴", "outcome": "", "dealValue": 18000000, "winProb": null, "budget": "보통", "urgency": "낮음", "decisionMaker": false, "lastContact": "", "awaitingReply": false, "created": "2026-12-18", "closedDate": "", "nextStep": "첫 콜드메일 발송", "memo": "링크드인 프로필 확인"}, {"id": "L5", "company": "서진메디컬", "contactName": "오세훈", "phone": "010-3301-6654", "email": "sh.oh@seojinmed.kr", "industry": "의료·바이오", "source": "전시회", "stage": "미팅/견적", "outcome": "", "dealValue": 60000000, "winProb": null, "budget": "높음", "urgency": "보통", "decisionMaker": true, "lastContact": "2026-12-17", "awaitingReply": true, "created": "2026-11-28", "closedDate": "", "nextStep": "현장 실사 일정 조율", "memo": "전시회 부스에서 미팅"}, {"id": "L6", "company": "동원식품", "contactName": "한지민", "phone": "031-712-4408", "email": "jm.han@dongwonfood.kr", "industry": "도소매·유통", "source": "콜드메일", "stage": "접촉 전", "outcome": "", "dealValue": 12000000, "winProb": null, "budget": "보통", "urgency": "보통", "decisionMaker": false, "lastContact": "2026-12-12", "awaitingReply": true, "created": "2026-12-05", "closedDate": "", "nextStep": "2차 콜드메일 발송", "memo": ""}, {"id": "L7", "company": "태양에너지", "contactName": "정우성", "phone": "010-9911-2043", "email": "ws.jung@taeyangsolar.kr", "industry": "건설·시공", "source": "직접발굴", "stage": "수주/보류", "outcome": "수주", "dealValue": 75000000, "winProb": null, "budget": "높음", "urgency": "높음", "decisionMaker": true, "lastContact": "2026-12-15", "awaitingReply": false, "created": "2026-10-30", "closedDate": "2026-12-15", "nextStep": "인수인계·착수 일정 등록", "memo": "계약금 입금 확인"}, {"id": "L8", "company": "푸른교육", "contactName": "윤서아", "phone": "02-2190-7781", "email": "seoa.yoon@pureunedu.kr", "industry": "교육", "source": "추천", "stage": "1차 제안", "outcome": "", "dealValue": 9000000, "winProb": null, "budget": "낮음", "urgency": "보통", "decisionMaker": true, "lastContact": "2026-12-10", "awaitingReply": true, "created": "2026-12-08", "closedDate": "", "nextStep": "제안서 수정본 발송", "memo": ""}, {"id": "L9", "company": "청우금융", "contactName": "배수빈", "phone": "010-2210-3390", "email": "sb.bae@cheongwoofin.kr", "industry": "금융·보험", "source": "리드리스트", "stage": "접촉 전", "outcome": "", "dealValue": 25000000, "winProb": null, "budget": "높음", "urgency": "낮음", "decisionMaker": false, "lastContact": "2026-12-19", "awaitingReply": true, "created": "2026-12-10", "closedDate": "", "nextStep": "명함 교환 후 첫 제안 준비", "memo": ""}, {"id": "L10", "company": "한국포장", "contactName": "문태호", "phone": "031-984-2201", "email": "th.moon@koreapack.kr", "industry": "제조", "source": "직접발굴", "stage": "미팅/견적", "outcome": "", "dealValue": 38000000, "winProb": null, "budget": "보통", "urgency": "높음", "decisionMaker": false, "lastContact": "2026-12-14", "awaitingReply": true, "created": "2026-11-20", "closedDate": "", "nextStep": "견적 수정안(수량 2안) 발송", "memo": ""}, {"id": "L11", "company": "미소서비스", "contactName": "조하늘", "phone": "02-770-3312", "email": "hn.jo@misosvc.kr", "industry": "서비스·컨설팅", "source": "웹사이트 문의", "stage": "발굴", "outcome": "", "dealValue": 7000000, "winProb": null, "budget": "낮음", "urgency": "낮음", "decisionMaker": false, "lastContact": "", "awaitingReply": false, "created": "2026-12-19", "closedDate": "", "nextStep": "첫 콜드메일 발송", "memo": "홈페이지 문의 접수"}, {"id": "L12", "company": "그린부동산", "contactName": "신동민", "phone": "010-4402-8871", "email": "dm.shin@greenre.kr", "industry": "부동산·시설관리", "source": "추천", "stage": "1차 제안", "outcome": "", "dealValue": 22000000, "winProb": null, "budget": "보통", "urgency": "높음", "decisionMaker": true, "lastContact": "2026-12-11", "awaitingReply": true, "created": "2026-12-03", "closedDate": "", "nextStep": "제안서 피드백 요청", "memo": ""}, {"id": "L13", "company": "아림광고", "contactName": "강예린", "phone": "010-6781-0042", "email": "yr.kang@arimad.kr", "industry": "광고·마케팅", "source": "링크드인", "stage": "미팅/견적", "outcome": "", "dealValue": 16000000, "winProb": 60, "budget": "보통", "urgency": "보통", "decisionMaker": true, "lastContact": "2026-12-18", "awaitingReply": true, "created": "2026-12-06", "closedDate": "", "nextStep": "미팅 자료 정리·견적 확정", "memo": "디지털 캠페인 패키지"}, {"id": "L14", "company": "보성기계", "contactName": "임재현", "phone": "041-556-2280", "email": "jh.lim@boseongmach.kr", "industry": "제조", "source": "전시회", "stage": "수주/보류", "outcome": "수주", "dealValue": 54000000, "winProb": null, "budget": "높음", "urgency": "보통", "decisionMaker": true, "lastContact": "2026-12-18", "awaitingReply": false, "created": "2026-11-10", "closedDate": "2026-12-18", "nextStep": "납품 일정·검수 기준 확정", "memo": ""}, {"id": "L15", "company": "늘푸른물류", "contactName": "하은비", "phone": "010-3374-5560", "email": "eb.ha@neulpureun.kr", "industry": "물류·운송", "source": "리드리스트", "stage": "접촉 전", "outcome": "", "dealValue": 14000000, "winProb": null, "budget": "낮음", "urgency": "높음", "decisionMaker": false, "lastContact": "2026-12-15", "awaitingReply": true, "created": "2026-12-11", "closedDate": "", "nextStep": "도입 검토 자료 발송", "memo": ""}, {"id": "L16", "company": "대한설비", "contactName": "권오준", "phone": "010-9021-3312", "email": "oj.kwon@daehansulbi.kr", "industry": "건설·시공", "source": "직접발굴", "stage": "계약 협의", "outcome": "", "dealValue": 120000000, "winProb": null, "budget": "높음", "urgency": "보통", "decisionMaker": true, "lastContact": "2026-12-16", "awaitingReply": true, "created": "2026-11-05", "closedDate": "", "nextStep": "계약 조건 최종 협의", "memo": ""}, {"id": "L17", "company": "스마트팩토리랩", "contactName": "배지훈", "phone": "010-1180-7761", "email": "jh.bae@smartfab.kr", "industry": "IT·SaaS", "source": "웹사이트 문의", "stage": "1차 제안", "outcome": "", "dealValue": 28000000, "winProb": null, "budget": "보통", "urgency": "높음", "decisionMaker": true, "lastContact": "2026-12-13", "awaitingReply": true, "created": "2026-12-02", "closedDate": "", "nextStep": "기술 미팅 일정 제안", "memo": ""}, {"id": "L18", "company": "하나의원", "contactName": "최소윤", "phone": "051-812-4402", "email": "sy.choi@hana-clinic.kr", "industry": "의료·바이오", "source": "콜드메일", "stage": "발굴", "outcome": "", "dealValue": 20000000, "winProb": null, "budget": "보통", "urgency": "보통", "decisionMaker": true, "lastContact": "", "awaitingReply": false, "created": "2026-12-15", "closedDate": "", "nextStep": "첫 콜드메일 발송", "memo": ""}, {"id": "L19", "company": "부산해운", "contactName": "정태민", "phone": "051-462-9920", "email": "tm.jung@busanmarine.kr", "industry": "물류·운송", "source": "추천", "stage": "미팅/견적", "outcome": "", "dealValue": 44000000, "winProb": null, "budget": "높음", "urgency": "보통", "decisionMaker": false, "lastContact": "2026-12-12", "awaitingReply": true, "created": "2026-11-18", "closedDate": "", "nextStep": "견적 검토 경과 확인", "memo": ""}, {"id": "L20", "company": "교육플러스", "contactName": "김나현", "phone": "02-555-1190", "email": "nh.kim@eduplus.kr", "industry": "교육", "source": "리드리스트", "stage": "수주/보류", "outcome": "보류", "dealValue": 11000000, "winProb": null, "budget": "낮음", "urgency": "낮음", "decisionMaker": false, "lastContact": "2026-12-09", "awaitingReply": false, "created": "2026-11-12", "closedDate": "2026-12-09", "nextStep": "다음 분기 재접촉 예약", "memo": "예산 확정 후 재논의"}, {"id": "L21", "company": "신성화학", "contactName": "노경준", "phone": "031-445-7712", "email": "kj.noh@sinsungchem.kr", "industry": "제조", "source": "전시회", "stage": "계약 협의", "outcome": "", "dealValue": 66000000, "winProb": null, "budget": "높음", "urgency": "높음", "decisionMaker": true, "lastContact": "2026-12-17", "awaitingReply": true, "created": "2026-11-01", "closedDate": "", "nextStep": "계약서 수정 조항 회신", "memo": ""}, {"id": "L22", "company": "유진리테일", "contactName": "송미래", "phone": "010-2204-6631", "email": "mr.song@yujinretail.kr", "industry": "도소매·유통", "source": "웹사이트 문의", "stage": "1차 제안", "outcome": "", "dealValue": 15000000, "winProb": 25, "budget": "보통", "urgency": "낮음", "decisionMaker": false, "lastContact": "2026-12-19", "awaitingReply": false, "created": "2026-12-13", "closedDate": "", "nextStep": "제안서 보완·견적 재산정", "memo": "회신 받음: 예산 조정 요청"}, {"id": "L23", "company": "현대시설", "contactName": "안재우", "phone": "010-8890-2214", "email": "jw.ahn@hyundae-s.kr", "industry": "부동산·시설관리", "source": "직접발굴", "stage": "접촉 전", "outcome": "", "dealValue": 30000000, "winProb": null, "budget": "보통", "urgency": "높음", "decisionMaker": true, "lastContact": "2026-12-08", "awaitingReply": true, "created": "2026-12-04", "closedDate": "", "nextStep": "부서장 연결 재시도", "memo": ""}, {"id": "L24", "company": "미쁨컨설팅", "contactName": "오채원", "phone": "010-5541-0098", "email": "cw.oh@mipumc.kr", "industry": "서비스·컨설팅", "source": "링크드인", "stage": "발굴", "outcome": "", "dealValue": 5000000, "winProb": null, "budget": "낮음", "urgency": "보통", "decisionMaker": false, "lastContact": "", "awaitingReply": false, "created": "2026-12-20", "closedDate": "", "nextStep": "첫 콜드메일 발송", "memo": ""}]};
+
+var INDUSTRIES = ['제조', '건설·시공', '도소매·유통', 'IT·SaaS', '의료·바이오', '교육', '금융·보험', '부동산·시설관리', '물류·운송', '광고·마케팅', '서비스·컨설팅', '기타'];
+var INDUSTRY_PITCH = {
+  '제조': '라인 가동률과 불량률을 함께 줄이는 현장 맞춤 제안',
+  '건설·시공': '공정 일정에 맞춘 자재·시공 견적과 현장 대응',
+  '도소매·유통': '판매 데이터에 맞춘 발주·재고 효율 제안',
+  'IT·SaaS': '기존 시스템과 연동되는 도입·전환 로드맵',
+  '의료·바이오': '규정을 지키면서 운영 효율을 높이는 도입안',
+  '교육': '학사·강의 운영에 맞춘 도입과 교육 지원',
+  '금융·보험': '심사·상담 흐름을 줄이는 자동화 제안',
+  '부동산·시설관리': '단지·건물 운영 비용을 줄이는 유지관리 제안',
+  '물류·운송': '배송 동선과 적재율을 개선하는 운영 제안',
+  '광고·마케팅': '캠페인 성과를 높이는 실행 파트너 제안',
+  '서비스·컨설팅': '반복 업무를 줄이는 맞춤 도입 제안',
+  '기타': '현재 운영의 병목을 줄이는 맞춤 제안'
+};
+var SOURCES = ['직접발굴', '추천', '리드리스트', '웹사이트 문의', '전시회', '콜드메일', '링크드인', '기타'];
+var STAGES = ['발굴', '접촉 전', '1차 제안', '미팅/견적', '계약 협의', '수주/보류'];
+var LAST_STAGE = '수주/보류';
+var STAGE_PROB = { '발굴': 10, '접촉 전': 15, '1차 제안': 30, '미팅/견적': 50, '계약 협의': 75 };
+var LEVELS = ['높음', '보통', '낮음'];
+var BUDGET_SCORE = { '높음': 30, '보통': 18, '낮음': 8 };
+var URGENCY_SCORE = { '높음': 25, '보통': 15, '낮음': 6 };
+var GRADE_A_MIN = 70, GRADE_B_MIN = 45;
+var ALERT_RANK = { alert7: 0, alert3: 1, waiting: 2, replied: 3, none: 4, closed: 5 };
+var TEMPLATES = ['cold', 'remind', 'quote'];
+var TPL_LABEL = { cold: '1차 콜드메일', remind: 'D+3 리마인드', quote: '견적 후속' };
+var FMT_LABEL = { email: '메일', sms: '문자', call: '콜 오프닝' };
+var LEAD_HEAD = ['ID', '회사명', '담당자', '연락처', '이메일', '업종', '유입경로', '단계', '결과', '예상계약금', '수주확률', '가중금액', '예산규모', '긴급도', '의사결정권자', '최근접촉일', '회신대기', '등록일', '점수', '등급', '팔로업상태', '다음할일', '메모'];
+var PIPE_STAGE_HEAD = ['단계', '리드수', '예상금액', '평균수주확률', '가중금액', '비중'];
+var PIPE_GRADE_HEAD = ['등급', '리드수', '예상금액', '가중금액', '비중'];
+var ALIASES = {
+  company: ['회사명', '회사', '업체명', '업체', '기업명', '고객사', '법인명', 'company', 'account', 'client'],
+  contactName: ['담당자', '담당자명', '이름', '성명', '대표', '대표자', 'contact', 'name'],
+  phone: ['연락처', '전화', '전화번호', '휴대폰', '휴대전화', 'phone', 'tel', 'mobile'],
+  email: ['이메일', '메일', '이메일주소', 'email', 'mail'],
+  industry: ['업종', '분야', '업태', '산업', 'industry', 'sector'],
+  source: ['유입', '유입경로', '채널', '경로', 'source', 'channel'],
+  stage: ['단계', '진행단계', 'stage', 'status'],
+  dealValue: ['예상계약금', '예상금액', '계약금', '금액', '예상매출', 'deal', 'value', 'amount'],
+  memo: ['메모', '비고', 'note', 'memo', 'remark'],
+  nextStep: ['다음할일', '다음행동', 'next', 'nextstep']
+};
+var HEADERLESS = ['company', 'contactName', 'phone', 'email', 'industry', 'dealValue', 'memo'];
+
+var S = { settings: null, leads: [] };
+var UI = { filter: 'all', stage: 'all', search: '', selectedId: '', mode: 'edit', pendingDel: '', pendingDetailDel: false };
+var LAST_PARSE = null, LAST_SAMPLE = null, LAST_DRAFTS = null, LAST_GMAIL = null;
+var delTimer = null, toastTimer = null, detailDelTimer = null;
+
+/* ================= 공통 유틸 ================= */
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
+function pad2(n){ return (n < 10 ? '0' : '') + n; }
+function num(n){ var v = Math.round(Number(n) || 0); return String(v).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+function normWs(v){ return String(v == null ? '' : v).replace(/\s+/g, ' ').trim(); }
+function r1(x){ return Math.floor((Number(x) + 1e-9) * 10 + 0.5) / 10; }
+function isYmd(t){
+  t = String(t || '');
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(t)) return false;
+  var p = t.split('-'), d = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2]));
+  return d.getUTCFullYear() === +p[0] && d.getUTCMonth() === +p[1] - 1 && d.getUTCDate() === +p[2];
+}
+function todayYmd(){
+  if (TODAY_OVERRIDE) return TODAY_OVERRIDE;
+  var d = new Date();
+  return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+}
+function setToday(s){ TODAY_OVERRIDE = isYmd(s) ? s : null; }
+function dateTag(){ return todayYmd().replace(/-/g, ''); }
+function baseDay(){ return (S.settings && isYmd(S.settings.baseDate)) ? S.settings.baseDate : todayYmd(); }
+function parseYmd(t){ var p = t.split('-'); return Date.UTC(+p[0], +p[1] - 1, +p[2]); }
+function ymdFromUtc(ms){ var d = new Date(ms); return d.getUTCFullYear() + '-' + pad2(d.getUTCMonth() + 1) + '-' + pad2(d.getUTCDate()); }
+function daysBetween(a, b){ return Math.round((parseYmd(b) - parseYmd(a)) / 86400000); }
+function addDays(ymd, n){ return ymdFromUtc(parseYmd(ymd) + n * 86400000); }
+function weekBounds(d){
+  var t = parseYmd(d), dow = new Date(t).getUTCDay(), off = (dow + 6) % 7;
+  var s = t - off * 86400000;
+  return { start: ymdFromUtc(s), end: ymdFromUtc(s + 6 * 86400000) };
+}
+
+/* ================= 정규화 ================= */
+function normDate(v, def){
+  var t = normWs(v);
+  var m = t.match(/(\d{4})\s*[-./년]\s*(\d{1,2})\s*[-./월]\s*(\d{1,2})\s*일?/);
+  if (!m) m = t.match(/^(\d{4})(\d{2})(\d{2})$/);
+  if (m) {
+    var y = +m[1], mo = +m[2], d = +m[3];
+    var dt = new Date(Date.UTC(y, mo - 1, d));
+    if (dt.getUTCFullYear() === y && dt.getUTCMonth() === mo - 1 && dt.getUTCDate() === d) return y + '-' + pad2(mo) + '-' + pad2(d);
+  }
+  return def === undefined ? '' : def;
+}
+function normPhone(v){
+  var raw = normWs(v);
+  if (!raw) return '';
+  var digits = raw.replace(/\D/g, '');
+  if (digits.length === 11 && digits.indexOf('01') === 0) return digits.slice(0, 3) + '-' + digits.slice(3, 7) + '-' + digits.slice(7, 11);
+  if (digits.length === 10 && digits.indexOf('02') === 0) return '02-' + digits.slice(2, 6) + '-' + digits.slice(6, 10);
+  if (digits.length === 10 && digits.charAt(0) === '0') return digits.slice(0, 3) + '-' + digits.slice(3, 6) + '-' + digits.slice(6, 10);
+  if (digits.length === 9 && digits.indexOf('02') === 0) return '02-' + digits.slice(2, 5) + '-' + digits.slice(5, 9);
+  if (digits.length >= 8 && digits.length <= 12) return digits;
+  return raw.slice(0, 30);
+}
+function normEmail(v){
+  var t = normWs(v).toLowerCase();
+  if (!t || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(t)) return '';
+  return t.slice(0, 80);
+}
+function normKey(v){ return String(v == null ? '' : v).replace(/[\s·\-_/()]/g, '').toLowerCase(); }
+function normIndustry(v){
+  var raw = normWs(v);
+  if (INDUSTRIES.indexOf(raw) >= 0) return raw;
+  var k = normKey(raw);
+  if (!k) return '기타';
+  var table = [
+    ['제조', ['제조', 'manufactur', '공장', '생산', 'factory']],
+    ['건설·시공', ['건설', '시공', '인테리어', 'construct', '전기공사', '설비공사']],
+    ['도소매·유통', ['도소매', '유통', '소매', '도매', 'retail', 'commerce']],
+    ['IT·SaaS', ['it', 'saas', '소프트웨어', 'sw', '플랫폼', 'software', 'tech']],
+    ['의료·바이오', ['의료', '바이오', '병원', '의원', '제약', '헬스케어', 'medical', 'bio']],
+    ['교육', ['교육', '학원', '학교', '에듀', 'education', 'edu']],
+    ['금융·보험', ['금융', '보험', '은행', '증권', 'financ', 'insur']],
+    ['부동산·시설관리', ['부동산', '시설관리', '시설', '재건축', 'property', 'facility']],
+    ['물류·운송', ['물류', '운송', '택배', '해운', 'logistic', 'transport']],
+    ['광고·마케팅', ['광고', '마케팅', '마케팅대행', 'marketing', 'advert']],
+    ['서비스·컨설팅', ['서비스', '컨설팅', 'service', 'consult']]
+  ];
+  for (var i = 0; i < table.length; i++) {
+    for (var j = 0; j < table[i][1].length; j++) if (k.indexOf(table[i][1][j]) >= 0) return table[i][0];
+  }
+  return '기타';
+}
+function normSource(v){
+  var raw = normWs(v);
+  if (SOURCES.indexOf(raw) >= 0) return raw;
+  var k = normKey(raw);
+  if (!k) return '기타';
+  var table = [
+    ['직접발굴', ['직접발굴', '직접', '발굴', '자체']],
+    ['추천', ['추천', '소개', '레퍼럴', 'referral']],
+    ['리드리스트', ['리드리스트', '리스트', '명단', 'db', 'list']],
+    ['웹사이트 문의', ['웹사이트', '홈페이지', '문의', 'website', 'web']],
+    ['전시회', ['전시회', '박람회', '엑스포', 'expo', 'fair']],
+    ['콜드메일', ['콜드메일', '이메일발송', '메일링', 'coldmail', 'cold']],
+    ['링크드인', ['링크드인', 'linkedin', 'sns']]
+  ];
+  for (var i = 0; i < table.length; i++) {
+    for (var j = 0; j < table[i][1].length; j++) if (k.indexOf(table[i][1][j]) >= 0) return table[i][0];
+  }
+  return '기타';
+}
+function normStage(v){
+  var raw = normWs(v);
+  if (STAGES.indexOf(raw) >= 0) {
+    if (raw === LAST_STAGE) return { stage: LAST_STAGE, outcome: '수주' };
+    return { stage: raw, outcome: '' };
+  }
+  var low = raw.toLowerCase();
+  if (raw.indexOf('보류') >= 0 || low === 'hold' || low === 'onhold') return { stage: LAST_STAGE, outcome: '보류' };
+  if (raw.indexOf('수주') >= 0 || low === 'won' || low === 'closed' || low === 'win') return { stage: LAST_STAGE, outcome: '수주' };
+  var k = normKey(raw);
+  if (!k) return { stage: '발굴', outcome: '' };
+  if (k.indexOf('미팅') >= 0 || k.indexOf('견적') >= 0 || k === 'meeting' || k === 'quote') return { stage: '미팅/견적', outcome: '' };
+  if (k.indexOf('계약') >= 0 || k.indexOf('협의') >= 0 || k === 'negotiation') return { stage: '계약 협의', outcome: '' };
+  if (k.indexOf('제안') >= 0 || k === 'proposal') return { stage: '1차 제안', outcome: '' };
+  if (k.indexOf('접촉') >= 0 || k === 'contact') return { stage: '접촉 전', outcome: '' };
+  return { stage: '발굴', outcome: '' };
+}
+function normLevel(v){
+  var raw = normWs(v);
+  if (LEVELS.indexOf(raw) >= 0) return raw;
+  var k = raw.toLowerCase();
+  if (['high', '상', '대', 'h', '1'].indexOf(k) >= 0) return '높음';
+  if (['low', '하', '소', 'l', '3'].indexOf(k) >= 0) return '낮음';
+  return '보통';
+}
+function toBool(v){
+  if (typeof v === 'boolean') return v;
+  if (typeof v === 'number') return v !== 0;
+  var t = normWs(v).toLowerCase();
+  return ['y', 'yes', 'true', '1', '예', '네', 'o'].indexOf(t) >= 0;
+}
+function parseAmount(v){
+  if (typeof v === 'number' && isFinite(v)) return Math.max(0, Math.round(v));
+  var t = normWs(v).replace(/,/g, '').replace(/원/g, '');
+  if (!t) return 0;
+  var re = /(\d+(?:\.\d+)?)\s*(억|만|천)?/g, m, total = 0, found = false;
+  while ((m = re.exec(t)) !== null) {
+    found = true;
+    var n = parseFloat(m[1]), u = m[2];
+    if (u === '억') total += n * 100000000;
+    else if (u === '만') total += n * 10000;
+    else if (u === '천') total += n * 1000;
+    else total += n;
+  }
+  if (!found) return 0;
+  return Math.max(0, Math.floor(total + 0.5));
+}
+function fmtWon(v){
+  v = Math.round(Number(v) || 0);
+  if (v <= 0) return '금액 협의';
+  var parts = [];
+  var eok = Math.floor(v / 100000000), man = Math.floor((v % 100000000) / 10000), rest = v % 10000;
+  if (eok) parts.push(eok + '억');
+  if (man) parts.push(num(man) + '만');
+  if (rest) parts.push(num(rest));
+  return parts.join(' ') + '원';
+}
+
+function fmtW(v){ var n = Math.round(Number(v) || 0); return n > 0 ? fmtWon(n) : '0원'; }
+function normalizeSettings(o){
+  o = (o && typeof o === 'object') ? o : {};
+  return {
+    companyName: normWs(o.companyName).slice(0, 60) || '우리 회사',
+    sellerName: normWs(o.sellerName).slice(0, 40) || '담당자',
+    sellerTitle: normWs(o.sellerTitle).slice(0, 40),
+    phone: normPhone(o.phone).slice(0, 30),
+    email: normEmail(o.email),
+    baseDate: normDate(o.baseDate, todayYmd())
+  };
+}
+function normalizeLead(o, today){
+  o = (o && typeof o === 'object') ? o : {};
+  today = today || todayYmd();
+  var company = normWs(o.company).slice(0, 80);
+  if (!company) return null;
+  var st = normStage(o.stage);
+  var outcome = '';
+  if (st.stage === LAST_STAGE) {
+    var ov = normWs(o.outcome);
+    outcome = (ov === '수주' || ov === '보류') ? ov : st.outcome;
+  }
+  var winProb = null;
+  if (o.winProb !== null && o.winProb !== undefined && o.winProb !== '') {
+    var w = Number(o.winProb);
+    if (isFinite(w)) winProb = Math.max(0, Math.min(100, Math.round(w)));
+  }
+  var last = normDate(o.lastContact, '');
+  var created = normDate(o.created, today);
+  var closed = '';
+  if (st.stage === LAST_STAGE) closed = normDate(o.closedDate, '') || last || created || today;
+  return {
+    id: normWs(o.id),
+    company: company,
+    contactName: normWs(o.contactName).slice(0, 40),
+    phone: normPhone(o.phone).slice(0, 30),
+    email: normEmail(o.email),
+    industry: normIndustry(o.industry),
+    source: normSource(o.source),
+    stage: st.stage,
+    outcome: outcome,
+    dealValue: parseAmount(o.dealValue),
+    winProb: winProb,
+    budget: normLevel(o.budget),
+    urgency: normLevel(o.urgency),
+    decisionMaker: toBool(o.decisionMaker),
+    lastContact: last,
+    awaitingReply: toBool(o.awaitingReply) && !!last,
+    created: created,
+    closedDate: closed,
+    nextStep: normWs(o.nextStep).slice(0, 80),
+    memo: normWs(o.memo).slice(0, 300)
+  };
+}
+function normalizeLeads(arr, today, startId){
+  var out = [], seen = {};
+  (Array.isArray(arr) ? arr : []).forEach(function(o){
+    var r = normalizeLead(o, today);
+    if (!r) return;
+    if (!r.id || seen[r.id]) {
+      var base = 'L' + ((startId || 1) + out.length), cand = base, k = 2;
+      while (seen[cand]) { cand = base + '_' + k; k++; }
+      r.id = cand;
+    }
+    seen[r.id] = true;
+    out.push(r);
+  });
+  return out;
+}
+function leadById(id){ for (var i = 0; i < S.leads.length; i++) if (S.leads[i].id === id) return S.leads[i]; return null; }
+function nextLeadId(){
+  var max = 0, seen = {};
+  S.leads.forEach(function(l){ seen[l.id] = true; var m = /^L(\d+)$/.exec(l.id); if (m) max = Math.max(max, +m[1]); });
+  var n = Math.max(max, S.leads.length) + 1, id = 'L' + n;
+  while (seen[id]) { n++; id = 'L' + n; }
+  return id;
+}
+function idNum(id){ var m = /^L(\d+)$/.exec(String(id || '')); return m ? +m[1] : 999999; }
+
+/* ================= 점수·등급·팔로업 ================= */
+function stageDefaultProb(stage, outcome){
+  if (stage === LAST_STAGE) return outcome === '수주' ? 100 : 0;
+  return STAGE_PROB[stage] || 10;
+}
+function effectiveProb(l){
+  if (l.stage === LAST_STAGE) return l.outcome === '수주' ? 100 : 0;
+  return l.winProb == null ? stageDefaultProb(l.stage) : l.winProb;
+}
+function weightedValue(l){
+  if (l.stage === LAST_STAGE) return 0;
+  return Math.floor((l.dealValue * effectiveProb(l) + 50) / 100);
+}
+function followupStatus(l, today){
+  if (l.stage === LAST_STAGE) return { level: 'closed', label: '종료', days: null };
+  if (!l.lastContact) return { level: 'none', label: '미접촉', days: null };
+  var days = daysBetween(l.lastContact, today);
+  if (l.awaitingReply) {
+    if (days >= 7) return { level: 'alert7', label: 'D+' + days + ' 미회신', days: days };
+    if (days >= 3) return { level: 'alert3', label: 'D+' + days + ' 미회신', days: days };
+    return { level: 'waiting', label: 'D-' + (3 - days), days: days };
+  }
+  return { level: 'replied', label: '회신됨', days: days };
+}
+function scoreLead(l, today){
+  var fu = followupStatus(l, today);
+  var days = l.lastContact ? daysBetween(l.lastContact, today) : null;
+  var b = BUDGET_SCORE[l.budget] || 18, u = URGENCY_SCORE[l.urgency] || 15;
+  var d = l.decisionMaker ? 25 : 8;
+  var r = days == null ? 0 : (days <= 3 ? 20 : days <= 7 ? 14 : days <= 14 ? 8 : days <= 30 ? 4 : 0);
+  var score = b + u + d + r;
+  var grade = score >= GRADE_A_MIN ? 'A' : (score >= GRADE_B_MIN ? 'B' : 'C');
+  return { score: score, grade: grade, parts: { budget: b, urgency: u, decision: d, recency: r }, days: days, followup: fu };
+}
+function leadCsvSortKey(l, today){
+  var a = scoreLead(l, today);
+  return [-a.score, idNum(l.id), l.id];
+}
+function sortLeadsByScore(leads, today){
+  return leads.slice().sort(function(x, y){
+    var kx = leadCsvSortKey(x, today), ky = leadCsvSortKey(y, today);
+    for (var i = 0; i < 3; i++) { if (kx[i] < ky[i]) return -1; if (kx[i] > ky[i]) return 1; }
+    return 0;
+  });
+}
+
+/* ================= 요약·집계 ================= */
+function stageSummary(leads, today){
+  var totalW = 0;
+  leads.forEach(function(l){ if (l.stage !== LAST_STAGE) totalW += weightedValue(l); });
+  return STAGES.map(function(st){
+    var sub = leads.filter(function(l){ return l.stage === st; });
+    var value = 0, w = 0, ps = 0;
+    sub.forEach(function(l){ value += l.dealValue; w += weightedValue(l); ps += effectiveProb(l); });
+    return { stage: st, count: sub.length, value: value, avgProb: sub.length ? r1(ps / sub.length) : 0,
+      weighted: w, share: totalW > 0 ? r1(w / totalW * 100) : 0 };
+  });
+}
+function gradeSummary(leads, today){
+  var totalW = 0;
+  leads.forEach(function(l){ if (l.stage !== LAST_STAGE) totalW += weightedValue(l); });
+  return ['A', 'B', 'C'].map(function(g){
+    var sub = leads.filter(function(l){ return scoreLead(l, today).grade === g; });
+    var value = 0, w = 0;
+    sub.forEach(function(l){ value += l.dealValue; w += weightedValue(l); });
+    return { grade: g, count: sub.length, value: value, weighted: w, share: totalW > 0 ? r1(w / totalW * 100) : 0 };
+  });
+}
+function industrySummary(leads, today){
+  var agg = {};
+  leads.forEach(function(l){
+    var it = agg[l.industry] || (agg[l.industry] = { industry: l.industry, count: 0, value: 0, weighted: 0 });
+    it.count++; it.value += l.dealValue; it.weighted += weightedValue(l);
+  });
+  return Object.keys(agg).map(function(k){ return agg[k]; }).sort(function(a, b){
+    if (b.weighted !== a.weighted) return b.weighted - a.weighted;
+    if (b.count !== a.count) return b.count - a.count;
+    return a.industry < b.industry ? -1 : (a.industry > b.industry ? 1 : 0);
+  });
+}
+function pipelineSummary(leads, today, baseDate){
+  var base = baseDate || today;
+  var wb = weekBounds(base), ws = wb.start, we = wb.end;
+  var total = leads.length, activeList = [], wonList = [], holdList = [];
+  var activeValue = 0, weightedTotal = 0, wonValue = 0, holdValue = 0;
+  var lv = { alert7: 0, alert3: 0, waiting: 0, replied: 0, none: 0, closed: 0 };
+  var gr = { A: 0, B: 0, C: 0 };
+  leads.forEach(function(l){
+    if (l.stage !== LAST_STAGE) {
+      activeList.push(l);
+      activeValue += l.dealValue;
+      weightedTotal += weightedValue(l);
+    } else if (l.outcome === '수주') { wonList.push(l); wonValue += l.dealValue; }
+    else { holdList.push(l); holdValue += l.dealValue; }
+    lv[followupStatus(l, today).level]++;
+    gr[scoreLead(l, today).grade]++;
+  });
+  var closed = wonList.length + holdList.length;
+  var newWeek = leads.filter(function(l){ return l.created >= ws && l.created <= we; });
+  var wonWeek = wonList.filter(function(l){ return l.closedDate >= ws && l.closedDate <= we; });
+  var wonWeekValue = 0;
+  wonWeek.forEach(function(l){ wonWeekValue += l.dealValue; });
+  return {
+    today: today, baseDate: base, weekStart: ws, weekEnd: we,
+    total: total, active: activeList.length, activeValue: activeValue, weightedTotal: weightedTotal,
+    wonCount: wonList.length, wonValue: wonValue, holdCount: holdList.length, holdValue: holdValue,
+    winRate: closed ? r1(wonList.length / closed * 100) : 0,
+    gradeA: gr.A, gradeB: gr.B, gradeC: gr.C,
+    alert7: lv.alert7, alert3: lv.alert3, waiting: lv.waiting, replied: lv.replied, none: lv.none, closed: lv.closed,
+    newThisWeek: newWeek.length, wonThisWeek: wonWeek.length, wonThisWeekValue: wonWeekValue
+  };
+}
+function priorityFollowups(leads, today, limit){
+  limit = limit || 6;
+  var ranked = [];
+  leads.forEach(function(l){
+    var fu = followupStatus(l, today);
+    if (fu.level === 'alert7' || fu.level === 'alert3' || fu.level === 'waiting') {
+      ranked.push({ lead: l, followup: fu, sc: scoreLead(l, today) });
+    }
+  });
+  ranked.sort(function(a, b){
+    var ra = ALERT_RANK[a.followup.level], rb = ALERT_RANK[b.followup.level];
+    if (ra !== rb) return ra - rb;
+    if ((b.followup.days || 0) !== (a.followup.days || 0)) return (b.followup.days || 0) - (a.followup.days || 0);
+    if (b.sc.score !== a.sc.score) return b.sc.score - a.sc.score;
+    return idNum(a.lead.id) - idNum(b.lead.id);
+  });
+  return ranked.slice(0, limit).map(function(x){ return [x.lead, x.followup, x.sc]; });
+}
+function nextActions(leads, today, summary){
+  var out = [];
+  if (summary.alert7) {
+    var cand = leads.filter(function(l){ return followupStatus(l, today).level === 'alert7'; });
+    cand.sort(function(a, b){
+      var d = scoreLead(b, today).score - scoreLead(a, today).score;
+      return d !== 0 ? d : idNum(a.id) - idNum(b.id);
+    });
+    var top = cand[0];
+    out.push('D+7 경보 ' + summary.alert7 + '건 — 오늘 리마인드 메일·콜로 재접촉 (최우선: ' + top.company + ' ' + scoreLead(top, today).score + '점)');
+  }
+  if (summary.alert3) out.push('D+3 경보 ' + summary.alert3 + '건 — 48시간 안에 후속 연락');
+  var neg = leads.filter(function(l){ return l.stage === '계약 협의'; });
+  if (neg.length) {
+    var nw = 0; neg.forEach(function(l){ nw += weightedValue(l); });
+    out.push('계약 협의 ' + neg.length + '건(가중 ' + fmtWon(nw) + ') — 계약서 검토 일정 확정');
+  }
+  var aActive = leads.filter(function(l){ return l.stage !== LAST_STAGE && scoreLead(l, today).grade === 'A'; });
+  if (aActive.length) out.push('A등급 활성 리드 ' + aActive.length + '건 — 이번 주 안에 견적·제안서 발송');
+  if (summary.none) out.push('미접촉 리드 ' + summary.none + '건 — 첫 콜드메일 발송');
+  if (summary.wonThisWeek) out.push('이번 주 수주 ' + summary.wonThisWeek + '건 ' + fmtWon(summary.wonThisWeekValue) + ' — 인수인계·후속 일정 등록');
+  if (!out.length) out.push('이번 주 우선 조치할 팔로업이 없습니다. 미접촉 리드 발굴을 이어가세요.');
+  return out;
+}
+
+/* ================= 제안 초안 ================= */
+function recommendedTemplate(lead, today){
+  var lvl = followupStatus(lead, today).level;
+  if (lvl === 'alert7' || lvl === 'alert3') return 'remind';
+  if (lead.stage === '미팅/견적' || lead.stage === '계약 협의') return 'quote';
+  if (lead.stage === '1차 제안') return 'remind';
+  return 'cold';
+}
+function contactLine(settings){
+  var parts = [];
+  if (settings.phone) parts.push(settings.phone);
+  if (settings.email) parts.push(settings.email);
+  return parts.length ? parts.join(' · ') : settings.companyName;
+}
+function buildDrafts(settings, lead, today){
+  var oc = settings.companyName, sn = settings.sellerName, st = settings.sellerTitle;
+  var sign = (sn + ' ' + st).trim();
+  var sp = settings.phone;
+  var cn = lead.contactName || '담당자';
+  var co = lead.company, ind = lead.industry, pitch = INDUSTRY_PITCH[ind] || INDUSTRY_PITCH['기타'];
+  var amt = fmtWon(lead.dealValue);
+  var lcPhrase = lead.lastContact ? (lead.lastContact + '에') : '지난번';
+  var cline = contactLine(settings);
+
+  var cold = {
+    email: {
+      subject: '[' + oc + '] ' + co + ' ' + ind + ' 운영 개선 제안 — ' + sign,
+      body: [
+        '안녕하세요, ' + cn + ' 님.',
+        oc + ' ' + sign + '입니다.',
+        '',
+        ind + ' 분야에서 ' + pitch + ' 주제로 도입 사례를 정리하다가, ' + co + '에 먼저 제안드리고 싶어 연락드렸습니다.',
+        '',
+        '• 제안 요약: ' + pitch,
+        '• 진행 방식: 20분 온라인 소개 → 현황 진단 → 1페이지 제안서',
+        '• 예상 예산: ' + amt + ' 내외 (진단 후 범위 조정)',
+        '',
+        '15~20분 통화가 가능하실까요? 편한 시간을 회신 주시면 바로 맞추겠습니다.',
+        '',
+        sign + ' · ' + oc,
+        cline
+      ].join('\n')
+    },
+    sms: ('[' + oc + ' ' + sn + '] ' + cn + ' 님, 안녕하세요. ' + co + ' ' + ind + ' 운영 개선 제안으로 연락드렸습니다. 15분 통화 가능하실까요? ' + sp).trim(),
+    call: cn + ' 님 안녕하세요, ' + oc + ' ' + sn + '입니다. ' + co + '에서 ' + ind + ' 업무를 보시는 것을 보고 ' + pitch + ' 건으로 연락드렸습니다. 지금 1~2분 통화 가능하실까요?'
+  };
+  var remind = {
+    email: {
+      subject: '[리마인드] ' + co + ' 제안 메일 다시 알려드립니다 — ' + oc,
+      body: [
+        '안녕하세요, ' + cn + ' 님. ' + oc + ' ' + sign + '입니다.',
+        '',
+        lcPhrase + ' 보내드린 ' + ind + ' 관련 제안 메일을 잘 받으셨는지 궁금해 다시 연락드립니다.',
+        '',
+        '바쁘시면 회신만 주셔도 됩니다.',
+        '① 관심 있음 — 15분 통화 일정 조율',
+        '② 이번 분기는 어려움 — 다음 분기에 다시 연락',
+        '',
+        sign + ' · ' + oc,
+        cline
+      ].join('\n')
+    },
+    sms: ('[' + oc + ' ' + sn + '] ' + cn + ' 님, ' + lcPhrase + ' 보내드린 제안 메일 관련해 다시 연락드립니다. 15분 통화 가능하실까요? 회신만 주셔도 됩니다. ' + sp).trim(),
+    call: cn + ' 님 안녕하세요, ' + oc + ' ' + sn + '입니다. ' + lcPhrase + ' 보내드린 제안 메일 건으로 후속 연락드렸습니다. 메일 확인하셨을까요?'
+  };
+  var quote = {
+    email: {
+      subject: '[견적 후속] ' + co + ' 견적 검토 의견을 듣고 싶습니다 — ' + oc,
+      body: [
+        '안녕하세요, ' + cn + ' 님. ' + oc + ' ' + sign + '입니다.',
+        '',
+        lcPhrase + ' 전달드린 ' + co + ' 제안 견적(' + amt + ')에 대해 검토 의견을 듣고 싶어 연락드립니다.',
+        '',
+        '견적 범위(항목·수량·일정)는 조정 가능합니다. 두 가지만 여쭙겠습니다.',
+        '① 예산·일정 기준선  ② 최종 의사결정권자',
+        '',
+        '15분 통화로 정리해 드리겠습니다. 편한 시간을 알려주세요.',
+        '',
+        sign + ' · ' + oc,
+        cline
+      ].join('\n')
+    },
+    sms: ('[' + oc + ' ' + sn + '] ' + cn + ' 님, 전달드린 견적(' + amt + ') 검토 의견을 듣고 싶습니다. 항목·수량·일정 조정 가능합니다. 15분 통화 가능하실까요? ' + sp).trim(),
+    call: cn + ' 님 안녕하세요, ' + oc + ' ' + sn + '입니다. ' + lcPhrase + ' 보내드린 ' + co + ' 견적(' + amt + ') 관련해서 검토 의견을 여쭙고자 연락드렸습니다. 지금 5분 정도 이야기 가능하실까요?'
+  };
+  return { cold: cold, remind: remind, quote: quote, recommended: recommendedTemplate(lead, today) };
+}
+function gmailPayload(settings, leads, today, limit){
+  limit = limit || 20;
+  var cand = leads.filter(function(l){ return !!l.email && l.stage !== LAST_STAGE; });
+  cand.sort(function(a, b){
+    var ra = ALERT_RANK[followupStatus(a, today).level], rb = ALERT_RANK[followupStatus(b, today).level];
+    if (ra !== rb) return ra - rb;
+    var d = scoreLead(b, today).score - scoreLead(a, today).score;
+    if (d !== 0) return d;
+    return idNum(a.id) - idNum(b.id);
+  });
+  var drafts = cand.slice(0, limit).map(function(l){
+    var tpl = recommendedTemplate(l, today);
+    var d = buildDrafts(settings, l, today)[tpl].email;
+    return { leadId: l.id, company: l.company, to: l.email, template: tpl, subject: d.subject, body: d.body };
+  });
+  return {
+    generatedOn: today,
+    mode: 'drafts-only',
+    autoSend: false,
+    count: drafts.length,
+    safety: '이 파일은 Gmail 임시보관함에 저장할 초안 목록입니다. 자동으로 발송하지 않습니다. 검토 후 발송하세요.',
+    drafts: drafts
+  };
+}
+
+/* ================= CSV·JSON ================= */
+function csvSafe(v){
+  var s = (v === null || v === undefined) ? '' : String(v);
+  if (s && '=+-@\t\r'.indexOf(s.charAt(0)) >= 0) return "'" + s;
+  return s;
+}
+function csvLine(vals){ return vals.map(csvSafe).join(','); }
+function csvDoc(lines){ return '\ufeff' + lines.join('\r\n') + '\r\n'; }
+function buildLeadsCsv(leads, settings, today){
+  var ordered = sortLeadsByScore(leads, today);
+  var lines = [csvLine(LEAD_HEAD)];
+  ordered.forEach(function(l){
+    var sc = scoreLead(l, today);
+    lines.push(csvLine([
+      l.id, l.company, l.contactName, l.phone, l.email, l.industry, l.source, l.stage, l.outcome,
+      l.dealValue, effectiveProb(l), weightedValue(l), l.budget, l.urgency, l.decisionMaker ? 'Y' : 'N',
+      l.lastContact, l.awaitingReply ? 'Y' : 'N', l.created, sc.score, sc.grade, sc.followup.label, l.nextStep, l.memo
+    ]));
+  });
+  var sm = pipelineSummary(leads, today, settings.baseDate);
+  lines.push('');
+  [['총 리드', sm.total], ['활성 리드', sm.active], ['가중 파이프라인(원)', sm.weightedTotal], ['수주 건수', sm.wonCount],
+   ['수주 금액(원)', sm.wonValue], ['보류 건수', sm.holdCount], ['A등급', sm.gradeA], ['B등급', sm.gradeB], ['C등급', sm.gradeC],
+   ['D+7 경보', sm.alert7], ['D+3 경보', sm.alert3]].forEach(function(kv){ lines.push(csvLine(['[요약]', kv[0], kv[1]])); });
+  return csvDoc(lines);
+}
+function buildPipelineCsv(leads, today, baseDate){
+  var sm = pipelineSummary(leads, today, baseDate);
+  var ss = stageSummary(leads, today), gs = gradeSummary(leads, today);
+  var lines = [csvLine(['[단계별 파이프라인]']), csvLine(PIPE_STAGE_HEAD)];
+  ss.forEach(function(r){ lines.push(csvLine([r.stage, r.count, r.value, r.avgProb.toFixed(1), r.weighted, r.share.toFixed(1)])); });
+  var sVal = 0; ss.forEach(function(r){ sVal += r.value; });
+  lines.push(csvLine(['합계', sm.total, sVal, '', sm.weightedTotal, sm.weightedTotal > 0 ? '100.0' : '0.0']));
+  lines.push('');
+  lines.push(csvLine(['[등급별 요약]']));
+  lines.push(csvLine(PIPE_GRADE_HEAD));
+  gs.forEach(function(r){ lines.push(csvLine([r.grade, r.count, r.value, r.weighted, r.share.toFixed(1)])); });
+  var gVal = 0; gs.forEach(function(r){ gVal += r.value; });
+  lines.push(csvLine(['합계', sm.total, gVal, sm.weightedTotal, sm.weightedTotal > 0 ? '100.0' : '0.0']));
+  lines.push('');
+  lines.push(csvLine(['[요약]']));
+  lines.push(csvLine(['항목', '값']));
+  [['총 리드', sm.total], ['활성 리드', sm.active], ['예상 파이프라인(원)', sm.activeValue], ['가중 파이프라인(원)', sm.weightedTotal],
+   ['수주 건수', sm.wonCount], ['수주 금액(원)', sm.wonValue], ['보류 건수', sm.holdCount], ['보류 금액(원)', sm.holdValue],
+   ['수주율(%)', sm.winRate.toFixed(1)], ['기준 주', sm.weekStart + ' ~ ' + sm.weekEnd], ['D+7 경보', sm.alert7], ['D+3 경보', sm.alert3],
+   ['이번 주 신규', sm.newThisWeek], ['이번 주 수주 건수', sm.wonThisWeek], ['이번 주 수주 금액(원)', sm.wonThisWeekValue]
+  ].forEach(function(kv){ lines.push(csvLine([kv[0], kv[1]])); });
+  return csvDoc(lines);
+}
+function jsonPayload(){
+  return { app: 'leadflow-kit', v: 1, savedOn: todayYmd(), settings: S.settings, leads: S.leads };
+}
+function importJsonText(text){
+  var data;
+  try { data = JSON.parse(text); } catch (e) { return { ok: false, error: 'JSON 형식이 아닙니다.' }; }
+  if (!data || typeof data !== 'object' || Array.isArray(data) || data.app !== 'leadflow-kit') return { ok: false, error: 'LeadFlowKit 백업 파일이 아닙니다.' };
+  if (data.v !== 1) return { ok: false, error: '지원하지 않는 백업 버전입니다.' };
+  if (!Array.isArray(data.leads)) return { ok: false, error: '리드 목록(leads)이 없습니다.' };
+  var leads = normalizeLeads(data.leads, todayYmd());
+  if (!leads.length) return { ok: false, error: '복원할 리드가 없습니다.' };
+  if (DEMO && leads.length > LIM_LEADS) leads = leads.slice(0, LIM_LEADS);
+  S.settings = normalizeSettings(data.settings);
+  S.leads = leads;
+  UI.filter = 'all'; UI.stage = 'all'; UI.search = ''; UI.pendingDel = ''; UI.mode = 'edit';
+  UI.selectedId = leads[0].id;
+  saveAll(); fillSettingsInputs(); fillEditor(); renderAll();
+  return { ok: true, settings: S.settings, leads: S.leads };
+}
+
+/* ================= 리드 임포트 파서 ================= */
+function normHeader(v){ return String(v == null ? '' : v).toLowerCase().replace(/[\s_\-()/\[\]]/g, ''); }
+var NORM_ALIASES = {};
+Object.keys(ALIASES).forEach(function(k){ NORM_ALIASES[k] = ALIASES[k].map(normHeader); });
+function splitDelimLine(line, delim){
+  var out = [], cur = '', inq = false, i = 0;
+  while (i < line.length) {
+    var ch = line[i];
+    if (inq) {
+      if (ch === '"') {
+        if (i + 1 < line.length && line[i + 1] === '"') { cur += '"'; i += 2; continue; }
+        inq = false;
+      } else cur += ch;
+    } else {
+      if (ch === '"') inq = true;
+      else if (ch === delim) { out.push(cur.trim()); cur = ''; }
+      else cur += ch;
+    }
+    i++;
+  }
+  out.push(cur.trim());
+  return out;
+}
+function findHeaderCols(cells){
+  var cols = {};
+  for (var idx = 0; idx < cells.length; idx++) {
+    var k = normHeader(cells[idx]);
+    if (!k) continue;
+    var keys = Object.keys(NORM_ALIASES);
+    for (var j = 0; j < keys.length; j++) {
+      var field = keys[j];
+      if (cols[field] !== undefined) continue;
+      if (NORM_ALIASES[field].indexOf(k) >= 0) { cols[field] = idx; break; }
+    }
+  }
+  return cols.company !== undefined ? cols : null;
+}
+function parseLeadText(text, fmt, defaultStage, defaultSource, today){
+  today = today || todayYmd();
+  var raw = String(text == null ? '' : text).replace(/\ufeff/g, '');
+  var lines = raw.split(/\r?\n/);
+  var nonempty = [];
+  lines.forEach(function(ln, i){ if (ln.trim()) nonempty.push([i + 1, ln]); });
+  if (!nonempty.length) return { leads: [], errors: [], skipped: [], total: 0 };
+  fmt = ['auto', 'csv', 'headerless', 'plain'].indexOf(fmt) >= 0 ? fmt : 'auto';
+  var firstLine = nonempty[0][1];
+  var delim = firstLine.indexOf('\t') >= 0 ? '\t' : ',';
+  var mode = fmt;
+  if (fmt === 'auto') {
+    var fc = splitDelimLine(firstLine, delim);
+    if (fc.length >= 2 && findHeaderCols(fc)) mode = 'csv';
+    else if (firstLine.indexOf('|') >= 0) mode = 'plain';
+    else if (fc.length >= 2) mode = 'headerless';
+    else mode = 'plain';
+  }
+  var cols = null, startIdx = 0;
+  if (mode === 'csv') {
+    var firstCells = splitDelimLine(firstLine, delim);
+    cols = findHeaderCols(firstCells);
+    if (!cols) { cols = {}; for (var h = 0; h < HEADERLESS.length && h < firstCells.length; h++) cols[HEADERLESS[h]] = h; }
+    startIdx = 1;
+  }
+  function build(cells, bracketIndustry){
+    function g(field){
+      if (cols) { var i = cols[field]; return (i !== undefined && i < cells.length) ? cells[i] : ''; }
+      var pos = HEADERLESS.indexOf(field);
+      return (pos >= 0 && pos < cells.length) ? cells[pos] : '';
+    }
+    var company = normWs(g('company')).slice(0, 80);
+    if (!company) return null;
+    return normalizeLead({
+      company: company, contactName: g('contactName'), phone: g('phone'), email: g('email'),
+      industry: g('industry') || bracketIndustry, source: g('source') || defaultSource, stage: g('stage') || defaultStage,
+      dealValue: g('dealValue'), memo: g('memo'), nextStep: g('nextStep'), winProb: null,
+      budget: '', urgency: '', decisionMaker: false, lastContact: '', awaitingReply: false, created: today, closedDate: ''
+    }, today);
+  }
+  var leads = [], errors = [], skipped = [], seen = {};
+  for (var li = startIdx; li < nonempty.length; li++) {
+    var no = nonempty[li][0], s = nonempty[li][1].trim();
+    if (!s) continue;
+    var bracketIndustry = '', cells;
+    if (mode === 'plain') {
+      var m = s.match(/^\[([^\]]+)\]\s*(.*)$/);
+      if (m) { bracketIndustry = m[1].trim(); s = m[2].trim(); }
+      cells = s.split(/\s*\|\s*/).map(function(x){ return x.trim(); });
+    } else {
+      cells = splitDelimLine(s, delim);
+    }
+    var lead = build(cells, bracketIndustry);
+    if (!lead) { errors.push({ line: no, reason: '회사명 누락' }); continue; }
+    var key = lead.company.toLowerCase() + '\u0001' + lead.phone + '\u0001' + lead.email;
+    if (seen[key]) { skipped.push({ line: no, reason: '중복 (같은 회사명·연락처·이메일)' }); continue; }
+    seen[key] = true;
+    leads.push(lead);
+  }
+  return { leads: leads, errors: errors, skipped: skipped, total: nonempty.length - startIdx };
+}
+
+/* ================= 상태 저장 ================= */
+function loadState(){
+  var st = null, ls = null;
+  try { st = JSON.parse(localStorage.getItem(LS_SET) || 'null'); } catch (e) {}
+  try { ls = JSON.parse(localStorage.getItem(LS_LEADS) || 'null'); } catch (e) {}
+  S.settings = normalizeSettings(st || {});
+  S.leads = normalizeLeads(Array.isArray(ls) ? ls : [], todayYmd());
+  if (DEMO && S.leads.length > LIM_LEADS) S.leads = S.leads.slice(0, LIM_LEADS);
+}
+function saveAll(){
+  try { localStorage.setItem(LS_SET, JSON.stringify(S.settings)); localStorage.setItem(LS_LEADS, JSON.stringify(S.leads)); } catch (e) {}
+}
+
+/* ================= 설정 UI ================= */
+function fillSettingsInputs(){
+  $('sCompanyName').value = S.settings.companyName;
+  $('sSellerName').value = S.settings.sellerName;
+  $('sSellerTitle').value = S.settings.sellerTitle;
+  $('sPhone').value = S.settings.phone;
+  $('sEmail').value = S.settings.email;
+  $('sBaseDate').value = S.settings.baseDate;
+}
+function readSettingsInputs(){
+  S.settings = normalizeSettings({
+    companyName: $('sCompanyName').value, sellerName: $('sSellerName').value, sellerTitle: $('sSellerTitle').value,
+    phone: $('sPhone').value, email: $('sEmail').value, baseDate: $('sBaseDate').value
+  });
+  saveAll(); fillSettingsInputs(); fillEditor(); renderAll();
+  return S.settings;
+}
+
+/* ================= 대시보드 ================= */
+function badgeCls(level){ return level === 'alert7' ? 'b7' : level === 'alert3' ? 'b3' : level === 'waiting' ? 'bwait' : level === 'replied' ? 'breply' : level === 'none' ? 'bnone' : 'bclosed'; }
+function stageBadge(l){
+  if (l.stage === LAST_STAGE) return '<span class="badge ' + (l.outcome === '수주' ? 'gA' : 'bnone') + '">' + esc(l.outcome || '수주/보류') + '</span>';
+  return '<span class="badge">' + esc(l.stage) + '</span>';
+}
+function renderDashboard(){
+  var base = baseDay(), today = base;
+  var sm = pipelineSummary(S.leads, today, base);
+  var ss = stageSummary(S.leads, today);
+  var gs = gradeSummary(S.leads, today);
+  $('dashWeekBadge').textContent = sm.weekStart + ' ~ ' + sm.weekEnd;
+  var kpi = [
+    { lab: '활성 리드', val: sm.active + '건', sub: '전체 ' + sm.total + '건 · 종료 ' + sm.closed + '건', cls: '' },
+    { lab: '가중 파이프라인', val: fmtW(sm.weightedTotal), sub: '예상금액 × 수주확률 합계', cls: 'k-paid' },
+    { lab: '예상 파이프라인(활성)', val: fmtW(sm.activeValue), sub: '활성 ' + sm.active + '건 예상계약금 합계', cls: '' },
+    { lab: '이번 주 수주', val: sm.wonThisWeek + '건', sub: fmtW(sm.wonThisWeekValue) + ' · 누적 ' + sm.wonCount + '건 ' + fmtW(sm.wonValue), cls: 'k-paid' },
+    { lab: '이번 주 신규 리드', val: sm.newThisWeek + '건', sub: '등록일 ' + sm.weekStart + ' ~ ' + sm.weekEnd, cls: 'k-blue' },
+    { lab: '팔로업 경보', val: (sm.alert7 + sm.alert3) + '건', sub: 'D+7 ' + sm.alert7 + ' · D+3 ' + sm.alert3 + ' · 미접촉 ' + sm.none + ' · 대기 ' + sm.waiting, cls: (sm.alert7 + sm.alert3) > 0 ? 'k-bad' : '' }
+  ];
+  $('dashKpi').innerHTML = kpi.map(function(k){
+    return '<div class="' + k.cls + '"><b>' + esc(k.lab) + '</b><strong>' + esc(k.val) + '</strong><span>' + esc(k.sub) + '</span></div>';
+  }).join('');
+  $('funnelHost').innerHTML = ss.map(function(r){
+    var w = Math.max(0, Math.min(100, r.share));
+    return '<button type="button" class="fstage' + (r.stage === LAST_STAGE ? ' closed' : '') + (UI.stage === r.stage ? ' sel' : '') + '" data-stage="' + esc(r.stage) + '">' +
+      '<span class="fs-name"><span>' + esc(r.stage) + '</span><span>' + r.count + '건</span></span>' +
+      '<span class="fs-count">' + r.count + '건</span>' +
+      '<span class="fs-val">예상 ' + esc(fmtW(r.value)) + '<br>가중 ' + esc(fmtW(r.weighted)) + ' · ' + r.share.toFixed(1) + '%</span>' +
+      '<span class="fs-bar"><i style="width:' + w + '%"></i></span></button>';
+  }).join('');
+  $('gradeHost').innerHTML = gs.map(function(g){
+    var label = g.grade === 'A' ? '70점 이상' : (g.grade === 'B' ? '45~69점' : '44점 이하');
+    return '<div class="gcard g' + g.grade + '"><b><span class="badge g' + g.grade + '">' + g.grade + '</span>' + label + '</b><strong>' + g.count + '건</strong><span>가중 ' + esc(fmtW(g.weighted)) + ' · 비중 ' + g.share.toFixed(1) + '%</span></div>';
+  }).join('');
+  var alerts = [];
+  S.leads.forEach(function(l){
+    var fu = followupStatus(l, today);
+    if (fu.level === 'alert7' || fu.level === 'alert3') alerts.push({ l: l, fu: fu, sc: scoreLead(l, today) });
+  });
+  alerts.sort(function(a, b){
+    var ra = ALERT_RANK[a.fu.level], rb = ALERT_RANK[b.fu.level];
+    if (ra !== rb) return ra - rb;
+    if ((b.fu.days || 0) !== (a.fu.days || 0)) return (b.fu.days || 0) - (a.fu.days || 0);
+    return b.sc.score - a.sc.score;
+  });
+  var shown = alerts.slice(0, 8);
+  if (!shown.length) {
+    $('followHost').innerHTML = '<div class="fempty">D+3/D+7 미회신 경보가 없습니다.</div>';
+  } else {
+    $('followHost').innerHTML = shown.map(function(x){
+      return '<div class="frow" data-id="' + esc(x.l.id) + '"><span class="badge ' + badgeCls(x.fu.level) + '">' + esc(x.fu.label) + '</span>' +
+        '<span class="fgrow"><b>' + esc(x.l.company) + '</b> <span class="fmeta">' + esc(x.l.contactName || '담당자') + ' · ' + esc(x.l.stage) + ' · ' + esc(x.fu.level === 'alert7' ? 'D+7 경보' : 'D+3 경보') + '</span></span>' +
+        '<span class="badge g' + x.sc.grade + '">' + x.sc.grade + ' ' + x.sc.score + '점</span></div>';
+    }).join('') + (alerts.length > shown.length ? '<div class="fempty">외 ' + (alerts.length - shown.length) + '건 더 — 보드의 D+7 경보·D+3 경보 필터에서 전체를 확인하세요.</div>' : '');
+  }
+  $('dashboardHint').innerHTML = '기준일 <b>' + esc(base) + '</b> · 기준 주 <b>' + esc(sm.weekStart) + ' ~ ' + esc(sm.weekEnd) + '</b> · 활성 리드 <b>' + sm.active + '건</b> · 가중 파이프라인 <b>' + esc(fmtW(sm.weightedTotal)) + '</b> · 수주율 <b>' + sm.winRate.toFixed(1) + '%</b>(수주 ' + sm.wonCount + '·보류 ' + sm.holdCount + ') · 회신 대기 ' + sm.waiting + '건 · 회신됨 ' + sm.replied + '건. 점수·경보는 기준일을 바꾸면 즉시 다시 계산됩니다.';
+}
+
+/* ================= 리드 보드 ================= */
+function filteredLeads(){
+  var today = baseDay();
+  var out = S.leads.filter(function(l){
+    var sc = scoreLead(l, today), fu = followupStatus(l, today);
+    if (UI.filter === 'active' && l.stage === LAST_STAGE) return false;
+    if (UI.filter === 'A' && sc.grade !== 'A') return false;
+    if (UI.filter === 'B' && sc.grade !== 'B') return false;
+    if (UI.filter === 'C' && sc.grade !== 'C') return false;
+    if (UI.filter === 'alert7' && fu.level !== 'alert7') return false;
+    if (UI.filter === 'alert3' && fu.level !== 'alert3') return false;
+    if (UI.filter === 'none' && fu.level !== 'none') return false;
+    if (UI.filter === 'won' && !(l.stage === LAST_STAGE && l.outcome === '수주')) return false;
+    if (UI.filter === 'hold' && !(l.stage === LAST_STAGE && l.outcome === '보류')) return false;
+    if (UI.stage !== 'all' && l.stage !== UI.stage) return false;
+    if (UI.search) {
+      var q = UI.search.toLowerCase();
+      var hay = (l.company + ' ' + l.contactName + ' ' + l.industry + ' ' + l.email + ' ' + l.nextStep + ' ' + l.memo).toLowerCase();
+      if (hay.indexOf(q) < 0) return false;
+    }
+    return true;
+  });
+  return sortLeadsByScore(out, today);
+}
+function setFilter(f){ UI.filter = f; UI.pendingDel = ''; renderBoard(); return f; }
+function setStage(s){ UI.stage = s; UI.pendingDel = ''; $('bfStage').value = s; renderBoard(); renderDashboard(); return s; }
+function setSearch(q){ UI.search = String(q == null ? '' : q); UI.pendingDel = ''; renderBoard(); return UI.search; }
+function renderBoard(){
+  var today = baseDay();
+  var rows = filteredLeads();
+  $('boardCount').textContent = rows.length + '건' + (rows.length !== S.leads.length ? ' / 전체 ' + S.leads.length + '건' : '');
+  ['All', 'Active', 'A', 'B', 'C', 'Alert7', 'Alert3', 'None', 'Won', 'Hold'].forEach(function(id){
+    var el = $('bf' + id);
+    if (!el) return;
+    var key = el.getAttribute('data-bf');
+    el.className = 'chipbtn' + (UI.filter === key ? ' on' : '');
+  });
+  if (!rows.length) {
+    $('leadBody').innerHTML = '<tr><td colspan="10" class="c" style="text-align:center;padding:16px;color:#62736b">' + (S.leads.length ? '조건에 맞는 리드가 없습니다. 필터를 바꾸거나 검색어를 지워 보세요.' : '아직 리드가 없습니다. 위 ①에서 리드를 붙여넣거나 <b>예시 데이터 불러오기</b>를 누르세요.') + '</td></tr>';
+  } else {
+    $('leadBody').innerHTML = rows.map(function(l){
+      var sc = scoreLead(l, today), fu = followupStatus(l, today);
+      var cls = (UI.selectedId === l.id && UI.mode === 'edit' ? 'sel ' : '') + (fu.level === 'alert7' ? 'ack7 ' : (fu.level === 'alert3' ? 'ack3 ' : ''));
+      return '<tr class="' + cls.trim() + '" data-id="' + esc(l.id) + '">' +
+        '<td class="mid"><span class="badge g' + sc.grade + '">' + sc.grade + '</span> <b>' + sc.score + '</b></td>' +
+        '<td><b>' + esc(l.company) + '</b><br><span class="hint">' + esc(l.contactName || '담당자') + (l.email ? ' · ' + esc(l.email) : '') + '</span></td>' +
+        '<td class="mid">' + esc(l.industry) + '</td>' +
+        '<td class="mid">' + stageBadge(l) + '</td>' +
+        '<td class="num">' + esc(fmtWon(l.dealValue)) + '</td>' +
+        '<td class="num">' + effectiveProb(l) + '%</td>' +
+        '<td class="num"><b>' + esc(fmtW(weightedValue(l))) + '</b></td>' +
+        '<td class="mid">' + (l.lastContact ? esc(l.lastContact) : '—') + '</td>' +
+        '<td class="mid"><span class="badge ' + badgeCls(fu.level) + '">' + esc(fu.label) + '</span></td>' +
+        '<td class="mid"><button type="button" class="ghost sm" data-contact="' + esc(l.id) + '">접촉</button> <button type="button" class="ghost sm" data-del="' + esc(l.id) + '" style="color:#9b1c12;border-color:#e0b5ae">' + (UI.pendingDel === l.id ? '한 번 더' : '삭제') + '</button></td>' +
+        '</tr>';
+    }).join('');
+  }
+  var hint = '표시 ' + rows.length + '건 · 점수 내림차순(동점이면 ID 순)';
+  if (UI.filter !== 'all') hint += ' · 필터 ' + UI.filter;
+  if (UI.stage !== 'all') hint += ' · 단계 ' + UI.stage;
+  if (UI.search) hint += ' · 검색 "' + UI.search + '"';
+  hint += ' · 활성 ' + rows.filter(function(l){ return l.stage !== LAST_STAGE; }).length + '건';
+  $('boardHint').textContent = hint;
+}
+
+/* ================= 리드 상세·편집 ================= */
+function fillSelectOptions(){
+  $('eIndustry').innerHTML = INDUSTRIES.map(function(x){ return '<option value="' + esc(x) + '">' + esc(x) + '</option>'; }).join('');
+  $('eSource').innerHTML = SOURCES.map(function(x){ return '<option value="' + esc(x) + '">' + esc(x) + '</option>'; }).join('');
+  $('eStage').innerHTML = STAGES.map(function(x){ return '<option value="' + esc(x) + '">' + esc(x) + '</option>'; }).join('');
+}
+function clearEditor(){
+  $('eCompany').value = ''; $('eContact').value = ''; $('ePhone').value = ''; $('eEmail').value = '';
+  $('eIndustry').value = '기타'; $('eSource').value = '직접발굴'; $('eStage').value = '발굴'; $('eOutcome').value = '수주';
+  $('eDealValue').value = ''; $('eWinProb').value = ''; $('eBudget').value = '보통'; $('eUrgency').value = '보통';
+  $('eDecision').checked = false; $('eLastContact').value = ''; $('eAwaiting').checked = false;
+  $('eNextStep').value = ''; $('eMemo').value = '';
+}
+function fillEditor(){
+  var l = UI.mode === 'edit' ? leadById(UI.selectedId) : null;
+  if (!l) { clearEditor(); return; }
+  $('eCompany').value = l.company; $('eContact').value = l.contactName; $('ePhone').value = l.phone; $('eEmail').value = l.email;
+  $('eIndustry').value = l.industry; $('eSource').value = l.source; $('eStage').value = l.stage; $('eOutcome').value = l.outcome || '수주';
+  $('eDealValue').value = String(l.dealValue || 0); $('eWinProb').value = l.winProb == null ? '' : String(l.winProb);
+  $('eBudget').value = l.budget; $('eUrgency').value = l.urgency; $('eDecision').checked = !!l.decisionMaker;
+  $('eLastContact').value = l.lastContact || ''; $('eAwaiting').checked = !!l.awaitingReply;
+  $('eNextStep').value = l.nextStep || ''; $('eMemo').value = l.memo || '';
+}
+function readEditor(){
+  return {
+    company: $('eCompany').value, contactName: $('eContact').value, phone: $('ePhone').value, email: $('eEmail').value,
+    industry: $('eIndustry').value, source: $('eSource').value, stage: $('eStage').value, outcome: $('eOutcome').value,
+    dealValue: $('eDealValue').value, winProb: $('eWinProb').value, budget: $('eBudget').value, urgency: $('eUrgency').value,
+    decisionMaker: $('eDecision').checked, lastContact: $('eLastContact').value, awaitingReply: $('eAwaiting').checked,
+    nextStep: $('eNextStep').value, memo: $('eMemo').value
+  };
+}
+function renderDetail(){
+  var today = baseDay();
+  $('editorMode').textContent = UI.mode === 'add' ? '새 리드 추가' : '수정';
+  $('detailDelBtn').textContent = UI.pendingDetailDel ? '한 번 더 누르면 삭제' : '삭제';
+  if (UI.mode === 'add') {
+    $('detailHost').innerHTML = '<div class="selcard"><div class="selhead"><b>새 리드 입력</b><span class="badge bwait">등록일 ' + esc(today) + '</span></div><div class="selmeta">아래 입력란에 회사명·담당자·연락처·이메일·업종·예상계약금을 넣고 <b>저장</b>을 누르세요. 수주 확률을 비우면 단계 기본값을 사용하고, 회신 대기 체크는 최근 접촉일이 있을 때만 적용됩니다. 등록일은 오늘(' + esc(today) + ')로 저장됩니다.</div></div>';
+    $('detailHint').textContent = '수정 중인 리드가 아니라 새 리드를 추가하는 중입니다.';
+    return;
+  }
+  var l = leadById(UI.selectedId);
+  if (!l) {
+    $('detailHost').innerHTML = '<div class="selcard"><div class="selhead"><b>선택된 리드가 없습니다</b></div><div class="selmeta">보드에서 리드 행을 누르면 점수 내역과 편집 폼이 열립니다. <b>＋ 새 리드 추가</b>로 새 가망고객을 등록할 수도 있습니다.</div></div>';
+    $('detailHint').textContent = '보드에서 리드를 선택하세요.';
+    return;
+  }
+  var sc = scoreLead(l, today), fu = sc.followup;
+  $('detailHost').innerHTML = '<div class="selcard"><div class="selhead"><b>' + esc(l.company) + '</b>' +
+    '<span class="badge g' + sc.grade + '">' + sc.grade + '등급</span><span class="badge">' + sc.score + '점</span>' + stageBadge(l) +
+    '<span class="badge ' + badgeCls(fu.level) + '">' + esc(fu.label) + '</span>' + (l.decisionMaker ? '<span class="badge breply">의사결정권자</span>' : '') + '</div>' +
+    '<div class="selmeta">' + esc(l.contactName || '담당자') + (l.phone ? ' · ' + esc(l.phone) : '') + (l.email ? ' · ' + esc(l.email) : '') + ' · ' + esc(l.industry) + ' · 유입 ' + esc(l.source) + '<br>' +
+    '예상계약금 <b>' + esc(fmtWon(l.dealValue)) + '</b> · 수주확률 <b>' + effectiveProb(l) + '%</b>' + (l.winProb == null ? '(단계 기본)' : '(직접 입력)') + ' · 가중금액 <b>' + esc(fmtW(weightedValue(l))) + '</b> · 최근접촉 ' + (l.lastContact ? esc(l.lastContact) : '없음') + ' · 등록일 ' + esc(l.created) + (l.closedDate ? ' · 종료일 ' + esc(l.closedDate) : '') + '</div>' +
+    '<div class="scoregrid">' +
+    '<div class="scorebox"><b>예산 규모</b><strong>+' + sc.parts.budget + '</strong><span>' + esc(l.budget) + ' (높음 30·보통 18·낮음 8)</span></div>' +
+    '<div class="scorebox"><b>긴급도</b><strong>+' + sc.parts.urgency + '</strong><span>' + esc(l.urgency) + ' (높음 25·보통 15·낮음 6)</span></div>' +
+    '<div class="scorebox"><b>의사결정권자</b><strong>+' + sc.parts.decision + '</strong><span>' + (l.decisionMaker ? '권한 있음 (25)' : '권한 아님 (8)') + '</span></div>' +
+    '<div class="scorebox"><b>최근 접촉일</b><strong>+' + sc.parts.recency + '</strong><span>' + (sc.days == null ? '접촉 기록 없음 (0)' : esc(l.lastContact) + ' · ' + sc.days + '일 전 (0~3일 20·4~7일 14·8~14일 8·15~30일 4)') + '</span></div>' +
+    '</div></div>';
+  $('detailHint').textContent = '점수 = ' + sc.parts.budget + ' + ' + sc.parts.urgency + ' + ' + sc.parts.decision + ' + ' + sc.parts.recency + ' = ' + sc.score + '점 (' + sc.grade + '등급). 입력을 고치고 저장하면 즉시 다시 채점됩니다.';
+}
+function selectLead(id){
+  if (!leadById(id)) return false;
+  UI.selectedId = id; UI.mode = 'edit'; UI.pendingDel = ''; UI.pendingDetailDel = false;
+  fillEditor(); renderDetail(); renderBoard(); renderDrafts();
+  return true;
+}
+function newLead(){
+  UI.mode = 'add'; UI.pendingDel = ''; UI.pendingDetailDel = false;
+  clearEditor(); renderDetail(); renderBoard();
+  return true;
+}
+function saveLead(){
+  var today = baseDay();
+  var raw = readEditor();
+  if (!normWs(raw.company)) { toast('회사명을 입력하세요.'); return false; }
+  if (UI.mode === 'add') {
+    if (DEMO && S.leads.length >= LIM_LEADS) { toast(MSG.limitLead || '리드를 더 추가할 수 없습니다.'); return false; }
+    var created = normalizeLead(raw, today);
+    if (!created) { toast('회사명을 입력하세요.'); return false; }
+    created.id = nextLeadId();
+    S.leads.push(created);
+    UI.selectedId = created.id; UI.mode = 'edit';
+    saveAll(); fillEditor(); renderAll();
+    toast('리드를 추가했습니다: ' + created.company + ' (' + created.id + ')');
+    return true;
+  }
+  var existing = leadById(UI.selectedId);
+  if (!existing) { UI.mode = 'add'; return saveLead(); }
+  var merged = {};
+  Object.keys(raw).forEach(function(k){ merged[k] = raw[k]; });
+  merged.id = existing.id; merged.created = existing.created;
+  merged.closedDate = existing.stage === LAST_STAGE ? existing.closedDate : '';
+  var updated = normalizeLead(merged, today);
+  if (!updated) { toast('회사명을 입력하세요.'); return false; }
+  updated.created = existing.created;
+  for (var i = 0; i < S.leads.length; i++) if (S.leads[i].id === existing.id) { S.leads[i] = updated; break; }
+  saveAll(); fillEditor(); renderAll();
+  toast('저장했습니다: ' + updated.company + ' (' + updated.stage + (updated.outcome ? ' · ' + updated.outcome : '') + ')');
+  return true;
+}
+function nextStage(){
+  var l = leadById(UI.selectedId);
+  if (!l) { toast('리드를 먼저 선택하세요.'); return false; }
+  var idx = STAGES.indexOf(l.stage);
+  if (idx < 0 || idx >= STAGES.length - 1) { toast('이미 마지막 단계입니다.'); return false; }
+  var ns = STAGES[idx + 1];
+  var raw = {};
+  Object.keys(l).forEach(function(k){ raw[k] = l[k]; });
+  raw.stage = ns; raw.outcome = ns === LAST_STAGE ? '수주' : '';
+  if (ns !== LAST_STAGE) raw.closedDate = '';
+  var updated = normalizeLead(raw, baseDay());
+  updated.created = l.created;
+  for (var i = 0; i < S.leads.length; i++) if (S.leads[i].id === l.id) { S.leads[i] = updated; break; }
+  saveAll(); fillEditor(); renderAll();
+  toast(l.company + ': ' + ns + ' 단계로 이동했습니다.');
+  return true;
+}
+function logContact(id){
+  var target = id || UI.selectedId;
+  var l = leadById(target);
+  if (!l) { toast('리드를 먼저 선택하세요.'); return false; }
+  if (l.stage === LAST_STAGE) { toast('종료된 리드입니다. 단계를 되돌린 뒤 접촉을 기록하세요.'); return false; }
+  var raw = {};
+  Object.keys(l).forEach(function(k){ raw[k] = l[k]; });
+  raw.lastContact = baseDay(); raw.awaitingReply = true;
+  var updated = normalizeLead(raw, baseDay());
+  updated.created = l.created;
+  for (var i = 0; i < S.leads.length; i++) if (S.leads[i].id === l.id) { S.leads[i] = updated; break; }
+  saveAll(); fillEditor(); renderAll();
+  toast('접촉 기록: ' + l.company + ' — D+3 ' + addDays(baseDay(), 3) + ' · D+7 ' + addDays(baseDay(), 7) + ' 팔로업 예정');
+  return true;
+}
+function markReplied(id){
+  var target = id || UI.selectedId;
+  var l = leadById(target);
+  if (!l) { toast('리드를 먼저 선택하세요.'); return false; }
+  var raw = {};
+  Object.keys(l).forEach(function(k){ raw[k] = l[k]; });
+  raw.awaitingReply = false;
+  var updated = normalizeLead(raw, baseDay());
+  updated.created = l.created;
+  for (var i = 0; i < S.leads.length; i++) if (S.leads[i].id === l.id) { S.leads[i] = updated; break; }
+  saveAll(); fillEditor(); renderAll();
+  toast('회신 완료로 표시했습니다: ' + l.company);
+  return true;
+}
+function deleteLead(id){
+  var target = id || UI.selectedId;
+  var l = leadById(target);
+  if (!l) return false;
+  S.leads = S.leads.filter(function(x){ return x.id !== target; });
+  UI.pendingDel = ''; UI.pendingDetailDel = false;
+  if (UI.selectedId === target) {
+    UI.selectedId = S.leads.length ? sortLeadsByScore(S.leads, baseDay())[0].id : '';
+    UI.mode = 'edit';
+  }
+  saveAll(); fillEditor(); renderAll();
+  toast('리드를 삭제했습니다: ' + l.company);
+  return true;
+}
+function handleDeleteClick(id){
+  if (UI.pendingDel === id) { clearTimeout(delTimer); deleteLead(id); return true; }
+  UI.pendingDel = id;
+  clearTimeout(delTimer);
+  delTimer = setTimeout(function(){ UI.pendingDel = ''; renderBoard(); }, 4000);
+  renderBoard();
+  toast('한 번 더 누르면 삭제합니다.');
+  return false;
+}
+
+/* ================= 제안 초안 ================= */
+function renderDrafts(){
+  var today = baseDay();
+  var l = leadById(UI.selectedId) || S.leads[0] || null;
+  if (!l) {
+    LAST_DRAFTS = null;
+    $('draftMeta').textContent = '리드를 선택하면 초안이 표시됩니다.';
+    $('draftHost').innerHTML = '<div class="fempty" style="grid-column:1/-1">리드가 없습니다. ①에서 리드를 추가하거나 예시 데이터를 불러오세요.</div>';
+    return;
+  }
+  var d = buildDrafts(S.settings, l, today);
+  LAST_DRAFTS = { leadId: l.id, drafts: d };
+  $('draftMeta').innerHTML = '대상: <b>' + esc(l.company) + '</b> · ' + esc(l.contactName || '담당자') + ' · ' + esc(l.industry) + ' · 예상 ' + esc(fmtWon(l.dealValue)) + ' · 추천 템플릿 <span class="badge">' + esc(TPL_LABEL[d.recommended]) + '</span>' + ' · 메일·문자·콜 초안 9개';
+  $('draftHost').innerHTML = TEMPLATES.map(function(tpl){
+    var card = d[tpl];
+    var rec = d.recommended === tpl;
+    function block(fmt, text){
+      return '<div class="draftblock"><div class="dblabel"><b>' + esc(FMT_LABEL[fmt]) + '</b><button type="button" class="ghost copybtn" data-copy-tpl="' + tpl + '" data-copy-fmt="' + fmt + '">복사</button></div>' +
+        '<pre class="drafttext">' + text + '</pre></div>';
+    }
+    var emailHtml = '<div class="draftblock"><div class="dblabel"><b>메일</b><button type="button" class="ghost copybtn" data-copy-tpl="' + tpl + '" data-copy-fmt="email">복사</button></div>' +
+      '<pre class="drafttext"><span class="draftsubj">제목: ' + esc(card.email.subject) + '</span>' + esc(card.email.body) + '</pre></div>';
+    return '<div class="draftcard' + (rec ? ' rec' : '') + '"><h3>' + esc(TPL_LABEL[tpl]) + (rec ? ' <span class="badge">추천</span>' : '') + '</h3>' +
+      emailHtml + block('sms', esc(card.sms)) + block('call', esc(card.call)) + '</div>';
+  }).join('');
+}
+function copyDraft(tpl, fmt){
+  if (!LAST_DRAFTS || !LAST_DRAFTS.drafts || !LAST_DRAFTS.drafts[tpl]) return false;
+  var d = LAST_DRAFTS.drafts[tpl];
+  var text = fmt === 'email' ? (d.email.subject + '\n\n' + d.email.body) : d[fmt];
+  copyText(text, TPL_LABEL[tpl] + ' ' + FMT_LABEL[fmt] + ' 초안을 복사했습니다.');
+  return true;
+}
+
+/* ================= Gmail 초안 JSON ================= */
+function renderGmail(){
+  var today = baseDay();
+  var payload = gmailPayload(S.settings, S.leads, today, 20);
+  LAST_GMAIL = payload;
+  $('gmailOut').textContent = JSON.stringify(payload, null, 2);
+  $('gmailInfo').innerHTML = payload.count
+    ? '초안 <b>' + payload.count + '건</b> — 이메일이 있는 활성 리드를 우선순위(D+7·D+3 → 점수 높은 순)로 최대 20건까지 만든 <b>Gmail 초안 목록</b>입니다. <b>자동 발송 기능은 없습니다.</b> 판매용 ZIP의 leadflow_drafts.gs가 이 목록을 Gmail 임시보관함에 초안으로 저장합니다.'
+    : '이메일이 있는 활성 리드가 없어 생성된 Gmail 초안이 없습니다. 리드의 이메일과 단계를 확인하세요.';
+}
+
+/* ================= A4 주간 보고서 ================= */
+function renderSheet(){
+  var outDay = todayYmd(), today = baseDay();
+  var sm = pipelineSummary(S.leads, today, S.settings.baseDate);
+  var ss = stageSummary(S.leads, today);
+  var gs = gradeSummary(S.leads, today);
+  var inds = industrySummary(S.leads, today).slice(0, 3);
+  var pf = priorityFollowups(S.leads, today, 6);
+  var acts = nextActions(S.leads, today, sm);
+  var st = S.settings;
+  var sign = (st.sellerName + ' ' + st.sellerTitle).trim();
+  var h = '<div class="sheetWrap"><article class="sheet" id="sheet">';
+  h += '<div class="sh-top"><div><div class="sh-title">주간 B2B 영업 파이프라인 · 예상 매출 보고서</div>' +
+    '<div class="sh-sub">' + esc(st.companyName) + ' · 기준 주 ' + esc(sm.weekStart) + ' ~ ' + esc(sm.weekEnd) + ' · 기준일 ' + esc(sm.baseDate) + ' · 작성 ' + esc(sign) + '</div></div>' +
+    '<div class="sh-formno">LeadFlowKit v1.0<br>출력일 ' + esc(outDay) + '</div></div>';
+  var kpis = [
+    ['활성 리드', sm.active + '건', '전체 ' + sm.total + '건 · 종료 ' + sm.closed + '건'],
+    ['가중 파이프라인', fmtW(sm.weightedTotal), '예상금액 × 수주확률 합계'],
+    ['예상 파이프라인', fmtW(sm.activeValue), '활성 ' + sm.active + '건 예상계약금'],
+    ['이번 주 수주', sm.wonThisWeek + '건', fmtW(sm.wonThisWeekValue) + ' · 누적 ' + sm.wonCount + '건'],
+    ['이번 주 신규', sm.newThisWeek + '건', '등록일 ' + sm.weekStart + ' ~ ' + sm.weekEnd],
+    ['팔로업 경보', (sm.alert7 + sm.alert3) + '건', 'D+7 ' + sm.alert7 + ' · D+3 ' + sm.alert3 + ' · 미접촉 ' + sm.none]
+  ];
+  h += '<div class="sh-kpi">' + kpis.map(function(k){ return '<div><b>' + esc(k[0]) + '</b><strong>' + esc(k[1]) + '</strong><span>' + esc(k[2]) + '</span></div>'; }).join('') + '</div>';
+
+  h += '<div class="sh-sec2"><h3>1. 단계별 영업 파이프라인 (6단계)</h3><table class="sh-tbl2"><thead><tr>' +
+    '<th style="width:26mm">단계</th><th style="width:15mm">리드수</th><th style="width:30mm">예상금액</th><th style="width:20mm">평균 수주확률</th><th style="width:30mm">가중금액</th><th style="width:15mm">비중</th><th>비고</th></tr></thead><tbody>';
+  var sVal = 0;
+  ss.forEach(function(r){
+    sVal += r.value;
+    var note = r.stage === LAST_STAGE ? ('수주 ' + sm.wonCount + '건 ' + fmtW(sm.wonValue) + ' · 보류 ' + sm.holdCount + '건 ' + fmtW(sm.holdValue)) : (r.count ? '리드 ' + r.count + '건 · 평균 ' + r.avgProb.toFixed(1) + '%' : '해당 없음');
+    h += '<tr><td>' + esc(r.stage) + '</td><td class="r">' + r.count + '</td><td class="r">' + esc(fmtW(r.value)) + '</td><td class="r">' + r.avgProb.toFixed(1) + '%</td><td class="r"><b>' + esc(fmtW(r.weighted)) + '</b></td><td class="r">' + r.share.toFixed(1) + '%</td><td>' + esc(note) + '</td></tr>';
+  });
+  h += '<tr class="tot"><td>합계</td><td class="r">' + sm.total + '</td><td class="r">' + esc(fmtW(sVal)) + '</td><td class="r">—</td><td class="r">' + esc(fmtW(sm.weightedTotal)) + '</td><td class="r">' + (sm.weightedTotal > 0 ? '100.0%' : '0.0%') + '</td><td>수주율 ' + sm.winRate.toFixed(1) + '% (수주 ' + sm.wonCount + ' · 보류 ' + sm.holdCount + ')</td></tr>';
+  h += '</tbody></table></div>';
+
+  h += '<div class="sh-twocol"><div class="sh-sec2"><h3>2. 등급별 요약 · 업종 Top 3</h3><table class="sh-tbl2"><thead><tr><th style="width:12mm">등급</th><th style="width:14mm">리드수</th><th style="width:28mm">예상금액</th><th style="width:28mm">가중금액</th><th style="width:14mm">비중</th></tr></thead><tbody>';
+  var gVal = 0;
+  gs.forEach(function(g){
+    gVal += g.value;
+    h += '<tr><td class="c">' + g.grade + '등급</td><td class="r">' + g.count + '</td><td class="r">' + esc(fmtW(g.value)) + '</td><td class="r">' + esc(fmtW(g.weighted)) + '</td><td class="r">' + g.share.toFixed(1) + '%</td></tr>';
+  });
+  h += '<tr class="tot"><td class="c">합계</td><td class="r">' + sm.total + '</td><td class="r">' + esc(fmtW(gVal)) + '</td><td class="r">' + esc(fmtW(sm.weightedTotal)) + '</td><td class="r">' + (sm.weightedTotal > 0 ? '100.0%' : '0.0%') + '</td></tr>';
+  h += '</tbody></table><div class="sh-sumline" style="margin-top:1mm"><b>업종 Top 3(가중금액):</b> ' +
+    (inds.length ? inds.map(function(x){ return esc(x.industry) + ' ' + x.count + '건 ' + esc(fmtW(x.weighted)); }).join(' · ') : '데이터 없음') + '</div></div>';
+
+  h += '<div class="sh-sec2"><h3>3. 다음 주 우선 행동</h3><div class="sh-actions">' + acts.map(function(a){ return '<div class="sh-action">• ' + esc(a) + '</div>'; }).join('') + '</div></div></div>';
+
+  h += '<div class="sh-sec2"><h3>4. 우선 팔로업 Top 6 (D+7 → D+3 → 회신 대기)</h3><table class="sh-tbl2"><thead><tr>' +
+    '<th style="width:20mm">구분</th><th style="width:28mm">회사명</th><th style="width:16mm">담당자</th><th style="width:22mm">업종</th><th style="width:18mm">단계</th><th style="width:15mm">등급(점수)</th><th style="width:20mm">최근접촉</th><th>다음 할 일</th></tr></thead><tbody>';
+  if (pf.length) {
+    pf.forEach(function(x){
+      var l = x[0], fu = x[1], sc = x[2];
+      var rowCls = fu.level === 'alert7' ? 'a7' : (fu.level === 'alert3' ? 'a3' : '');
+      var tag = fu.level === 'alert7' ? ('D+7 경보 ' + fu.days + '일') : (fu.level === 'alert3' ? ('D+3 경보 ' + fu.days + '일') : ('회신 대기 ' + fu.label));
+      h += '<tr class="' + rowCls + '"><td>' + esc(tag) + '</td><td><b>' + esc(l.company) + '</b></td><td>' + esc(l.contactName || '담당자') + '</td><td>' + esc(l.industry) + '</td><td>' + esc(l.stage) + '</td><td class="c">' + sc.grade + ' (' + sc.score + ')</td><td>' + esc(l.lastContact || '—') + '</td><td>' + esc(l.nextStep || '후속 연락') + '</td></tr>';
+    });
+  } else {
+    h += '<tr><td colspan="8" class="c">이번 주 우선 팔로업이 없습니다.</td></tr>';
+  }
+  h += '</tbody></table></div>';
+
+  var weekMap = {};
+  S.leads.forEach(function(l){ if (l.created >= sm.weekStart && l.created <= sm.weekEnd) weekMap[l.id] = { l: l, tag: '신규' }; });
+  S.leads.forEach(function(l){
+    if (l.stage === LAST_STAGE && l.outcome === '수주' && l.closedDate >= sm.weekStart && l.closedDate <= sm.weekEnd) {
+      if (weekMap[l.id]) weekMap[l.id].tag = '신규·수주';
+      else weekMap[l.id] = { l: l, tag: '수주' };
+    }
+  });
+  var weekRows = Object.keys(weekMap).map(function(k){ return weekMap[k]; });
+  weekRows.sort(function(a, b){
+    var wa = a.tag === '수주' ? 0 : (a.tag === '신규·수주' ? 1 : 2), wb = b.tag === '수주' ? 0 : (b.tag === '신규·수주' ? 1 : 2);
+    if (wa !== wb) return wa - wb;
+    return scoreLead(b.l, today).score - scoreLead(a.l, today).score;
+  });
+  h += '<div class="sh-sec2"><h3>5. 이번 주 신규 · 수주 리드 (' + sm.weekStart + ' ~ ' + sm.weekEnd + ') — 신규 ' + sm.newThisWeek + '건 · 수주 ' + sm.wonThisWeek + '건 ' + esc(fmtW(sm.wonThisWeekValue)) + '</h3><table class="sh-tbl2"><thead><tr>' +
+    '<th style="width:18mm">구분</th><th style="width:32mm">회사명</th><th style="width:17mm">담당자</th><th style="width:24mm">업종</th><th style="width:19mm">단계</th><th style="width:24mm">예상계약금</th><th style="width:17mm">등급(점수)</th><th>등록일 · 종료일</th></tr></thead><tbody>';
+  if (weekRows.length) {
+    weekRows.slice(0, 8).forEach(function(x){
+      var l = x.l, sc = scoreLead(l, today);
+      h += '<tr><td class="c">' + x.tag + '</td><td><b>' + esc(l.company) + '</b></td><td>' + esc(l.contactName || '담당자') + '</td><td>' + esc(l.industry) + '</td><td>' + esc(l.stage + (l.outcome ? '·' + l.outcome : '')) + '</td><td class="r">' + esc(fmtW(l.dealValue)) + '</td><td class="c">' + sc.grade + ' (' + sc.score + ')</td><td>' + esc(l.created) + (l.closedDate ? ' · ' + esc(l.closedDate) : '') + '</td></tr>';
+    });
+    if (weekRows.length > 8) h += '<tr><td colspan="8" class="c">외 ' + (weekRows.length - 8) + '건 더 — 보드에서 확인하세요.</td></tr>';
+  } else {
+    h += '<tr><td colspan="8" class="c">이번 주 신규·수주 리드가 없습니다.</td></tr>';
+  }
+  h += '</tbody></table></div>';
+
+  h += '<div class="sh-2col-sign"><div>작성자(영업): ' + esc(sign) + ' &nbsp; 서명 ________</div><div>확인자(대표·책임자): ________________ &nbsp; 서명 ________</div></div>';
+  h += '<div class="sh-foot"><span>본 보고서는 입력한 가망고객 데이터를 기준으로 자동 집계한 참고 자료입니다. 중요한 결정 전 리드 원본과 계약 조건을 확인하세요.</span><span>' + esc(st.companyName) + ' · LeadFlowKit v1.0 · ' + esc(outDay) + '</span></div>';
+  if (WM) h += '<div class="sh-wm">' + esc(WM) + '</div>';
+  h += '</article></div>';
+  $('sheetHost').innerHTML = h;
+  $('printInfo').textContent = '기준 주 ' + sm.weekStart + ' ~ ' + sm.weekEnd + ' · 활성 리드 ' + sm.active + '건 · 가중 파이프라인 ' + fmtW(sm.weightedTotal) + ' · 팔로업 경보 ' + (sm.alert7 + sm.alert3) + '건 · ' + (WM ? '인쇄물에 워터마크가 표시됩니다.' : '워터마크 없이 인쇄됩니다.');
+}
+
+/* ================= 내보내기·예시·초기화·공통 ================= */
+function downloadText(name, text, mime){
+  var blob = new Blob([text], { type: (mime || 'text/plain') + ';charset=utf-8' });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url; a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ try { URL.revokeObjectURL(url); } catch (e) {} }, 1500);
+}
+function exportLeadsCsv(){
+  if (DEMO) return;
+  if (!S.leads.length) { toast('내보낼 리드가 없습니다.'); return; }
+  downloadText('LeadFlowKit_리드대장_' + dateTag() + '.csv', buildLeadsCsv(S.leads, S.settings, todayYmd()), 'text/csv');
+  toast('리드 대장 CSV를 내려받았습니다(' + S.leads.length + '건).');
+}
+function exportPipelineCsv(){
+  if (DEMO) return;
+  if (!S.leads.length) { toast('내보낼 리드가 없습니다.'); return; }
+  downloadText('LeadFlowKit_파이프라인요약_' + dateTag() + '.csv', buildPipelineCsv(S.leads, todayYmd(), S.settings.baseDate), 'text/csv');
+  toast('파이프라인 요약 CSV를 내려받았습니다.');
+}
+function exportJson(){
+  if (DEMO) return;
+  downloadText('LeadFlowKit_백업_' + todayYmd() + '.json', JSON.stringify(jsonPayload(), null, 2), 'application/json');
+  toast('JSON 백업을 내려받았습니다.');
+}
+function applySample(){
+  var s = SAMPLE || {};
+  S.settings = normalizeSettings(JSON.parse(JSON.stringify(s.settings || {})));
+  var today = baseDay();
+  var leads = normalizeLeads(JSON.parse(JSON.stringify(s.leads || [])), today);
+  var dropped = 0;
+  if (DEMO && leads.length > LIM_LEADS) { dropped = leads.length - LIM_LEADS; leads = leads.slice(0, LIM_LEADS); }
+  S.leads = leads;
+  UI.filter = 'all'; UI.stage = 'all'; UI.search = ''; UI.pendingDel = ''; UI.mode = 'edit'; UI.pendingDetailDel = false;
+  var sel = leads.filter(function(l){ return followupStatus(l, today).level === 'alert7'; })[0] || leads[0];
+  UI.selectedId = sel ? sel.id : '';
+  LAST_SAMPLE = { droppedLeads: dropped, totalOriginal: (s.leads || []).length };
+  saveAll(); fillSettingsInputs(); fillEditor(); renderAll();
+  if (dropped) toast(MSG.limitLead || ('리드를 ' + LIM_LEADS + '건까지 저장할 수 있습니다.'));
+  else toast('예시 데이터를 불러왔습니다 — 한빛비즈솔루션 · 리드 ' + leads.length + '건');
+  return true;
+}
+function resetAll(){
+  S.settings = normalizeSettings({});
+  S.leads = [];
+  UI.filter = 'all'; UI.stage = 'all'; UI.search = ''; UI.selectedId = ''; UI.mode = 'edit'; UI.pendingDel = ''; UI.pendingDetailDel = false;
+  LAST_PARSE = null; LAST_SAMPLE = null; LAST_DRAFTS = null; LAST_GMAIL = null;
+  saveAll(); fillSettingsInputs(); fillEditor(); renderAll();
+  toast('모든 데이터를 지웠습니다.');
+  return true;
+}
+function toast(msg){
+  var t = $('toast'); if (!t) return;
+  t.textContent = msg; t.className = 'on';
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.className = ''; }, 3600);
+}
+function copyText(text, okMsg){
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(function(){ toast(okMsg); }, function(){ fallbackCopy(text, okMsg); });
+  } else fallbackCopy(text, okMsg);
+}
+function fallbackCopy(text, okMsg){
+  try {
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.left = '-9999px';
+    document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
+    toast(okMsg);
+  } catch (e) { toast('복사할 수 없습니다. 직접 선택해 복사하세요.'); }
+}
+function doPrint(){ if (typeof window.print === 'function') window.print(); }
+function renderAll(){ renderDashboard(); renderBoard(); renderDetail(); renderDrafts(); renderGmail(); renderSheet(); }
+
+/* ================= 임포트 처리 ================= */
+function clearImportMessages(){ $('impInfo').textContent = ''; $('impErrors').innerHTML = ''; }
+function showImportResult(res, added, droppedExisting, limitHit){
+  LAST_PARSE = res;
+  var info = [];
+  info.push('해석한 줄 ' + res.total + '줄 → <b>새 리드 ' + added + '건</b> 추가');
+  if (res.errors.length) info.push('회사명 누락 ' + res.errors.length + '줄');
+  if (res.skipped.length) info.push('중복 ' + res.skipped.length + '줄 건너뜀');
+  if (droppedExisting) info.push('이미 등록된 리드 ' + droppedExisting + '건 건너뜀');
+  if (limitHit) info.push('저장 한도(' + LIM_LEADS + '건)로 ' + limitHit + '건 잘림');
+  $('impInfo').innerHTML = info.join(' · ');
+  var boxes = [];
+  res.errors.slice(0, 6).forEach(function(e){ boxes.push('<div class="alert bad">' + e.line + '번째 줄: ' + esc(e.reason) + '</div>'); });
+  if (res.errors.length > 6) boxes.push('<div class="alert bad">외 ' + (res.errors.length - 6) + '줄 더 회사명이 없습니다.</div>');
+  res.skipped.slice(0, 4).forEach(function(e){ boxes.push('<div class="alert warn">' + e.line + '번째 줄: ' + esc(e.reason) + '</div>'); });
+  if (res.skipped.length > 4) boxes.push('<div class="alert warn">외 ' + (res.skipped.length - 4) + '줄 더 중복입니다.</div>');
+  $('impErrors').innerHTML = boxes.join('');
+}
+function appendParsed(res){
+  var today = todayYmd();
+  var existingKeys = {};
+  S.leads.forEach(function(l){ existingKeys[l.company.toLowerCase() + '\u0001' + l.phone + '\u0001' + l.email] = true; });
+  var added = 0, droppedExisting = 0, limitHit = 0;
+  var firstId = '';
+  res.leads.forEach(function(l){
+    var key = l.company.toLowerCase() + '\u0001' + l.phone + '\u0001' + l.email;
+    if (existingKeys[key]) { droppedExisting++; return; }
+    if (DEMO && S.leads.length >= LIM_LEADS) { limitHit++; return; }
+    l.id = nextLeadId();
+    S.leads.push(l);
+    existingKeys[key] = true;
+    added++;
+    if (!firstId) firstId = l.id;
+  });
+  saveAll();
+  if (added) {
+    UI.selectedId = firstId; UI.mode = 'edit';
+    fillEditor();
+  }
+  renderAll();
+  showImportResult(res, added, droppedExisting, limitHit);
+  if (limitHit) toast(MSG.limitLead || ('리드를 ' + LIM_LEADS + '건까지 저장할 수 있습니다.'));
+  else if (added) toast('리드 ' + added + '건을 추가했습니다.');
+  else if (res.total && !res.errors.length && !res.skipped.length && !droppedExisting) toast('추가할 리드가 없습니다.');
+  else toast('새로 추가된 리드가 없습니다.');
+  return { added: added, droppedExisting: droppedExisting, limitHit: limitHit };
+}
+function doParseInput(){
+  var text = $('impText').value || '';
+  if (!text.trim()) { toast('붙여넣을 리드 텍스트가 없습니다.'); return { added: 0 }; }
+  var res = parseLeadText(text, $('impFormat').value, $('impStage').value, $('impSource').value, todayYmd());
+  return appendParsed(res);
+}
+function readFileIntoInput(file){
+  var fr = new FileReader();
+  fr.onload = function(){
+    var txt = String(fr.result || '');
+    var cur = $('impText').value || '';
+    $('impText').value = cur ? (cur.replace(/\s+$/, '') + '\n' + txt) : txt;
+    toast('파일을 불러왔습니다: ' + file.name + ' — [리드 추가하기]를 누르세요.');
+  };
+  fr.onerror = function(){ toast('파일을 읽을 수 없습니다.'); };
+  fr.readAsText(file, 'utf-8');
+}
+
+/* ================= 이벤트 ================= */
+function bind(){
+  $('sampleBtn').addEventListener('click', applySample);
+  ['sCompanyName', 'sSellerName', 'sSellerTitle', 'sPhone', 'sEmail', 'sBaseDate'].forEach(function(id){
+    var el = $(id); if (el) el.addEventListener('change', readSettingsInputs);
+  });
+  $('parseBtn').addEventListener('click', doParseInput);
+  $('clearInputBtn').addEventListener('click', function(){ $('impText').value = ''; clearImportMessages(); $('impText').focus(); });
+  $('fileInput').addEventListener('change', function(){ var f = this.files && this.files[0]; if (f) readFileIntoInput(f); this.value = ''; });
+  var dz = $('dropZone');
+  ['dragenter', 'dragover'].forEach(function(ev){ dz.addEventListener(ev, function(e){ e.preventDefault(); dz.classList.add('over'); }); });
+  ['dragleave', 'drop'].forEach(function(ev){ dz.addEventListener(ev, function(e){ e.preventDefault(); dz.classList.remove('over'); }); });
+  dz.addEventListener('drop', function(e){ var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]; if (f) readFileIntoInput(f); });
+  ['bfAll', 'bfActive', 'bfA', 'bfB', 'bfC', 'bfAlert7', 'bfAlert3', 'bfNone', 'bfWon', 'bfHold'].forEach(function(id){
+    var el = $(id); if (el) el.addEventListener('click', function(){ setFilter(el.getAttribute('data-bf')); });
+  });
+  $('bfStage').addEventListener('change', function(){ setStage(this.value); });
+  $('bfSearch').addEventListener('input', function(){ setSearch(this.value); });
+  $('newLeadBtn').addEventListener('click', newLead);
+  $('leadBody').addEventListener('click', function(ev){
+    var c = ev.target && ev.target.closest ? ev.target.closest('[data-contact]') : null;
+    if (c) { ev.stopPropagation(); logContact(c.getAttribute('data-contact')); return; }
+    var del = ev.target && ev.target.closest ? ev.target.closest('[data-del]') : null;
+    if (del) { ev.stopPropagation(); handleDeleteClick(del.getAttribute('data-del')); return; }
+    var tr = ev.target && ev.target.closest ? ev.target.closest('tr[data-id]') : null;
+    if (tr) selectLead(tr.getAttribute('data-id'));
+  });
+  $('funnelHost').addEventListener('click', function(ev){
+    var b = ev.target && ev.target.closest ? ev.target.closest('.fstage') : null;
+    if (!b) return;
+    var s = b.getAttribute('data-stage');
+    setStage(UI.stage === s ? 'all' : s);
+  });
+  $('followHost').addEventListener('click', function(ev){
+    var r = ev.target && ev.target.closest ? ev.target.closest('.frow[data-id]') : null;
+    if (r) selectLead(r.getAttribute('data-id'));
+  });
+  $('draftHost').addEventListener('click', function(ev){
+    var b = ev.target && ev.target.closest ? ev.target.closest('[data-copy-tpl]') : null;
+    if (!b) return;
+    copyDraft(b.getAttribute('data-copy-tpl'), b.getAttribute('data-copy-fmt'));
+  });
+  $('gmailCopyBtn').addEventListener('click', function(){
+    if (LAST_GMAIL) copyText(JSON.stringify(LAST_GMAIL, null, 2), 'Gmail 초안 JSON을 복사했습니다.');
+  });
+  $('saveLeadBtn').addEventListener('click', saveLead);
+  $('nextStageBtn').addEventListener('click', nextStage);
+  $('logContactBtn').addEventListener('click', function(){ logContact(UI.selectedId); });
+  $('markRepliedBtn').addEventListener('click', function(){ markReplied(UI.selectedId); });
+  $('detailDelBtn').addEventListener('click', function(){
+    if (!UI.selectedId || UI.mode !== 'edit') { toast('삭제할 리드를 먼저 선택하세요.'); return; }
+    if (UI.pendingDetailDel) { clearTimeout(detailDelTimer); deleteLead(UI.selectedId); return; }
+    UI.pendingDetailDel = true;
+    $('detailDelBtn').textContent = '한 번 더 누르면 삭제';
+    clearTimeout(detailDelTimer);
+    detailDelTimer = setTimeout(function(){ UI.pendingDetailDel = false; if ($('detailDelBtn')) $('detailDelBtn').textContent = '삭제'; }, 4000);
+    toast('한 번 더 누르면 삭제합니다.');
+  });
+  $('printBtn').addEventListener('click', doPrint);
+  $('printBtn2').addEventListener('click', doPrint);
+  [['csvLeadsBtn', exportLeadsCsv], ['csvPipelineBtn', exportPipelineCsv], ['jsonBtn', exportJson]].forEach(function(x){
+    var el = $(x[0]); if (el) el.addEventListener('click', x[1]);
+  });
+  var jf = $('jsonFile');
+  if (jf) jf.addEventListener('change', function(){
+    var f = jf.files && jf.files[0]; if (!f) return;
+    var fr = new FileReader();
+    fr.onload = function(){
+      var res = importJsonText(String(fr.result || ''));
+      if (res.ok) toast('JSON 백업을 복원했습니다 — 리드 ' + res.leads.length + '건');
+      else toast('복원 실패: ' + res.error);
+      jf.value = '';
+    };
+    fr.onerror = function(){ toast('파일을 읽을 수 없습니다.'); jf.value = ''; };
+    fr.readAsText(f, 'utf-8');
+  });
+  $('resetBtn').addEventListener('click', function(){ $('resetConfirm').hidden = false; });
+  $('resetYes').addEventListener('click', function(){ $('resetConfirm').hidden = true; resetAll(); });
+  $('resetNo').addEventListener('click', function(){ $('resetConfirm').hidden = true; });
+  document.addEventListener('click', function(ev){
+    var el = ev.target && ev.target.closest ? ev.target.closest('[data-lock]') : null;
+    if (el) toast(MSG[el.getAttribute('data-lock')] || MSG.lock || '잠겨 있습니다.');
+  });
+  var dr = $('demo' + 'Reset');
+  if (dr) dr.addEventListener('click', function(){
+    try { localStorage.removeItem(LS_SET); localStorage.removeItem(LS_LEADS); } catch (e) {}
+    location.reload();
+  });
+}
+
+/* ================= 초기화 ================= */
+function init(){
+  loadState();
+  fillSelectOptions();
+  fillSettingsInputs();
+  if (!UI.selectedId && S.leads.length) {
+    var sel = S.leads.filter(function(l){ return followupStatus(l, baseDay()).level === 'alert7'; })[0] || S.leads[0];
+    UI.selectedId = sel.id;
+  }
+  fillEditor();
+  bind();
+  renderAll();
+  window.__LF__ = {
+    isDemo: function(){ return DEMO; },
+    state: function(){ return S; },
+    settings: function(){ return S.settings; },
+    leads: function(){ return S.leads; },
+    todayYmd: todayYmd, setToday: setToday, addDays: addDays, daysBetween: daysBetween, weekBounds: weekBounds,
+    normalizeSettings: normalizeSettings, normalizeLead: normalizeLead, normalizeLeads: normalizeLeads,
+    normDate: normDate, normPhone: normPhone, normEmail: normEmail, normIndustry: normIndustry, normSource: normSource,
+    normStage: normStage, normLevel: normLevel, parseAmount: parseAmount, fmtWon: fmtWon,
+    stageDefaultProb: stageDefaultProb, effectiveProb: effectiveProb, weightedValue: weightedValue,
+    followupStatus: followupStatus, scoreLead: scoreLead,
+    stageSummary: stageSummary, gradeSummary: gradeSummary, industrySummary: industrySummary,
+    pipelineSummary: pipelineSummary, priorityFollowups: priorityFollowups, nextActions: nextActions,
+    recommendedTemplate: recommendedTemplate, buildDrafts: buildDrafts, gmailPayload: gmailPayload,
+    csvSafe: csvSafe, buildLeadsCsv: buildLeadsCsv, buildPipelineCsv: buildPipelineCsv,
+    jsonPayload: jsonPayload, importJsonText: importJsonText, parseLeadText: parseLeadText,
+    applySample: applySample, resetAll: resetAll, renderAll: renderAll, renderSheet: renderSheet,
+    selectLead: selectLead, deleteLead: deleteLead, setFilter: setFilter, setStage: setStage, setSearch: setSearch,
+    logContact: logContact, markReplied: markReplied, newLead: newLead, saveLead: saveLead, nextStage: nextStage,
+    filteredLeads: filteredLeads,
+    lastSample: function(){ return LAST_SAMPLE; },
+    lastParse: function(){ return LAST_PARSE; },
+    lastDrafts: function(){ return LAST_DRAFTS; },
+    lastGmail: function(){ return LAST_GMAIL; },
+    INDUSTRIES: INDUSTRIES, INDUSTRY_PITCH: INDUSTRY_PITCH, SOURCES: SOURCES, STAGES: STAGES, LEVELS: LEVELS,
+    TEMPLATES: TEMPLATES, TPL_LABEL: TPL_LABEL, FMT_LABEL: FMT_LABEL,
+    LEAD_HEAD: LEAD_HEAD, PIPE_STAGE_HEAD: PIPE_STAGE_HEAD, PIPE_GRADE_HEAD: PIPE_GRADE_HEAD,
+    LS_SET: LS_SET, LS_LEADS: LS_LEADS, SAMPLE: SAMPLE
+  };
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+else init();
+})();
+
+</script>
+<!--TB-FUNNEL-->
+<section class="tbf" id="tbFunnel" aria-label="정식판 구매 안내">
+<style>
+.tbf{max-width:1120px;margin:18px auto 0;padding:0 12px 8px;font-family:inherit;color:#0f1b2d;line-height:1.6;text-align:left}
+.tbf *{box-sizing:border-box}
+.tbf-card{border:1px solid #d9e3ee;border-radius:16px;background:#ffffff;padding:18px 16px;box-shadow:0 8px 22px rgba(15,27,45,.06)}
+.tbf-kicker{display:inline-block;font-size:12px;font-weight:800;color:#0e5b48;background:#e8f7f0;border:1px solid #bfe3d4;border-radius:999px;padding:4px 10px;margin:0 0 10px}
+.tbf h2{font-size:20px;line-height:1.3;margin:0 0 6px;letter-spacing:-.02em;color:#0f1b2d}
+.tbf-sub{font-size:13.5px;color:#475569;margin:0 0 12px}
+.tbf-trust{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:0;margin:0 0 14px}
+.tbf-trust li{font-size:12.5px;font-weight:700;color:#0f1b2d;background:#f3f7fb;border:1px solid #dbe5f0;border-radius:10px;padding:8px 10px;min-width:0;word-break:keep-all}
+.tbf-cmp{width:100%;border-collapse:collapse;margin:0 0 14px;font-size:12.5px;table-layout:fixed}
+.tbf-cmp th,.tbf-cmp td{border:1px solid #dbe5f0;padding:8px 8px;text-align:left;vertical-align:top;word-break:keep-all;overflow-wrap:anywhere}
+.tbf-cmp thead th{background:#f3f7fb;font-size:12px}
+.tbf-cmp th:first-child{width:24%}
+.tbf-cmp .win{background:#f1fbf6;font-weight:800;color:#0e5b48}
+.tbf-btns{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 8px}
+.tbf-btns a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 18px;border-radius:12px;font-size:14.5px;font-weight:900;text-decoration:none;text-align:center;line-height:1.35}
+.tbf-buy{flex:1 1 260px;background:#0e5b48;color:#ffffff !important}
+.tbf-alt{flex:1 1 160px;border:1px solid #c2d0dd;background:#ffffff;color:#0f1b2d !important}
+.tbf-note{font-size:11.5px;color:#64748b;margin:0}
+.tbf-faq{margin:14px 0 0;border-top:1px dashed #d9e3ee;padding-top:12px}
+.tbf-faq h3{font-size:15px;margin:0 0 6px;color:#0f1b2d}
+.tbf-faq details{border:1px solid #dbe5f0;border-radius:10px;padding:10px 12px;margin:6px 0;background:#fbfdff}
+.tbf-faq summary{font-size:13px;font-weight:800;cursor:pointer;color:#0f1b2d}
+.tbf-faq details p{font-size:12.5px;color:#475569;margin:6px 0 0}
+@media(max-width:600px){.tbf-trust{grid-template-columns:1fr}.tbf h2{font-size:18px}.tbf-cmp{font-size:11.5px}.tbf-cmp th,.tbf-cmp td{padding:6px 6px}}
+#tbSticky{position:fixed;left:0;right:0;bottom:0;z-index:9999;display:none;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid #d9e3ee;box-shadow:0 -6px 18px rgba(15,27,45,.12);font-family:inherit;text-align:left}
+#tbSticky.on{display:block}
+#tbSticky .in{max-width:1120px;margin:0 auto;display:flex;align-items:center;gap:8px}
+#tbSticky .tx{flex:1 1 auto;min-width:0;font-size:12px;line-height:1.35;color:#0f1b2d;font-weight:700;overflow:hidden;text-overflow:ellipsis}
+#tbSticky .tx b{display:block;font-size:13px;color:#0e5b48}
+#tbSticky a.go{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:10px;background:#0e5b48;color:#ffffff !important;font-size:13.5px;font-weight:900;text-decoration:none;white-space:nowrap}
+#tbSticky button.x{flex:0 0 auto;width:36px;height:44px;border:0;background:transparent;color:#64748b;font-size:18px;cursor:pointer}
+@media print{#tbSticky{display:none !important}}
+</style>
+<div class="tbf-card">
+  <span class="tbf-kicker">정식판 29,000원 · 1회 결제 · 평생 사용</span>
+  <h2>B2B영업리드자동수집·발송킷 정식판 — 체험판에서 확인하셨다면, 이제 제한 없이 쓰세요.</h2>
+  <p class="tbf-sub">설치·회원가입 없이 파일 하나로 동작합니다. 체험판의 모든 제한이 풀리고, 결제 후 바로 내려받아 지금부터 계속 씁니다.</p>
+  <ul class="tbf-trust">
+    <li>✓ 결제 즉시 다운로드 (크티)</li>
+    <li>✓ 1회 결제 · 평생 사용</li>
+    <li>✓ 설치·회원가입 없음</li>
+    <li>✓ 입력 자료 서버 전송 0</li>
+  </ul>
+  <table class="tbf-cmp">
+    <thead><tr><th>비교</th><th>체험판 (무료)</th><th class="win">정식판 (29,000원)</th></tr></thead>
+    <tbody>
+      <tr><td>가격</td><td>0원</td><td class="win">29,000원 · 1회 결제</td></tr>
+      <tr><td>사용 기간</td><td>무제한</td><td class="win">평생 소장 (파일 1개)</td></tr>
+      <tr><td>기능 제한</td><td>일부 제한·체험판 표시</td><td class="win">모든 제한 해제</td></tr>
+      <tr><td>받는 방법</td><td>지금 이 페이지</td><td class="win">크티 결제 즉시 다운로드 · 코드마켓 평일 24시간 이내 전달</td></tr>
+      <tr><td>설치·회원가입</td><td>없음</td><td class="win">없음 (동일)</td></tr>
+    </tbody>
+  </table>
+  <div class="tbf-btns">
+    <a class="tbf-buy" href="https://ctee.kr/item/store/130912" target="_blank" rel="noopener">크티에서 구매 — 29,000원 (즉시 다운로드) →</a>
+    <a class="tbf-alt" href="https://code-market.kr/resources/b2b영업리드자동수집-발송킷-리드-스코어링-파이프라인-제안-메일-a4-보고서-aelf" target="_blank" rel="noopener">코드마켓에서 보기</a>
+  </div>
+  <p class="tbf-note">크티: 결제 즉시 다운로드 · 코드마켓: 결제 확인 후 평일 24시간 이내 판매자 전달 · 문의·환불은 판매처 규정 기준입니다.</p>
+  
+</div>
+</section>
+<!--/TB-FUNNEL-->
+
+<!--TB-SIBLINGS-->
+<section class="tbsib" id="siblings" aria-label="함께 쓰는 무료 도구">
+  <h2>함께 쓰는 무료 도구</h2>
+  <p class="tbsib-lead">같이 쓰면 좋은 도구입니다. 모두 설치·회원가입 없이 브라우저에서만 동작하고, 입력 내용은 서버로 전송되지 않습니다.</p>
+  <div class="tbsib-grid">
+    <a class="tbsib-item" href="https://ellootools.com/quotekit-demo/" target="_blank" rel="noopener"><b>견적킷 QuoteKit</b><span>시공·인테리어 견적서 — 원가·마진·부가세·한글 금액과 A4 견적서 PDF</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/launchcheck/" target="_blank" rel="noopener"><b>LaunchCheck</b><span>출시 전 개인정보 처리방침·AI 고지 초안과 점검 결과</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/receiptkit/" target="_blank" rel="noopener"><b>영수증킷 ReceiptKit</b><span>영수증·카드내역을 경비 CSV로 — 계약서 위험 조항도 표시</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/fieldlog/" target="_blank" rel="noopener"><b>현장로그 FieldLog</b><span>현장 사진을 넣으면 사진+설명이 정리된 A4 작업일지 PDF</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/shiftcheck/" target="_blank" rel="noopener"><b>ShiftCheck</b><span>3교대 근무표의 중복·최소 휴식·주휴 위반을 브라우저에서 검사</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/yearend-kit/" target="_blank" rel="noopener"><b>연말정산 서류 취합</b><span>직원별 제출 현황과 독촉 문구 — 주민등록번호·금액 저장 없음</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/bidmargin/" target="_blank" rel="noopener"><b>낙찰계산킷 BidMargin Kit</b><span>경매 입찰 전 실질 총매입원가·취득세·최대 입찰가 계산</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/sellerpick/" target="_blank" rel="noopener"><b>셀러픽킷 SellerPick Kit</b><span>상품명 SEO·썸네일 규격·마진·손익분기 ROAS·상품 CSV 정리</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/datapick/" target="_blank" rel="noopener"><b>데이터픽킷 DataPick Kit</b><span>SEO 점검·표 추출·CSV 병합·PDF 병합과 텍스트 추출</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/orderkit/" target="_blank" rel="noopener"><b>발주변환킷 OrderKit</b><span>의뢰사 주문 표를 5대 택배사 CSV로 — 합포장·수식 방어</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/sessionkit/" target="_blank" rel="noopener"><b>회차킷 SessionKit</b><span>학원·필라테스 수강권 회차·출결·홀딩·미납 관리</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/subtitlekit/" target="_blank" rel="noopener"><b>자막픽킷 SubtitlePick Kit</b><span>SRT·VTT 자막 오류 진단·싱크·줄바꿈·용어 일괄 치환</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/adcheck/" target="_blank" rel="noopener"><b>협찬검수킷 AdCheckKit</b><span>공정위 표시 문구·위험 표현 87종·UTM/QR·해시태그 검수</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/rentkit/" target="_blank" rel="noopener"><b>임대정산킷 RentKit</b><span>호실 계약·관리비 안분·월세 수납·퇴실 정산 — 개인 임대인</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/laborcheck/" target="_blank" rel="noopener"><b>노무계약킷 LaborCheckKit</b><span>주휴·연차·퇴직금·4대보험 실수령·표준근로계약서 A4 인쇄</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/detailcut/" target="_blank" rel="noopener"><b>상세컷킷 DetailCutKit</b><span>상세페이지 긴 이미지 자동 분할·여백 트리밍·용량 최적화</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/clubsplit/" target="_blank" rel="noopener"><b>총무정산킷 ClubSplitKit</b><span>동호회·모임 회비·지출 더치페이·미납 독촉문·A4 정산표</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/lessonroll/" target="_blank" rel="noopener"><b>회차출결킷 LessonRollKit</b><span>공부방·PT·미용실 회차권 차감·보강·재등록 문자</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/freebill/" target="_blank" rel="noopener"><b>프리랜서정산킷 FreeBillKit</b><span>3.3% 원천징수·분할 입금·미수금 독촉·A4 견적서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/sitedoc/" target="_blank" rel="noopener"><b>현장공무킷 SiteDocKit</b><span>작업일보·일용직 노무비(15만 원 공제)·자재검수·A4 사진대지</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/menumargin/" target="_blank" rel="noopener"><b>메뉴마진킷 MenuMarginKit</b><span>카페·음식점 메뉴 원가·배달 수수료 반영 실마진과 목표 마진 역산</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/shiftroster/" target="_blank" rel="noopener"><b>교대근무킷 ShiftRosterKit</b><span>3교대 근무표·주휴·야간·연장수당·4대보험·A4 급여명세서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/receipt2csv/" target="_blank" rel="noopener"><b>Receipt2CSV (EN)</b><span>영수증 사진을 QuickBooks·Xero용 CSV로 바꾸는 글로벌 도구</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/importmargin/" target="_blank" rel="noopener"><b>직구마진킷 ImportMarginKit</b><span>해외구매대행 원가·관세·부가세·마켓 수수료·마진 계산</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/docform/" target="_blank" rel="noopener"><b>서식문서킷 DocFormKit</b><span>재직·경력·퇴직증명서·위임장·차용증·합의서 12종 A4 문서 즉시 인쇄</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/aptadmin/" target="_blank" rel="noopener"><b>단지관리킷 AptAdminKit</b><span>아파트 시설점검·하자보수·장기수선충당금·비교견적·A4 보고서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/revisit/" target="_blank" rel="noopener"><b>예약리콜킷 RevisitKit</b><span>미용실·네일 1인샵 시술 주기 리콜·정액권 잔액·카톡 문구 관리</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/localpdf/" target="_blank" rel="noopener"><b>로컬PDF킷 LocalPDFKit</b><span>PDF 합치기·나누기·회전·워터마크·이미지 PDF — 서버 업로드 0</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/cardnews/" target="_blank" rel="noopener"><b>카드뉴스킷 CardNewsKit</b><span>1080×1080·1080×1350 인스타·블로그 카드뉴스 제작과 PNG·ZIP 저장</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/biztrip/" target="_blank" rel="noopener"><b>출장경비킷 BizTripKit</b><span>출장 유류비·통행료·숙박·식대 정산과 A4 지출결의서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/giftledger/" target="_blank" rel="noopener"><b>경조사맞교환킷 GiftLedgerKit</b><span>축의금·부의금 장부, 사람별 주고받은 내역 검색과 내 행사 정산</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/propbrief/" target="_blank" rel="noopener"><b>부동산브리핑킷 PropBriefKit</b><span>매물 비교·취득세·중개보수·대출 한도·수익률 계산과 A4 매물 브리핑서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/seatplan/" target="_blank" rel="noopener"><b>행사좌석킷 SeatPlanKit</b><span>결혼식·세미나 하객 좌석 배치·정원 초과 경고·A4 좌석 배치도·안내 명단표 인쇄</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/blurkit/" target="_blank" rel="noopener"><b>사진가림킷 PhotoBlurKit</b><span>얼굴·번호판·주소·계좌번호 가림 + EXIF 위치정보 자동 삭제</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/wagereverse/" target="_blank" rel="noopener"><b>인건비역산킷 WageReverseKit</b><span>실수령액에서 세전 월급·사업주 4대보험·퇴직충당금 역산과 A4 인건비 내역서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/careguide/" target="_blank" rel="noopener"><b>시술안내킷 CareGuideKit</b><span>피부·네일·헤어·필라테스 시술 후 주의사항과 재방문 안내문·A4 안내지</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/freightrate/" target="_blank" rel="noopener"><b>운임단가킷 FreightRateKit</b><span>화물·용달·택배 운임·부피중량·팔레트 적재 계산과 A4 운임 견적서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/tripsplit/" target="_blank" rel="noopener"><b>여행정산킷 TripSplitKit</b><span>다통화 여행 경비·멤버 가중치·최소 송금 경로와 A4 정산서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/foodlabel/" target="_blank" rel="noopener"><b>식자재라벨킷 FoodLabelKit</b><span>식품 표시사항·알레르기 19종·소비기한·영양성분 A4 라벨지 인쇄</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/utmkit/" target="_blank" rel="noopener"><b>마케팅링크킷 UTMKit</b><span>인스타·블로그·유튜브·카톡 UTM 링크 8채널 일괄 생성·규칙 검증·QR 코드</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/legalnotice/" target="_blank" rel="noopener"><b>내용증명킷 LegalNoticeKit</b><span>상황별 8대 내용증명 자동 작성·지연이자 계산·우체국 A4 3통 인쇄</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/studyloop/" target="_blank" rel="noopener"><b>회독오답킷 StudyLoopKit</b><span>에빙하우스 복습(D+1·3·7·14·30)·교재 회독 진도·오답 원인 분석·A4 오답 시험지</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/sitegantt/" target="_blank" rel="noopener"><b>공정일정킷 SiteGanttKit</b><span>공사 공정표 간트차트 자동 생성·휴일 제외·A4 공정표 인쇄</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/grouppay/" target="_blank" rel="noopener"><b>공구입금킷 GroupPayKit</b><span>공구 주문·은행 입금 자동 대조·미입금 독촉 문자·송장 CSV·A4 정산 대장</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/stockexpiry/" target="_blank" rel="noopener"><b>재고기한킷 StockExpiryKit</b><span>재고 입출고·유통기한 D-Day 경보·안전재고 부족·FIFO 출고·A4 발주서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/drivelog/" target="_blank" rel="noopener"><b>차량운행킷 DriveLogKit</b><span>업무용 승용차 운행기록부 자동 작성·업무사용비율·연 1,500만 원 한도 경보·A4 인쇄</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/auctionbid/" target="_blank" rel="noopener"><b>경매역산킷 AuctionBidKit</b><span>경매 입찰 전 배당표·인수권리(대항력)·취득세·최대 입찰가 역산</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/weddingbudget/" target="_blank" rel="noopener"><b>웨딩예산킷 WeddingBudgetKit</b><span>결혼 예산·납부 일정·축의금 회수율·양가 분담·A4 정산표</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/returncs/" target="_blank" rel="noopener"><b>반품정산킷 ReturnCSKit</b><span>귀책별 왕복택배비·부분환불액·고객 CS 답변 문구·A4 정산서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/paystub/" target="_blank" rel="noopener"><b>급여명세킷 PayStubKit</b><span>4대보험·간이세액 자동 급여명세서 — 근로기준법 제48조 A4 임금명세서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/brokertax/" target="_blank" rel="noopener"><b>복비세금킷 BrokerTaxKit</b><span>법정 중개보수·취득세·등기비용·양도소득세·잔금 자금계획 — A4 견적·자금계획서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/lecturefee/" target="_blank" rel="noopener"><b>출강정산킷 LectureFeeKit</b><span>출강 강사료 원천징수 8.8%·3.3% 역산 · 출장 실비 · A4 강의 확인서·정산서·CSV 2종</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/mailtaxflow/" target="_blank" rel="noopener"><b>메일계산서자동화킷 MailTaxFlowKit</b><span>국세청 전자세금계산서 XML·HTML·CSV 일괄 파싱 — 매출·매입 원장·부가세·미결제·A4 보고서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/ordersync/" target="_blank" rel="noopener"><b>주문송장자동취합킷 OrderSyncKit</b><span>스마트스토어·쿠팡 주문 일괄 취합·합포장 병합·택배사 송장 양식 변환</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/socialauto/" target="_blank" rel="noopener"><b>SNS예약자동발행킷 SocialAutoKit</b><span>멀티채널 SNS 예약 캘린더·채널별 자동 검수·UTM·ROI·자동발행 Webhook JSON</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/csbot/" target="_blank" rel="noopener"><b>AI고객응대챗봇킷 CSBotKit</b><span>업종별 FAQ 템플릿·키워드/정규식 응답 룰빌더·테스트 시뮬레이터·임베드 위젯·Apps Script/Python 웹훅</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/reviewpulse/" target="_blank" rel="noopener"><b>리뷰감성자동분석킷 ReviewPulseKit</b><span>고객 리뷰 감성·8대 불만 분류 · VOC TOP 10 · 우선순위 · CS 답글 · A4 월간 보고서</span></a>
+  </div>
+</section>
+<!--/TB-SIBLINGS-->
+
+
+<div id="tbSticky" role="complementary" aria-label="정식판 구매">
+  <div class="in">
+    <div class="tx">B2B영업리드자동수집·발송킷 정식판<b>29,000원 · 결제 즉시 다운로드</b></div>
+    <a class="go" href="https://ctee.kr/item/store/130912" target="_blank" rel="noopener">정식판 구매 →</a>
+    <button class="x" type="button" aria-label="닫기">×</button>
+  </div>
+</div>
+<script>
+(function(){
+  try{
+    var bar=document.getElementById('tbSticky'); if(!bar) return;
+    var closed=false;
+    var xb=bar.querySelector('.x'); if(xb) xb.addEventListener('click',function(){closed=true;bar.classList.remove('on');});
+    function vis(el){ if(!el) return false; var r=el.getBoundingClientRect(); return r.top < window.innerHeight && r.bottom > 0; }
+    function upd(){
+      if(closed){return;}
+      var y=window.scrollY||document.documentElement.scrollTop||0;
+      var show=(y>420) && !vis(document.getElementById('tbFunnel')) && !vis(document.getElementById('notify'));
+      if(show) bar.classList.add('on'); else bar.classList.remove('on');
+    }
+    window.addEventListener('scroll',upd,{passive:true});
+    window.addEventListener('resize',upd);
+    upd();
+  }catch(e){}
+})();
+</script>
+<!--/TB-STICKY-->
+
+<!--ELLOO-BRAND-FOOTER-->
+<style>@media print{#ellooBrandFooter{display:none!important}}</style>
+<div id="ellooBrandFooter" style="max-width:1120px;margin:18px auto 0;padding:14px 14px 20px;border-top:1px solid #e2e8f0;color:#64748b;font-family:system-ui,-apple-system,'Malgun Gothic','Apple SD Gothic Neo',sans-serif;font-size:12.5px;line-height:1.7;text-align:center">
+  <b style="color:#0f172a">엘루툴즈 (Elloo Tools)</b> · 공식 사이트 <a href="https://ellootools.com" style="color:#0e5b48;font-weight:700;text-decoration:underline">ellootools.com</a> · 문의 <a href="mailto:ellootools@gmail.com" style="color:#0e5b48;text-decoration:underline">ellootools@gmail.com</a>
+</div>
+<!--/ELLOO-BRAND-FOOTER-->
+</body>
+</html>

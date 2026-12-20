@@ -1,0 +1,1976 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>공구입금킷 GroupPayKit — 공구 주문·은행 입금 자동 대조 · 미입금 독촉 문자 · 송장 CSV · A4 발송 대장</title>
+<meta name="description" content="인스타·블로그 공구, 굿즈 제작, 동호회·모임 총무를 위한 입금 대조 도구. 구글폼·네이버폼 주문 목록과 은행 입금내역을 CSV·복붙으로 넣으면 주문자명·입금자명 자동 매칭(동명이인 구분·금액 오차 허용·부분입금/초과입금 탐지), 미입금자별 카톡·문자 독촉 문구, 입금확인자 송장 CSV, A4 공구 정산·발송 대장 인쇄까지 10초 만에 끝냅니다. 설치 0·서버 전송 0·외부 CDN 0.">
+<link rel="icon" type="image/webp" href="data:image/webp;base64,UklGRmAJAABXRUJQVlA4IFQJAACQMgCdASqgAKAAPjEWiUMiISEU2vVcIAMEsYBqCQm/iO4dKD5TzmrD/d/xHzC5nuz2eJ5gH6jdPnzLebL6W/QA/aXrWfQe8uH2TP7t/1P279pTVO1LemY9++1ugV9fv3P5Vcpuwz8wFjMK99ADxTtDr1b/5PcJ/XL/jdi30cv2ZOI0V0iKxePDonU7WH5YG12IbB9qqEU4T3+EmtXL5oM2mgyyCuNsG2wW3ExllTN9uEwVBfhbJbeoWCnvBEvTbbfmnsWA0c6gzh+/0VyxO6Xjl0sXuyI9uJM2RMf8Uaamqj9OHNWChc7OgILsqKeFfuXe++wv6D52WyV2Ye5DqqXyxJDCv+JOIpl9C6TyBOTRBod/iNKHEk/xoKIXSN6d1QOalUxgYu9vWhf5v83/AsUMsglIcVD+ypszKY8wBxez9w8t3kdkT5bUxGsEX4Ewqd2YgXoA+xKCRe+/UGw43jwHGuSg2OsBcl9/cJBBkUja266Vo2sofw+4ywSel0dbtYCz5fvkHAiqQm6PTj9reESTy3noPnRnAVi36gHWIAD+/t14AAB5FiWDW6cGRls6VBJS9PsLY8xntJR2OI51z/mMyHYZ4qDvDN8xlxleqKmwtbhqBcDzxWEqZ50BxVrO4dgYvefWunqOBQ4di/Dfz7sBrt/8xmQ7DPFRWyaXlV2cQ1n+rtRAqBlDjRrtogQTPks+Nkr0Kmo1a1w0qzSCo8lRLris/CNAqoUEJII63AGypYKXPS2w9SbQjPEWaQxNG8ulBTtqHKvdcx4tEhesT/K64MHTJ2BfeMnvi8m7flTL02smZOQuRNyXfl7Nt2p01wh8dLsfZ8F+3p7FtazoZu2ZUNbF8vIjXgLGOVjnpqTnRS8v+P29Myr9PEXGozuHnyp5cAbF4R6m7Nci10kbvHQnsIhSQcP59N1ceVplh9SfBRenM+V2MnIyDQoafISKLqmfXh4NAVaxa2aHg0Qm19krobE3Q5/zSE6eVhYqjnAy60iAGD7B5KDdckLqftH88Ys24KMAHgNqA+meSoXYtcLkWaqFjIyV8hyyItLwnrTEL9AOYwwGTQUk4a+ntLX1ufii52wbY4UOxhNjhVb/6INwXLLQY9+MSGqBvNO6T6eM6qj0vcwjC3KCCRYa8nV2OrtdO7DQ4ZoJ/RuWOu7tKIeVLFBAKJ1HxSq+a5MptIsCZX1yyUIAealIPL/GSK4UqR1KBvdOILI48N+91jF2Vaes6xVmABzfByIXcgJAAL5l7vWVM+a6t6sKZ/SYhpuUoqPLJUdyosXxjsoh/96BlHgsvHepjITfLbWWLZ/n8Z/xeXQrhDPZb7riJV02d0crQWZIARSOhBsq18mItTTGx0B6fO8OWu6qFwSWrVMnI2eoNCfUxeCAzBHLCaWb/c5cUKtH7X+z5hkz9n0HvMSQncDK8YaJb2yc3dzAH5/Qppek8B9dkbmFvj5Labf8hKYr1mgAtn3yOAXazqe+vOISVVLzhk9Z5ME7J41D/zcV9JpUSy3sKDaacxJ6lgHS9VZXfh4IICjo41I86haLJxsm7eL/fuLdrr6uMKEtugR/sanV2ftfV2kYdbFb7NWC0QfScVThuk3duxaQiEuL4jC3ntg3P4rtstzjY3THMnC5R/jgNP2lSd/RN3nzWepm7+CtVzDgzVgR1PbcjxwgW0dJ/BunbVDHR9HzpjrZSDSKY6JCG+NiYG35mx/IqrM7MYdmD2HrusmSUhTsy11sxPSWZ0H90j8wv1i47t7JaT8pYQy/BfyQxCsawZsnq6vV/vGjFepG09heakic+nGjY6wYvxLQXsDGuZVWAyVXtpuGi+Lv81559EnMeserwJlH9slq47RuFc9IlR1lz8nk/4Y/192tkdXi5eiRFZEicKKP9Q2W226059Zf/bLKARdVNLy1UK0W0wf108qmNJeOC6O8t9PCbJ0mcwEkFVLsyi8ivMw/Dp8yH51rTAoQogTfD72tJpkC7AMALmWI2eE3790kdSP+ffR5KkqqRpiodjM/oYyMDJwtGqypLuhQH6neXKT83WyTyfhVWfMGtUv5aHi3pjAeEKLwZUvCA3m23Q4mneGXCYmswZWgq9utyRqS+wiAGqRFw1Z/8JYCPTMNEtA5ZE3RKAlrVzBfe1UKEEQSPuamgHD+7P29O4I0+jP6sUNUADmHmwwodM62oemzCs39oP7tTis+rMv7ianA9g/l6L/9A6q4fiY+YF1naPkUX04nyqxglYuP2xA4oEAqnPCzKPxdRQuvz8CgBPYpAcyyouvZajMC0zON+QtyQjckjmf/kt9QjAPikuGneCkrpxZZyyfApm56aXXBZLmsa+PqSqWVnUW+AeAYQ2EhJD8tj4IyjBAGWqFe/Ig6NBeJIu5sYPfQZHtfmk7asE1UF1aWeLWPc032sZSrEl989sODQSTQ00DkLPFJ9YeJB0TULK8Nj1IyZ/sx0FCg0TePISwWTljR+OC/Ly7AxLODurrrpy1PfUZjFLbdvp7hJEXqWfSystLy1whvaqmbzMaBP/fi0eF37k8Y1p/9DAq3FisVvYYmjfsEQuWY0dKaUoNTPNHR3Az5KdB4mWSd89QNqNGyEj+diqafuNYN26qRXuNhh2Cd6aEKY5HhtZn688ToQICTblyU+eGesesyrVFngx3TgiOGCQx6JvWUbzJE27U5ynrPgOAuJzln5ynQi/4fsSIKsaFu9l2X9APZZb9h+cWlWYETgPlj7WkAZz9OByLvj/TfzaKu3UDJijM/K7fHXVsQoORfTSH3d/QmeKnZE+6b/o5zK0mlj2mGugslvrhIXtBF5L+tnVXL4DWbg+yrH/Ab5FVk/xQ5SxUsM7UbtLfLSVEUBgs57u+XliDdKetSv+zbBhw8kLD1QSoN8Epi//vDjM3vuagtZtqYIP9xKoYzShyenFzBl4NgJPZR5xn8JN9EXNbqO0lvL1+GbVF/y5Ui+W+n/RKl6J3nXfLIJUJVmbkosVYC4WDIHU3d5gTvzXLm3Xu9FMpN6KoIllnLwuYY5Rvz78vqgXPDG7ZnInLVI6BYyMq+FCA/OtvOgaKnAjaoP73/M0WD+4HwXyxKAa/Z/OAyr1nY7TSwDnvQIE7gw3CgCBF0Fm/OuhYc1RxfeTuoNp2fvfpwKIjPq/uA5+k2fe4gYHa9dpsuU7r9bZWDo5U6T3jAAAA=">
+<style>
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#eef2ef;color:#15261f;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;font-size:14px;line-height:1.55}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3{margin:0}
+a{color:#0e5b48}
+.wrap{max-width:1120px;margin:0 auto;padding:0 12px}
+.top{background:linear-gradient(160deg,#0a2d26 0%,#0f5645 55%,#1b7a63 100%);color:#fff;padding:16px 0 18px;margin-bottom:14px}
+.top .wrap{max-width:1120px}
+.brandline{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.brandlogo{width:42px;height:42px;border-radius:12px;background:#fff;display:inline-flex;align-items:center;justify-content:center;padding:2px;flex:0 0 auto;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.brandlogo img.elloo,.elloo{width:36px;height:36px;aspect-ratio:100/100;aspect-ratio:1/1;object-fit:contain;display:block;border-radius:8px}
+.brand{font-size:19px;font-weight:900;letter-spacing:-.01em}
+.branden{font-size:13px;font-weight:700;color:#bfe3d6;letter-spacing:.02em}
+.ver{font-size:11.5px;color:#9cccc0;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:2px 9px}
+.tag-demo{font-size:11.5px;font-weight:800;background:#ffcf5c;color:#3d2a00;border-radius:999px;padding:2px 10px}
+.top h1{font-size:22px;letter-spacing:-.02em;margin:10px 0 6px;line-height:1.3}
+.top .lead{margin:0 0 10px;color:#d9ece5;font-size:13.5px;line-height:1.65;max-width:920px}
+.top .lead b{color:#fff}
+.toprow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.privacy{font-size:12px;color:#b7dbcf;border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:3px 11px}
+.why{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.why>div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:11px;padding:9px 11px}
+.why b{display:block;font-size:12.5px;color:#fff}
+.why span{display:block;font-size:11.5px;color:#c6e0d7;line-height:1.5;margin-top:1px}
+.demo-banner{margin-top:10px;background:rgba(255,207,92,.14);border:1px solid rgba(255,207,92,.55);border-radius:11px;padding:9px 12px;font-size:12.5px;color:#fff3d6;line-height:1.6}
+.demo-banner b{color:#ffe39b}
+.card{background:#fff;border:1px solid #d9e2dd;border-radius:15px;padding:14px 16px 16px;margin:0 0 14px;box-shadow:0 1px 3px rgba(10,45,38,.05)}
+.card h2{font-size:17px;letter-spacing:-.01em;margin-bottom:4px;color:#0a2d26}
+.card .sub{margin:0 0 10px;font-size:12.5px;color:#5a6c64;line-height:1.6}
+.badge{display:inline-block;font-size:11.5px;font-weight:800;background:#e4f0ec;color:#0e5b48;border-radius:999px;padding:1px 9px;vertical-align:middle}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+fieldset{border:1px solid #dde6e1;border-radius:12px;padding:10px 12px 12px;margin:0;min-width:0}
+legend{font-size:12.5px;font-weight:800;padding:0 5px;color:#0e5b48}
+.field{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1 1 170px;margin-top:6px}
+.field label,.lbl{font-size:12px;font-weight:700;color:#3a4c44}
+input[type=text],input[type=email],input[type=date],input[type=month],input[type=number],select,textarea{width:100%;border:1px solid #c3d1ca;border-radius:9px;padding:8px 10px;font-size:14px;background:#fff;min-height:40px}
+textarea{resize:vertical;line-height:1.6;min-height:74px}
+input:focus,select:focus,textarea:focus{outline:2px solid #1b7a63;outline-offset:-1px;border-color:#1b7a63}
+button{cursor:pointer}
+.primary{background:#0e5b48;color:#fff;border:1px solid #0a4637;border-radius:10px;padding:9px 15px;font-weight:800;min-height:42px}
+.primary:hover{background:#0b4b3b}
+.ghost{background:#fff;color:#0e5b48;border:1px solid #b7cbc2;border-radius:10px;padding:8px 13px;font-weight:700;min-height:40px}
+.ghost:hover{background:#f1f7f4}
+.danger{background:#b0261c;color:#fff;border:1px solid #8f1d15;border-radius:10px;padding:8px 14px;font-weight:800;min-height:40px}
+.sm{padding:6px 11px;min-height:34px;font-size:12.5px;border-radius:9px}
+.btnlike{display:inline-flex;align-items:center;justify-content:center;background:#fff;color:#0e5b48;border:1px solid #b7cbc2;border-radius:10px;padding:8px 13px;font-weight:700;min-height:40px;cursor:pointer;font-size:13px}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hint{font-size:12px;color:#5a6c64;line-height:1.55}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chipbtn{border:1px solid #b7cbc2;background:#f4f9f6;color:#0e5b48;border-radius:999px;padding:6px 13px;font-weight:800;font-size:12.5px;min-height:34px}
+.chipbtn.on{background:#0e5b48;color:#fff;border-color:#0e5b48}
+details.summarybox{border:1px solid #dde6e1;border-radius:11px;padding:8px 12px;margin-top:8px;background:#f8fbf9}
+details.summarybox>summary{cursor:pointer;font-size:12.5px;font-weight:800;color:#0e5b48;padding:2px 0}
+details.summarybox .mapgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px 10px;margin-top:6px}
+details.summarybox .mapgrid .field{margin-top:2px}
+.kpi{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:4px 0 8px}
+.kpi>div{border:1px solid #d9e3dd;border-radius:12px;padding:9px 11px;background:#f8fbf9;min-width:0}
+.kpi b{display:block;font-size:11.5px;font-weight:800;color:#5a6c64}
+.kpi strong{display:block;font-size:18px;font-weight:900;letter-spacing:-.02em;color:#0a2d26;line-height:1.3;white-space:nowrap}
+.kpi span{display:block;font-size:11.5px;color:#5a6c64;line-height:1.4;word-break:keep-all}
+.kpi .k-paid{background:#eef8f1;border-color:#bfe0cb}.kpi .k-paid strong{color:#12693c}
+.kpi .k-warn{background:#fff8e8;border-color:#ecd9a4}.kpi .k-warn strong{color:#7a5a00}
+.kpi .k-bad{background:#fdf0ee;border-color:#eab7b0}.kpi .k-bad strong{color:#9b1c12}
+.kpi .k-gray{background:#f4f6f7;border-color:#d6dde2}
+.kpi .k-blue{background:#eef3fb;border-color:#c5d4ea}.kpi .k-blue strong{color:#1c3f73}
+.ledgerwrap{overflow-x:auto;margin-top:8px;border:1px solid #dde6e1;border-radius:11px}
+table.ledger{width:100%;border-collapse:collapse;font-size:12.5px;min-width:1040px}
+table.ledger th{background:#f1f7f4;color:#0e5b48;font-weight:800;text-align:left;padding:8px 8px;border-bottom:1px solid #d2e0d9;white-space:nowrap}
+table.ledger td{padding:7px 8px;border-bottom:1px solid #e6ede9;vertical-align:middle}
+table.ledger tr:last-child td{border-bottom:0}
+table.ledger td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+table.ledger td.mid{white-space:nowrap}
+table.ledger input.trk{min-height:32px;padding:4px 7px;font-size:12px;min-width:128px;border-radius:8px}
+table.ledger .actions{display:flex;gap:4px;flex-wrap:wrap;min-width:150px}
+table.ledger .actions button{padding:4px 8px;min-height:30px;font-size:11.5px;border-radius:8px;white-space:nowrap}
+table.ledger .who b{font-weight:800;color:#15261f}
+table.ledger .who small,.cellsub{display:block;font-size:11px;color:#62736b;line-height:1.45}
+.ledger-empty{padding:16px 10px;text-align:center;color:#62736b;font-size:12.5px}
+.st{display:inline-block;font-size:11.5px;font-weight:800;border-radius:999px;padding:1px 8px;border:1px solid transparent;white-space:nowrap}
+.st-paid{background:#e6f5ec;color:#12693c;border-color:#b6dcc4}
+.st-partial{background:#fff4d6;color:#7a5a00;border-color:#ecd28c}
+.st-over{background:#fdecea;color:#9b1c12;border-color:#f0b3ab}
+.st-ambiguous{background:#eaf0fb;color:#1c3f73;border-color:#b9cbe8}
+.st-unpaid{background:#f1f3f5;color:#4a5560;border-color:#cfd6dd}
+.st-detail{display:block;font-size:11px;color:#62736b;margin-top:2px;line-height:1.4}
+.st-detail.bad{color:#9b1c12;font-weight:700}
+.st-detail.ok{color:#12693c}
+.minihead{display:block;font-size:12.5px;font-weight:800;color:#0e5b48;margin:12px 0 4px}
+.unm-empty{padding:12px 10px;text-align:center;color:#62736b;font-size:12.5px}
+.unm-sel{min-height:32px;padding:4px 6px;font-size:12px;width:auto;min-width:196px}
+.cand{font-size:11px;color:#1c3f73;font-weight:700}
+.candchip{display:inline-block;background:#eaf0fb;border:1px solid #b9cbe8;color:#1c3f73;border-radius:999px;padding:1px 7px;font-size:11px;font-weight:800;margin:1px 3px 1px 0}
+.outbox{background:#f2f8f5;border:1px solid #cfe0d8;border-radius:11px;padding:10px 12px;margin:10px 0 6px;font-size:13px;line-height:1.65}
+.outbox b{color:#0a2d26}
+.infobox{margin-top:8px;background:#fff8e5;border:1px solid #ead9a4;border-radius:10px;padding:8px 11px;font-size:12.5px;color:#6a5208;line-height:1.6}
+.infobox.bad{background:#fdf0ee;border-color:#eab7b0;color:#8a1f15}
+.infobox.ok{background:#eef8f2;border-color:#b9dfc8;color:#175a34}
+.confirm{margin-top:10px;background:#fdf3f1;border:1px solid #eab7b0;border-radius:11px;padding:10px 12px;font-size:13px;color:#7c1b12}
+.confirm .row{margin-top:6px}
+.lockcard{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;border:1px dashed #cdd9d3;border-radius:11px;padding:9px 12px;margin-top:8px;background:#f8faf9}
+.lockcard .lk-t b{display:block;font-size:13px;color:#0a2d26}
+.lockcard .lk-d{display:block;font-size:12px;color:#62736b;line-height:1.5}
+.disc{max-width:1120px;margin:-2px auto 22px;padding:0 14px;font-size:11.5px;color:#5a6c64;line-height:1.65}
+.disc b{color:#33463e}
+#printRoot{margin:0 auto 30px;max-width:1120px;padding:0 12px}
+.previewHead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 0 8px}
+.previewHead h2{font-size:17px;color:#0a2d26}
+#sheetHost{display:flex;flex-direction:column;gap:10px;align-items:center}
+.sheetWrap{width:100%;overflow-x:auto;display:flex;justify-content:center}
+.sheet{width:210mm;min-height:297mm;background:#fff;color:#111;box-sizing:border-box;padding:13mm 13mm 12mm;position:relative;box-shadow:0 2px 10px rgba(15,30,60,.14);font-family:-apple-system,"Malgun Gothic","Noto Sans KR",sans-serif;font-size:8.6pt;line-height:1.45;flex:0 0 auto}
+.sh-camp{font-size:15pt;font-weight:900;letter-spacing:-.01em;color:#0a2d26}
+.sh-meta{font-size:8.4pt;color:#333;margin-top:1.5mm;line-height:1.55}
+.sh-title{font-size:19pt;font-weight:900;letter-spacing:.06em;margin:2.5mm 0 2mm;text-align:left;color:#0a2d26;border-bottom:2px solid #0a2d26;padding-bottom:1.4mm}
+.sh-kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:1.6mm;margin:2mm 0 2.4mm}
+.sh-kpis div{border:1px solid #bbb;border-radius:1.4mm;padding:1.4mm 1.8mm;background:#f6f6f6}
+.sh-kpis b{display:block;font-size:7.2pt;color:#444;font-weight:700}
+.sh-kpis strong{display:block;font-size:10.5pt;font-weight:900;color:#111;line-height:1.25}
+.sh-kpis span{display:block;font-size:7.2pt;color:#444}
+.sh-tbl{width:100%;border-collapse:collapse;font-size:7.6pt;table-layout:fixed}
+.sh-tbl th{border:1px solid #777;background:#e9e9e9;padding:1.1mm 1.2mm;font-weight:800;text-align:left;white-space:nowrap}
+.sh-tbl td{border:1px solid #999;padding:1.1mm 1.2mm;vertical-align:top;word-break:break-all;overflow-wrap:anywhere}
+.sh-tbl .c-no{width:15mm}.sh-tbl .c-who{width:28mm}.sh-tbl .c-opt{width:36mm}.sh-tbl .c-amt{width:19mm;text-align:right}
+.sh-tbl .c-st{width:22mm}.sh-tbl .c-paid{width:19mm;text-align:right}.sh-tbl .c-trk{width:25mm}.sh-tbl .c-ct{width:32mm}
+.sh-tbl td.r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sh-tbl td b{font-weight:800}
+.sh-unm{margin-top:2.4mm;border-top:1px solid #333;padding-top:1.6mm;font-size:8pt;line-height:1.55}
+.sh-unm b{letter-spacing:.04em}
+.sh-note{margin-top:2.2mm;font-size:7.6pt;color:#333;line-height:1.55;border-top:1px dashed #888;padding-top:1.4mm;white-space:pre-line}
+.sh-wm{position:absolute;left:0;right:0;top:45%;text-align:center;font-size:32pt;font-weight:900;color:rgba(176,32,22,.2);transform:rotate(-28deg);pointer-events:none;letter-spacing:.04em;font-family:-apple-system,"Malgun Gothic",sans-serif;white-space:nowrap}
+.pwm{display:none}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:#0a2d26;color:#fff;padding:9px 16px;border-radius:999px;font-size:13px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;z-index:999;max-width:92vw;text-align:center;box-shadow:0 6px 18px rgba(10,20,40,.3)}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.tbsib{max-width:1120px;margin:22px auto 0;padding:0 12px 40px;font-family:inherit;color:#14212b}
+.tbsib h2{font-size:15px;margin:0 0 6px;color:#14212b}
+.tbsib .tbsib-lead{font-size:12.5px;color:#67788a;line-height:1.6;margin:0 0 10px}
+.tbsib .tbsib-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tbsib a.tbsib-item{display:block;min-width:0;border:1px solid #dce4ec;border-radius:12px;background:#fff;padding:11px 13px;text-decoration:none;color:inherit}
+.tbsib a.tbsib-item:hover,.tbsib a.tbsib-item:focus-visible{border-color:#0e5b48}
+.tbsib a.tbsib-item b{display:block;font-size:13.5px;line-height:1.35;color:#14212b}
+.tbsib a.tbsib-item span{display:block;font-size:12px;line-height:1.55;color:#67788a;margin-top:2px}
+@media (max-width:900px){
+  .why{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kpi{grid-template-columns:repeat(3,minmax(0,1fr))}
+  details.summarybox .mapgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:620px){
+  .grid2{grid-template-columns:1fr}
+  .top h1{font-size:18px}
+  .card{padding:12px 12px 14px}
+  .tbsib .tbsib-grid{grid-template-columns:1fr}
+  .field{flex:1 1 100%}
+  .row .field[style]{flex:1 1 100% !important}
+  .kpi{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sheetWrap{justify-content:flex-start}
+  table.ledger{min-width:980px}
+}
+@media print{
+  @page{size:A4;margin:0}
+  html,body{background:#fff !important}
+  body > *:not(#printRoot){display:none !important}
+  #printRoot{display:block !important;max-width:none;margin:0;padding:0}
+  #printRoot .no-print{display:none !important}
+  #sheetHost{display:block}
+  .sheetWrap{display:block;overflow:visible;width:auto;margin:0}
+  .sheet{width:210mm;min-height:290mm;margin:0;box-shadow:none;border:0;transform:none}
+  .sheet .sh-wm{display:none}
+  .pwm{display:block;position:fixed;left:0;right:0;top:46%;text-align:center;font-size:34pt;font-weight:900;color:rgba(176,32,22,.22);transform:rotate(-28deg);pointer-events:none;z-index:99;letter-spacing:.04em;font-family:-apple-system,"Malgun Gothic",sans-serif;white-space:nowrap}
+}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="wrap">
+    <div class="brandline">
+      <span class="brandlogo"><img class="elloo" id="ellooImg" src="data:image/webp;base64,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" width="36" height="36" alt="엘루 Elloo 로고"></span>
+      <span class="brand">공구입금킷</span>
+      <span class="branden">GroupPayKit</span>
+      <span class="ver">v1.0 · 공구 입금 대조</span>
+      <!--DEMO-ONLY--><span class="tag-demo">체험판</span><!--/DEMO-ONLY-->
+    </div>
+    <h1>공구 입금 대조, 엑셀 대신 10초 만에</h1>
+    <p class="lead">구글폼·네이버폼 <b>주문 목록</b>과 은행 <b>입금내역</b>을 붙여 넣으면 <b>주문자명·입금자명을 자동 대조</b>합니다. 동명이인 구분 · 금액 오차 허용 · 부분입금/초과입금 탐지 → <b>미입금자별 카톡·문자 독촉 문구</b> → 입금확인자 <b>송장 CSV</b> → <b>A4 공구 정산·발송 대장</b>까지. 설치 0 · 서버 전송 0 · 이 브라우저에서만 저장.</p>
+    <div class="toprow">
+      <span class="privacy">설치 0 · 회원가입 0 · 서버 전송 0 · 입력 내용은 이 브라우저(localStorage)에만</span>
+      <button class="ghost sm" id="sampleBtn" type="button">예시 불러오기</button>
+    </div>
+    <div class="why">
+      <div><b>주문·입금 자동 대조</b><span>이름+금액 매칭 · 동명이인 · 오차 허용 · 부분/초과</span></div>
+      <div><b>미입금 독촉 문구</b><span>개인별 카톡·문자 원클릭 복사 · 전체 독촉</span></div>
+      <div><b>송장 CSV</b><span>입금확인자만 · CJ·우체국·로젠·한진 공용 열</span></div>
+      <div><b>A4 정산·발송 대장</b><span>정산 요약 + 주문 표 + 미확인 입금 · 인쇄·PDF</span></div>
+    </div>
+    <!--DEMO-ONLY-->
+    <div class="demo-banner" id="demoBanner"><b>체험판 안내</b> — 체험판은 <b>주문 6건·입금 내역 6건</b>까지 불러올 수 있고, 인쇄물에 <b>워터마크</b>가 표시되며, <b>정산 CSV·송장 CSV·JSON 백업</b>이 잠깁니다. <b>정식판(크티 9,000원 · 1회 결제)</b>은 주문·입금 무제한, 워터마크 0, CSV·JSON 백업을 제공합니다. <button class="sm ghost" id="demoReset" type="button">처음부터 시작</button><a href="https://ctee.kr/item/store/130820" target="_blank" rel="noopener" style="display:inline-block;margin-left:8px;font-weight:800;text-decoration:underline;white-space:nowrap;color:#0e5b48">정식판 구매 — 9,000원 →</a></div>
+    <!--/DEMO-ONLY-->
+  </div>
+</header>
+
+<section class="card" id="settingsCard">
+  <h2>① 공구 정보 — 공구명 · 입금 계좌 · 마감일</h2>
+  <p class="sub">독촉 문구·대장에 들어가는 공구 기본 정보입니다. 입력 즉시 자동 저장됩니다.</p>
+  <div class="row">
+    <div class="field" style="flex:2 1 260px"><label for="campName">공구 이름</label><input type="text" id="campName" maxlength="60" placeholder="예: 2026 겨울 니트 공구" autocomplete="off"></div>
+    <div class="field" style="flex:0 1 150px"><label for="dueDate">입금 마감일</label><input type="date" id="dueDate"></div>
+    <div class="field" style="flex:1 1 130px"><label for="bankName">은행</label><input type="text" id="bankName" maxlength="20" placeholder="예: 국민은행" autocomplete="off"></div>
+    <div class="field" style="flex:1 1 190px"><label for="accountNo">계좌번호</label><input type="text" id="accountNo" maxlength="40" placeholder="예: 123456-78-901234" autocomplete="off"></div>
+    <div class="field" style="flex:0 1 130px"><label for="holder">예금주</label><input type="text" id="holder" maxlength="30" placeholder="예: 김도현" autocomplete="off"></div>
+  </div>
+  <div class="row">
+    <div class="field" style="flex:1 1 280px"><label for="shipNote">배송 · 발송 안내</label><input type="text" id="shipNote" maxlength="120" placeholder="예: 12/26(토)부터 순차 발송 · 송장번호는 발송 후 문자로 안내" autocomplete="off"></div>
+    <div class="field" style="flex:1 1 200px"><label for="contact">문의 (카톡·전화)</label><input type="text" id="contact" maxlength="60" placeholder="예: 카카오톡 @겨울니트공구" autocomplete="off"></div>
+    <div class="field" style="flex:0 1 150px"><label for="tol">금액 허용 오차 (원)</label><input type="number" id="tol" min="0" max="10000" step="10" inputmode="numeric"></div>
+    <div class="chips" aria-label="허용 오차 빠른 선택">
+      <button type="button" class="chipbtn" data-tol="0">0원</button>
+      <button type="button" class="chipbtn" data-tol="10">±10원</button>
+      <button type="button" class="chipbtn" data-tol="100">±100원</button>
+      <button type="button" class="chipbtn" data-tol="500">±500원</button>
+    </div>
+  </div>
+  <p class="hint" id="tolHint"></p>
+</section>
+
+<section class="card" id="orderCard">
+  <h2>② 주문 목록 불러오기 <span class="badge">구글폼 · 네이버폼 CSV / 엑셀 복붙</span></h2>
+  <p class="sub">구글폼 응답 시트·네이버폼 엑셀에서 복사해 붙여넣거나 CSV 파일을 고르세요. 머리글(주문자·입금자명·옵션·합계·연락처·주소)을 자동으로 찾아 열을 맞춥니다. 머리글이 없으면 <b>주문자, 입금자명, 옵션/수량, 합계, 연락처, 주소</b> 순서로 읽습니다. 불러오면 기존 주문 목록은 교체됩니다.</p>
+  <div class="row">
+    <div class="field" style="flex:1 1 100%"><label for="orderText">주문 목록 붙여넣기 (CSV 또는 탭 구분)</label><textarea id="orderText" rows="5" spellcheck="false" placeholder="주문자,입금자명,옵션/수량,합계,연락처,주소&#10;김서연,김서연,네이비 M · 1개,29000,010-5550-0001,서울 송파구 올림픽로 10"></textarea></div>
+  </div>
+  <div class="row" style="margin-top:6px">
+    <button type="button" class="primary" id="orderImportBtn">주문 목록에 불러오기</button>
+    <label class="btnlike" for="orderFile">CSV 파일 고르기<input type="file" id="orderFile" accept=".csv,.tsv,.txt,text/csv,text/plain" class="visually-hidden"></label>
+    <span class="hint" id="orderImportInfo"></span>
+  </div>
+  <details class="summarybox" id="orderMapBox" hidden>
+    <summary>열 맞춤 설정 — 자동 인식 결과를 바꾸고 싶을 때</summary>
+    <div class="mapgrid">
+      <div class="field"><label for="om_name">주문자 열</label><select id="om_name"></select></div>
+      <div class="field"><label for="om_payer">입금자명 열</label><select id="om_payer"></select></div>
+      <div class="field"><label for="om_option">옵션/수량 열</label><select id="om_option"></select></div>
+      <div class="field"><label for="om_amount">합계(금액) 열</label><select id="om_amount"></select></div>
+      <div class="field"><label for="om_phone">연락처 열</label><select id="om_phone"></select></div>
+      <div class="field"><label for="om_addr">주소 열</label><select id="om_addr"></select></div>
+      <div class="field"><label for="om_memo">비고 · 요청 열</label><select id="om_memo"></select></div>
+      <div class="field" style="justify-content:flex-end"><button type="button" class="ghost sm" id="orderRemapBtn">이 설정으로 다시 불러오기</button></div>
+    </div>
+  </details>
+</section>
+
+<section class="card" id="depositCard">
+  <h2>③ 은행 입금내역 불러오기 <span class="badge">은행 CSV / 거래내역 복붙</span></h2>
+  <p class="sub">은행 인터넷뱅킹의 거래내역을 CSV로 받거나 표에서 복사해 붙여넣으세요. <b>입금일시·입금자명·입금액</b> 열을 자동으로 찾고, 출금 행과 금액 없는 행은 건너뜁니다. 머리글이 없으면 <b>입금일시, 입금자명, 입금액</b> 순서로 읽습니다.</p>
+  <div class="row">
+    <div class="field" style="flex:1 1 100%"><label for="depText">입금내역 붙여넣기 (CSV 또는 탭 구분)</label><textarea id="depText" rows="5" spellcheck="false" placeholder="입금일시,입금자명,입금액&#10;2026-12-18 09:12,김서연,29000&#10;2026-12-18 10:40,박준호,&quot;29,000&quot;"></textarea></div>
+  </div>
+  <div class="row" style="margin-top:6px">
+    <button type="button" class="primary" id="depImportBtn">입금내역 불러오기</button>
+    <label class="btnlike" for="depFile">CSV 파일 고르기<input type="file" id="depFile" accept=".csv,.tsv,.txt,text/csv,text/plain" class="visually-hidden"></label>
+    <span class="hint" id="depImportInfo"></span>
+  </div>
+  <details class="summarybox" id="depMapBox" hidden>
+    <summary>열 맞춤 설정 — 자동 인식 결과를 바꾸고 싶을 때</summary>
+    <div class="mapgrid">
+      <div class="field"><label for="dm_datetime">입금일시 열</label><select id="dm_datetime"></select></div>
+      <div class="field"><label for="dm_name">입금자명 열</label><select id="dm_name"></select></div>
+      <div class="field"><label for="dm_amount">입금액 열</label><select id="dm_amount"></select></div>
+      <div class="field"><label for="dm_memo">메모 · 적요 열</label><select id="dm_memo"></select></div>
+      <div class="field" style="justify-content:flex-end"><button type="button" class="ghost sm" id="depRemapBtn">이 설정으로 다시 불러오기</button></div>
+    </div>
+  </details>
+</section>
+
+<section class="card" id="matchCard">
+  <h2>④ 입금 대조 결과 <span class="badge">스마트 매칭</span></h2>
+  <p class="sub">이름이 같고 금액이 맞으면 자동으로 <b>입금확인</b>입니다. 같은 이름의 주문이 여러 건이면 <b>확인필요</b>로 두고 아래 [미확인 입금]에서 직접 연결합니다. 부분입금·초과입금은 빨간 글씨로 차액을 알려 줍니다.</p>
+  <div class="kpi" id="kpi"></div>
+  <div class="row">
+    <div class="field" style="flex:0 1 190px"><label for="statusFilter">상태 필터</label>
+      <select id="statusFilter">
+        <option value="all">전체</option>
+        <option value="unpaid">미입금</option>
+        <option value="partial">부분입금</option>
+        <option value="over">초과입금</option>
+        <option value="ambiguous">확인필요</option>
+        <option value="paid">입금확인</option>
+      </select>
+    </div>
+    <div class="field" style="flex:1 1 220px"><label for="orderSearch">검색</label><input type="text" id="orderSearch" maxlength="40" placeholder="주문자 · 입금자명 · 옵션 · 송장번호" autocomplete="off"></div>
+    <span class="hint" id="matchInfo"></span>
+  </div>
+  <div class="ledgerwrap">
+    <table class="ledger" id="orderTable">
+      <thead>
+        <tr><th>번호</th><th>주문자 · 입금자명</th><th>옵션/수량</th><th>합계</th><th>입금상태</th><th>입금 내역 · 차액</th><th>송장번호</th><th>관리</th></tr>
+      </thead>
+      <tbody id="orderBody"></tbody>
+    </table>
+  </div>
+  <b class="minihead">미확인 입금 — 주문을 찾지 못했거나 직접 연결할 입금</b>
+  <div class="ledgerwrap" style="margin-top:0">
+    <table class="ledger" id="unmTable" style="min-width:760px">
+      <thead>
+        <tr><th>입금일시</th><th>입금자명</th><th>금액</th><th>메모</th><th>후보 주문 · 수동 연결</th></tr>
+      </thead>
+      <tbody id="unmBody"></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="card" id="msgCard">
+  <h2>⑤ 미입금 독촉 · 발송 안내 문구</h2>
+  <p class="sub">미입금자에게 보낼 <b>품목·금액·계좌·마감기한</b>이 들어간 맞춤 독촉 문구와 입금확인자에게 보낼 <b>발송 안내</b> 문구를 만듭니다. 표의 [독촉 카톡]·[독촉 문자]·[발송 안내] 버튼으로 바로 복사할 수도 있습니다.</p>
+  <div class="row">
+    <div class="field" style="flex:1 1 260px"><label for="msgOrder">주문 선택</label><select id="msgOrder"></select></div>
+    <div class="field" style="flex:1 1 240px"><label for="msgKind">문구 종류</label>
+      <select id="msgKind">
+        <option value="dun_kakao">미입금 독촉 — 카톡용 (이모지)</option>
+        <option value="dun_sms">미입금 독촉 — 문자용 (간결)</option>
+        <option value="ship_kakao">발송 안내 — 카톡용</option>
+        <option value="ship_sms">발송 안내 — 문자용</option>
+      </select>
+    </div>
+  </div>
+  <div class="row" style="margin-top:6px">
+    <button type="button" class="primary" id="msgCopyBtn">이 문구 복사</button>
+    <button type="button" class="ghost" id="msgBulkBtn">미입금자 전체 — 문자 독촉 한 번에 복사</button>
+  </div>
+  <div class="field"><label for="msgPreview">문구 미리보기</label><textarea id="msgPreview" rows="10" readonly spellcheck="false"></textarea></div>
+  <p class="hint" id="msgHint"></p>
+</section>
+
+<section class="card" id="printCard">
+  <h2>⑥ A4 공구 정산 · 발송 대장 인쇄</h2>
+  <p class="sub">공구 요약(총 주문·입금확인·부분/초과·미입금·미확인 입금)과 주문 표(상태·입금액·송장번호·연락처/주소)를 A4 한 장으로 인쇄합니다. 인쇄 대화상자에서 용지 <b>A4</b>·여백 <b>없음</b>·배율 <b>100%</b>로 인쇄하거나 ‘PDF로 저장’을 고르세요. 미리보기는 페이지 맨 아래에 있습니다.</p>
+  <div class="row">
+    <button type="button" class="primary" id="printBtn">A4 대장 인쇄 / PDF 저장</button>
+    <span class="hint" id="printInfo"></span>
+  </div>
+  <div class="infobox" id="fitWarn" hidden></div>
+  <ul class="hint" style="margin:8px 0 0;padding-left:18px">
+    <li>송장번호는 ④ 입금 대조 결과 표의 <b>송장번호</b> 칸에 입력하면 대장과 송장 CSV에 함께 들어갑니다.</li>
+    <li>[송장 CSV 저장]으로 입금확인 주문만 모아 택배사 대량등록 양식(CJ·우체국·로젠·한진 공용 열)에 붙여넣을 수 있습니다.</li>
+  </ul>
+</section>
+
+<section class="card" id="dataCard">
+  <h2>⑦ 저장 · 백업 · 초기화</h2>
+  <p class="sub">모든 자료는 이 브라우저(localStorage)에만 있습니다. 다른 기기로 옮기거나 브라우저 기록을 지우기 전에 백업하세요. CSV는 UTF-8 BOM과 수식 주입 방어가 들어간 엑셀용 파일로 내려받습니다.</p>
+  
+
+  <!--DEMO-ONLY-->
+  <div class="lockcard" id="csvCard"><div class="lk-t"><b>CSV 저장 — 정산내역</b><span class="lk-d">CSV 저장은 정식판 기능입니다(크티 9,000원). 주문·입금 상태·차액·송장번호를 UTF-8 BOM과 수식 주입 방어가 들어간 엑셀용 CSV로 내려받습니다.</span></div><button type="button" class="ghost sm" data-lock="csv">CSV 저장</button></div>
+  <div class="lockcard" id="shipCsvCard"><div class="lk-t"><b>송장 CSV — 입금확인 주문</b><span class="lk-d">송장 CSV 저장은 정식판 기능입니다(크티 9,000원). 입금확인 주문만 골라 택배사 대량등록 양식(공용 열)으로 내려받습니다.</span></div><button type="button" class="ghost sm" data-lock="shipcsv">송장 CSV 저장</button></div>
+  <div class="lockcard" id="jsonCard"><div class="lk-t"><b>JSON 백업 · 복원</b><span class="lk-d">JSON 백업·복원은 정식판 기능입니다(크티 9,000원).</span></div><button type="button" class="ghost sm" data-lock="json">JSON 백업</button></div>
+  <!--/DEMO-ONLY-->
+  <div class="row" style="margin-top:10px">
+    <button type="button" class="ghost" id="resetBtn">전체 초기화</button>
+    <span class="hint" style="margin:0">두 번 확인합니다.</span>
+  </div>
+  <div class="confirm" id="resetConfirm" hidden>
+    <b>정말 모든 데이터를 지울까요?</b> 공구 정보·주문 목록·입금 내역·송장번호가 모두 삭제됩니다.
+    <div class="row"><button type="button" class="danger" id="resetYes">삭제</button><button type="button" class="ghost" id="resetNo">취소</button></div>
+  </div>
+</section>
+
+<p class="disc" id="discBottom"><b>입금 대조는 이름과 금액을 기준으로 한 자동 분류이며, 실제 입금 여부는 은행 계좌 잔액으로 최종 확인하세요.</b> 같은 이름의 주문이 여러 건이면 자동으로 확정하지 않고 ‘확인필요’로 표시하며, 입금자명이 다른 경우 [미확인 입금]에서 직접 연결할 수 있습니다. 화면에 보이는 계좌번호는 예시이며 실제 계좌와 무관합니다. 입력한 내용은 이 브라우저(localStorage)에만 저장되며 서버로 전송되지 않습니다.</p>
+</div>
+
+<div id="printRoot">
+  <div class="previewHead no-print"><h2>A4 공구 정산 · 발송 대장 미리보기</h2><button type="button" class="primary sm" id="printBtn2">A4 대장 인쇄 / PDF 저장</button></div>
+  <div id="sheetHost"></div>
+  <!--DEMO-ONLY--><div class="pwm" aria-hidden="true">체험판 — 공구입금킷 정식판 아님</div><!--/DEMO-ONLY-->
+</div>
+
+<!--DEMO-ONLY-->
+<section id="notify" style="max-width:1120px;margin:18px auto 0;padding:0 12px 44px;font-family:inherit">
+  <div style="border:1px solid #d9e3ee;border-radius:14px;background:#f7fafd;padding:16px;font-family:inherit">
+    <h2 style="font-size:16px;margin:0 0 6px;color:#0f172a">정식판 구매 — 9,000원</h2>
+    <p style="font-size:13px;color:#475569;line-height:1.6;margin:0 0 12px">지금 바로 구매할 수 있습니다. <b>1회 결제 · 평생 사용</b> — 체험판의 모든 제한과 워터마크가 사라집니다.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <a href="https://ctee.kr/item/store/130820" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:10px;background:#0e5b48;color:#fff;font-size:14px;font-weight:800;text-decoration:none">크티에서 구매 — 9,000원 (즉시 다운로드) →</a>
+      <a href="https://code-market.kr/resources/공구입금킷-인스타-굿즈-공구-입금-대조-미입금-독촉-송장-csv-a4-대장-qp20" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid #c2d0dd;background:#fff;color:#0f172a;font-size:13.5px;font-weight:700;text-decoration:none">코드마켓에서 보기</a>
+    </div>
+    <p style="font-size:12px;color:#64748b;line-height:1.5;margin:10px 0 0">크티: 결제 즉시 다운로드 · 코드마켓: 결제 확인 후 평일 24시간 이내 판매자 전달 · 문의·환불은 판매처 규정 기준입니다.</p>
+  </div>
+</section>
+<script>
+window.__GP_DEMO__ = {
+  maxOrders: 6,
+  maxDeposits: 6,
+  lockLabel: '체험판 잠금',
+  wm: '체험판 — 공구입금킷 정식판 아님',
+  msg: {
+    orders: '체험판은 주문을 6건까지 불러올 수 있습니다. 정식판(12,000원)은 무제한입니다.',
+    deposits: '체험판은 입금 내역을 6건까지 불러올 수 있습니다. 정식판(12,000원)은 무제한입니다.',
+    csv: 'CSV 저장은 정식판 기능입니다(크티 9,000원). 체험판에서는 잠겨 있습니다.',
+    shipcsv: '송장 CSV 저장은 정식판 기능입니다(크티 9,000원). 체험판에서는 잠겨 있습니다.',
+    json: 'JSON 백업·복원은 정식판 기능입니다(크티 9,000원).',
+    lock: '정식판 기능입니다(크티 9,000원).'
+  }
+};
+</script>
+<!--/DEMO-ONLY-->
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* 공구입금킷 GroupPayKit v1.0 — 단일 HTML, 서버 전송 0, localStorage 저장 */
+(function(){
+'use strict';
+var DEMO = true;
+var CFG = window['__GP_DEMO'+'__'] || {};
+var LIM_ORDERS = CFG.maxOrders || 99999;
+var LIM_DEPOSITS = CFG.maxDeposits || 99999;
+var WM = CFG.wm || '';
+var MSG = CFG.msg || {};
+var LS_FORM = 'grouppay_v1_form';
+var LS_ORDERS = 'grouppay_v1_orders';
+var LS_DEPOSITS = 'grouppay_v1_deposits';
+var STL = { paid: '입금확인', partial: '부분입금', over: '초과입금', ambiguous: '확인필요', unpaid: '미입금' };
+var BULK_SEP = '\n\n────────────\n\n';
+
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
+function pad2(n){ return (n < 10 ? '0' : '') + n; }
+function num(n){ var v = Math.round(Number(n) || 0); return String(v).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+function toInt(v){
+  if(v == null) return 0;
+  var s = String(v).replace(/[,\s원₩]/g, '');
+  if(!s) return 0;
+  var n = parseFloat(s);
+  if(!isFinite(n)) return 0;
+  return Math.trunc(n);
+}
+function isYmd(s){ return /^\d{4}-\d{2}-\d{2}$/.test(String(s || '')); }
+function utc(ymd){ var p = String(ymd).split('-'); return Date.UTC(+p[0], +p[1] - 1, +p[2]); }
+function diffDays(a, b){ return Math.round((utc(b) - utc(a)) / 86400000); }
+function addDays(ymd, n){
+  var d = new Date(utc(ymd) + n * 86400000);
+  return d.getUTCFullYear() + '-' + pad2(d.getUTCMonth() + 1) + '-' + pad2(d.getUTCDate());
+}
+function todayYmd(){
+  var d = new Date();
+  return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+}
+function nowStr(){
+  var d = new Date();
+  return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+}
+function koDate(ymd){
+  if(!isYmd(ymd)) return '';
+  var p = String(ymd).split('-');
+  return (+p[0]) + '년 ' + (+p[1]) + '월 ' + (+p[2]) + '일';
+}
+function weekdayKo(ymd){
+  var p = String(ymd).split('-');
+  return ['일','월','화','수','목','금','토'][new Date(+p[0], +p[1] - 1, +p[2]).getDay()];
+}
+function shortDt(dt){
+  var s = String(dt || '').trim();
+  return s.replace(/^\d{4}-/, '');
+}
+
+/* ================= 이름 정규화 · 매칭 도우미 ================= */
+function nn(s){
+  var t = String(s == null ? '' : s).toLowerCase();
+  t = t.replace(/\([^)]*\)/g, '').replace(/주식회사|㈜|\(주\)/g, '');
+  t = t.replace(/[\s\-_.]/g, '');
+  t = t.replace(/님$/, '');
+  return t;
+}
+function maskMatch(a, b){
+  if(!a || !b || a.length !== b.length) return false;
+  for(var i = 0; i < a.length; i++){
+    if(a[i] === '*' || a[i] === '＊') continue;
+    if(a[i] !== b[i]) return false;
+  }
+  return true;
+}
+function nameMatch(a, b){
+  var x = nn(a), y = nn(b);
+  if(!x || !y) return false;
+  if(x === y) return true;
+  var hx = /[*＊]/.test(x), hy = /[*＊]/.test(y);
+  if(hx && !hy && maskMatch(x, y)) return true;
+  if(hy && !hx && maskMatch(y, x)) return true;
+  return false;
+}
+function payerName(o){ return String(o.payer || '').trim() || String(o.name || '').trim(); }
+function cmpDep(a, b){
+  var x = String(a.datetime || ''), y = String(b.datetime || '');
+  if(x !== y) return x < y ? -1 : 1;
+  return String(a.id) < String(b.id) ? -1 : (String(a.id) > String(b.id) ? 1 : 0);
+}
+function parseQty(opt){
+  var s = String(opt || '');
+  var m = s.match(/(\d+)\s*개/);
+  if(m){
+    var n = parseInt(m[1], 10);
+    if(n >= 1 && n <= 999) return n;
+  }
+  return 1;
+}
+
+/* ================= 상태 ================= */
+function defaultSettings(){
+  return { campName: '', bankName: '', accountNo: '', holder: '', dueDate: addDays(todayYmd(), 5),
+    shipNote: '', contact: '', tol: 0 };
+}
+function defaultState(){
+  return { form: defaultSettings(), orders: [], deposits: [] };
+}
+function normalizeSettings(src){
+  var f = defaultSettings();
+  if(src && typeof src === 'object'){
+    ['campName','bankName','accountNo','holder','shipNote','contact'].forEach(function(k){
+      if(typeof src[k] === 'string') f[k] = src[k].slice(0, 160);
+    });
+    if(isYmd(src.dueDate)) f.dueDate = src.dueDate;
+    f.tol = Math.min(10000, Math.max(0, toInt(src.tol)));
+  }
+  return f;
+}
+function normalizeOrder(o, i){
+  o = (o && typeof o === 'object') ? o : {};
+  var links = [];
+  if(Array.isArray(o.links)){
+    o.links.forEach(function(x){
+      var s = String(x == null ? '' : x).slice(0, 60);
+      if(s && links.indexOf(s) < 0) links.push(s);
+    });
+  }
+  return {
+    id: (typeof o.id === 'string' && o.id) ? o.id.slice(0, 60) : ('o' + i),
+    no: (typeof o.no === 'string' && o.no) ? o.no.slice(0, 30) : ('GP-' + ('000' + (i + 1)).slice(-3)),
+    name: String(o.name == null ? '' : o.name).slice(0, 80),
+    payer: String(o.payer == null ? '' : o.payer).slice(0, 80),
+    option: String(o.option == null ? '' : o.option).slice(0, 200),
+    amount: Math.max(0, toInt(o.amount)),
+    phone: String(o.phone == null ? '' : o.phone).slice(0, 40),
+    addr: String(o.addr == null ? '' : o.addr).slice(0, 240),
+    memo: String(o.memo == null ? '' : o.memo).slice(0, 200),
+    tracking: String(o.tracking == null ? '' : o.tracking).slice(0, 40),
+    links: links,
+    forcePaid: !!o.forcePaid
+  };
+}
+function normalizeOrders(arr){
+  if(!Array.isArray(arr)) return [];
+  var out = [];
+  arr.forEach(function(o, i){
+    if(!o || typeof o !== 'object') return;
+    out.push(normalizeOrder(o, i));
+  });
+  return out;
+}
+function normalizeDeposit(d, i){
+  d = (d && typeof d === 'object') ? d : {};
+  return {
+    id: (typeof d.id === 'string' && d.id) ? d.id.slice(0, 60) : ('d' + i),
+    datetime: String(d.datetime == null ? '' : d.datetime).slice(0, 40),
+    name: String(d.name == null ? '' : d.name).slice(0, 80),
+    amount: Math.max(0, toInt(d.amount)),
+    memo: String(d.memo == null ? '' : d.memo).slice(0, 120)
+  };
+}
+function normalizeDeposits(arr){
+  if(!Array.isArray(arr)) return [];
+  var out = [];
+  arr.forEach(function(d, i){
+    if(!d || typeof d !== 'object') return;
+    var nd = normalizeDeposit(d, i);
+    if(nd.amount > 0) out.push(nd);
+  });
+  return out;
+}
+
+var S = defaultState();
+var LAST_COPY = '';
+var toastTimer = null;
+
+/* ================= 테이블 파서 (CSV · TSV · 따옴표) ================= */
+function splitTable(text){
+  var t = String(text == null ? '' : text).replace(/^\ufeff/, '').replace(/\r\n?/g, '\n');
+  if(!t.trim()) return [];
+  var tabs = 0, commas = 0;
+  t.split('\n').slice(0, 8).forEach(function(l){
+    tabs += (l.split('\t').length - 1);
+    commas += (l.split(',').length - 1);
+  });
+  var delim = tabs > commas ? '\t' : ',';
+  var rows = [], row = [], cur = '', inQ = false;
+  for(var i = 0; i < t.length; i++){
+    var ch = t.charAt(i);
+    if(inQ){
+      if(ch === '"'){
+        if(t.charAt(i + 1) === '"'){ cur += '"'; i++; }
+        else inQ = false;
+      } else cur += ch;
+    } else {
+      if(ch === '"' && cur === ''){ inQ = true; }
+      else if(ch === delim){ row.push(cur); cur = ''; }
+      else if(ch === '\n'){
+        row.push(cur); rows.push(row); row = []; cur = '';
+      } else cur += ch;
+    }
+  }
+  if(cur !== '' || row.length){ row.push(cur); rows.push(row); }
+  return rows.map(function(r){ return r.map(function(c){ return String(c == null ? '' : c).trim(); }); })
+    .filter(function(r){ return r.some(function(c){ return c !== ''; }); });
+}
+
+var ORDER_HINT = ['주문자','이름','성명','신청자','신청인','입금자','예금주','옵션','상품','품목','선택','합계','금액','결제','연락처','전화','휴대폰','주소','배송','비고','메모','요청','수량','타임스탬프','신청일','주문일','닉네임','가격'];
+var ORDER_KEYS = {
+  name: ['주문자명','주문자','신청자','신청인','이름','성명','닉네임'],
+  payer: ['입금자명','입금자','예금주','송금자','송금인'],
+  option: ['옵션/수량','옵션·수량','옵션','상품명','상품','품목','선택','구매옵션','주문상품'],
+  amount: ['합계','총금액','결제금액','주문금액','금액','입금액','가격','총액'],
+  phone: ['연락처','전화번호','휴대폰','전화','핸드폰'],
+  addr: ['주소','배송지','배송주소'],
+  memo: ['비고','메모','요청사항','참고','요청']
+};
+var DEP_HINT = ['입금일시','거래일시','입금일','거래일','일시','날짜','입금자','예금주','송금','적요','입금','출금','잔액','금액','메모','비고','거래'];
+var DEP_KEYS = {
+  datetime: ['거래일시','입금일시','입금일','거래일','일시','날짜','시간'],
+  name: ['입금자명','입금자','예금주','송금인','송금자','의뢰인','이름','거래자','적요','내용'],
+  amount: ['입금액','입금금액','맡기신금액','맡기신 금액','입금','금액','거래금액'],
+  memo: ['메모','비고','적요','내용']
+};
+function isHeaderRow(cells, hints){
+  return cells.some(function(c){
+    var s = String(c || '');
+    if(!s || /^[\d,.\-\s원%]+$/.test(s)) return false;
+    return hints.some(function(h){ return s.indexOf(h) >= 0; });
+  });
+}
+function autoMap(headers, keys){
+  var map = {};
+  Object.keys(keys).forEach(function(field){
+    map[field] = null;
+    var ks = keys[field];
+    for(var i = 0; i < ks.length && map[field] === null; i++){
+      for(var j = 0; j < headers.length; j++){
+        var h = String(headers[j] || '').toLowerCase();
+        if(h && h.indexOf(ks[i].toLowerCase()) >= 0){ map[field] = j; break; }
+      }
+    }
+  });
+  return map;
+}
+function defaultOrderMap(n){
+  var m = {};
+  var keys = ['name','payer','option','amount','phone','addr','memo'];
+  keys.forEach(function(k, i){ m[k] = i < n ? i : null; });
+  return m;
+}
+function defaultDepMap(n){
+  if(n >= 3) return { datetime: 0, name: 1, amount: 2, memo: n >= 4 ? 3 : null };
+  if(n === 2) return { datetime: null, name: 0, amount: 1, memo: null };
+  return { datetime: null, name: null, amount: null, memo: null };
+}
+function parseOrdersTable(text){
+  var rows = splitTable(text);
+  if(!rows.length) return null;
+  var header = isHeaderRow(rows[0], ORDER_HINT);
+  var headers, data;
+  if(header){
+    headers = rows[0].map(function(h, i){ return h || ('열' + (i + 1)); });
+    data = rows.slice(1);
+  } else {
+    var n = 0;
+    rows.forEach(function(r){ if(r.length > n) n = r.length; });
+    headers = [];
+    for(var i = 0; i < n; i++) headers.push('열' + (i + 1));
+    data = rows;
+  }
+  var map = header ? autoMap(headers, ORDER_KEYS) : defaultOrderMap(headers.length);
+  return { header: header, headers: headers, rows: data, map: map };
+}
+function parseDepositsTable(text){
+  var rows = splitTable(text);
+  if(!rows.length) return null;
+  var header = isHeaderRow(rows[0], DEP_HINT);
+  var headers, data;
+  if(header){
+    headers = rows[0].map(function(h, i){ return h || ('열' + (i + 1)); });
+    data = rows.slice(1);
+  } else {
+    var n = 0;
+    rows.forEach(function(r){ if(r.length > n) n = r.length; });
+    headers = [];
+    for(var i = 0; i < n; i++) headers.push('열' + (i + 1));
+    data = rows;
+  }
+  var map = header ? autoMap(headers, DEP_KEYS) : defaultDepMap(headers.length);
+  return { header: header, headers: headers, rows: data, map: map };
+}
+function makeOrders(tbl, map){
+  var list = [], skipped = 0;
+  var base = Date.now();
+  tbl.rows.forEach(function(row, i){
+    var g = function(k){
+      var idx = map[k];
+      if(idx === null || idx === undefined || idx === '') return '';
+      return row[idx] == null ? '' : String(row[idx]).trim();
+    };
+    var name = g('name'), payer = g('payer'), option = g('option');
+    var amount = Math.max(0, toInt(g('amount')));
+    var phone = g('phone'), addr = g('addr'), memo = g('memo');
+    if(!name && !option && !amount){ skipped++; return; }
+    list.push({
+      id: 'o' + base + '_' + i, no: 'GP-' + ('000' + (list.length + 1)).slice(-3),
+      name: name, payer: payer, option: option, amount: amount,
+      phone: phone, addr: addr, memo: memo, tracking: '', links: [], forcePaid: false
+    });
+  });
+  return { list: list, skipped: skipped };
+}
+function makeDeposits(tbl, map){
+  var list = [], skipped = 0;
+  var base = Date.now();
+  tbl.rows.forEach(function(row, i){
+    var g = function(k){
+      var idx = map[k];
+      if(idx === null || idx === undefined || idx === '') return '';
+      return row[idx] == null ? '' : String(row[idx]).trim();
+    };
+    var amount = toInt(g('amount'));
+    if(amount <= 0){ skipped++; return; }
+    var dt = g('datetime'), name = g('name'), memo = g('memo');
+    if(!name && memo) name = memo;
+    if(memo === name) memo = '';
+    if(!name && !dt && !memo){ skipped++; return; }
+    list.push({ id: 'd' + base + '_' + i, datetime: dt, name: name, amount: amount, memo: memo });
+  });
+  return { list: list, skipped: skipped };
+}
+
+/* ================= 입금 대조 엔진 ================= */
+function compute(){
+  var orders = S.orders, deps = S.deposits, tol = Math.max(0, toInt(S.form.tol));
+  var depMap = {};
+  deps.forEach(function(d){ depMap[d.id] = d; });
+  var used = {};
+  var res = {};
+  function cls(sum, amount){
+    var diff = sum - amount;
+    if(Math.abs(diff) <= tol) return diff === 0 ? 'paid' : 'paid_tol';
+    return diff < 0 ? 'partial' : 'over';
+  }
+  function base(o){
+    return { status: 'unpaid', paid: 0, diff: -o.amount, manual: false, force: false, combo: false, tol: false, depIds: [], candidates: [] };
+  }
+  // 1) 수동 연결 · 수동 확정
+  orders.forEach(function(o){
+    var ids = [], sums = 0;
+    (o.links || []).forEach(function(did){
+      var d = depMap[did];
+      if(d && !used[did]){ used[did] = o.id; ids.push(did); sums += d.amount; }
+    });
+    if(o.forcePaid){
+      var r = base(o);
+      r.status = 'paid'; r.paid = ids.length ? sums : o.amount; r.diff = ids.length ? sums - o.amount : 0;
+      r.manual = true; r.force = true; r.combo = ids.length > 1; r.depIds = ids;
+      res[o.id] = r;
+      return;
+    }
+    if(ids.length){
+      var c = cls(sums, o.amount);
+      var r2 = base(o);
+      r2.status = (c === 'paid' || c === 'paid_tol') ? 'paid' : c;
+      r2.paid = sums; r2.diff = sums - o.amount; r2.manual = true; r2.combo = ids.length > 1; r2.tol = (c === 'paid_tol'); r2.depIds = ids;
+      res[o.id] = r2;
+    }
+  });
+  // 2) 이름 그룹
+  var groups = {};
+  orders.forEach(function(o){
+    if(res[o.id]) return;
+    var key = nn(payerName(o));
+    if(!key){ res[o.id] = base(o); return; }
+    if(!groups[key]) groups[key] = { orders: [], deps: [] };
+    groups[key].orders.push(o);
+  });
+  deps.forEach(function(d){
+    if(used[d.id]) return;
+    var key = nn(d.name);
+    if(!key) return;
+    if(groups[key]){ groups[key].deps.push(d); return; }
+    if(/[*＊]/.test(key)){
+      Object.keys(groups).forEach(function(k){
+        if(maskMatch(key, k)) groups[k].deps.push(d);
+      });
+    }
+  });
+  // 3) 자동 매칭 (주문 순서대로 처리)
+  orders.forEach(function(o){
+    if(res[o.id]) return;
+    var key = nn(payerName(o));
+    var g = groups[key];
+    if(!g){ res[o.id] = base(o); return; }
+    var gdeps = g.deps.filter(function(d){ return !used[d.id]; }).slice().sort(cmpDep);
+    if(!gdeps.length){
+      g.orders.forEach(function(oo){ if(!res[oo.id]) res[oo.id] = base(oo); });
+      return;
+    }
+    if(g.orders.length > 1){
+      g.orders.forEach(function(oo){
+        if(res[oo.id]) return;
+        var r = base(oo);
+        r.status = 'ambiguous';
+        r.candidates = gdeps.map(function(d){ return d.id; });
+        res[oo.id] = r;
+      });
+      return;
+    }
+    var pick = null;
+    for(var i = 0; i < gdeps.length; i++){
+      if(Math.abs(gdeps[i].amount - o.amount) <= tol){ pick = gdeps[i]; break; }
+    }
+    if(pick){
+      used[pick.id] = o.id;
+      var r3 = base(o);
+      r3.status = 'paid'; r3.paid = pick.amount; r3.diff = pick.amount - o.amount; r3.tol = (pick.amount !== o.amount); r3.depIds = [pick.id];
+      res[o.id] = r3;
+      return;
+    }
+    var total = 0;
+    gdeps.forEach(function(d){ total += d.amount; });
+    gdeps.forEach(function(d){ used[d.id] = o.id; });
+    var c2 = cls(total, o.amount);
+    var r4 = base(o);
+    r4.status = (c2 === 'paid' || c2 === 'paid_tol') ? 'paid' : c2;
+    r4.paid = total; r4.diff = total - o.amount; r4.combo = gdeps.length > 1; r4.tol = (c2 === 'paid_tol');
+    r4.depIds = gdeps.map(function(d){ return d.id; });
+    res[o.id] = r4;
+  });
+  orders.forEach(function(o){ if(!res[o.id]) res[o.id] = base(o); });
+  // 4) 미확인 입금
+  var unmatched = deps.filter(function(d){ return !used[d.id]; }).map(function(d){
+    var cands = [];
+    orders.forEach(function(o){ if(nameMatch(d.name, payerName(o))) cands.push(o.id); });
+    return { id: d.id, name: d.name, amount: d.amount, datetime: d.datetime, memo: d.memo, candidates: cands };
+  });
+  // 5) 요약
+  var sum = { orderCnt: orders.length, sumAmount: 0, paidCnt: 0, paidSum: 0, partialCnt: 0, partialShort: 0,
+    overCnt: 0, overExtra: 0, ambiguousCnt: 0, ambiguousAmount: 0, unpaidCnt: 0, unpaidAmount: 0,
+    received: 0, outstanding: 0, unmatchedCnt: unmatched.length, unmatchedSum: 0 };
+  orders.forEach(function(o){
+    var r = res[o.id];
+    sum.sumAmount += o.amount;
+    if(r.status === 'paid'){ sum.paidCnt++; sum.paidSum += r.paid; }
+    else if(r.status === 'partial'){ sum.partialCnt++; sum.partialShort += Math.max(0, o.amount - r.paid); sum.outstanding += Math.max(0, o.amount - r.paid); }
+    else if(r.status === 'over'){ sum.overCnt++; sum.overExtra += Math.max(0, r.paid - o.amount); }
+    else if(r.status === 'ambiguous'){ sum.ambiguousCnt++; sum.ambiguousAmount += o.amount; sum.outstanding += o.amount; }
+    else { sum.unpaidCnt++; sum.unpaidAmount += o.amount; sum.outstanding += o.amount; }
+    sum.received += r.paid || 0;
+  });
+  unmatched.forEach(function(u){ sum.unmatchedSum += u.amount; });
+  return { res: res, used: used, unmatched: unmatched, summary: sum, tol: tol };
+}
+function statusText(o, r){
+  var t = STL[r.status] || r.status;
+  if(r.force) return t + '(수동확정)';
+  if(r.manual) return r.combo ? t + '(수동·합산)' : t + '(수동)';
+  if(r.combo) return t + '(합산)';
+  if(r.tol) return t + '(오차 ' + (r.diff > 0 ? '+' : '') + num(r.diff) + '원)';
+  return t;
+}
+function depNames(r){
+  var out = [];
+  (r.depIds || []).forEach(function(id){
+    var d = S.deposits.filter(function(x){ return x.id === id; })[0];
+    if(d) out.push(d.name);
+  });
+  return out;
+}
+function depDates(r){
+  var out = [];
+  (r.depIds || []).forEach(function(id){
+    var d = S.deposits.filter(function(x){ return x.id === id; })[0];
+    if(d && d.datetime) out.push(d.datetime);
+  });
+  return out;
+}
+function campLabel(){ return String(S.form.campName || '').trim() || '공구'; }
+function acctLine(){
+  var f = S.form, parts = [];
+  var bank = String(f.bankName || '').trim(), no = String(f.accountNo || '').trim(), h = String(f.holder || '').trim();
+  if(bank || no) parts.push((bank + ' ' + no).trim());
+  if(h) parts.push('예금주 ' + h);
+  return parts.length ? parts.join(' ') : '○○은행 ○○○-○○○-○○○○○○ (예금주 ○○○)';
+}
+function dueLine(){
+  var d = S.form.dueDate;
+  return isYmd(d) ? koDate(d) + ' (' + weekdayKo(d) + ')' : '공지된 마감일';
+}
+
+/* ================= 문구 생성 ================= */
+function buildDunText(oid, kind){
+  var o = S.orders.filter(function(x){ return x.id === oid; })[0];
+  if(!o) return '';
+  var r = compute().res[oid] || { status: 'unpaid', paid: 0 };
+  var isSms = kind === 'sms';
+  var paid = r.paid || 0;
+  var remain = Math.max(0, o.amount - paid);
+  var L = [];
+  if(isSms){
+    L.push('[' + campLabel() + '] 입금 안내');
+    L.push(o.name + '님, 주문하신 상품의 입금이 아직 확인되지 않았습니다.');
+    if(r.status === 'partial'){ L.push('· 입금 확인: ' + num(paid) + '원 / 남은 금액: ' + num(remain) + '원'); }
+    else { L.push('· 입금 금액: ' + num(o.amount) + '원'); }
+    L.push('· 주문: ' + (o.option || '-'));
+    L.push('· 계좌: ' + acctLine());
+    L.push('· 마감: ' + dueLine() + '까지');
+    if(o.payer && nn(o.payer) !== nn(o.name)) L.push('· 입금자명: ' + o.payer);
+    L.push('문의: ' + (String(S.form.contact || '').trim() || '-'));
+  } else {
+    L.push('📦 [' + campLabel() + '] 입금 안내드려요');
+    L.push('');
+    L.push(o.name + '님, 주문은 잘 접수됐는데 입금이 아직 확인되지 않아 안내드립니다.');
+    L.push('');
+    L.push('🛍 주문: ' + (o.option || '-'));
+    if(r.status === 'partial'){
+      L.push('💰 입금 확인: ' + num(paid) + '원');
+      L.push('💳 남은 금액: ' + num(remain) + '원');
+    } else {
+      L.push('💰 입금 금액: ' + num(o.amount) + '원');
+    }
+    L.push('🏦 입금 계좌: ' + acctLine());
+    L.push('📅 입금 마감: ' + dueLine() + '까지');
+    if(o.payer && nn(o.payer) !== nn(o.name)) L.push('✍️ 입금자명: ' + o.payer + ' (다른 이름으로 입금하셨다면 알려 주세요)');
+    L.push('');
+    L.push('입금 후 이 메시지에 "입금했습니다"라고 한 줄만 남겨 주시면 바로 확인해 드릴게요!');
+    L.push('문의: ' + (String(S.form.contact || '').trim() || '-'));
+  }
+  return L.join('\n');
+}
+function buildShipText(oid, kind){
+  var o = S.orders.filter(function(x){ return x.id === oid; })[0];
+  if(!o) return '';
+  var isSms = kind === 'sms';
+  var trk = String(o.tracking || '').trim() || '발송 후 별도 안내';
+  var note = String(S.form.shipNote || '').trim();
+  var L = [];
+  if(isSms){
+    L.push('[' + campLabel() + '] 발송 안내');
+    L.push(o.name + '님, 입금이 확인되어 발송 준비가 완료되었습니다.');
+    L.push('· 주문: ' + (o.option || '-'));
+    L.push('· 송장번호: ' + trk);
+    if(note) L.push('· ' + note);
+    L.push('문의: ' + (String(S.form.contact || '').trim() || '-'));
+  } else {
+    L.push('🚚 [' + campLabel() + '] 발송 안내');
+    L.push('');
+    L.push(o.name + '님, 입금이 확인되어 상품 발송을 준비하고 있습니다.');
+    L.push('🛍 주문: ' + (o.option || '-'));
+    L.push('📮 송장번호: ' + trk);
+    if(note) L.push('✨ ' + note);
+    L.push('');
+    L.push('문의: ' + (String(S.form.contact || '').trim() || '-'));
+  }
+  return L.join('\n');
+}
+function buildBulkSms(){
+  var c = compute();
+  var parts = [];
+  S.orders.forEach(function(o){
+    var r = c.res[o.id];
+    if(r && (r.status === 'unpaid' || r.status === 'partial' || r.status === 'ambiguous')){
+      parts.push(buildDunText(o.id, 'sms'));
+    }
+  });
+  return parts.join(BULK_SEP);
+}
+function buildMsg(oid, kind){
+  if(kind === 'ship_kakao' || kind === 'ship_sms') return buildShipText(oid, kind === 'ship_sms' ? 'sms' : 'kakao');
+  return buildDunText(oid, kind === 'dun_sms' ? 'sms' : 'kakao');
+}
+
+/* ================= 렌더링 ================= */
+function kpiHtml(c){
+  var s = c.summary;
+  var box = function(cls, label, strong, span){
+    return '<div class="' + cls + '"><b>' + label + '</b><strong>' + strong + '</strong><span>' + span + '</span></div>';
+  };
+  var unpaidStrong = s.unpaidCnt + '건' + (s.ambiguousCnt ? ' + 확인필요 ' + s.ambiguousCnt + '건' : '');
+  var unpaidSpan = '미입금 ' + num(s.unpaidAmount) + '원' + (s.ambiguousCnt ? ' · 확인필요 ' + num(s.ambiguousAmount) + '원' : '');
+  return [
+    box('', '총 주문', num(s.orderCnt) + '건', num(s.sumAmount) + '원'),
+    box('k-paid', '입금확인', num(s.paidCnt) + '건', num(s.paidSum) + '원'),
+    box('k-warn', '부분입금', num(s.partialCnt) + '건', s.partialCnt ? ('부족 ' + num(s.partialShort) + '원') : '없음'),
+    box('k-bad', '초과입금', num(s.overCnt) + '건', s.overCnt ? ('차액 ' + num(s.overExtra) + '원') : '없음'),
+    box('k-gray', '미입금 · 확인필요', unpaidStrong, unpaidSpan),
+    box('k-blue', '미확인 입금', num(s.unmatchedCnt) + '건', num(s.unmatchedSum) + '원')
+  ].join('');
+}
+function rowHtml(o, r, c){
+  var badges = [];
+  var detail = '';
+  var dcls = '';
+  var names = depNames(r), dates = depDates(r);
+  if(r.status === 'paid'){
+    if(r.force && !r.depIds.length){
+      detail = '<b>수동 확정</b> — 입금 내역 없이 확정'; dcls = 'ok';
+    } else {
+      detail = '<b>' + num(r.paid) + '원</b>' + (names.length ? ' · ' + esc(names.join(' / ')) : '') + (dates.length ? ' · ' + esc(shortDt(dates[0])) + (dates.length > 1 ? ' 외 ' + (dates.length - 1) + '건' : '') : '');
+      dcls = 'ok';
+    }
+    if(r.tol) badges.push('<span class="st st-paid">오차 ' + (r.diff > 0 ? '+' : '') + num(r.diff) + '원</span>');
+    if(r.combo) badges.push('<span class="st st-paid">합산 ' + r.depIds.length + '건</span>');
+    if(r.manual) badges.push('<span class="st st-paid">' + (r.force ? '수동 확정' : '수동 연결') + '</span>');
+  } else if(r.status === 'partial'){
+    detail = '<b>' + num(r.paid) + '원 입금 · 부족 ' + num(Math.max(0, o.amount - r.paid)) + '원</b>' +
+      (names.length ? '<span class="cellsub">' + esc(names.join(' / ')) + (dates.length ? ' · ' + esc(shortDt(dates[0])) : '') + '</span>' : '');
+    dcls = 'bad';
+  } else if(r.status === 'over'){
+    detail = '<b>' + num(r.paid) + '원 입금 · 초과 ' + num(Math.max(0, r.paid - o.amount)) + '원</b><span class="cellsub">차액 환불 또는 연락 필요</span>';
+    dcls = 'bad';
+  } else if(r.status === 'ambiguous'){
+    detail = '같은 이름 주문 ' + (r.candidates || []).length + '건 후보 — 아래 <b>미확인 입금</b>에서 직접 연결하세요';
+  } else {
+    detail = '입금 내역 없음';
+  }
+  var who = '<span class="who"><b>' + esc(o.name || '(이름 없음)') + '</b>' +
+    (o.payer && nn(o.payer) !== nn(o.name) ? '<small>입금자명: ' + esc(o.payer) + '</small>' : '') +
+    (o.phone ? '<small>' + esc(o.phone) + '</small>' : '') + '</span>';
+  var acts = [];
+  if(r.status !== 'paid'){
+    acts.push('<button type="button" class="ghost" data-act="dun_kakao" data-id="' + esc(o.id) + '">독촉 카톡</button>');
+    acts.push('<button type="button" class="ghost" data-act="dun_sms" data-id="' + esc(o.id) + '">독촉 문자</button>');
+  } else {
+    acts.push('<button type="button" class="ghost" data-act="ship_kakao" data-id="' + esc(o.id) + '">발송 안내</button>');
+  }
+  if(r.manual || r.force){
+    acts.push('<button type="button" class="ghost" data-act="unlink" data-id="' + esc(o.id) + '">연결·확정 해제</button>');
+  } else {
+    acts.push('<button type="button" class="ghost" data-act="force" data-id="' + esc(o.id) + '">입금확정</button>');
+  }
+  acts.push('<button type="button" class="' + (delArm === o.id ? 'danger' : 'ghost') + '" data-act="del" data-id="' + esc(o.id) + '">' + (delArm === o.id ? '삭제 확인' : '삭제') + '</button>');
+  return '<tr data-id="' + esc(o.id) + '">' +
+    '<td class="mid">' + esc(o.no) + '</td>' +
+    '<td>' + who + '</td>' +
+    '<td>' + esc(o.option || '-') + '</td>' +
+    '<td class="num">' + num(o.amount) + '원</td>' +
+    '<td class="mid"><span class="st st-' + r.status + '">' + esc(STL[r.status]) + '</span>' + (badges.length ? '<span class="st-detail">' + badges.join(' ') + '</span>' : '') + '</td>' +
+    '<td><span class="st-detail ' + dcls + '">' + detail + '</span></td>' +
+    '<td><input type="text" class="trk" data-id="' + esc(o.id) + '" value="' + esc(o.tracking || '') + '" maxlength="40" placeholder="송장번호" aria-label="' + esc(o.no) + ' 송장번호"></td>' +
+    '<td><div class="actions">' + acts.join('') + '</div></td>' +
+    '</tr>';
+}
+function renderKpi(c){
+  $('kpi').innerHTML = kpiHtml(c);
+  var s = c.summary;
+  $('matchInfo').textContent = '총 주문금액 ' + num(s.sumAmount) + '원 · 입금된 금액 ' + num(s.received) + '원 · 미수금 ' + num(s.outstanding) + '원';
+}
+function renderOrders(c){
+  var q = String(($('orderSearch') || {}).value || '').trim().toLowerCase();
+  var f = String(($('statusFilter') || {}).value || 'all');
+  var list = S.orders.filter(function(o){
+    var r = c.res[o.id];
+    if(f !== 'all' && r.status !== f) return false;
+    if(!q) return true;
+    var hay = [o.no, o.name, o.payer, o.option, o.tracking, o.phone, o.addr, o.memo].join(' ').toLowerCase();
+    return hay.indexOf(q) >= 0;
+  });
+  var body = $('orderBody');
+  if(!S.orders.length){
+    body.innerHTML = '<tr><td colspan="8" class="ledger-empty">주문 목록이 비어 있습니다. ②에서 주문 CSV를 붙여넣거나 [예시 불러오기]를 누르세요.</td></tr>';
+  } else if(!list.length){
+    body.innerHTML = '<tr><td colspan="8" class="ledger-empty">조건에 맞는 주문이 없습니다.</td></tr>';
+  } else {
+    body.innerHTML = list.map(function(o){ return rowHtml(o, c.res[o.id], c); }).join('');
+  }
+}
+function renderUnmatched(c){
+  var body = $('unmBody');
+  if(!S.deposits.length){
+    body.innerHTML = '<tr><td colspan="5" class="unm-empty">입금 내역이 없습니다. ③에서 은행 거래내역을 붙여넣으세요.</td></tr>';
+    return;
+  }
+  if(!c.unmatched.length){
+    body.innerHTML = '<tr><td colspan="5" class="unm-empty">모든 입금이 주문과 연결되었습니다. 미확인 입금이 없습니다.</td></tr>';
+    return;
+  }
+  body.innerHTML = c.unmatched.map(function(u){
+    var cands = u.candidates || [];
+    var chips = cands.map(function(oid){
+      var o = S.orders.filter(function(x){ return x.id === oid; })[0];
+      var r = c.res[oid];
+      return o ? '<span class="candchip">후보 ' + esc(o.no) + ' ' + esc(o.name) + ' · ' + esc(STL[r.status]) + '</span>' : '';
+    }).join('');
+    var opts = ['<option value="">— 주문 선택 —</option>'];
+    var seen = {};
+    cands.forEach(function(oid){
+      var o = S.orders.filter(function(x){ return x.id === oid; })[0];
+      if(!o || seen[oid]) return; seen[oid] = 1;
+      opts.push('<option value="' + esc(o.id) + '">후보 · ' + esc(o.no + ' ' + o.name + ' · ' + num(o.amount) + '원 (' + STL[c.res[oid].status] + ')') + '</option>');
+    });
+    S.orders.forEach(function(o){
+      if(seen[o.id]) return; seen[o.id] = 1;
+      opts.push('<option value="' + esc(o.id) + '">' + esc(o.no + ' ' + (o.name || '(이름 없음)') + ' · ' + num(o.amount) + '원 (' + STL[c.res[o.id].status] + ')') + '</option>');
+    });
+    return '<tr data-did="' + esc(u.id) + '">' +
+      '<td class="mid">' + esc(u.datetime || '-') + '</td>' +
+      '<td><b>' + esc(u.name || '(이름 없음)') + '</b></td>' +
+      '<td class="num">' + num(u.amount) + '원</td>' +
+      '<td>' + esc(u.memo || '-') + '</td>' +
+      '<td>' + (chips || '<span class="cellsub">이름이 일치하는 주문이 없습니다 — 아래에서 직접 고르세요.</span>') +
+        '<div class="row" style="margin-top:4px;gap:4px"><select class="unm-sel" data-did="' + esc(u.id) + '" aria-label="연결할 주문">' + opts.join('') + '</select>' +
+        '<button type="button" class="ghost sm" data-act="link" data-did="' + esc(u.id) + '">이 입금 연결</button></div></td>' +
+      '</tr>';
+  }).join('');
+}
+function renderMsgSelect(c){
+  var sel = $('msgOrder');
+  var prev = sel.value;
+  sel.innerHTML = S.orders.length ? S.orders.map(function(o){
+    var r = c.res[o.id];
+    return '<option value="' + esc(o.id) + '">' + esc(o.no + ' ' + (o.name || '(이름 없음)') + ' — ' + STL[r.status] + ' · ' + num(o.amount) + '원') + '</option>';
+  }).join('') : '<option value="">주문 없음</option>';
+  if(prev && S.orders.some(function(o){ return o.id === prev; })) sel.value = prev;
+  else {
+    var firstNon = S.orders.filter(function(o){
+      var st = c.res[o.id].status;
+      return st === 'unpaid' || st === 'partial' || st === 'ambiguous';
+    })[0];
+    sel.value = firstNon ? firstNon.id : (S.orders[0] ? S.orders[0].id : '');
+  }
+  renderMsgPreview(c);
+}
+function renderMsgPreview(c){
+  c = c || compute();
+  var oid = $('msgOrder').value;
+  var kind = $('msgKind').value;
+  var o = S.orders.filter(function(x){ return x.id === oid; })[0];
+  var txt = o ? buildMsg(oid, kind) : '';
+  $('msgPreview').value = txt;
+  var hint = $('msgHint');
+  if(!o){ hint.textContent = '주문을 불러오면 미입금자별 독촉 문구와 발송 안내 문구가 만들어집니다.'; return; }
+  var r = c.res[oid];
+  var isShip = kind === 'ship_kakao' || kind === 'ship_sms';
+  if(isShip && r.status !== 'paid') hint.textContent = '※ ' + o.name + ' 님은 아직 입금확인이 되지 않았습니다 — 미입금 독촉 문구를 쓰는 것이 맞습니다.';
+  else if(!isShip && r.status === 'paid') hint.textContent = '※ ' + o.name + ' 님은 이미 입금확인되었습니다 — 발송 안내 문구를 쓸 수 있습니다.';
+  else if(r.status === 'partial') hint.textContent = '※ 부분입금: 입금하신 금액과 남은 금액이 함께 들어갑니다.';
+  else if(r.status === 'ambiguous') hint.textContent = '※ 확인필요: 같은 이름 주문이 여러 건입니다. 입금 연결 후 다시 확인하세요.';
+  else hint.textContent = '문구는 ' + o.no + ' ' + o.name + ' 님 기준입니다. [이 문구 복사]를 누르면 클립보드에 복사됩니다.';
+}
+function sheetHtml(c){
+  var f = S.form, s = c.summary;
+  var rows = S.orders.map(function(o){
+    var r = c.res[o.id];
+    var names = depNames(r);
+    var extra = '';
+    if(r.status === 'partial') extra = ' (부족 ' + num(Math.max(0, o.amount - r.paid)) + ')';
+    else if(r.status === 'over') extra = ' (초과 ' + num(Math.max(0, r.paid - o.amount)) + ')';
+    else if(r.tol) extra = ' (오차 ' + (r.diff > 0 ? '+' : '') + num(r.diff) + ')';
+    else if(r.combo) extra = ' (합산)';
+    if(r.manual && r.status === 'paid') extra += (r.force ? ' 수동확정' : ' 수동');
+    return '<tr>' +
+      '<td class="c-no">' + esc(o.no) + '</td>' +
+      '<td class="c-who"><b>' + esc(o.name || '-') + '</b>' + (o.payer && nn(o.payer) !== nn(o.name) ? '<br>입금: ' + esc(o.payer) : '') + '</td>' +
+      '<td class="c-opt">' + esc(o.option || '-') + '</td>' +
+      '<td class="c-amt r">' + num(o.amount) + '</td>' +
+      '<td class="c-st">' + esc(STL[r.status]) + esc(extra) + (names.length ? '<br>' + esc(names.join('/')) : '') + '</td>' +
+      '<td class="c-paid r">' + (r.paid ? num(r.paid) : '-') + '</td>' +
+      '<td class="c-trk">' + esc(o.tracking || '-') + '</td>' +
+      '<td class="c-ct">' + esc([o.phone, o.addr].filter(function(x){ return !!x; }).join(' / ') || '-') + (o.memo ? '<br>※ ' + esc(o.memo) : '') + '</td>' +
+      '</tr>';
+  }).join('');
+  if(!S.orders.length){
+    rows = '<tr><td colspan="8" style="text-align:center;padding:6mm">주문 목록이 비어 있습니다.</td></tr>';
+  }
+  var unm = c.unmatched.length
+    ? c.unmatched.map(function(u){ return esc(u.datetime || '-') + ' · ' + esc(u.name || '-') + ' · ' + num(u.amount) + '원' + (u.memo ? ' (' + esc(u.memo) + ')' : ''); }).join(' / ')
+    : '없음';
+  var note = [];
+  note.push('입금 계좌: ' + acctLine() + ' · 입금 마감: ' + dueLine());
+  if(String(f.shipNote || '').trim()) note.push('발송 안내: ' + String(f.shipNote).trim());
+  if(String(f.contact || '').trim()) note.push('문의: ' + String(f.contact).trim());
+  note.push('출력일: ' + todayYmd() + ' · 공구입금킷 GroupPayKit v1.0 — 이 브라우저에서만 계산·저장(서버 전송 없음)');
+  return '<div class="sh-camp">' + esc(campLabel()) + '</div>' +
+    '<div class="sh-meta">입금 계좌: ' + esc(acctLine()) + ' · 입금 마감: ' + esc(dueLine()) + ' · 출력일: ' + esc(todayYmd()) + '</div>' +
+    '<h1 class="sh-title">공구 정산 · 발송 대장</h1>' +
+    '<div class="sh-kpis">' +
+      '<div><b>총 주문</b><strong>' + num(s.orderCnt) + '건</strong><span>' + num(s.sumAmount) + '원</span></div>' +
+      '<div><b>입금확인</b><strong>' + num(s.paidCnt) + '건</strong><span>' + num(s.paidSum) + '원</span></div>' +
+      '<div><b>부분입금</b><strong>' + num(s.partialCnt) + '건</strong><span>부족 ' + num(s.partialShort) + '원</span></div>' +
+      '<div><b>초과입금</b><strong>' + num(s.overCnt) + '건</strong><span>차액 ' + num(s.overExtra) + '원</span></div>' +
+      '<div><b>미입금·확인필요</b><strong>' + num(s.unpaidCnt + s.ambiguousCnt) + '건</strong><span>미입금 ' + num(s.unpaidAmount) + ' · 확인필요 ' + num(s.ambiguousAmount) + '원</span></div>' +
+      '<div><b>미확인 입금</b><strong>' + num(s.unmatchedCnt) + '건</strong><span>' + num(s.unmatchedSum) + '원</span></div>' +
+    '</div>' +
+    '<table class="sh-tbl"><thead><tr>' +
+      '<th class="c-no">번호</th><th class="c-who">주문자 · 입금자</th><th class="c-opt">옵션/수량</th><th class="c-amt">합계</th>' +
+      '<th class="c-st">입금상태</th><th class="c-paid">입금액</th><th class="c-trk">송장번호</th><th class="c-ct">연락처 · 주소 · 요청</th>' +
+    '</tr></thead><tbody>' + rows + '</tbody></table>' +
+    '<div class="sh-unm"><b>미확인 입금</b> — ' + unm + '</div>' +
+    '<div class="sh-note">' + esc(note.join('\n')) + '</div>';
+}
+function fitCheck(){
+  var sheets = document.querySelectorAll('#sheetHost .sheet');
+  var pages = 1;
+  Array.prototype.forEach.call(sheets, function(sh){
+    var p = Math.max(1, Math.ceil((sh.scrollHeight - 8) / 1122));
+    if(p > pages) pages = p;
+  });
+  var total = 0;
+  Array.prototype.forEach.call(sheets, function(){ total += pages; });
+  if(!sheets.length) total = 1;
+  $('printInfo').textContent = 'A4 210×297mm · 주문 ' + S.orders.length + '건 · 예상 ' + total + '쪽';
+  var fw = $('fitWarn');
+  if(total >= 2){
+    fw.hidden = false; fw.className = 'infobox bad';
+    fw.textContent = '대장이 ' + total + '쪽으로 길어졌습니다. 주문을 나눠 인쇄하거나 글씨를 줄여 보세요.';
+  } else if(S.orders.length > 0 && total === 1 && S.orders.length >= 12){
+    fw.hidden = false; fw.className = 'infobox ok';
+    fw.textContent = '주문 ' + S.orders.length + '건이 A4 한 장에 들어갑니다. 인쇄 미리보기에서 잘림이 없는지 한 번 확인하세요.';
+  } else { fw.hidden = true; }
+  return { pages: pages, total: total };
+}
+function renderSheet(){
+  $('sheetHost').innerHTML = '<div class="sheetWrap"><div class="sheet">' + sheetHtml(compute()) + (WM ? '<div class="sh-wm">' + esc(WM) + '</div>' : '') + '</div></div>';
+  return fitCheck();
+}
+function syncSettingsUI(){
+  var f = S.form;
+  ['campName','bankName','accountNo','holder','dueDate','shipNote','contact'].forEach(function(k){
+    var el = $(k); if(el) el.value = f[k] == null ? '' : f[k];
+  });
+  $('tol').value = String(f.tol || 0);
+  Array.prototype.forEach.call(document.querySelectorAll('[data-tol]'), function(b){
+    b.className = 'chipbtn' + (String(f.tol) === b.getAttribute('data-tol') ? ' on' : '');
+  });
+  $('tolHint').textContent = f.tol > 0
+    ? '허용 오차 ±' + num(f.tol) + '원: 입금액과 주문 금액의 차이가 이 범위 안이면 [입금확인(오차)]으로 처리합니다. 범위를 넘으면 부분입금·초과입금으로 표시합니다.'
+    : '허용 오차 0원: 입금액과 주문 금액이 정확히 같아야 [입금확인]으로 처리합니다. (이체 수수료 차감 등 소액 차이가 있으면 ±10·±100·±500원으로 바꾸세요)';
+}
+function renderAll(){
+  syncSettingsUI();
+  var c = compute();
+  renderKpi(c);
+  renderOrders(c);
+  renderUnmatched(c);
+  renderMsgSelect(c);
+  renderSheet();
+}
+function refreshAfterChange(){
+  var c = compute();
+  renderKpi(c);
+  renderOrders(c);
+  renderUnmatched(c);
+  renderMsgPreview(c);
+  renderSheet();
+}
+
+/* ================= 저장 · 불러오기 ================= */
+function saveSettings(){ try{ localStorage.setItem(LS_FORM, JSON.stringify(S.form)); }catch(e){} }
+function saveOrders(){ try{ localStorage.setItem(LS_ORDERS, JSON.stringify(S.orders)); }catch(e){} }
+function saveDeposits(){ try{ localStorage.setItem(LS_DEPOSITS, JSON.stringify(S.deposits)); }catch(e){} }
+function saveAll(){ saveSettings(); saveOrders(); saveDeposits(); }
+function loadState(){
+  S = defaultState();
+  try{
+    var f = localStorage.getItem(LS_FORM);
+    if(f) S.form = normalizeSettings(JSON.parse(f));
+  }catch(e){ S.form = defaultSettings(); }
+  try{
+    var o = localStorage.getItem(LS_ORDERS);
+    if(o) S.orders = normalizeOrders(JSON.parse(o));
+  }catch(e){ S.orders = []; }
+  try{
+    var d = localStorage.getItem(LS_DEPOSITS);
+    if(d) S.deposits = normalizeDeposits(JSON.parse(d));
+  }catch(e){ S.deposits = []; }
+  if(DEMO){
+    if(S.orders.length > LIM_ORDERS) S.orders = S.orders.slice(0, LIM_ORDERS);
+    if(S.deposits.length > LIM_DEPOSITS) S.deposits = S.deposits.slice(0, LIM_DEPOSITS);
+  }
+  if(!isYmd(S.form.dueDate)) S.form.dueDate = addDays(todayYmd(), 5);
+}
+
+/* ================= 가져오기 ================= */
+var lastOrderTable = null, lastDepTable = null;
+function fillMapSelects(selIds, headers, map){
+  selIds.forEach(function(id){
+    var sel = $(id);
+    if(!sel) return;
+    var field = id.replace(/^[od]m_/, '');
+    var opts = ['<option value="">— 없음 —</option>'];
+    headers.forEach(function(h, i){
+      opts.push('<option value="' + i + '">' + esc((i + 1) + '. ' + (h || ('열' + (i + 1)))) + '</option>');
+    });
+    sel.innerHTML = opts.join('');
+    var v = map[field];
+    sel.value = (v === null || v === undefined || v === '') ? '' : String(v);
+  });
+}
+function readMapSelects(selIds){
+  var m = {};
+  selIds.forEach(function(id){
+    var sel = $(id);
+    if(!sel) return;
+    var field = id.replace(/^[od]m_/, '');
+    m[field] = (sel.value === '') ? null : parseInt(sel.value, 10);
+  });
+  return m;
+}
+var ORDER_SELS = ['om_name','om_payer','om_option','om_amount','om_phone','om_addr','om_memo'];
+var DEP_SELS = ['dm_datetime','dm_name','dm_amount','dm_memo'];
+function importOrders(text, mapOverride){
+  var tbl = parseOrdersTable(text);
+  if(!tbl || !tbl.rows.length){
+    $('orderImportInfo').textContent = '읽을 주문 행이 없습니다. CSV·탭으로 구분된 내용을 붙여넣어 보세요.';
+    return { ok: false, count: 0 };
+  }
+  if(mapOverride) tbl.map = mapOverride;
+  lastOrderTable = { tbl: tbl, text: text };
+  $('orderMapBox').hidden = false;
+  fillMapSelects(ORDER_SELS, tbl.headers, tbl.map);
+  var built = makeOrders(tbl, tbl.map);
+  var list = built.list;
+  var cut = false;
+  if(DEMO && list.length > LIM_ORDERS){ list = list.slice(0, LIM_ORDERS); cut = true; }
+  S.orders = list;
+  // 끊긴 수동 연결 정리
+  var ids = {};
+  S.orders.forEach(function(o){ ids[o.id] = 1; });
+  saveOrders();
+  $('orderSearch').value = '';
+  $('statusFilter').value = 'all';
+  renderAll();
+  var parts = ['주문 ' + list.length + '건을 불러왔습니다'];
+  parts.push(tbl.header ? '머리글 자동 인식' : '머리글 없음 — 기본 열 순서 적용');
+  if(tbl.map.amount === null) parts.push('※ 합계 열을 찾지 못했습니다 — 열 맞춤 설정에서 지정하세요');
+  if(built.skipped) parts.push('빈 행 ' + built.skipped + '건 건너뜀');
+  $('orderImportInfo').textContent = parts.join(' · ');
+  if(cut) toast(MSG.orders || '주문 한도를 넘어 일부만 불러왔습니다.');
+  else toast('주문 ' + list.length + '건을 불러왔습니다.');
+  return { ok: true, count: list.length, header: tbl.header, map: tbl.map };
+}
+function importDeposits(text, mapOverride){
+  var tbl = parseDepositsTable(text);
+  if(!tbl || !tbl.rows.length){
+    $('depImportInfo').textContent = '읽을 입금 행이 없습니다. 은행 거래내역을 CSV·탭으로 붙여넣어 보세요.';
+    return { ok: false, count: 0 };
+  }
+  if(mapOverride) tbl.map = mapOverride;
+  lastDepTable = { tbl: tbl, text: text };
+  $('depMapBox').hidden = false;
+  fillMapSelects(DEP_SELS, tbl.headers, tbl.map);
+  var built = makeDeposits(tbl, tbl.map);
+  var list = built.list;
+  var cut = false;
+  if(DEMO && list.length > LIM_DEPOSITS){ list = list.slice(0, LIM_DEPOSITS); cut = true; }
+  S.deposits = list;
+  saveDeposits();
+  renderAll();
+  var parts = ['입금 ' + list.length + '건을 불러왔습니다'];
+  parts.push(tbl.header ? '머리글 자동 인식' : '머리글 없음 — 기본 열 순서 적용');
+  if(tbl.map.amount === null) parts.push('※ 입금액 열을 찾지 못했습니다 — 열 맞춤 설정에서 지정하세요');
+  if(built.skipped) parts.push('출금·빈 행 ' + built.skipped + '건 건너뜀');
+  $('depImportInfo').textContent = parts.join(' · ');
+  if(cut) toast(MSG.deposits || '입금 한도를 넘어 일부만 불러왔습니다.');
+  else toast('입금 ' + list.length + '건을 불러왔습니다.');
+  return { ok: true, count: list.length, header: tbl.header, map: tbl.map };
+}
+function readFileInto(inputId, textareaId, thenFn){
+  var input = $(inputId);
+  if(!input) return;
+  input.addEventListener('change', function(){
+    var f = input.files && input.files[0];
+    if(!f) return;
+    var fr = new FileReader();
+    fr.onload = function(){
+      $(textareaId).value = String(fr.result || '');
+      input.value = '';
+      thenFn($(textareaId).value);
+    };
+    fr.onerror = function(){ toast('파일을 읽을 수 없습니다.'); input.value = ''; };
+    fr.readAsText(f);
+  });
+}
+
+/* ================= 수동 연결 · 확정 · 삭제 ================= */
+var delArm = null, delTimer = null;
+function byId(list, id){ return list.filter(function(x){ return x.id === id; })[0]; }
+function linkDeposit(did, oid){
+  if(!did || !oid) return false;
+  var dep = byId(S.deposits, did), ord = byId(S.orders, oid);
+  if(!dep || !ord) return false;
+  S.orders.forEach(function(o){
+    var at = o.links.indexOf(did);
+    if(at >= 0) o.links.splice(at, 1);
+  });
+  ord.links.push(did);
+  saveOrders();
+  renderAll();
+  toast(dep.name + ' ' + num(dep.amount) + '원을 ' + ord.no + '에 연결했습니다.');
+  return true;
+}
+function unlinkOrder(oid){
+  var ord = byId(S.orders, oid);
+  if(!ord) return false;
+  ord.links = [];
+  ord.forcePaid = false;
+  saveOrders();
+  renderAll();
+  toast(ord.no + '의 수동 연결·확정을 해제했습니다.');
+  return true;
+}
+function toggleForce(oid){
+  var ord = byId(S.orders, oid);
+  if(!ord) return false;
+  ord.forcePaid = !ord.forcePaid;
+  saveOrders();
+  renderAll();
+  toast(ord.no + (ord.forcePaid ? '을 입금확인(수동 확정)으로 표시했습니다.' : '의 수동 확정을 해제했습니다.'));
+  return ord.forcePaid;
+}
+function deleteOrder(oid){
+  if(delArm !== oid){
+    delArm = oid;
+    renderOrders(compute());
+    clearTimeout(delTimer);
+    delTimer = setTimeout(function(){ delArm = null; renderOrders(compute()); }, 4000);
+    return false;
+  }
+  S.orders = S.orders.filter(function(o){ return o.id !== oid; });
+  delArm = null; clearTimeout(delTimer);
+  saveOrders();
+  renderAll();
+  toast('주문을 삭제했습니다.');
+  return true;
+}
+function setTracking(oid, val){
+  var ord = byId(S.orders, oid);
+  if(!ord) return;
+  ord.tracking = String(val == null ? '' : val).slice(0, 40);
+  saveOrders();
+  renderMsgPreview(compute());
+  renderSheet();
+  // 상태 요약·표는 송장번호 검색에 쓰이므로 다시 그리지 않고 유지
+}
+
+/* ================= CSV · JSON ================= */
+function csvSafe(v){
+  var s = String(v == null ? '' : v);
+  if(/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+  if(/[",\r\n]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
+  return s;
+}
+function buildSettleCsv(){
+  var c = compute();
+  var head = ['번호','주문자','입금자명','옵션·수량','주문금액','입금상태','입금액','차액','입금일시','입금자(은행)','송장번호','연락처','주소','비고'];
+  var lines = [head.map(csvSafe).join(',')];
+  S.orders.forEach(function(o){
+    var r = c.res[o.id];
+    lines.push([o.no, o.name, o.payer || o.name, o.option, String(o.amount), statusText(o, r), String(r.paid), String(r.diff),
+      depDates(r).join(' / '), depNames(r).join(' / '), o.tracking, o.phone, o.addr, o.memo].map(csvSafe).join(','));
+  });
+  var s = c.summary;
+  lines.push('');
+  lines.push(['[요약]', '총 주문', s.orderCnt + '건', '주문금액', String(s.sumAmount) + '원'].map(csvSafe).join(','));
+  lines.push(['[요약]', '입금확인', s.paidCnt + '건', '입금액', String(s.paidSum) + '원'].map(csvSafe).join(','));
+  lines.push(['[요약]', '부분입금', s.partialCnt + '건', '부족', String(s.partialShort) + '원'].map(csvSafe).join(','));
+  lines.push(['[요약]', '초과입금', s.overCnt + '건', '차액', String(s.overExtra) + '원'].map(csvSafe).join(','));
+  lines.push(['[요약]', '미입금', s.unpaidCnt + '건', '금액', String(s.unpaidAmount) + '원'].map(csvSafe).join(','));
+  lines.push(['[요약]', '확인필요', s.ambiguousCnt + '건', '금액', String(s.ambiguousAmount) + '원'].map(csvSafe).join(','));
+  lines.push(['[요약]', '미확인 입금', s.unmatchedCnt + '건', '금액', String(s.unmatchedSum) + '원'].map(csvSafe).join(','));
+  lines.push(['[요약]', '미수금', String(s.outstanding) + '원', '입금된 금액', String(s.received) + '원'].map(csvSafe).join(','));
+  return '\ufeff' + lines.join('\r\n') + '\r\n';
+}
+function buildShipCsv(){
+  var c = compute();
+  var head = ['주문번호','받는사람','연락처','주소','상품명','수량','송장번호','주문자','입금자명','입금액','배송메모'];
+  var lines = [head.map(csvSafe).join(',')];
+  S.orders.forEach(function(o){
+    var r = c.res[o.id];
+    if(r.status !== 'paid') return;
+    var dep = depNames(r).join(' / ') || o.payer || o.name;
+    lines.push([o.no, o.name, o.phone, o.addr, o.option, String(parseQty(o.option)), o.tracking, o.name, dep, String(r.paid), o.memo].map(csvSafe).join(','));
+  });
+  return '\ufeff' + lines.join('\r\n') + '\r\n';
+}
+function jsonPayload(){
+  return { app: 'grouppay-kit', v: 1, exportedAt: new Date().toISOString(), settings: S.form, orders: S.orders, deposits: S.deposits };
+}
+function downloadText(name, text, mime){
+  var blob = new Blob([text], { type: (mime || 'text/plain') + ';charset=utf-8' });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url; a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ try{ URL.revokeObjectURL(url); }catch(e){} }, 1500);
+}
+function exportSettleCsv(){
+  if(DEMO) return;
+  downloadText('GroupPayKit_정산내역.csv', buildSettleCsv(), 'text/csv');
+  toast('정산내역 CSV를 내려받았습니다 (' + S.orders.length + '건).');
+}
+function exportShipCsv(){
+  if(DEMO) return;
+  var c = compute();
+  var n = S.orders.filter(function(o){ return c.res[o.id].status === 'paid'; }).length;
+  downloadText('GroupPayKit_송장.csv', buildShipCsv(), 'text/csv');
+  toast('송장 CSV를 내려받았습니다 (입금확인 ' + n + '건).');
+}
+function exportJson(){
+  if(DEMO) return;
+  downloadText('GroupPayKit_백업_' + todayYmd() + '.json', JSON.stringify(jsonPayload(), null, 2), 'application/json');
+  toast('JSON 백업을 내려받았습니다.');
+}
+function importJsonText(text){
+  var o;
+  try{ o = JSON.parse(String(text)); }catch(e){ toast('JSON 파일을 읽을 수 없습니다.'); return false; }
+  if(!o || typeof o !== 'object' || o.app !== 'grouppay-kit'){ toast('이 도구의 JSON 백업 파일이 아닙니다.'); return false; }
+  if(o.v !== 1){ toast('지원하지 않는 백업 버전입니다.'); return false; }
+  if(!Array.isArray(o.orders) || !Array.isArray(o.deposits)){ toast('백업 파일에 주문·입금 자료가 없습니다.'); return false; }
+  S.form = normalizeSettings(o.settings);
+  S.orders = normalizeOrders(o.orders);
+  S.deposits = normalizeDeposits(o.deposits);
+  if(DEMO){
+    if(S.orders.length > LIM_ORDERS) S.orders = S.orders.slice(0, LIM_ORDERS);
+    if(S.deposits.length > LIM_DEPOSITS) S.deposits = S.deposits.slice(0, LIM_DEPOSITS);
+  }
+  // 끊긴 수동 연결 정리
+  var depIds = {};
+  S.deposits.forEach(function(d){ depIds[d.id] = 1; });
+  S.orders.forEach(function(or){ or.links = (or.links || []).filter(function(id){ return !!depIds[id]; }); });
+  saveAll();
+  $('orderSearch').value = '';
+  $('statusFilter').value = 'all';
+  renderAll();
+  toast('JSON 백업을 복원했습니다 (주문 ' + S.orders.length + '건 · 입금 ' + S.deposits.length + '건).');
+  return true;
+}
+function resetAll(){
+  try{ localStorage.removeItem(LS_FORM); localStorage.removeItem(LS_ORDERS); localStorage.removeItem(LS_DEPOSITS); }catch(e){}
+  S = defaultState();
+  delArm = null;
+  $('orderImportInfo').textContent = '';
+  $('depImportInfo').textContent = '';
+  $('orderMapBox').hidden = true;
+  $('depMapBox').hidden = true;
+  $('orderSearch').value = '';
+  $('statusFilter').value = 'all';
+  saveAll();
+  renderAll();
+  toast('모든 데이터를 초기화했습니다.');
+}
+
+/* ================= 예시 ================= */
+function sampleState(){
+  var T = todayYmd(), Y = addDays(T, -1);
+  var settings = {
+    campName: '2026 겨울 니트 공구', bankName: '국민은행', accountNo: '123456-78-901234', holder: '김도현',
+    dueDate: addDays(T, 5), shipNote: '12/26(토)부터 순차 발송 · 송장번호는 발송 후 문자로 안내',
+    contact: '카카오톡 @겨울니트공구', tol: 0
+  };
+  var O = [
+    ['김서연','김서연','네이비 M · 1개',29000,'010-5550-0001','서울 송파구 올림픽로 10, 101동 501호','문 앞에 놓아 주세요','123456789012'],
+    ['박준호','박준호','블랙 L · 1개',29000,'010-5550-0002','서울 강남구 테헤란로 20, 3층','',''],
+    ['이지영','이지영','크림 S · 2개',58000,'010-5550-0003','경기 성남시 분당구 판교로 30, 202호','','202612190003'],
+    ['최유진','최유진','네이비 S · 1개',29000,'010-5550-0004','인천 연수구 송도대로 40, 1203호','',''],
+    ['정민아','정민아','그레이 M · 1개',29000,'010-5550-0005','대구 수성구 달구벌대로 50, 7층','',''],
+    ['김민수','김민수','블랙 M · 1개',29000,'010-5550-0006','부산 해운대구 센텀로 60, 1502호','',''],
+    ['강하준','강하준','그레이 L · 2개',58000,'010-5550-0007','서울 마포구 월드컵로 70, 301호','',''],
+    ['한지우','한지우','차콜 M · 1개',29000,'010-5550-0008','경기 고양시 일산동구 중앙로 80, 805호','',''],
+    ['오세훈','오세훈','네이비 XL · 1개',31000,'010-5550-0009','광주 광산구 첨단로 90, 1101호','',''],
+    ['박서준','박서준','크림 L · 1개',29000,'010-5550-0010','대전 유성구 대학로 100, 5층','',''],
+    ['박서준','박서준','블랙 XL · 1개',31000,'010-5550-0011','울산 남구 삼산로 110, 404호','',''],
+    ['문지호','문지호','네이비 L · 1개',29000,'010-5550-0012','제주 제주시 연동 120, 2층','','']
+  ];
+  var D = [
+    [Y + ' 09:12','김서연',29000,''],
+    [Y + ' 10:40','박준호',29000,''],
+    [Y + ' 13:05','이지영',58000,''],
+    [Y + ' 15:22','최유진',30000,'과입금 확인'],
+    [Y + ' 19:45','정민아',20000,'나머지 다음 날 입금 예정'],
+    [T + ' 08:30','윤아름',15000,'주문 없는 입금'],
+    [T + ' 09:05','강하준',30000,''],
+    [T + ' 09:40','강하준',28000,''],
+    [T + ' 10:15','한*우',29000,''],
+    [T + ' 11:02','오세훈',31000,''],
+    [T + ' 12:10','박서준',29000,''],
+    [T + ' 12:44','박서준',31000,''],
+    [T + ' 14:20','문지호',28900,'수수료 차감 확인']
+  ];
+  var orders = O.map(function(a, i){
+    return { id: 'so' + (i + 1), no: 'GP-' + ('000' + (i + 1)).slice(-3), name: a[0], payer: a[1], option: a[2],
+      amount: a[3], phone: a[4], addr: a[5], memo: a[6], tracking: a[7], links: [], forcePaid: false };
+  });
+  var deposits = D.map(function(a, i){
+    return { id: 'sd' + (i + 1), datetime: a[0], name: a[1], amount: a[2], memo: a[3] };
+  });
+  return { form: settings, orders: orders, deposits: deposits };
+}
+function applySample(){
+  var s = sampleState();
+  if(DEMO){
+    s.orders = s.orders.slice(0, LIM_ORDERS);
+    s.deposits = s.deposits.slice(0, LIM_DEPOSITS);
+  }
+  S = s;
+  delArm = null;
+  $('orderSearch').value = '';
+  $('statusFilter').value = 'all';
+  $('orderImportInfo').textContent = '예시 주문 ' + S.orders.length + '건을 불러왔습니다 (공구명·계좌·마감일도 예시로 채워집니다).';
+  $('depImportInfo').textContent = '예시 입금내역 ' + S.deposits.length + '건을 불러왔습니다.';
+  saveAll();
+  renderAll();
+  toast('예시를 불러왔습니다 — ' + S.form.campName);
+  return true;
+}
+
+/* ================= 토스트 · 복사 · 인쇄 ================= */
+function toast(msg){
+  var t = $('toast');
+  t.textContent = String(msg == null ? '' : msg);
+  t.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove('on'); }, 2800);
+}
+function fallbackCopy(txt){
+  try{
+    var ta = document.createElement('textarea');
+    ta.value = txt; ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.left = '-9999px'; ta.style.top = '0';
+    document.body.appendChild(ta); ta.select();
+    document.execCommand('copy');
+    ta.remove();
+  }catch(e){}
+}
+function copyText(txt, okMsg){
+  LAST_COPY = String(txt == null ? '' : txt);
+  var done = function(){ toast(okMsg || '복사했습니다.'); };
+  try{
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(LAST_COPY).then(done, function(){ fallbackCopy(LAST_COPY); done(); });
+      return;
+    }
+  }catch(e){}
+  fallbackCopy(LAST_COPY);
+  done();
+}
+function doPrint(){ try{ window.print(); }catch(e){} }
+
+/* ================= 이벤트 ================= */
+function bind(){
+  ['campName','bankName','accountNo','holder','dueDate','shipNote','contact'].forEach(function(k){
+    var el = $(k);
+    el.addEventListener('input', function(){ S.form[k] = el.value; saveSettings(); refreshAfterChange(); });
+    el.addEventListener('change', function(){ S.form[k] = el.value; saveSettings(); refreshAfterChange(); });
+  });
+  $('tol').addEventListener('input', function(){ S.form.tol = Math.min(10000, Math.max(0, toInt($('tol').value))); saveSettings(); syncSettingsUI(); refreshAfterChange(); });
+  $('tol').addEventListener('change', function(){ S.form.tol = Math.min(10000, Math.max(0, toInt($('tol').value))); saveSettings(); syncSettingsUI(); refreshAfterChange(); });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-tol]'), function(b){
+    b.addEventListener('click', function(){
+      S.form.tol = toInt(b.getAttribute('data-tol'));
+      saveSettings(); syncSettingsUI(); refreshAfterChange();
+      toast('금액 허용 오차를 ±' + num(S.form.tol) + '원으로 정했습니다.');
+    });
+  });
+  $('orderImportBtn').addEventListener('click', function(){ importOrders($('orderText').value); });
+  $('orderRemapBtn').addEventListener('click', function(){
+    if(!lastOrderTable || !lastOrderTable.text) { toast('먼저 주문 목록을 붙여넣고 불러오세요.'); return; }
+    var m = readMapSelects(ORDER_SELS);
+    importOrders(lastOrderTable.text, m);
+  });
+  $('depImportBtn').addEventListener('click', function(){ importDeposits($('depText').value); });
+  $('depRemapBtn').addEventListener('click', function(){
+    if(!lastDepTable || !lastDepTable.text) { toast('먼저 입금내역을 붙여넣고 불러오세요.'); return; }
+    var m = readMapSelects(DEP_SELS);
+    importDeposits(lastDepTable.text, m);
+  });
+  readFileInto('orderFile', 'orderText', function(t){ importOrders(t); });
+  readFileInto('depFile', 'depText', function(t){ importDeposits(t); });
+
+  $('statusFilter').addEventListener('change', function(){ renderOrders(compute()); });
+  $('orderSearch').addEventListener('input', function(){ renderOrders(compute()); });
+
+  $('orderBody').addEventListener('input', function(e){
+    var el = e.target;
+    if(el && el.className === 'trk') setTracking(el.getAttribute('data-id'), el.value);
+  });
+  $('orderBody').addEventListener('click', function(e){
+    var b = e.target && e.target.closest ? e.target.closest('button[data-act]') : null;
+    if(!b) return;
+    var id = b.getAttribute('data-id'), act = b.getAttribute('data-act');
+    var c = compute();
+    var o = byId(S.orders, id);
+    if(!o) return;
+    if(act === 'dun_kakao' || act === 'dun_sms' || act === 'ship_kakao' || act === 'ship_sms'){
+      copyText(buildMsg(id, act), o.no + ' ' + o.name + ' 님 문구를 복사했습니다.');
+      $('msgOrder').value = id; $('msgKind').value = act; renderMsgPreview(c);
+    } else if(act === 'force') toggleForce(id);
+    else if(act === 'unlink') unlinkOrder(id);
+    else if(act === 'del') deleteOrder(id);
+  });
+  $('unmBody').addEventListener('click', function(e){
+    var b = e.target && e.target.closest ? e.target.closest('button[data-act="link"]') : null;
+    if(!b) return;
+    var did = b.getAttribute('data-did');
+    var sel = $('unmBody').querySelector('select.unm-sel[data-did="' + did + '"]');
+    var oid = sel ? sel.value : '';
+    if(!oid){ toast('연결할 주문을 먼저 고르세요.'); return; }
+    linkDeposit(did, oid);
+  });
+
+  $('msgOrder').addEventListener('change', function(){ renderMsgPreview(compute()); });
+  $('msgKind').addEventListener('change', function(){ renderMsgPreview(compute()); });
+  $('msgCopyBtn').addEventListener('click', function(){
+    var txt = $('msgPreview').value;
+    if(!txt){ toast('복사할 문구가 없습니다.'); return; }
+    copyText(txt, '문구를 복사했습니다.');
+  });
+  $('msgBulkBtn').addEventListener('click', function(){
+    var txt = buildBulkSms();
+    if(!txt){ toast('미입금·부분입금·확인필요 주문이 없습니다.'); return; }
+    copyText(txt, '미입금자 전체 독촉 문자를 복사했습니다.');
+  });
+
+  $('printBtn').addEventListener('click', doPrint);
+  $('printBtn2').addEventListener('click', doPrint);
+  $('sampleBtn').addEventListener('click', applySample);
+
+  var csvBtn = $('csvBtn'); if(csvBtn) csvBtn.addEventListener('click', exportSettleCsv);
+  var shipBtn = $('shipCsvBtn'); if(shipBtn) shipBtn.addEventListener('click', exportShipCsv);
+  var jsonBtn = $('jsonBtn'); if(jsonBtn) jsonBtn.addEventListener('click', exportJson);
+  var jsonFile = $('jsonFile');
+  if(jsonFile) jsonFile.addEventListener('change', function(){
+    var f = jsonFile.files && jsonFile.files[0];
+    if(!f) return;
+    var fr = new FileReader();
+    fr.onload = function(){ importJsonText(String(fr.result || '')); jsonFile.value = ''; };
+    fr.onerror = function(){ toast('파일을 읽을 수 없습니다.'); jsonFile.value = ''; };
+    fr.readAsText(f);
+  });
+  document.addEventListener('click', function(e){
+    var el = e.target && e.target.closest ? e.target.closest('[data-lock]') : null;
+    if(el){ toast(MSG[el.getAttribute('data-lock')] || MSG.lock || '잠겨 있습니다.'); }
+  });
+
+  $('resetBtn').addEventListener('click', function(){ $('resetConfirm').hidden = false; });
+  $('resetYes').addEventListener('click', function(){ $('resetConfirm').hidden = true; resetAll(); });
+  $('resetNo').addEventListener('click', function(){ $('resetConfirm').hidden = true; });
+  var dr = $('demo' + 'Reset');
+  if(dr) dr.addEventListener('click', function(){
+    try{ localStorage.removeItem(LS_FORM); localStorage.removeItem(LS_ORDERS); localStorage.removeItem(LS_DEPOSITS); }catch(e){}
+    location.reload();
+  });
+  var rz = null;
+  window.addEventListener('resize', function(){ clearTimeout(rz); rz = setTimeout(fitCheck, 90); });
+}
+
+function init(){
+  loadState();
+  bind();
+  renderAll();
+  window.__GP__ = {
+    isDemo: function(){ return DEMO; },
+    state: function(){ return S; },
+    compute: compute,
+    statusList: function(){ return STL; },
+    parseOrdersTable: parseOrdersTable,
+    parseDepositsTable: parseDepositsTable,
+    makeOrders: makeOrders,
+    makeDeposits: makeDeposits,
+    importOrders: function(t){ return importOrders(t); },
+    importDeposits: function(t){ return importDeposits(t); },
+    importOrdersWithMap: function(t, m){ return importOrders(t, m); },
+    importDepositsWithMap: function(t, m){ return importDeposits(t, m); },
+    nn: nn,
+    nameMatch: nameMatch,
+    parseQty: parseQty,
+    toInt: toInt,
+    csvSafe: csvSafe,
+    buildSettleCsv: buildSettleCsv,
+    buildShipCsv: buildShipCsv,
+    jsonPayload: jsonPayload,
+    importJsonText: importJsonText,
+    buildDunText: buildDunText,
+    buildShipText: buildShipText,
+    buildBulkSms: buildBulkSms,
+    buildMsg: buildMsg,
+    statusText: statusText,
+    linkDeposit: linkDeposit,
+    unlinkOrder: unlinkOrder,
+    toggleForce: toggleForce,
+    setTracking: setTracking,
+    deleteOrder: deleteOrder,
+    applySample: applySample,
+    sampleState: sampleState,
+    resetAll: resetAll,
+    renderAll: renderAll,
+    refreshAfterChange: refreshAfterChange,
+    fitCheck: fitCheck,
+    lastCopied: function(){ return LAST_COPY; },
+    todayYmd: todayYmd,
+    addDays: addDays,
+    diffDays: diffDays,
+    koDate: koDate,
+    weekdayKo: weekdayKo
+  };
+}
+if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+else init();
+})();
+
+</script>
+<!--TB-FUNNEL-->
+<section class="tbf" id="tbFunnel" aria-label="정식판 구매 안내">
+<style>
+.tbf{max-width:1120px;margin:18px auto 0;padding:0 12px 8px;font-family:inherit;color:#0f1b2d;line-height:1.6;text-align:left}
+.tbf *{box-sizing:border-box}
+.tbf-card{border:1px solid #d9e3ee;border-radius:16px;background:#ffffff;padding:18px 16px;box-shadow:0 8px 22px rgba(15,27,45,.06)}
+.tbf-kicker{display:inline-block;font-size:12px;font-weight:800;color:#0e5b48;background:#e8f7f0;border:1px solid #bfe3d4;border-radius:999px;padding:4px 10px;margin:0 0 10px}
+.tbf h2{font-size:20px;line-height:1.3;margin:0 0 6px;letter-spacing:-.02em;color:#0f1b2d}
+.tbf-sub{font-size:13.5px;color:#475569;margin:0 0 12px}
+.tbf-trust{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:0;margin:0 0 14px}
+.tbf-trust li{font-size:12.5px;font-weight:700;color:#0f1b2d;background:#f3f7fb;border:1px solid #dbe5f0;border-radius:10px;padding:8px 10px;min-width:0;word-break:keep-all}
+.tbf-cmp{width:100%;border-collapse:collapse;margin:0 0 14px;font-size:12.5px;table-layout:fixed}
+.tbf-cmp th,.tbf-cmp td{border:1px solid #dbe5f0;padding:8px 8px;text-align:left;vertical-align:top;word-break:keep-all;overflow-wrap:anywhere}
+.tbf-cmp thead th{background:#f3f7fb;font-size:12px}
+.tbf-cmp th:first-child{width:24%}
+.tbf-cmp .win{background:#f1fbf6;font-weight:800;color:#0e5b48}
+.tbf-btns{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 8px}
+.tbf-btns a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 18px;border-radius:12px;font-size:14.5px;font-weight:900;text-decoration:none;text-align:center;line-height:1.35}
+.tbf-buy{flex:1 1 260px;background:#0e5b48;color:#ffffff !important}
+.tbf-alt{flex:1 1 160px;border:1px solid #c2d0dd;background:#ffffff;color:#0f1b2d !important}
+.tbf-note{font-size:11.5px;color:#64748b;margin:0}
+.tbf-faq{margin:14px 0 0;border-top:1px dashed #d9e3ee;padding-top:12px}
+.tbf-faq h3{font-size:15px;margin:0 0 6px;color:#0f1b2d}
+.tbf-faq details{border:1px solid #dbe5f0;border-radius:10px;padding:10px 12px;margin:6px 0;background:#fbfdff}
+.tbf-faq summary{font-size:13px;font-weight:800;cursor:pointer;color:#0f1b2d}
+.tbf-faq details p{font-size:12.5px;color:#475569;margin:6px 0 0}
+@media(max-width:600px){.tbf-trust{grid-template-columns:1fr}.tbf h2{font-size:18px}.tbf-cmp{font-size:11.5px}.tbf-cmp th,.tbf-cmp td{padding:6px 6px}}
+#tbSticky{position:fixed;left:0;right:0;bottom:0;z-index:9999;display:none;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid #d9e3ee;box-shadow:0 -6px 18px rgba(15,27,45,.12);font-family:inherit;text-align:left}
+#tbSticky.on{display:block}
+#tbSticky .in{max-width:1120px;margin:0 auto;display:flex;align-items:center;gap:8px}
+#tbSticky .tx{flex:1 1 auto;min-width:0;font-size:12px;line-height:1.35;color:#0f1b2d;font-weight:700;overflow:hidden;text-overflow:ellipsis}
+#tbSticky .tx b{display:block;font-size:13px;color:#0e5b48}
+#tbSticky a.go{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:10px;background:#0e5b48;color:#ffffff !important;font-size:13.5px;font-weight:900;text-decoration:none;white-space:nowrap}
+#tbSticky button.x{flex:0 0 auto;width:36px;height:44px;border:0;background:transparent;color:#64748b;font-size:18px;cursor:pointer}
+@media print{#tbSticky{display:none !important}}
+</style>
+<div class="tbf-card">
+  <span class="tbf-kicker">정식판 9,000원 · 1회 결제 · 평생 사용</span>
+  <h2>공구입금킷 정식판 — 체험판에서 확인하셨다면, 이제 제한 없이 쓰세요.</h2>
+  <p class="tbf-sub">설치·회원가입 없이 파일 하나로 동작합니다. 체험판의 모든 제한이 풀리고, 결제 후 바로 내려받아 지금부터 계속 씁니다.</p>
+  <ul class="tbf-trust">
+    <li>✓ 결제 즉시 다운로드 (크티)</li>
+    <li>✓ 1회 결제 · 평생 사용</li>
+    <li>✓ 설치·회원가입 없음</li>
+    <li>✓ 입력 자료 서버 전송 0</li>
+  </ul>
+  <table class="tbf-cmp">
+    <thead><tr><th>비교</th><th>체험판 (무료)</th><th class="win">정식판 (9,000원)</th></tr></thead>
+    <tbody>
+      <tr><td>가격</td><td>0원</td><td class="win">9,000원 · 1회 결제</td></tr>
+      <tr><td>사용 기간</td><td>무제한</td><td class="win">평생 소장 (파일 1개)</td></tr>
+      <tr><td>기능 제한</td><td>일부 제한·체험판 표시</td><td class="win">모든 제한 해제</td></tr>
+      <tr><td>받는 방법</td><td>지금 이 페이지</td><td class="win">크티 결제 즉시 다운로드 · 코드마켓 평일 24시간 이내 전달</td></tr>
+      <tr><td>설치·회원가입</td><td>없음</td><td class="win">없음 (동일)</td></tr>
+    </tbody>
+  </table>
+  <div class="tbf-btns">
+    <a class="tbf-buy" href="https://ctee.kr/item/store/130820" target="_blank" rel="noopener">크티에서 구매 — 9,000원 (즉시 다운로드) →</a>
+    <a class="tbf-alt" href="https://code-market.kr/resources/공구입금킷-인스타-굿즈-공구-입금-대조-미입금-독촉-송장-csv-a4-대장-qp20" target="_blank" rel="noopener">코드마켓에서 보기</a>
+  </div>
+  <p class="tbf-note">크티: 결제 즉시 다운로드 · 코드마켓: 결제 확인 후 평일 24시간 이내 판매자 전달 · 문의·환불은 판매처 규정 기준입니다.</p>
+  
+</div>
+</section>
+<!--/TB-FUNNEL-->
+
+<!--TB-SIBLINGS-->
+<section class="tbsib" id="siblings" aria-label="함께 쓰는 무료 도구">
+  <h2>함께 쓰는 무료 도구</h2>
+  <p class="tbsib-lead">같이 쓰면 좋은 도구입니다. 모두 설치·회원가입 없이 브라우저에서만 동작하고, 입력 내용은 서버로 전송되지 않습니다.</p>
+  <div class="tbsib-grid">
+    <a class="tbsib-item" href="https://ellootools.com/quotekit-demo/" target="_blank" rel="noopener"><b>견적킷 QuoteKit</b><span>시공·인테리어 견적서 — 원가·마진·부가세·한글 금액과 A4 견적서 PDF</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/launchcheck/" target="_blank" rel="noopener"><b>LaunchCheck</b><span>출시 전 개인정보 처리방침·AI 고지 초안과 점검 결과</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/receiptkit/" target="_blank" rel="noopener"><b>영수증킷 ReceiptKit</b><span>영수증·카드내역을 경비 CSV로 — 계약서 위험 조항도 표시</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/fieldlog/" target="_blank" rel="noopener"><b>현장로그 FieldLog</b><span>현장 사진을 넣으면 사진+설명이 정리된 A4 작업일지 PDF</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/shiftcheck/" target="_blank" rel="noopener"><b>ShiftCheck</b><span>3교대 근무표의 중복·최소 휴식·주휴 위반을 브라우저에서 검사</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/yearend-kit/" target="_blank" rel="noopener"><b>연말정산 서류 취합</b><span>직원별 제출 현황과 독촉 문구 — 주민등록번호·금액 저장 없음</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/bidmargin/" target="_blank" rel="noopener"><b>낙찰계산킷 BidMargin Kit</b><span>경매 입찰 전 실질 총매입원가·취득세·최대 입찰가 계산</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/sellerpick/" target="_blank" rel="noopener"><b>셀러픽킷 SellerPick Kit</b><span>상품명 SEO·썸네일 규격·마진·손익분기 ROAS·상품 CSV 정리</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/datapick/" target="_blank" rel="noopener"><b>데이터픽킷 DataPick Kit</b><span>SEO 점검·표 추출·CSV 병합·PDF 병합과 텍스트 추출</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/orderkit/" target="_blank" rel="noopener"><b>발주변환킷 OrderKit</b><span>의뢰사 주문 표를 5대 택배사 CSV로 — 합포장·수식 방어</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/sessionkit/" target="_blank" rel="noopener"><b>회차킷 SessionKit</b><span>학원·필라테스 수강권 회차·출결·홀딩·미납 관리</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/subtitlekit/" target="_blank" rel="noopener"><b>자막픽킷 SubtitlePick Kit</b><span>SRT·VTT 자막 오류 진단·싱크·줄바꿈·용어 일괄 치환</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/adcheck/" target="_blank" rel="noopener"><b>협찬검수킷 AdCheckKit</b><span>공정위 표시 문구·위험 표현 87종·UTM/QR·해시태그 검수</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/rentkit/" target="_blank" rel="noopener"><b>임대정산킷 RentKit</b><span>호실 계약·관리비 안분·월세 수납·퇴실 정산 — 개인 임대인</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/laborcheck/" target="_blank" rel="noopener"><b>노무계약킷 LaborCheckKit</b><span>주휴·연차·퇴직금·4대보험 실수령·표준근로계약서 A4 인쇄</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/detailcut/" target="_blank" rel="noopener"><b>상세컷킷 DetailCutKit</b><span>상세페이지 긴 이미지 자동 분할·여백 트리밍·용량 최적화</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/clubsplit/" target="_blank" rel="noopener"><b>총무정산킷 ClubSplitKit</b><span>동호회·모임 회비·지출 더치페이·미납 독촉문·A4 정산표</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/lessonroll/" target="_blank" rel="noopener"><b>회차출결킷 LessonRollKit</b><span>공부방·PT·미용실 회차권 차감·보강·재등록 문자</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/freebill/" target="_blank" rel="noopener"><b>프리랜서정산킷 FreeBillKit</b><span>3.3% 원천징수·분할 입금·미수금 독촉·A4 견적서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/sitedoc/" target="_blank" rel="noopener"><b>현장공무킷 SiteDocKit</b><span>작업일보·일용직 노무비(15만 원 공제)·자재검수·A4 사진대지</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/menumargin/" target="_blank" rel="noopener"><b>메뉴마진킷 MenuMarginKit</b><span>카페·음식점 메뉴 원가·배달 수수료 반영 실마진과 목표 마진 역산</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/shiftroster/" target="_blank" rel="noopener"><b>교대근무킷 ShiftRosterKit</b><span>3교대 근무표·주휴·야간·연장수당·4대보험·A4 급여명세서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/receipt2csv/" target="_blank" rel="noopener"><b>Receipt2CSV (EN)</b><span>영수증 사진을 QuickBooks·Xero용 CSV로 바꾸는 글로벌 도구</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/importmargin/" target="_blank" rel="noopener"><b>직구마진킷 ImportMarginKit</b><span>해외구매대행 원가·관세·부가세·마켓 수수료·마진 계산</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/docform/" target="_blank" rel="noopener"><b>서식문서킷 DocFormKit</b><span>재직·경력·퇴직증명서·위임장·차용증·합의서 12종 A4 문서 즉시 인쇄</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/aptadmin/" target="_blank" rel="noopener"><b>단지관리킷 AptAdminKit</b><span>아파트 시설점검·하자보수·장기수선충당금·비교견적·A4 보고서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/revisit/" target="_blank" rel="noopener"><b>예약리콜킷 RevisitKit</b><span>미용실·네일 1인샵 시술 주기 리콜·정액권 잔액·카톡 문구 관리</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/localpdf/" target="_blank" rel="noopener"><b>로컬PDF킷 LocalPDFKit</b><span>PDF 합치기·나누기·회전·워터마크·이미지 PDF — 서버 업로드 0</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/cardnews/" target="_blank" rel="noopener"><b>카드뉴스킷 CardNewsKit</b><span>1080×1080·1080×1350 인스타·블로그 카드뉴스 제작과 PNG·ZIP 저장</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/biztrip/" target="_blank" rel="noopener"><b>출장경비킷 BizTripKit</b><span>출장 유류비·통행료·숙박·식대 정산과 A4 지출결의서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/giftledger/" target="_blank" rel="noopener"><b>경조사맞교환킷 GiftLedgerKit</b><span>축의금·부의금 장부, 사람별 주고받은 내역 검색과 내 행사 정산</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/propbrief/" target="_blank" rel="noopener"><b>부동산브리핑킷 PropBriefKit</b><span>매물 비교·취득세·중개보수·대출 한도·수익률 계산과 A4 매물 브리핑서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/seatplan/" target="_blank" rel="noopener"><b>행사좌석킷 SeatPlanKit</b><span>결혼식·세미나 하객 좌석 배치·정원 초과 경고·A4 좌석 배치도·안내 명단표 인쇄</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/blurkit/" target="_blank" rel="noopener"><b>사진가림킷 PhotoBlurKit</b><span>얼굴·번호판·주소·계좌번호 가림 + EXIF 위치정보 자동 삭제</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/wagereverse/" target="_blank" rel="noopener"><b>인건비역산킷 WageReverseKit</b><span>실수령액에서 세전 월급·사업주 4대보험·퇴직충당금 역산과 A4 인건비 내역서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/careguide/" target="_blank" rel="noopener"><b>시술안내킷 CareGuideKit</b><span>피부·네일·헤어·필라테스 시술 후 주의사항과 재방문 안내문·A4 안내지</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/freightrate/" target="_blank" rel="noopener"><b>운임단가킷 FreightRateKit</b><span>화물·용달·택배 운임·부피중량·팔레트 적재 계산과 A4 운임 견적서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/tripsplit/" target="_blank" rel="noopener"><b>여행정산킷 TripSplitKit</b><span>다통화 여행 경비·멤버 가중치·최소 송금 경로와 A4 정산서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/foodlabel/" target="_blank" rel="noopener"><b>식자재라벨킷 FoodLabelKit</b><span>식품 표시사항·알레르기 19종·소비기한·영양성분 A4 라벨지 인쇄</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/utmkit/" target="_blank" rel="noopener"><b>마케팅링크킷 UTMKit</b><span>인스타·블로그·유튜브·카톡 UTM 링크 8채널 일괄 생성·규칙 검증·QR 코드</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/legalnotice/" target="_blank" rel="noopener"><b>내용증명킷 LegalNoticeKit</b><span>상황별 8대 내용증명 자동 작성·지연이자 계산·우체국 A4 3통 인쇄</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/studyloop/" target="_blank" rel="noopener"><b>회독오답킷 StudyLoopKit</b><span>에빙하우스 복습(D+1·3·7·14·30)·교재 회독 진도·오답 원인 분석·A4 오답 시험지</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/sitegantt/" target="_blank" rel="noopener"><b>공정일정킷 SiteGanttKit</b><span>공사 공정표 간트차트 자동 생성·휴일 제외·A4 공정표 인쇄</span></a>
+  </div>
+</section>
+<!--/TB-SIBLINGS-->
+
+
+<div id="tbSticky" role="complementary" aria-label="정식판 구매">
+  <div class="in">
+    <div class="tx">공구입금킷 정식판<b>9,000원 · 결제 즉시 다운로드</b></div>
+    <a class="go" href="https://ctee.kr/item/store/130820" target="_blank" rel="noopener">정식판 구매 →</a>
+    <button class="x" type="button" aria-label="닫기">×</button>
+  </div>
+</div>
+<script>
+(function(){
+  try{
+    var bar=document.getElementById('tbSticky'); if(!bar) return;
+    var closed=false;
+    var xb=bar.querySelector('.x'); if(xb) xb.addEventListener('click',function(){closed=true;bar.classList.remove('on');});
+    function vis(el){ if(!el) return false; var r=el.getBoundingClientRect(); return r.top < window.innerHeight && r.bottom > 0; }
+    function upd(){
+      if(closed){return;}
+      var y=window.scrollY||document.documentElement.scrollTop||0;
+      var show=(y>420) && !vis(document.getElementById('tbFunnel')) && !vis(document.getElementById('notify'));
+      if(show) bar.classList.add('on'); else bar.classList.remove('on');
+    }
+    window.addEventListener('scroll',upd,{passive:true});
+    window.addEventListener('resize',upd);
+    upd();
+  }catch(e){}
+})();
+</script>
+<!--/TB-STICKY-->
+
+<!--ELLOO-BRAND-FOOTER-->
+<style>@media print{#ellooBrandFooter{display:none!important}}</style>
+<div id="ellooBrandFooter" style="max-width:1120px;margin:18px auto 0;padding:14px 14px 20px;border-top:1px solid #e2e8f0;color:#64748b;font-family:system-ui,-apple-system,'Malgun Gothic','Apple SD Gothic Neo',sans-serif;font-size:12.5px;line-height:1.7;text-align:center">
+  <b style="color:#0f172a">엘루툴즈 (Elloo Tools)</b> · 공식 사이트 <a href="https://ellootools.com" style="color:#0e5b48;font-weight:700;text-decoration:underline">ellootools.com</a> · 문의 <a href="mailto:ellootools@gmail.com" style="color:#0e5b48;text-decoration:underline">ellootools@gmail.com</a>
+</div>
+<!--/ELLOO-BRAND-FOOTER-->
+</body>
+</html>

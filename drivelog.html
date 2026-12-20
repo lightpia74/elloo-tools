@@ -1,0 +1,1851 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>차량운행킷 DriveLogKit — 업무용 승용차 운행기록부 자동 작성 · 업무사용비율 · 연 1,500만 원 한도 경보 · A4 인쇄</title>
+<meta name="description" content="법인·개인사업자·영업직을 위한 업무용 승용차 운행기록부 자동 작성기. 출발·도착 누적km만 넣으면 주행거리·업무사용비율을 자동 계산하고, 유류비·통행료·주차비·정비비를 집계하며, 임직원 전용 자동차보험 가입 여부와 연 1,500만 원 비용 한도 초과를 경보합니다. 국세청 양식 기준 A4 운행기록부 인쇄·PDF, CSV·JSON 백업까지 10초 만에. 설치 0·서버 전송 0·외부 CDN 0.">
+<link rel="icon" type="image/webp" href="data:image/webp;base64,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">
+<style>
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#eef2ef;color:#15261f;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;font-size:14px;line-height:1.55}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3{margin:0}
+a{color:#0e5b48}
+.wrap{max-width:1120px;margin:0 auto;padding:0 12px}
+.top{background:linear-gradient(160deg,#0a2d26 0%,#0f5645 55%,#1b7a63 100%);color:#fff;padding:16px 0 18px;margin-bottom:14px}
+.top .wrap{max-width:1120px}
+.brandline{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.brandlogo{width:42px;height:42px;border-radius:12px;background:#fff;display:inline-flex;align-items:center;justify-content:center;padding:2px;flex:0 0 auto;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.brandlogo img.elloo,.elloo{width:36px;height:36px;aspect-ratio:100/100;aspect-ratio:1/1;object-fit:contain;display:block;border-radius:8px}
+.brand{font-size:19px;font-weight:900;letter-spacing:-.01em}
+.branden{font-size:13px;font-weight:700;color:#bfe3d6;letter-spacing:.02em}
+.ver{font-size:11.5px;color:#9cccc0;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:2px 9px}
+.tag-demo{font-size:11.5px;font-weight:800;background:#ffcf5c;color:#3d2a00;border-radius:999px;padding:2px 10px}
+.top h1{font-size:22px;letter-spacing:-.02em;margin:10px 0 6px;line-height:1.3}
+.top .lead{margin:0 0 10px;color:#d9ece5;font-size:13.5px;line-height:1.65;max-width:920px}
+.top .lead b{color:#fff}
+.toprow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.privacy{font-size:12px;color:#b7dbcf;border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:3px 11px}
+.why{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.why>div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:11px;padding:9px 11px}
+.why b{display:block;font-size:12.5px;color:#fff}
+.why span{display:block;font-size:11.5px;color:#c6e0d7;line-height:1.5;margin-top:1px}
+.demo-banner{margin-top:10px;background:rgba(255,207,92,.14);border:1px solid rgba(255,207,92,.55);border-radius:11px;padding:9px 12px;font-size:12.5px;color:#fff3d6;line-height:1.6}
+.demo-banner b{color:#ffe39b}
+.card{background:#fff;border:1px solid #d9e2dd;border-radius:15px;padding:14px 16px 16px;margin:0 0 14px;box-shadow:0 1px 3px rgba(10,45,38,.05)}
+.card h2{font-size:17px;letter-spacing:-.01em;margin-bottom:4px;color:#0a2d26}
+.card .sub{margin:0 0 10px;font-size:12.5px;color:#5a6c64;line-height:1.6}
+.badge{display:inline-block;font-size:11.5px;font-weight:800;background:#e4f0ec;color:#0e5b48;border-radius:999px;padding:1px 9px;vertical-align:middle}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+fieldset{border:1px solid #dde6e1;border-radius:12px;padding:10px 12px 12px;margin:0;min-width:0}
+legend{font-size:12.5px;font-weight:800;padding:0 5px;color:#0e5b48}
+.field{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1 1 170px;margin-top:6px}
+.field label,.lbl{font-size:12px;font-weight:700;color:#3a4c44}
+input[type=text],input[type=email],input[type=date],input[type=month],input[type=time],input[type=number],select,textarea{width:100%;border:1px solid #c3d1ca;border-radius:9px;padding:8px 10px;font-size:14px;background:#fff;min-height:40px}
+textarea{resize:vertical;line-height:1.6;min-height:74px}
+input:focus,select:focus,textarea:focus{outline:2px solid #1b7a63;outline-offset:-1px;border-color:#1b7a63}
+button{cursor:pointer}
+.primary{background:#0e5b48;color:#fff;border:1px solid #0a4637;border-radius:10px;padding:9px 15px;font-weight:800;min-height:42px}
+.primary:hover{background:#0b4b3b}
+.ghost{background:#fff;color:#0e5b48;border:1px solid #b7cbc2;border-radius:10px;padding:8px 13px;font-weight:700;min-height:40px}
+.ghost:hover{background:#f1f7f4}
+.danger{background:#b0261c;color:#fff;border:1px solid #8f1d15;border-radius:10px;padding:8px 14px;font-weight:800;min-height:40px}
+.sm{padding:6px 11px;min-height:34px;font-size:12.5px;border-radius:9px}
+.btnlike{display:inline-flex;align-items:center;justify-content:center;background:#fff;color:#0e5b48;border:1px solid #b7cbc2;border-radius:10px;padding:8px 13px;font-weight:700;min-height:40px;cursor:pointer;font-size:13px}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hint{font-size:12px;color:#5a6c64;line-height:1.55}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chipbtn{border:1px solid #b7cbc2;background:#f4f9f6;color:#0e5b48;border-radius:999px;padding:6px 13px;font-weight:800;font-size:12.5px;min-height:34px}
+.chipbtn.on{background:#0e5b48;color:#fff;border-color:#0e5b48}
+.checkline{display:flex;align-items:center;gap:7px;margin-top:8px;font-size:13px;font-weight:700;color:#0a2d26;flex-wrap:wrap}
+.checkline input[type=checkbox]{width:18px;height:18px;accent-color:#0e5b48;flex:0 0 auto}
+.vlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.vcard{border:1px solid #d5e1db;border-radius:12px;padding:10px 12px;background:#f9fcfb;min-width:0}
+.vcard.editing{border-color:#1b7a63;box-shadow:0 0 0 2px rgba(27,122,99,.15)}
+.vhead{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.vhead b{font-size:15px;font-weight:900;color:#0a2d26;letter-spacing:-.01em}
+.vhead .vmodel{font-size:12px;color:#5a6c64;font-weight:700}
+.vmeta{font-size:12px;color:#51637a;line-height:1.55;margin-top:3px;word-break:keep-all}
+.vact{display:flex;gap:5px;margin-top:7px;flex-wrap:wrap}
+.vact button{padding:4px 9px;min-height:30px;font-size:11.5px;border-radius:8px}
+.vempty{border:1px dashed #c6d5ce;border-radius:12px;padding:14px;text-align:center;color:#62736b;font-size:12.5px;margin-top:8px}
+.limitbar{height:8px;border-radius:999px;background:#e2ebe7;overflow:hidden;margin-top:5px}
+.limitbar span{display:block;height:100%;background:#1b7a63;border-radius:999px}
+.limitbar.warn span{background:#d69a00}
+.limitbar.bad span{background:#b0261c}
+.kpi{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:4px 0 8px}
+.kpi>div{border:1px solid #d9e3dd;border-radius:12px;padding:9px 11px;background:#f8fbf9;min-width:0}
+.kpi b{display:block;font-size:11.5px;font-weight:800;color:#5a6c64}
+.kpi strong{display:block;font-size:18px;font-weight:900;letter-spacing:-.02em;color:#0a2d26;line-height:1.3;white-space:nowrap}
+.kpi span{display:block;font-size:11.5px;color:#5a6c64;line-height:1.4;word-break:keep-all}
+.kpi .k-paid{background:#eef8f1;border-color:#bfe0cb}.kpi .k-paid strong{color:#12693c}
+.kpi .k-warn{background:#fff8e8;border-color:#ecd9a4}.kpi .k-warn strong{color:#7a5a00}
+.kpi .k-bad{background:#fdf0ee;border-color:#eab7b0}.kpi .k-bad strong{color:#9b1c12}
+.kpi .k-gray{background:#f4f6f7;border-color:#d6dde2}
+.kpi .k-blue{background:#eef3fb;border-color:#c5d4ea}.kpi .k-blue strong{color:#1c3f73}
+.ledgerwrap{overflow-x:auto;margin-top:8px;border:1px solid #dde6e1;border-radius:11px}
+table.ledger{width:100%;border-collapse:collapse;font-size:12.5px;min-width:1040px}
+table.ledger th{background:#f1f7f4;color:#0e5b48;font-weight:800;text-align:left;padding:8px 8px;border-bottom:1px solid #d2e0d9;white-space:nowrap}
+table.ledger td{padding:7px 8px;border-bottom:1px solid #e6ede9;vertical-align:middle}
+table.ledger tr:last-child td{border-bottom:0}
+table.ledger td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+table.ledger td.mid{white-space:nowrap}
+table.ledger .actions{display:flex;gap:4px;flex-wrap:wrap;min-width:104px}
+table.ledger .actions button{padding:4px 8px;min-height:30px;font-size:11.5px;border-radius:8px;white-space:nowrap}
+table.ledger .route{font-weight:700;color:#15261f;line-height:1.4}
+table.ledger .route small{display:block;font-weight:600;color:#62736b;font-size:11px}
+.ledger-empty{padding:16px 10px;text-align:center;color:#62736b;font-size:12.5px}
+.st{display:inline-block;font-size:11.5px;font-weight:800;border-radius:999px;padding:1px 8px;border:1px solid transparent;white-space:nowrap}
+.st-paid{background:#e6f5ec;color:#12693c;border-color:#b6dcc4}
+.st-partial{background:#fff4d6;color:#7a5a00;border-color:#ecd28c}
+.st-over{background:#fdecea;color:#9b1c12;border-color:#f0b3ab}
+.st-ambiguous{background:#eaf0fb;color:#1c3f73;border-color:#b9cbe8}
+.st-unpaid{background:#f1f3f5;color:#4a5560;border-color:#cfd6dd}
+.st-warn{background:#fff4d6;color:#7a5a00;border-color:#ecd28c}
+.st-bad{background:#fdecea;color:#9b1c12;border-color:#f0b3ab}
+.st-info{background:#eaf0fb;color:#1c3f73;border-color:#b9cbe8}
+.st-detail{display:block;font-size:11px;color:#62736b;margin-top:2px;line-height:1.4}
+.st-detail.bad{color:#9b1c12;font-weight:700}
+.st-detail.ok{color:#12693c}
+.minihead{display:block;font-size:12.5px;font-weight:800;color:#0e5b48;margin:12px 0 4px}
+.costgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:6px 0 4px}
+.costgrid>div{border:1px solid #d9e3dd;border-radius:11px;padding:8px 10px;background:#f8fbf9}
+.costgrid b{display:block;font-size:11.5px;color:#5a6c64;font-weight:800}
+.costgrid strong{display:block;font-size:15px;font-weight:900;color:#0a2d26;white-space:nowrap}
+.costgrid span{display:block;font-size:11px;color:#5a6c64}
+.alertbox{margin-top:8px;display:flex;flex-direction:column;gap:6px}
+.alert{border:1px solid #d9e3dd;border-radius:10px;padding:8px 11px;font-size:12.5px;line-height:1.55;background:#f6faf8;color:#2a4038}
+.alert b{font-weight:800}
+.alert.bad{background:#fdf0ee;border-color:#eab7b0;color:#8a1f15}
+.alert.warn{background:#fff8e5;border-color:#ead9a4;color:#6a5208}
+.alert.info{background:#eef3fb;border-color:#c5d4ea;color:#1c3f73}
+.alert.ok{background:#eef8f2;border-color:#b9dfc8;color:#175a34}
+.alert .al-v{display:inline-block;font-weight:900;margin-right:4px}
+.infobox{margin-top:8px;background:#fff8e5;border:1px solid #ead9a4;border-radius:10px;padding:8px 11px;font-size:12.5px;color:#6a5208;line-height:1.6}
+.infobox.bad{background:#fdf0ee;border-color:#eab7b0;color:#8a1f15}
+.infobox.ok{background:#eef8f2;border-color:#b9dfc8;color:#175a34}
+.confirm{margin-top:10px;background:#fdf3f1;border:1px solid #eab7b0;border-radius:11px;padding:10px 12px;font-size:13px;color:#7c1b12}
+.confirm .row{margin-top:6px}
+.lockcard{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;border:1px dashed #cdd9d3;border-radius:11px;padding:9px 12px;margin-top:8px;background:#f8faf9}
+.lockcard .lk-t b{display:block;font-size:13px;color:#0a2d26}
+.lockcard .lk-d{display:block;font-size:12px;color:#62736b;line-height:1.5}
+.disc{max-width:1120px;margin:-2px auto 22px;padding:0 14px;font-size:11.5px;color:#5a6c64;line-height:1.65}
+.disc b{color:#33463e}
+#printRoot{margin:0 auto 30px;max-width:1120px;padding:0 12px}
+.previewHead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 0 8px}
+.previewHead h2{font-size:17px;color:#0a2d26}
+#sheetHost{display:flex;flex-direction:column;gap:10px;align-items:center}
+.sheetWrap{width:100%;overflow-x:auto;display:flex;justify-content:center}
+.sheet{width:210mm;min-height:297mm;background:#fff;color:#111;box-sizing:border-box;padding:11mm 11mm 10mm;position:relative;box-shadow:0 2px 10px rgba(15,30,60,.14);font-family:-apple-system,"Malgun Gothic","Noto Sans KR",sans-serif;font-size:8pt;line-height:1.4;flex:0 0 auto}
+.sh-top{display:flex;justify-content:space-between;align-items:flex-start;gap:4mm;border-bottom:2px solid #0a2d26;padding-bottom:1.6mm}
+.sh-title{font-size:17pt;font-weight:900;letter-spacing:.04em;color:#0a2d26;line-height:1.2}
+.sh-sub{font-size:6.8pt;color:#444;margin-top:1mm;line-height:1.45}
+.sh-formno{font-size:6.6pt;color:#555;text-align:right;line-height:1.5;white-space:nowrap}
+.sh-info{display:grid;grid-template-columns:repeat(4,1fr);gap:1mm 2mm;margin:1.8mm 0 2mm}
+.sh-info div{border:1px solid #999;border-radius:0.8mm;padding:0.9mm 1.4mm;min-height:8mm;background:#fafafa}
+.sh-info b{display:block;font-size:6.2pt;color:#555;font-weight:700}
+.sh-info span{display:block;font-size:7.6pt;font-weight:800;color:#111;line-height:1.3;word-break:break-all}
+.sh-tbl{width:100%;border-collapse:collapse;font-size:6.3pt;table-layout:fixed}
+.sh-tbl th{border:1px solid #666;background:#e6e6e6;padding:0.7mm 0.6mm;font-weight:800;text-align:center;line-height:1.25;word-break:keep-all}
+.sh-tbl td{border:1px solid #888;padding:0.7mm 0.7mm;vertical-align:top;word-break:break-all;overflow-wrap:anywhere;line-height:1.3}
+.sh-tbl td.r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sh-tbl td.c{text-align:center;white-space:nowrap}
+.sh-tbl tfoot td{background:#f1f1f1;font-weight:800}
+.sh-tbl .c-date{width:14.5mm}.sh-tbl .c-drv{width:11mm}.sh-tbl .c-pur{width:8mm}
+.sh-tbl .c-from{width:20mm}.sh-tbl .c-to{width:20mm}
+.sh-tbl .c-km{width:8.6mm}.sh-tbl .c-run{width:7.6mm}.sh-tbl .c-sub{width:7.2mm}
+.sh-tbl .c-cost{width:9.6mm}.sh-tbl .c-memo{width:12mm}
+.sh-sec{margin-top:2.4mm;border:1px solid #444;border-radius:0.8mm;padding:1.4mm 1.8mm}
+.sh-sec h3{font-size:8.2pt;font-weight:900;margin:0 0 1mm;color:#0a2d26}
+.sh-sec .sh-inlinetbl{width:100%;border-collapse:collapse;font-size:6.6pt}
+.sh-sec .sh-inlinetbl th{background:#eee;border:1px solid #777;padding:0.6mm;font-weight:800;text-align:center}
+.sh-sec .sh-inlinetbl td{border:1px solid #999;padding:0.6mm 0.9mm;text-align:right;font-variant-numeric:tabular-nums}
+.sh-sec .sh-inlinetbl td.l{text-align:left}
+.sh-sumline{font-size:7.4pt;line-height:1.6;color:#111}
+.sh-sumline b{font-weight:800}
+.sh-alerts{margin-top:1mm;font-size:6.8pt;line-height:1.5;color:#7c1b12}
+.sh-alerts div{margin-top:0.4mm}
+.sh-note{margin-top:2mm;font-size:6.2pt;color:#444;line-height:1.5;border-top:1px dashed #888;padding-top:1mm}
+.sh-wm{position:absolute;left:0;right:0;top:45%;text-align:center;font-size:30pt;font-weight:900;color:rgba(176,32,22,.2);transform:rotate(-28deg);pointer-events:none;letter-spacing:.04em;font-family:-apple-system,"Malgun Gothic",sans-serif;white-space:nowrap}
+.pwm{display:none}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:#0a2d26;color:#fff;padding:9px 16px;border-radius:999px;font-size:13px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;z-index:999;max-width:92vw;text-align:center;box-shadow:0 6px 18px rgba(10,20,40,.3)}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.tbsib{max-width:1120px;margin:22px auto 0;padding:0 12px 40px;font-family:inherit;color:#14212b}
+.tbsib h2{font-size:15px;margin:0 0 6px;color:#14212b}
+.tbsib .tbsib-lead{font-size:12.5px;color:#67788a;line-height:1.6;margin:0 0 10px}
+.tbsib .tbsib-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tbsib a.tbsib-item{display:block;min-width:0;border:1px solid #dce4ec;border-radius:12px;background:#fff;padding:11px 13px;text-decoration:none;color:inherit}
+.tbsib a.tbsib-item:hover,.tbsib a.tbsib-item:focus-visible{border-color:#0e5b48}
+.tbsib a.tbsib-item b{display:block;font-size:13.5px;line-height:1.35;color:#14212b}
+.tbsib a.tbsib-item span{display:block;font-size:12px;line-height:1.55;color:#67788a;margin-top:2px}
+@media (max-width:900px){
+  .why{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kpi{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .costgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .vlist{grid-template-columns:1fr}
+}
+@media (max-width:620px){
+  .grid2{grid-template-columns:1fr}
+  .top h1{font-size:18px}
+  .card{padding:12px 12px 14px}
+  .tbsib .tbsib-grid{grid-template-columns:1fr}
+  .field{flex:1 1 100%}
+  .row .field[style]{flex:1 1 100% !important}
+  .kpi{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .costgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sheetWrap{justify-content:flex-start}
+  table.ledger{min-width:980px}
+}
+@media print{
+  @page{size:A4;margin:0}
+  html,body{background:#fff !important}
+  body > *:not(#printRoot){display:none !important}
+  #printRoot{display:block !important;max-width:none;margin:0;padding:0}
+  #printRoot .no-print{display:none !important}
+  #sheetHost{display:block}
+  .sheetWrap{display:block;overflow:visible;width:auto;margin:0;break-after:page}
+  .sheetWrap:last-child{break-after:auto}
+  .sheet{width:210mm;min-height:290mm;margin:0;box-shadow:none;border:0;transform:none}
+  .sheet .sh-wm{display:none}
+  .pwm{display:block;position:fixed;left:0;right:0;top:46%;text-align:center;font-size:32pt;font-weight:900;color:rgba(176,32,22,.22);transform:rotate(-28deg);pointer-events:none;z-index:99;letter-spacing:.04em;font-family:-apple-system,"Malgun Gothic",sans-serif;white-space:nowrap}
+}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="wrap">
+    <div class="brandline">
+      <span class="brandlogo"><img class="elloo" id="ellooImg" src="data:image/webp;base64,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" width="36" height="36" alt="엘루 Elloo 로고"></span>
+      <span class="brand">차량운행킷</span>
+      <span class="branden">DriveLogKit</span>
+      <span class="ver">v1.0 · 업무용 승용차 운행기록부</span>
+      <!--DEMO-ONLY--><span class="tag-demo">체험판</span><!--/DEMO-ONLY-->
+    </div>
+    <h1>업무용 승용차 운행기록부, 엑셀 대신 10초 만에</h1>
+    <p class="lead">출발·도착 <b>누적km</b>만 넣으면 <b>주행거리·업무사용비율</b>을 자동 계산합니다. <b>유류비·통행료·주차비·정비비</b> 집계 → <b>임직원 전용 자동차보험·연 1,500만 원 한도 경보</b> → <b>국세청 양식 기준 A4 운행기록부</b> 인쇄·PDF → CSV·JSON 백업까지. 설치 0 · 서버 전송 0 · 이 브라우저에서만 저장.</p>
+    <div class="toprow">
+      <span class="privacy">설치 0 · 회원가입 0 · 서버 전송 0 · 입력 내용은 이 브라우저(localStorage)에만</span>
+      <button class="ghost sm" id="sampleBtn" type="button">예시 불러오기</button>
+    </div>
+    <div class="why">
+      <div><b>주행거리·업무사용비율 자동</b><span>도착km − 출발km · 출퇴근/일반업무/사적 구분</span></div>
+      <div><b>유류비·통행료·주차비·정비비</b><span>기간별 비용 집계 · 차량별 연간 합계</span></div>
+      <div><b>전용보험·1,500만 원 한도 경보</b><span>미가입·만기 임박 · 50/80/100% 경보 · 감가상각 800만</span></div>
+      <div><b>A4 국세청 양식 인쇄</b><span>업무용 승용차 운행기록부 · CSV·JSON 백업</span></div>
+    </div>
+    <!--DEMO-ONLY-->
+    <div class="demo-banner" id="demoBanner"><b>체험판 안내</b> — 체험판은 <b>차량 1대·운행 5건</b>까지 기록할 수 있고, 인쇄물에 <b>워터마크</b>가 표시되며, <b>CSV·JSON 백업</b>이 잠깁니다. <b>정식판(크티 7,000원 · 1회 결제)</b>은 차량·운행 무제한, 워터마크 0, CSV·JSON 백업을 제공합니다. <button class="sm ghost" id="demoReset" type="button">처음부터 시작</button><a href="https://ctee.kr/item/store/130822" target="_blank" rel="noopener" style="display:inline-block;margin-left:8px;font-weight:800;text-decoration:underline;white-space:nowrap;color:#0e5b48">정식판 구매 — 7,000원 →</a></div>
+    <!--/DEMO-ONLY-->
+  </div>
+</header>
+
+<section class="card" id="settingsCard">
+  <h2>① 사업자 정보 — 운행기록부 머리글</h2>
+  <p class="sub">A4 운행기록부와 CSV에 들어가는 기본 정보입니다. 입력 즉시 자동 저장됩니다.</p>
+  <div class="row">
+    <div class="field" style="flex:2 1 240px"><label for="bizName">상호 (법인명 · 사업자명)</label><input type="text" id="bizName" maxlength="60" placeholder="예: 한빛테크 주식회사" autocomplete="off"></div>
+    <div class="field" style="flex:1 1 130px"><label for="ownerName">대표자</label><input type="text" id="ownerName" maxlength="30" placeholder="예: 김도현" autocomplete="off"></div>
+    <div class="field" style="flex:1 1 150px"><label for="bizNo">사업자등록번호</label><input type="text" id="bizNo" maxlength="20" placeholder="예: 123-45-67890" autocomplete="off"></div>
+    <div class="field" style="flex:1 1 130px"><label for="writer">작성자</label><input type="text" id="writer" maxlength="30" placeholder="예: 김민준" autocomplete="off"></div>
+  </div>
+</section>
+
+<section class="card" id="vehCard">
+  <h2>② 차량 관리 <span class="badge" id="vehCount">0대</span></h2>
+  <p class="sub">업무용 승용차(개별소비세 과세 대상 승용차, 렌트·리스 포함)를 등록합니다. <b>임직원 전용 자동차보험</b> 가입 여부와 만기일을 넣으면 미가입·만료 경보가 뜹니다. 감가상각비를 비우면 <b>취득가액 ÷ 5년(정액법)</b>으로 자동 계산합니다.</p>
+  <fieldset id="vehForm">
+    <legend id="vehLegend">차량 추가</legend>
+    <div class="row">
+      <div class="field" style="flex:0 1 130px"><label for="vNo">차량번호 (필수)</label><input type="text" id="vNo" maxlength="20" placeholder="예: 12가 3456" autocomplete="off"></div>
+      <div class="field" style="flex:1 1 160px"><label for="vModel">차종</label><input type="text" id="vModel" maxlength="40" placeholder="예: 그랜저 2.5 가솔린" autocomplete="off"></div>
+      <div class="field" style="flex:0 1 120px"><label for="vOwner">구분</label><select id="vOwner"><option value="법인">법인</option><option value="개인사업자">개인사업자</option></select></div>
+      <div class="field" style="flex:1 1 170px"><label for="vDriver">주 사용자 (부서 · 성명)</label><input type="text" id="vDriver" maxlength="40" placeholder="예: 김민준 (영업팀)" autocomplete="off"></div>
+    </div>
+    <div class="row">
+      <div class="field" style="flex:0 1 140px"><label for="vAcquired">취득일</label><input type="date" id="vAcquired"></div>
+      <div class="field" style="flex:0 1 150px"><label for="vPrice">취득가액 (원)</label><input type="number" id="vPrice" min="0" step="10000" inputmode="numeric" placeholder="42000000"></div>
+      <div class="field" style="flex:0 1 170px"><label for="vDep">연간 감가상각비 (원)</label><input type="number" id="vDep" min="0" step="10000" inputmode="numeric" placeholder="비우면 취득가액÷5"></div>
+      <div class="field" style="flex:0 1 160px"><label for="vInsCost">연간 보험료 (원)</label><input type="number" id="vInsCost" min="0" step="10000" inputmode="numeric" placeholder="1420000"></div>
+      <div class="field" style="flex:0 1 150px"><label for="vTax">연간 자동차세 (원)</label><input type="number" id="vTax" min="0" step="10000" inputmode="numeric" placeholder="480000"></div>
+      <div class="field" style="flex:0 1 150px"><label for="vEtc">기타 고정비 (원)</label><input type="number" id="vEtc" min="0" step="10000" inputmode="numeric" placeholder="검사비 등"></div>
+    </div>
+    <div class="checkline"><input type="checkbox" id="vIns"><label for="vIns">임직원 전용 자동차보험(업무전용자동차보험) 가입</label></div>
+    <div class="row">
+      <div class="field" style="flex:0 1 140px"><label for="vInsStart">보험 시작일</label><input type="date" id="vInsStart"></div>
+      <div class="field" style="flex:0 1 140px"><label for="vInsEnd">보험 만기일</label><input type="date" id="vInsEnd"></div>
+      <div class="field" style="flex:1 1 200px"><label for="vMemo">메모</label><input type="text" id="vMemo" maxlength="100" autocomplete="off"></div>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <button type="button" class="primary" id="vehAddBtn">차량 추가</button>
+      <button type="button" class="ghost" id="vehCancelBtn" hidden>수정 취소</button>
+      <span class="hint" id="vehFormHint">차량번호를 넣고 [차량 추가]를 누르세요. 취득가액을 넣으면 감가상각비를 자동으로 계산합니다.</span>
+    </div>
+  </fieldset>
+  <b class="minihead">등록된 차량</b>
+  <div class="vlist" id="vehList"></div>
+</section>
+
+<section class="card" id="driveCard">
+  <h2>③ 운행 기록 입력 <span class="badge">주행거리 자동 계산</span></h2>
+  <p class="sub">운행 1건마다 <b>출발 전 계기판 누적km</b>와 <b>도착 후 누적km</b>를 넣으면 주행거리(도착 − 출발)와 연비를 자동 계산합니다. 사용목적은 국세청 고시의 코드(a~g)를 따르며, <b>g(비업무용)</b>만 사적 사용으로 빼고 a~f(출·퇴근 포함)를 업무용 사용거리로 합산합니다.</p>
+  <div class="row">
+    <div class="field" style="flex:0 1 220px"><label for="dVeh">차량</label><select id="dVeh"></select></div>
+    <div class="field" style="flex:0 1 150px"><label for="dDate">사용일자</label><input type="date" id="dDate"></div>
+    <div class="field" style="flex:0 1 110px"><label for="dT1">출발 시각</label><input type="time" id="dT1"></div>
+    <div class="field" style="flex:0 1 110px"><label for="dT2">도착 시각</label><input type="time" id="dT2"></div>
+    <div class="field" style="flex:1 1 200px"><label for="dPurpose">사용목적 (국세청 코드)</label><select id="dPurpose">
+      <option value="b">b · 거래처·대리점 방문</option>
+      <option value="a">a · 사업장 방문</option>
+      <option value="c">c · 회의 참석</option>
+      <option value="d">d · 판촉 활동</option>
+      <option value="e">e · 출·퇴근</option>
+      <option value="f">f · 교육·훈련 등</option>
+      <option value="g">g · 비업무용(사적)</option>
+    </select></div>
+    <div class="field" style="flex:0 1 160px"><label for="dDriver">사용자 (부서 · 성명)</label><input type="text" id="dDriver" maxlength="40" autocomplete="off"></div>
+  </div>
+  <div class="row">
+    <div class="field" style="flex:1 1 200px"><label for="dFrom">출발지</label><input type="text" id="dFrom" maxlength="80" placeholder="예: 서울 송파구 잠실동 사무실" autocomplete="off"></div>
+    <div class="field" style="flex:1 1 200px"><label for="dTo">도착지</label><input type="text" id="dTo" maxlength="80" placeholder="예: 성남시 분당구 판교 테크노밸리" autocomplete="off"></div>
+    <div class="field" style="flex:0 1 120px"><label for="dKm1">출발 누적km</label><input type="number" id="dKm1" min="0" step="1" inputmode="numeric" placeholder="42150"></div>
+    <div class="field" style="flex:0 1 120px"><label for="dKm2">도착 누적km</label><input type="number" id="dKm2" min="0" step="1" inputmode="numeric" placeholder="42186"></div>
+  </div>
+  <div class="row">
+    <div class="field" style="flex:0 1 110px"><label for="dFuelL">유류량 (L)</label><input type="number" id="dFuelL" min="0" step="0.1" inputmode="decimal" placeholder="6.8"></div>
+    <div class="field" style="flex:0 1 120px"><label for="dFuel">유류비 (원)</label><input type="number" id="dFuel" min="0" step="100" inputmode="numeric" placeholder="11400"></div>
+    <div class="field" style="flex:0 1 110px"><label for="dToll">통행료 (원)</label><input type="number" id="dToll" min="0" step="100" inputmode="numeric"></div>
+    <div class="field" style="flex:0 1 110px"><label for="dPark">주차비 (원)</label><input type="number" id="dPark" min="0" step="100" inputmode="numeric"></div>
+    <div class="field" style="flex:0 1 120px"><label for="dRepair">정비비 (원)</label><input type="number" id="dRepair" min="0" step="1000" inputmode="numeric"></div>
+    <div class="field" style="flex:0 1 110px"><label for="dOther">기타 (원)</label><input type="number" id="dOther" min="0" step="100" inputmode="numeric"></div>
+    <div class="field" style="flex:1 1 160px"><label for="dMemo">비고</label><input type="text" id="dMemo" maxlength="80" autocomplete="off"></div>
+  </div>
+  <div class="infobox" id="dPreview">주행거리·연비·직전 기록과의 누적km 연결을 여기에서 미리 확인합니다.</div>
+  <div class="row" style="margin-top:8px">
+    <button type="button" class="primary" id="driveAddBtn">운행 기록 추가</button>
+    <button type="button" class="ghost" id="driveCancelBtn" hidden>수정 취소</button>
+    <span class="hint" id="driveFormHint">유류량(L)은 주유량 또는 그 운행의 사용량을 적으면 연비(km/L)를 계산합니다.</span>
+  </div>
+</section>
+
+<section class="card" id="ledgerCard">
+  <h2>④ 운행기록부 <span class="badge">기간별 조회 · 업무사용비율</span></h2>
+  <p class="sub">연도·월·차량·구분으로 걸러 볼 수 있습니다. 업무사용비율 = (일반 업무용 + 출·퇴근) ÷ 총 주행거리이며, 국세청 고시의 업무용 사용거리 기준(출·퇴근 포함)을 따릅니다.</p>
+  <div class="kpi" id="kpi"></div>
+  <div class="row">
+    <div class="field" style="flex:0 1 110px"><label for="yearSel">연도</label><select id="yearSel"></select></div>
+    <div class="field" style="flex:0 1 110px"><label for="monthSel">월</label><select id="monthSel">
+      <option value="all">전체</option>
+      <option value="1">1월</option><option value="2">2월</option><option value="3">3월</option><option value="4">4월</option>
+      <option value="5">5월</option><option value="6">6월</option><option value="7">7월</option><option value="8">8월</option>
+      <option value="9">9월</option><option value="10">10월</option><option value="11">11월</option><option value="12">12월</option>
+    </select></div>
+    <div class="field" style="flex:0 1 190px"><label for="vehFilter">차량</label><select id="vehFilter"><option value="all">전체 차량</option></select></div>
+    <div class="field" style="flex:0 1 150px"><label for="purposeFilter">구분</label><select id="purposeFilter">
+      <option value="all">전체</option><option value="biz">업무용(전체)</option><option value="commute">출·퇴근</option>
+      <option value="general">일반 업무용</option><option value="private">비업무용(사적)</option>
+    </select></div>
+    <div class="field" style="flex:1 1 180px"><label for="driveSearch">검색</label><input type="text" id="driveSearch" maxlength="40" placeholder="차량번호 · 출발지 · 도착지 · 비고 · 사용자" autocomplete="off"></div>
+  </div>
+  <div class="ledgerwrap">
+    <table class="ledger" id="ledgerTable">
+      <thead>
+        <tr><th>번호</th><th>사용일자</th><th>차량</th><th>구분 · 목적</th><th>출발 → 도착</th><th>계기판 (전 → 후)</th><th>주행거리</th><th>연비</th><th>비용 합계</th><th>관리</th></tr>
+      </thead>
+      <tbody id="ledgerBody"></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="card" id="costCard">
+  <h2>⑤ 비용 집계 · 연간 한도 · 경보</h2>
+  <p class="sub">위 집계는 ④에서 고른 기간의 운행 기록 합계입니다. 아래 연간 표는 선택한 연도의 차량별 누적(보험료·자동차세·감가상각비 포함)으로, <b>차량 1대당 연 1,500만 원 한도</b>와 <b>임직원 전용 자동차보험</b> 가입 여부를 기준으로 경보를 냅니다.</p>
+  <b class="minihead" style="margin-top:0">선택 기간 비용 집계</b>
+  <div class="costgrid" id="costKpi"></div>
+  <b class="minihead">차량별 연간 집계 · 한도 사용률 <span class="hint" id="annualYearLabel"></span></b>
+  <div class="ledgerwrap">
+    <table class="ledger" id="annualTable" style="min-width:980px">
+      <thead>
+        <tr><th>차량</th><th>총 주행</th><th>업무거리</th><th>업무사용비율</th><th>관련비용(연)</th><th>업무사용금액</th><th>한도 (연 1,500만)</th><th>한도 사용률</th><th>잔여 / 초과</th></tr>
+      </thead>
+      <tbody id="annualBody"></tbody>
+    </table>
+  </div>
+  <b class="minihead">경보 — 전용보험 · 한도 · 감가상각</b>
+  <div class="alertbox" id="alertBox"></div>
+</section>
+
+<section class="card" id="printCard">
+  <h2>⑥ A4 업무용 승용차 운행기록부 인쇄</h2>
+  <p class="sub">국세청 고시 「업무용승용차 운행기록 방법」 별지 서식(법인세법 시행규칙 별지 제62호)의 항목을 기준으로, 위에서 고른 기간의 운행 내역과 차량별 연간 업무사용비율·관련비용·한도를 A4 한 장에 인쇄합니다. 차량이 여러 대면 <b>차량마다 1장</b>씩 나옵니다. 인쇄 대화상자에서 용지 A4·여백 없음·배율 100%로 인쇄하거나 ‘PDF로 저장’을 고르세요.</p>
+  <div class="row">
+    <button type="button" class="primary" id="printBtn">A4 운행기록부 인쇄 / PDF 저장</button>
+    <span class="hint" id="printInfo"></span>
+  </div>
+  <div class="infobox" id="fitWarn" hidden></div>
+  <ul class="hint" style="margin:8px 0 0;padding-left:18px">
+    <li>인쇄에는 ④에서 고른 <b>연도·월·차량·구분·검색</b> 결과가 반영됩니다.</li>
+    <li>⑪ 과세기간 총 주행거리, ⑫ 업무용 사용거리, ⑬ 업무사용비율과 연간 관련비용·한도는 선택한 연도의 연간 누적으로 계산합니다.</li>
+  </ul>
+</section>
+
+<section class="card" id="dataCard">
+  <h2>⑦ 저장 · 백업 · 초기화</h2>
+  <p class="sub">모든 자료는 이 브라우저(localStorage)에만 있습니다. 다른 기기로 옮기거나 브라우저 기록을 지우기 전에 백업하세요. CSV는 UTF-8 BOM과 수식 주입 방어가 들어간 엑셀용 파일로 내려받습니다.</p>
+  
+
+  <!--DEMO-ONLY-->
+  <div class="lockcard" id="csvCard"><div class="lk-t"><b>운행기록부 CSV</b><span class="lk-d">운행기록부 CSV 저장은 정식판 기능입니다(크티 7,000원). 주행거리·업무사용비율·비용 5항목·연비를 UTF-8 BOM과 수식 주입 방어가 들어간 엑셀용 CSV로 내려받습니다.</span></div><button type="button" class="ghost sm" data-lock="csv">운행기록부 CSV 저장</button></div>
+  <div class="lockcard" id="sumCsvCard"><div class="lk-t"><b>차량별 연간 집계 CSV</b><span class="lk-d">차량별 연간 집계 CSV 저장은 정식판 기능입니다(크티 7,000원). 차량별 총 주행거리·업무사용비율·관련비용·업무사용금액·한도·잔여/초과를 내려받습니다.</span></div><button type="button" class="ghost sm" data-lock="sumcsv">차량별 연간 집계 CSV 저장</button></div>
+  <div class="lockcard" id="jsonCard"><div class="lk-t"><b>JSON 백업 · 복원</b><span class="lk-d">JSON 백업·복원은 정식판 기능입니다(크티 7,000원).</span></div><button type="button" class="ghost sm" data-lock="json">JSON 백업</button></div>
+  <!--/DEMO-ONLY-->
+  <div class="row" style="margin-top:10px">
+    <button type="button" class="ghost" id="resetBtn">전체 초기화</button>
+    <span class="hint" style="margin:0">두 번 확인합니다.</span>
+  </div>
+  <div class="confirm" id="resetConfirm" hidden>
+    <b>정말 모든 데이터를 지울까요?</b> 사업자 정보·차량·운행 기록이 모두 삭제됩니다.
+    <div class="row"><button type="button" class="danger" id="resetYes">삭제</button><button type="button" class="ghost" id="resetNo">취소</button></div>
+  </div>
+</section>
+
+<p class="disc" id="discBottom"><b>이 도구는 업무용 승용차 운행기록부 작성을 돕는 참고용 도구이며 세무·법률 자문이 아닙니다.</b> 업무사용비율·관련비용·한도 계산은 국세청 고시 「업무용승용차 운행기록 방법」과 법인세법 제27조의2·소득세법 제33조의2의 일반적인 기준을 따랐으며, 실제 신고 전에는 반드시 세무대리인의 확인을 받으세요. 업무전용자동차보험 미가입 차량은 업무사용금액이 0원으로 처리되고, 감가상각비는 연 800만 원(업무사용분)을 넘으면 다음 사업연도로 이월됩니다. 화면의 회사명·차량번호·이름·금액은 모두 예시이며 실제와 무관합니다. 입력한 내용은 이 브라우저(localStorage)에만 저장되며 서버로 전송되지 않습니다.</p>
+</div>
+
+<div id="printRoot">
+  <div class="previewHead no-print"><h2>A4 업무용 승용차 운행기록부 미리보기</h2><button type="button" class="primary sm" id="printBtn2">A4 운행기록부 인쇄 / PDF 저장</button></div>
+  <div id="sheetHost"></div>
+  <!--DEMO-ONLY--><div class="pwm" aria-hidden="true">체험판 — 차량운행킷 정식판 아님</div><!--/DEMO-ONLY-->
+</div>
+
+<!--DEMO-ONLY-->
+<section id="notify" style="max-width:1120px;margin:18px auto 0;padding:0 12px 44px;font-family:inherit">
+  <div style="border:1px solid #d9e3ee;border-radius:14px;background:#f7fafd;padding:16px;font-family:inherit">
+    <h2 style="font-size:16px;margin:0 0 6px;color:#0f172a">정식판 구매 — 7,000원</h2>
+    <p style="font-size:13px;color:#475569;line-height:1.6;margin:0 0 12px">지금 바로 구매할 수 있습니다. <b>1회 결제 · 평생 사용</b> — 체험판의 모든 제한과 워터마크가 사라집니다.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <a href="https://ctee.kr/item/store/130822" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:10px;background:#0e5b48;color:#fff;font-size:14px;font-weight:800;text-decoration:none">크티에서 구매 — 7,000원 (즉시 다운로드) →</a>
+      <a href="https://code-market.kr/resources/차량운행킷-국세청-업무용-승용차-운행기록부-자동-작성-유류-통행-주차-정비비-집계-a4-인쇄-hzv5" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid #c2d0dd;background:#fff;color:#0f172a;font-size:13.5px;font-weight:700;text-decoration:none">코드마켓에서 보기</a>
+    </div>
+    <p style="font-size:12px;color:#64748b;line-height:1.5;margin:10px 0 0">크티: 결제 즉시 다운로드 · 코드마켓: 결제 확인 후 평일 24시간 이내 판매자 전달 · 문의·환불은 판매처 규정 기준입니다.</p>
+  </div>
+</section>
+<script>
+window.__DL_DEMO__ = {
+  maxVehicles: 1,
+  maxDrives: 5,
+  lockLabel: '체험판 잠금',
+  wm: '체험판 — 차량운행킷 정식판 아님',
+  msg: {
+    vehicles: '체험판은 차량을 1대까지 등록할 수 있습니다. 정식판(9,000원)은 무제한입니다.',
+    drives: '체험판은 운행 기록을 5건까지 추가할 수 있습니다. 정식판(9,000원)은 무제한입니다.',
+    csv: '운행기록부 CSV 저장은 정식판 기능입니다(크티 7,000원). 체험판에서는 잠겨 있습니다.',
+    sumcsv: '차량별 연간 집계 CSV 저장은 정식판 기능입니다(크티 7,000원). 체험판에서는 잠겨 있습니다.',
+    json: 'JSON 백업·복원은 정식판 기능입니다(크티 7,000원).',
+    lock: '정식판 기능입니다(크티 7,000원).'
+  }
+};
+</script>
+<!--/DEMO-ONLY-->
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* 차량운행킷 DriveLogKit v1.0 — 단일 HTML, 서버 전송 0, localStorage 저장 */
+(function(){
+'use strict';
+var DEMO = true;
+var CFG = window['__DL_DEMO'+'__'] || {};
+var LIM_VEH = CFG.maxVehicles || 99999;
+var LIM_DRIVES = CFG.maxDrives || 99999;
+var WM = CFG.wm || '';
+var MSG = CFG.msg || {};
+var LS_SET = 'drivelog_v1_settings';
+var LS_VEH = 'drivelog_v1_vehicles';
+var LS_DRV = 'drivelog_v1_drives';
+var ANNUAL_LIMIT = 15000000;
+var DEP_LIMIT = 8000000;
+var DEP_YEARS = 5;
+var PURPOSES = {
+  a: { code: 'a', label: '사업장 방문', biz: true, commute: false },
+  b: { code: 'b', label: '거래처·대리점 방문', biz: true, commute: false },
+  c: { code: 'c', label: '회의 참석', biz: true, commute: false },
+  d: { code: 'd', label: '판촉 활동', biz: true, commute: false },
+  e: { code: 'e', label: '출·퇴근', biz: true, commute: true },
+  f: { code: 'f', label: '교육·훈련 등', biz: true, commute: false },
+  g: { code: 'g', label: '비업무용(사적)', biz: false, commute: false }
+};
+var PURPOSE_LEGEND = 'a 사업장 · b 거래처·대리점 · c 회의 · d 판촉 · e 출·퇴근 · f 교육·훈련 · g 비업무용(사적)';
+var WD = ['일', '월', '화', '수', '목', '금', '토'];
+var TODAY_OVERRIDE = null;
+
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
+function pad2(n){ return (n < 10 ? '0' : '') + n; }
+function num(n){ var v = Math.round(Number(n) || 0); return String(v).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+function toInt(v){
+  if(v == null) return 0;
+  var s = String(v).replace(/[,\s원₩]/g, '');
+  if(!s) return 0;
+  var n = parseFloat(s);
+  if(!isFinite(n)) return 0;
+  return Math.trunc(n);
+}
+function toNum(v){
+  if(v == null) return 0;
+  var s = String(v).replace(/[,\s]/g, '');
+  if(!s) return 0;
+  var n = parseFloat(s);
+  return isFinite(n) ? n : 0;
+}
+function isYmd(s){
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(String(s || ''))) return false;
+  var p = String(s).split('-');
+  var d = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2]));
+  return d.getUTCFullYear() === +p[0] && d.getUTCMonth() === +p[1] - 1 && d.getUTCDate() === +p[2];
+}
+function utc(ymd){ var p = String(ymd).split('-'); return Date.UTC(+p[0], +p[1] - 1, +p[2]); }
+function diffDays(a, b){ return Math.round((utc(b) - utc(a)) / 86400000); }
+function addDays(ymd, n){
+  var d = new Date(utc(ymd) + n * 86400000);
+  return d.getUTCFullYear() + '-' + pad2(d.getUTCMonth() + 1) + '-' + pad2(d.getUTCDate());
+}
+function todayYmd(){
+  if(TODAY_OVERRIDE) return TODAY_OVERRIDE;
+  var d = new Date();
+  return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+}
+function setToday(ymd){
+  if(ymd && isYmd(ymd)) TODAY_OVERRIDE = ymd;
+  else TODAY_OVERRIDE = null;
+  return todayYmd();
+}
+function todayYear(){ return parseInt(todayYmd().slice(0, 4), 10); }
+function weekdayKo(ymd){
+  if(!isYmd(ymd)) return '';
+  var p = String(ymd).split('-');
+  return WD[new Date(Date.UTC(+p[0], +p[1] - 1, +p[2])).getUTCDay()];
+}
+function daysInYear(year){ return diffDays(year + '-01-01', (year + 1) + '-01-01'); }
+function normTime(s){
+  var m = String(s == null ? '' : s).match(/^(\d{1,2}):(\d{2})$/);
+  if(!m) return '';
+  var h = parseInt(m[1], 10), mi = parseInt(m[2], 10);
+  if(h < 0 || h > 23 || mi < 0 || mi > 59) return '';
+  return pad2(h) + ':' + pad2(mi);
+}
+function pct1(part, total){ return total > 0 ? Math.round(part / total * 1000) / 10 : 0; }
+function driveKmOf(d){ return Math.max(0, (Number(d.km2) || 0) - (Number(d.km1) || 0)); }
+function cmpDriveRaw(a, b){
+  if(a.date !== b.date) return a.date < b.date ? -1 : 1;
+  var x = a.t1 || '', y = b.t1 || '';
+  if(x !== y) return x < y ? -1 : 1;
+  if(a.km1 !== b.km1) return a.km1 - b.km1;
+  return String(a.id) < String(b.id) ? -1 : (String(a.id) > String(b.id) ? 1 : 0);
+}
+
+/* ================= 상태 · 정규화 ================= */
+function defaultSettings(){ return { bizName: '', ownerName: '', bizNo: '', writer: '' }; }
+function defaultState(){ return { settings: defaultSettings(), vehicles: [], drives: [] }; }
+function normalizeSettings(src){
+  var f = defaultSettings();
+  if(src && typeof src === 'object'){
+    ['bizName', 'ownerName', 'bizNo', 'writer'].forEach(function(k){
+      if(typeof src[k] === 'string') f[k] = src[k].slice(0, 80);
+    });
+  }
+  return f;
+}
+function normalizeVehicle(v, i){
+  v = (v && typeof v === 'object') ? v : {};
+  var price = Math.max(0, toInt(v.price));
+  var dep = Math.max(0, toInt(v.dep));
+  if(!dep && price > 0) dep = Math.round(price / DEP_YEARS);
+  return {
+    id: (typeof v.id === 'string' && v.id) ? v.id.slice(0, 60) : ('v' + (i + 1)),
+    no: String(v.no == null ? '' : v.no).slice(0, 20),
+    model: String(v.model == null ? '' : v.model).slice(0, 40),
+    owner: (v.owner === '개인사업자') ? '개인사업자' : '법인',
+    driver: String(v.driver == null ? '' : v.driver).slice(0, 40),
+    acquired: isYmd(v.acquired) ? v.acquired : '',
+    price: price,
+    dep: dep,
+    ins: !!v.ins,
+    insStart: isYmd(v.insStart) ? v.insStart : '',
+    insEnd: isYmd(v.insEnd) ? v.insEnd : '',
+    insCost: Math.max(0, toInt(v.insCost)),
+    tax: Math.max(0, toInt(v.tax)),
+    etc: Math.max(0, toInt(v.etc)),
+    memo: String(v.memo == null ? '' : v.memo).slice(0, 100)
+  };
+}
+function normalizeVehicles(arr){
+  if(!Array.isArray(arr)) return [];
+  var out = [], seen = {};
+  arr.forEach(function(v, i){
+    if(!v || typeof v !== 'object') return;
+    var nv = normalizeVehicle(v, i);
+    if(seen[nv.id]) nv.id = nv.id + '_' + i;
+    seen[nv.id] = 1;
+    out.push(nv);
+  });
+  return out;
+}
+function normalizeDrive(d, i){
+  d = (d && typeof d === 'object') ? d : {};
+  var km1 = Math.max(0, toInt(d.km1));
+  var km2 = Math.max(0, toInt(d.km2));
+  if(km2 < km1) km2 = km1;
+  var fl = toNum(d.fuelL);
+  if(fl < 0) fl = 0;
+  fl = Math.round(fl * 10) / 10;
+  return {
+    id: (typeof d.id === 'string' && d.id) ? d.id.slice(0, 60) : ('d' + (i + 1)),
+    vid: String(d.vid == null ? '' : d.vid).slice(0, 60),
+    date: isYmd(d.date) ? d.date : todayYmd(),
+    t1: normTime(d.t1),
+    t2: normTime(d.t2),
+    from: String(d.from == null ? '' : d.from).slice(0, 80),
+    to: String(d.to == null ? '' : d.to).slice(0, 80),
+    km1: km1,
+    km2: km2,
+    purpose: PURPOSES[d.purpose] ? d.purpose : 'b',
+    driver: String(d.driver == null ? '' : d.driver).slice(0, 40),
+    fuelL: fl,
+    fuel: Math.max(0, toInt(d.fuel)),
+    toll: Math.max(0, toInt(d.toll)),
+    park: Math.max(0, toInt(d.park)),
+    repair: Math.max(0, toInt(d.repair)),
+    other: Math.max(0, toInt(d.other)),
+    memo: String(d.memo == null ? '' : d.memo).slice(0, 80)
+  };
+}
+function normalizeDrives(arr){
+  if(!Array.isArray(arr)) return [];
+  var out = [], seen = {};
+  arr.forEach(function(d, i){
+    if(!d || typeof d !== 'object') return;
+    var nd = normalizeDrive(d, i);
+    if(seen[nd.id]) nd.id = nd.id + '_' + i;
+    seen[nd.id] = 1;
+    out.push(nd);
+  });
+  return out;
+}
+function byId(list, id){ return list.filter(function(x){ return x.id === id; })[0]; }
+function nextId(prefix, list){
+  var n = list.length + 1, id;
+  do { id = prefix + n; n++; } while (list.some(function(x){ return x.id === id; }));
+  return id;
+}
+
+var S = defaultState();
+var EDIT_V = null, EDIT_D = null;
+var delV = null, delVTimer = null, delD = null, delDTimer = null;
+var toastTimer = null;
+var LAST_BASE = null, LAST_FILTERED = null;
+
+/* ================= 계산 ================= */
+function insDaysInYear(v, year){
+  if(!v.ins) return 0;
+  var y1 = year + '-01-01', y2 = year + '-12-31';
+  var s = (v.insStart && isYmd(v.insStart) && v.insStart > y1) ? v.insStart : y1;
+  var e = (v.insEnd && isYmd(v.insEnd) && v.insEnd < y2) ? v.insEnd : y2;
+  if(e < s) return 0;
+  return diffDays(s, e) + 1;
+}
+function vehicleAnnual(v, year, rows){
+  var yd = daysInYear(year);
+  var totalKm = 0, bizKm = 0, commuteKm = 0, generalKm = 0, privateKm = 0;
+  var fuel = 0, toll = 0, park = 0, repair = 0, other = 0, count = 0;
+  rows.forEach(function(r){
+    if(r.d.vid !== v.id || String(r.d.date.slice(0, 4)) !== String(year)) return;
+    count++;
+    totalKm += r.km;
+    if(r.biz){ bizKm += r.km; if(r.commute) commuteKm += r.km; else generalKm += r.km; }
+    else privateKm += r.km;
+    fuel += r.d.fuel; toll += r.d.toll; park += r.d.park; repair += r.d.repair; other += r.d.other;
+  });
+  var driveCost = fuel + toll + park + repair + other;
+  var fixed = v.insCost + v.tax + v.etc + v.dep;
+  var total = driveCost + fixed;
+  var ratio = pct1(bizKm, totalKm);
+  var insDays = insDaysInYear(v, year);
+  var bizRaw = totalKm > 0 ? Math.round(total * bizKm / totalKm) : 0;
+  var bizAmount = v.ins ? Math.round(bizRaw * insDays / yd) : 0;
+  var depRaw = totalKm > 0 ? Math.round(v.dep * bizKm / totalKm) : 0;
+  var depBiz = v.ins ? Math.round(depRaw * insDays / yd) : 0;
+  var depOver = Math.max(0, depBiz - DEP_LIMIT);
+  var limit = ANNUAL_LIMIT;
+  var usedPct = pct1(total, limit);
+  var over = Math.max(0, total - limit);
+  var remain = Math.max(0, limit - total);
+  return {
+    vid: v.id, year: year, yearDays: yd, count: count,
+    totalKm: totalKm, bizKm: bizKm, commuteKm: commuteKm, generalKm: generalKm, privateKm: privateKm,
+    ratio: ratio,
+    fuel: fuel, toll: toll, park: park, repair: repair, other: other, driveCost: driveCost,
+    insCost: v.insCost, tax: v.tax, etc: v.etc, dep: v.dep, fixed: fixed,
+    total: total, bizRaw: bizRaw, bizAmount: bizAmount,
+    insDays: insDays, insFactorPct: pct1(insDays, yd),
+    depRaw: depRaw, depBiz: depBiz, depOver: depOver,
+    limit: limit, usedPct: usedPct, over: over, remain: remain
+  };
+}
+function buildAlerts(year, rows, perVehicle){
+  var out = [];
+  var today = todayYmd();
+  var order = { bad: 0, warn: 1, info: 2 };
+  S.vehicles.forEach(function(v){
+    var s = perVehicle[v.id];
+    if(!s) return;
+    var tag = v.no || '(차량번호 없음)';
+    function push(level, code, text){ out.push({ vid: v.id, no: tag, level: level, code: code, text: text }); }
+    if(!v.ins){
+      push('bad', 'ins_off', '임직원 전용 자동차보험 미가입 — 업무사용금액이 0원으로 처리됩니다. 연간 1,500만 원 한도는 전용보험 가입 차량 기준이므로 가입이 필요합니다.');
+    } else {
+      if(s.insDays === 0) push('bad', 'ins_zero', '전용보험 가입기간이 해당 연도에 없습니다 — 업무사용금액이 0원으로 처리됩니다. 가입기간을 확인하세요.');
+      else if(s.insDays < s.yearDays) push('warn', 'ins_partial', '전용보험 가입일수 ' + s.insDays + '일/' + s.yearDays + '일 — 업무사용금액을 가입일수 비율(' + s.insFactorPct + '%)로 안분합니다.');
+      if(v.insEnd){
+        var d = diffDays(today, v.insEnd);
+        if(d < 0) push('bad', 'ins_expired', '전용보험 만료(만기 ' + v.insEnd + ', D+' + (-d) + ') — 즉시 갱신하세요.');
+        else if(d <= 30) push('warn', 'ins_soon', '전용보험 만기 임박(' + v.insEnd + ', D-' + d + ') — 만기 전에 갱신하세요.');
+      }
+    }
+    if(s.count === 0) push('info', 'no_drives', '운행 기록이 없습니다 — 업무사용비율을 계산할 수 없습니다.');
+    if(s.total > 0){
+      if(s.total >= ANNUAL_LIMIT){
+        push('bad', 'limit_over', '연 1,500만 원 한도 초과 — 관련비용 ' + num(s.total) + '원(초과 ' + num(s.over) + '원). 운행기록부를 작성해 업무사용비율만큼만 인정받게 됩니다.');
+      } else if(s.usedPct >= 80){
+        push('warn', 'limit_80', '연 1,500만 원 한도 80% 도달 — 관련비용 ' + num(s.total) + '원(잔여 ' + num(s.remain) + '원).');
+      } else if(s.usedPct >= 50){
+        push('info', 'limit_50', '연 1,500만 원 한도 절반 사용 — 관련비용 ' + num(s.total) + '원(잔여 ' + num(s.remain) + '원).');
+      }
+    }
+    if(s.depOver > 0) push('warn', 'dep_over', '감가상각비 한도(연 800만 원) 초과 — 업무사용분 ' + num(s.depBiz) + '원(초과 ' + num(s.depOver) + '원). 초과분은 다음 사업연도로 이월됩니다.');
+    if(s.totalKm > 0 && s.ratio < 50) push('info', 'low_ratio', '업무사용비율 ' + s.ratio + '% — 사적 사용 비중이 큽니다. 운행 목적을 세분해 기록하세요.');
+    var rev = 0;
+    rows.forEach(function(r){ if(r.d.vid === v.id && r.reverse) rev++; });
+    if(rev > 0) push('warn', 'odo_reverse', '주행거리계 역행 기록 ' + rev + '건 — 일자·누적km를 확인하세요.');
+  });
+  out.sort(function(a, b){ return order[a.level] - order[b.level]; });
+  return out;
+}
+function selYear(){
+  var el = $('yearSel');
+  if(el && el.value) return parseInt(el.value, 10);
+  return todayYear();
+}
+function compute(yearArg){
+  var year = yearArg || selYear();
+  var yd = daysInYear(year);
+  var rows = S.drives.map(function(d){
+    var p = PURPOSES[d.purpose] || PURPOSES.b;
+    var km = driveKmOf(d);
+    var eff = (d.fuelL > 0 && km > 0) ? Math.round(km / d.fuelL * 10) / 10 : null;
+    return { d: d, p: p, km: km, eff: eff, cost: d.fuel + d.toll + d.park + d.repair + d.other,
+             biz: p.biz, commute: p.commute, general: p.biz && !p.commute, reverse: false };
+  });
+  var byVeh = {};
+  rows.forEach(function(r){ if(!byVeh[r.d.vid]) byVeh[r.d.vid] = []; byVeh[r.d.vid].push(r); });
+  Object.keys(byVeh).forEach(function(vid){
+    var list = byVeh[vid].slice().sort(function(a, b){ return cmpDriveRaw(a.d, b.d); });
+    for(var i = 1; i < list.length; i++){
+      if(list[i].d.km1 < list[i - 1].d.km2) list[i].reverse = true;
+    }
+  });
+  var perVehicle = {};
+  S.vehicles.forEach(function(v){ perVehicle[v.id] = vehicleAnnual(v, year, rows); });
+  return { year: year, yearDays: yd, today: todayYmd(), rows: rows, perVehicle: perVehicle, alerts: buildAlerts(year, rows, perVehicle) };
+}
+function vehNo(vid){ var v = byId(S.vehicles, vid); return v ? (v.no || '-') : '-'; }
+function getFilters(){
+  return {
+    year: selYear(),
+    month: $('monthSel') ? $('monthSel').value : 'all',
+    veh: $('vehFilter') ? $('vehFilter').value : 'all',
+    purpose: $('purposeFilter') ? $('purposeFilter').value : 'all',
+    q: $('driveSearch') ? String($('driveSearch').value || '').trim().toLowerCase() : ''
+  };
+}
+function applyFilters(base){
+  var f = getFilters();
+  var list = base.rows.filter(function(r){
+    if(String(r.d.date.slice(0, 4)) !== String(f.year)) return false;
+    if(f.month !== 'all' && String(parseInt(r.d.date.slice(5, 7), 10)) !== String(f.month)) return false;
+    if(f.veh !== 'all' && r.d.vid !== f.veh) return false;
+    if(f.purpose === 'biz' && !r.biz) return false;
+    if(f.purpose === 'commute' && !r.commute) return false;
+    if(f.purpose === 'general' && !r.general) return false;
+    if(f.purpose === 'private' && r.biz) return false;
+    if(f.q){
+      var hay = [vehNo(r.d.vid), r.d.from, r.d.to, r.d.memo, r.d.driver, r.p.label, r.p.code, r.d.date].join(' ').toLowerCase();
+      if(hay.indexOf(f.q) < 0) return false;
+    }
+    return true;
+  });
+  list.sort(function(a, b){ return cmpDriveRaw(b.d, a.d); });
+  var s = { count: list.length, totalKm: 0, bizKm: 0, commuteKm: 0, generalKm: 0, privateKm: 0, ratio: 0,
+            fuel: 0, toll: 0, park: 0, repair: 0, other: 0, cost: 0, fuelL: 0, eff: null };
+  list.forEach(function(r){
+    s.totalKm += r.km;
+    if(r.biz){ s.bizKm += r.km; if(r.commute) s.commuteKm += r.km; else s.generalKm += r.km; }
+    else s.privateKm += r.km;
+    s.fuel += r.d.fuel; s.toll += r.d.toll; s.park += r.d.park; s.repair += r.d.repair; s.other += r.d.other;
+    s.fuelL += r.d.fuelL;
+  });
+  s.fuelL = Math.round(s.fuelL * 10) / 10;
+  s.cost = s.fuel + s.toll + s.park + s.repair + s.other;
+  s.ratio = pct1(s.bizKm, s.totalKm);
+  s.eff = s.fuelL > 0 ? Math.round(s.totalKm / s.fuelL * 10) / 10 : null;
+  return { list: list, summary: s, filters: f };
+}
+
+/* ================= 렌더 ================= */
+function yearList(){
+  var ys = {};
+  S.drives.forEach(function(d){ ys[String(d.date.slice(0, 4))] = 1; });
+  ys[String(todayYear())] = 1;
+  return Object.keys(ys).sort().reverse();
+}
+function renderYearOptions(forceYear){
+  var sel = $('yearSel');
+  var cur = forceYear || sel.value || String(todayYear());
+  var list = yearList();
+  if(list.indexOf(cur) < 0) cur = list[0];
+  sel.innerHTML = list.map(function(y){ return '<option value="' + y + '">' + y + '년</option>'; }).join('');
+  sel.value = cur;
+}
+function vehOptionsHtml(){
+  return S.vehicles.map(function(v){
+    return '<option value="' + esc(v.id) + '">' + esc(v.no || '(번호 없음)') + (v.model ? ' · ' + esc(v.model) : '') + '</option>';
+  }).join('');
+}
+function renderVehSelects(){
+  var vf = $('vehFilter'), dv = $('dVeh');
+  var curF = vf.value || 'all', curD = dv.value || '';
+  vf.innerHTML = '<option value="all">전체 차량</option>' + vehOptionsHtml();
+  vf.value = S.vehicles.some(function(v){ return v.id === curF; }) ? curF : 'all';
+  dv.innerHTML = vehOptionsHtml() || '<option value="">차량을 먼저 등록하세요</option>';
+  if(S.vehicles.some(function(v){ return v.id === curD; })) dv.value = curD;
+  else if(S.vehicles.length) dv.value = S.vehicles[0].id;
+}
+function kpiHtml(s){
+  var cards = [
+    { cls: '', b: '운행 건수', v: num(s.count) + '건', sp: '선택 기간' },
+    { cls: 'k-blue', b: '총 주행거리', v: num(s.totalKm) + ' km', sp: '도착km − 출발km 합계' },
+    { cls: 'k-paid', b: '업무사용거리', v: num(s.bizKm) + ' km', sp: '출·퇴근 ' + num(s.commuteKm) + ' · 일반 ' + num(s.generalKm) },
+    { cls: '', b: '업무사용비율', v: s.ratio + '%', sp: '(업무+출퇴근) ÷ 총 주행거리' },
+    { cls: 'k-warn', b: '기간 비용 합계', v: num(s.cost) + '원', sp: '유류 ' + num(s.fuel) + ' · 통행 ' + num(s.toll) },
+    { cls: 'k-gray', b: '비업무용(사적)', v: num(s.privateKm) + ' km', sp: 'g · 사적 사용' }
+  ];
+  return cards.map(function(c){
+    return '<div class="' + c.cls + '"><b>' + c.b + '</b><strong>' + c.v + '</strong><span>' + c.sp + '</span></div>';
+  }).join('');
+}
+function renderKpi(s){ $('kpi').innerHTML = kpiHtml(s); }
+
+function ledgerRowHtml(r, no){
+  var d = r.d, p = r.p;
+  var stCls = p.commute ? 'st-info' : (p.biz ? 'st-paid' : 'st-unpaid');
+  var stName = p.commute ? '출·퇴근' : (p.biz ? '업무' : '비업무(사적)');
+  var armed = (delD === d.id);
+  var rev = r.reverse ? ' <span class="st st-warn">역행</span>' : '';
+  return '<tr data-id="' + esc(d.id) + '">' +
+    '<td class="mid">' + no + '</td>' +
+    '<td class="mid">' + esc(d.date) + '<br><small>' + weekdayKo(d.date) + '</small></td>' +
+    '<td class="mid">' + esc(vehNo(d.vid)) + '</td>' +
+    '<td><span class="st ' + stCls + '">' + p.code + ' ' + stName + '</span><br><small>' + esc(p.label) + '</small>' + rev + '</td>' +
+    '<td class="route">' + esc(d.from || '-') + '<small>→ ' + esc(d.to || '-') + (d.t1 || d.t2 ? ' · ' + esc((d.t1 || '') + (d.t2 ? '~' + d.t2 : '')) : '') + '</small></td>' +
+    '<td class="num mid">' + num(d.km1) + ' → ' + num(d.km2) + '</td>' +
+    '<td class="num"><b>' + num(r.km) + ' km</b></td>' +
+    '<td class="num">' + (r.eff === null ? '-' : r.eff) + '</td>' +
+    '<td class="num">' + num(r.cost) + '원</td>' +
+    '<td><div class="actions"><button type="button" class="ghost" data-dact="edit" data-id="' + esc(d.id) + '">수정</button>' +
+    '<button type="button" class="ghost" data-dact="del" data-id="' + esc(d.id) + '">' + (armed ? '삭제 확인?' : '삭제') + '</button></div></td>' +
+    '</tr>';
+}
+function renderLedger(list){
+  var body = $('ledgerBody');
+  if(!list.length){
+    body.innerHTML = '<tr><td colspan="10" class="ledger-empty">조건에 맞는 운행 기록이 없습니다. ③에서 운행 기록을 추가하거나 [예시 불러오기]를 눌러 보세요.</td></tr>';
+    return;
+  }
+  var html = '';
+  list.forEach(function(r, i){ html += ledgerRowHtml(r, list.length - i); });
+  body.innerHTML = html;
+}
+function renderVehicles(base){
+  var host = $('vehList');
+  $('vehCount').textContent = S.vehicles.length + '대';
+  if(!S.vehicles.length){
+    host.innerHTML = '<div class="vempty">등록된 차량이 없습니다. 위 [차량 추가]에서 차량번호와 차종을 입력하세요.</div>';
+    return;
+  }
+  host.innerHTML = S.vehicles.map(function(v){
+    var s = base.perVehicle[v.id];
+    var chips = v.ins ? '<span class="st st-paid">전용보험 가입</span>' : '<span class="st st-bad">전용보험 미가입</span>';
+    if(v.ins && v.insEnd){
+      var dd = diffDays(base.today, v.insEnd);
+      if(dd < 0) chips += ' <span class="st st-bad">만기 D+' + (-dd) + '</span>';
+      else if(dd <= 30) chips += ' <span class="st st-warn">만기 D-' + dd + '</span>';
+      else chips += ' <span class="st st-info">만기 ' + esc(v.insEnd) + '</span>';
+    }
+    var barCls = s.usedPct >= 100 ? ' bad' : (s.usedPct >= 80 ? ' warn' : '');
+    var limTxt = s.over > 0
+      ? '관련비용 <b>' + num(s.total) + '원</b> / 한도 ' + num(s.limit) + '원 · 사용률 ' + s.usedPct + '% · <b style="color:#9b1c12">초과 ' + num(s.over) + '원</b>'
+      : '관련비용 <b>' + num(s.total) + '원</b> / 한도 ' + num(s.limit) + '원 · 사용률 ' + s.usedPct + '% · 잔여 ' + num(s.remain) + '원';
+    var armed = (delV === v.id);
+    return '<div class="vcard' + (EDIT_V === v.id ? ' editing' : '') + '" data-id="' + esc(v.id) + '">' +
+      '<div class="vhead"><b>' + esc(v.no || '-') + '</b><span class="vmodel">' + esc(v.model || '-') + ' · ' + esc(v.owner) + '</span> ' + chips + '</div>' +
+      '<div class="vmeta">사용자 ' + esc(v.driver || '-') + (v.acquired ? ' · 취득 ' + esc(v.acquired) : '') + ' · 감가상각비 ' + num(v.dep) + '원/년' + (v.insCost ? ' · 보험료 ' + num(v.insCost) + '원' : '') + (v.tax ? ' · 자동차세 ' + num(v.tax) + '원' : '') + (v.etc ? ' · 기타 ' + num(v.etc) + '원' : '') + '</div>' +
+      '<div class="vmeta">' + base.year + '년 ' + limTxt + '</div>' +
+      '<div class="limitbar' + barCls + '"><span style="width:' + Math.min(100, s.usedPct) + '%"></span></div>' +
+      '<div class="vmeta">총 주행 ' + num(s.totalKm) + 'km · 업무 ' + num(s.bizKm) + 'km · 업무사용비율 ' + s.ratio + '% · 업무사용금액 ' + num(s.bizAmount) + '원' + (v.ins ? '' : ' <b style="color:#9b1c12">(미가입 → 0원)</b>') + (v.memo ? '<br>※ ' + esc(v.memo) : '') + '</div>' +
+      '<div class="vact"><button type="button" class="ghost" data-vact="edit" data-id="' + esc(v.id) + '">수정</button>' +
+      '<button type="button" class="ghost" data-vact="del" data-id="' + esc(v.id) + '">' + (armed ? '삭제 확인?' : '삭제') + '</button></div>' +
+      '</div>';
+  }).join('');
+}
+function costCells(sm){
+  function cell(b, v, sp){ return '<div><b>' + b + '</b><strong>' + v + '</strong><span>' + sp + '</span></div>'; }
+  return cell('유류비', num(sm.fuel) + '원', '유류량 ' + sm.fuelL + ' L') +
+    cell('통행료', num(sm.toll) + '원', '하이패스·톨게이트') +
+    cell('주차비', num(sm.park) + '원', '주차·발렛') +
+    cell('정비비', num(sm.repair) + '원', '수리·소모품') +
+    cell('기타', num(sm.other) + '원', '기타 비용') +
+    cell('기간 합계', num(sm.cost) + '원', (sm.eff === null ? '연비 —' : '평균 연비 ' + sm.eff + ' km/L'));
+}
+function annualRowHtml(name, sub, s){
+  var usedCls = s.usedPct >= 100 ? 'st-bad' : (s.usedPct >= 80 ? 'st-warn' : 'st-paid');
+  var barCls = s.usedPct >= 100 ? ' bad' : (s.usedPct >= 80 ? ' warn' : '');
+  return '<tr>' +
+    '<td><b>' + esc(name) + '</b>' + (sub ? '<br><small>' + sub + '</small>' : '') + '</td>' +
+    '<td class="num">' + num(s.totalKm) + ' km</td>' +
+    '<td class="num">' + num(s.bizKm) + ' km</td>' +
+    '<td class="num"><b>' + s.ratio + '%</b></td>' +
+    '<td class="num">' + num(s.total) + '원</td>' +
+    '<td class="num">' + num(s.bizAmount) + '원</td>' +
+    '<td class="num">' + num(s.limit) + '원</td>' +
+    '<td><span class="st ' + usedCls + '">' + s.usedPct + '%</span><div class="limitbar' + barCls + '"><span style="width:' + Math.min(100, s.usedPct) + '%"></span></div></td>' +
+    '<td class="num">' + (s.over > 0 ? '<b style="color:#9b1c12">초과 ' + num(s.over) + '원</b>' : '잔여 ' + num(s.remain) + '원') + '</td>' +
+    '</tr>';
+}
+function renderCost(base, filtered){
+  var sm = filtered.summary, f = filtered.filters;
+  $('costKpi').innerHTML = costCells(sm);
+  $('annualYearLabel').textContent = '(' + base.year + '년 연간 누적 · 월 필터와 무관)';
+  var vs = S.vehicles.filter(function(v){ return f.veh === 'all' || v.id === f.veh; });
+  var body = '';
+  if(!vs.length){
+    body = '<tr><td colspan="9" class="ledger-empty">등록된 차량이 없습니다.</td></tr>';
+  } else {
+    vs.forEach(function(v){
+      var s = base.perVehicle[v.id];
+      var sub = (v.ins ? '전용보험 가입' : '<span style="color:#9b1c12;font-weight:700">전용보험 미가입</span>') + (v.insEnd ? ' · 만기 ' + esc(v.insEnd) : '') + ' · 감가상각 ' + num(v.dep) + '원';
+      body += annualRowHtml((v.no || '-') + ' · ' + (v.model || '-'), sub, s);
+    });
+    if(vs.length > 1){
+      var t = { totalKm: 0, bizKm: 0, total: 0, bizAmount: 0, limit: 0, remain: 0, over: 0, usedPct: 0, ratio: 0 };
+      vs.forEach(function(v){
+        var s = base.perVehicle[v.id];
+        t.totalKm += s.totalKm; t.bizKm += s.bizKm; t.total += s.total; t.bizAmount += s.bizAmount;
+        t.limit += s.limit; t.remain += s.remain; t.over += s.over;
+      });
+      t.ratio = pct1(t.bizKm, t.totalKm);
+      t.usedPct = pct1(t.total, t.limit);
+      body += annualRowHtml('합계 (' + vs.length + '대)', '차량별 한도 합산 · 업무사용금액 합계', t);
+    }
+  }
+  $('annualBody').innerHTML = body;
+  var alerts = base.alerts.filter(function(a){ return f.veh === 'all' || a.vid === f.veh; });
+  $('alertBox').innerHTML = alerts.length
+    ? alerts.map(function(a){ return '<div class="alert ' + a.level + '"><span class="al-v">[' + esc(a.no) + ']</span>' + esc(a.text) + '</div>'; }).join('')
+    : '<div class="alert ok"><b>경보 없음</b> — 전용보험 가입·연간 한도·감가상각 모두 정상 범위입니다.</div>';
+}
+
+/* ================= A4 운행기록부 ================= */
+function infoCell(label, val){
+  return '<div><b>' + esc(label) + '</b><span>' + esc(val || '-') + '</span></div>';
+}
+function sheetHtml(v, base, filtered){
+  var s = base.perVehicle[v.id];
+  var f = filtered.filters;
+  var rows = filtered.list.filter(function(r){ return r.d.vid === v.id; }).slice().sort(function(a, b){ return cmpDriveRaw(a.d, b.d); });
+  var periodLabel = f.year + '년' + (f.month === 'all' ? ' 연간' : ' ' + f.month + '월');
+  var subm = { km: 0, commute: 0, general: 0, fuel: 0, toll: 0, park: 0, repair: 0, other: 0 };
+  var trs = rows.map(function(r){
+    var d = r.d, p = r.p;
+    subm.km += r.km; if(r.commute) subm.commute += r.km; if(r.general) subm.general += r.km;
+    subm.fuel += d.fuel; subm.toll += d.toll; subm.park += d.park; subm.repair += d.repair; subm.other += d.other;
+    return '<tr>' +
+      '<td class="c">' + esc(d.date.slice(5)) + ' (' + weekdayKo(d.date) + ')</td>' +
+      '<td class="c">' + esc(d.driver || v.driver || '-') + '</td>' +
+      '<td class="c">' + esc(p.code) + '</td>' +
+      '<td>' + esc(d.from || '-') + '</td>' +
+      '<td class="r">' + num(d.km1) + '</td>' +
+      '<td>' + esc(d.to || '-') + '</td>' +
+      '<td class="r">' + num(d.km2) + '</td>' +
+      '<td class="r"><b>' + num(r.km) + '</b></td>' +
+      '<td class="r">' + (r.commute ? num(r.km) : '-') + '</td>' +
+      '<td class="r">' + (r.general ? num(r.km) : '-') + '</td>' +
+      '<td class="r">' + (d.fuel ? num(d.fuel) : '-') + '</td>' +
+      '<td class="r">' + (d.toll ? num(d.toll) : '-') + '</td>' +
+      '<td class="r">' + (d.park ? num(d.park) : '-') + '</td>' +
+      '<td class="r">' + (d.repair ? num(d.repair) : '-') + '</td>' +
+      '<td class="r">' + (d.other ? num(d.other) : '-') + '</td>' +
+      '<td>' + esc(d.memo || '') + (r.reverse ? ' (역행)' : '') + '</td>' +
+      '</tr>';
+  }).join('');
+  if(!rows.length){
+    trs = '<tr><td colspan="16" class="c" style="padding:3mm">표시 기간의 운행 기록이 없습니다.</td></tr>';
+  }
+  var foot = '<tr>' +
+    '<td colspan="7" class="r">합계 (표시 ' + rows.length + '건)</td>' +
+    '<td class="r">' + num(subm.km) + '</td><td class="r">' + num(subm.commute) + '</td><td class="r">' + num(subm.general) + '</td>' +
+    '<td class="r">' + num(subm.fuel) + '</td><td class="r">' + num(subm.toll) + '</td><td class="r">' + num(subm.park) + '</td>' +
+    '<td class="r">' + num(subm.repair) + '</td><td class="r">' + num(subm.other) + '</td><td></td>' +
+    '</tr>';
+  var insTxt = v.ins
+    ? ('가입 (' + (v.insStart || '기간 미입력') + ' ~ ' + (v.insEnd || '미입력') + ') · ' + s.insDays + '일/' + s.yearDays + '일')
+    : '미가입 — 업무사용금액 0원';
+  var alerts = base.alerts.filter(function(a){ return a.vid === v.id; });
+  var alertHtml = alerts.length
+    ? '<div class="sh-alerts">' + alerts.map(function(a){ return '<div>※ ' + esc(a.text) + '</div>'; }).join('') + '</div>'
+    : '';
+  var limLine = '연간 한도 ' + num(s.limit) + '원 · 사용률 ' + s.usedPct + '% · ' + (s.over > 0
+    ? '<b>초과 ' + num(s.over) + '원</b>'
+    : '잔여 ' + num(s.remain) + '원');
+  return '<div class="sh-top">' +
+      '<div><div class="sh-title">업무용 승용차 운행기록부</div>' +
+      '<div class="sh-sub">국세청 고시 「업무용승용차 운행기록 방법」 별지 서식(법인세법 시행규칙 별지 제62호) 항목 기준 · 표시 기간: ' + esc(periodLabel) + '</div></div>' +
+      '<div class="sh-formno">차량운행킷 DriveLogKit v1.0<br>출력일 ' + esc(todayYmd()) + '<br>차량 ' + (v.no ? esc(v.no) : '-') + '</div>' +
+    '</div>' +
+    '<div class="sh-info">' +
+      infoCell('상호 (법인명)', S.settings.bizName) + infoCell('사업자등록번호', S.settings.bizNo) +
+      infoCell('대표자', S.settings.ownerName) + infoCell('작성자', S.settings.writer) +
+      infoCell('차종', v.model) + infoCell('자동차등록번호', v.no) +
+      infoCell('사용자 (부서·성명)', v.driver) + infoCell('구분', v.owner) +
+      infoCell('취득일', v.acquired) + infoCell('과세기간', base.year + '-01-01 ~ ' + base.year + '-12-31') +
+      infoCell('임직원 전용보험', insTxt) + infoCell('표시 기간', periodLabel + ' · ' + rows.length + '건') +
+    '</div>' +
+    '<table class="sh-tbl"><thead><tr>' +
+      '<th class="c-date">③사용일자<br>(요일)</th><th class="c-drv">④사용자</th><th class="c-pur">⑩목적</th>' +
+      '<th class="c-from">⑫출발지</th><th class="c-km">⑬출발<br>누적km</th><th class="c-to">⑭도착지</th><th class="c-km">⑮도착<br>누적km</th>' +
+      '<th class="c-run">⑦주행<br>거리</th><th class="c-sub">⑧출·퇴근<br>용</th><th class="c-sub">⑨일반<br>업무용</th>' +
+      '<th class="c-cost">유류비</th><th class="c-cost">통행료</th><th class="c-cost">주차비</th><th class="c-cost">정비비</th><th class="c-cost">기타</th>' +
+      '<th class="c-memo">⑩비고</th>' +
+    '</tr></thead><tbody>' + trs + '</tbody><tfoot>' + foot + '</tfoot></table>' +
+    '<div class="sh-sec">' +
+      '<h3>2. 업무용 사용비율 — 과세기간(' + base.year + '년) 연간 누적</h3>' +
+      '<div class="sh-sumline">⑪ 과세기간 총 주행거리 <b>' + num(s.totalKm) + ' km</b> · ⑫ 업무용 사용거리(출·퇴근 포함) <b>' + num(s.bizKm) + ' km</b> · ⑬ 업무사용비율(⑫/⑪) <b>' + s.ratio + '%</b> · 연간 운행 <b>' + s.count + '건</b> (출·퇴근 ' + num(s.commuteKm) + ' km · 일반 업무용 ' + num(s.generalKm) + ' km · 비업무용 ' + num(s.privateKm) + ' km)</div>' +
+      '<div class="sh-sumline">업무용승용차 관련비용(연간): 유류비 ' + num(s.fuel) + ' · 통행료 ' + num(s.toll) + ' · 주차비 ' + num(s.park) + ' · 정비비 ' + num(s.repair) + ' · 기타 ' + num(s.other) + ' · 보험료 ' + num(s.insCost) + ' · 자동차세 ' + num(s.tax) + ' · 기타 고정비 ' + num(s.etc) + ' · 감가상각비 ' + num(s.dep) + ' = <b>' + num(s.total) + '원</b></div>' +
+      '<div class="sh-sumline">업무사용금액 = 관련비용 × 업무사용비율' + (v.ins ? ' × 가입일수(' + s.insDays + '/' + s.yearDays + ')' : ' × 0(전용보험 미가입)') + ' = <b>' + num(s.bizAmount) + '원</b> · ' + limLine + ' · 감가상각비 업무사용분 ' + num(s.depBiz) + '원(한도 8,000,000원)' + (s.depOver > 0 ? ' <b>초과 ' + num(s.depOver) + '원</b>' : '') + '</div>' +
+      alertHtml +
+    '</div>' +
+    '<div class="sh-note">※ 목적 코드: ' + esc(PURPOSE_LEGEND) + '<br>※ 이 운행기록부는 국세청 고시 「업무용승용차 운행기록 방법」 별지 서식과 법인세법 시행규칙 별지 제62호의 항목을 기준으로 차량운행킷 DriveLogKit v1.0이 자동 작성한 참고 문서입니다. ⑧출·퇴근용과 ⑨일반 업무용을 합친 금액이 업무용 사용거리이며, ⑬업무사용비율 = ⑫ ÷ ⑪입니다. 업무전용자동차보험에 가입하지 않은 차량은 업무사용금액이 0원이고, 감가상각비는 연 800만 원(업무사용분)을 넘으면 다음 사업연도로 이월됩니다. 세무 신고 전 세무대리인의 확인을 받으세요. 입력 내용은 이 브라우저에만 저장되며 서버로 전송되지 않습니다.</div>';
+}
+var LAST_SHEET_COUNT = 0;
+function fitCheck(){
+  var wraps = document.querySelectorAll('#sheetHost .sheetWrap');
+  var total = 0, n = wraps.length, maxP = 0;
+  Array.prototype.forEach.call(wraps, function(w){
+    var sh = w.querySelector('.sheet');
+    var p = Math.max(1, Math.ceil((sh.scrollHeight - 8) / 1122));
+    total += p;
+    if(p > maxP) maxP = p;
+  });
+  if(!n) total = 1;
+  $('printInfo').textContent = 'A4 210×297mm · 차량 ' + n + '대 · 표시 ' + LAST_SHEET_COUNT + '건 · 예상 ' + total + '쪽';
+  var fw = $('fitWarn');
+  if(total >= 2){
+    fw.hidden = false; fw.className = 'infobox bad';
+    fw.textContent = '예상 ' + total + '쪽으로 길어졌습니다. 월을 선택해 기간을 좁히거나 차량별로 나눠 인쇄하세요.';
+  } else if(n === 1 && LAST_SHEET_COUNT >= 1 && LAST_SHEET_COUNT <= 14){
+    fw.hidden = false; fw.className = 'infobox ok';
+    fw.textContent = '운행 ' + LAST_SHEET_COUNT + '건이 A4 한 장에 들어갑니다. 인쇄 미리보기에서 잘림이 없는지 한 번 확인하세요.';
+  } else { fw.hidden = true; }
+  return { pages: maxP, total: total, sheets: n };
+}
+function renderSheet(base, filtered){
+  LAST_BASE = base; LAST_FILTERED = filtered;
+  var f = filtered.filters;
+  var vs = S.vehicles.filter(function(v){ return f.veh === 'all' || v.id === f.veh; });
+  LAST_SHEET_COUNT = filtered.list.length;
+  if(!vs.length){
+    $('sheetHost').innerHTML = '<div class="sheetWrap"><div class="sheet"><div class="sh-top"><div class="sh-title">업무용 승용차 운행기록부</div></div>' +
+      '<div class="sh-note" style="border:0;margin-top:5mm">표시할 차량이 없습니다. ②에서 차량을 등록하고 ③에서 운행 기록을 입력하세요.</div></div></div>';
+    return fitCheck();
+  }
+  $('sheetHost').innerHTML = vs.map(function(v){
+    return '<div class="sheetWrap"><div class="sheet" data-vid="' + esc(v.id) + '">' + sheetHtml(v, base, filtered) +
+      (WM ? '<div class="sh-wm">' + esc(WM) + '</div>' : '') + '</div></div>';
+  }).join('');
+  return fitCheck();
+}
+
+/* ================= 저장 · 불러오기 ================= */
+function saveSettings(){ try{ localStorage.setItem(LS_SET, JSON.stringify(S.settings)); }catch(e){} }
+function saveVehicles(){ try{ localStorage.setItem(LS_VEH, JSON.stringify(S.vehicles)); }catch(e){} }
+function saveDrives(){ try{ localStorage.setItem(LS_DRV, JSON.stringify(S.drives)); }catch(e){} }
+function saveAll(){ saveSettings(); saveVehicles(); saveDrives(); }
+function loadState(){
+  S = defaultState();
+  try{ var a = localStorage.getItem(LS_SET); if(a) S.settings = normalizeSettings(JSON.parse(a)); }catch(e){ S.settings = defaultSettings(); }
+  try{ var b = localStorage.getItem(LS_VEH); if(b) S.vehicles = normalizeVehicles(JSON.parse(b)); }catch(e){ S.vehicles = []; }
+  try{ var c = localStorage.getItem(LS_DRV); if(c) S.drives = normalizeDrives(JSON.parse(c)); }catch(e){ S.drives = []; }
+  var vids = {};
+  S.vehicles.forEach(function(v){ vids[v.id] = 1; });
+  S.drives = S.drives.filter(function(d){ return !!vids[d.vid]; });
+  if(DEMO){
+    if(S.vehicles.length > LIM_VEH) S.vehicles = S.vehicles.slice(0, LIM_VEH);
+    var keep = {};
+    S.vehicles.forEach(function(v){ keep[v.id] = 1; });
+    S.drives = S.drives.filter(function(d){ return !!keep[d.vid]; });
+    if(S.drives.length > LIM_DRIVES) S.drives = S.drives.slice(0, LIM_DRIVES);
+  }
+}
+
+/* ================= 차량 폼 ================= */
+function readVehForm(){
+  return {
+    no: $('vNo').value.trim(), model: $('vModel').value.trim(), owner: $('vOwner').value,
+    driver: $('vDriver').value.trim(), acquired: $('vAcquired').value,
+    price: toInt($('vPrice').value), dep: toInt($('vDep').value),
+    ins: $('vIns').checked, insStart: $('vInsStart').value, insEnd: $('vInsEnd').value,
+    insCost: toInt($('vInsCost').value), tax: toInt($('vTax').value), etc: toInt($('vEtc').value),
+    memo: $('vMemo').value.trim()
+  };
+}
+function fillVehForm(v){
+  $('vNo').value = v.no || ''; $('vModel').value = v.model || ''; $('vOwner').value = v.owner || '법인';
+  $('vDriver').value = v.driver || ''; $('vAcquired').value = v.acquired || '';
+  $('vPrice').value = v.price ? String(v.price) : ''; $('vDep').value = v.dep ? String(v.dep) : '';
+  $('vIns').checked = !!v.ins; $('vInsStart').value = v.insStart || ''; $('vInsEnd').value = v.insEnd || '';
+  $('vInsCost').value = v.insCost ? String(v.insCost) : ''; $('vTax').value = v.tax ? String(v.tax) : '';
+  $('vEtc').value = v.etc ? String(v.etc) : ''; $('vMemo').value = v.memo || '';
+  updateVehHint();
+}
+function clearVehForm(){
+  ['vNo', 'vModel', 'vDriver', 'vAcquired', 'vPrice', 'vDep', 'vInsStart', 'vInsEnd', 'vInsCost', 'vTax', 'vEtc', 'vMemo'].forEach(function(id){ $(id).value = ''; });
+  $('vOwner').value = '법인'; $('vIns').checked = false;
+  updateVehHint();
+}
+function updateVehHint(){
+  var hint = $('vehFormHint');
+  var price = toInt($('vPrice').value), dep = toInt($('vDep').value);
+  if(EDIT_V) hint.textContent = '수정 중 — 값을 고치고 [차량 수정 저장]을 누르세요. [수정 취소]로 되돌릴 수 있습니다.';
+  else if(price > 0) hint.textContent = '감가상각비 자동(정액법 5년): 취득가액 ' + num(price) + '원 ÷ 5 = ' + num(dep || Math.round(price / DEP_YEARS)) + '원/년' + (dep ? ' (직접 입력 ' + num(dep) + '원)' : '');
+  else hint.textContent = '차량번호를 넣고 [차량 추가]를 누르세요. 취득가액을 넣으면 감가상각비를 자동으로 계산합니다.';
+}
+function updateVehFormUI(){
+  $('vehLegend').textContent = EDIT_V ? '차량 수정' : '차량 추가';
+  $('vehAddBtn').textContent = EDIT_V ? '차량 수정 저장' : '차량 추가';
+  $('vehCancelBtn').hidden = !EDIT_V;
+  updateVehHint();
+}
+function submitVehicle(){
+  var raw = readVehForm();
+  if(!raw.no){ toast('차량번호를 입력하세요.'); return false; }
+  var key = raw.no.replace(/\s/g, '').toLowerCase();
+  var dup = S.vehicles.filter(function(v){ return v.id !== EDIT_V && v.no.replace(/\s/g, '').toLowerCase() === key; })[0];
+  if(dup){ toast('이미 등록된 차량번호입니다: ' + dup.no); return false; }
+  if(!EDIT_V && DEMO && S.vehicles.length >= LIM_VEH){ toast(MSG.vehicles || '차량 한도를 넘었습니다.'); return false; }
+  if(EDIT_V){
+    var cur = byId(S.vehicles, EDIT_V);
+    if(!cur){ EDIT_V = null; updateVehFormUI(); return false; }
+    var nv = normalizeVehicle(Object.assign({}, raw, { id: cur.id }), 0);
+    S.vehicles = S.vehicles.map(function(x){ return x.id === cur.id ? nv : x; });
+    EDIT_V = null;
+    clearVehForm(); updateVehFormUI();
+    saveVehicles(); renderYearOptions(); renderAll();
+    toast(nv.no + ' 차량 정보를 수정했습니다.');
+    return true;
+  }
+  var added = normalizeVehicle(Object.assign({}, raw, { id: nextId('v', S.vehicles) }), S.vehicles.length);
+  S.vehicles.push(added);
+  clearVehForm(); updateVehFormUI();
+  saveVehicles();
+  renderYearOptions(); renderAll();
+  $('dVeh').value = added.id;
+  updateDrivePreview();
+  toast(added.no + ' 차량을 추가했습니다.');
+  return true;
+}
+function startEditVehicle(id){
+  var v = byId(S.vehicles, id);
+  if(!v) return false;
+  EDIT_V = id;
+  fillVehForm(v);
+  updateVehFormUI();
+  renderVehicles(compute());
+  var el = $('vehCard');
+  if(el && el.scrollIntoView) el.scrollIntoView({ block: 'start' });
+  return true;
+}
+function cancelEditVehicle(){
+  EDIT_V = null;
+  clearVehForm();
+  updateVehFormUI();
+  renderVehicles(compute());
+}
+function deleteVehicle(id){
+  var v = byId(S.vehicles, id);
+  if(!v) return false;
+  var cnt = S.drives.filter(function(d){ return d.vid === id; }).length;
+  if(cnt > 0){
+    delV = null; clearTimeout(delVTimer);
+    toast('운행 기록 ' + cnt + '건이 연결되어 차량을 삭제할 수 없습니다. 먼저 운행 기록을 삭제하세요.');
+    return false;
+  }
+  if(delV !== id){
+    delV = id; renderVehicles(compute());
+    clearTimeout(delVTimer);
+    delVTimer = setTimeout(function(){ delV = null; renderVehicles(compute()); }, 4000);
+    return false;
+  }
+  S.vehicles = S.vehicles.filter(function(x){ return x.id !== id; });
+  delV = null; clearTimeout(delVTimer);
+  if(EDIT_V === id){ EDIT_V = null; clearVehForm(); updateVehFormUI(); }
+  saveVehicles(); renderYearOptions(); renderAll();
+  toast(v.no + ' 차량을 삭제했습니다.');
+  return true;
+}
+
+/* ================= 운행 폼 ================= */
+function readDriveForm(){
+  return {
+    vid: $('dVeh').value, date: $('dDate').value, t1: $('dT1').value, t2: $('dT2').value,
+    from: $('dFrom').value.trim(), to: $('dTo').value.trim(),
+    km1: $('dKm1').value, km2: $('dKm2').value, purpose: $('dPurpose').value,
+    driver: $('dDriver').value.trim(), fuelL: $('dFuelL').value, fuel: $('dFuel').value,
+    toll: $('dToll').value, park: $('dPark').value, repair: $('dRepair').value, other: $('dOther').value,
+    memo: $('dMemo').value.trim()
+  };
+}
+function fillDriveForm(d){
+  $('dVeh').value = d.vid; $('dDate').value = d.date; $('dT1').value = d.t1 || ''; $('dT2').value = d.t2 || '';
+  $('dFrom').value = d.from || ''; $('dTo').value = d.to || '';
+  $('dKm1').value = String(d.km1); $('dKm2').value = String(d.km2);
+  $('dPurpose').value = d.purpose; $('dDriver').value = d.driver || '';
+  $('dFuelL').value = d.fuelL ? String(d.fuelL) : ''; $('dFuel').value = d.fuel ? String(d.fuel) : '';
+  $('dToll').value = d.toll ? String(d.toll) : ''; $('dPark').value = d.park ? String(d.park) : '';
+  $('dRepair').value = d.repair ? String(d.repair) : ''; $('dOther').value = d.other ? String(d.other) : '';
+  $('dMemo').value = d.memo || '';
+  updateDrivePreview();
+}
+function clearDriveForm(keepVeh){
+  if(!keepVeh){
+    $('dVeh').value = S.vehicles.length ? S.vehicles[0].id : '';
+    $('dDriver').value = '';
+  }
+  $('dDate').value = todayYmd(); $('dT1').value = ''; $('dT2').value = '';
+  $('dFrom').value = ''; $('dTo').value = ''; $('dKm1').value = ''; $('dKm2').value = '';
+  $('dPurpose').value = 'b'; $('dFuelL').value = ''; $('dFuel').value = '';
+  $('dToll').value = ''; $('dPark').value = ''; $('dRepair').value = ''; $('dOther').value = ''; $('dMemo').value = '';
+  updateDrivePreview();
+}
+function updateDriveFormUI(){
+  $('driveAddBtn').textContent = EDIT_D ? '수정 저장' : '운행 기록 추가';
+  $('driveCancelBtn').hidden = !EDIT_D;
+  $('driveFormHint').textContent = EDIT_D
+    ? '수정 중 — 값을 고치고 [수정 저장]을 누르세요. [수정 취소]로 되돌릴 수 있습니다.'
+    : '유류량(L)은 주유량 또는 그 운행의 사용량을 적으면 연비(km/L)를 계산합니다.';
+}
+function updateDrivePreview(){
+  var box = $('dPreview');
+  if(!box) return;
+  var vid = $('dVeh').value;
+  var k1s = $('dKm1').value, k2s = $('dKm2').value;
+  var parts = [];
+  var k1 = (k1s === '' ? null : toInt(k1s)), k2 = (k2s === '' ? null : toInt(k2s));
+  if(k1 !== null && k2 !== null){
+    if(k2 > k1){
+      var km = k2 - k1;
+      parts.push('주행거리 <b>' + num(km) + ' km</b>');
+      var fl = toNum($('dFuelL').value);
+      if(fl > 0) parts.push('연비 <b>' + (Math.round(km / fl * 10) / 10) + ' km/L</b>');
+    } else if(k2 === k1){
+      parts.push('도착 누적km가 출발과 같습니다 — 주행거리 0km');
+    } else {
+      parts.push('도착 누적km(' + num(k2) + ')가 출발 누적km(' + num(k1) + ')보다 작습니다 — 저장할 수 없습니다.');
+    }
+  }
+  if(vid){
+    var prev = null;
+    S.drives.forEach(function(d){
+      if(d.vid === vid && d.id !== EDIT_D){ if(!prev || cmpDriveRaw(d, prev) > 0) prev = d; }
+    });
+    if(prev) parts.push('이 차량의 직전 기록 도착km <b>' + num(prev.km2) + ' km</b> (' + esc(prev.date) + ')');
+    if(prev && k1 !== null && k1 < prev.km2) parts.push('⚠ 출발 누적km(' + num(k1) + ')가 직전 도착km보다 작습니다 — 주행거리계 역행');
+  } else {
+    parts.push('②에서 차량을 먼저 등록하세요.');
+  }
+  if(!parts.length) parts.push('출발·도착 누적km를 넣으면 주행거리와 직전 기록과의 연결을 확인합니다.');
+  box.innerHTML = parts.join(' · ');
+}
+function submitDrive(){
+  var raw = readDriveForm();
+  if(!S.vehicles.length){ toast('먼저 ②에서 차량을 등록하세요.'); return false; }
+  if(!raw.vid || !byId(S.vehicles, raw.vid)){ toast('차량을 선택하세요.'); return false; }
+  if(!isYmd(raw.date)){ toast('사용일자를 올바르게 입력하세요.'); return false; }
+  if(String(raw.km1).trim() === '' || String(raw.km2).trim() === ''){ toast('출발·도착 누적km를 숫자로 입력하세요.'); return false; }
+  var k1 = toInt(raw.km1), k2 = toInt(raw.km2);
+  if(k1 < 0 || k2 < 0){ toast('누적km는 0 이상이어야 합니다.'); return false; }
+  if(k2 <= k1){ toast('도착 누적km는 출발 누적km보다 커야 합니다 (' + num(k1) + ' → ' + num(k2) + ').'); return false; }
+  if(!PURPOSES[raw.purpose]) raw.purpose = 'b';
+  if(!EDIT_D && DEMO && S.drives.length >= LIM_DRIVES){ toast(MSG.drives || '운행 기록 한도를 넘었습니다.'); return false; }
+  if(EDIT_D){
+    var cur = byId(S.drives, EDIT_D);
+    if(!cur){ EDIT_D = null; updateDriveFormUI(); return false; }
+    var nd = normalizeDrive(Object.assign({}, raw, { id: cur.id }), 0);
+    S.drives = S.drives.map(function(x){ return x.id === cur.id ? nd : x; });
+    EDIT_D = null;
+    saveDrives(); renderYearOptions(); renderAll();
+    clearDriveForm(true); updateDriveFormUI();
+    toast(nd.date + ' 운행 기록을 수정했습니다 (주행 ' + num(driveKmOf(nd)) + 'km).');
+    return true;
+  }
+  var added = normalizeDrive(Object.assign({}, raw, { id: nextId('d', S.drives) }), S.drives.length);
+  S.drives.push(added);
+  saveDrives(); renderYearOptions(); renderAll();
+  $('dKm1').value = String(k2);
+  $('dKm2').value = ''; $('dFrom').value = ''; $('dTo').value = '';
+  $('dT1').value = ''; $('dT2').value = '';
+  $('dFuelL').value = ''; $('dFuel').value = ''; $('dToll').value = ''; $('dPark').value = '';
+  $('dRepair').value = ''; $('dOther').value = ''; $('dMemo').value = '';
+  updateDrivePreview();
+  toast(added.date + ' 운행 기록을 추가했습니다 (주행 ' + num(driveKmOf(added)) + 'km).');
+  return true;
+}
+function startEditDrive(id){
+  var d = byId(S.drives, id);
+  if(!d) return false;
+  EDIT_D = id;
+  fillDriveForm(d);
+  updateDriveFormUI();
+  renderLedger(applyFilters(compute()).list);
+  var el = $('driveCard');
+  if(el && el.scrollIntoView) el.scrollIntoView({ block: 'start' });
+  return true;
+}
+function cancelEditDrive(){
+  EDIT_D = null;
+  clearDriveForm(false);
+  updateDriveFormUI();
+  renderLedger(applyFilters(compute()).list);
+}
+function deleteDrive(id){
+  var d = byId(S.drives, id);
+  if(!d) return false;
+  if(delD !== id){
+    delD = id; renderLedger(applyFilters(compute()).list);
+    clearTimeout(delDTimer);
+    delDTimer = setTimeout(function(){ delD = null; renderLedger(applyFilters(compute()).list); }, 4000);
+    return false;
+  }
+  S.drives = S.drives.filter(function(x){ return x.id !== id; });
+  delD = null; clearTimeout(delDTimer);
+  if(EDIT_D === id){ EDIT_D = null; clearDriveForm(false); updateDriveFormUI(); }
+  saveDrives(); renderYearOptions(); renderAll();
+  toast(d.date + ' 운행 기록을 삭제했습니다.');
+  return true;
+}
+
+/* ================= CSV · JSON ================= */
+function csvSafe(v){
+  var s = String(v == null ? '' : v);
+  if(/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+  if(/[",\r\n]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
+  return s;
+}
+function buildDriveCsv(){
+  var head = ['번호','차량번호','사용일자','요일','출발시각','도착시각','출발지','도착지','출발km','도착km','주행거리(km)','목적코드','목적','사용자','유류량(L)','유류비','통행료','주차비','정비비','기타','연비(km/L)','비고'];
+  var list = S.drives.slice().sort(function(a, b){ return cmpDriveRaw(a, b); });
+  var lines = [head.map(csvSafe).join(',')];
+  var t = { km: 0, biz: 0, fuel: 0, toll: 0, park: 0, repair: 0, other: 0 };
+  list.forEach(function(d, i){
+    var p = PURPOSES[d.purpose] || PURPOSES.b;
+    var km = driveKmOf(d);
+    var eff = (d.fuelL > 0 && km > 0) ? (Math.round(km / d.fuelL * 10) / 10) : '';
+    t.km += km; if(p.biz) t.biz += km;
+    t.fuel += d.fuel; t.toll += d.toll; t.park += d.park; t.repair += d.repair; t.other += d.other;
+    lines.push([String(i + 1), vehNo(d.vid), d.date, weekdayKo(d.date), d.t1, d.t2, d.from, d.to,
+      String(d.km1), String(d.km2), String(km), p.code, p.label, d.driver,
+      d.fuelL ? String(d.fuelL) : '', String(d.fuel), String(d.toll), String(d.park), String(d.repair), String(d.other),
+      eff === '' ? '' : String(eff), d.memo].map(csvSafe).join(','));
+  });
+  lines.push('');
+  lines.push(['[요약]', '전체 운행', list.length + '건', '차량', S.vehicles.length + '대'].map(csvSafe).join(','));
+  lines.push(['[요약]', '총 주행거리', String(t.km) + 'km', '업무용 사용거리', String(t.biz) + 'km'].map(csvSafe).join(','));
+  lines.push(['[요약]', '업무사용비율', String(pct1(t.biz, t.km)) + '%'].map(csvSafe).join(','));
+  lines.push(['[요약]', '유류비', String(t.fuel) + '원', '통행료', String(t.toll) + '원'].map(csvSafe).join(','));
+  lines.push(['[요약]', '주차비', String(t.park) + '원', '정비비', String(t.repair) + '원'].map(csvSafe).join(','));
+  lines.push(['[요약]', '기타', String(t.other) + '원', '비용 합계', String(t.fuel + t.toll + t.park + t.repair + t.other) + '원'].map(csvSafe).join(','));
+  return '\ufeff' + lines.join('\r\n') + '\r\n';
+}
+function buildSummaryCsv(yearArg){
+  var year = yearArg || selYear();
+  var base = compute(year);
+  var head = ['차량번호','차종','구분','사용자','임직원전용보험','보험시작일','보험만기일','보험가입일수','총주행거리(km)','업무사용거리(km)','업무사용비율(%)','유류비','통행료','주차비','정비비','기타','보험료','자동차세','기타고정비','감가상각비','관련비용합계','업무사용금액','연간한도','한도사용률(%)','잔여','초과','감가상각비업무사용분','감가상각한도초과'];
+  var lines = [head.map(csvSafe).join(',')];
+  var sm = { totalKm: 0, bizKm: 0, total: 0, bizAmount: 0, limit: 0, remain: 0, over: 0 };
+  S.vehicles.forEach(function(v){
+    var s = base.perVehicle[v.id];
+    sm.totalKm += s.totalKm; sm.bizKm += s.bizKm; sm.total += s.total; sm.bizAmount += s.bizAmount;
+    sm.limit += s.limit; sm.remain += s.remain; sm.over += s.over;
+    lines.push([v.no, v.model, v.owner, v.driver, v.ins ? '가입' : '미가입', v.insStart, v.insEnd, String(s.insDays),
+      String(s.totalKm), String(s.bizKm), String(s.ratio), String(s.fuel), String(s.toll), String(s.park), String(s.repair), String(s.other),
+      String(s.insCost), String(s.tax), String(s.etc), String(s.dep), String(s.total), String(s.bizAmount), String(s.limit), String(s.usedPct),
+      String(s.remain), String(s.over), String(s.depBiz), String(s.depOver)].map(csvSafe).join(','));
+  });
+  lines.push('');
+  lines.push(['[요약]', year + '년', '차량 ' + S.vehicles.length + '대'].map(csvSafe).join(','));
+  lines.push(['[요약]', '총 주행거리', String(sm.totalKm) + 'km', '업무용 사용거리', String(sm.bizKm) + 'km', '업무사용비율', String(pct1(sm.bizKm, sm.totalKm)) + '%'].map(csvSafe).join(','));
+  lines.push(['[요약]', '관련비용 합계', String(sm.total) + '원', '업무사용금액', String(sm.bizAmount) + '원'].map(csvSafe).join(','));
+  lines.push(['[요약]', '차량별 한도 합산', String(sm.limit) + '원', '잔여', String(sm.remain) + '원', '초과', String(sm.over) + '원'].map(csvSafe).join(','));
+  return '\ufeff' + lines.join('\r\n') + '\r\n';
+}
+function jsonPayload(){
+  return { app: 'drivelog-kit', v: 1, exportedAt: new Date().toISOString(), settings: S.settings, vehicles: S.vehicles, drives: S.drives };
+}
+function downloadText(name, text, mime){
+  var blob = new Blob([text], { type: (mime || 'text/plain') + ';charset=utf-8' });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url; a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ try{ URL.revokeObjectURL(url); }catch(e){} }, 1500);
+}
+function exportDriveCsv(){
+  if(DEMO) return;
+  downloadText('DriveLogKit_운행기록부.csv', buildDriveCsv(), 'text/csv');
+  toast('운행기록부 CSV를 내려받았습니다 (운행 ' + S.drives.length + '건).');
+}
+function exportSummaryCsv(){
+  if(DEMO) return;
+  var y = selYear();
+  downloadText('DriveLogKit_연간집계_' + y + '.csv', buildSummaryCsv(y), 'text/csv');
+  toast(y + '년 차량별 연간 집계 CSV를 내려받았습니다 (' + S.vehicles.length + '대).');
+}
+function exportJson(){
+  if(DEMO) return;
+  downloadText('DriveLogKit_백업_' + todayYmd() + '.json', JSON.stringify(jsonPayload(), null, 2), 'application/json');
+  toast('JSON 백업을 내려받았습니다.');
+}
+function importJsonText(text){
+  var o;
+  try{ o = JSON.parse(String(text)); }catch(e){ toast('JSON 파일을 읽을 수 없습니다.'); return false; }
+  if(!o || typeof o !== 'object' || o.app !== 'drivelog-kit'){ toast('이 도구의 JSON 백업 파일이 아닙니다.'); return false; }
+  if(o.v !== 1){ toast('지원하지 않는 백업 버전입니다.'); return false; }
+  if(!Array.isArray(o.vehicles) || !Array.isArray(o.drives)){ toast('백업 파일에 차량·운행 자료가 없습니다.'); return false; }
+  S.settings = normalizeSettings(o.settings);
+  S.vehicles = normalizeVehicles(o.vehicles);
+  S.drives = normalizeDrives(o.drives);
+  var vids = {};
+  S.vehicles.forEach(function(v){ vids[v.id] = 1; });
+  S.drives = S.drives.filter(function(d){ return !!vids[d.vid]; });
+  if(DEMO){
+    if(S.vehicles.length > LIM_VEH) S.vehicles = S.vehicles.slice(0, LIM_VEH);
+    var keep = {};
+    S.vehicles.forEach(function(v){ keep[v.id] = 1; });
+    S.drives = S.drives.filter(function(d){ return !!keep[d.vid]; });
+    if(S.drives.length > LIM_DRIVES) S.drives = S.drives.slice(0, LIM_DRIVES);
+  }
+  saveAll();
+  EDIT_V = null; EDIT_D = null; clearVehForm(); updateVehFormUI(); clearDriveForm(false); updateDriveFormUI();
+  $('driveSearch').value = ''; $('purposeFilter').value = 'all'; $('monthSel').value = 'all'; $('vehFilter').value = 'all';
+  renderYearOptions(); renderAll();
+  toast('JSON 백업을 복원했습니다 (차량 ' + S.vehicles.length + '대 · 운행 ' + S.drives.length + '건).');
+  return true;
+}
+function resetAll(){
+  try{ localStorage.removeItem(LS_SET); localStorage.removeItem(LS_VEH); localStorage.removeItem(LS_DRV); }catch(e){}
+  S = defaultState();
+  EDIT_V = null; EDIT_D = null; delV = null; delD = null;
+  clearVehForm(); updateVehFormUI(); clearDriveForm(false); updateDriveFormUI();
+  $('driveSearch').value = ''; $('purposeFilter').value = 'all'; $('monthSel').value = 'all'; $('vehFilter').value = 'all';
+  saveAll();
+  renderYearOptions(String(todayYear())); renderAll();
+  toast('모든 데이터를 초기화했습니다.');
+}
+
+/* ================= 예시 ================= */
+function sampleState(){
+  var T = todayYmd();
+  var settings = { bizName: '한빛테크 주식회사', ownerName: '김도현', bizNo: '123-45-67890', writer: '김민준' };
+  var vehicles = [
+    { id: 'sv1', no: '12가 3456', model: '그랜저 2.5 가솔린', owner: '법인', driver: '김민준 (영업팀)', acquired: '2024-03-11',
+      price: 42000000, dep: 8400000, ins: true, insStart: '2026-01-01', insEnd: addDays(T, 22),
+      insCost: 1420000, tax: 480000, etc: 0, memo: '영업팀 공용차량' },
+    { id: 'sv2', no: '34나 7890', model: '쏘렌토 1.6 하이브리드', owner: '개인사업자', driver: '박서연 (대표)', acquired: '2023-06-20',
+      price: 38500000, dep: 7700000, ins: false, insStart: '', insEnd: '',
+      insCost: 1180000, tax: 290000, etc: 0, memo: '전용보험 미가입 예시' }
+  ];
+  var rows = [
+    ['sd1', 'sv1', '2026-11-03', '09:10', '10:05', '서울 송파구 잠실동 사무실', '성남시 분당구 판교 테크노밸리', 42150, 42186, 'b', '김민준', 0, 0, 3200, 5000, 0, 0, ''],
+    ['sd2', 'sv1', '2026-11-05', '08:40', '17:30', '서울 송파구 잠실동', '수원시 영통구 거래처B', 42186, 42270, 'b', '김민준', 6.8, 11400, 6400, 12000, 0, 0, '견적 협의'],
+    ['sd3', 'sv1', '2026-11-10', '08:30', '08:50', '송파구 자택', '잠실 사무실', 42270, 42279, 'e', '김민준', 0.7, 1200, 0, 0, 0, 0, ''],
+    ['sd4', 'sv1', '2026-11-17', '13:00', '15:40', '잠실 사무실', '송파구 정비공방', 42279, 42303, 'f', '김민준', 0, 0, 0, 0, 410000, 0, '엔진오일·와이퍼 교체'],
+    ['sd5', 'sv1', '2026-11-24', '09:00', '16:20', '서울 송파구 잠실동 사무실', '인천 연수구 송도 거래처C', 42303, 42405, 'b', '김민준', 8.2, 13800, 8200, 9000, 0, 0, ''],
+    ['sd6', 'sv1', '2026-12-01', '09:30', '11:00', '잠실 사무실', '강남구 협력사 회의실', 42405, 42441, 'c', '김민준', 0, 0, 0, 8000, 0, 0, '협력사 정기회의'],
+    ['sd7', 'sv1', '2026-12-03', '08:45', '18:10', '서울 송파구 잠실동 사무실', '용인시 판촉행사장', 42441, 42535, 'd', '김민준', 7.6, 12800, 6000, 15000, 0, 0, '신제품 판촉 부스 운영'],
+    ['sd8', 'sv1', '2026-12-08', '10:00', '12:10', '잠실 사무실', '성남시 분당구 판교 거래처A', 42535, 42571, 'b', '김민준', 0, 0, 3200, 5000, 0, 0, ''],
+    ['sd9', 'sv1', '2026-12-11', '09:20', '12:30', '잠실 사무실', '송파구 정비공방', 42571, 42595, 'f', '김민준', 0, 0, 0, 0, 1250000, 0, '브레이크 패드·타이어 2본 교체'],
+    ['sd10', 'sv1', '2026-12-12', '10:00', '11:20', '송파구 자택', '가평 나들이', 42595, 42658, 'g', '김민준', 5.1, 8600, 0, 0, 0, 0, '주말 가족 나들이(사적)'],
+    ['sd11', 'sv1', '2026-12-15', '08:30', '08:50', '송파구 자택', '잠실 사무실', 42658, 42667, 'e', '김민준', 0, 0, 0, 0, 0, 0, ''],
+    ['sd12', 'sv1', '2026-12-18', '09:00', '17:40', '서울 송파구 잠실동 사무실', '수원시 영통구 거래처B', 42667, 42751, 'b', '김민준', 6.9, 11600, 6400, 10000, 0, 0, '연말 정산 미팅'],
+    ['sd13', 'sv2', '2026-12-02', '08:20', '08:55', '분당 자택', '분당 사무실', 28910, 28938, 'e', '박서연', 2.2, 3700, 0, 0, 0, 0, ''],
+    ['sd14', 'sv2', '2026-12-04', '10:00', '12:30', '분당 사무실', '평택 거래처D', 28938, 29012, 'b', '박서연', 6.0, 10100, 5200, 6000, 0, 0, ''],
+    ['sd15', 'sv2', '2026-12-09', '14:00', '15:10', '분당 사무실', '시흥 판매점', 29012, 29053, 'd', '박서연', 0, 0, 2400, 4000, 0, 0, '연말 판매점 방문'],
+    ['sd16', 'sv2', '2026-12-16', '09:30', '18:20', '분당 사무실', '천안 교육원', 29053, 29185, 'f', '박서연', 8.9, 15000, 7600, 0, 0, 0, '세무 교육']
+  ];
+  var drives = rows.map(function(a){
+    return { id: a[0], vid: a[1], date: a[2], t1: a[3], t2: a[4], from: a[5], to: a[6], km1: a[7], km2: a[8],
+      purpose: a[9], driver: a[10], fuelL: a[11], fuel: a[12], toll: a[13], park: a[14], repair: a[15], other: a[16], memo: a[17] };
+  });
+  return { settings: settings, vehicles: vehicles, drives: drives };
+}
+function applySample(){
+  var s = sampleState();
+  if(DEMO){
+    s.vehicles = s.vehicles.slice(0, LIM_VEH);
+    var keep = {};
+    s.vehicles.forEach(function(v){ keep[v.id] = 1; });
+    s.drives = s.drives.filter(function(d){ return !!keep[d.vid]; }).slice(0, LIM_DRIVES);
+  }
+  S = { settings: normalizeSettings(s.settings), vehicles: normalizeVehicles(s.vehicles), drives: normalizeDrives(s.drives) };
+  EDIT_V = null; EDIT_D = null; delV = null; delD = null;
+  clearVehForm(); updateVehFormUI(); clearDriveForm(false); updateDriveFormUI();
+  $('driveSearch').value = ''; $('purposeFilter').value = 'all'; $('monthSel').value = 'all'; $('vehFilter').value = 'all';
+  saveAll();
+  renderYearOptions(String(S.drives.length ? S.drives[0].date.slice(0, 4) : todayYear()));
+  renderAll();
+  toast('예시를 불러왔습니다 — 차량 ' + S.vehicles.length + '대 · 운행 ' + S.drives.length + '건');
+  return true;
+}
+
+/* ================= 공통 갱신 · 토스트 · 인쇄 ================= */
+function syncSettingsUI(){
+  ['bizName', 'ownerName', 'bizNo', 'writer'].forEach(function(k){ var el = $(k); if(el) el.value = S.settings[k] || ''; });
+}
+function renderAll(){
+  renderVehSelects();
+  renderYearOptions();
+  var base = compute();
+  var filtered = applyFilters(base);
+  syncSettingsUI();
+  renderVehicles(base);
+  renderKpi(filtered.summary);
+  renderLedger(filtered.list);
+  renderCost(base, filtered);
+  renderSheet(base, filtered);
+}
+function refreshAfterChange(){
+  var base = compute();
+  var filtered = applyFilters(base);
+  renderVehicles(base);
+  renderKpi(filtered.summary);
+  renderLedger(filtered.list);
+  renderCost(base, filtered);
+  renderSheet(base, filtered);
+}
+function toast(msg){
+  var t = $('toast');
+  t.textContent = String(msg == null ? '' : msg);
+  t.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove('on'); }, 2800);
+}
+function doPrint(){ try{ window.print(); }catch(e){} }
+
+/* ================= 이벤트 ================= */
+function bind(){
+  ['bizName', 'ownerName', 'bizNo', 'writer'].forEach(function(k){
+    var el = $(k);
+    el.addEventListener('input', function(){ S.settings[k] = el.value; saveSettings(); refreshAfterChange(); });
+    el.addEventListener('change', function(){ S.settings[k] = el.value; saveSettings(); refreshAfterChange(); });
+  });
+  $('vPrice').addEventListener('input', updateVehHint);
+  $('vDep').addEventListener('input', updateVehHint);
+  $('vehAddBtn').addEventListener('click', function(){ submitVehicle(); });
+  $('vehCancelBtn').addEventListener('click', cancelEditVehicle);
+  $('vehList').addEventListener('click', function(e){
+    var b = e.target && e.target.closest ? e.target.closest('button[data-vact]') : null;
+    if(!b) return;
+    var id = b.getAttribute('data-id'), act = b.getAttribute('data-vact');
+    if(act === 'edit') startEditVehicle(id);
+    else if(act === 'del') deleteVehicle(id);
+  });
+  ['dVeh', 'dKm1', 'dKm2', 'dFuelL'].forEach(function(id){
+    $(id).addEventListener('input', updateDrivePreview);
+    $(id).addEventListener('change', function(){
+      if(id === 'dVeh'){
+        var v = byId(S.vehicles, $('dVeh').value);
+        if(v && !$('dDriver').value.trim() && v.driver) $('dDriver').value = v.driver;
+      }
+      updateDrivePreview();
+    });
+  });
+  $('driveAddBtn').addEventListener('click', function(){ submitDrive(); });
+  $('driveCancelBtn').addEventListener('click', cancelEditDrive);
+  $('ledgerBody').addEventListener('click', function(e){
+    var b = e.target && e.target.closest ? e.target.closest('button[data-dact]') : null;
+    if(!b) return;
+    var id = b.getAttribute('data-id'), act = b.getAttribute('data-dact');
+    if(act === 'edit') startEditDrive(id);
+    else if(act === 'del') deleteDrive(id);
+  });
+  ['monthSel', 'vehFilter', 'purposeFilter'].forEach(function(id){
+    $(id).addEventListener('change', refreshAfterChange);
+  });
+  $('yearSel').addEventListener('change', refreshAfterChange);
+  $('driveSearch').addEventListener('input', refreshAfterChange);
+  $('printBtn').addEventListener('click', doPrint);
+  $('printBtn2').addEventListener('click', doPrint);
+  $('sampleBtn').addEventListener('click', applySample);
+  var csvBtn = $('csvBtn'); if(csvBtn) csvBtn.addEventListener('click', exportDriveCsv);
+  var sumBtn = $('sumCsvBtn'); if(sumBtn) sumBtn.addEventListener('click', exportSummaryCsv);
+  var jsonBtn = $('jsonBtn'); if(jsonBtn) jsonBtn.addEventListener('click', exportJson);
+  var jsonFile = $('jsonFile');
+  if(jsonFile) jsonFile.addEventListener('change', function(){
+    var f = jsonFile.files && jsonFile.files[0];
+    if(!f) return;
+    var fr = new FileReader();
+    fr.onload = function(){ importJsonText(String(fr.result || '')); jsonFile.value = ''; };
+    fr.onerror = function(){ toast('파일을 읽을 수 없습니다.'); jsonFile.value = ''; };
+    fr.readAsText(f);
+  });
+  document.addEventListener('click', function(e){
+    var el = e.target && e.target.closest ? e.target.closest('[data-lock]') : null;
+    if(el){ toast(MSG[el.getAttribute('data-lock')] || MSG.lock || '잠겨 있습니다.'); }
+  });
+  $('resetBtn').addEventListener('click', function(){ $('resetConfirm').hidden = false; });
+  $('resetYes').addEventListener('click', function(){ $('resetConfirm').hidden = true; resetAll(); });
+  $('resetNo').addEventListener('click', function(){ $('resetConfirm').hidden = true; });
+  var dr = $('demo' + 'Reset');
+  if(dr) dr.addEventListener('click', function(){
+    try{ localStorage.removeItem(LS_SET); localStorage.removeItem(LS_VEH); localStorage.removeItem(LS_DRV); }catch(e){}
+    location.reload();
+  });
+  var rz = null;
+  window.addEventListener('resize', function(){ clearTimeout(rz); rz = setTimeout(fitCheck, 90); });
+}
+
+function init(){
+  loadState();
+  $('dDate').value = todayYmd();
+  bind();
+  renderAll();
+  updateVehFormUI();
+  updateDriveFormUI();
+  updateDrivePreview();
+  window.__DL__ = {
+    isDemo: function(){ return DEMO; },
+    state: function(){ return S; },
+    compute: compute,
+    applyFilters: applyFilters,
+    getFilters: getFilters,
+    vehicleAnnual: function(vid, y){ return compute(y).perVehicle[vid]; },
+    insDaysInYear: insDaysInYear,
+    daysInYear: daysInYear,
+    pct1: pct1,
+    driveKmOf: driveKmOf,
+    csvSafe: csvSafe,
+    buildDriveCsv: buildDriveCsv,
+    buildSummaryCsv: buildSummaryCsv,
+    jsonPayload: jsonPayload,
+    importJsonText: importJsonText,
+    submitVehicle: submitVehicle,
+    startEditVehicle: startEditVehicle,
+    cancelEditVehicle: cancelEditVehicle,
+    deleteVehicle: deleteVehicle,
+    submitDrive: submitDrive,
+    startEditDrive: startEditDrive,
+    cancelEditDrive: cancelEditDrive,
+    deleteDrive: deleteDrive,
+    applySample: applySample,
+    sampleState: sampleState,
+    resetAll: resetAll,
+    renderAll: renderAll,
+    refreshAfterChange: refreshAfterChange,
+    fitCheck: fitCheck,
+    setToday: setToday,
+    todayYmd: todayYmd,
+    todayYear: todayYear,
+    addDays: addDays,
+    diffDays: diffDays,
+    weekdayKo: weekdayKo,
+    normalizeVehicle: normalizeVehicle,
+    normalizeDrive: normalizeDrive,
+    PURPOSES: PURPOSES,
+    ANNUAL_LIMIT: ANNUAL_LIMIT,
+    DEP_LIMIT: DEP_LIMIT,
+    DEP_YEARS: DEP_YEARS
+  };
+}
+if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+else init();
+})();
+
+</script>
+<!--TB-FUNNEL-->
+<section class="tbf" id="tbFunnel" aria-label="정식판 구매 안내">
+<style>
+.tbf{max-width:1120px;margin:18px auto 0;padding:0 12px 8px;font-family:inherit;color:#0f1b2d;line-height:1.6;text-align:left}
+.tbf *{box-sizing:border-box}
+.tbf-card{border:1px solid #d9e3ee;border-radius:16px;background:#ffffff;padding:18px 16px;box-shadow:0 8px 22px rgba(15,27,45,.06)}
+.tbf-kicker{display:inline-block;font-size:12px;font-weight:800;color:#0e5b48;background:#e8f7f0;border:1px solid #bfe3d4;border-radius:999px;padding:4px 10px;margin:0 0 10px}
+.tbf h2{font-size:20px;line-height:1.3;margin:0 0 6px;letter-spacing:-.02em;color:#0f1b2d}
+.tbf-sub{font-size:13.5px;color:#475569;margin:0 0 12px}
+.tbf-trust{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:0;margin:0 0 14px}
+.tbf-trust li{font-size:12.5px;font-weight:700;color:#0f1b2d;background:#f3f7fb;border:1px solid #dbe5f0;border-radius:10px;padding:8px 10px;min-width:0;word-break:keep-all}
+.tbf-cmp{width:100%;border-collapse:collapse;margin:0 0 14px;font-size:12.5px;table-layout:fixed}
+.tbf-cmp th,.tbf-cmp td{border:1px solid #dbe5f0;padding:8px 8px;text-align:left;vertical-align:top;word-break:keep-all;overflow-wrap:anywhere}
+.tbf-cmp thead th{background:#f3f7fb;font-size:12px}
+.tbf-cmp th:first-child{width:24%}
+.tbf-cmp .win{background:#f1fbf6;font-weight:800;color:#0e5b48}
+.tbf-btns{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 8px}
+.tbf-btns a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 18px;border-radius:12px;font-size:14.5px;font-weight:900;text-decoration:none;text-align:center;line-height:1.35}
+.tbf-buy{flex:1 1 260px;background:#0e5b48;color:#ffffff !important}
+.tbf-alt{flex:1 1 160px;border:1px solid #c2d0dd;background:#ffffff;color:#0f1b2d !important}
+.tbf-note{font-size:11.5px;color:#64748b;margin:0}
+.tbf-faq{margin:14px 0 0;border-top:1px dashed #d9e3ee;padding-top:12px}
+.tbf-faq h3{font-size:15px;margin:0 0 6px;color:#0f1b2d}
+.tbf-faq details{border:1px solid #dbe5f0;border-radius:10px;padding:10px 12px;margin:6px 0;background:#fbfdff}
+.tbf-faq summary{font-size:13px;font-weight:800;cursor:pointer;color:#0f1b2d}
+.tbf-faq details p{font-size:12.5px;color:#475569;margin:6px 0 0}
+@media(max-width:600px){.tbf-trust{grid-template-columns:1fr}.tbf h2{font-size:18px}.tbf-cmp{font-size:11.5px}.tbf-cmp th,.tbf-cmp td{padding:6px 6px}}
+#tbSticky{position:fixed;left:0;right:0;bottom:0;z-index:9999;display:none;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid #d9e3ee;box-shadow:0 -6px 18px rgba(15,27,45,.12);font-family:inherit;text-align:left}
+#tbSticky.on{display:block}
+#tbSticky .in{max-width:1120px;margin:0 auto;display:flex;align-items:center;gap:8px}
+#tbSticky .tx{flex:1 1 auto;min-width:0;font-size:12px;line-height:1.35;color:#0f1b2d;font-weight:700;overflow:hidden;text-overflow:ellipsis}
+#tbSticky .tx b{display:block;font-size:13px;color:#0e5b48}
+#tbSticky a.go{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:10px;background:#0e5b48;color:#ffffff !important;font-size:13.5px;font-weight:900;text-decoration:none;white-space:nowrap}
+#tbSticky button.x{flex:0 0 auto;width:36px;height:44px;border:0;background:transparent;color:#64748b;font-size:18px;cursor:pointer}
+@media print{#tbSticky{display:none !important}}
+</style>
+<div class="tbf-card">
+  <span class="tbf-kicker">정식판 7,000원 · 1회 결제 · 평생 사용</span>
+  <h2>차량운행킷 정식판 — 체험판에서 확인하셨다면, 이제 제한 없이 쓰세요.</h2>
+  <p class="tbf-sub">설치·회원가입 없이 파일 하나로 동작합니다. 체험판의 모든 제한이 풀리고, 결제 후 바로 내려받아 지금부터 계속 씁니다.</p>
+  <ul class="tbf-trust">
+    <li>✓ 결제 즉시 다운로드 (크티)</li>
+    <li>✓ 1회 결제 · 평생 사용</li>
+    <li>✓ 설치·회원가입 없음</li>
+    <li>✓ 입력 자료 서버 전송 0</li>
+  </ul>
+  <table class="tbf-cmp">
+    <thead><tr><th>비교</th><th>체험판 (무료)</th><th class="win">정식판 (7,000원)</th></tr></thead>
+    <tbody>
+      <tr><td>가격</td><td>0원</td><td class="win">7,000원 · 1회 결제</td></tr>
+      <tr><td>사용 기간</td><td>무제한</td><td class="win">평생 소장 (파일 1개)</td></tr>
+      <tr><td>기능 제한</td><td>일부 제한·체험판 표시</td><td class="win">모든 제한 해제</td></tr>
+      <tr><td>받는 방법</td><td>지금 이 페이지</td><td class="win">크티 결제 즉시 다운로드 · 코드마켓 평일 24시간 이내 전달</td></tr>
+      <tr><td>설치·회원가입</td><td>없음</td><td class="win">없음 (동일)</td></tr>
+    </tbody>
+  </table>
+  <div class="tbf-btns">
+    <a class="tbf-buy" href="https://ctee.kr/item/store/130822" target="_blank" rel="noopener">크티에서 구매 — 7,000원 (즉시 다운로드) →</a>
+    <a class="tbf-alt" href="https://code-market.kr/resources/차량운행킷-국세청-업무용-승용차-운행기록부-자동-작성-유류-통행-주차-정비비-집계-a4-인쇄-hzv5" target="_blank" rel="noopener">코드마켓에서 보기</a>
+  </div>
+  <p class="tbf-note">크티: 결제 즉시 다운로드 · 코드마켓: 결제 확인 후 평일 24시간 이내 판매자 전달 · 문의·환불은 판매처 규정 기준입니다.</p>
+  <div class="tbf-faq"><h3>구매 전 자주 묻는 질문</h3><details><summary>정식판은 어떻게 받나요?</summary><p>크티에서는 결제 즉시 다운로드로 받고, 코드마켓에서는 결제 확인 후 평일 24시간 이내에 판매자가 전달합니다. 받은 파일 하나를 브라우저에서 열면 바로 씁니다.</p></details><details><summary>설치나 회원가입이 필요한가요?</summary><p>아니요. 설치·회원가입·로그인 없이 브라우저에서 파일 하나만 열면 됩니다.</p></details><details><summary>어떤 기기에서 쓸 수 있나요?</summary><p>PC·태블릿·휴대폰의 최신 브라우저에서 동작합니다. 현장에서 휴대폰으로 열어 바로 쓸 수 있습니다.</p></details><details><summary>입력한 자료는 서버로 전송되나요?</summary><p>아니요. 모든 계산과 처리는 지금 쓰는 브라우저 안에서만 이루어지고 서버로 전송되지 않습니다.</p></details><details><summary>결제 후 환불·문의는 어떻게 하나요?</summary><p>결제·환불은 판매처(크티·코드마켓)의 규정에 따르며, 상품 문의는 판매처 메시지로 남겨 주세요.</p></details></div>
+</div>
+</section>
+<!--/TB-FUNNEL-->
+
+<!--TB-SIBLINGS-->
+<section class="tbsib" id="siblings" aria-label="함께 쓰는 무료 도구">
+  <h2>함께 쓰는 무료 도구</h2>
+  <p class="tbsib-lead">같이 쓰면 좋은 도구입니다. 모두 설치·회원가입 없이 브라우저에서만 동작하고, 입력 내용은 서버로 전송되지 않습니다.</p>
+  <div class="tbsib-grid">
+    <a class="tbsib-item" href="https://ellootools.com/quotekit-demo/" target="_blank" rel="noopener"><b>견적킷 QuoteKit</b><span>시공·인테리어 견적서 — 원가·마진·부가세·한글 금액과 A4 견적서 PDF</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/launchcheck/" target="_blank" rel="noopener"><b>LaunchCheck</b><span>출시 전 개인정보 처리방침·AI 고지 초안과 점검 결과</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/receiptkit/" target="_blank" rel="noopener"><b>영수증킷 ReceiptKit</b><span>영수증·카드내역을 경비 CSV로 — 계약서 위험 조항도 표시</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/fieldlog/" target="_blank" rel="noopener"><b>현장로그 FieldLog</b><span>현장 사진을 넣으면 사진+설명이 정리된 A4 작업일지 PDF</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/shiftcheck/" target="_blank" rel="noopener"><b>ShiftCheck</b><span>3교대 근무표의 중복·최소 휴식·주휴 위반을 브라우저에서 검사</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/yearend-kit/" target="_blank" rel="noopener"><b>연말정산 서류 취합</b><span>직원별 제출 현황과 독촉 문구 — 주민등록번호·금액 저장 없음</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/bidmargin/" target="_blank" rel="noopener"><b>낙찰계산킷 BidMargin Kit</b><span>경매 입찰 전 실질 총매입원가·취득세·최대 입찰가 계산</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/sellerpick/" target="_blank" rel="noopener"><b>셀러픽킷 SellerPick Kit</b><span>상품명 SEO·썸네일 규격·마진·손익분기 ROAS·상품 CSV 정리</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/datapick/" target="_blank" rel="noopener"><b>데이터픽킷 DataPick Kit</b><span>SEO 점검·표 추출·CSV 병합·PDF 병합과 텍스트 추출</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/orderkit/" target="_blank" rel="noopener"><b>발주변환킷 OrderKit</b><span>의뢰사 주문 표를 5대 택배사 CSV로 — 합포장·수식 방어</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/sessionkit/" target="_blank" rel="noopener"><b>회차킷 SessionKit</b><span>학원·필라테스 수강권 회차·출결·홀딩·미납 관리</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/subtitlekit/" target="_blank" rel="noopener"><b>자막픽킷 SubtitlePick Kit</b><span>SRT·VTT 자막 오류 진단·싱크·줄바꿈·용어 일괄 치환</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/adcheck/" target="_blank" rel="noopener"><b>협찬검수킷 AdCheckKit</b><span>공정위 표시 문구·위험 표현 87종·UTM/QR·해시태그 검수</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/rentkit/" target="_blank" rel="noopener"><b>임대정산킷 RentKit</b><span>호실 계약·관리비 안분·월세 수납·퇴실 정산 — 개인 임대인</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/laborcheck/" target="_blank" rel="noopener"><b>노무계약킷 LaborCheckKit</b><span>주휴·연차·퇴직금·4대보험 실수령·표준근로계약서 A4 인쇄</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/detailcut/" target="_blank" rel="noopener"><b>상세컷킷 DetailCutKit</b><span>상세페이지 긴 이미지 자동 분할·여백 트리밍·용량 최적화</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/clubsplit/" target="_blank" rel="noopener"><b>총무정산킷 ClubSplitKit</b><span>동호회·모임 회비·지출 더치페이·미납 독촉문·A4 정산표</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/lessonroll/" target="_blank" rel="noopener"><b>회차출결킷 LessonRollKit</b><span>공부방·PT·미용실 회차권 차감·보강·재등록 문자</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/freebill/" target="_blank" rel="noopener"><b>프리랜서정산킷 FreeBillKit</b><span>3.3% 원천징수·분할 입금·미수금 독촉·A4 견적서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/sitedoc/" target="_blank" rel="noopener"><b>현장공무킷 SiteDocKit</b><span>작업일보·일용직 노무비(15만 원 공제)·자재검수·A4 사진대지</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/menumargin/" target="_blank" rel="noopener"><b>메뉴마진킷 MenuMarginKit</b><span>카페·음식점 메뉴 원가·배달 수수료 반영 실마진과 목표 마진 역산</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/shiftroster/" target="_blank" rel="noopener"><b>교대근무킷 ShiftRosterKit</b><span>3교대 근무표·주휴·야간·연장수당·4대보험·A4 급여명세서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/receipt2csv/" target="_blank" rel="noopener"><b>Receipt2CSV (EN)</b><span>영수증 사진을 QuickBooks·Xero용 CSV로 바꾸는 글로벌 도구</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/importmargin/" target="_blank" rel="noopener"><b>직구마진킷 ImportMarginKit</b><span>해외구매대행 원가·관세·부가세·마켓 수수료·마진 계산</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/docform/" target="_blank" rel="noopener"><b>서식문서킷 DocFormKit</b><span>재직·경력·퇴직증명서·위임장·차용증·합의서 12종 A4 문서 즉시 인쇄</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/aptadmin/" target="_blank" rel="noopener"><b>단지관리킷 AptAdminKit</b><span>아파트 시설점검·하자보수·장기수선충당금·비교견적·A4 보고서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/revisit/" target="_blank" rel="noopener"><b>예약리콜킷 RevisitKit</b><span>미용실·네일 1인샵 시술 주기 리콜·정액권 잔액·카톡 문구 관리</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/localpdf/" target="_blank" rel="noopener"><b>로컬PDF킷 LocalPDFKit</b><span>PDF 합치기·나누기·회전·워터마크·이미지 PDF — 서버 업로드 0</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/cardnews/" target="_blank" rel="noopener"><b>카드뉴스킷 CardNewsKit</b><span>1080×1080·1080×1350 인스타·블로그 카드뉴스 제작과 PNG·ZIP 저장</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/biztrip/" target="_blank" rel="noopener"><b>출장경비킷 BizTripKit</b><span>출장 유류비·통행료·숙박·식대 정산과 A4 지출결의서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/giftledger/" target="_blank" rel="noopener"><b>경조사맞교환킷 GiftLedgerKit</b><span>축의금·부의금 장부, 사람별 주고받은 내역 검색과 내 행사 정산</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/propbrief/" target="_blank" rel="noopener"><b>부동산브리핑킷 PropBriefKit</b><span>매물 비교·취득세·중개보수·대출 한도·수익률 계산과 A4 매물 브리핑서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/seatplan/" target="_blank" rel="noopener"><b>행사좌석킷 SeatPlanKit</b><span>결혼식·세미나 하객 좌석 배치·정원 초과 경고·A4 좌석 배치도·안내 명단표 인쇄</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/blurkit/" target="_blank" rel="noopener"><b>사진가림킷 PhotoBlurKit</b><span>얼굴·번호판·주소·계좌번호 가림 + EXIF 위치정보 자동 삭제</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/wagereverse/" target="_blank" rel="noopener"><b>인건비역산킷 WageReverseKit</b><span>실수령액에서 세전 월급·사업주 4대보험·퇴직충당금 역산과 A4 인건비 내역서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/careguide/" target="_blank" rel="noopener"><b>시술안내킷 CareGuideKit</b><span>피부·네일·헤어·필라테스 시술 후 주의사항과 재방문 안내문·A4 안내지</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/freightrate/" target="_blank" rel="noopener"><b>운임단가킷 FreightRateKit</b><span>화물·용달·택배 운임·부피중량·팔레트 적재 계산과 A4 운임 견적서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/tripsplit/" target="_blank" rel="noopener"><b>여행정산킷 TripSplitKit</b><span>다통화 여행 경비·멤버 가중치·최소 송금 경로와 A4 정산서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/foodlabel/" target="_blank" rel="noopener"><b>식자재라벨킷 FoodLabelKit</b><span>식품 표시사항·알레르기 19종·소비기한·영양성분 A4 라벨지 인쇄</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/utmkit/" target="_blank" rel="noopener"><b>마케팅링크킷 UTMKit</b><span>인스타·블로그·유튜브·카톡 UTM 링크 8채널 일괄 생성·규칙 검증·QR 코드</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/legalnotice/" target="_blank" rel="noopener"><b>내용증명킷 LegalNoticeKit</b><span>상황별 8대 내용증명 자동 작성·지연이자 계산·우체국 A4 3통 인쇄</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/studyloop/" target="_blank" rel="noopener"><b>회독오답킷 StudyLoopKit</b><span>에빙하우스 복습(D+1·3·7·14·30)·교재 회독 진도·오답 원인 분석·A4 오답 시험지</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/sitegantt/" target="_blank" rel="noopener"><b>공정일정킷 SiteGanttKit</b><span>공사 공정표 간트차트 자동 생성·휴일 제외·A4 공정표 인쇄</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/grouppay/" target="_blank" rel="noopener"><b>공구입금킷 GroupPayKit</b><span>공구 주문·은행 입금 자동 대조·미입금 독촉 문자·송장 CSV·A4 정산 대장</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/stockexpiry/" target="_blank" rel="noopener"><b>재고기한킷 StockExpiryKit</b><span>재고 입출고·유통기한 D-Day 경보·안전재고 부족·FIFO 출고·A4 발주서</span></a>
+  </div>
+</section>
+<!--/TB-SIBLINGS-->
+
+
+<div id="tbSticky" role="complementary" aria-label="정식판 구매">
+  <div class="in">
+    <div class="tx">차량운행킷 정식판<b>7,000원 · 결제 즉시 다운로드</b></div>
+    <a class="go" href="https://ctee.kr/item/store/130822" target="_blank" rel="noopener">정식판 구매 →</a>
+    <button class="x" type="button" aria-label="닫기">×</button>
+  </div>
+</div>
+<script>
+(function(){
+  try{
+    var bar=document.getElementById('tbSticky'); if(!bar) return;
+    var closed=false;
+    var xb=bar.querySelector('.x'); if(xb) xb.addEventListener('click',function(){closed=true;bar.classList.remove('on');});
+    function vis(el){ if(!el) return false; var r=el.getBoundingClientRect(); return r.top < window.innerHeight && r.bottom > 0; }
+    function upd(){
+      if(closed){return;}
+      var y=window.scrollY||document.documentElement.scrollTop||0;
+      var show=(y>420) && !vis(document.getElementById('tbFunnel')) && !vis(document.getElementById('notify'));
+      if(show) bar.classList.add('on'); else bar.classList.remove('on');
+    }
+    window.addEventListener('scroll',upd,{passive:true});
+    window.addEventListener('resize',upd);
+    upd();
+  }catch(e){}
+})();
+</script>
+<!--/TB-STICKY-->
+
+<!--ELLOO-BRAND-FOOTER-->
+<style>@media print{#ellooBrandFooter{display:none!important}}</style>
+<div id="ellooBrandFooter" style="max-width:1120px;margin:18px auto 0;padding:14px 14px 20px;border-top:1px solid #e2e8f0;color:#64748b;font-family:system-ui,-apple-system,'Malgun Gothic','Apple SD Gothic Neo',sans-serif;font-size:12.5px;line-height:1.7;text-align:center">
+  <b style="color:#0f172a">엘루툴즈 (Elloo Tools)</b> · 공식 사이트 <a href="https://ellootools.com" style="color:#0e5b48;font-weight:700;text-decoration:underline">ellootools.com</a> · 문의 <a href="mailto:ellootools@gmail.com" style="color:#0e5b48;text-decoration:underline">ellootools@gmail.com</a>
+</div>
+<!--/ELLOO-BRAND-FOOTER-->
+</body>
+</html>

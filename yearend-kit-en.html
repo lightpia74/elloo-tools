@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>YearEnd Kit — track who sent their year-end tax documents</title>
+<meta name="description" content="See which employees have sent each year-end tax document, who is still missing, and copy a reminder in one click. Runs in your browser — no national ID numbers or salary fields are ever stored.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ellootools.com/yearend-kit/en/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="YearEnd Kit — year-end tax document tracker">
+<meta property="og:description" content="Who sent which document, submission rate, deadline flag and ready-to-send reminder text. Nothing uploaded, no sensitive fields.">
+<meta property="og:url" content="https://ellootools.com/yearend-kit/en/">
+<meta name="theme-color" content="#1d4ed8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d4ed8'/%3E%3Cpath d='M9 11h14M9 16h9M9 21h12' stroke='white' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"YearEnd Kit","applicationCategory":"BusinessApplication","operatingSystem":"Any (browser)","url":"https://ellootools.com/yearend-kit/en/","description":"Free in-browser tracker for year-end tax document collection: per-employee status, submission rate, deadline flag, reminder text and CSV. No national ID or salary fields.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+ {"@type":"Question","name":"Does it store national ID numbers or salary data?","acceptedAnswer":{"@type":"Answer","text":"No. The tracker only keeps a name, department and a three-way status per document. There are no national ID, account or salary fields, and nothing is sent to a server."}},
+ {"@type":"Question","name":"What can the free preview do?","acceptedAnswer":{"@type":"Answer","text":"The free preview tracks up to 5 employees with every status toggle and the submission rate. CSV export and reminder copy are part of Pro (planned at $19 one-time)."}},
+ {"@type":"Question","name":"Which documents are tracked?","acceptedAnswer":{"@type":"Answer","text":"Four: the income and tax deduction form, the simplified tax statement PDF, extra evidence (type only) and the dependents consent form. You can rename your process around them."}},
+ {"@type":"Question","name":"Is my employee list uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. Everything is stored in your browser only. The only thing ever sent is the email you choose to submit to the early-access list."}}
+]}
+</script>
+<style>
+  :root{--ink:#12202e;--ink2:#41525f;--muted:#6b7c8a;--line:#dde5ec;--line2:#c6d3de;--bg:#f6f8fb;--card:#fff;--accent:#1d4ed8;--ok:#0f7b4f;--okbg:#e7f6ee;--warn:#a4530a;--warnbg:#fdf1e3;--bad:#b42318;--badbg:#fdecea;--gold:#b7791f;--goldbg:#fdf3e2;--shadow:0 1px 2px rgba(16,32,46,.06),0 8px 24px rgba(16,32,46,.06)}
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);-webkit-text-size-adjust:100%;line-height:1.5}
+  header.top{background:#fff;border-bottom:1px solid var(--line);padding:14px 16px 12px}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 12px 96px}
+  .htm{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+  h1{font-size:19px;margin:0 0 4px;letter-spacing:-.02em}
+  .lead{font-size:13px;color:var(--ink2);margin:0;line-height:1.6}
+  .privacy{display:inline-block;margin-top:8px;font-size:12px;font-weight:700;color:var(--ok);background:var(--okbg);border-radius:999px;padding:4px 10px}
+  a.lang{font-size:12.5px;font-weight:800;color:var(--accent);text-decoration:none;border:1px solid var(--line2);border-radius:999px;padding:6px 10px;white-space:nowrap}
+  a.lang:hover{border-color:var(--accent)}
+  section{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+  h2{font-size:15px;margin:0 0 10px;letter-spacing:-.01em}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}
+  label{display:block;font-size:12px;font-weight:700;color:var(--ink2);margin-bottom:4px}
+  input[type=text],input[type=date],input[type=email]{width:100%;font:inherit;font-size:14px;padding:9px 10px;border:1px solid var(--line2);border-radius:9px;background:#fff;color:var(--ink)}
+  input:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .field{flex:1 1 140px;min-width:0}
+  button{font:inherit;font-weight:800;border-radius:10px;border:1px solid var(--line2);background:#fff;color:var(--ink);padding:10px 14px;cursor:pointer;min-height:44px}
+  button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  button.ghost{background:#fff}
+  button.sm{min-height:34px;padding:5px 9px;font-size:12px;font-weight:800;border-radius:8px}
+  button:active{transform:translateY(1px)}
+  .stat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:10px}
+  .stat .box{border:1px solid var(--line);border-radius:10px;padding:9px;min-width:0}
+  .stat .box span{display:block;font-size:11px;color:var(--muted);font-weight:700}
+  .stat .box b{font-size:17px;font-variant-numeric:tabular-nums}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+  th{font-size:11.5px;color:var(--muted);font-weight:800;white-space:nowrap}
+  td.name{font-weight:800}
+  .pill{display:inline-block;font-size:11px;font-weight:800;border-radius:999px;padding:3px 8px;white-space:nowrap}
+  .p-done{background:var(--okbg);color:var(--ok)}
+  .p-miss{background:var(--badbg);color:var(--bad)}
+  .p-wait{background:var(--warnbg);color:var(--warn)}
+  .toggle{display:inline-flex;gap:2px;background:#eef2f6;border-radius:8px;padding:2px}
+  .toggle button{min-height:30px;padding:3px 7px;font-size:11px;font-weight:800;border:0;background:transparent;color:var(--muted);border-radius:6px}
+  .toggle button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(16,32,46,.12)}
+  .toggle button[aria-pressed=true].v-done{color:var(--ok)}
+  .toggle button[aria-pressed=true].v-miss{color:var(--bad)}
+  .due-late{color:var(--bad);font-weight:800}
+  .empty{padding:18px 6px;color:var(--muted);font-size:13px}
+  .hint{font-size:12px;color:var(--muted);line-height:1.6;margin:8px 0 0}
+  .outbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  #toast{position:fixed;left:50%;bottom:18px;transform:translate(-50%,20px);background:#12202e;color:#fff;font-size:13px;font-weight:700;padding:11px 15px;border-radius:11px;opacity:0;pointer-events:none;transition:.22s;max-width:92vw;text-align:center;z-index:60}
+  #toast.on{opacity:1;transform:translate(-50%,0)}
+  .demo-banner{background:#fff7e6;border:1px solid #e8b04a;color:#7a4b00;border-radius:12px;padding:11px 14px;font-size:13px;font-weight:700;line-height:1.55;margin:14px 0 0}
+  /* public: pricing, waitlist, cross-sell, FAQ */
+  .pub{max-width:1060px;margin:0 auto;padding:0 12px}
+  .pub h2{font-size:18px;margin:26px 0 4px;letter-spacing:-.02em}
+  .pub .lead2{font-size:13px;color:var(--muted);line-height:1.6;margin:0 0 12px}
+  .plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+  .plan{border:1px solid var(--line);border-radius:12px;padding:13px;background:#fff;display:flex;flex-direction:column;gap:6px;min-width:0}
+  .plan.hot{border-color:var(--accent);box-shadow:0 0 0 3px rgba(29,78,216,.12)}
+  .plan b.tier{font-size:12px;letter-spacing:.04em;color:var(--muted)}
+  .plan .price{font-size:24px;font-weight:800;letter-spacing:-.02em}
+  .plan .price small{font-size:11.5px;font-weight:600;color:var(--muted)}
+  .plan ul{margin:2px 0 8px;padding-left:17px;font-size:12.5px;color:var(--ink2);flex:1}
+  .plan li{margin:2px 0}
+  .plan .btn{width:100%;min-height:40px;font-size:13px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+  .tag{display:inline-block;font-size:11px;font-weight:800;border-radius:999px;padding:2px 7px;background:var(--goldbg);color:var(--gold);border:1px solid #eed6a8}
+  .wl{border:1px solid var(--line);border-radius:14px;background:#f7fafd;padding:14px 16px;margin-top:14px}
+  .wl h3{font-size:15px;margin:0 0 6px}
+  .wl p{font-size:12.5px;color:#51637a;line-height:1.6;margin:0 0 8px}
+  .wl form{display:flex;gap:8px;flex-wrap:wrap}
+  .wl input[type=email]{flex:1 1 220px;min-width:0;font-size:14px}
+  .wl .ok{color:#0b5d4c;font-weight:800;font-size:13px;margin-top:8px;display:none}
+  .wl .ok.on{display:block}
+  .more-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .more-item{display:block;text-decoration:none;color:inherit;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+  .more-item:hover{border-color:#bcd3f7}
+  .more-item b{display:block;font-size:13.5px;color:var(--accent);margin:0 0 3px}
+  .more-item span{display:block;font-size:12px;color:#51637a;line-height:1.55}
+  .faq{border-top:1px solid var(--line);margin-top:10px}
+  .faq details{border-bottom:1px solid var(--line);padding:11px 0}
+  .faq summary{font-weight:800;font-size:13.5px;cursor:pointer;list-style:none}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary:before{content:"Q. ";color:var(--accent)}
+  .faq p{margin:7px 0 0;padding-left:16px;font-size:12.5px;color:var(--ink2);line-height:1.65}
+  footer.foot{max-width:1060px;margin:0 auto;padding:8px 12px 90px;font-size:12px;color:var(--muted);line-height:1.7}
+  footer.foot a{color:var(--ink2)}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  @media(max-width:760px){.plans{grid-template-columns:1fr}.plan.hot{order:-1}.more-grid{grid-template-columns:1fr}}
+  @media(max-width:680px){
+    .stat{grid-template-columns:repeat(2,minmax(0,1fr))}
+    table.resp thead{display:none}
+    table.resp tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;border-bottom:1px solid var(--line);padding:10px 0}
+    table.resp td{border:0;padding:0}
+    table.resp td.name{grid-column:1}
+    table.resp td.stt{grid-column:2;text-align:right}
+    table.resp td.it{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap}
+    table.resp td.act{grid-column:1/-1}
+  }
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap" style="padding:0">
+  <div class="htm">
+    <div>
+      <h1>YearEnd Kit — year-end tax document tracker</h1>
+      <p class="lead">See which documents each employee has sent on one screen, and copy a ready-to-send reminder for whoever is still missing. When the deadline passes, unfinished rows turn red.</p>
+    </div>
+    <a class="lang" href="/yearend-kit/" hreflang="ko" lang="ko">한국어</a>
+  </div>
+  <p style="margin:10px 0 0"><button class="ghost sm" id="sample" type="button">Try sample (5 employees · 3 sec)</button></p>
+  <span class="privacy">Nothing uploaded · no national ID or salary fields</span>
+</div></header>
+
+<div class="wrap">
+  <div class="demo-banner" id="demoBanner">Free preview — track up to 5 employees. CSV export and reminder copy are locked. Pro ($19 one-time, lifetime) removes the limit and unlocks everything. Join the <a href="#notify" style="color:#7a4b00;font-weight:800">early-access list</a> to hear when it opens.</div>
+  <script>window.__YR_DEMO_MSG__={csv:"CSV export is locked in the free preview. Available in Pro ($19 one-time).",copy:"Reminder copy is locked in the free preview. Available in Pro ($19 one-time).",max:"The free preview tracks up to 5 employees. Pro has no limit."};</script>
+  <section>
+    <h2>1. Basics</h2>
+    <div class="row">
+      <div class="field"><label for="dl">Submission deadline</label><input id="dl" type="date"></div>
+      <div class="field"><label for="yr">Tax year</label><input id="yr" type="text" inputmode="numeric" placeholder="2026"></div>
+    </div>
+    <p class="hint">Enter the deadline your company set. Once this date passes, anyone still missing documents turns red.</p>
+  </section>
+
+  <section>
+    <h2>2. Add an employee</h2>
+    <div class="row">
+      <div class="field"><label for="nm">Name</label><input id="nm" type="text" placeholder="Jamie Kim"></div>
+      <div class="field"><label for="dp">Department</label><input id="dp" type="text" placeholder="Sales"></div>
+      <button class="primary" id="add">Add employee</button>
+    </div>
+    <p class="hint">Only a name and department. If you use an employee ID, write it with the name — “Jamie Kim (1042)”.</p>
+  </section>
+
+  <section>
+    <h2>3. Collection status</h2>
+    <div class="stat" id="stat"></div>
+    <div id="table"></div>
+    <div class="outbar">
+      <button class="ghost" id="csv">Export CSV</button>
+      <button class="ghost" id="tpl">Blank roster CSV (free)</button>
+      <button class="ghost" id="copyAll">Copy reminders for missing</button>
+      <button class="ghost" id="wipe">Clear all</button>
+    </div>
+    <p class="hint">Items: ① Income &amp; tax deduction form ② Simplified tax statement (PDF) ③ Extra evidence (type only) ④ Dependents consent — press “Submitted” when received, “Missing” when not, “N/A” when it does not apply.</p>
+  </section>
+
+  <p class="hint" style="text-align:center;padding:4px 0 8px">Also available in Korean: <a href="/yearend-kit/" hreflang="ko" lang="ko">연말정산 서류 취합 (한국어) →</a></p>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<section class="pub" id="pricing" aria-labelledby="pricingTitle">
+  <h2 id="pricingTitle">Pricing — early access</h2>
+  <p class="lead2">Payments aren’t open yet, so nothing here is a checkout button. Leave your email below and we’ll tell you the day Pro opens — no charge, no spam.</p>
+  <div class="plans">
+    <div class="plan">
+      <b class="tier">FREE PREVIEW</b>
+      <div class="price">$0</div>
+      <ul><li>Up to 5 employees</li><li>All status toggles &amp; submission rate</li><li>Blank roster CSV template</li><li>Stored in your browser — nothing uploaded</li></ul>
+      <button class="ghost" type="button" data-goto-tool="1">Use free preview</button>
+    </div>
+    <div class="plan hot">
+      <b class="tier">PRO</b>
+      <div class="price">$19<small> one-time · lifetime</small></div>
+      <ul><li>Unlimited employees</li><li>CSV export with formula guard</li><li>One-click reminder copy (per person &amp; all)</li><li>Deadline flag &amp; submission rate</li><li>One file, works offline — no subscription</li></ul>
+      <button class="primary" type="button" data-focus-email="1">Join early access</button>
+    </div>
+    <div class="plan">
+      <b class="tier">AGENCY / TEAM <span class="tag">Lifetime</span></b>
+      <div class="price">$39<small> one-time</small></div>
+      <ul><li>Everything in Pro</li><li>Use across multiple client payrolls in your firm</li><li>All future updates included</li></ul>
+      <button type="button" data-focus-email="1">Notify me ($39 team)</button>
+    </div>
+  </div>
+</section>
+
+<section class="pub" id="notify" aria-labelledby="notifyTitle">
+  <div style="border:1px solid #d9e3ee;border-radius:14px;background:#f7fafd;padding:16px;font-family:inherit;color:#0f172a">
+    <h3 style="font-size:16px;margin:0 0 6px">Get the full version — ₩9,900</h3>
+    <p style="font-size:13px;color:#475569;line-height:1.6;margin:0 0 12px">The full version is available now. <b>Runs right in your browser — no install · One-time payment, yours for life</b> — removes every trial limit and the watermark. The checkout page is in Korean.</p>
+    <p style="margin:0"><a class="btn" href="https://ctee.kr/item/store/130124" target="_blank" rel="noopener" style="display:inline-block;min-height:44px;line-height:44px;padding:0 16px;border-radius:10px;background:#0e5b48;color:#fff;font-weight:800;font-size:14px;text-decoration:none">Buy on CTEE — ₩9,900 (instant download) →</a></p>
+  </div>
+</section>
+
+<section class="pub" id="more" aria-labelledby="moreTitle">
+  <h2 id="moreTitle">More free tools</h2>
+  <p class="lead2">Small, private browser tools from the same kit. No install, no sign-up, nothing uploaded.</p>
+  <div class="more-grid">
+    <a class="more-item" href="https://ellootools.com/quotekit-demo/en/" target="_blank" rel="noopener"><b>QuoteKit — quote builder</b><span>Line items, cost &amp; margin, tax and a clean A4 quote PDF for contractors.</span></a>
+    <a class="more-item" href="https://ellootools.com/fieldlog/en/" target="_blank" rel="noopener"><b>FieldLog — work report PDF</b><span>Job-site photos and one-line captions into a clean A4 work report.</span></a>
+    <a class="more-item" href="https://ellootools.com/receipt2csv/" target="_blank" rel="noopener"><b>Receipt2CSV</b><span>Paste receipt lines and get a categorized expense CSV for Excel, QuickBooks or Xero.</span></a>
+  </div>
+</section>
+
+<section class="pub" id="faq" aria-labelledby="faqTitle">
+  <h2 id="faqTitle">FAQ</h2>
+  <div class="faq">
+    <details><summary>Does it store national ID numbers or salary data?</summary><p>No. The tracker only keeps a name, department and a three-way status per document. There are no national ID, account or salary fields, and nothing is sent to a server.</p></details>
+    <details><summary>What can the free preview do?</summary><p>The free preview tracks up to 5 employees with every status toggle and the submission rate. CSV export and reminder copy are part of Pro (planned at $19 one-time).</p></details>
+    <details><summary>Which documents are tracked?</summary><p>Four: the income and tax deduction form, the simplified tax statement PDF, extra evidence (type only) and the dependents consent form. You can rename your process around them.</p></details>
+    <details><summary>Is my employee list uploaded?</summary><p>No. Everything is stored in your browser only. The only thing ever sent is the email you choose to submit to the early-access list.</p></details>
+  </div>
+</section>
+
+<footer class="foot">
+  <p>YearEnd Kit is a small independent tool — not tax advice. Check local filing rules with your tax professional. Korean version: <a href="/yearend-kit/" hreflang="ko" lang="ko">연말정산 서류 취합 (한국어)</a>.</p>
+</footer>
+
+<iframe name="wlSink" title="waitlist submit" style="display:none" aria-hidden="true"></iframe>
+
+<script>
+(function(){
+  "use strict";
+  var KEY='yearend_en_v1';
+  var DEMO=true, DEMO_MAX=5, DM=window.__YR_DEMO_MSG__||{};
+  var ITEMS=[['paper','Tax form'],['simpl','Simplified PDF'],['extra','Extra proof'],['dep','Dependents consent']];
+  var MARKS=['Submitted','Missing','N/A'];
+  var V_DONE='Submitted', V_MISS='Missing', V_NA='N/A';
+  var db={due:'',year:'',rows:[]};
+  var $=function(s){return document.querySelector(s)};
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function pad2(x){return (x<10?'0':'')+x}
+  function todayISO(){var d=new Date();return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate())}
+  function load(){try{var r=JSON.parse(localStorage.getItem(KEY)||'{}');if(r&&typeof r==='object')db={due:r.due||'',year:r.year||'',rows:Array.isArray(r.rows)?r.rows:[]}}catch(e){}}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}}
+  function toast(m){var t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast._t);toast._t=setTimeout(function(){t.classList.remove('on')},2200)}
+  function rowState(r){
+    var answered=0,missing=[],pending=[];
+    ITEMS.forEach(function(it){
+      var v=r[it[0]]||'';
+      if(v===V_DONE||v===V_NA)answered++;
+      else if(v===V_MISS){missing.push(it[1])}
+      else{pending.push(it[1])}
+    });
+    if(!missing.length&&!pending.length)return{key:'done',label:'Complete',missing:missing};
+    if(missing.length)return{key:'miss',label:'Missing',missing:missing};
+    return{key:'wait',label:'In progress',missing:missing};
+  }
+  function summary(){
+    var done=0,miss=0,wait=0,byItem={};
+    ITEMS.forEach(function(it){byItem[it[0]]=0});
+    db.rows.forEach(function(r){
+      var s=rowState(r);
+      if(s.key==='done')done++;else if(s.key==='miss')miss++;else wait++;
+      s.missing.forEach(function(name){
+        var k=null;ITEMS.forEach(function(it){if(it[1]===name)k=it[0]});if(k)byItem[k]++;
+      });
+    });
+    return{n:db.rows.length,done:done,miss:miss,wait:wait,rate:db.rows.length?Math.round(done*100/db.rows.length):0,byItem:byItem};
+  }
+  function renderStat(){
+    var s=summary();
+    $('#stat').innerHTML=
+      box('Employees',s.n)+box('Complete',s.done)+box('Submitted %',s.rate+'%')+box('Missing',s.miss);
+    function box(l,v){return '<div class="box"><span>'+esc(l)+'</span><b>'+esc(v)+'</b></div>'}
+  }
+  function renderTable(){
+    if(!db.rows.length){$('#table').innerHTML='<div class="empty">No employees yet. Enter a name and department above and press “Add employee”.</div>';return}
+    var late=!!(db.due&&db.due<todayISO());
+    var h='<table class="resp"><thead><tr><th>Employee</th><th>Items</th><th>Status</th><th></th></tr></thead><tbody>';
+    db.rows.forEach(function(r,i){
+      var s=rowState(r);
+      h+='<tr data-i="'+i+'"><td class="name">'+esc(r.name)+(r.dept?' <span style="font-weight:600;color:var(--muted);font-size:11.5px">'+esc(r.dept)+'</span>':'')+'</td>';
+      h+='<td class="it">';
+      ITEMS.forEach(function(it){
+        var v=r[it[0]]||'';
+        h+='<span class="toggle" role="group" aria-label="'+esc(r.name+' '+it[1])+'">'+
+           '<button type="button" data-i="'+i+'" data-k="'+it[0]+'" data-v="Submitted" aria-pressed="'+(v==='Submitted')+'" class="v-done">Submitted</button>'+
+           '<button type="button" data-i="'+i+'" data-k="'+it[0]+'" data-v="Missing" aria-pressed="'+(v==='Missing')+'" class="v-miss">Missing</button>'+
+           '<button type="button" data-i="'+i+'" data-k="'+it[0]+'" data-v="N/A" aria-pressed="'+(v==='N/A')+'">N/A</button>'+
+           '<b style="align-self:center;font-size:11px;color:var(--muted);margin-left:4px">'+esc(it[1])+'</b></span>';
+      });
+      h+='</td><td class="stt"><span class="pill p-'+(s.key==='done'?'done':s.key==='miss'?'miss':'wait')+'">'+esc(s.label)+'</span>'+
+         (late&&s.key!=='done'?' <span class="due-late">Deadline passed</span>':'')+'</td>';
+      h+='<td class="act"><button class="sm ghost" type="button" data-msg="'+i+'">Reminder</button> <button class="sm ghost" type="button" data-del="'+i+'" aria-label="Delete '+esc(r.name)+'">Delete</button></td></tr>';
+    });
+    h+='</tbody></table>';
+    $('#table').innerHTML=h;
+  }
+  function render(){renderStat();renderTable()}
+  function dueText(){
+    if(!db.due)return '';
+    var late=db.due<todayISO();
+    return (late?'The deadline ('+db.due+') has passed. ':'The deadline is '+db.due+'. ');
+  }
+  function urgeText(r){
+    var s=rowState(r);
+    var lines=['Hi '+r.name+', please send your '+(db.year?db.year+' ':'')+'year-end tax documents.'];
+    if(s.missing.length)lines.push('Still missing: '+s.missing.join(', ')+'.');
+    if(s.key==='wait'){
+      var pend=[];ITEMS.forEach(function(it){if(!(r[it[0]]||''))pend.push(it[1])});
+      if(pend.length)lines.push('Not confirmed yet: '+pend.join(', ')+'.');
+    }
+    lines.push(dueText()+'Once we receive them we will file everything right away. Thank you!');
+    return lines.join('\n');
+  }
+  function copyAllText(){
+    var targets=db.rows.filter(function(r){return rowState(r).key!=='done'});
+    if(!targets.length)return '';
+    return targets.map(urgeText).join('\n\n');
+  }
+  function copyText(text){
+    try{if(navigator.clipboard&&navigator.clipboard.writeText){var p=navigator.clipboard.writeText(text);if(p&&p.catch)p.catch(function(){})}}catch(e){}
+    try{var ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta)}catch(e){}
+    window.__YR__.lastCopied=text;
+  }
+  function q(v){v=String(v==null?'':v);if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'}
+  function csv(){
+    var head=['Name','Department'].concat(ITEMS.map(function(it){return it[1]}),['Status']);
+    var lines=[head.map(q).join(',')];
+    db.rows.forEach(function(r){
+      lines.push([r.name,r.dept].concat(ITEMS.map(function(it){return r[it[0]]||''}),[rowState(r).label]).map(q).join(','));
+    });
+    return '\ufeff'+lines.join('\r\n');
+  }
+  function templateCsv(){
+    var head=['Name','Department'].concat(ITEMS.map(function(it){return it[1]}));
+    return '\ufeff'+head.map(q).join(',')+'\r\n';
+  }
+  function addRow(n,d){
+    if(!n||(DEMO&&db.rows.length>=DEMO_MAX))return false;
+    db.rows.push({name:n,dept:d||'',paper:'',simpl:'',extra:'',dep:''});save();render();return true;
+  }
+  /* Sample (3-second demo): 5 employees with mixed states — 2 complete, 2 missing, 1 in progress (40%) */
+  function fillSample(){
+    var d=new Date();d.setDate(d.getDate()+7);
+    db.due=d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate());
+    db.year=String(new Date().getFullYear());
+    db.rows=[
+      {name:'Jamie Kim',dept:'Finance',paper:'Submitted',simpl:'Submitted',extra:'N/A',dep:'Submitted'},
+      {name:'Daniel Lee',dept:'Sales',paper:'Submitted',simpl:'Missing',extra:'',dep:''},
+      {name:'Sofia Park',dept:'Sales',paper:'Missing',simpl:'',extra:'',dep:'Missing'},
+      {name:'Marcus Choi',dept:'Logistics',paper:'Submitted',simpl:'Submitted',extra:'Submitted',dep:'Submitted'},
+      {name:'Hana Jung',dept:'Engineering',paper:'Submitted',simpl:'Submitted',extra:'Submitted',dep:''}
+    ];
+    save();$('#dl').value=db.due;$('#yr').value=db.year;render();
+    toast('Sample of 5 employees loaded — check the submission rate and statuses.');
+  }
+  document.addEventListener('click',function(ev){
+    var t=ev.target.closest('button');if(!t)return;
+    if(t.id==='sample'){fillSample();return}
+    if(t.getAttribute('data-goto-tool')){try{$('#nm').scrollIntoView({behavior:'smooth',block:'center'});$('#nm').focus()}catch(e){}toast('You are using the free preview — try the sample above');return}
+    if(t.getAttribute('data-focus-email')){try{$('#notify').scrollIntoView({behavior:'smooth',block:'center'});$('#wlEmail').focus()}catch(e){}return}
+    if(t.id==='add'){
+      var nm=$('#nm').value.trim();if(!nm){toast('Please enter a name.');return}
+      if(DEMO&&db.rows.length>=DEMO_MAX){toast(DM.max||'');return}
+      addRow(nm,$('#dp').value.trim());
+      $('#nm').value='';$('#dp').value='';toast(nm+' added.');
+      return;
+    }
+    if(t.id==='csv'){
+      if(DEMO){toast(DM.csv||'');return}
+      var blob=new Blob([csv()],{type:'text/csv;charset=utf-8'});
+      var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='yearend_kit_status.csv';document.body.appendChild(a);a.click();
+      setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1500);toast('CSV exported.');return;
+    }
+    if(t.id==='tpl'){
+      var tb=new Blob([templateCsv()],{type:'text/csv;charset=utf-8'});
+      var ta=document.createElement('a');ta.href=URL.createObjectURL(tb);ta.download='yearend_kit_blank_roster.csv';document.body.appendChild(ta);ta.click();
+      setTimeout(function(){URL.revokeObjectURL(ta.href);ta.remove()},1500);toast('Blank roster CSV downloaded.');return;
+    }
+    if(t.id==='copyAll'){
+      if(DEMO){toast(DM.copy||'');return}
+      var txt=copyAllText();if(!txt){toast('No one is missing documents.');return}
+      copyText(txt);toast('Reminder text copied for everyone still missing documents.');return;
+    }
+    if(t.id==='wipe'){
+      if(!db.rows.length){toast('Nothing to clear.');return}
+      if(!confirmWipe()){toast('Cancelled.');return}
+      db.rows=[];save();render();toast('Cleared all.');return;
+    }
+    if(t.hasAttribute('data-v')){
+      var i=+t.getAttribute('data-i'),k=t.getAttribute('data-k'),v=t.getAttribute('data-v');
+      if(!db.rows[i])return;
+      db.rows[i][k]=(db.rows[i][k]===v)?'':v;   // pressing the same value again clears it
+      save();render();return;
+    }
+    if(t.hasAttribute('data-msg')){
+      var rr=db.rows[+t.getAttribute('data-msg')];if(!rr)return;
+      if(DEMO){toast(DM.copy||'');return}
+      if(rowState(rr).key==='done'){toast('This employee is already complete.');return}
+      copyText(urgeText(rr));toast('Reminder text copied for '+rr.name+'.');return;
+    }
+    if(t.hasAttribute('data-del')){
+      var d=+t.getAttribute('data-del');if(!db.rows[d])return;
+      db.rows.splice(d,1);save();render();toast('Deleted.');return;
+    }
+  });
+  /* confirm() is unavailable in some embedded views, so ask twice by tapping again. */
+  var wipeArmed=false;
+  function confirmWipe(){if(wipeArmed)return true;wipeArmed=true;toast('Tap again to clear everything.');return false}
+  $('#dl').addEventListener('change',function(){db.due=this.value;save();render()});
+  $('#yr').addEventListener('change',function(){db.year=this.value.trim();save();render()});
+  $('#nm').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();$('#add').click()}});
+  var __wf=$('#wlForm'); if(__wf) __wf.addEventListener('submit',function(ev){
+    var em=$('#wlEmail').value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){ev.preventDefault();toast('Please enter a valid email address');return}
+    try{localStorage.setItem('yearend_en_wl_v1',em)}catch(e){}
+    setTimeout(function(){$('#wlOk').classList.add('on');toast('You are on the early-access list')},400);
+  });
+  function boot(){load();$('#dl').value=db.due||'';$('#yr').value=db.year||'';render()}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
+  window.__YR__={get db(){return db},summary:summary,urgeText:urgeText,csv:csv,templateCsv:templateCsv,rowState:rowState,lastCopied:null,isDemo:function(){return DEMO},DEMO_MAX:DEMO_MAX,
+    fillSample:fillSample,add:function(n,d){return addRow(n,d)}};
+})();
+</script>
+
+<!--ELLOO-BRAND-FOOTER-->
+<style>@media print{#ellooBrandFooter{display:none!important}}</style>
+<div id="ellooBrandFooter" style="max-width:1120px;margin:18px auto 0;padding:14px 14px 20px;border-top:1px solid #e2e8f0;color:#64748b;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;font-size:12.5px;line-height:1.7;text-align:center">
+  <b style="color:#0f172a">Elloo Tools</b> · Official site <a href="https://ellootools.com/en/" style="color:#0e5b48;font-weight:700;text-decoration:underline">ellootools.com/en</a> · Contact <a href="mailto:ellootools@gmail.com" style="color:#0e5b48;text-decoration:underline">ellootools@gmail.com</a>
+</div>
+<!--/ELLOO-BRAND-FOOTER-->
+</body>
+</html>

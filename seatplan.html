@@ -1,0 +1,1476 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>행사좌석킷 — 결혼식·세미나·연회 테이블/좌석 배치도, VIP·알레르기 색 구분, A4 좌석 배치도·안내 명단표 인쇄 (SeatPlanKit)</title>
+<meta name="description" content="결혼식 하객·세미나·공연·연회 좌석 배치 앱. 참석자 명단을 일괄 붙여넣고 원형 테이블(4~12인) 또는 강당 열 배치에 클릭·드래그로 배정, VIP·가족·신랑측·신부측·거래처 그룹 색과 채식·알레르기·어린이 표시, 정원 초과·미배정 자동 경고 후 A4 좌석 배치도와 참석자 안내 명단표를 즉시 인쇄합니다. 설치 0·서버 전송 0·localStorage 저장.">
+<style>
+  :root{--ink:#1c2230;--ink2:#3f4a5e;--muted:#6b7689;--line:#dfe4ee;--line2:#c3cbdb;--bg:#eef1f7;--card:#fff;--accent:#2f4b7c;--accent2:#22375c;--accent3:#48699e;--gold:#8a6d1f;--goldbg:#fbf3d9;--ok:#0f7b4f;--okbg:#e6f6ee;--warn:#8a5a05;--warnbg:#fdf1e1;--bad:#b42318;--badbg:#fdecea;--info:#1d4f91;--infobg:#e8f1fb;--shadow:0 1px 2px rgba(18,28,46,.05),0 10px 26px rgba(18,28,46,.07)}
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-text-size-adjust:100%;overflow-wrap:anywhere}
+  [hidden]{display:none !important}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 12px 90px}
+  header.top{background:linear-gradient(135deg,#121a2c 0%,#22375c 52%,#3d5c8d 100%);color:#fff;padding:16px 12px}
+  header.top .wrap{padding:0;max-width:1216px}
+  .brandline{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .brand{display:inline-block;font-size:12.5px;font-weight:900;color:#22375c;background:#fff;border-radius:7px;padding:3px 9px;letter-spacing:.02em}
+  .branden{font-size:11.5px;font-weight:800;color:#c9d8f2;letter-spacing:.05em}
+  .ver{font-size:10.5px;font-weight:800;color:#e3ecfa;background:rgba(255,255,255,.14);border-radius:999px;padding:2px 8px}
+  header.top h1{font-size:21px;margin:8px 0 5px;letter-spacing:-.02em;line-height:1.32}
+  .lead{font-size:13px;color:#d6e0f2;margin:0;line-height:1.68;max-width:1040px}
+  .lead b{color:#fff}
+  .toprow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:11px}
+  header.top button.primary{background:#fff;border-color:#fff;color:#22375c}
+  header.top button.primary:hover{background:#eef3fb}
+  .privacy{display:inline-block;font-size:12px;font-weight:800;color:#c5f3dd;background:rgba(255,255,255,.12);border-radius:999px;padding:4px 10px}
+  .quickstart{margin-top:10px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#e2e9f6;border-radius:10px;padding:8px 12px;font-size:12.5px;line-height:1.65}
+  .quickstart b{color:#fff;margin-right:6px}
+  .why{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+  .why div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:8px 10px;min-width:0}
+  .why b{display:block;font-size:12.5px;color:#fff;font-weight:900}
+  .why span{display:block;font-size:11px;color:#d6e0f2;line-height:1.5;margin-top:2px}
+  .disc{font-size:11.5px;color:#7a5a12;background:#fff8e6;border:1px solid #efd48a;border-radius:8px;padding:7px 10px;line-height:1.6;margin:10px 0 0}
+  header.top .disc{color:#ffe9b8;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18)}
+  .card{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0;box-shadow:var(--shadow)}
+  h2{font-size:15px;margin:0 0 8px;letter-spacing:-.01em}
+  h3{font-size:13.5px;margin:0 0 6px}
+  .sub{font-size:12px;color:var(--muted);line-height:1.6;margin:0 0 8px}
+  .sub b{color:var(--ink2)}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}
+  label{display:block;font-size:12px;font-weight:700;color:var(--ink2);margin-bottom:4px}
+  .field{flex:1 1 140px;min-width:0}
+  .field.full{grid-column:1/-1}
+  input[type=text],input[type=email],input[type=number],input[type=date],input[type=search],select,textarea{width:100%;font:inherit;font-size:14px;padding:9px 10px;border:1px solid var(--line2);border-radius:9px;background:#fff;color:var(--ink);min-width:0}
+  textarea{line-height:1.55;resize:vertical}
+  input.bad{border-color:var(--bad);background:var(--badbg)}
+  input:focus-visible,button:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  button{font:inherit;font-weight:800;border-radius:10px;border:1px solid var(--line2);background:#fff;color:var(--ink);padding:9px 13px;cursor:pointer;min-height:42px}
+  button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  button.primary:hover{background:var(--accent2)}
+  button.ghost{background:#fff}
+  button.sm{min-height:32px;padding:4px 9px;font-size:12px;font-weight:800;border-radius:8px}
+  button.big{min-height:46px;padding:11px 18px;font-size:14.5px}
+  button:active{transform:translateY(1px)}
+  button:disabled{opacity:.45;cursor:not-allowed}
+  .hint{font-size:11.5px;color:var(--muted);line-height:1.6;margin:7px 0 0}
+  .hint b{color:var(--ink2)}
+  .fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .seg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .segbtn{text-align:left;padding:8px 10px;min-height:52px;border-radius:10px;border:1px solid var(--line2);background:#fff;cursor:pointer;font:inherit;font-weight:800;font-size:12.5px;color:var(--ink);min-width:0}
+  .segbtn small{display:block;font-size:11px;color:var(--muted);font-weight:700}
+  .segbtn.on{background:var(--accent);border-color:var(--accent);color:#fff}
+  .segbtn.on small{color:#d6e0f2}
+  .auto{font-size:10px;font-weight:800;color:var(--accent);background:#e4ebf6;border-radius:5px;padding:1px 5px;margin-left:3px}
+  .badge{display:inline-block;font-size:10.5px;font-weight:900;border-radius:999px;padding:2px 7px;white-space:nowrap}
+  .badge.mute{background:#eef1f6;color:var(--muted)}
+  .badge.info{background:var(--infobg);color:var(--info)}
+  .badge.bad{background:var(--badbg);color:var(--bad)}
+  .chip{display:inline-block;font-size:10.5px;font-weight:800;border-radius:6px;padding:1px 6px;background:#eef1f6;color:var(--ink2);white-space:nowrap}
+  .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:8px 0 6px}
+  .kpi{border:1px solid var(--line);border-radius:11px;padding:9px 11px;background:#f8fafd;min-width:0}
+  .kpi span{display:block;font-size:11px;font-weight:800;color:var(--muted)}
+  .kpi b{display:block;font-size:18px;font-weight:900;letter-spacing:-.01em;margin-top:2px;line-height:1.25}
+  .kpi small{display:block;font-size:10.5px;color:var(--muted);margin-top:2px;line-height:1.4}
+  .kpi.assigned{border-color:#bfe3d0;background:#f3fbf7}
+  .kpi.assigned b{color:var(--ok)}
+  .kpi.un{border-color:var(--line);background:#f8fafd}
+  .kpi.un.active{border-color:#f0bdb8;background:#fef6f5}
+  .kpi.un.active b{color:var(--bad)}
+  .kpi.bad{border-color:#f0bdb8;background:#fef6f5}
+  .kpi.bad b{color:var(--bad)}
+  .warnbox{margin-top:6px;display:flex;flex-direction:column;gap:5px}
+  .witem{display:flex;gap:7px;align-items:flex-start;font-size:12px;font-weight:700;border-radius:9px;padding:7px 10px;line-height:1.55;border:1px solid var(--line)}
+  .witem .wi{flex:0 0 auto;font-weight:900}
+  .witem.over{background:var(--badbg);border-color:#f0bdb8;color:#8f1c13}
+  .witem.un{background:var(--warnbg);border-color:#efd8a8;color:var(--warn)}
+  .witem.diet{background:var(--infobg);border-color:#c7d9f2;color:var(--info)}
+  .wall-ok{font-size:12px;font-weight:800;color:var(--ok);background:var(--okbg);border:1px solid #bfe3d0;border-radius:9px;padding:7px 10px}
+  .filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:8px;align-items:end;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+  .filters .field{min-width:0}
+  .gform{margin-top:10px;border:1px solid #cfd9ea;border-radius:12px;background:#f7f9fd;padding:11px 12px}
+  .grows{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+  .grow{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:11px;padding:8px 10px;background:#fff;min-width:0;cursor:pointer;user-select:none}
+  .grow:hover{border-color:var(--accent3)}
+  .grow.assigned{background:#fbfcfe}
+  .grow.sel{border-color:var(--accent);box-shadow:0 0 0 2px rgba(47,75,124,.18);background:#f2f6fd}
+  .grow.editing{border-color:var(--gold);background:#fffaf0}
+  .grow.dragover{border-color:var(--accent)}
+  .gmain{flex:1 1 auto;min-width:0}
+  .gtop{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:12.5px}
+  .gname{font-weight:900;font-size:14px}
+  .gtbl{font-size:11px;font-weight:800;color:var(--accent);background:#e9eff8;border-radius:6px;padding:1px 6px;white-space:nowrap}
+  .gtbl.none{color:var(--warn);background:var(--warnbg)}
+  .gmemo{font-size:11.5px;color:var(--muted);margin-top:3px;min-width:0}
+  .gacts{display:flex;gap:4px;flex:0 0 auto}
+  .gtag{display:inline-block;font-size:10.5px;font-weight:900;border-radius:6px;padding:1px 6px;border:1px solid var(--line2);background:#f3f5f9;color:#4d586b;white-space:nowrap}
+  .gtag.vip{background:var(--goldbg);border-color:#d9b53e;color:#7a5e10}
+  .gtag.fam{background:#fbeef0;border-color:#e6a5ad;color:#8a3340}
+  .gtag.groom{background:#eaf1fb;border-color:#a9c3e8;color:#1d4f91}
+  .gtag.bride{background:#f8ecf6;border-color:#e0b3d9;color:#7b2f6b}
+  .gtag.client{background:#e8f6ef;border-color:#a8d5c2;color:#0f6a4d}
+  .gtag.gen{background:#f3f5f9;border-color:#cfd5e0;color:#4d586b}
+  .mtag{display:inline-block;font-size:10.5px;font-weight:800;border-radius:6px;padding:1px 6px;white-space:nowrap}
+  .mtag.veg{background:var(--okbg);color:var(--ok)}
+  .mtag.allergy{background:var(--badbg);color:var(--bad)}
+  .mtag.kid{background:var(--infobg);color:var(--info)}
+  .mtag.skip{background:#f0ece6;color:#7d7065}
+  .empty{font-size:12.5px;color:var(--muted);background:#f8fafc;border:1px dashed var(--line2);border-radius:10px;padding:12px;line-height:1.6;margin:6px 0 0}
+  .selbar{margin-top:8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:#eaf0fa;border:1px solid #b9c9e4;border-radius:11px;padding:8px 11px;font-size:12.5px;font-weight:700;color:var(--accent2)}
+  .selbar b{font-weight:900;color:var(--accent2)}
+  .selbar .selbtns{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+  .dropzone{border:1px dashed var(--line2);border-radius:10px;padding:9px 12px;font-size:11.5px;font-weight:800;color:var(--muted);background:#fafbfd;min-height:42px;display:flex;align-items:center}
+  .dropzone.dragover{border-color:var(--accent);color:var(--accent);background:#eef3fb}
+  .tblform{margin-top:10px;border:1px solid #cfd9ea;border-radius:12px;background:#f7f9fd;padding:11px 12px}
+  .tgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+  .tcard{border:1px solid var(--line);border-radius:13px;background:#fff;padding:10px 11px;min-width:0;display:flex;flex-direction:column;cursor:default}
+  .tcard.canassign{cursor:pointer}
+  .tcard.canassign:hover{border-color:var(--accent3)}
+  .tcard.full{border-color:#b9c9e4;background:#fafcff}
+  .tcard.over{border-color:#e08a82;background:#fff6f5;box-shadow:0 0 0 1px rgba(180,35,24,.12)}
+  .tcard.dragover{border-color:var(--accent);box-shadow:0 0 0 3px rgba(47,75,124,.2)}
+  .tchead{display:flex;align-items:center;gap:8px;min-width:0}
+  .tshape{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;font-weight:900;font-size:12px;color:var(--accent2);background:#e6edf8;border:1.5px solid var(--accent3);width:30px;height:30px}
+  .tcard.shape-round .tshape{border-radius:50%}
+  .tcard.shape-row .tshape{border-radius:6px;width:34px;height:22px}
+  .tcinfo{flex:1 1 auto;min-width:0}
+  .tcinfo b{display:block;font-size:13.5px;font-weight:900;line-height:1.3}
+  .tcinfo small{display:block;font-size:10.5px;color:var(--muted);font-weight:700}
+  .occ{flex:0 0 auto;font-size:12px;font-weight:900;border-radius:999px;padding:3px 8px;background:var(--okbg);color:var(--ok);white-space:nowrap}
+  .occ.full{background:var(--infobg);color:var(--info)}
+  .occ.over{background:var(--badbg);color:var(--bad)}
+  .occrow{display:flex;gap:6px;align-items:center;margin-top:5px;font-size:11px;font-weight:800}
+  .st{display:inline-block;border-radius:6px;padding:1px 6px;background:var(--okbg);color:var(--ok)}
+  .st.full{background:var(--infobg);color:var(--info)}
+  .st.over{background:var(--badbg);color:var(--bad)}
+  .cnttxt{color:var(--muted);font-weight:700}
+  .tchips{display:flex;flex-direction:column;gap:4px;margin-top:7px;min-width:0}
+  .tchip{display:flex;gap:5px;align-items:center;border:1px solid var(--line2);border-radius:8px;padding:4px 7px;font-size:12px;font-weight:700;min-width:0;cursor:grab;background:#f3f5f9;color:#3a4457}
+  .tchip.vip{background:var(--goldbg);border-color:#d9b53e;color:#7a5e10}
+  .tchip.fam{background:#fbeef0;border-color:#e6a5ad;color:#8a3340}
+  .tchip.groom{background:#eaf1fb;border-color:#a9c3e8;color:#1d4f91}
+  .tchip.bride{background:#f8ecf6;border-color:#e0b3d9;color:#7b2f6b}
+  .tchip.client{background:#e8f6ef;border-color:#a8d5c2;color:#0f6a4d}
+  .tchip.gen{background:#f3f5f9;border-color:#cfd5e0;color:#4d586b}
+  .tchip.sel{box-shadow:0 0 0 2px var(--accent)}
+  .tno{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-width:17px;height:17px;border-radius:50%;background:rgba(255,255,255,.75);font-size:10px;font-weight:900}
+  .tnm{font-weight:900;font-size:12.5px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .tpt{flex:0 0 auto;font-size:10px;font-weight:800;background:rgba(255,255,255,.7);border-radius:5px;padding:0 4px}
+  .tmi{flex:0 0 auto;font-size:10px;font-weight:800;border-radius:5px;padding:0 4px;background:rgba(255,255,255,.8)}
+  .tmi.veg{color:var(--ok)}
+  .tmi.allergy{color:var(--bad);background:#fde2df}
+  .tmi.kid{color:var(--info)}
+  .tmi.skip{color:#7d7065}
+  .tx{margin-left:auto;flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:rgba(255,255,255,.7);font-size:13px;font-weight:900;color:#6b7689;cursor:pointer;line-height:1}
+  .tx:hover{background:#fde2df;color:var(--bad)}
+  .tempty{font-size:11.5px;color:var(--muted);background:#f8fafc;border:1px dashed var(--line2);border-radius:8px;padding:9px;margin-top:7px;line-height:1.5}
+  .tacts{display:flex;gap:4px;margin-top:8px;justify-content:flex-end}
+  .outbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:flex-end}
+  .lockcard{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border:1px dashed #c9bbab;border-radius:11px;padding:10px 12px;margin-top:10px;background:#faf8f4}
+  .lockcard .lk-t{flex:1 1 220px;min-width:0}
+  .lockcard b{display:block;font-size:13px}
+  .lockcard .lk-d{display:block;font-size:11.5px;color:var(--muted);line-height:1.5;margin-top:2px}
+  .filechip{display:inline-flex;align-items:center;cursor:pointer;margin:0;background:#fff;border:1px solid var(--line2);border-radius:10px;padding:9px 13px;font-size:13px;font-weight:800;min-height:42px;color:var(--ink)}
+  .filechip input{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+  .undobar{margin-top:10px;background:#eef3fb;border:1px solid #b9c9e4;border-radius:10px;padding:8px 11px;font-size:12.5px;font-weight:700;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .demo-banner{background:#fff8e6;border:1px solid #efd48a;color:#7a5a12;border-radius:11px;padding:10px 12px;font-size:12.5px;line-height:1.6;margin-top:12px;font-weight:700}
+  #toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%) translateY(20px);background:#1c2230;color:#fff;font-size:13px;font-weight:700;border-radius:10px;padding:10px 15px;max-width:min(92vw,560px);line-height:1.5;box-shadow:0 8px 22px rgba(0,0,0,.28);opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;z-index:60}
+  #toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+  #printArea{display:none}
+  @media(max-width:1000px){
+    .why{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .filters{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .filters .field.fullrow{grid-column:1/-1}
+  }
+  @media(max-width:600px){
+    .fgrid{grid-template-columns:minmax(0,1fr)}
+    header.top h1{font-size:18px}
+    .tgrid{grid-template-columns:minmax(0,1fr)}
+    .kpis{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+    .kpi b{font-size:15px}
+    .grow{flex-direction:column;align-items:stretch}
+    .gacts{justify-content:flex-end}
+    .filters{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+    .filters .field.fullrow{grid-column:1/-1}
+  }
+  @media print{
+    @page{size:A4;margin:10mm}
+    html,body{background:#fff !important;color:#111 !important}
+    body > *:not(#printArea){display:none !important}
+    #printArea{display:block !important;font-size:9.4pt;line-height:1.4;color:#111}
+    #printArea h1{font-size:19pt;margin:0 0 1.8mm;letter-spacing:-.02em}
+    #printArea h2{font-size:11.5pt;margin:4mm 0 1.4mm;padding-bottom:1mm;border-bottom:1.2pt solid #333}
+    #printArea .pmeta{font-size:8.8pt;color:#444;margin-bottom:2.4mm}
+    #printArea table.psum{width:100%;border-collapse:collapse;font-size:8.5pt;margin-bottom:3mm}
+    #printArea table.psum th{background:#eee;border:.6pt solid #999;padding:1mm 1.3mm;text-align:left;width:11%;white-space:nowrap}
+    #printArea table.psum td{border:.6pt solid #999;padding:1mm 1.3mm}
+    #printArea .pgrid{display:grid;grid-template-columns:1fr 1fr;gap:2.6mm}
+    #printArea .ptcard{border:.9pt solid #666;border-radius:1.6mm;padding:1.6mm 2.1mm;break-inside:avoid;page-break-inside:avoid;background:#fff;min-width:0}
+    #printArea .ptcard.over{border:1.4pt solid #b42318;background:#fff6f5}
+    #printArea .pth{display:flex;align-items:center;gap:1.5mm;border-bottom:.6pt solid #bbb;padding-bottom:1mm;margin-bottom:1mm}
+    #printArea .pshape{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:8pt;color:#22375c;background:#e8eef8;border:1pt solid #48699e}
+    #printArea .ptcard.shape-round .pshape{width:8mm;height:8mm;border-radius:50%}
+    #printArea .ptcard.shape-row .pshape{width:11mm;height:5.6mm;border-radius:1.2mm}
+    #printArea .pth b{font-size:9.8pt;line-height:1.25}
+    #printArea .pocc{margin-left:auto;font-size:8.3pt;font-weight:700;white-space:nowrap}
+    #printArea .ptcard.over .pocc{color:#b42318}
+    #printArea ol.pmem{list-style:none;margin:0;padding:0;font-size:8.4pt}
+    #printArea ol.pmem li{padding:.55mm 0;border-bottom:.3pt dotted #ccc;display:flex;gap:1.2mm;align-items:baseline;flex-wrap:wrap}
+    #printArea .pno{display:inline-block;min-width:4mm;font-weight:800;color:#555}
+    #printArea .pgrp,.pparty,.pmeal{font-size:7.6pt;border:.4pt solid #aaa;border-radius:1mm;padding:0 .7mm;white-space:nowrap}
+    #printArea .pmeal{border-color:#b42318;color:#b42318;font-weight:700}
+    #printArea .pmemo{font-size:7.6pt;color:#555}
+    #printArea .pempty{font-size:8pt;color:#777}
+    #printArea table.ptbl{width:100%;border-collapse:collapse;font-size:8.3pt;table-layout:fixed}
+    #printArea table.ptbl th,#printArea table.ptbl td{border:.6pt solid #888;padding:1.1mm 1.3mm;text-align:left;vertical-align:top;word-break:break-all}
+    #printArea table.ptbl th{background:#eee;font-weight:700}
+    #printArea td.num,#printArea th.num{text-align:right;white-space:nowrap}
+    #printArea tr,#printArea td,#printArea th{page-break-inside:avoid}
+    #printArea .pfoot{margin-top:4mm;font-size:7.8pt;color:#555;border-top:.6pt solid #999;padding-top:1.4mm}
+    #printArea .pwm{position:fixed;left:0;right:0;top:44%;text-align:center;transform:rotate(-28deg);font-size:38pt;font-weight:900;color:rgba(180,20,20,.20);letter-spacing:1pt;z-index:999;pointer-events:none}
+  }
+</style>
+<link rel="icon" type="image/webp" href="data:image/webp;base64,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">
+<style id="ellooLogoStyle">
+.ellooBadge{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:40px;height:40px;padding:2px;border-radius:10px;background:#fff;box-sizing:border-box;line-height:0;vertical-align:middle;overflow:hidden;margin-right:2px}
+.ellooBadge img.elloo{display:block;width:36px;height:36px;aspect-ratio:1/1;object-fit:contain;border-radius:8px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="brandline"><span class="ellooBadge" id="ellooBadge"><img class="elloo" id="ellooImg" src="data:image/webp;base64,UklGRmAJAABXRUJQVlA4IFQJAACQMgCdASqgAKAAPjEWiUMiISEU2vVcIAMEsYBqCQm/iO4dKD5TzmrD/d/xHzC5nuz2eJ5gH6jdPnzLebL6W/QA/aXrWfQe8uH2TP7t/1P279pTVO1LemY9++1ugV9fv3P5Vcpuwz8wFjMK99ADxTtDr1b/5PcJ/XL/jdi30cv2ZOI0V0iKxePDonU7WH5YG12IbB9qqEU4T3+EmtXL5oM2mgyyCuNsG2wW3ExllTN9uEwVBfhbJbeoWCnvBEvTbbfmnsWA0c6gzh+/0VyxO6Xjl0sXuyI9uJM2RMf8Uaamqj9OHNWChc7OgILsqKeFfuXe++wv6D52WyV2Ye5DqqXyxJDCv+JOIpl9C6TyBOTRBod/iNKHEk/xoKIXSN6d1QOalUxgYu9vWhf5v83/AsUMsglIcVD+ypszKY8wBxez9w8t3kdkT5bUxGsEX4Ewqd2YgXoA+xKCRe+/UGw43jwHGuSg2OsBcl9/cJBBkUja266Vo2sofw+4ywSel0dbtYCz5fvkHAiqQm6PTj9reESTy3noPnRnAVi36gHWIAD+/t14AAB5FiWDW6cGRls6VBJS9PsLY8xntJR2OI51z/mMyHYZ4qDvDN8xlxleqKmwtbhqBcDzxWEqZ50BxVrO4dgYvefWunqOBQ4di/Dfz7sBrt/8xmQ7DPFRWyaXlV2cQ1n+rtRAqBlDjRrtogQTPks+Nkr0Kmo1a1w0qzSCo8lRLris/CNAqoUEJII63AGypYKXPS2w9SbQjPEWaQxNG8ulBTtqHKvdcx4tEhesT/K64MHTJ2BfeMnvi8m7flTL02smZOQuRNyXfl7Nt2p01wh8dLsfZ8F+3p7FtazoZu2ZUNbF8vIjXgLGOVjnpqTnRS8v+P29Myr9PEXGozuHnyp5cAbF4R6m7Nci10kbvHQnsIhSQcP59N1ceVplh9SfBRenM+V2MnIyDQoafISKLqmfXh4NAVaxa2aHg0Qm19krobE3Q5/zSE6eVhYqjnAy60iAGD7B5KDdckLqftH88Ys24KMAHgNqA+meSoXYtcLkWaqFjIyV8hyyItLwnrTEL9AOYwwGTQUk4a+ntLX1ufii52wbY4UOxhNjhVb/6INwXLLQY9+MSGqBvNO6T6eM6qj0vcwjC3KCCRYa8nV2OrtdO7DQ4ZoJ/RuWOu7tKIeVLFBAKJ1HxSq+a5MptIsCZX1yyUIAealIPL/GSK4UqR1KBvdOILI48N+91jF2Vaes6xVmABzfByIXcgJAAL5l7vWVM+a6t6sKZ/SYhpuUoqPLJUdyosXxjsoh/96BlHgsvHepjITfLbWWLZ/n8Z/xeXQrhDPZb7riJV02d0crQWZIARSOhBsq18mItTTGx0B6fO8OWu6qFwSWrVMnI2eoNCfUxeCAzBHLCaWb/c5cUKtH7X+z5hkz9n0HvMSQncDK8YaJb2yc3dzAH5/Qppek8B9dkbmFvj5Labf8hKYr1mgAtn3yOAXazqe+vOISVVLzhk9Z5ME7J41D/zcV9JpUSy3sKDaacxJ6lgHS9VZXfh4IICjo41I86haLJxsm7eL/fuLdrr6uMKEtugR/sanV2ftfV2kYdbFb7NWC0QfScVThuk3duxaQiEuL4jC3ntg3P4rtstzjY3THMnC5R/jgNP2lSd/RN3nzWepm7+CtVzDgzVgR1PbcjxwgW0dJ/BunbVDHR9HzpjrZSDSKY6JCG+NiYG35mx/IqrM7MYdmD2HrusmSUhTsy11sxPSWZ0H90j8wv1i47t7JaT8pYQy/BfyQxCsawZsnq6vV/vGjFepG09heakic+nGjY6wYvxLQXsDGuZVWAyVXtpuGi+Lv81559EnMeserwJlH9slq47RuFc9IlR1lz8nk/4Y/192tkdXi5eiRFZEicKKP9Q2W226059Zf/bLKARdVNLy1UK0W0wf108qmNJeOC6O8t9PCbJ0mcwEkFVLsyi8ivMw/Dp8yH51rTAoQogTfD72tJpkC7AMALmWI2eE3790kdSP+ffR5KkqqRpiodjM/oYyMDJwtGqypLuhQH6neXKT83WyTyfhVWfMGtUv5aHi3pjAeEKLwZUvCA3m23Q4mneGXCYmswZWgq9utyRqS+wiAGqRFw1Z/8JYCPTMNEtA5ZE3RKAlrVzBfe1UKEEQSPuamgHD+7P29O4I0+jP6sUNUADmHmwwodM62oemzCs39oP7tTis+rMv7ianA9g/l6L/9A6q4fiY+YF1naPkUX04nyqxglYuP2xA4oEAqnPCzKPxdRQuvz8CgBPYpAcyyouvZajMC0zON+QtyQjckjmf/kt9QjAPikuGneCkrpxZZyyfApm56aXXBZLmsa+PqSqWVnUW+AeAYQ2EhJD8tj4IyjBAGWqFe/Ig6NBeJIu5sYPfQZHtfmk7asE1UF1aWeLWPc032sZSrEl989sODQSTQ00DkLPFJ9YeJB0TULK8Nj1IyZ/sx0FCg0TePISwWTljR+OC/Ly7AxLODurrrpy1PfUZjFLbdvp7hJEXqWfSystLy1whvaqmbzMaBP/fi0eF37k8Y1p/9DAq3FisVvYYmjfsEQuWY0dKaUoNTPNHR3Az5KdB4mWSd89QNqNGyEj+diqafuNYN26qRXuNhh2Cd6aEKY5HhtZn688ToQICTblyU+eGesesyrVFngx3TgiOGCQx6JvWUbzJE27U5ynrPgOAuJzln5ynQi/4fsSIKsaFu9l2X9APZZb9h+cWlWYETgPlj7WkAZz9OByLvj/TfzaKu3UDJijM/K7fHXVsQoORfTSH3d/QmeKnZE+6b/o5zK0mlj2mGugslvrhIXtBF5L+tnVXL4DWbg+yrH/Ab5FVk/xQ5SxUsM7UbtLfLSVEUBgs57u+XliDdKetSv+zbBhw8kLD1QSoN8Epi//vDjM3vuagtZtqYIP9xKoYzShyenFzBl4NgJPZR5xn8JN9EXNbqO0lvL1+GbVF/y5Ui+W+n/RKl6J3nXfLIJUJVmbkosVYC4WDIHU3d5gTvzXLm3Xu9FMpN6KoIllnLwuYY5Rvz78vqgXPDG7ZnInLVI6BYyMq+FCA/OtvOgaKnAjaoP73/M0WD+4HwXyxKAa/Z/OAyr1nY7TSwDnvQIE7gw3CgCBF0Fm/OuhYc1RxfeTuoNp2fvfpwKIjPq/uA5+k2fe4gYHa9dpsuU7r9bZWDo5U6T3jAAAA=" width="36" height="36" alt="엘루 Elloo 로고"></span><span class="brand">행사좌석킷</span><span class="branden">SeatPlanKit</span><span class="ver">v1.0</span></div>
+  <h1>결혼식 하객·세미나·연회 좌석 배치 — 테이블 클릭 배치, VIP·알레르기 색 구분, A4 좌석 배치도·안내 명단표 즉시 인쇄</h1>
+  <p class="lead">참석자 명단을 <b>일괄 붙여넣기</b>로 한 번에 넣고, <b>원형 테이블(4~12인)</b> 또는 <b>강당 열(Row) 배치</b>에 <b>클릭·드래그로 좌석을 배정</b>합니다. VIP·가족·신랑측·신부측·거래처·일반 <b>그룹별 색</b>과 채식·갑각류/견과류 알레르기·어린이·식사 안 함 표시가 자동으로 붙고, <b>정원 초과·미배정 인원을 실시간 경고</b>한 뒤 <b>A4 좌석 배치도(테이블 카드 평면도)</b>와 <b>참석자 안내 명단표</b>를 바로 인쇄·PDF 저장합니다. 설치·회원가입 없이 HTML 파일 하나, 입력한 명단은 브라우저에만 저장되고 서버로 전송되지 않습니다.</p>
+  <div class="toprow">
+    <button class="primary big" id="sample" type="button">예시로 채워 보기 (참석자 40명 · 테이블 7개)</button>
+    <span class="privacy">100% 브라우저 로컬 · 서버 전송 0 · 외부 CDN 0</span>
+  </div>
+  <div class="quickstart"><b>10초 사용법</b>① [예시로 채워 보기] → ② 맨 위 [좌석 배치 현황]에서 미배정·정원 초과 경고 확인 → ③ [참석자 명단]에서 이름을 검색하거나 행을 클릭해 선택 → ④ [좌석 배치]의 테이블 카드를 클릭하면 배정·이동 → ⑤ [A4 좌석 배치도 인쇄]·[A4 참석자 안내 명단표 인쇄]·CSV·JSON 저장.</div>
+  <div class="why" aria-label="행사좌석킷의 4가지 약속">
+    <div><b>명단 일괄 붙여넣기</b><span>엑셀·메모장의 성명·그룹·인원·식사·메모를 CSV/탭 그대로 한 번에 등록 · 1초 검색·필터</span></div>
+    <div><b>클릭·드래그 좌석 배치</b><span>원형 테이블 4~12인 또는 강당 열 2~30인 · 테이블 추가·이름·정원 · 배정·이동·해제</span></div>
+    <div><b>실시간 경고</b><span>정원 초과(+N석)·미배정 인원·식사·알레르기 주의 인원을 색과 숫자로 즉시 표시</span></div>
+    <div><b>A4 인쇄 2종 · CSV · JSON</b><span>좌석 배치도(테이블 카드 평면도) · 가나다순/테이블순 안내 명단표 · UTF-8 CSV 2종 · JSON 백업</span></div>
+  </div>
+  <p class="disc" id="discTop">이 도구는 행사 좌석 배치를 돕는 보조 도구입니다. 입력한 참석자 성명·그룹·식사·메모는 이 브라우저 안에만 저장되고 서버로 전송되지 않습니다. 브라우저 저장 데이터를 지우면 명단·배치가 사라지니 JSON 백업을 주기적으로 받아 두세요.</p>
+</div></header>
+
+<div class="wrap">
+<!--DEMO-ONLY-->
+  <script>
+  window.__SP_DEMO_MSG__={
+    wm:"체험판 — 행사좌석킷 정식판 아님",
+    limit:"체험판은 참석자 15명까지 저장할 수 있습니다 (정식판은 무제한 · 크티 7,000원)",
+    limitTbl:"체험판은 테이블 3개까지 만들 수 있습니다 (정식판은 무제한 · 크티 7,000원)",
+    csv:"CSV 저장은 정식판 기능입니다 (크티 7,000원)",
+    json:"JSON 백업·복원은 정식판 기능입니다 (크티 7,000원)",
+    sample:"예시 데이터를 채웠습니다 — 체험판은 참석자 15명 · 테이블 3개를 보여 줍니다",
+    sampleBtn:"예시로 채워 보기 (참석자 15명 · 테이블 3개)",
+    reset:"처음부터 시작했습니다 — 저장된 명단·테이블을 지웠습니다"
+  };
+  </script>
+  <div class="demo-banner" id="demoBanner">체험판 — <b>참석자 15명 · 테이블 3개</b>까지 저장할 수 있고, 인쇄물에는 <b>체험판 워터마크</b>가 표시되며 <b>CSV 저장·JSON 백업</b>은 잠겨 있습니다. 정식판(지금 판매 중, <b>7,000원 · 1회 결제</b>)은 참석자·테이블 무제한·워터마크 없는 A4 인쇄·CSV 2종·JSON 백업입니다. 아래 <a href="https://ctee.kr/item/store/130795" target="_blank" rel="noopener" style="color:#7a4b00;font-weight:800">정식판 구매 — 7,000원 →</a></div>
+<!--/DEMO-ONLY-->
+
+<section class="card" id="eventCard">
+  <h2>행사 정보 · 배치 형태</h2>
+  <p class="sub">행사명·날짜·장소는 A4 인쇄물 머리말에 그대로 들어갑니다. <b>원형 테이블</b>(4~12석) 또는 <b>강당 열(Row) 배치</b>(2~30석) 중에서 고르세요. 형태를 바꾸면 기존 테이블 정원이 해당 범위에 맞게 조정됩니다.</p>
+  <div class="row">
+    <div class="field" style="flex:1 1 260px"><label for="evName">행사명</label><input id="evName" type="text" maxlength="60" placeholder="예: 김민준 ♥ 박서연 결혼식" autocomplete="off"></div>
+    <div class="field" style="flex:0 1 170px"><label for="evDate">행사 날짜</label><input id="evDate" type="date"></div>
+    <div class="field" style="flex:1 1 220px"><label for="evPlace">장소</label><input id="evPlace" type="text" maxlength="60" placeholder="예: 그랜드웨딩홀 3층 그랜드홀" autocomplete="off"></div>
+  </div>
+  <div class="row" style="margin-top:10px;align-items:center">
+    <div class="field" style="flex:0 1 340px">
+      <label id="lblLayout">배치 형태</label>
+      <div class="seg" id="layoutSeg" role="group" aria-labelledby="lblLayout">
+        <button type="button" class="segbtn on" id="layoutRound" data-layout="round" aria-pressed="true">◯ 원형 테이블<small>웨딩·연회 · 4~12석</small></button>
+        <button type="button" class="segbtn" id="layoutRow" data-layout="row" aria-pressed="false">▭ 강당 열 배치<small>세미나·공연 · 2~30석</small></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="card" id="statsCard">
+  <h2>좌석 배치 현황 <span class="badge info" id="statsBadge" style="vertical-align:1px">원형 테이블</span></h2>
+  <div class="kpis" id="kpis">
+    <div class="kpi"><span>참석자</span><b id="kpiGuests">0명</b><small id="kpiGuestsSub">총 0석 (동반 포함)</small></div>
+    <div class="kpi assigned"><span>배정 완료</span><b id="kpiAssigned">0명</b><small id="kpiAssignedSub">0석 · 배정률 0%</small></div>
+    <div class="kpi un" id="kpiUnassignedBox"><span>미배정</span><b id="kpiUnassigned">0명</b><small id="kpiUnassignedSub">0석</small></div>
+    <div class="kpi" id="kpiTablesBox"><span>테이블</span><b id="kpiTables">0개</b><small id="kpiTablesSub">정원 0석</small></div>
+  </div>
+  <div id="warnBox" class="warnbox" aria-live="polite"></div>
+</section>
+
+<section class="card" id="guestCard">
+  <h2>참석자 명단 <span class="badge mute" id="guestCount" style="vertical-align:1px">0명</span></h2>
+  <p class="sub"><b>성명을 입력하면 1초 검색</b>, 그룹·배정 여부로 걸러 봅니다. 명단의 행을 클릭하면 <b>[선택]</b>되어 아래 좌석 배치에서 <b>테이블 카드를 클릭하는 것만으로 배정</b>됩니다(행을 테이블로 끌어다 놓아도 됩니다). 그룹은 색으로 구분됩니다 — <span class="gtag vip">VIP</span> <span class="gtag fam">가족</span> <span class="gtag groom">신랑측</span> <span class="gtag bride">신부측</span> <span class="gtag client">거래처</span> <span class="gtag gen">일반</span></p>
+  <div class="filters">
+    <div class="field fullrow" style="grid-column:1/-1"><label for="qName">성명·메모 검색</label><input id="qName" type="search" placeholder="예: 김영수 또는 이모 (일부만 입력해도 됩니다)" autocomplete="off" maxlength="30"></div>
+    <div class="field"><label for="fGroup">그룹</label><select id="fGroup"><option value="">전체</option><option value="VIP">VIP</option><option value="가족">가족</option><option value="신랑측">신랑측</option><option value="신부측">신부측</option><option value="거래처">거래처</option><option value="일반">일반</option></select></div>
+    <div class="field"><label for="fAssign">배정 여부</label><select id="fAssign"><option value="">전체</option><option value="yes">배정됨</option><option value="no">미배정</option></select></div>
+    <div class="field"><label for="fSort">정렬</label><select id="fSort"><option value="reg">등록순</option><option value="name">이름순(가나다)</option><option value="group">그룹순</option></select></div>
+    <button type="button" class="ghost" id="qClear">검색·필터 지우기</button>
+  </div>
+  <p class="hint" id="guestSub" style="margin-top:6px"></p>
+
+  <div id="guestFormWrap" class="gform">
+    <div class="row" style="margin-bottom:8px;align-items:center;justify-content:space-between">
+      <h3 id="formTitle" style="margin:0">참석자 추가</h3>
+      <button type="button" class="ghost sm" id="cancelEdit" hidden>수정 취소</button>
+    </div>
+    <div class="fgrid">
+      <div class="field"><label for="gName">성명 <span class="auto">필수</span></label><input id="gName" type="text" maxlength="30" placeholder="예: 김영수" autocomplete="off"></div>
+      <div class="field"><label for="gGroup">그룹(색 구분)</label><select id="gGroup"><option>일반</option><option>VIP</option><option>가족</option><option>신랑측</option><option>신부측</option><option>거래처</option></select></div>
+      <div class="field"><label for="gParty">인원수 (동반 포함) <span class="auto">1~20</span></label><input id="gParty" type="number" inputmode="numeric" min="1" max="20" step="1" value="1"></div>
+      <div class="field"><label for="gMeal">식사 · 알레르기</label><select id="gMeal"><option>일반</option><option>채식</option><option>갑각류 알레르기</option><option>견과류 알레르기</option><option>어린이</option><option>식사 안 함</option></select></div>
+      <div class="field full"><label for="gMemo">메모 <span class="auto">선택</span></label><input id="gMemo" type="text" maxlength="80" placeholder="예: 신랑 아버지·어머니 · 팀장님" autocomplete="off"></div>
+    </div>
+    <div class="row" style="margin-top:10px;align-items:center">
+      <button type="button" class="primary big" id="addBtn">참석자 추가</button>
+      <span class="hint" id="formHint" style="margin:0">성명은 꼭 필요합니다. 같은 이름·그룹의 참석자는 중복으로 막습니다.</span>
+    </div>
+  </div>
+  <div class="grows" id="guestRows"></div>
+  <div id="undoBar"></div>
+</section>
+
+<section class="card" id="bulkCard">
+  <h2>명단 일괄 붙여넣기 <span class="auto">CSV · 텍스트</span></h2>
+  <p class="sub">엑셀·메모장에서 복사한 참석자 명단을 그대로 붙여넣으면 한 번에 등록됩니다. <b>한 줄에 한 사람</b> — <b>성명, 그룹, 인원수, 식사·알레르기, 메모</b> 순서(쉼표 또는 탭). 성명만 있는 줄도 등록되며, 머리글 줄(성명/이름)은 건너뜁니다.</p>
+  <textarea id="bulkText" rows="6" spellcheck="false" placeholder="김영수, 가족, 2, 일반, 신랑 아버지·어머니&#10;최성민, VIP, 2, 일반, 신랑측 회사 대표&#10;한수지, 신부측, 2, 일반, 초등학교 친구&#10;윤서아, 신랑측, 1, 견과류, 대학 후배&#10;이름만 있는 줄도 됩니다"></textarea>
+  <div class="row" style="margin-top:8px;align-items:center">
+    <button type="button" class="primary" id="bulkAdd">붙여넣은 명단 추가</button>
+    <span class="hint" id="bulkHint" style="margin:0">그룹: VIP·가족·신랑측·신부측·거래처·일반 (모르면 일반). 식사: 일반·채식·갑각류·견과류·어린이·식사 안 함. 같은 이름·그룹은 중복으로 건너뜁니다.</span>
+  </div>
+</section>
+
+<section class="card" id="layoutCard">
+  <h2>좌석 배치 <span class="badge info" id="tblCount" style="vertical-align:1px">테이블 0개</span></h2>
+  <p class="sub">명단에서 참석자를 클릭(선택)한 뒤 배치할 <b>테이블 카드를 클릭</b>하면 배정·이동됩니다. 카드 안의 이름을 클릭하면 그 참석자가 선택되고, 이름 오른쪽 <b>×</b>를 누르거나 <b>[여기로 끌어다 놓으면 배치 해제]</b>에 끌어다 놓으면 배치가 풀립니다. 배정 인원(석)이 정원을 넘기면 카드가 빨간색으로 바뀌고 초과 석수를 보여 줍니다.</p>
+  <div class="selbar" id="selBar" hidden>
+    <span id="selName"></span>
+    <span class="selbtns"><button type="button" class="ghost sm" id="selUnassign" hidden>배치 해제</button><button type="button" class="ghost sm" id="selClear">선택 해제</button></span>
+  </div>
+  <div class="row" style="margin-top:8px;align-items:center">
+    <button type="button" class="ghost" id="tblAdd">+ 테이블 추가</button>
+    <div id="unassignDrop" class="dropzone">여기로 끌어다 놓으면 배치 해제</div>
+  </div>
+  <div id="tblForm" class="tblform" hidden>
+    <h3 id="tblFormTitle">새 테이블 추가</h3>
+    <div class="row">
+      <div class="field" style="flex:1 1 200px"><label for="tblName">테이블 이름 <span class="auto">필수</span></label><input id="tblName" type="text" maxlength="30" autocomplete="off"></div>
+      <div class="field" style="flex:0 1 140px"><label for="tblCap">정원(석)</label><input id="tblCap" type="number" inputmode="numeric" min="2" max="30" step="1"></div>
+      <button type="button" class="primary" id="tblSave">테이블 저장</button>
+      <button type="button" class="ghost" id="tblCancel">취소</button>
+    </div>
+    <p class="hint" id="tblFormHint"></p>
+  </div>
+  <div class="tgrid" id="tblGrid"></div>
+</section>
+
+<!--DEMO-ONLY-->
+<section class="card" id="dataCard">
+  <h2>인쇄 · 파일 저장</h2>
+  <p class="sub">A4 인쇄는 체험판에서도 워터마크와 함께 사용할 수 있습니다. CSV·JSON 백업은 정식판 기능입니다.</p>
+  <div class="outbar">
+    <button type="button" class="primary" id="prLayout">A4 좌석 배치도 인쇄</button>
+    <button type="button" class="primary" id="prList">A4 참석자 안내 명단표 인쇄</button>
+    <div class="field" style="flex:0 1 200px"><label for="printSort">명단표 정렬</label><select id="printSort"><option value="name">가나다순</option><option value="table">테이블순</option></select></div>
+    <span class="hint" id="printSortHint" style="margin:0"></span>
+  </div>
+  <div class="lockcard"><div class="lk-t"><b>🔒 참석자 명단 CSV</b><span class="lk-d">참석자 전원의 성명·그룹·인원·식사·테이블·순번·메모를 UTF-8 CSV로 내려받습니다. (정식판)</span></div><button type="button" class="ghost sm" data-lock="csv">정식판에서 사용</button></div>
+  <div class="lockcard"><div class="lk-t"><b>🔒 테이블 현황 CSV</b><span class="lk-d">테이블별 정원·배정 인원·잔여·상태·배정자 명단을 CSV로 내려받습니다. (정식판)</span></div><button type="button" class="ghost sm" data-lock="csv">정식판에서 사용</button></div>
+  <div class="lockcard"><div class="lk-t"><b>🔒 JSON 백업·복원</b><span class="lk-d">행사 정보·테이블·참석자를 JSON 파일 하나로 저장하고 다른 기기에서 복원합니다. (정식판)</span></div><button type="button" class="ghost sm" data-lock="json">정식판에서 사용</button></div>
+  <div class="outbar">
+    <button type="button" class="ghost" id="demoReset">처음부터 시작 (저장된 명단·테이블 지우기)</button>
+  </div>
+</section>
+<!--/DEMO-ONLY-->
+
+  <p class="disc" id="discBottom">입력한 참석자 성명·그룹·식사·메모는 <b>이 브라우저에만 저장되고 서버로 전송되지 않습니다</b>. 브라우저 저장 데이터를 지우거나 다른 기기로 옮기면 명단·배치가 사라지니 JSON 백업을 주기적으로 받아 두세요. 실제 인쇄 전에 인쇄 미리보기에서 용지(A4)·여백을 확인하세요.</p>
+</div>
+
+<!--DEMO-ONLY-->
+<!--TB-WAITLIST-->
+<section id="notify" style="max-width:1240px;margin:18px auto 0;padding:0 12px 44px;font-family:inherit">
+  <div style="border:1px solid #d9e3ee;border-radius:14px;background:#f7fafd;padding:16px;font-family:inherit">
+    <h2 style="font-size:16px;margin:0 0 6px;color:#0f172a">정식판 구매 — 7,000원</h2>
+    <p style="font-size:13px;color:#475569;line-height:1.6;margin:0 0 12px">지금 바로 구매할 수 있습니다. <b>1회 결제 · 평생 사용</b> — 체험판의 모든 제한과 워터마크가 사라집니다.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <a href="https://ctee.kr/item/store/130795" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:10px;background:#0e5b48;color:#fff;font-size:14px;font-weight:800;text-decoration:none">크티에서 구매 — 7,000원 (즉시 다운로드) →</a>
+      <a href="https://code-market.kr/resources/행사좌석킷-결혼식-세미나-하객-좌석-배치와-a4-좌석-배치도-안내-명단표-인쇄-웹앱-xwjj" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid #c2d0dd;background:#fff;color:#0f172a;font-size:13.5px;font-weight:700;text-decoration:none">코드마켓에서 보기</a>
+    </div>
+    <p style="font-size:12px;color:#64748b;line-height:1.5;margin:10px 0 0">크티: 결제 즉시 다운로드 · 코드마켓: 결제 확인 후 평일 24시간 이내 판매자 전달 · 문의·환불은 판매처 규정 기준입니다.</p>
+  </div>
+</section>
+<!--/TB-WAITLIST-->
+<!--/DEMO-ONLY-->
+
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="printArea" aria-hidden="true"></div>
+
+<script>
+(function(){
+'use strict';
+var DEMO=true;
+var DM=window['__SP_DEMO'+'_MSG__']||{};
+var DEMO_MAX_ATTENDEES=15, PRO_MAX_ATTENDEES=1000000;
+var DEMO_MAX_TABLES=3, PRO_MAX_TABLES=1000;
+var MAX_ATTENDEES=DEMO?DEMO_MAX_ATTENDEES:PRO_MAX_ATTENDEES;
+var MAX_TABLES=DEMO?DEMO_MAX_TABLES:PRO_MAX_TABLES;
+var LS_GUESTS='seatplan_v1_attendees', LS_TABLES='seatplan_v1_tables', LS_SET='seatplan_v1_settings';
+var GROUPS=['VIP','가족','신랑측','신부측','거래처','일반'];
+var GCLS={VIP:'vip','가족':'fam',신랑측:'groom',신부측:'bride',거래처:'client',일반:'gen'};
+var MEALS=['일반','채식','갑각류 알레르기','견과류 알레르기','어린이','식사 안 함'];
+var ROUND_MIN=4, ROUND_MAX=12, ROW_MIN=2, ROW_MAX=30;
+var WM=DM.wm||null;
+var state={attendees:[], tables:[], settings:defaultSettings()};
+var editingId=null, selectedId=null, tblEditing=null;
+var undoFn=null, undoTimer=null;
+var sampleArmedAt=0, resetArmedAt=0, tblDelArmed=null;
+
+function el(id){ return document.getElementById(id); }
+function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function pad2(n){ return (n<10?'0':'')+n; }
+function todayIso(){ var d=new Date(); return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate()); }
+function num(v){ var n=Number(v); return isFinite(n)?Math.round(n):0; }
+function pct1(ratio){ return (Math.round(ratio*1000)/10).toFixed(1)+'%'; }
+var uidSeq=0;
+function uid(p){ uidSeq++; return (p||'a')+Date.now().toString(36)+uidSeq.toString(36)+Math.floor(Math.random()*1296).toString(36); }
+function toast(msg){ var t=el('toast'); if(!t||!msg) return; t.textContent=msg; t.classList.add('on'); clearTimeout(toast._t); toast._t=setTimeout(function(){ t.classList.remove('on'); }, 2800); }
+function has(arr,v){ return arr.indexOf(v)>=0; }
+function on(id, evt, fn){ var n=el(id); if(n) n.addEventListener(evt, fn); }
+
+/* ---------- data model ---------- */
+function defaultSettings(){ return {layout:'round', eventName:'', eventDate:todayIso(), eventPlace:'', printSort:'name'}; }
+function normSettings(s){
+  s=(s&&typeof s==='object')?s:{};
+  return {layout:(s.layout==='row'?'row':'round'),
+    eventName:String(s.eventName||'').slice(0,60),
+    eventDate:(/^\d{4}-\d{2}-\d{2}$/.test(String(s.eventDate||''))?String(s.eventDate):todayIso()),
+    eventPlace:String(s.eventPlace||'').slice(0,60),
+    printSort:(s.printSort==='table'?'table':'name')};
+}
+function normalizeGroup(v){
+  var s=String(v==null?'':v).trim().toLowerCase().replace(/\s+/g,'');
+  if(!s) return '일반';
+  if(s.indexOf('vip')>=0 || s.indexOf('귀빈')>=0 || s.indexOf('내빈')>=0) return 'VIP';
+  if(s.indexOf('가족')>=0 || s.indexOf('친척')>=0) return '가족';
+  if(s.indexOf('신랑')>=0) return '신랑측';
+  if(s.indexOf('신부')>=0) return '신부측';
+  if(s.indexOf('거래처')>=0 || s.indexOf('직장')>=0 || s.indexOf('회사')>=0 || s.indexOf('업체')>=0 || s.indexOf('협력')>=0) return '거래처';
+  return '일반';
+}
+function normalizeMeal(v){
+  var s=String(v==null?'':v).trim().toLowerCase().replace(/\s+/g,'');
+  if(!s || s==='일반' || s==='일반식' || s==='normal') return '일반';
+  if(s.indexOf('채식')>=0 || s.indexOf('비건')>=0 || s.indexOf('vegan')>=0 || s.indexOf('veget')>=0) return '채식';
+  if(s.indexOf('갑각')>=0 || s.indexOf('새우')>=0 || s.indexOf('랍스터')>=0 || s.indexOf('조개')>=0 || s.indexOf('해산물')>=0 || s.indexOf('crab')>=0 || s.indexOf('shrimp')>=0) return '갑각류 알레르기';
+  if(s.indexOf('견과')>=0 || s.indexOf('땅콩')>=0 || s.indexOf('호두')>=0 || s.indexOf('아몬드')>=0 || s.indexOf('nut')>=0) return '견과류 알레르기';
+  if(s.indexOf('어린')>=0 || s.indexOf('아이')>=0 || s.indexOf('유아')>=0 || s.indexOf('키즈')>=0 || s.indexOf('kid')>=0 || s.indexOf('child')>=0) return '어린이';
+  if(s.indexOf('안')>=0 || s.indexOf('불참')>=0 || s.indexOf('skip')>=0 || s.indexOf('none')>=0) return '식사 안 함';
+  return '일반';
+}
+function normAttendee(a){
+  return {id:String(a.id||uid('a')), name:String(a.name||'').trim().slice(0,30),
+    group:(has(GROUPS,a.group)?a.group:normalizeGroup(a.group)),
+    party:Math.max(1, Math.min(20, num(a.party)||1)),
+    meal:(has(MEALS,a.meal)?a.meal:normalizeMeal(a.meal)),
+    table:String(a.table||''), memo:String(a.memo||'').slice(0,80)};
+}
+function validAttendee(a){ return a && typeof a==='object' && String(a.name||'').trim()!==''; }
+function capRange(layout){ return layout==='row'?[ROW_MIN,ROW_MAX]:[ROUND_MIN,ROUND_MAX]; }
+function normTable(t, layout){
+  var r=capRange(layout);
+  var cap=num(t.capacity)|| (layout==='row'?10:8);
+  cap=Math.max(r[0], Math.min(r[1], cap));
+  return {id:String(t.id||uid('t')), name:String(t.name||'테이블').trim().slice(0,30), capacity:cap};
+}
+function validTable(t){ return t && typeof t==='object' && String(t.name||'').trim()!==''; }
+function findGuest(id){ for(var i=0;i<state.attendees.length;i++){ if(state.attendees[i].id===id) return state.attendees[i]; } return null; }
+function findTable(id){ for(var i=0;i<state.tables.length;i++){ if(state.tables[i].id===id) return state.tables[i]; } return null; }
+function tableIndexOf(id){ for(var i=0;i<state.tables.length;i++){ if(state.tables[i].id===id) return i; } return -1; }
+function fixLinks(){
+  var ids=state.tables.map(function(t){ return t.id; });
+  state.attendees.forEach(function(a){ if(a.table && !has(ids,a.table)) a.table=''; });
+}
+function load(){
+  var g,t,s;
+  try{ g=JSON.parse(localStorage.getItem(LS_GUESTS)||'[]'); }catch(err){ g=[]; }
+  try{ t=JSON.parse(localStorage.getItem(LS_TABLES)||'[]'); }catch(err){ t=[]; }
+  try{ s=JSON.parse(localStorage.getItem(LS_SET)||'{}'); }catch(err){ s={}; }
+  state.settings=normSettings(s);
+  state.tables=(Array.isArray(t)?t:[]).filter(validTable).map(function(x){ return normTable(x, state.settings.layout); });
+  state.attendees=(Array.isArray(g)?g:[]).filter(validAttendee).map(normAttendee);
+  if(DEMO){
+    if(state.tables.length>MAX_TABLES) state.tables=state.tables.slice(0,MAX_TABLES);
+    if(state.attendees.length>MAX_ATTENDEES) state.attendees=state.attendees.slice(0,MAX_ATTENDEES);
+  }
+  fixLinks();
+}
+function save(){
+  try{
+    localStorage.setItem(LS_GUESTS, JSON.stringify(state.attendees));
+    localStorage.setItem(LS_TABLES, JSON.stringify(state.tables));
+    localStorage.setItem(LS_SET, JSON.stringify(state.settings));
+  }catch(err){ toast('브라우저 저장 공간에 저장하지 못했습니다'); }
+}
+
+/* ---------- calculations ---------- */
+function tableUsed(tid){ var u=0; state.attendees.forEach(function(a){ if(a.table===tid) u+=a.party; }); return u; }
+function seatMap(){
+  var map={};
+  state.tables.forEach(function(t){ var n=0; state.attendees.forEach(function(a){ if(a.table===t.id){ n++; map[a.id]=n; } }); });
+  return map;
+}
+function seatNo(id){ return seatMap()[id]||0; }
+function metrics(){
+  var m={guests:state.attendees.length, seats:0, assignedCnt:0, assignedSeats:0, unassignedCnt:0, unassignedSeats:0,
+    tables:state.tables.length, capSum:0, over:[], overCount:0, rate:0};
+  state.attendees.forEach(function(a){ m.seats+=a.party; if(a.table){ m.assignedCnt++; m.assignedSeats+=a.party; } else { m.unassignedCnt++; m.unassignedSeats+=a.party; } });
+  state.tables.forEach(function(t){ m.capSum+=t.capacity; var u=tableUsed(t.id); if(u>t.capacity) m.over.push({id:t.id, name:t.name, used:u, cap:t.capacity, diff:u-t.capacity}); });
+  m.overCount=m.over.length;
+  m.rate=m.guests? m.assignedCnt/m.guests : 0;
+  return m;
+}
+function dietCounts(){
+  var d={total:0}; MEALS.forEach(function(x){ if(x!=='일반') d[x]=0; });
+  state.attendees.forEach(function(a){ if(a.meal!=='일반'){ d[a.meal]=(d[a.meal]||0)+1; d.total++; } });
+  return d;
+}
+function dietText(){
+  var d=dietCounts(), parts=[];
+  MEALS.forEach(function(x){ if(x!=='일반' && d[x]) parts.push(x+' '+d[x]); });
+  return parts.join(' · ');
+}
+function warnings(){
+  var m=metrics(), list=[];
+  m.over.forEach(function(o){ list.push({kind:'over', text:'정원 초과 — '+o.name+' '+o.used+'/'+o.cap+'석 (+'+o.diff+'석)'}); });
+  if(m.unassignedCnt) list.push({kind:'un', text:'미배정 '+m.unassignedCnt+'명 ('+m.unassignedSeats+'석) — 명단에서 참석자를 선택한 뒤 테이블을 클릭하세요'});
+  var d=dietCounts();
+  if(d.total) list.push({kind:'diet', text:'식사·알레르기 주의 '+d.total+'명 — '+dietText()});
+  return list;
+}
+function layoutLabel(){ return state.settings.layout==='row'? '강당 열 배치' : '원형 테이블'; }
+function eventMeta(){
+  var s=state.settings, parts=[];
+  var nm=String(s.eventName||'').trim(), pl=String(s.eventPlace||'').trim();
+  if(nm) parts.push(nm);
+  if(s.eventDate) parts.push(s.eventDate);
+  if(pl) parts.push(pl);
+  return parts.length? parts.join(' · ') : '행사 정보 없음';
+}
+function guestFiltered(){
+  var q=el('qName').value.trim().toLowerCase(), g=el('fGroup').value, as=el('fAssign').value, sort=el('fSort').value;
+  var list=state.attendees.filter(function(a){
+    if(g && a.group!==g) return false;
+    if(as==='yes' && !a.table) return false;
+    if(as==='no' && a.table) return false;
+    if(q && a.name.toLowerCase().indexOf(q)<0 && a.memo.toLowerCase().indexOf(q)<0) return false;
+    return true;
+  });
+  if(sort==='name') list=list.slice().sort(function(a,b){ return a.name.localeCompare(b.name,'ko'); });
+  else if(sort==='group') list=list.slice().sort(function(a,b){ var d=GROUPS.indexOf(a.group)-GROUPS.indexOf(b.group); return d || a.name.localeCompare(b.name,'ko'); });
+  return list;
+}
+function filterDesc(){
+  var parts=[];
+  if(el('fGroup').value) parts.push('그룹 '+el('fGroup').value);
+  if(el('fAssign').value) parts.push(el('fAssign').value==='yes'?'배정됨':'미배정');
+  if(el('qName').value.trim()) parts.push('검색 "'+el('qName').value.trim()+'"');
+  return parts.join(' · ');
+}
+function listForPrint(){
+  var list=state.attendees.slice();
+  if(state.settings.printSort==='table'){
+    var order={}; state.tables.forEach(function(t,i){ order[t.id]=i; });
+    list.sort(function(a,b){
+      var ta=a.table?(order[a.table]!=null?order[a.table]:900):1000, tb=b.table?(order[b.table]!=null?order[b.table]:900):1000;
+      if(ta!==tb) return ta-tb;
+      return state.attendees.indexOf(a)-state.attendees.indexOf(b);
+    });
+  } else {
+    list.sort(function(a,b){ return a.name.localeCompare(b.name,'ko') || (state.attendees.indexOf(a)-state.attendees.indexOf(b)); });
+  }
+  return list;
+}
+function hasDup(name, group, exceptId){
+  for(var i=0;i<state.attendees.length;i++){
+    var a=state.attendees[i];
+    if(exceptId && a.id===exceptId) continue;
+    if(a.name===name && a.group===group) return true;
+  }
+  return false;
+}
+
+/* ---------- rendering ---------- */
+function mealCls(meal){ return meal==='채식'?'veg':(meal.indexOf('알레르기')>=0?'allergy':(meal==='어린이'?'kid':'skip')); }
+function mealBadge(meal){ if(meal==='일반') return ''; return '<span class="mtag '+mealCls(meal)+'">'+esc(meal)+'</span>'; }
+function mealShort(meal){ if(meal==='갑각류 알레르기') return '갑각'; if(meal==='견과류 알레르기') return '견과'; if(meal==='식사 안 함') return '식사X'; return meal; }
+function syncEventInputs(){
+  if(el('evName')) el('evName').value=state.settings.eventName;
+  if(el('evDate')) el('evDate').value=state.settings.eventDate;
+  if(el('evPlace')) el('evPlace').value=state.settings.eventPlace;
+  if(el('printSort')) el('printSort').value=state.settings.printSort;
+}
+function renderEvent(){
+  var round=state.settings.layout!=='row';
+  var lr=el('layoutRound'), ll=el('layoutRow');
+  if(lr){ lr.classList.toggle('on', round); lr.setAttribute('aria-pressed', round?'true':'false'); }
+  if(ll){ ll.classList.toggle('on', !round); ll.setAttribute('aria-pressed', round?'false':'true'); }
+  if(el('statsBadge')) el('statsBadge').textContent=layoutLabel();
+}
+function renderPrintHint(){
+  var h=el('printSortHint');
+  if(h) h.textContent='안내 명단표 정렬: '+(state.settings.printSort==='table'?'테이블순':'가나다순');
+}
+function renderKpis(){
+  var m=metrics();
+  el('kpiGuests').textContent=m.guests+'명';
+  el('kpiGuestsSub').textContent='총 '+m.seats+'석 (동반 포함)';
+  el('kpiAssigned').textContent=m.assignedCnt+'명';
+  el('kpiAssignedSub').textContent=m.assignedSeats+'석 · 배정률 '+pct1(m.rate);
+  el('kpiUnassigned').textContent=m.unassignedCnt+'명';
+  el('kpiUnassignedSub').textContent=m.unassignedSeats+'석';
+  el('kpiUnassignedBox').className='kpi un'+(m.unassignedCnt?' active':'');
+  el('kpiTables').textContent=m.tables+'개';
+  el('kpiTablesSub').textContent='정원 '+m.capSum+'석 · '+layoutLabel();
+  el('kpiTablesBox').className='kpi'+(m.overCount?' bad':'');
+  var ws=warnings(), box=el('warnBox');
+  if(!ws.length){ box.innerHTML='<div class="wall-ok">✔ 모든 참석자가 좌석에 배정되었고 정원 초과가 없습니다.</div>'; return; }
+  box.innerHTML=ws.map(function(w){
+    var ic=w.kind==='over'?'⛔':(w.kind==='un'?'⚠':'ℹ');
+    return '<div class="witem '+w.kind+'"><span class="wi">'+ic+'</span><span>'+esc(w.text)+'</span></div>';
+  }).join('');
+}
+function guestRowHTML(a, sm){
+  var t=a.table? findTable(a.table):null;
+  var h='<div class="grow'+(a.id===selectedId?' sel':'')+(a.id===editingId?' editing':'')+(t?' assigned':'')+'" data-id="'+esc(a.id)+'" draggable="true">';
+  h+='<div class="gmain"><div class="gtop">';
+  h+='<span class="gname">'+esc(a.name)+'</span>';
+  h+='<span class="gtag '+GCLS[a.group]+'">'+esc(a.group)+'</span>';
+  h+='<span class="chip">'+a.party+'명</span>'+mealBadge(a.meal);
+  if(t) h+='<span class="gtbl">'+esc(t.name)+(sm[a.id]?' · '+sm[a.id]+'번':'')+'</span>';
+  else h+='<span class="gtbl none">미배정</span>';
+  h+='</div>'+(a.memo?'<div class="gmemo">'+esc(a.memo)+'</div>':'')+'</div>';
+  h+='<div class="gacts"><button type="button" class="ghost sm" data-gact="edit" data-id="'+esc(a.id)+'">수정</button>';
+  h+='<button type="button" class="ghost sm" data-gact="del" data-id="'+esc(a.id)+'">삭제</button></div></div>';
+  return h;
+}
+function renderGuests(){
+  var list=guestFiltered(), sm=seatMap();
+  el('guestCount').textContent=list.length+'명 표시 / 전체 '+state.attendees.length+'명';
+  var fd=filterDesc(), m=metrics();
+  el('guestSub').textContent=fd? ('조건: '+fd+' · 표시 '+list.length+'명') : ('전체 '+m.guests+'명 · 배정 '+m.assignedCnt+'명 · 미배정 '+m.unassignedCnt+'명');
+  var box=el('guestRows');
+  if(!list.length){
+    box.innerHTML='<p class="empty">'+(state.attendees.length? '조건에 맞는 참석자가 없습니다. 검색어나 필터를 바꿔 보세요.' : '저장된 참석자가 없습니다. [예시로 채워 보기]로 예시를 불러오거나 위 [참석자 추가]·[명단 일괄 붙여넣기]에서 첫 참석자를 넣어 보세요.')+'</p>';
+    return;
+  }
+  box.innerHTML=list.map(function(a){ return guestRowHTML(a, sm); }).join('');
+}
+function renderSelBar(){
+  var bar=el('selBar'); if(!bar) return;
+  var a=selectedId? findGuest(selectedId):null;
+  if(!a){ bar.hidden=true; return; }
+  bar.hidden=false;
+  var t=a.table? findTable(a.table):null;
+  el('selName').innerHTML='<b>선택: '+esc(a.name)+'</b> ('+esc(a.group)+' · '+a.party+'명'+(a.meal!=='일반'?' · '+esc(a.meal):'')+') — '+(t?'현재 ['+esc(t.name)+'] '+seatNo(a.id)+'번 · 다른 테이블을 클릭하면 이동':'배치할 테이블 카드를 클릭하세요');
+  el('selUnassign').hidden=!t;
+}
+function renderLayout(){
+  renderSelBar();
+  var m=metrics(), sm=seatMap(), layout=state.settings.layout;
+  el('tblCount').textContent='테이블 '+m.tables+'개 · 정원 '+m.capSum+'석';
+  var box=el('tblGrid');
+  if(!state.tables.length){
+    box.innerHTML='<p class="empty">아직 테이블이 없습니다. [+ 테이블 추가]로 첫 테이블을 만드세요. 테이블 이름과 정원(석)을 정하면 이곳에 카드가 나타납니다.</p>';
+    return;
+  }
+  box.innerHTML=state.tables.map(function(t, ti){
+    var mem=state.attendees.filter(function(a){ return a.table===t.id; });
+    var used=0; mem.forEach(function(a){ used+=a.party; });
+    var st = used>t.capacity? 'over' : (used===t.capacity? 'full':'ok');
+    var stTxt = st==='over'? ('초과 +'+(used-t.capacity)+'석') : (st==='full'? '만석' : ('여유 '+(t.capacity-used)+'석'));
+    var h='<div class="tcard '+(layout==='row'?'shape-row':'shape-round')+' '+st+(selectedId?' canassign':'')+'" data-table="'+esc(t.id)+'">';
+    h+='<div class="tchead"><span class="tshape">'+(ti+1)+'</span><div class="tcinfo"><b>'+esc(t.name)+'</b><small>'+layoutLabel()+' · 정원 '+t.capacity+'석</small></div>';
+    h+='<span class="occ '+st+'">'+used+'/'+t.capacity+'석</span></div>';
+    h+='<div class="occrow"><span class="st '+st+'">'+stTxt+'</span><span class="cnttxt">'+mem.length+'명 배정</span></div>';
+    if(mem.length){
+      h+='<div class="tchips">'+mem.map(function(a){
+        return '<div class="tchip '+GCLS[a.group]+(a.id===selectedId?' sel':'')+'" draggable="true" tabindex="0" role="button" data-att="'+esc(a.id)+'">'+
+          '<span class="tno">'+(sm[a.id]||'')+'</span><span class="tnm">'+esc(a.name)+'</span>'+
+          (a.party>1?'<span class="tpt">'+a.party+'명</span>':'')+
+          (a.meal!=='일반'?'<span class="tmi '+mealCls(a.meal)+'">'+esc(mealShort(a.meal))+'</span>':'')+
+          '<span class="tx" data-unassign="'+esc(a.id)+'" role="button" aria-label="'+esc(a.name)+' 배치 해제" title="배치 해제">×</span></div>';
+      }).join('')+'</div>';
+    } else {
+      h+='<div class="tempty">아직 배정된 참석자가 없습니다'+(selectedId?' — 이 카드를 클릭해 배정':'')+'</div>';
+    }
+    h+='<div class="tacts"><button type="button" class="ghost sm" data-tact="edit" data-id="'+esc(t.id)+'">이름·정원</button>';
+    h+='<button type="button" class="ghost sm" data-tact="del" data-id="'+esc(t.id)+'">삭제</button></div></div>';
+    return h;
+  }).join('');
+}
+function renderDataInfo(){
+  var d=el('dataInfo'); if(!d) return;
+  var m=metrics();
+  d.textContent='현재 참석자 '+m.guests+'명('+m.seats+'석) · 테이블 '+m.tables+'개(정원 '+m.capSum+'석) · 저장 위치: 이 브라우저 localStorage (서버 전송 없음)';
+}
+function renderAll(){
+  renderEvent(); renderPrintHint(); renderKpis(); renderGuests(); renderLayout(); renderDataInfo();
+}
+
+/* ---------- guest form ---------- */
+function resetForm(clearFilters){
+  editingId=null;
+  if(el('gName')) el('gName').value='';
+  if(el('gGroup')) el('gGroup').value='일반';
+  if(el('gParty')) el('gParty').value='1';
+  if(el('gMeal')) el('gMeal').value='일반';
+  if(el('gMemo')) el('gMemo').value='';
+  if(el('gName')) el('gName').classList.remove('bad');
+  if(el('formTitle')) el('formTitle').textContent='참석자 추가';
+  if(el('addBtn')) el('addBtn').textContent='참석자 추가';
+  if(el('cancelEdit')) el('cancelEdit').hidden=true;
+  if(clearFilters===true){ /* nothing */ }
+}
+function startEditGuest(id){
+  var a=findGuest(id); if(!a) return;
+  editingId=id; selectedId=null;
+  el('gName').value=a.name; el('gGroup').value=a.group; el('gParty').value=String(a.party); el('gMeal').value=a.meal; el('gMemo').value=a.memo;
+  el('gName').classList.remove('bad');
+  el('formTitle').textContent='참석자 수정'; el('addBtn').textContent='수정 저장'; el('cancelEdit').hidden=false;
+  renderGuests();
+  try{ el('guestFormWrap').scrollIntoView({behavior:'smooth',block:'center'}); }catch(err){}
+  el('gName').focus();
+  toast('['+a.name+'] 정보를 수정합니다');
+}
+function addOrSaveGuest(){
+  var name=el('gName').value.trim();
+  if(!name){ el('gName').classList.add('bad'); toast('성명을 입력하세요'); el('gName').focus(); return; }
+  el('gName').classList.remove('bad');
+  var group=has(GROUPS,el('gGroup').value)?el('gGroup').value:'일반';
+  var party=Math.max(1, Math.min(20, Math.round(Number(el('gParty').value))||1));
+  var meal=has(MEALS,el('gMeal').value)?el('gMeal').value:'일반';
+  var memo=el('gMemo').value.trim().slice(0,80);
+  if(editingId){
+    if(hasDup(name, group, editingId)){ toast('같은 이름·그룹의 참석자가 이미 있습니다'); return; }
+    var a=findGuest(editingId); if(!a){ editingId=null; resetForm(false); return; }
+    a.name=name; a.group=group; a.party=party; a.meal=meal; a.memo=memo;
+    editingId=null; resetForm(false); save(); renderAll(); toast('참석자 정보를 수정했습니다 ('+name+')');
+    return;
+  }
+  if(state.attendees.length>=MAX_ATTENDEES){ toast(DM.limit || ('참석자는 최대 '+MAX_ATTENDEES+'명까지 추가할 수 있습니다')); return; }
+  if(hasDup(name, group, null)){ toast('같은 이름·그룹의 참석자가 이미 있습니다 ('+name+' · '+group+')'); return; }
+  var rec=normAttendee({id:uid('a'), name:name, group:group, party:party, meal:meal, memo:memo, table:''});
+  state.attendees.push(rec); resetForm(false); save(); renderAll();
+  toast('참석자를 추가했습니다 ('+name+' · '+group+' · '+party+'명)');
+}
+function showUndo(msg, fn){
+  undoFn=fn;
+  el('undoBar').innerHTML='<div class="undobar"><span>'+esc(msg)+'</span><button type="button" class="ghost sm" id="undoBtn">되돌리기</button></div>';
+  el('undoBtn').addEventListener('click', function(){ var f=undoFn; undoFn=null; el('undoBar').innerHTML=''; clearTimeout(undoTimer); if(f) f(); });
+  clearTimeout(undoTimer);
+  undoTimer=setTimeout(function(){ undoFn=null; el('undoBar').innerHTML=''; }, 9000);
+}
+function deleteGuest(id){
+  var idx=-1; for(var i=0;i<state.attendees.length;i++){ if(state.attendees[i].id===id){ idx=i; break; } }
+  if(idx<0) return;
+  var a=state.attendees.splice(idx,1)[0];
+  if(editingId===id){ editingId=null; resetForm(false); }
+  if(selectedId===id) selectedId=null;
+  save(); renderAll();
+  toast('참석자를 삭제했습니다 ('+a.name+') — 9초 안에 [되돌리기]');
+  showUndo('참석자를 삭제했습니다 ('+a.name+')', function(){
+    state.attendees.splice(Math.min(idx,state.attendees.length),0,a);
+    save(); renderAll(); toast('삭제를 되돌렸습니다 ('+a.name+')');
+  });
+}
+
+/* ---------- selection & assignment ---------- */
+function toggleSelect(id){
+  if(!findGuest(id)) return;
+  selectedId=(selectedId===id)?null:id;
+  renderGuests(); renderLayout();
+}
+function assignToTable(aid, tid){
+  var a=findGuest(aid), t=findTable(tid); if(!a||!t) return;
+  if(a.table===tid){ toast('이미 ['+t.name+']에 배정되어 있습니다'); return; }
+  var prev=a.table? findTable(a.table):null;
+  a.table=tid; selectedId=null; save(); renderAll();
+  var used=tableUsed(tid);
+  var msg=(prev? '이동: '+a.name+' ('+prev.name+' → '+t.name+')' : '배정: '+a.name+' → '+t.name+' ('+used+'/'+t.capacity+'석)');
+  if(used>t.capacity) msg+=' · 정원 초과 (+'+(used-t.capacity)+'석)';
+  toast(msg);
+}
+function unassignGuest(aid){
+  var a=findGuest(aid); if(!a) return;
+  if(!a.table){ toast('이미 미배정 상태입니다'); return; }
+  var t=findTable(a.table);
+  a.table=''; if(selectedId===aid) selectedId=null; save(); renderAll();
+  toast('배치 해제: '+a.name+(t?' (['+t.name+'] → 미배정)':' → 미배정'));
+}
+function onTableClick(tid){
+  if(!selectedId){ toast('먼저 [참석자 명단]에서 참석자를 클릭(선택)한 뒤 테이블을 클릭하세요'); return; }
+  assignToTable(selectedId, tid);
+}
+
+/* ---------- bulk paste ---------- */
+function parseBulk(text){
+  var lines=String(text||'').replace(/\r/g,'').split('\n');
+  var out=[], headerChecked=false;
+  lines.forEach(function(ln){
+    var raw=String(ln||'').trim();
+    if(!raw) return;
+    var sep=raw.indexOf('\t')>=0? '\t' : ',';
+    var cells=raw.split(sep).map(function(c){ return c.trim(); });
+    if(!headerChecked){
+      headerChecked=true;
+      var h0=cells[0].replace(/\s+/g,'');
+      if(/^(성명|이름|name|참석자|참석자명)$/i.test(h0)) return;
+    }
+    var name=cells[0]||'';
+    if(!name) return;
+    var group=cells.length>1 && cells[1]? normalizeGroup(cells[1]) : '일반';
+    var party=1;
+    if(cells.length>2 && cells[2]){ var pn=parseInt(String(cells[2]).replace(/[^0-9]/g,''),10); if(pn>0) party=Math.max(1, Math.min(20, pn)); }
+    var meal=cells.length>3 && cells[3]? normalizeMeal(cells[3]) : '일반';
+    var memo=cells.length>4? cells.slice(4).join(sep==='\t'?' ':', ') : '';
+    out.push({name:name.slice(0,30), group:group, party:party, meal:meal, memo:memo.trim().slice(0,80)});
+  });
+  return out;
+}
+function addBulk(){
+  var recs=parseBulk(el('bulkText').value);
+  if(!recs.length){ toast('붙여넣은 내용에서 참석자를 찾지 못했습니다'); return; }
+  var added=0, dup=0, limitHit=false;
+  for(var i=0;i<recs.length;i++){
+    var r=recs[i];
+    if(state.attendees.length>=MAX_ATTENDEES){ limitHit=true; break; }
+    if(hasDup(r.name, r.group, null)){ dup++; continue; }
+    state.attendees.push(normAttendee({id:uid('a'), name:r.name, group:r.group, party:r.party, meal:r.meal, memo:r.memo, table:''}));
+    added++;
+  }
+  save(); renderAll();
+  el('bulkHint').textContent='붙여넣기 결과: 추가 '+added+'명'+(dup?' · 중복 건너뜀 '+dup+'명':'')+(limitHit?' · 한도에 걸려 남은 줄은 추가하지 못했습니다':'')+' · 현재 참석자 '+state.attendees.length+'명';
+  if(added) el('bulkText').value='';
+  var limMsg=DM.limit || ('최대 '+MAX_ATTENDEES+'명까지 추가할 수 있습니다');
+  var msg;
+  if(limitHit && added===0 && dup===0){ msg=limMsg; }
+  else { msg='참석자 '+added+'명을 추가했습니다'+(dup?' (중복 '+dup+'명 건너뜀)':''); if(limitHit) msg+=' · '+limMsg; }
+  toast(msg);
+}
+
+/* ---------- tables ---------- */
+function defaultCap(){ return state.settings.layout==='row'? 10 : 8; }
+function nextTableName(){
+  var layout=state.settings.layout;
+  if(layout==='row'){
+    var i=state.tables.length, letter=String.fromCharCode(65+(i%26));
+    var nm=letter+'열';
+    var n=1; while(state.tables.some(function(t){ return t.name===nm; })){ n++; nm=letter+'-'+n+'열'; }
+    return nm;
+  }
+  var k=state.tables.length+1, name=k+'번 테이블';
+  while(state.tables.some(function(t){ return t.name===name; })){ k++; name=k+'번 테이블'; }
+  return name;
+}
+function openTableForm(mode, id){
+  if(mode==='edit'){
+    var t=findTable(id); if(!t) return;
+    tblEditing=id; el('tblFormTitle').textContent='테이블 수정'; el('tblName').value=t.name; el('tblCap').value=String(t.capacity);
+  } else {
+    if(state.tables.length>=MAX_TABLES){ toast(DM.limitTbl || ('테이블은 최대 '+MAX_TABLES+'개까지 만들 수 있습니다')); return; }
+    tblEditing=null; el('tblFormTitle').textContent='새 테이블 추가'; el('tblName').value=nextTableName(); el('tblCap').value=String(defaultCap());
+  }
+  var r=capRange(state.settings.layout);
+  el('tblName').classList.remove('bad'); el('tblCap').classList.remove('bad');
+  el('tblFormHint').textContent='정원은 '+(state.settings.layout==='row'?'강당 열 2~30석':'원형 테이블 4~12석')+' 사이로 입력하세요. 정원(석)은 동반 인원을 포함한 좌석 수입니다.';
+  el('tblForm').hidden=false; el('tblName').focus();
+  try{ el('tblName').select(); }catch(err){}
+}
+function closeTableForm(){ el('tblForm').hidden=true; tblEditing=null; }
+function saveTableForm(){
+  var layout=state.settings.layout, r=capRange(layout);
+  var name=el('tblName').value.trim();
+  var cap=Math.round(Number(el('tblCap').value));
+  if(!name){ el('tblName').classList.add('bad'); toast('테이블 이름을 입력하세요'); el('tblName').focus(); return; }
+  el('tblName').classList.remove('bad');
+  if(!isFinite(cap) || cap<r[0] || cap>r[1]){ el('tblCap').classList.add('bad'); toast('정원은 '+r[0]+'~'+r[1]+'석 사이의 숫자로 입력하세요'); el('tblCap').focus(); return; }
+  el('tblCap').classList.remove('bad');
+  var dupTbl=state.tables.some(function(t){ return t.name===name && t.id!==tblEditing; });
+  if(dupTbl){ el('tblName').classList.add('bad'); toast('같은 이름의 테이블이 이미 있습니다'); return; }
+  if(tblEditing){
+    var t=findTable(tblEditing); if(!t){ closeTableForm(); return; }
+    t.name=name; t.capacity=cap; closeTableForm(); save(); renderAll(); toast('테이블을 수정했습니다 ('+name+' · 정원 '+cap+'석)');
+  } else {
+    if(state.tables.length>=MAX_TABLES){ toast(DM.limitTbl || ('테이블은 최대 '+MAX_TABLES+'개까지 만들 수 있습니다')); return; }
+    var nt=normTable({id:uid('t'), name:name, capacity:cap}, layout);
+    state.tables.push(nt); closeTableForm(); save(); renderAll(); toast('테이블을 추가했습니다 ('+name+' · 정원 '+cap+'석)');
+  }
+}
+function deleteTable(id){
+  var idx=tableIndexOf(id); if(idx<0) return;
+  var now=Date.now();
+  if(!tblDelArmed || tblDelArmed.id!==id || now-tblDelArmed.at>4000){
+    tblDelArmed={id:id, at:now};
+    toast('한 번 더 누르면 이 테이블을 삭제합니다 (배정된 참석자는 미배정으로 바뀝니다)');
+    renderLayout();
+    var btn=document.querySelector('#tblGrid .tcard[data-table="'+id+'"] button[data-tact="del"]');
+    if(btn) btn.textContent='정말 삭제? (한 번 더)';
+    var stamp=now;
+    setTimeout(function(){ if(tblDelArmed && tblDelArmed.at===stamp){ tblDelArmed=null; var b2=document.querySelector('#tblGrid .tcard[data-table="'+id+'"] button[data-tact="del"]'); if(b2) b2.textContent='삭제'; } }, 4200);
+    return;
+  }
+  tblDelArmed=null;
+  var t=state.tables.splice(idx,1)[0];
+  var prev=[];
+  state.attendees.forEach(function(a){ if(a.table===t.id){ prev.push(a.id); a.table=''; } });
+  if(tblEditing===t.id) closeTableForm();
+  save(); renderAll();
+  toast('테이블을 삭제했습니다 ('+t.name+') — 9초 안에 [되돌리기]');
+  showUndo('테이블을 삭제했습니다 ('+t.name+' · 참석자 '+prev.length+'명은 미배정으로)', function(){
+    state.tables.splice(Math.min(idx,state.tables.length),0,t);
+    state.attendees.forEach(function(a){ if(has(prev,a.id)) a.table=t.id; });
+    save(); renderAll(); toast('테이블 삭제를 되돌렸습니다 ('+t.name+')');
+  });
+}
+function setLayout(mode){
+  if(state.settings.layout===mode) return;
+  state.settings.layout=mode;
+  var r=capRange(mode), changed=0;
+  state.tables.forEach(function(t){ var c=Math.max(r[0], Math.min(r[1], t.capacity)); if(c!==t.capacity){ t.capacity=c; changed++; } });
+  if(tblEditing){ /* keep form, refresh hint below */ }
+  save(); renderAll();
+  toast('배치 형태: '+layoutLabel()+(mode==='round'?' (4~12석)':' (2~30석)')+(changed?' — 테이블 정원 '+changed+'개 조정':''));
+}
+
+/* ---------- print ---------- */
+function wmHTML(){ return WM? '<div class="pwm">'+esc(WM)+'</div>':''; }
+function buildPrintLayout(){
+  var sm=seatMap(), m=metrics(), layout=state.settings.layout, dc=dietCounts();
+  var h='<div class="pdoc">'+wmHTML();
+  h+='<h1>좌석 배치도</h1>';
+  h+='<div class="pmeta">'+esc(eventMeta())+' · '+layoutLabel()+' · 출력일 '+todayIso()+'</div>';
+  h+='<table class="psum"><tr><th>참석자</th><td>'+m.guests+'명 · '+m.seats+'석</td><th>배정 완료</th><td>'+m.assignedCnt+'명 · '+m.assignedSeats+'석</td><th>미배정</th><td>'+m.unassignedCnt+'명 · '+m.unassignedSeats+'석</td><th>테이블</th><td>'+m.tables+'개 · 정원 '+m.capSum+'석</td></tr></table>';
+  if(!state.tables.length){ h+='<p>배치된 테이블이 없습니다.</p>'; }
+  else{
+    h+='<div class="pgrid">';
+    state.tables.forEach(function(t, ti){
+      var mem=state.attendees.filter(function(a){ return a.table===t.id; });
+      var used=0; mem.forEach(function(a){ used+=a.party; });
+      var over=used>t.capacity;
+      h+='<div class="ptcard '+(layout==='round'?'shape-round':'shape-row')+(over?' over':'')+'">';
+      h+='<div class="pth"><span class="pshape">'+(ti+1)+'</span><b>'+esc(t.name)+'</b><span class="pocc">'+used+'/'+t.capacity+'석'+(over?' · 초과 +'+(used-t.capacity)+'석':'')+'</span></div>';
+      if(mem.length){
+        h+='<ol class="pmem">';
+        mem.forEach(function(a){
+          h+='<li><span class="pno">'+(sm[a.id]||'')+'</span><b>'+esc(a.name)+'</b><span class="pgrp">'+esc(a.group)+'</span>'+
+            (a.party>1?'<span class="pparty">'+a.party+'명</span>':'')+
+            (a.meal!=='일반'?'<span class="pmeal">'+esc(a.meal)+'</span>':'')+
+            (a.memo?'<span class="pmemo">'+esc(a.memo)+'</span>':'')+'</li>';
+        });
+        h+='</ol>';
+      } else { h+='<div class="pempty">배정된 참석자 없음</div>'; }
+      h+='</div>';
+    });
+    h+='</div>';
+  }
+  var un=state.attendees.filter(function(a){ return !a.table; });
+  if(un.length){
+    h+='<h2>미배정 참석자 ('+un.length+'명)</h2>';
+    h+='<table class="ptbl"><colgroup><col style="width:7%"><col style="width:14%"><col style="width:10%"><col style="width:7%"><col style="width:17%"><col style="width:45%"></colgroup>'+
+      '<thead><tr><th class="num">번호</th><th>성명</th><th>그룹</th><th class="num">인원</th><th>식사·알레르기</th><th>메모</th></tr></thead><tbody>';
+    un.forEach(function(a,i){
+      h+='<tr><td class="num">'+(i+1)+'</td><td><b>'+esc(a.name)+'</b></td><td>'+esc(a.group)+'</td><td class="num">'+a.party+'</td><td>'+(a.meal==='일반'?'':esc(a.meal))+'</td><td>'+esc(a.memo)+'</td></tr>';
+    });
+    h+='</tbody></table>';
+  }
+  h+='<p class="pfoot">참석자 '+m.guests+'명('+m.seats+'석) · 배정 완료 '+m.assignedCnt+'명('+m.assignedSeats+'석) · 미배정 '+m.unassignedCnt+'명('+m.unassignedSeats+'석)'+(m.overCount?' · 정원 초과 테이블 '+m.overCount+'개':'')+(dc.total?' · 식사·알레르기 주의 '+dc.total+'명':'')+' · 행사좌석킷 SeatPlanKit v1.0 · 이 문서는 브라우저에서 로컬로 생성되었습니다.</p>';
+  h+='</div>';
+  return h;
+}
+function buildPrintList(){
+  var list=listForPrint(), sm=seatMap(), m=metrics();
+  var sortNm=(state.settings.printSort==='table'?'테이블순':'가나다순');
+  var h='<div class="pdoc">'+wmHTML();
+  h+='<h1>참석자 안내 명단표</h1>';
+  h+='<div class="pmeta">'+esc(eventMeta())+' · 정렬: '+sortNm+' · 총 '+list.length+'명 · 출력일 '+todayIso()+'</div>';
+  if(list.length){
+    h+='<table class="ptbl"><colgroup><col style="width:6%"><col style="width:12%"><col style="width:8%"><col style="width:6%"><col style="width:16%"><col style="width:6%"><col style="width:15%"><col style="width:31%"></colgroup>'+
+      '<thead><tr><th class="num">번호</th><th>성명</th><th>그룹</th><th class="num">인원</th><th>테이블</th><th class="num">순번</th><th>식사·알레르기</th><th>메모</th></tr></thead><tbody>';
+    list.forEach(function(a,i){
+      var t=a.table? findTable(a.table):null;
+      h+='<tr><td class="num">'+(i+1)+'</td><td><b>'+esc(a.name)+'</b></td><td>'+esc(a.group)+'</td><td class="num">'+a.party+'</td><td>'+(t?esc(t.name):'<b>미배정</b>')+'</td><td class="num">'+(t?(sm[a.id]||''):'')+'</td><td>'+(a.meal==='일반'?'':esc(a.meal))+'</td><td>'+esc(a.memo)+'</td></tr>';
+    });
+    h+='</tbody></table>';
+  } else { h+='<p>표시할 참석자가 없습니다.</p>'; }
+  h+='<p class="pfoot">참석자 '+m.guests+'명('+m.seats+'석) · 배정 완료 '+m.assignedCnt+'명('+m.assignedSeats+'석) · 미배정 '+m.unassignedCnt+'명('+m.unassignedSeats+'석) · 행사좌석킷 SeatPlanKit v1.0 · 이 문서는 브라우저에서 로컬로 생성되었습니다.</p>';
+  h+='</div>';
+  return h;
+}
+function preparePrint(kind){
+  var h=(kind==='list')? buildPrintList() : buildPrintLayout();
+  el('printArea').innerHTML=h; return h;
+}
+function doPrint(kind){
+  var h=preparePrint(kind);
+  if(!h) return;
+  window.print();
+}
+
+/* ---------- CSV / JSON ---------- */
+function csvEsc(v){
+  if(v===null||v===undefined) return '';
+  if(typeof v==='number') return String(v);
+  var s=String(v);
+  if(/^[=+\-@\t\r]/.test(s)) s="'"+s;
+  if(/[",\n\r]/.test(s)) s='"'+s.replace(/"/g,'""')+'"';
+  return s;
+}
+function csvRow(arr){ return arr.map(csvEsc).join(','); }
+function sortByTableThenSeat(list){
+  var order={}; state.tables.forEach(function(t,i){ order[t.id]=i; });
+  return list.slice().sort(function(a,b){
+    var ta=a.table?(order[a.table]!=null?order[a.table]:900):1000, tb=b.table?(order[b.table]!=null?order[b.table]:900):1000;
+    if(ta!==tb) return ta-tb;
+    return state.attendees.indexOf(a)-state.attendees.indexOf(b);
+  });
+}
+function csvGuests(){
+  var list=sortByTableThenSeat(state.attendees), sm=seatMap();
+  var lines=[csvRow(['번호','성명','그룹','인원수','식사·알레르기','테이블','순번','메모'])];
+  list.forEach(function(a,i){
+    var t=a.table? findTable(a.table):null;
+    lines.push(csvRow([i+1, a.name, a.group, a.party, a.meal, t?t.name:'미배정', t?(sm[a.id]||''):'', a.memo]));
+  });
+  return lines.join('\r\n')+'\r\n';
+}
+function csvTables(){
+  var m=metrics(), sm=seatMap();
+  var lines=[csvRow(['테이블','형태','정원(석)','배정 인원(석)','배정 인원(명)','잔여(석)','상태','배정자'])];
+  state.tables.forEach(function(t){
+    var mem=state.attendees.filter(function(a){ return a.table===t.id; });
+    var used=0; mem.forEach(function(a){ used+=a.party; });
+    var status = used>t.capacity? ('정원 초과 +'+(used-t.capacity)) : (used===t.capacity? '만석' : ('여유 '+(t.capacity-used)));
+    var names=mem.map(function(a){ return a.name+(a.party>1?'('+a.party+')':''); }).join(', ');
+    lines.push(csvRow([t.name, layoutLabel(), t.capacity, used, mem.length, t.capacity-used, status, names]));
+  });
+  lines.push(csvRow(['합계', layoutLabel(), m.capSum, m.assignedSeats, m.assignedCnt, m.capSum-m.assignedSeats, m.overCount? ('정원 초과 '+m.overCount+'개') : '정원 내', '']));
+  return lines.join('\r\n')+'\r\n';
+}
+function downloadText(name, text, mime){
+  var blob=new Blob([text],{type:mime||'text/plain;charset=utf-8'});
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement('a'); a.href=url; a.download=name; a.style.display='none';
+  document.body.appendChild(a); a.click();
+  setTimeout(function(){ try{ a.parentNode.removeChild(a); }catch(err){} URL.revokeObjectURL(url); }, 600);
+}
+function backupObj(){
+  return {app:'seatplan', version:1, exportedAt:new Date().toISOString(),
+    event:{name:state.settings.eventName, date:state.settings.eventDate, place:state.settings.eventPlace, layout:state.settings.layout},
+    tables:state.tables, attendees:state.attendees, settings:state.settings};
+}
+function restoreJSON(text){
+  var o; try{ o=JSON.parse(text); }catch(err){ toast('JSON 파일을 읽을 수 없습니다'); return false; }
+  if(!o || o.app!=='seatplan' || !Array.isArray(o.attendees)){ toast('행사좌석킷 백업 파일이 아닙니다'); return false; }
+  var st=normSettings(o.settings || (o.event? {layout:o.event.layout, eventName:o.event.name, eventDate:o.event.date, eventPlace:o.event.place} : {}));
+  var tbs=(Array.isArray(o.tables)?o.tables:[]).filter(validTable).map(function(t){ return normTable(t, st.layout); });
+  var gs=(Array.isArray(o.attendees)?o.attendees:[]).filter(validAttendee).map(normAttendee);
+  if(DEMO){
+    if(tbs.length>MAX_TABLES) tbs=tbs.slice(0,MAX_TABLES);
+    if(gs.length>MAX_ATTENDEES) gs=gs.slice(0,MAX_ATTENDEES);
+  }
+  var ids=tbs.map(function(t){ return t.id; });
+  gs.forEach(function(a){ if(a.table && !has(ids,a.table)) a.table=''; });
+  state.tables=tbs; state.attendees=gs; state.settings=st;
+  editingId=null; selectedId=null; closeTableForm(); resetForm(false); syncEventInputs();
+  save(); renderAll();
+  toast('백업을 복원했습니다 (참석자 '+gs.length+'명 · 테이블 '+tbs.length+'개)');
+  return true;
+}
+function resetAll(){
+  try{ localStorage.removeItem(LS_GUESTS); localStorage.removeItem(LS_TABLES); localStorage.removeItem(LS_SET); }catch(err){}
+  state.attendees=[]; state.tables=[]; state.settings=defaultSettings();
+  editingId=null; selectedId=null; closeTableForm(); resetForm(false);
+  el('qName').value=''; el('fGroup').value=''; el('fAssign').value=''; el('fSort').value='reg';
+  if(el('bulkText')) el('bulkText').value='';
+  if(el('bulkHint')) el('bulkHint').textContent='그룹: VIP·가족·신랑측·신부측·거래처·일반 (모르면 일반). 식사: 일반·채식·갑각류·견과류·어린이·식사 안 함. 같은 이름·그룹은 중복으로 건너뜁니다.';
+  syncEventInputs(); renderAll();
+  toast(DM.reset || '전체 데이터를 삭제했습니다');
+}
+
+/* ---------- sample ---------- */
+var SAMPLE_TABLES=[
+  {id:'t1', name:'신랑·신부 가족', capacity:8, demo:1},
+  {id:'t2', name:'VIP 내빈', capacity:8, demo:1},
+  {id:'t3', name:'신랑측 친구', capacity:8, demo:1},
+  {id:'t4', name:'신부측 친구', capacity:8},
+  {id:'t5', name:'거래처·직장 동료', capacity:8},
+  {id:'t6', name:'일반 하객 1', capacity:8},
+  {id:'t7', name:'일반 하객 2', capacity:8}
+];
+var SAMPLE_ATTENDEES=[
+  {id:'a1', name:'김영수', group:'가족', party:2, meal:'일반', table:'t1', memo:'신랑 아버지·어머니', demo:1},
+  {id:'a2', name:'이순자', group:'가족', party:1, meal:'채식', table:'t1', memo:'신랑 어머니', demo:1},
+  {id:'a3', name:'박정호', group:'가족', party:2, meal:'일반', table:'t1', memo:'신부 아버지·어머니', demo:1},
+  {id:'a4', name:'박미숙', group:'가족', party:1, meal:'갑각류 알레르기', table:'t1', memo:'신부 어머니', demo:1},
+  {id:'a5', name:'김지민', group:'가족', party:1, meal:'일반', table:'t1', memo:'신랑 동생', demo:1},
+  {id:'a6', name:'김하늘', group:'가족', party:1, meal:'어린이', table:'t1', memo:'조카', demo:1},
+  {id:'a7', name:'최성민', group:'VIP', party:2, meal:'일반', table:'t2', memo:'신랑측 회사 대표', demo:1},
+  {id:'a8', name:'정우성', group:'VIP', party:1, meal:'일반', table:'t2', memo:'거래처 대표', demo:1},
+  {id:'a9', name:'한지민', group:'VIP', party:2, meal:'채식', table:'t2', memo:'신부측 대학 은사', demo:1},
+  {id:'a10', name:'오영식', group:'VIP', party:2, meal:'일반', table:'t2', memo:'시청 관계자', demo:1},
+  {id:'a11', name:'서은영', group:'VIP', party:1, meal:'식사 안 함', table:'t2', memo:'축사 후 식사 전 귀가', demo:1},
+  {id:'a12', name:'이도현', group:'신랑측', party:1, meal:'일반', table:'t3', memo:'고등학교 동창', demo:1},
+  {id:'a13', name:'강민수', group:'신랑측', party:2, meal:'일반', table:'t3', memo:'대학교 동기 · 연인 동반', demo:1},
+  {id:'a14', name:'윤서아', group:'신랑측', party:1, meal:'견과류 알레르기', table:'t3', memo:'대학 후배', demo:1},
+  {id:'a15', name:'김태양', group:'신랑측', party:1, meal:'일반', table:'t3', memo:'군대 동기'},
+  {id:'a16', name:'박도윤', group:'신랑측', party:2, meal:'일반', table:'t3', memo:'회사 동기'},
+  {id:'a17', name:'이예린', group:'신랑측', party:1, meal:'일반', table:'t3', memo:'신부 직장 후배'},
+  {id:'a18', name:'한수지', group:'신부측', party:2, meal:'일반', table:'t4', memo:'초등학교 친구'},
+  {id:'a19', name:'조은별', group:'신부측', party:1, meal:'채식', table:'t4', memo:'대학 동기'},
+  {id:'a20', name:'임채원', group:'신부측', party:1, meal:'일반', table:'t4', memo:'직장 동료'},
+  {id:'a21', name:'백지은', group:'신부측', party:2, meal:'갑각류 알레르기', table:'t4', memo:'유학 시절 친구'},
+  {id:'a22', name:'유나경', group:'신부측', party:1, meal:'일반', table:'t4', memo:'고등학교 동기'},
+  {id:'a23', name:'문지호', group:'신부측', party:2, meal:'어린이', table:'t4', memo:'자녀 동반'},
+  {id:'a24', name:'송재현', group:'거래처', party:2, meal:'일반', table:'t5', memo:'협력사 대표'},
+  {id:'a25', name:'김보람', group:'거래처', party:1, meal:'일반', table:'t5', memo:'거래처 영업팀'},
+  {id:'a26', name:'이승우', group:'거래처', party:2, meal:'채식', table:'t5', memo:'신랑 회사 팀장'},
+  {id:'a27', name:'유지원', group:'거래처', party:1, meal:'일반', table:'t5', memo:'신부 회사 팀장'},
+  {id:'a28', name:'장동훈', group:'거래처', party:2, meal:'식사 안 함', table:'t5', memo:'프로젝트 파트너'},
+  {id:'a29', name:'김미경', group:'일반', party:2, meal:'일반', table:'t6', memo:'신랑측 이모'},
+  {id:'a30', name:'박성훈', group:'일반', party:1, meal:'일반', table:'t6', memo:'신부측 삼촌'},
+  {id:'a31', name:'윤미래', group:'일반', party:2, meal:'채식', table:'t6', memo:'부모님 지인'},
+  {id:'a32', name:'정재민', group:'일반', party:1, meal:'일반', table:'t6', memo:'직장 상사 배우자'},
+  {id:'a33', name:'한선영', group:'일반', party:2, meal:'견과류 알레르기', table:'t6', memo:'이웃'},
+  {id:'a34', name:'김승현', group:'일반', party:2, meal:'일반', table:'t7', memo:'신부측 친척'},
+  {id:'a35', name:'이하은', group:'일반', party:1, meal:'일반', table:'t7', memo:'대학원 후배'},
+  {id:'a36', name:'박지민', group:'일반', party:1, meal:'어린이', table:'t7', memo:'친구 아들'},
+  {id:'a37', name:'최유진', group:'일반', party:2, meal:'일반', table:'t7', memo:'동호회 회원'},
+  {id:'a38', name:'정시우', group:'일반', party:1, meal:'일반', table:'', memo:'현장 접수', demo:1},
+  {id:'a39', name:'김나영', group:'일반', party:2, meal:'채식', table:'', memo:'현장 접수 예정'},
+  {id:'a40', name:'윤하늘', group:'신랑측', party:1, meal:'일반', table:'', memo:'당일 참석 여부 미정'}
+];
+function loadSample(){
+  var tbs=JSON.parse(JSON.stringify(SAMPLE_TABLES)).filter(function(t){ return !DEMO || t.demo; });
+  var gs=JSON.parse(JSON.stringify(SAMPLE_ATTENDEES)).filter(function(a){ return !DEMO || a.demo; });
+  var ids=tbs.map(function(t){ return t.id; });
+  gs.forEach(function(a){ if(a.table && !has(ids,a.table)) a.table=''; });
+  state.tables=tbs.map(function(t){ return normTable(t,'round'); });
+  state.attendees=gs.map(normAttendee);
+  state.settings={layout:'round', eventName:'김민준 ♥ 박서연 결혼식', eventDate:'2026-12-27', eventPlace:'그랜드웨딩홀 3층 그랜드홀', printSort:'name'};
+  editingId=null; selectedId=null; tblDelArmed=null; closeTableForm(); resetForm(false); syncEventInputs();
+  save(); renderAll();
+  toast(DM.sample || ('예시 데이터를 채웠습니다 (참석자 '+state.attendees.length+'명 · 테이블 '+state.tables.length+'개)'));
+}
+
+/* ---------- wiring ---------- */
+function wire(){
+  on('sample','click', function(){
+    var now=Date.now();
+    if(state.attendees.length>0 && now-sampleArmedAt>4000){
+      sampleArmedAt=now;
+      var st=sampleArmedAt;
+      toast('한 번 더 누르면 현재 명단·배치가 예시 데이터로 바뀝니다');
+      setTimeout(function(){ if(sampleArmedAt===st) sampleArmedAt=0; }, 4200);
+      return;
+    }
+    sampleArmedAt=0; loadSample();
+  });
+  on('evName','input', function(){ state.settings.eventName=el('evName').value; save(); });
+  on('evDate','change', function(){ state.settings.eventDate=el('evDate').value||todayIso(); save(); });
+  on('evPlace','input', function(){ state.settings.eventPlace=el('evPlace').value; save(); });
+  on('layoutRound','click', function(){ setLayout('round'); });
+  on('layoutRow','click', function(){ setLayout('row'); });
+
+  on('addBtn','click', addOrSaveGuest);
+  on('cancelEdit','click', function(){ editingId=null; resetForm(false); renderGuests(); toast('수정을 취소했습니다'); });
+  on('gName','input', function(){ el('gName').classList.remove('bad'); });
+  on('gName','keydown', function(ev){ if(ev.key==='Enter'){ ev.preventDefault(); el('gParty').focus(); } });
+  on('gMemo','keydown', function(ev){ if(ev.key==='Enter'){ ev.preventDefault(); addOrSaveGuest(); } });
+  on('guestRows','click', function(ev){
+    var b=ev.target.closest? ev.target.closest('button[data-gact]'):null;
+    if(b){ var id=b.getAttribute('data-id'); if(b.getAttribute('data-gact')==='edit') startEditGuest(id); else deleteGuest(id); return; }
+    var row=ev.target.closest? ev.target.closest('.grow'):null; if(!row) return;
+    toggleSelect(row.getAttribute('data-id'));
+  });
+  on('guestRows','dragstart', function(ev){
+    var row=ev.target.closest? ev.target.closest('.grow'):null; if(!row) return;
+    try{ ev.dataTransfer.setData('text/plain', row.getAttribute('data-id')); ev.dataTransfer.effectAllowed='move'; }catch(err){}
+  });
+  ['fGroup','fAssign','fSort'].forEach(function(id){ on(id,'change', renderGuests); });
+  on('qName','input', renderGuests);
+  on('qClear','click', function(){ el('qName').value=''; el('fGroup').value=''; el('fAssign').value=''; el('fSort').value='reg'; renderGuests(); el('qName').focus(); });
+  on('bulkAdd','click', addBulk);
+
+  on('tblAdd','click', function(){ openTableForm('add'); });
+  on('tblSave','click', saveTableForm);
+  on('tblCancel','click', function(){ closeTableForm(); });
+  on('tblGrid','click', function(ev){
+    var ua=ev.target.closest? ev.target.closest('[data-unassign]'):null;
+    if(ua){ unassignGuest(ua.getAttribute('data-unassign')); return; }
+    var act=ev.target.closest? ev.target.closest('button[data-tact]'):null;
+    if(act){ var id=act.getAttribute('data-id'); if(act.getAttribute('data-tact')==='edit') openTableForm('edit', id); else deleteTable(id); return; }
+    var chip=ev.target.closest? ev.target.closest('.tchip'):null;
+    if(chip){ toggleSelect(chip.getAttribute('data-att')); return; }
+    var card=ev.target.closest? ev.target.closest('.tcard'):null;
+    if(card){ onTableClick(card.getAttribute('data-table')); return; }
+  });
+  on('tblGrid','keydown', function(ev){
+    if(ev.key!=='Enter' && ev.key!==' ') return;
+    var chip=ev.target.closest? ev.target.closest('.tchip'):null;
+    if(chip && !(ev.target.closest('[data-unassign]'))){ ev.preventDefault(); toggleSelect(chip.getAttribute('data-att')); }
+  });
+  on('tblGrid','dragstart', function(ev){
+    var chip=ev.target.closest? ev.target.closest('.tchip'):null; if(!chip) return;
+    try{ ev.dataTransfer.setData('text/plain', chip.getAttribute('data-att')); ev.dataTransfer.effectAllowed='move'; }catch(err){}
+  });
+  on('tblGrid','dragover', function(ev){
+    var card=ev.target.closest? ev.target.closest('.tcard'):null; if(!card) return;
+    ev.preventDefault(); card.classList.add('dragover');
+  });
+  on('tblGrid','dragleave', function(ev){
+    var card=ev.target.closest? ev.target.closest('.tcard'):null; if(!card) return;
+    if(!card.contains(ev.relatedTarget)) card.classList.remove('dragover');
+  });
+  on('tblGrid','drop', function(ev){
+    var card=ev.target.closest? ev.target.closest('.tcard'):null; if(!card) return;
+    ev.preventDefault(); card.classList.remove('dragover');
+    var aid=''; try{ aid=ev.dataTransfer.getData('text/plain'); }catch(err){}
+    if(aid) assignToTable(aid, card.getAttribute('data-table'));
+  });
+  on('selClear','click', function(){ selectedId=null; renderGuests(); renderLayout(); });
+  on('selUnassign','click', function(){ if(selectedId) unassignGuest(selectedId); });
+  var dz=el('unassignDrop');
+  if(dz){
+    dz.addEventListener('dragover', function(ev){ ev.preventDefault(); dz.classList.add('dragover'); });
+    dz.addEventListener('dragleave', function(){ dz.classList.remove('dragover'); });
+    dz.addEventListener('drop', function(ev){ ev.preventDefault(); dz.classList.remove('dragover'); var aid=''; try{ aid=ev.dataTransfer.getData('text/plain'); }catch(err){} if(aid) unassignGuest(aid); });
+    dz.addEventListener('click', function(){ if(selectedId){ var a=findGuest(selectedId); if(a && a.table) unassignGuest(selectedId); } });
+  }
+
+  on('prLayout','click', function(){ doPrint('layout'); });
+  on('prList','click', function(){ doPrint('list'); });
+  on('printSort','change', function(){ state.settings.printSort=(el('printSort').value==='table'?'table':'name'); save(); renderPrintHint(); });
+  on('csvGuests','click', function(){ downloadText('좌석배치_참석자명단.csv', '\uFEFF'+csvGuests(), 'text/csv;charset=utf-8'); toast('참석자 명단 CSV를 저장했습니다'); });
+  on('csvTables','click', function(){ downloadText('좌석배치_테이블현황.csv', '\uFEFF'+csvTables(), 'text/csv;charset=utf-8'); toast('테이블 현황 CSV를 저장했습니다'); });
+  on('jsonSave','click', function(){ downloadText('좌석배치_백업.json', JSON.stringify(backupObj(), null, 2), 'application/json;charset=utf-8'); toast('JSON 백업을 저장했습니다'); });
+  on('jsonFile','change', function(ev){
+    var f=ev.target.files && ev.target.files[0]; if(!f) return;
+    var r=new FileReader();
+    r.onload=function(){ restoreJSON(String(r.result||'')); };
+    r.readAsText(f, 'utf-8');
+    ev.target.value='';
+  });
+  function resetClick(btn){
+    if(!btn) return;
+    var now=Date.now();
+    if(now-resetArmedAt>4000){
+      resetArmedAt=now;
+      if(!btn.dataset.orig) btn.dataset.orig=btn.textContent;
+      btn.textContent='한 번 더 누르면 전체 삭제됩니다';
+      var st=resetArmedAt;
+      setTimeout(function(){ if(resetArmedAt===st){ resetArmedAt=0; btn.textContent=btn.dataset.orig; } }, 4200);
+      toast('한 번 더 누르면 모든 명단·테이블이 삭제됩니다');
+      return;
+    }
+    resetArmedAt=0; btn.textContent=btn.dataset.orig; resetAll();
+  }
+  on('dataReset','click', function(){ resetClick(el('dataReset')); });
+  on('demoReset','click', function(){ resetClick(el('demoReset')); });
+  document.addEventListener('click', function(ev){
+    var lk=ev.target.closest? ev.target.closest('[data-lock]'):null;
+    if(lk){ ev.preventDefault(); toast(DM[lk.getAttribute('data-lock')]||'잠긴 기능입니다'); }
+  });
+}
+
+function init(){
+  load();
+  if(el('sample') && DEMO && DM.sampleBtn) el('sample').textContent=DM.sampleBtn;
+  wire();
+  syncEventInputs();
+  resetForm(false);
+  renderAll();
+}
+
+window.__SP__={
+  isDemo:function(){ return DEMO; },
+  state:function(){ return JSON.parse(JSON.stringify({attendees:state.attendees, tables:state.tables, settings:state.settings})); },
+  metrics:function(){ return metrics(); },
+  tableStats:function(){ return state.tables.map(function(t){ var mem=state.attendees.filter(function(a){ return a.table===t.id; }); var used=0; mem.forEach(function(a){ used+=a.party; }); return {id:t.id, name:t.name, capacity:t.capacity, used:used, count:mem.length, left:t.capacity-used, status: used>t.capacity?'over':(used===t.capacity?'full':'ok')}; }); },
+  warnings:function(){ return warnings(); },
+  diet:function(){ return dietCounts(); },
+  seatNo:function(id){ return seatNo(id); },
+  filtered:function(){ return guestFiltered().map(function(a){ return a.id; }); },
+  parseBulk:parseBulk,
+  sampleData:loadSample,
+  preparePrint:preparePrint,
+  buildCsv:function(kind){ return kind==='tables'? csvTables() : csvGuests(); },
+  backup:backupObj,
+  restoreText:restoreJSON,
+  limits:function(){ return {maxAttendees:MAX_ATTENDEES, maxTables:MAX_TABLES, demo:DEMO}; }
+};
+
+init();
+})();
+</script>
+<!--TB-FUNNEL-->
+<section class="tbf" id="tbFunnel" aria-label="정식판 구매 안내">
+<style>
+.tbf{max-width:1120px;margin:18px auto 0;padding:0 12px 8px;font-family:inherit;color:#0f1b2d;line-height:1.6;text-align:left}
+.tbf *{box-sizing:border-box}
+.tbf-card{border:1px solid #d9e3ee;border-radius:16px;background:#ffffff;padding:18px 16px;box-shadow:0 8px 22px rgba(15,27,45,.06)}
+.tbf-kicker{display:inline-block;font-size:12px;font-weight:800;color:#0e5b48;background:#e8f7f0;border:1px solid #bfe3d4;border-radius:999px;padding:4px 10px;margin:0 0 10px}
+.tbf h2{font-size:20px;line-height:1.3;margin:0 0 6px;letter-spacing:-.02em;color:#0f1b2d}
+.tbf-sub{font-size:13.5px;color:#475569;margin:0 0 12px}
+.tbf-trust{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:0;margin:0 0 14px}
+.tbf-trust li{font-size:12.5px;font-weight:700;color:#0f1b2d;background:#f3f7fb;border:1px solid #dbe5f0;border-radius:10px;padding:8px 10px;min-width:0;word-break:keep-all}
+.tbf-cmp{width:100%;border-collapse:collapse;margin:0 0 14px;font-size:12.5px;table-layout:fixed}
+.tbf-cmp th,.tbf-cmp td{border:1px solid #dbe5f0;padding:8px 8px;text-align:left;vertical-align:top;word-break:keep-all;overflow-wrap:anywhere}
+.tbf-cmp thead th{background:#f3f7fb;font-size:12px}
+.tbf-cmp th:first-child{width:24%}
+.tbf-cmp .win{background:#f1fbf6;font-weight:800;color:#0e5b48}
+.tbf-btns{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 8px}
+.tbf-btns a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 18px;border-radius:12px;font-size:14.5px;font-weight:900;text-decoration:none;text-align:center;line-height:1.35}
+.tbf-buy{flex:1 1 260px;background:#0e5b48;color:#ffffff !important}
+.tbf-alt{flex:1 1 160px;border:1px solid #c2d0dd;background:#ffffff;color:#0f1b2d !important}
+.tbf-note{font-size:11.5px;color:#64748b;margin:0}
+.tbf-faq{margin:14px 0 0;border-top:1px dashed #d9e3ee;padding-top:12px}
+.tbf-faq h3{font-size:15px;margin:0 0 6px;color:#0f1b2d}
+.tbf-faq details{border:1px solid #dbe5f0;border-radius:10px;padding:10px 12px;margin:6px 0;background:#fbfdff}
+.tbf-faq summary{font-size:13px;font-weight:800;cursor:pointer;color:#0f1b2d}
+.tbf-faq details p{font-size:12.5px;color:#475569;margin:6px 0 0}
+@media(max-width:600px){.tbf-trust{grid-template-columns:1fr}.tbf h2{font-size:18px}.tbf-cmp{font-size:11.5px}.tbf-cmp th,.tbf-cmp td{padding:6px 6px}}
+#tbSticky{position:fixed;left:0;right:0;bottom:0;z-index:9999;display:none;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid #d9e3ee;box-shadow:0 -6px 18px rgba(15,27,45,.12);font-family:inherit;text-align:left}
+#tbSticky.on{display:block}
+#tbSticky .in{max-width:1120px;margin:0 auto;display:flex;align-items:center;gap:8px}
+#tbSticky .tx{flex:1 1 auto;min-width:0;font-size:12px;line-height:1.35;color:#0f1b2d;font-weight:700;overflow:hidden;text-overflow:ellipsis}
+#tbSticky .tx b{display:block;font-size:13px;color:#0e5b48}
+#tbSticky a.go{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:10px;background:#0e5b48;color:#ffffff !important;font-size:13.5px;font-weight:900;text-decoration:none;white-space:nowrap}
+#tbSticky button.x{flex:0 0 auto;width:36px;height:44px;border:0;background:transparent;color:#64748b;font-size:18px;cursor:pointer}
+@media print{#tbSticky{display:none !important}}
+</style>
+<div class="tbf-card">
+  <span class="tbf-kicker">정식판 7,000원 · 1회 결제 · 평생 사용</span>
+  <h2>행사좌석킷 정식판 — 체험판에서 확인하셨다면, 이제 제한 없이 쓰세요.</h2>
+  <p class="tbf-sub">설치·회원가입 없이 파일 하나로 동작합니다. 체험판의 모든 제한이 풀리고, 결제 후 바로 내려받아 지금부터 계속 씁니다.</p>
+  <ul class="tbf-trust">
+    <li>✓ 결제 즉시 다운로드 (크티)</li>
+    <li>✓ 1회 결제 · 평생 사용</li>
+    <li>✓ 설치·회원가입 없음</li>
+    <li>✓ 입력 자료 서버 전송 0</li>
+  </ul>
+  <table class="tbf-cmp">
+    <thead><tr><th>비교</th><th>체험판 (무료)</th><th class="win">정식판 (7,000원)</th></tr></thead>
+    <tbody>
+      <tr><td>가격</td><td>0원</td><td class="win">7,000원 · 1회 결제</td></tr>
+      <tr><td>사용 기간</td><td>무제한</td><td class="win">평생 소장 (파일 1개)</td></tr>
+      <tr><td>기능 제한</td><td>일부 제한·체험판 표시</td><td class="win">모든 제한 해제</td></tr>
+      <tr><td>받는 방법</td><td>지금 이 페이지</td><td class="win">크티 결제 즉시 다운로드 · 코드마켓 평일 24시간 이내 전달</td></tr>
+      <tr><td>설치·회원가입</td><td>없음</td><td class="win">없음 (동일)</td></tr>
+    </tbody>
+  </table>
+  <div class="tbf-btns">
+    <a class="tbf-buy" href="https://ctee.kr/item/store/130795" target="_blank" rel="noopener">크티에서 구매 — 7,000원 (즉시 다운로드) →</a>
+    <a class="tbf-alt" href="https://code-market.kr/resources/행사좌석킷-결혼식-세미나-하객-좌석-배치와-a4-좌석-배치도-안내-명단표-인쇄-웹앱-xwjj" target="_blank" rel="noopener">코드마켓에서 보기</a>
+  </div>
+  <p class="tbf-note">크티: 결제 즉시 다운로드 · 코드마켓: 결제 확인 후 평일 24시간 이내 판매자 전달 · 문의·환불은 판매처 규정 기준입니다.</p>
+  <div class="tbf-faq"><h3>구매 전 자주 묻는 질문</h3><details><summary>정식판은 어떻게 받나요?</summary><p>크티에서는 결제 즉시 다운로드로 받고, 코드마켓에서는 결제 확인 후 평일 24시간 이내에 판매자가 전달합니다. 받은 파일 하나를 브라우저에서 열면 바로 씁니다.</p></details><details><summary>설치나 회원가입이 필요한가요?</summary><p>아니요. 설치·회원가입·로그인 없이 브라우저에서 파일 하나만 열면 됩니다.</p></details><details><summary>어떤 기기에서 쓸 수 있나요?</summary><p>PC·태블릿·휴대폰의 최신 브라우저에서 동작합니다. 현장에서 휴대폰으로 열어 바로 쓸 수 있습니다.</p></details><details><summary>입력한 자료는 서버로 전송되나요?</summary><p>아니요. 모든 계산과 처리는 지금 쓰는 브라우저 안에서만 이루어지고 서버로 전송되지 않습니다.</p></details><details><summary>결제 후 환불·문의는 어떻게 하나요?</summary><p>결제·환불은 판매처(크티·코드마켓)의 규정에 따르며, 상품 문의는 판매처 메시지로 남겨 주세요.</p></details></div>
+</div>
+</section>
+<!--/TB-FUNNEL-->
+
+<!--TB-SIBLINGS-->
+<section class="tbsib" id="siblings" aria-label="함께 쓰는 무료 도구">
+  <h2>함께 쓰는 무료 도구</h2>
+  <p class="tbsib-lead">같이 쓰면 좋은 업무 도구입니다. 모두 설치·회원가입 없이 브라우저에서만 동작하고, 입력한 내용은 서버로 전송되지 않습니다.</p>
+  <div class="tbsib-grid">
+    <a class="tbsib-item" href="https://ellootools.com/quotekit-demo/" target="_blank" rel="noopener"><b>견적킷 QuoteKit</b><span>시공·인테리어 견적서 — 원가·마진·부가세·한글 금액과 A4 견적서 PDF</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/launchcheck/" target="_blank" rel="noopener"><b>LaunchCheck</b><span>출시 전 개인정보 처리방침·AI 고지 초안과 점검 결과</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/receiptkit/" target="_blank" rel="noopener"><b>영수증킷 ReceiptKit</b><span>영수증·카드내역을 경비 CSV로 — 계약서 위험 조항도 표시</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/fieldlog/" target="_blank" rel="noopener"><b>현장로그 FieldLog</b><span>현장 사진을 넣으면 사진+설명이 정리된 A4 작업일지 PDF</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/shiftcheck/" target="_blank" rel="noopener"><b>ShiftCheck</b><span>3교대 근무표의 중복·최소 휴식·주휴 위반을 브라우저에서 검사</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/yearend-kit/" target="_blank" rel="noopener"><b>연말정산 서류 취합</b><span>직원별 제출 현황과 독촉 문구 — 주민등록번호·금액 저장 없음</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/bidmargin/" target="_blank" rel="noopener"><b>낙찰계산킷 BidMargin Kit</b><span>경매 입찰 전 실질 총매입원가·취득세·최대 입찰가 계산</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/sellerpick/" target="_blank" rel="noopener"><b>셀러픽킷 SellerPick Kit</b><span>상품명 SEO·썸네일 규격·마진·손익분기 ROAS·상품 CSV 정리</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/datapick/" target="_blank" rel="noopener"><b>데이터픽킷 DataPick Kit</b><span>SEO 점검·표 추출·CSV 병합·PDF 병합과 텍스트 추출</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/orderkit/" target="_blank" rel="noopener"><b>발주변환킷 OrderKit</b><span>의뢰사 주문 표를 5대 택배사 CSV로 — 합포장·수식 방어</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/sessionkit/" target="_blank" rel="noopener"><b>회차킷 SessionKit</b><span>학원·필라테스 수강권 회차·출결·홀딩·미납 관리</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/subtitlekit/" target="_blank" rel="noopener"><b>자막픽킷 SubtitlePick Kit</b><span>SRT·VTT 자막 오류 진단·싱크·줄바꿈·용어 일괄 치환</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/adcheck/" target="_blank" rel="noopener"><b>협찬검수킷 AdCheckKit</b><span>공정위 표시 문구·위험 표현 87종·UTM/QR·해시태그 검수</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/rentkit/" target="_blank" rel="noopener"><b>임대정산킷 RentKit</b><span>호실 계약·관리비 안분·월세 수납·퇴실 정산 — 개인 임대인</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/laborcheck/" target="_blank" rel="noopener"><b>노무계약킷 LaborCheckKit</b><span>주휴·연차·퇴직금·4대보험 실수령·표준근로계약서 A4 인쇄</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/detailcut/" target="_blank" rel="noopener"><b>상세컷킷 DetailCutKit</b><span>상세페이지 긴 이미지 자동 분할·여백 트리밍·용량 최적화</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/clubsplit/" target="_blank" rel="noopener"><b>총무정산킷 ClubSplitKit</b><span>동호회·모임 회비·지출 더치페이·미납 독촉문·A4 정산표</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/lessonroll/" target="_blank" rel="noopener"><b>회차출결킷 LessonRollKit</b><span>공부방·PT·미용실 회차권 차감·보강·재등록 문자</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/freebill/" target="_blank" rel="noopener"><b>프리랜서정산킷 FreeBillKit</b><span>3.3% 원천징수·분할 입금·미수금 독촉·A4 견적서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/sitedoc/" target="_blank" rel="noopener"><b>현장공무킷 SiteDocKit</b><span>작업일보·일용직 노무비(15만 원 공제)·자재검수·A4 사진대지</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/menumargin/" target="_blank" rel="noopener"><b>메뉴마진킷 MenuMarginKit</b><span>카페·음식점 메뉴 원가·배달 수수료 반영 실마진과 목표 마진 역산</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/shiftroster/" target="_blank" rel="noopener"><b>교대근무킷 ShiftRosterKit</b><span>3교대 근무표·주휴·야간·연장수당·4대보험·A4 급여명세서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/receipt2csv/" target="_blank" rel="noopener"><b>Receipt2CSV (EN)</b><span>영수증 사진을 QuickBooks·Xero용 CSV로 바꾸는 글로벌 도구</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/importmargin/" target="_blank" rel="noopener"><b>직구마진킷 ImportMarginKit</b><span>해외구매대행 원가·관세·부가세·마켓 수수료·마진 계산</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/docform/" target="_blank" rel="noopener"><b>서식문서킷 DocFormKit</b><span>재직·경력·퇴직증명서·위임장·차용증·합의서 12종 A4 문서 즉시 인쇄</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/aptadmin/" target="_blank" rel="noopener"><b>단지관리킷 AptAdminKit</b><span>아파트 시설점검·하자보수·장기수선충당금·비교견적·A4 보고서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/revisit/" target="_blank" rel="noopener"><b>예약리콜킷 RevisitKit</b><span>미용실·네일 1인샵 시술 주기 리콜·정액권 잔액·카톡 문구 관리</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/localpdf/" target="_blank" rel="noopener"><b>로컬PDF킷 LocalPDFKit</b><span>PDF 합치기·나누기·회전·워터마크·이미지 PDF — 서버 업로드 0</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/cardnews/" target="_blank" rel="noopener"><b>카드뉴스킷 CardNewsKit</b><span>1080×1080·1080×1350 인스타·블로그 카드뉴스 제작과 PNG·ZIP 저장</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/biztrip/" target="_blank" rel="noopener"><b>출장경비킷 BizTripKit</b><span>출장 유류비·통행료·숙박·식대 정산과 A4 지출결의서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/giftledger/" target="_blank" rel="noopener"><b>경조사맞교환킷 GiftLedgerKit</b><span>축의금·부의금 장부, 사람별 주고받은 내역 검색과 내 행사 정산</span></a>
+  </div>
+  <style>
+.tbsib{max-width:1120px;margin:22px auto 0;padding:0 12px 40px;font-family:inherit;color:#1c2230}
+.tbsib h2{font-size:15px;margin:0 0 6px;color:#1c2230}
+.tbsib .tbsib-lead{font-size:12.5px;color:#6b7689;line-height:1.6;margin:0 0 10px}
+.tbsib .tbsib-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tbsib a.tbsib-item{display:block;min-width:0;border:1px solid #dfe4ee;border-radius:12px;background:#fff;padding:11px 13px;text-decoration:none;color:inherit}
+.tbsib a.tbsib-item:hover,.tbsib a.tbsib-item:focus-visible{border-color:#2f4b7c}
+.tbsib a.tbsib-item b{display:block;font-size:13.5px;line-height:1.35;color:#1c2230}
+.tbsib a.tbsib-item span{display:block;font-size:12px;line-height:1.55;color:#6b7689;margin-top:2px}
+@media(max-width:560px){.tbsib .tbsib-grid{grid-template-columns:1fr}}
+</style>
+</section>
+<!--/TB-SIBLINGS-->
+
+
+<div id="tbSticky" role="complementary" aria-label="정식판 구매">
+  <div class="in">
+    <div class="tx">행사좌석킷 정식판<b>7,000원 · 결제 즉시 다운로드</b></div>
+    <a class="go" href="https://ctee.kr/item/store/130795" target="_blank" rel="noopener">정식판 구매 →</a>
+    <button class="x" type="button" aria-label="닫기">×</button>
+  </div>
+</div>
+<script>
+(function(){
+  try{
+    var bar=document.getElementById('tbSticky'); if(!bar) return;
+    var closed=false;
+    var xb=bar.querySelector('.x'); if(xb) xb.addEventListener('click',function(){closed=true;bar.classList.remove('on');});
+    function vis(el){ if(!el) return false; var r=el.getBoundingClientRect(); return r.top < window.innerHeight && r.bottom > 0; }
+    function upd(){
+      if(closed){return;}
+      var y=window.scrollY||document.documentElement.scrollTop||0;
+      var show=(y>420) && !vis(document.getElementById('tbFunnel')) && !vis(document.getElementById('notify'));
+      if(show) bar.classList.add('on'); else bar.classList.remove('on');
+    }
+    window.addEventListener('scroll',upd,{passive:true});
+    window.addEventListener('resize',upd);
+    upd();
+  }catch(e){}
+})();
+</script>
+<!--/TB-STICKY-->
+
+<!--ELLOO-BRAND-FOOTER-->
+<style>@media print{#ellooBrandFooter{display:none!important}}</style>
+<div id="ellooBrandFooter" style="max-width:1120px;margin:18px auto 0;padding:14px 14px 20px;border-top:1px solid #e2e8f0;color:#64748b;font-family:system-ui,-apple-system,'Malgun Gothic','Apple SD Gothic Neo',sans-serif;font-size:12.5px;line-height:1.7;text-align:center">
+  <b style="color:#0f172a">엘루툴즈 (Elloo Tools)</b> · 공식 사이트 <a href="https://ellootools.com" style="color:#0e5b48;font-weight:700;text-decoration:underline">ellootools.com</a> · 문의 <a href="mailto:ellootools@gmail.com" style="color:#0e5b48;text-decoration:underline">ellootools@gmail.com</a>
+</div>
+<!--/ELLOO-BRAND-FOOTER-->
+</body>
+</html>

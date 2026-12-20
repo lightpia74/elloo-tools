@@ -1,0 +1,1397 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>회차킷 — 수강권 회차·출결·홀딩·미납 관리 (SessionKit)</title>
+<meta name="description" content="학원·필라테스·요가·공방·1인 과외·PT 스튜디오의 수강권 회차, 1클릭 출석 차감, 홀딩 시 만료일 자동 연장, 잔여 2회·만료 D-7·미납 알림문, 월별 출석·매출과 CSV·JSON 백업까지 한 파일에서. 설치·회원가입 없이 브라우저에서만 동작합니다.">
+<style>
+  :root{--ink:#0f1f2e;--ink2:#3a4e60;--muted:#6a7c8c;--line:#dbe4ec;--line2:#c3d1dd;--bg:#f1f5f8;--card:#fff;
+    --accent:#0b6b5e;--accent2:#08544a;--accent-soft:#e4f4f0;--ink-soft:#eef3f7;
+    --ok:#0f7b4f;--okbg:#e6f6ee;--warn:#9a5405;--warnbg:#fdf1e1;--bad:#b42318;--badbg:#fdecea;--info:#1d4ed8;--infobg:#e8efff;
+    --shadow:0 1px 2px rgba(16,32,46,.05),0 10px 26px rgba(16,32,46,.06)}
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-text-size-adjust:100%;word-break:keep-all;overflow-wrap:break-word}
+  table.tbl td,.al pre,#toastMsg,.nm b,.ps b{word-break:break-word;overflow-wrap:anywhere}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 12px 90px}
+  a{color:var(--accent)}
+  header.top{background:linear-gradient(135deg,#07231f 0%,#0b4a41 55%,#0b6b5e 100%);color:#fff;padding:16px 12px}
+  header.top .wrap{padding:0;max-width:1156px}
+  .brandline{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .brand{display:inline-block;font-size:12.5px;font-weight:900;color:#083f37;background:#fff;border-radius:7px;padding:3px 9px;letter-spacing:.02em}
+  .branden{font-size:11.5px;font-weight:800;color:#b6ddd4;letter-spacing:.05em}
+  .ver{font-size:10.5px;font-weight:800;color:#d8f2ec;background:rgba(255,255,255,.15);border-radius:999px;padding:2px 8px}
+  header.top h1{font-size:21px;margin:8px 0 5px;letter-spacing:-.02em;line-height:1.3}
+  .lead{font-size:13px;color:#cfe8e2;margin:0;line-height:1.65;max-width:900px}
+  .lead b{color:#fff}
+  .toprow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:11px}
+  header.top button.primary{background:#fff;border-color:#fff;color:#083f37}
+  header.top button.primary:hover{background:#eefaf6}
+  header.top button.ghost{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.35);color:#fff}
+  .privacy{display:inline-block;font-size:12px;font-weight:800;color:#c7f5e5;background:rgba(255,255,255,.12);border-radius:999px;padding:4px 10px}
+  .quickstart{margin-top:10px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#e0f2ed;border-radius:10px;padding:8px 12px;font-size:12.5px;line-height:1.6}
+  .quickstart b{color:#fff;margin-right:6px}
+  .why{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+  .why div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:8px 10px;min-width:0}
+  .why b{display:block;font-size:12.5px;color:#fff;font-weight:900}
+  .why span{display:block;font-size:11px;color:#c9e7e0;line-height:1.5;margin-top:2px}
+  .disc{font-size:11.5px;color:#7a5a12;background:#fff8e6;border:1px solid #efd48a;border-radius:8px;padding:7px 10px;line-height:1.55;margin:10px 0 0}
+  header.top .disc{color:#ffe9b8;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18)}
+  .jump{display:flex;gap:6px;overflow-x:auto;padding:10px 0 2px;margin:0 -2px;scrollbar-width:thin}
+  .jump a{flex:0 0 auto;font-size:12.5px;font-weight:800;color:var(--ink2);background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px;text-decoration:none}
+  .jump a:hover,.jump a:focus-visible{border-color:var(--accent);color:var(--accent)}
+  .card{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0;box-shadow:var(--shadow)}
+  h2{font-size:15.5px;margin:0 0 4px;letter-spacing:-.01em}
+  h2 .cnt{font-size:12px;font-weight:800;color:var(--muted);margin-left:6px}
+  .sechd{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+  .sechd p{font-size:12.5px;color:var(--muted);line-height:1.6;margin:2px 0 0;max-width:760px}
+  .kpi{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:0}
+  .kpi .k{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;box-shadow:var(--shadow);min-width:0}
+  .kpi .k span{display:block;font-size:11.5px;font-weight:800;color:var(--muted)}
+  .kpi .k b{display:block;font-size:21px;font-weight:900;letter-spacing:-.03em;margin-top:3px;font-variant-numeric:tabular-nums}
+  .kpi .k i{display:block;font-style:normal;font-size:11px;color:var(--muted);font-weight:700;margin-top:2px}
+  .kpi .k.low b{color:var(--warn)}
+  .kpi .k.bad b{color:var(--bad)}
+  .kpi .k.money b{color:var(--accent)}
+  .toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:2px 0 10px}
+  input[type=text],input[type=tel],input[type=number],input[type=date],input[type=month],select,textarea{width:100%;font:inherit;font-size:14px;padding:9px 10px;border:1px solid var(--line2);border-radius:9px;background:#fff;color:var(--ink);min-width:0}
+  textarea{font-size:13px;line-height:1.55;resize:vertical}
+  select{appearance:auto}
+  input:focus-visible,button:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  button{font:inherit;font-weight:800;border-radius:10px;border:1px solid var(--line2);background:#fff;color:var(--ink);padding:9px 13px;cursor:pointer;min-height:40px}
+  button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  button.primary:hover{background:var(--accent2)}
+  button.ghost{background:#fff}
+  button.sm{min-height:32px;padding:4px 9px;font-size:12px;border-radius:8px}
+  button.big{min-height:44px;padding:10px 17px;font-size:14px}
+  button:active{transform:translateY(1px)}
+  button:disabled{opacity:.45;cursor:not-allowed}
+  .field{min-width:0}
+  .field label{display:block;font-size:12px;font-weight:800;color:var(--ink2);margin-bottom:4px}
+  .grow{flex:1 1 200px;min-width:0}
+  .hint{font-size:12px;color:var(--muted);line-height:1.6;margin:8px 0 0}
+  .chips{display:flex;gap:6px;flex-wrap:wrap}
+  .chip{font-size:12.5px;font-weight:800;border-radius:999px;padding:6px 12px;min-height:32px;border:1px solid var(--line2);background:#fff;color:var(--ink2)}
+  .chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+  .chip .n{opacity:.75;font-weight:800;margin-left:4px}
+  .tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:12px}
+  table.tbl{border-collapse:collapse;width:100%;font-size:13px}
+  table.tbl th{background:#f7fafc;border-bottom:1px solid var(--line);font-size:11.5px;color:var(--muted);font-weight:900;text-align:left;padding:9px 10px;white-space:nowrap}
+  table.tbl td{border-bottom:1px solid #eef3f7;padding:9px 10px;vertical-align:middle}
+  table.tbl tr:last-child td{border-bottom:0}
+  table.tbl tr.warnrow td{background:#fffdf7}
+  .nm b{display:block;font-size:13.5px;font-weight:900}
+  .nm i{display:block;font-style:normal;font-size:11.5px;color:var(--muted);font-weight:700;margin-top:1px}
+  .ps b{display:block;font-size:13px;font-weight:800}
+  .ps span{display:block;font-size:11.5px;color:var(--muted);font-weight:700}
+  .bar{height:6px;border-radius:99px;background:#e9eff4;overflow:hidden;margin-bottom:4px;min-width:64px}
+  .bar i{display:block;height:100%;background:var(--accent);border-radius:99px}
+  .bar b{font-weight:900}
+  .bar.low i{background:#d98324}
+  .bar.none i{background:#c9d3dc}
+  .num{font-variant-numeric:tabular-nums;font-weight:800;white-space:nowrap}
+  .sub{font-size:11.5px;color:var(--muted);font-weight:700}
+  .tag{display:inline-block;font-size:11px;font-weight:900;border-radius:999px;padding:2px 8px;white-space:nowrap}
+  .tag.paid{background:var(--okbg);color:var(--ok)}
+  .tag.unpaid{background:var(--badbg);color:var(--bad)}
+  .tag.partial{background:var(--warnbg);color:var(--warn)}
+  .tags{display:flex;gap:4px;flex-wrap:wrap}
+  .badge{display:inline-block;font-size:11px;font-weight:900;border-radius:999px;padding:2px 8px;white-space:nowrap}
+  .badge.low{background:var(--warnbg);color:var(--warn)}
+  .badge.exp{background:var(--warnbg);color:var(--warn)}
+  .badge.expired{background:var(--badbg);color:var(--bad)}
+  .badge.unpaid{background:var(--badbg);color:var(--bad)}
+  .badge.hold{background:var(--infobg);color:var(--info)}
+  .badge.ok{background:var(--okbg);color:var(--ok)}
+  .act{white-space:nowrap;text-align:right}
+  .act .sm+.sm{margin-left:4px}
+  .cf td{background:#f6fbf9;border-bottom:1px solid var(--line)}
+  .cfbox{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:12.5px;font-weight:700;color:var(--ink2)}
+  .cfbox .cfq{font-weight:900;color:var(--ink)}
+  .cfbox .cfw{color:var(--bad);font-weight:900}
+  .cfbox .cfh{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-left:auto}
+  .cfbox input[type=date]{width:150px;padding:5px 8px;font-size:12.5px;min-height:32px}
+  .cfbox input[type=number]{width:74px;padding:5px 8px;font-size:12.5px;min-height:32px}
+  .empty{text-align:center;padding:26px 12px;color:var(--muted);font-size:13px;line-height:1.7}
+  .empty b{display:block;color:var(--ink);font-size:14px;margin-bottom:4px}
+  .alertgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .al{border:1px solid var(--line);border-radius:12px;padding:11px 12px;background:#fbfdfe;min-width:0}
+  .al .ah{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+  .al .ah b{font-size:13px;font-weight:900}
+  .al .ah .who{font-size:12px;color:var(--muted);font-weight:700}
+  .al pre{margin:0;white-space:pre-wrap;font-family:inherit;font-size:12.5px;line-height:1.65;color:var(--ink2);background:#fff;border:1px solid var(--line);border-radius:9px;padding:9px 10px;max-height:190px;overflow:auto}
+  .al .ab{display:flex;gap:6px;align-items:center;margin-top:8px;flex-wrap:wrap}
+  .al .sent{font-size:11.5px;color:var(--ok);font-weight:800}
+  .mgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+  .mgrid .k{background:#f7fafc;border:1px solid var(--line);border-radius:11px;padding:10px 12px;min-width:0}
+  .mgrid .k span{display:block;font-size:11.5px;font-weight:800;color:var(--muted)}
+  .mgrid .k b{display:block;font-size:19px;font-weight:900;margin-top:2px;font-variant-numeric:tabular-nums}
+  .dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+  .dl button{width:100%}
+  .lockcard{margin-top:10px;border:1px dashed #c9b27a;background:#fffdf4;border-radius:11px;padding:10px 12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .lockcard .lk-t{flex:1 1 260px;min-width:0}
+  .lockcard b{font-size:12.5px;font-weight:900;color:#7a5a12}
+  .lockcard span{display:block;font-size:11.5px;color:#8a6a1f;line-height:1.55;margin-top:2px}
+  .demo-banner{font-size:12.5px;color:#7a4b00;background:#fff7e0;border:1px solid #eccd8a;border-radius:11px;padding:10px 12px;line-height:1.65;margin-top:12px}
+  .demo-banner b{color:#5f3a00}
+  .demo-banner a{color:#7a4b00;font-weight:900}
+  .notify{margin-top:10px;border:1px solid var(--line);border-radius:11px;padding:11px 12px;background:#fbfdfe}
+  .notify .nt{font-size:13px;font-weight:900}
+  .notify p{font-size:12px;color:var(--muted);line-height:1.6;margin:3px 0 8px}
+  .notify .nrow{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}
+  .notify .field{flex:1 1 180px}
+  #toast{position:fixed;left:50%;bottom:18px;transform:translate(-50%,20px);max-width:min(560px,calc(100vw - 24px));background:#0b2d27;color:#fff;border-radius:12px;padding:11px 13px;font-size:13px;font-weight:700;line-height:1.5;box-shadow:0 16px 40px rgba(2,20,16,.35);opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;z-index:60;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  #toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+  #toast .tb{flex:1 1 200px;min-width:0}
+  #toast button{min-height:30px;padding:3px 10px;font-size:12px;background:#fff;border-color:#fff;color:#0b2d27}
+  #toast.warn{background:#5b3a05}
+  .modal-bg{position:fixed;inset:0;background:rgba(9,26,22,.55);display:none;align-items:flex-start;justify-content:center;padding:18px 10px;overflow:auto;z-index:70}
+  .modal-bg.on{display:flex}
+  .modal{background:#fff;border-radius:16px;width:100%;max-width:620px;padding:16px;box-shadow:0 30px 80px rgba(4,20,16,.35)}
+  .modal h3{font-size:15px;margin:0 0 3px}
+  .modal .mh p{font-size:12px;color:var(--muted);margin:0 0 10px}
+  .frm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .frm .full{grid-column:1/-1}
+  .frm .field label{font-size:11.5px}
+  .mfoot{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;align-items:center}
+  .mfoot .sp{flex:1}
+  .err{font-size:12px;color:var(--bad);font-weight:800;margin-top:8px;min-height:16px}
+  .note{font-size:12px;color:var(--muted);line-height:1.65;margin:6px 0 0}
+  .foot{margin-top:18px;font-size:11.5px;color:var(--muted);line-height:1.7;text-align:center}
+  .tbsib{max-width:1120px;margin:22px auto 0;padding:0 12px 40px;color:var(--ink)}
+  .tbsib h2{font-size:15px;margin:0 0 6px}
+  .tbsib .tbsib-lead{font-size:12.5px;color:var(--muted);line-height:1.6;margin:0 0 10px}
+  .tbsib .tbsib-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .tbsib a.tbsib-item{display:block;min-width:0;border:1px solid var(--line);border-radius:12px;background:#fff;padding:11px 13px;text-decoration:none;color:inherit}
+  .tbsib a.tbsib-item:hover,.tbsib a.tbsib-item:focus-visible{border-color:var(--accent)}
+  .tbsib a.tbsib-item b{display:block;font-size:13.5px;line-height:1.35}
+  .tbsib a.tbsib-item span{display:block;font-size:12px;line-height:1.55;color:var(--muted);margin-top:2px}
+  #printArea{display:none}
+  @media(max-width:980px){.kpi{grid-template-columns:repeat(3,minmax(0,1fr))}.alertgrid{grid-template-columns:1fr}.why{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:720px){
+    .kpi{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .mgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .tblwrap{border:0;border-radius:0;overflow:visible}
+    table.tbl,table.tbl tbody,table.tbl tr,table.tbl td{display:block;width:100%}
+    table.tbl thead{display:none}
+    table.tbl tr{border:1px solid var(--line);border-radius:12px;background:#fff;margin-bottom:8px;padding:10px 11px;box-shadow:var(--shadow)}
+    table.tbl td{border:0;padding:3px 0;display:grid;grid-template-columns:74px minmax(0,1fr);gap:8px;align-items:start;min-width:0}
+    table.tbl td::before{content:attr(data-l);font-size:11.5px;font-weight:900;color:var(--muted);padding-top:1px}
+    table.tbl td.act{display:flex;gap:6px;flex-wrap:wrap;padding-top:8px;text-align:left}
+    table.tbl td.act::before{display:none}
+    table.tbl td.act>.sm{flex:1 1 auto}
+    table.tbl tr.cf{padding:0;border:0;box-shadow:none;background:transparent}
+    table.tbl tr.cf td{display:block;border:1px solid var(--line);border-radius:10px;background:#f6fbf9;padding:9px 10px;margin-bottom:8px}
+    table.tbl tr.cf td::before{display:none}
+    .cfbox{flex-direction:column;align-items:stretch}
+    .cfbox .cfh{margin-left:0}
+    .frm{grid-template-columns:1fr}
+    .tbsib .tbsib-grid{grid-template-columns:1fr}
+    .dl{grid-template-columns:1fr}
+    .jump{margin:0 -12px;padding:10px 12px 2px}
+  }
+  @media print{
+    body{background:#fff}
+    header.top,.jump,.card,.tbsib,#toast,.modal-bg,.demo-banner{display:none !important}
+    #printArea{display:block !important;padding:0}
+    #printArea h2{font-size:16pt;margin:0 0 4px}
+    #printArea .ph{display:flex;justify-content:space-between;font-size:9pt;color:#333;margin-bottom:6px}
+    #printArea table{border-collapse:collapse;width:100%;font-size:8.4pt}
+    #printArea th,#printArea td{border:1px solid #999;padding:2px 3px;text-align:center}
+    #printArea th.nm,#printArea td.nm{text-align:left;white-space:nowrap}
+    #printArea .mark{font-weight:900}
+  }
+</style>
+<link rel="icon" type="image/webp" href="data:image/webp;base64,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">
+<style id="ellooLogoStyle">
+.ellooBadge{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:40px;height:40px;padding:2px;border-radius:10px;background:#fff;box-sizing:border-box;line-height:0;vertical-align:middle;overflow:hidden;margin-right:2px}
+.ellooBadge img.elloo{display:block;width:36px;height:36px;aspect-ratio:1/1;object-fit:contain;border-radius:8px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="brandline"><span class="ellooBadge" id="ellooBadge"><img class="elloo" id="ellooImg" src="data:image/webp;base64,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" width="36" height="36" alt="엘루 Elloo 로고"></span><span class="brand">회차킷</span><span class="branden">SessionKit</span><span class="ver">v1.0</span></div>
+  <h1>수강권 회차·출결·홀딩·미납 관리 — 학원 · 필라테스 · 요가 · 공방 · 1인 과외</h1>
+  <p class="lead">수강생과 수강권을 등록하고 <b>출석은 한 번에 차감·한 번에 복구</b>, <b>홀딩하면 만료일이 자동으로 늘어납니다</b>. 잔여 2회 이하·만료 D-7 이내·미납 회원은 자동으로 표시되고 <b>카톡·문자에 붙여넣을 알림문</b>까지 한 번에 만들어 드립니다. 월별 출석·매출 요약과 CSV·JSON 백업 포함. 설치·회원가입 없이 브라우저에서만 동작하고, 입력한 수강생 정보는 어디로도 전송되지 않습니다.</p>
+  <div class="toprow">
+    <button class="primary big" id="btnSample" type="button">예시로 채워 보기 (6명 · 3초)</button>
+    <button class="ghost big" id="btnAdd" type="button">+ 수강생 등록</button>
+    <span class="privacy">100% 브라우저 로컬 · 서버 전송 없음</span>
+  </div>
+  <div class="quickstart"><b>10초 사용법</b>① 수강생을 등록하거나 [예시로 채워 보기] → ② 명단에서 [출석]을 누르고 확인 → ③ 잔여·만료·미납은 자동 표시, [알림문] 탭에서 문구를 복사해 카톡·문자에 붙여넣습니다.</div>
+  <div class="why" aria-label="회차킷의 4가지 약속">
+    <div><b>출석 1클릭 · 실수는 되돌림</b><span>확인 한 번으로 차감, 잘못 눌렀으면 6초 안에 실행 취소</span></div>
+    <div><b>홀딩하면 만료일 자동 연장</b><span>정지한 날수만큼 만료일이 늘어나 계산 실수가 없습니다</span></div>
+    <div><b>놓치기 쉬운 회원 자동 표시</b><span>잔여 2회 이하 · 만료 D-7 · 미납을 색으로 구분하고 알림문 생성</span></div>
+    <div><b>엑셀·백업 안전</b><span>UTF-8 BOM + 수식 주입 방어, JSON 백업·복원, A4 출석부 인쇄</span></div>
+  </div>
+  <p class="disc" id="discTop">수강권·출결·매출을 관리하는 참고용 업무 도구입니다. 환불·정산·세무 기준은 학원의 규정과 계약에 따라 담당자가 최종 확인하세요. 민감한 개인정보(주민등록번호·카드번호 등)는 입력하지 마세요.</p>
+</div></header>
+
+<div class="wrap">
+<!--DEMO-ONLY-->
+  <div class="demo-banner" id="demoBanner">체험판 — 수강생 <b>5명</b>까지 등록할 수 있고, <b>CSV 내보내기 · JSON 백업/복원 · A4 출석부 인쇄 · 전체 이력</b>은 잠겨 있습니다. 정식판(지금 판매 중, <b>15,000원 · 1회 결제</b>)은 인원 제한 없이 모든 기능을 사용합니다. 아래 <a href="https://ctee.kr/item/store/130396" target="_blank" rel="noopener">정식판 구매 — 15,000원 →</a></div>
+  <script>
+  window.SK_DEMO_MSG={
+    csv:"체험판에서는 CSV 내보내기가 잠겨 있습니다. 정식판(크티 15,000원)에서 수강생·월별·이력 CSV를 내려받을 수 있습니다.",
+    backup:"체험판에서는 JSON 백업·복원이 잠겨 있습니다. 정식판(크티 15,000원)에서 자료를 파일로 보관할 수 있습니다.",
+    print:"체험판에서는 A4 출석부 인쇄가 잠겨 있습니다. 정식판(크티 15,000원)에서 한 달 출석부를 인쇄할 수 있습니다.",
+    log:"체험판에서는 전체 이력 보기가 잠겨 있습니다. 정식판(크티 15,000원)에서 출석·홀딩·결제 이력을 모두 확인합니다.",
+    limit:"체험판은 수강생 5명까지 등록할 수 있습니다. 정식판(크티 15,000원)은 인원 제한이 없습니다."
+  };
+  </script>
+<!--/DEMO-ONLY-->
+
+  <nav class="jump" aria-label="화면 바로가기">
+    <a href="#sec-kpi">오늘 요약</a><a href="#sec-students">수강생·출결</a><a href="#sec-alerts">알림문</a><a href="#sec-month">월별 정산</a><a href="#sec-log">이력</a><a href="#sec-data">자료·백업</a>
+  </nav>
+
+  <!-- ================= 요약 ================= -->
+  <section class="card" id="sec-kpi" style="margin-top:10px">
+    <div class="sechd"><div><h2>오늘 요약 <span class="cnt" id="todayLabel"></span></h2><p>잔여 회차·만료일은 오늘 날짜 기준으로 자동 계산됩니다. 홀딩 중인 회원은 만료 카운트가 멈춥니다.</p></div></div>
+    <div class="kpi">
+      <div class="k"><span>등록 수강생</span><b id="kpiStudents">0</b><i>명</i></div>
+      <div class="k low"><span>잔여 2회 이하</span><b id="kpiLow">0</b><i>재등록 안내 대상</i></div>
+      <div class="k low"><span>만료 D-7 이내</span><b id="kpiExp">0</b><i>만료·임박 포함</i></div>
+      <div class="k bad"><span>미납</span><b id="kpiUnpaid">0</b><i id="kpiUnpaidAmt">0원</i></div>
+      <div class="k"><span>이번 달 출석</span><b id="kpiMonthAtt">0</b><i>회</i></div>
+      <div class="k money"><span>이번 달 매출</span><b id="kpiMonthRev">0</b><i>결제일 기준</i></div>
+    </div>
+  </section>
+
+  <!-- ================= 수강생 ================= -->
+  <section class="card" id="sec-students">
+    <div class="sechd">
+      <div><h2>수강생 · 출결 <span class="cnt" id="listCount"></span></h2><p>[출석]을 누르면 차감 전 확인창이 뜨고, 처리 후 6초 동안 [실행 취소]로 되돌릴 수 있습니다. 홀딩 해제 시 정지한 날수만큼 만료일이 자동으로 늘어납니다.</p></div>
+      <button class="primary sm" id="btnAdd2" type="button">+ 수강생 등록</button>
+    </div>
+    <div class="toolbar">
+      <div class="field grow"><label for="search">검색</label><input id="search" type="text" placeholder="이름 · 수강권 · 메모" autocomplete="off"></div>
+      <div class="field" style="flex:0 1 170px"><label for="sortSel">정렬</label>
+        <select id="sortSel"><option value="urgent">긴급한 순 (만료·잔여·미납)</option><option value="end">만료일 빠른 순</option><option value="remain">잔여 적은 순</option><option value="name">이름 순</option><option value="recent">최근 등록 순</option></select></div>
+    </div>
+    <div class="chips" id="filters" role="group" aria-label="상태 필터">
+      <button type="button" class="chip on" data-filter="all">전체 <span class="n" id="cAll">0</span></button>
+      <button type="button" class="chip" data-filter="low">잔여 부족 <span class="n" id="cLow">0</span></button>
+      <button type="button" class="chip" data-filter="exp">만료 임박 <span class="n" id="cExp">0</span></button>
+      <button type="button" class="chip" data-filter="unpaid">미납 <span class="n" id="cUnpaid">0</span></button>
+      <button type="button" class="chip" data-filter="hold">홀딩 <span class="n" id="cHold">0</span></button>
+    </div>
+    <div class="tblwrap" style="margin-top:10px">
+      <table class="tbl" id="studentTable">
+        <thead><tr><th>수강생</th><th>수강권</th><th>회차 진행</th><th>만료</th><th>결제</th><th>상태</th><th style="text-align:right">처리</th></tr></thead>
+        <tbody id="studentBody"></tbody>
+      </table>
+      <div class="empty" id="listEmpty"><b>아직 등록된 수강생이 없습니다</b>[예시로 채워 보기]를 누르면 6명의 예시 명단이 채워져 모든 기능을 바로 확인할 수 있습니다.</div>
+    </div>
+<!--DEMO-ONLY-->
+    <div class="lockcard" id="lockStudents"><div class="lk-t"><b>🔒 수강생 6명 이상 · 실사용 명단</b><span>체험판은 5명까지 등록됩니다. 정식판은 인원 제한 없이 학원·스튜디오 전체 명단을 관리합니다.</span></div><button type="button" class="ghost sm" data-lock="limit">정식판에서 사용</button></div>
+<!--/DEMO-ONLY-->
+  </section>
+
+  <!-- ================= 알림문 ================= -->
+  <section class="card" id="sec-alerts">
+    <div class="sechd">
+      <div><h2>알림문 만들기 <span class="cnt" id="alertCount"></span></h2><p>잔여 2회 이하 · 만료 D-7 이내 · 미납 회원만 모아 카톡·문자에 그대로 붙여넣을 문구를 만듭니다. 이름과 수강권 정보만 들어가고 연락처·주민번호는 넣지 않습니다.</p></div>
+      <button class="primary sm" id="btnCopyAlerts" type="button">알림문 전체 복사</button>
+    </div>
+    <div class="toolbar">
+      <div class="field grow"><label for="optCenter">센터·학원 이름 (선택 — 문구 맨 앞에 표시)</label><input id="optCenter" type="text" placeholder="예: 해늘 필라테스" autocomplete="off"></div>
+      <div class="field grow"><label for="optOwner">보내는 사람 (선택 — 문구 끝 서명)</label><input id="optOwner" type="text" placeholder="예: 김원장" autocomplete="off"></div>
+      <div class="field" style="flex:0 1 130px"><label for="optHold">기본 홀딩일</label><input id="optHold" type="number" min="1" max="90" step="1" value="7"></div>
+    </div>
+    <div class="alertgrid" id="alertList"></div>
+    <div class="empty" id="alertEmpty"><b>지금 보낼 알림이 없습니다</b>잔여 2회 이하·만료 D-7 이내·미납 회원이 생기면 여기에 문구가 자동으로 만들어집니다.</div>
+  </section>
+
+  <!-- ================= 월별 ================= -->
+  <section class="card" id="sec-month">
+    <div class="sechd">
+      <div><h2>월별 출석 · 매출</h2><p>출석 기록과 결제일을 기준으로 월별 출석 횟수·매출·신규 등록·미납을 정리합니다.</p></div>
+      <div style="display:flex;gap:6px;align-items:flex-end"><div class="field"><label for="monthPick">기준 월</label><input id="monthPick" type="month"></div><button class="ghost sm" id="btnMonthNow" type="button">이번 달</button></div>
+    </div>
+    <p class="sub" id="monthLabel" style="margin:0 0 6px;font-size:12.5px"></p>
+    <div class="mgrid">
+      <div class="k"><span>출석</span><b id="mAtt">0회</b></div>
+      <div class="k"><span>매출 (결제일 기준)</span><b id="mRev">0원</b></div>
+      <div class="k"><span>신규 등록</span><b id="mNew">0명</b></div>
+      <div class="k"><span>미납 합계</span><b id="mUnpaid">0원</b></div>
+    </div>
+    <div class="tblwrap" style="margin-top:10px">
+      <table class="tbl" id="monthTable">
+        <thead><tr><th>수강생</th><th>수강권</th><th>출석</th><th>출석일</th><th>수강료</th><th>결제</th></tr></thead>
+        <tbody id="monthBody"></tbody>
+      </table>
+      <div class="empty" id="monthEmpty"><b>이 달 기록이 없습니다</b>출석을 처리하거나 결제일이 이 달인 수강생을 등록하면 표시됩니다.</div>
+    </div>
+<!--DEMO-ONLY-->
+    <div class="lockcard"><div class="lk-t"><b>🔒 월별 요약 CSV</b><span>정식판은 월별 출석·매출 표를 엑셀용 CSV(UTF-8 BOM · 수식 방어)로 저장합니다.</span></div><button type="button" class="ghost sm" data-lock="csv">정식판에서 사용</button></div>
+<!--/DEMO-ONLY-->
+  </section>
+
+  <!-- ================= 이력 ================= -->
+  <section class="card" id="sec-log">
+    <div class="sechd">
+      <div><h2>출석 · 변경 이력 <span class="cnt" id="logCount"></span></h2><p>출석·취소·홀딩·결제·수정 기록을 시간 역순으로 보여 줍니다. 실수로 누른 출석도 여기에서 확인됩니다.</p></div>
+<!--DEMO-ONLY-->
+      <button class="ghost sm" type="button" data-lock="log">이력 CSV (정식판)</button>
+<!--/DEMO-ONLY-->
+    </div>
+    <div class="tblwrap">
+      <table class="tbl" id="logTable">
+        <thead><tr><th>날짜</th><th>수강생</th><th>구분</th><th>내용</th></tr></thead>
+        <tbody id="logBody"></tbody>
+      </table>
+      <div class="empty" id="logEmpty"><b>아직 기록이 없습니다</b>출석·홀딩을 처리하면 여기에 쌓입니다.</div>
+    </div>
+  </section>
+
+  <!-- ================= 자료 ================= -->
+  <section class="card" id="sec-data">
+    <div class="sechd"><div><h2>자료 · 백업</h2><p>명단을 엑셀로 넘기거나, 컴퓨터를 바꿀 때 JSON 파일로 백업·복원하거나, 한 달 출석부를 A4로 인쇄합니다.</p></div></div>
+    <div class="dl">
+<!--DEMO-ONLY-->
+      <button class="ghost" type="button" data-lock="csv">수강생 명단 CSV</button>
+      <button class="ghost" type="button" data-lock="csv">출석 이력 CSV</button>
+      <button class="ghost" type="button" data-lock="csv">월별 요약 CSV</button>
+<!--/DEMO-ONLY-->
+    </div>
+    <div class="dl">
+<!--DEMO-ONLY-->
+      <button class="ghost" type="button" data-lock="backup">JSON 백업 파일 저장</button>
+      <button class="ghost" type="button" data-lock="backup">JSON 백업 복원</button>
+      <button class="ghost" type="button" data-lock="print">A4 출석부 인쇄</button>
+<!--/DEMO-ONLY-->
+      <button class="ghost" id="btnReset" type="button">전체 삭제</button>
+    </div>
+    <input type="file" id="fileRestore" accept="application/json,.json" style="display:none">
+    <p class="note">CSV는 UTF-8 BOM으로 저장해 엑셀에서 한글이 깨지지 않고, 셀 값이 <b>=</b> <b>+</b> <b>-</b> <b>@</b> 로 시작하면 앞에 <b>'</b> 를 붙여 수식 주입을 막습니다. 백업 파일(JSON)에는 입력한 명단이 그대로 들어 있으니 안전한 곳에 보관하세요.</p>
+  </section>
+
+<!--DEMO-ONLY-->
+  <section class="card" id="notify">
+  <div style="border:1px solid #d9e3ee;border-radius:14px;background:#f7fafd;padding:16px;font-family:inherit">
+    <h2 style="font-size:16px;margin:0 0 6px;color:#0f172a">정식판 구매 — 15,000원</h2>
+    <p style="font-size:13px;color:#475569;line-height:1.6;margin:0 0 12px">지금 바로 구매할 수 있습니다. <b>1회 결제 · 평생 사용</b> — 체험판의 모든 제한과 워터마크가 사라집니다.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <a href="https://ctee.kr/item/store/130396" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:10px;background:#0e5b48;color:#fff;font-size:14px;font-weight:800;text-decoration:none">크티에서 구매 — 15,000원 (즉시 다운로드) →</a>
+      <a href="https://code-market.kr/resources/회차킷-수강권-출결-홀딩-미납-관리-웹앱-알림문-csv-uq0z" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid #c2d0dd;background:#fff;color:#0f172a;font-size:13.5px;font-weight:700;text-decoration:none">코드마켓에서 보기</a>
+    </div>
+    <p style="font-size:12px;color:#64748b;line-height:1.5;margin:10px 0 0">크티: 결제 즉시 다운로드 · 코드마켓: 결제 확인 후 평일 24시간 이내 판매자 전달 · 문의·환불은 판매처 규정 기준입니다.</p>
+  </div>
+</section>
+<!--/DEMO-ONLY-->
+
+  <p class="foot">회차킷 SessionKit v1.0 · 모든 계산과 저장은 이 브라우저 안에서만 이루어집니다 · 개인정보(주민등록번호·카드번호)는 입력하지 마세요.</p>
+</div>
+
+<div id="toast" role="status" aria-live="polite"><span class="tb" id="toastMsg"></span><button type="button" id="toastAct" style="display:none">실행 취소</button></div>
+
+<div class="modal-bg" id="modalBg">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="mh"><h3 id="modalTitle">수강생 등록</h3><p>이름과 수강권 정보를 입력하세요. 저장하면 이 브라우저에만 보관됩니다.</p></div>
+    <div class="frm">
+      <div class="field"><label for="mName">이름 *</label><input id="mName" type="text" placeholder="예: 김하늘" autocomplete="off"></div>
+      <div class="field"><label for="mPhone">연락처 (선택)</label><input id="mPhone" type="tel" placeholder="010-0000-0000" autocomplete="off"></div>
+      <div class="field full"><label for="mPass">수강권 이름</label><input id="mPass" type="text" placeholder="예: 오전 필라테스 8회" autocomplete="off"></div>
+      <div class="field"><label for="mType">수강권 구분</label><select id="mType"><option value="count">회차제 (횟수 차감)</option><option value="period">기간제 (기간 내 무제한)</option></select></div>
+      <div class="field"><label for="mPay">결제 상태</label><select id="mPay"><option value="paid">결제 완료</option><option value="unpaid">미납</option><option value="partial">일부 결제</option></select></div>
+      <div class="field"><label for="mTotal">총 회차</label><input id="mTotal" type="number" min="1" max="999" step="1" value="8"></div>
+      <div class="field"><label for="mUsed">사용 회차</label><input id="mUsed" type="number" min="0" max="999" step="1" value="0"></div>
+      <div class="field"><label for="mStart">시작일</label><input id="mStart" type="date"></div>
+      <div class="field"><label for="mEnd">만료일</label><input id="mEnd" type="date"></div>
+      <div class="field"><label for="mPrice">수강료 (원)</label><input id="mPrice" type="number" min="0" step="1000" value="180000"></div>
+      <div class="field"><label for="mPayDate">결제일 (매출 기준)</label><input id="mPayDate" type="date"></div>
+      <div class="field full"><label for="mMemo">메모 (선택 · 개인정보는 적지 마세요)</label><input id="mMemo" type="text" placeholder="예: 무릎 부상 주의 · 주 2회 오전반" autocomplete="off"></div>
+    </div>
+    <div class="err" id="mErr"></div>
+    <div class="mfoot"><button class="primary" id="mSave" type="button">저장</button><button class="ghost" id="mCancel" type="button">취소</button><span class="sp"></span><button class="ghost sm" id="mDel" type="button" style="display:none;color:#b42318;border-color:#e9c4c0">삭제</button></div>
+  </div>
+</div>
+
+<div id="printArea"></div>
+<script>
+(function(){
+'use strict';
+var DEMO=true;
+var DM=window.SK_DEMO_MSG||{};
+var KEY='sessionkit_v1';
+var DAY=86400000;
+var MAXD=DEMO?5:Infinity;
+
+function $(s){return document.querySelector(s);}
+function $all(s){return Array.prototype.slice.call(document.querySelectorAll(s));}
+function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function won(n){n=+n||0;return n.toLocaleString('ko-KR');}
+function p2(n){return (n<10?'0':'')+n;}
+function fmt(d){return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());}
+function parseD(s){if(!s)return null;var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s));if(!m)return null;var d=new Date(+m[1],+m[2]-1,+m[3]);return isNaN(d.getTime())?null:d;}
+function diffDays(a,b){var A=parseD(a),B=parseD(b);if(!A||!B)return null;return Math.round((A-B)/DAY);}
+function addDays(s,n){var d=parseD(s);if(!d)return s;d.setDate(d.getDate()+(+n||0));return fmt(d);}
+function monthOf(s){return String(s||'').slice(0,7);}
+var TODAY=fmt(new Date());
+
+/* ---------------- 상태 ---------------- */
+function blank(){return {v:1,seq:0,settings:{center:'',owner:'',holdDays:7},students:[]};}
+var state=blank();
+var view={q:'',filter:'all',sort:'urgent'};
+var pending=null;      /* {id,type} */
+var lastAction=null;   /* 실행 취소 */
+var lastCopy='';
+var alertsCache=[];
+var editing=null;
+var toastTimer=null;
+
+function load(){
+  try{
+    var raw=localStorage.getItem(KEY);
+    if(!raw) return;
+    var o=JSON.parse(raw);
+    if(o && o.students && Object.prototype.toString.call(o.students)==='[object Array]'){
+      state=normalize(o);
+    }
+  }catch(e){ state=blank(); }
+}
+function normalize(o){
+  var st=blank();
+  st.seq=+o.seq||0;
+  st.settings={center:(o.settings&&o.settings.center)||'',owner:(o.settings&&o.settings.owner)||'',holdDays:+((o.settings&&o.settings.holdDays)||7)||7};
+  st.students=(o.students||[]).map(function(s){
+    var x={
+      id:+s.id||0,name:String(s.name||'').slice(0,40),phone:String(s.phone||'').slice(0,30),
+      pass:String(s.pass||'').slice(0,60),type:s.type==='period'?'period':'count',
+      total:Math.max(0,+s.total||0),used:Math.max(0,+s.used||0),
+      start:String(s.start||''),end:String(s.end||''),
+      price:Math.max(0,+s.price||0),pay:(s.pay==='paid'||s.pay==='partial')?s.pay:'unpaid',payDate:String(s.payDate||''),
+      memo:String(s.memo||'').slice(0,200),hold:null,log:[]
+    };
+    if(x.hold==null&&s.hold&&s.hold.start) x.hold={start:String(s.hold.start),planned:Math.max(1,+s.hold.planned||7)};
+    x.log=(s.log||[]).map(function(l){return {d:String(l.d||''),t:String(l.t||''),n:String(l.n||''),i:+l.i||0};}).filter(function(l){return l.d&&l.t;});
+    if(!x.id) x.id=++st.seq;
+    st.seq=Math.max(st.seq,x.id);
+    x.log.forEach(function(l){ if(l.i>st.seq) st.seq=l.i; });
+    return x;
+  });
+  return st;
+}
+function save(){
+  try{ localStorage.setItem(KEY,JSON.stringify(state)); }catch(e){}
+}
+function find(id){for(var i=0;i<state.students.length;i++){if(state.students[i].id===+id)return state.students[i];}return null;}
+function pushLog(s,t,n,d){
+  state.seq++;
+  s.log.push({d:d||TODAY,t:t,n:n||'',i:state.seq});
+  return s.log.length-1;
+}
+
+/* ---------------- 계산 ---------------- */
+function remainOf(s){return s.type==='count'?Math.max(0,(+s.total||0)-(+s.used||0)):null;}
+function daysLeft(s){return s.end?diffDays(s.end,TODAY):null;}
+function holdElapsed(s){
+  if(!s.hold||!s.hold.start)return 0;
+  var d=diffDays(TODAY,s.hold.start);
+  return d==null?0:Math.max(1,d+1);
+}
+function flags(s){
+  var r=remainOf(s),dl=daysLeft(s),holding=!!s.hold;
+  return {
+    holding:holding,
+    low:s.type==='count'&&r!==null&&r<=2,
+    exp:!holding&&dl!==null&&dl>=0&&dl<=7,
+    expired:!holding&&dl!==null&&dl<0,
+    unpaid:s.pay!=='paid'
+  };
+}
+function passLabel(s){return s.pass||'수강권';}
+function attendedToday(s){
+  return (s.log||[]).some(function(l){return l.t==='attend'&&l.d===TODAY;});
+}
+function sortStudents(){
+  var arr=state.students.slice();
+  var rank=function(s){
+    var f=flags(s);
+    if(f.expired)return 0;
+    if(f.exp)return 1;
+    if(f.low)return 2;
+    if(f.unpaid)return 3;
+    if(f.holding)return 4;
+    return 5;
+  };
+  arr.sort(function(a,b){
+    var k=view.sort;
+    if(k==='name')return String(a.name).localeCompare(String(b.name),'ko');
+    if(k==='end'){
+      var ea=a.end||'9999-12-31',eb=b.end||'9999-12-31';
+      return ea<eb?-1:ea>eb?1:0;
+    }
+    if(k==='remain'){
+      var ra=remainOf(a),rb=remainOf(b);
+      ra=ra==null?9999:ra;rb=rb==null?9999:rb;
+      return ra-rb;
+    }
+    if(k==='recent')return b.id-a.id;
+    var d=rank(a)-rank(b);
+    if(d)return d;
+    var da=daysLeft(a),db=daysLeft(b);
+    da=da==null?9999:da;db=db==null?9999:db;
+    return da-db;
+  });
+  return arr;
+}
+function matchFilter(s){
+  var f=flags(s);
+  if(view.filter==='low')return f.low;
+  if(view.filter==='exp')return f.exp||f.expired;
+  if(view.filter==='unpaid')return f.unpaid;
+  if(view.filter==='hold')return f.holding;
+  return true;
+}
+function matchSearch(s){
+  var q=view.q.trim().toLowerCase();
+  if(!q)return true;
+  return (s.name+' '+s.pass+' '+s.memo+' '+s.phone).toLowerCase().indexOf(q)>=0;
+}
+
+/* ---------------- 예시 데이터 ---------------- */
+function seed(){
+  var s=[];
+  function mk(o){
+    var x={id:0,name:o.name,phone:o.phone||'',pass:o.pass,type:o.type||'count',total:o.total||0,used:o.used||0,
+      start:o.start||'',end:o.end||'',price:o.price||0,pay:o.pay||'paid',payDate:o.payDate||'',memo:o.memo||'',hold:null,log:[]};
+    s.push(x);return x;
+  }
+  var a=mk({name:'김하늘',phone:'010-0000-0011',pass:'오전 필라테스 8회',total:8,used:5,start:addDays(TODAY,-38),end:addDays(TODAY,5),price:180000,pay:'paid',payDate:addDays(TODAY,-38),memo:'주 2회 오전반'});
+  var b=mk({name:'이서준',phone:'010-0000-0022',pass:'요가 10회',total:10,used:9,start:addDays(TODAY,-52),end:addDays(TODAY,20),price:200000,pay:'paid',payDate:addDays(TODAY,-52),memo:'=재등록 문의 예정'});
+  var c=mk({name:'박지윤',phone:'',pass:'기간제 1개월 (무제한)',type:'period',total:0,used:0,start:addDays(TODAY,-27),end:addDays(TODAY,3),price:250000,pay:'unpaid',payDate:'',memo:'첫 달 체험 후 결정'});
+  var d=mk({name:'최민수',phone:'010-0000-0044',pass:'PT 12회',total:12,used:2,start:addDays(TODAY,-12),end:addDays(TODAY,48),price:540000,pay:'unpaid',payDate:'',memo:'분할 입금 약속'});
+  var e=mk({name:'정예린',phone:'',pass:'공방 원데이 5회',total:5,used:5,start:addDays(TODAY,-30),end:addDays(TODAY,10),price:150000,pay:'paid',payDate:TODAY,memo:''});
+  mk({name:'한도현',phone:'',pass:'주말 필라테스 8회',total:8,used:2,start:addDays(TODAY,-60),end:addDays(TODAY,-2),price:180000,pay:'paid',payDate:addDays(TODAY,-60),memo:'만료 후 재등록 대기'});
+  state=blank();
+  state.students=s;
+  state.settings={center:'해늘 필라테스',owner:'김원장',holdDays:7};
+  if(s.length>MAXD)s.length=MAXD;
+  s.forEach(function(x,i){x.id=i+1;});
+  state.seq=s.length;
+  /* 출석 기록: 이번 달 안쪽 날짜로 */
+  function dInMonth(day){
+    var y=+TODAY.slice(0,4),m=+TODAY.slice(5,7),max=new Date(y,m,0).getDate();
+    var d=Math.min(Math.max(1,day),max);
+    if(d>+TODAY.slice(8,10)) d=+TODAY.slice(8,10);
+    return TODAY.slice(0,7)+'-'+p2(d);
+  }
+  [[0,2],[0,9],[1,4],[3,1],[3,8],[4,3],[4,10],[2,5]].forEach(function(pair){
+    var st=s[pair[0]];if(!st)return;
+    pushLog(st,'attend','출석 기록',dInMonth(pair[1]));
+  });
+  pushLog(s[3],'pay','결제 상태 확인 요청 안내','');
+  save();view={q:'',filter:'all',sort:'urgent'};
+}
+
+/* ---------------- 렌더 ---------------- */
+function renderKpi(){
+  var low=0,exp=0,unpaid=0,unpaidAmt=0;
+  state.students.forEach(function(s){
+    var f=flags(s);
+    if(f.low)low++;
+    if(f.exp||f.expired)exp++;
+    if(f.unpaid){unpaid++;unpaidAmt+=(+s.price||0);}
+  });
+  var ms=monthStats(TODAY.slice(0,7));
+  $('#kpiStudents').textContent=state.students.length;
+  $('#kpiLow').textContent=low;
+  $('#kpiExp').textContent=exp;
+  $('#kpiUnpaid').textContent=unpaid;
+  $('#kpiUnpaidAmt').textContent=won(unpaidAmt)+'원';
+  $('#kpiMonthAtt').textContent=ms.att;
+  $('#kpiMonthRev').textContent=won(ms.rev)+'원';
+  $('#todayLabel').textContent='· 기준일 '+TODAY;
+  $('#cAll').textContent=state.students.length;
+  $('#cLow').textContent=low;
+  $('#cExp').textContent=exp;
+  $('#cUnpaid').textContent=unpaid;
+  $('#cHold').textContent=state.students.filter(function(s){return !!s.hold;}).length;
+}
+function badgeHtml(s){
+  var f=flags(s),dl=daysLeft(s),r=remainOf(s),out=[];
+  if(f.holding)out.push('<span class="badge hold">홀딩 '+holdElapsed(s)+'일째</span>');
+  if(f.expired)out.push('<span class="badge expired">만료</span>');
+  else if(f.exp)out.push('<span class="badge exp">'+(dl===0?'오늘 만료':'만료 D-'+dl)+'</span>');
+  if(f.low)out.push('<span class="badge low">잔여 '+(r===0?'없음':r+'회')+'</span>');
+  if(f.unpaid)out.push('<span class="badge unpaid">미납</span>');
+  if(!out.length)out.push('<span class="badge ok">정상</span>');
+  return '<div class="tags">'+out.join('')+'</div>';
+}
+function rowHtml(s){
+  var f=flags(s),r=remainOf(s),dl=daysLeft(s);
+  var isCount=s.type==='count';
+  var barCls=isCount?(r<=2?'bar low':'bar'):'bar';
+  var progp=isCount?(s.total?((s.total-r)/s.total*100):0):100;
+  var payTag=s.pay==='paid'?'<span class="tag paid">결제완료</span>':s.pay==='partial'?'<span class="tag partial">일부결제</span>':'<span class="tag unpaid">미납</span>';
+  var endTxt=s.end?esc(s.end):'<span class="sub">미정</span>';
+  var dd='';
+  if(s.hold)dd='<span class="badge hold">홀딩 중</span>';
+  else if(dl!==null)dd=dl<0?'<span class="badge expired">'+(-dl)+'일 지남</span>':dl<=7?'<span class="badge exp">D-'+dl+'</span>':'<span class="sub">D-'+dl+'</span>';
+  var cnt=isCount?('<div class="'+barCls+'"><i style="width:'+Math.max(2,Math.min(100,progp))+'%"></i></div><span class="num">'+s.used+' / '+s.total+'</span> <span class="sub">잔여 '+r+'</span>'):
+    '<span class="num">무제한</span> <span class="sub">기간제</span>';
+  var h='<tr id="row-'+s.id+'">'+
+    '<td data-l="수강생"><div class="nm"><b>'+esc(s.name)+'</b><i>'+esc(s.phone||'연락처 없음')+'</i></div></td>'+
+    '<td data-l="수강권"><div class="ps"><b>'+esc(passLabel(s))+'</b><span>'+(isCount?'회차제':'기간제')+(s.memo?' · '+esc(s.memo):'')+'</span></div></td>'+
+    '<td data-l="회차">'+cnt+'</td>'+
+    '<td data-l="만료"><div class="num">'+endTxt+'</div>'+dd+'</td>'+
+    '<td data-l="결제">'+payTag+'<div class="sub" style="margin-top:2px">'+won(s.price)+'원'+(s.payDate?' · '+esc(s.payDate):'')+'</div></td>'+
+    '<td data-l="상태">'+badgeHtml(s)+'</td>'+
+    '<td data-l="처리" class="act"><button type="button" class="sm primary sk-attend" data-id="'+s.id+'">출석</button>'+
+    '<button type="button" class="sm sk-hold" data-id="'+s.id+'">'+(s.hold?'홀딩 해제':'홀딩')+'</button>'+
+    (s.pay!=='paid'?'<button type="button" class="sm sk-pay" data-id="'+s.id+'">입금 확인</button>':'')+
+    '<button type="button" class="sm sk-edit" data-id="'+s.id+'">수정</button></td></tr>';
+  if(pending&&pending.id===s.id)h+=pendingHtml(s);
+  return h;
+}
+function pendingHtml(s){
+  if(pending.type==='attend'){
+    var r=remainOf(s);
+    var after=s.type==='count'?('잔여 '+r+'회 → <b>'+(r-1)+'회</b>로 차감'):'기간제 — 출석만 기록(회차 차감 없음)';
+    var dup=attendedToday(s)?'<span class="cfw">오늘 이미 출석 기록이 있습니다. 한 번 더 차감할까요?</span>':'';
+    return '<tr class="cf"><td colspan="7"><div class="cfbox"><span class="cfq">출석 처리</span><span>'+after+'</span>'+dup+
+      '<span class="cfh"><button type="button" class="primary sm" data-do="attend" data-id="'+s.id+'">확인하고 차감</button><button type="button" class="ghost sm" data-cancel="1">취소</button></span></div></td></tr>';
+  }
+  if(pending.type==='hold'){
+    var days=state.settings.holdDays||7;
+    return '<tr class="cf"><td colspan="7"><div class="cfbox"><span class="cfq">홀딩 시작</span>'+
+      '<span>시작일 <input type="date" id="cfStart" value="'+TODAY+'"></span>'+
+      '<span>예정 <input type="number" id="cfDays" min="1" max="90" step="1" value="'+days+'">일</span>'+
+      '<span class="sub">해제할 때 실제 정지한 날수만큼 만료일이 늘어납니다</span>'+
+      '<span class="cfh"><button type="button" class="primary sm" data-do="hold" data-id="'+s.id+'">홀딩 시작</button><button type="button" class="ghost sm" data-cancel="1">취소</button></span></div></td></tr>';
+  }
+  if(pending.type==='unhold'){
+    var el=holdElapsed(s),ne=s.end?addDays(s.end,el):addDays(TODAY,el);
+    return '<tr class="cf"><td colspan="7"><div class="cfbox"><span class="cfq">홀딩 해제</span>'+
+      '<span>정지 <b>'+el+'일</b> ('+esc(s.hold?s.hold.start:'')+' 시작)</span>'+
+      '<span>만료일 '+esc(s.end||'미정')+' → <b>'+esc(ne)+'</b>'+(s.end?'로 연장':'로 설정')+'</span>'+
+      '<span class="cfh"><button type="button" class="primary sm" data-do="unhold" data-id="'+s.id+'">해제하고 연장</button><button type="button" class="ghost sm" data-cancel="1">취소</button></span></div></td></tr>';
+  }
+  return '';
+}
+function renderList(){
+  var all=sortStudents();
+  var rows=all.filter(function(s){return matchFilter(s)&&matchSearch(s);});
+  $('#studentBody').innerHTML=rows.map(rowHtml).join('');
+  $('#listCount').textContent=rows.length+'명';
+  var em=$('#listEmpty');
+  if(!state.students.length){
+    em.innerHTML='<b>아직 등록된 수강생이 없습니다</b>[예시로 채워 보기]를 누르면 6명의 예시 명단이 채워져 모든 기능을 바로 확인할 수 있습니다.';
+    em.style.display='';
+  }else if(!rows.length){
+    em.innerHTML='<b>조건에 맞는 수강생이 없습니다</b>검색어나 상태 필터를 바꿔 보세요.';
+    em.style.display='';
+  }else{
+    em.style.display='none';
+  }
+}
+
+/* ---------------- 알림문 ---------------- */
+function reasonsOf(s){
+  var f=flags(s),out=[];
+  if(f.expired||f.exp)out.push('exp');
+  if(f.low)out.push('low');
+  if(f.unpaid)out.push('unpaid');
+  return out;
+}
+function reasonLabel(k,s){
+  if(k==='low'){var r=remainOf(s);return '잔여 '+(r===0?'없음':r+'회');}
+  if(k==='exp'){var dl=daysLeft(s);return dl<0?'만료':(dl===0?'오늘 만료':'만료 D-'+dl);}
+  return s.pay==='partial'?'일부 결제':'미납';
+}
+function msgFor(s){
+  var head=state.settings.center?'['+state.settings.center+'] ':'';
+  var sig=state.settings.owner?'\n- '+state.settings.owner:'';
+  var r=remainOf(s),dl=daysLeft(s),f=flags(s),parts=[];
+  if(f.expired){
+    parts.push(passLabel(s)+' 수강권이 '+s.end+'에 만료되었습니다.'+
+      (r!==null?' 남은 회차는 '+r+'회입니다.':'')+' 재등록하시면 남은 회차를 이어서 사용하실 수 있도록 안내드리겠습니다.');
+  }else if(f.exp){
+    parts.push(passLabel(s)+' 수강권 만료일이 '+s.end+'(D-'+dl+')입니다.'+
+      (r!==null?' 남은 회차는 '+r+'회입니다.':'')+' 만료 전에 사용하시고, 연장이나 재등록을 원하시면 알려 주세요.');
+  }
+  if(f.low){
+    parts.push(passLabel(s)+' 잔여 '+r+'회입니다. (총 '+(+s.total||0)+'회 중 '+(+s.used||0)+'회 사용)'+
+      (s.end?'\n만료 예정일은 '+s.end+'입니다.':'')+
+      '\n다음 수업 전에 재등록 여부를 알려 주시면 자리를 미리 준비하겠습니다.');
+  }
+  if(f.unpaid){
+    parts.push(passLabel(s)+' 수강료 '+won(s.price)+'원'+(s.pay==='partial'?' 중 일부':'')+' 결제가 아직 확인되지 않아 안내드립니다.'+
+      (s.pay==='partial'?' 남은 금액을 확인해 주시면 감사하겠습니다.':'')+' 입금 확인이 되면 알려 드리겠습니다.');
+  }
+  return head+s.name+'님, 안녕하세요.\n'+parts.join('\n\n')+sig;
+}
+function alertItems(){
+  var out=[];
+  sortStudents().forEach(function(s){
+    var kinds=reasonsOf(s);
+    if(kinds.length)out.push({id:s.id,s:s,kinds:kinds});
+  });
+  return out;
+}
+function renderAlerts(){
+  alertsCache=alertItems();
+  $('#alertCount').textContent=alertsCache.length+'명';
+  var box=$('#alertList');
+  $('#alertEmpty').style.display=alertsCache.length?'none':'';
+  if(!alertsCache.length){box.innerHTML='';return;}
+  box.innerHTML=alertsCache.map(function(a,idx){
+    var tags=a.kinds.map(function(k){return '<span class="badge '+(k==='low'?'low':k==='exp'?(flags(a.s).expired?'expired':(daysLeft(a.s)===0?'exp':'exp')):'unpaid')+'">'+esc(reasonLabel(k,a.s))+'</span>';}).join('');
+    var txt=msgFor(a.s);
+    return '<div class="al" id="al-'+idx+'"><div class="ah"><b>'+esc(a.s.name)+'</b>'+tags+'</div>'+
+      '<div class="sub" style="margin:-2px 0 6px">'+esc(passLabel(a.s))+(remainOf(a.s)!==null?' · 잔여 '+remainOf(a.s)+'회':' · 기간제')+(a.s.end?' · 만료 '+esc(a.s.end):'')+'</div>'+
+      '<pre id="msg-'+idx+'">'+esc(txt)+'</pre>'+
+      '<div class="ab"><button type="button" class="primary sm copy-msg" data-idx="'+idx+'">복사</button><span class="sub">카톡·문자에 붙여넣기</span></div></div>';
+  }).join('');
+}
+/* ---------------- 월별 ---------------- */
+function monthStats(m){
+  var att=0,rev=0,neu=0,unpaid=0,rows=[];
+  state.students.forEach(function(s){
+    var days=[];
+    (s.log||[]).forEach(function(l){
+      if(l.t==='attend'&&monthOf(l.d)===m){att++;if(days.indexOf(l.d)<0)days.push(l.d);}
+    });
+    days.sort();
+    var payInMonth=!!(s.payDate&&monthOf(s.payDate)===m);
+    if(s.pay==='paid'&&payInMonth)rev+=(+s.price||0);
+    if(s.start&&monthOf(s.start)===m)neu++;
+    if(s.pay!=='paid')unpaid+=(+s.price||0);
+    if(days.length||payInMonth||(s.start&&monthOf(s.start)===m))rows.push({s:s,days:days});
+  });
+  return {att:att,rev:rev,neu:neu,unpaid:unpaid,rows:rows};
+}
+function monthNow(){var v=$('#monthPick').value;return /^\d{4}-\d{2}$/.test(v)?v:TODAY.slice(0,7);}
+function payTag(p){
+  return p==='paid'?'<span class="tag paid">결제완료</span>':p==='partial'?'<span class="tag partial">일부결제</span>':'<span class="tag unpaid">미납</span>';
+}
+function renderMonth(){
+  var m=monthNow(),ms=monthStats(m);
+  $('#monthLabel').textContent=m.slice(0,4)+'년 '+(+m.slice(5,7))+'월 기준';
+  $('#mAtt').textContent=ms.att+'회';
+  $('#mRev').textContent=won(ms.rev)+'원';
+  $('#mNew').textContent=ms.neu+'명';
+  $('#mUnpaid').textContent=won(ms.unpaid)+'원';
+  $('#monthBody').innerHTML=ms.rows.map(function(r){
+    var s=r.s;
+    var dl=r.days.length?r.days.map(function(d){return d.slice(5);}).join(', '):'—';
+    return '<tr><td data-l="수강생"><div class="nm"><b>'+esc(s.name)+'</b><i>'+esc(passLabel(s))+'</i></div></td>'+
+      '<td data-l="수강권">'+esc(s.pass||'수강권')+'</td>'+
+      '<td data-l="출석"><span class="num">'+r.days.length+'회</span></td>'+
+      '<td data-l="출석일"><span class="sub">'+esc(dl)+'</span></td>'+
+      '<td data-l="수강료"><span class="num">'+won(s.price)+'원</span></td>'+
+      '<td data-l="결제">'+payTag(s.pay)+(s.payDate?'<div class="sub" style="margin-top:2px">'+esc(s.payDate)+'</div>':'')+'</td></tr>';
+  }).join('');
+  $('#monthEmpty').style.display=ms.rows.length?'none':'';
+}
+var TT={attend:'출석',hold:'홀딩',unhold:'홀딩해제',pay:'결제',add:'등록',edit:'수정',del:'삭제',undo:'취소'};
+function allLogs(){
+  var out=[];
+  state.students.forEach(function(s){
+    (s.log||[]).forEach(function(l){out.push({d:l.d,t:l.t,n:l.n,i:+l.i||0,name:s.name});});
+  });
+  out.sort(function(a,b){if(a.d!==b.d)return a.d<b.d?1:-1;return (b.i||0)-(a.i||0);});
+  return out;
+}
+function renderLog(){
+  var logs=allLogs();
+  $('#logCount').textContent=logs.length+'건';
+  $('#logBody').innerHTML=logs.slice(0,80).map(function(l){
+    return '<tr><td data-l="날짜"><span class="num">'+esc(l.d)+'</span></td>'+
+      '<td data-l="수강생">'+esc(l.name)+'</td>'+
+      '<td data-l="구분"><span class="badge '+(l.t==='attend'?'ok':l.t==='hold'?'hold':l.t==='pay'?'exp':'ok')+'">'+esc(TT[l.t]||l.t)+'</span></td>'+
+      '<td data-l="내용"><span class="sub">'+esc(l.n||'')+'</span></td></tr>';
+  }).join('');
+  $('#logEmpty').style.display=logs.length?'none':'';
+}
+function renderAll(){renderKpi();renderList();renderAlerts();renderMonth();renderLog();}
+
+/* ---------------- 토스트 ---------------- */
+function hideToast(){
+  var t=$('#toast');
+  t.classList.remove('on');
+}
+function toast(msg,warn,actLabel,actFn){
+  $('#toastMsg').textContent=msg;
+  var t=$('#toast');
+  t.classList.toggle('warn',!!warn);
+  var b=$('#toastAct');
+  if(actLabel&&actFn){
+    b.style.display='';
+    b.textContent=actLabel;
+    b.onclick=function(){hideToast();var f=actFn;f();};
+  }else{
+    b.style.display='none';
+    b.onclick=null;
+  }
+  t.classList.remove('on');
+  void t.offsetWidth;
+  t.classList.add('on');
+  if(toastTimer)clearTimeout(toastTimer);
+  toastTimer=setTimeout(function(){
+    hideToast();
+    lastAction=null;
+  },actFn?7000:4200);
+}
+
+/* ---------------- 동작 ---------------- */
+function askAttend(id){
+  var s=find(id);if(!s)return;
+  var f=flags(s),r=remainOf(s);
+  if(f.expired){toast(s.name+'님은 수강권이 만료되었습니다('+s.end+'). [수정]에서 만료일을 늘리거나 재등록한 뒤 출석 처리하세요.',true);return;}
+  if(s.type==='count'&&r<=0){toast(s.name+'님은 잔여 회차가 없습니다. 재등록(수정에서 총 회차 추가) 후 출석 처리하세요.',true);return;}
+  pending={id:s.id,type:'attend'};
+  renderList();
+}
+function doAttend(id){
+  var s=find(id);if(!s)return;
+  var before=s.used;
+  if(s.type==='count')s.used=Math.min(+s.total||0,(+s.used||0)+1);
+  var idx=pushLog(s,'attend',s.type==='count'?('출석 차감 · 잔여 '+(s.total-s.used)+'회'):'출석 기록 (기간제)',TODAY);
+  lastAction={type:'attend',id:s.id,prevUsed:before,logIdx:idx};
+  pending=null;save();renderAll();
+  toast(s.name+'님 출석 처리 — '+(s.type==='count'?'잔여 '+(s.total-s.used)+'회':'기간제 기록'),false,'실행 취소',undoLast);
+}
+function askHold(id){
+  var s=find(id);if(!s)return;
+  pending={id:s.id,type:'hold'};
+  renderList();
+}
+function doHold(id){
+  var s=find(id);if(!s)return;
+  var startEl=$('#cfStart'),daysEl=$('#cfDays');
+  var start=startEl?startEl.value:TODAY;
+  var planned=Math.max(1,Math.min(90,+(daysEl&&daysEl.value)||state.settings.holdDays||7));
+  if(!parseD(start)){toast('홀딩 시작일을 확인하세요.',true);return;}
+  if(diffDays(start,TODAY)>0){toast('홀딩 시작일은 오늘이거나 그 이전이어야 합니다.',true);return;}
+  s.hold={start:start,planned:planned};
+  pushLog(s,'hold','홀딩 시작 ('+start+' · 예정 '+planned+'일)',TODAY);
+  pending=null;save();renderAll();
+  toast(s.name+'님 홀딩 시작 — 해제하면 정지한 날수만큼 만료일이 늘어납니다.',false);
+}
+function askUnhold(id){
+  var s=find(id);if(!s)return;
+  pending={id:s.id,type:'unhold'};
+  renderList();
+}
+function doUnhold(id){
+  var s=find(id);if(!s)return;
+  var el=holdElapsed(s);
+  var prevEnd=s.end,prevHold=s.hold;
+  var newEnd=s.end?addDays(s.end,el):addDays(TODAY,el);
+  s.end=newEnd;s.hold=null;
+  var idx=pushLog(s,'unhold','홀딩 해제 · 정지 '+el+'일 → 만료일 '+newEnd,TODAY);
+  lastAction={type:'unhold',id:s.id,prevEnd:prevEnd,prevHold:prevHold,logIdx:idx};
+  pending=null;save();renderAll();
+  toast(s.name+'님 홀딩 해제 — 정지 '+el+'일, 만료일 '+newEnd+'로 연장',false,'실행 취소',undoLast);
+}
+function doPay(id){
+  var s=find(id);if(!s)return;
+  var prevPay=s.pay,prevDate=s.payDate;
+  s.pay='paid';if(!s.payDate)s.payDate=TODAY;
+  var idx=pushLog(s,'pay','결제 완료 처리 ('+won(s.price)+'원)',TODAY);
+  lastAction={type:'pay',id:s.id,prevPay:prevPay,prevPayDate:prevDate,logIdx:idx};
+  save();renderAll();
+  toast(s.name+'님 결제 완료로 바꿨습니다.',false,'실행 취소',undoLast);
+}
+function undoLast(){
+  var a=lastAction;if(!a)return;
+  if(a.type==='del'){
+    state.students.splice(a.index,0,a.student);
+  }else{
+    var s=find(a.id);
+    if(!s)return;
+    if(a.type==='attend'){s.used=a.prevUsed;if(a.logIdx>=0)s.log.splice(a.logIdx,1);}
+    else if(a.type==='unhold'){s.end=a.prevEnd;s.hold=a.prevHold;if(a.logIdx>=0)s.log.splice(a.logIdx,1);}
+    else if(a.type==='pay'){s.pay=a.prevPay;s.payDate=a.prevPayDate;if(a.logIdx>=0)s.log.splice(a.logIdx,1);}
+  }
+  lastAction=null;save();renderAll();
+  toast('방금 한 처리를 되돌렸습니다.',false);
+}
+
+/* ---------------- 등록·수정 모달 ---------------- */
+function openModal(id){
+  var s=id?find(id):null;
+  if(!s&&state.students.length>=MAXD){toast(DM.limit||'등록 가능한 인원을 넘었습니다.',true);return;}
+  editing=s?s.id:null;
+  $('#modalTitle').textContent=s?'수강생 수정':'수강생 등록';
+  $('#mName').value=s?s.name:'';
+  $('#mPhone').value=s?s.phone:'';
+  $('#mPass').value=s?s.pass:'';
+  $('#mType').value=s?s.type:'count';
+  $('#mTotal').value=s&&s.type==='count'?s.total:8;
+  $('#mUsed').value=s&&s.type==='count'?s.used:0;
+  $('#mStart').value=s?s.start:TODAY;
+  $('#mEnd').value=s?s.end:addDays(TODAY,30);
+  $('#mPrice').value=s?s.price:180000;
+  $('#mPay').value=s?s.pay:'paid';
+  $('#mPayDate').value=s?(s.payDate||''):TODAY;
+  $('#mMemo').value=s?s.memo:'';
+  $('#mErr').textContent='';
+  $('#mDel').style.display=s?'':'none';
+  syncTypeFields();
+  $('#modalBg').classList.add('on');
+  setTimeout(function(){try{$('#mName').focus();}catch(e){}},40);
+}
+function closeModal(){
+  $('#modalBg').classList.remove('on');
+  editing=null;
+}
+function syncTypeFields(){
+  var period=$('#mType').value==='period';
+  $('#mTotal').disabled=period;
+  $('#mUsed').disabled=period;
+}
+function saveModal(){
+  var name=$('#mName').value.trim();
+  var type=$('#mType').value;
+  var total=Math.max(0,Math.floor(+($('#mTotal').value)||0));
+  var used=Math.max(0,Math.floor(+($('#mUsed').value)||0));
+  var start=$('#mStart').value,end=$('#mEnd').value;
+  var price=Math.max(0,Math.floor(+($('#mPrice').value)||0));
+  var pay=$('#mPay').value,payDate=$('#mPayDate').value;
+  var err='';
+  if(!name)err='이름을 입력하세요.';
+  else if(type==='count'&&total<1)err='총 회차는 1회 이상이어야 합니다.';
+  else if(type==='count'&&used>total)err='사용 회차가 총 회차보다 많습니다.';
+  else if(start&&end&&end<start)err='만료일이 시작일보다 빠릅니다.';
+  if(err){$('#mErr').textContent=err;return;}
+  if(pay==='paid'&&!payDate)payDate=TODAY;
+  if(pay!=='paid')payDate=payDate||'';
+  var data={name:name,phone:$('#mPhone').value.trim(),pass:$('#mPass').value.trim(),type:type,
+    total:type==='count'?total:0,used:type==='count'?used:0,start:start,end:end,price:price,pay:pay,payDate:payDate,memo:$('#mMemo').value.trim()};
+  if(editing){
+    var s=find(editing);
+    if(s){
+      Object.keys(data).forEach(function(k){s[k]=data[k];});
+      pushLog(s,'edit','정보 수정',TODAY);
+      toast(s.name+'님 정보를 저장했습니다.',false);
+    }
+  }else{
+    if(state.students.length>=MAXD){toast(DM.limit||'등록 가능한 인원을 넘었습니다.',true);return;}
+    var maxId=state.students.reduce(function(m,x){return Math.max(m,+x.id||0);},0);
+    var ns={id:maxId+1,hold:null,log:[]};
+    Object.keys(data).forEach(function(k){ns[k]=data[k];});
+    pushLog(ns,'add','수강생 등록',TODAY);
+    state.students.push(ns);
+    toast(ns.name+'님을 등록했습니다.',false);
+  }
+  save();closeModal();renderAll();
+  $('#optCenter').value=state.settings.center;
+}
+function deleteStudent(){
+  if(!editing)return;
+  var id=editing,s=find(id);
+  if(!s)return;
+  var index=state.students.indexOf(s);
+  state.students.splice(index,1);
+  lastAction={type:'del',id:id,index:index,student:s};
+  save();closeModal();renderAll();
+  toast(s.name+'님을 명단에서 삭제했습니다.',false,'실행 취소',undoLast);
+}
+
+/* ---------------- CSV · 백업 ---------------- */
+function csvSanitize(v){
+  var s=(v==null?'':String(v));
+  if(/^[\s]*[=+\-@]/.test(s)||/^[\t\r]/.test(s))return "'"+s;
+  return s;
+}
+function csvCell(v){
+  var s=csvSanitize(v);
+  if(/[",\r\n]/.test(s))return '"'+s.replace(/"/g,'""')+'"';
+  return s;
+}
+function toCsv(rows){
+  return '\ufeff'+rows.map(function(r){return r.map(csvCell).join(',');}).join('\r\n')+'\r\n';
+}
+function statusText(s){
+  var f=flags(s),r=remainOf(s),dl=daysLeft(s),a=[];
+  if(f.holding)a.push('홀딩');
+  if(f.expired)a.push('만료');
+  else if(f.exp)a.push('만료임박 D-'+dl);
+  if(f.low)a.push('잔여'+(r===0?'0':' '+r));
+  if(f.unpaid)a.push(s.pay==='partial'?'일부결제':'미납');
+  if(!a.length)a.push('정상');
+  return a.join(' / ');
+}
+function studentCsvText(){
+  var rows=[['이름','연락처','수강권','구분','총회차','사용회차','잔여회차','시작일','만료일','수강료','결제상태','결제일','홀딩','상태','메모']];
+  sortStudents().forEach(function(s){
+    var f=flags(s);
+    rows.push([s.name,s.phone,passLabel(s),s.type==='count'?'회차제':'기간제',
+      s.type==='count'?s.total:'',s.type==='count'?s.used:'',s.type==='count'?remainOf(s):'무제한',
+      s.start,s.end,s.price,s.pay==='paid'?'결제완료':s.pay==='partial'?'일부결제':'미납',s.payDate,
+      f.holding?(s.hold.start+'~ · '+holdElapsed(s)+'일'):'',statusText(s),s.memo]);
+  });
+  return toCsv(rows);
+}
+function logCsvText(){
+  var rows=[['날짜','수강생','구분','내용']];
+  allLogs().forEach(function(l){rows.push([l.d,l.name,TT[l.t]||l.t,l.n]);});
+  return toCsv(rows);
+}
+function monthCsvText(m){
+  m=m||monthNow();
+  var ms=monthStats(m);
+  var rows=[['기준월','이름','수강권','출석일수','출석일','수강료','결제상태','결제일']];
+  ms.rows.forEach(function(r){
+    rows.push([m,r.s.name,passLabel(r.s),r.days.length,r.days.join(' '),r.s.price,
+      r.s.pay==='paid'?'결제완료':r.s.pay==='partial'?'일부결제':'미납',r.s.payDate]);
+  });
+  rows.push(['합계','','',ms.att,'',ms.rev,'','']);
+  return toCsv(rows);
+}
+function download(name,text,mime){
+  var blob=new Blob([text],{type:mime||'text/plain;charset=utf-8'});
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement('a');
+  a.href=url;a.download=name;document.body.appendChild(a);
+  a.click();
+  setTimeout(function(){URL.revokeObjectURL(url);if(a.parentNode)a.parentNode.removeChild(a);},800);
+}
+function backupText(){
+  return JSON.stringify({app:'회차킷 SessionKit',version:'1.0',exportedAt:TODAY,seq:state.seq,settings:state.settings,students:state.students},null,1);
+}
+function restoreFromFile(file){
+  var reader=new FileReader();
+  reader.onload=function(){
+    var obj=null;
+    try{obj=JSON.parse(String(reader.result));}catch(e){obj=null;}
+    if(!obj||Object.prototype.toString.call(obj.students)!=='[object Array]'){
+      toast('백업 파일을 읽을 수 없습니다. 회차킷에서 저장한 JSON인지 확인하세요.',true);
+      return;
+    }
+    var n=obj.students.length;
+    if(DEMO&&n>5){
+      toast(DM.backup||'복원할 수 없습니다.',true);return;
+    }
+    if(!window.confirm('백업 파일의 수강생 '+n+'명으로 현재 명단('+state.students.length+'명)을 바꿉니다. 계속할까요?'))return;
+    state=normalize(obj);
+    save();
+    $('#optCenter').value=state.settings.center;
+    $('#optOwner').value=state.settings.owner;
+    $('#optHold').value=state.settings.holdDays||7;
+    renderAll();
+    toast('백업을 복원했습니다 — 수강생 '+state.students.length+'명',false);
+  };
+  reader.onerror=function(){toast('파일을 읽지 못했습니다.',true);};
+  reader.readAsText(file,'utf-8');
+}
+
+/* ---------------- 인쇄 ---------------- */
+function buildPrint(m){
+  m=m||monthNow();
+  var days=new Date(+m.slice(0,4),+m.slice(5,7),0).getDate();
+  var head='<tr><th class="nm">수강생</th><th class="nm">수강권</th>';
+  for(var d=1;d<=days;d++)head+='<th>'+d+'</th>';
+  head+='<th>출석</th></tr>';
+  var body=state.students.map(function(s){
+    var set={};
+    (s.log||[]).forEach(function(l){if(l.t==='attend'&&monthOf(l.d)===m)set[l.d]=1;});
+    var cells='';
+    for(var d=1;d<=days;d++)cells+='<td>'+(set[m+'-'+p2(d)]?'<span class="mark">○</span>':'')+'</td>';
+    return '<tr><td class="nm">'+esc(s.name)+'</td><td class="nm">'+esc(passLabel(s))+'</td>'+cells+'<td>'+Object.keys(set).length+'</td></tr>';
+  }).join('');
+  $('#printArea').innerHTML='<h2>'+esc((state.settings.center?state.settings.center+' ':'')+m+' 출석부')+'</h2>'+
+    '<div class="ph"><span>출석 ○ · 결석 공란</span><span>출력일 '+TODAY+' · 회차킷</span></div>'+
+    '<table><thead>'+head+'</thead><tbody>'+body+'</tbody></table>';
+  return $('#printArea').innerHTML;
+}
+function doPrint(){
+  buildPrint(monthNow());
+  try{window.print();}catch(e){}
+}
+
+/* ---------------- 복사 ---------------- */
+function copyText(t){
+  lastCopy=t;
+  try{
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t).catch(function(){});
+      return true;
+    }
+  }catch(e){}
+  var ta=document.createElement('textarea');
+  ta.value=t;
+  ta.setAttribute('readonly','');
+  ta.style.position='fixed';ta.style.top='0';ta.style.left='-9999px';ta.style.opacity='0';
+  document.body.appendChild(ta);
+  ta.select();
+  try{ta.setSelectionRange(0,t.length);document.execCommand('copy');}catch(e){}
+  document.body.removeChild(ta);
+  return true;
+}
+
+/* ---------------- 이벤트 ---------------- */
+function on(sel,ev,fn){var el=$(sel);if(el)el.addEventListener(ev,fn);return el;}
+function bind(){
+  on('#btnSample','click',function(){
+    if(state.students.length&&!window.confirm('현재 명단을 예시 명단으로 바꿉니다. 계속할까요?'))return;
+    seed();
+    $('#optCenter').value=state.settings.center;
+    $('#optOwner').value=state.settings.owner;
+    $('#optHold').value=state.settings.holdDays||7;
+    renderAll();
+    toast('예시 명단 '+state.students.length+'명을 넣었습니다. [출석]·[홀딩]·[복사]를 눌러 보세요.',false);
+  });
+  on('#btnAdd','click',function(){openModal(null);});
+  on('#btnAdd2','click',function(){openModal(null);});
+  on('#search','input',function(){view.q=this.value;renderList();});
+  on('#sortSel','change',function(){view.sort=this.value;renderList();});
+  on('#filters','click',function(e){
+    var b=e.target.closest('button[data-filter]');if(!b)return;
+    view.filter=b.getAttribute('data-filter');
+    $all('#filters .chip').forEach(function(c){c.classList.toggle('on',c===b);});
+    renderList();
+  });
+  on('#studentBody','click',function(e){
+    var b=e.target.closest('button');if(!b)return;
+    if(b.hasAttribute('data-cancel')){pending=null;renderList();return;}
+    var doAttr=b.getAttribute('data-do');
+    if(doAttr){
+      var id=+b.getAttribute('data-id');
+      if(doAttr==='attend')doAttend(id);
+      else if(doAttr==='hold')doHold(id);
+      else if(doAttr==='unhold')doUnhold(id);
+      return;
+    }
+    var sid=+b.getAttribute('data-id');
+    if(b.classList.contains('sk-attend'))askAttend(sid);
+    else if(b.classList.contains('sk-hold')){var s=find(sid);if(!s)return;if(s.hold)askUnhold(sid);else askHold(sid);}
+    else if(b.classList.contains('sk-pay'))doPay(sid);
+    else if(b.classList.contains('sk-edit'))openModal(sid);
+  });
+  on('#alertList','click',function(e){
+    var b=e.target.closest('.copy-msg');if(!b)return;
+    var idx=+b.getAttribute('data-idx');
+    var a=alertsCache[idx];if(!a)return;
+    copyText(msgFor(a.s));
+    b.textContent='복사됨';
+    setTimeout(function(){b.textContent='복사';},1400);
+    toast(a.s.name+'님 알림 문구를 복사했습니다. 카톡·문자에 붙여넣으세요.',false);
+  });
+  on('#btnCopyAlerts','click',function(){
+    if(!alertsCache.length){toast('지금은 보낼 알림이 없습니다.',true);return;}
+    var t=alertsCache.map(function(a){return '▶ '+a.s.name+'\n'+msgFor(a.s);}).join('\n\n');
+    copyText(t);
+    toast('알림문 '+alertsCache.length+'건을 한 번에 복사했습니다.',false);
+  });
+  on('#optCenter','input',function(){state.settings.center=this.value;save();renderAlerts();});
+  on('#optOwner','input',function(){state.settings.owner=this.value;save();renderAlerts();});
+  on('#optHold','change',function(){
+    state.settings.holdDays=Math.max(1,Math.min(90,+this.value||7));
+    this.value=state.settings.holdDays;save();
+  });
+  on('#monthPick','change',renderMonth);
+  on('#btnMonthNow','click',function(){$('#monthPick').value=TODAY.slice(0,7);renderMonth();});
+  on('#btnStudentCsv','click',function(){
+    download('회차킷_수강생명단_'+TODAY+'.csv',studentCsvText());
+    toast('수강생 명단 CSV를 저장했습니다.',false);
+  });
+  on('#btnLogCsv','click',function(){
+    download('회차킷_출석이력_'+TODAY+'.csv',logCsvText());
+    toast('출석 이력 CSV를 저장했습니다.',false);
+  });
+  on('#btnLogCsv2','click',function(){
+    download('회차킷_출석이력_'+TODAY+'.csv',logCsvText());
+    toast('출석 이력 CSV를 저장했습니다.',false);
+  });
+  on('#btnMonthCsv','click',function(){
+    download('회차킷_월별요약_'+monthNow()+'.csv',monthCsvText(monthNow()));
+    toast(monthNow()+' 월별 요약 CSV를 저장했습니다.',false);
+  });
+  on('#btnMonthCsv2','click',function(){
+    download('회차킷_월별요약_'+monthNow()+'.csv',monthCsvText(monthNow()));
+    toast(monthNow()+' 월별 요약 CSV를 저장했습니다.',false);
+  });
+  on('#btnBackup','click',function(){
+    download('회차킷_백업_'+TODAY+'.json',backupText(),'application/json');
+    toast('백업 파일을 저장했습니다. 안전한 곳에 보관하세요.',false);
+  });
+  on('#btnRestore','click',function(){$('#fileRestore').value='';$('#fileRestore').click();});
+  on('#fileRestore','change',function(){
+    if(this.files&&this.files[0])restoreFromFile(this.files[0]);
+  });
+  on('#btnPrint','click',doPrint);
+  on('#btnReset','click',function(){
+    if(!state.students.length){toast('이미 비어 있습니다.',true);return;}
+    if(!window.confirm('수강생 '+state.students.length+'명과 모든 기록을 삭제합니다. 백업하지 않았다면 되돌릴 수 없습니다. 계속할까요?'))return;
+    state=blank();save();renderAll();
+    toast('모든 자료를 삭제했습니다.',false);
+  });
+  on('#mSave','click',saveModal);
+  on('#mCancel','click',closeModal);
+  on('#mDel','click',deleteStudent);
+  on('#mType','change',syncTypeFields);
+  on('#modalBg','click',function(e){if(e.target===this)closeModal();});
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'){
+      if($('#modalBg').classList.contains('on'))closeModal();
+      else if(pending){pending=null;renderList();}
+    }
+  });
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('[data-lock]');
+    if(!b)return;
+    var k=b.getAttribute('data-lock');
+    toast(DM[k]||'정식판에서 사용할 수 있습니다.',true);
+  });
+  var nf=$('#notifyForm');
+  if(nf){
+    nf.addEventListener('submit',function(){
+      setTimeout(function(){$('#notifyDone').style.display='';},300);
+    });
+  }
+}
+
+/* ---------------- 시작 ---------------- */
+load();
+if(DEMO&&$('#btnSample'))$('#btnSample').textContent='예시로 채워 보기 (5명 · 3초)';
+$('#monthPick').value=TODAY.slice(0,7);
+$('#optCenter').value=state.settings.center;
+$('#optOwner').value=state.settings.owner;
+$('#optHold').value=state.settings.holdDays||7;
+bind();
+renderAll();
+$('#todayLabel').textContent='· 기준일 '+TODAY;
+
+window.__SK__={
+  version:'1.0',
+  isDemo:function(){return DEMO;},
+  today:function(){return TODAY;},
+  state:function(){return JSON.parse(JSON.stringify(state));},
+  calc:{remainOf:remainOf,daysLeft:daysLeft,flags:flags,holdElapsed:holdElapsed,addDays:addDays,diffDays:diffDays,attendedToday:attendedToday,statusText:statusText},
+  csv:{sanitize:csvSanitize,cells:csvCell,toCsv:toCsv,students:studentCsvText,logs:logCsvText,month:monthCsvText},
+  month:monthStats,
+  msgs:function(){return alertsCache.map(function(a){return {id:a.id,name:a.s.name,kinds:a.kinds.slice(),text:msgFor(a.s)};});},
+  lastCopy:function(){return lastCopy;},
+  backup:backupText,
+  printHtml:function(m){return buildPrint(m);}
+};
+})();
+</script>
+<!--TB-FUNNEL-->
+<section class="tbf" id="tbFunnel" aria-label="정식판 구매 안내">
+<style>
+.tbf{max-width:1120px;margin:18px auto 0;padding:0 12px 8px;font-family:inherit;color:#0f1b2d;line-height:1.6;text-align:left}
+.tbf *{box-sizing:border-box}
+.tbf-card{border:1px solid #d9e3ee;border-radius:16px;background:#ffffff;padding:18px 16px;box-shadow:0 8px 22px rgba(15,27,45,.06)}
+.tbf-kicker{display:inline-block;font-size:12px;font-weight:800;color:#0e5b48;background:#e8f7f0;border:1px solid #bfe3d4;border-radius:999px;padding:4px 10px;margin:0 0 10px}
+.tbf h2{font-size:20px;line-height:1.3;margin:0 0 6px;letter-spacing:-.02em;color:#0f1b2d}
+.tbf-sub{font-size:13.5px;color:#475569;margin:0 0 12px}
+.tbf-trust{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:0;margin:0 0 14px}
+.tbf-trust li{font-size:12.5px;font-weight:700;color:#0f1b2d;background:#f3f7fb;border:1px solid #dbe5f0;border-radius:10px;padding:8px 10px;min-width:0;word-break:keep-all}
+.tbf-cmp{width:100%;border-collapse:collapse;margin:0 0 14px;font-size:12.5px;table-layout:fixed}
+.tbf-cmp th,.tbf-cmp td{border:1px solid #dbe5f0;padding:8px 8px;text-align:left;vertical-align:top;word-break:keep-all;overflow-wrap:anywhere}
+.tbf-cmp thead th{background:#f3f7fb;font-size:12px}
+.tbf-cmp th:first-child{width:24%}
+.tbf-cmp .win{background:#f1fbf6;font-weight:800;color:#0e5b48}
+.tbf-btns{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 8px}
+.tbf-btns a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 18px;border-radius:12px;font-size:14.5px;font-weight:900;text-decoration:none;text-align:center;line-height:1.35}
+.tbf-buy{flex:1 1 260px;background:#0e5b48;color:#ffffff !important}
+.tbf-alt{flex:1 1 160px;border:1px solid #c2d0dd;background:#ffffff;color:#0f1b2d !important}
+.tbf-note{font-size:11.5px;color:#64748b;margin:0}
+.tbf-faq{margin:14px 0 0;border-top:1px dashed #d9e3ee;padding-top:12px}
+.tbf-faq h3{font-size:15px;margin:0 0 6px;color:#0f1b2d}
+.tbf-faq details{border:1px solid #dbe5f0;border-radius:10px;padding:10px 12px;margin:6px 0;background:#fbfdff}
+.tbf-faq summary{font-size:13px;font-weight:800;cursor:pointer;color:#0f1b2d}
+.tbf-faq details p{font-size:12.5px;color:#475569;margin:6px 0 0}
+@media(max-width:600px){.tbf-trust{grid-template-columns:1fr}.tbf h2{font-size:18px}.tbf-cmp{font-size:11.5px}.tbf-cmp th,.tbf-cmp td{padding:6px 6px}}
+#tbSticky{position:fixed;left:0;right:0;bottom:0;z-index:9999;display:none;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid #d9e3ee;box-shadow:0 -6px 18px rgba(15,27,45,.12);font-family:inherit;text-align:left}
+#tbSticky.on{display:block}
+#tbSticky .in{max-width:1120px;margin:0 auto;display:flex;align-items:center;gap:8px}
+#tbSticky .tx{flex:1 1 auto;min-width:0;font-size:12px;line-height:1.35;color:#0f1b2d;font-weight:700;overflow:hidden;text-overflow:ellipsis}
+#tbSticky .tx b{display:block;font-size:13px;color:#0e5b48}
+#tbSticky a.go{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:10px;background:#0e5b48;color:#ffffff !important;font-size:13.5px;font-weight:900;text-decoration:none;white-space:nowrap}
+#tbSticky button.x{flex:0 0 auto;width:36px;height:44px;border:0;background:transparent;color:#64748b;font-size:18px;cursor:pointer}
+@media print{#tbSticky{display:none !important}}
+</style>
+<div class="tbf-card">
+  <span class="tbf-kicker">정식판 15,000원 · 1회 결제 · 평생 사용</span>
+  <h2>회차킷 정식판 — 체험판에서 확인하셨다면, 이제 제한 없이 쓰세요.</h2>
+  <p class="tbf-sub">설치·회원가입 없이 파일 하나로 동작합니다. 체험판의 모든 제한이 풀리고, 결제 후 바로 내려받아 지금부터 계속 씁니다.</p>
+  <ul class="tbf-trust">
+    <li>✓ 결제 즉시 다운로드 (크티)</li>
+    <li>✓ 1회 결제 · 평생 사용</li>
+    <li>✓ 설치·회원가입 없음</li>
+    <li>✓ 입력 자료 서버 전송 0</li>
+  </ul>
+  <table class="tbf-cmp">
+    <thead><tr><th>비교</th><th>체험판 (무료)</th><th class="win">정식판 (15,000원)</th></tr></thead>
+    <tbody>
+      <tr><td>가격</td><td>0원</td><td class="win">15,000원 · 1회 결제</td></tr>
+      <tr><td>사용 기간</td><td>무제한</td><td class="win">평생 소장 (파일 1개)</td></tr>
+      <tr><td>기능 제한</td><td>일부 제한·체험판 표시</td><td class="win">모든 제한 해제</td></tr>
+      <tr><td>받는 방법</td><td>지금 이 페이지</td><td class="win">크티 결제 즉시 다운로드 · 코드마켓 평일 24시간 이내 전달</td></tr>
+      <tr><td>설치·회원가입</td><td>없음</td><td class="win">없음 (동일)</td></tr>
+    </tbody>
+  </table>
+  <div class="tbf-btns">
+    <a class="tbf-buy" href="https://ctee.kr/item/store/130396" target="_blank" rel="noopener">크티에서 구매 — 15,000원 (즉시 다운로드) →</a>
+    <a class="tbf-alt" href="https://code-market.kr/resources/회차킷-수강권-출결-홀딩-미납-관리-웹앱-알림문-csv-uq0z" target="_blank" rel="noopener">코드마켓에서 보기</a>
+  </div>
+  <p class="tbf-note">크티: 결제 즉시 다운로드 · 코드마켓: 결제 확인 후 평일 24시간 이내 판매자 전달 · 문의·환불은 판매처 규정 기준입니다.</p>
+  <div class="tbf-faq"><h3>구매 전 자주 묻는 질문</h3><details><summary>정식판은 어떻게 받나요?</summary><p>크티에서는 결제 즉시 다운로드로 받고, 코드마켓에서는 결제 확인 후 평일 24시간 이내에 판매자가 전달합니다. 받은 파일 하나를 브라우저에서 열면 바로 씁니다.</p></details><details><summary>설치나 회원가입이 필요한가요?</summary><p>아니요. 설치·회원가입·로그인 없이 브라우저에서 파일 하나만 열면 됩니다.</p></details><details><summary>어떤 기기에서 쓸 수 있나요?</summary><p>PC·태블릿·휴대폰의 최신 브라우저에서 동작합니다. 현장에서 휴대폰으로 열어 바로 쓸 수 있습니다.</p></details><details><summary>입력한 자료는 서버로 전송되나요?</summary><p>아니요. 모든 계산과 처리는 지금 쓰는 브라우저 안에서만 이루어지고 서버로 전송되지 않습니다.</p></details><details><summary>결제 후 환불·문의는 어떻게 하나요?</summary><p>결제·환불은 판매처(크티·코드마켓)의 규정에 따르며, 상품 문의는 판매처 메시지로 남겨 주세요.</p></details></div>
+</div>
+</section>
+<!--/TB-FUNNEL-->
+
+<!--TB-SIBLINGS-->
+<section class="tbsib" id="siblings" aria-label="함께 쓰는 무료 도구">
+  <h2>함께 쓰는 무료 도구</h2>
+  <p class="tbsib-lead">같이 쓰면 좋은 업무 도구입니다. 모두 설치·회원가입 없이 브라우저에서만 동작하고, 입력한 내용은 서버로 전송되지 않습니다.</p>
+  <div class="tbsib-grid">
+    <a class="tbsib-item" href="https://ellootools.com/quotekit-demo/" target="_blank" rel="noopener"><b>견적킷 QuoteKit</b><span>시공·인테리어 견적서 — 원가·마진·부가세와 A4 견적서 PDF</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/launchcheck/" target="_blank" rel="noopener"><b>LaunchCheck</b><span>출시 전 개인정보 처리방침·AI 고지 초안과 12문항 점검</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/receiptkit/" target="_blank" rel="noopener"><b>영수증킷 ReceiptKit</b><span>영수증·카드내역을 경비 CSV로 — 계약서 위험 조항도 표시</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/fieldlog/" target="_blank" rel="noopener"><b>현장로그 FieldLog</b><span>현장 사진을 넣으면 사진+설명이 정리된 A4 작업일지 PDF</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/shiftcheck/" target="_blank" rel="noopener"><b>ShiftCheck</b><span>3교대 근무표의 중복·최소 휴식·주휴 위반을 브라우저에서 검사</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/yearend-kit/" target="_blank" rel="noopener"><b>연말정산 서류 취합</b><span>직원별 제출 현황과 독촉 문구 — 주민등록번호·금액 저장 없음</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/bidmargin/" target="_blank" rel="noopener"><b>낙찰계산킷 BidMargin Kit</b><span>경매 입찰 전 실질 총매입원가·취득세·최대 입찰가 계산</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/sellerpick/" target="_blank" rel="noopener"><b>셀러픽킷 SellerPick Kit</b><span>상품명 SEO·썸네일 규격·마진 ROAS·상품 CSV 정리</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/datapick/" target="_blank" rel="noopener"><b>데이터픽킷 DataPick Kit</b><span>SEO 점검·표 추출·CSV 병합·PDF 병합과 텍스트 추출</span></a>
+  </div>
+</section>
+<!--/TB-SIBLINGS-->
+
+
+<div id="tbSticky" role="complementary" aria-label="정식판 구매">
+  <div class="in">
+    <div class="tx">회차킷 정식판<b>15,000원 · 결제 즉시 다운로드</b></div>
+    <a class="go" href="https://ctee.kr/item/store/130396" target="_blank" rel="noopener">정식판 구매 →</a>
+    <button class="x" type="button" aria-label="닫기">×</button>
+  </div>
+</div>
+<script>
+(function(){
+  try{
+    var bar=document.getElementById('tbSticky'); if(!bar) return;
+    var closed=false;
+    var xb=bar.querySelector('.x'); if(xb) xb.addEventListener('click',function(){closed=true;bar.classList.remove('on');});
+    function vis(el){ if(!el) return false; var r=el.getBoundingClientRect(); return r.top < window.innerHeight && r.bottom > 0; }
+    function upd(){
+      if(closed){return;}
+      var y=window.scrollY||document.documentElement.scrollTop||0;
+      var show=(y>420) && !vis(document.getElementById('tbFunnel')) && !vis(document.getElementById('notify'));
+      if(show) bar.classList.add('on'); else bar.classList.remove('on');
+    }
+    window.addEventListener('scroll',upd,{passive:true});
+    window.addEventListener('resize',upd);
+    upd();
+  }catch(e){}
+})();
+</script>
+<!--/TB-STICKY-->
+
+<!--ELLOO-BRAND-FOOTER-->
+<style>@media print{#ellooBrandFooter{display:none!important}}</style>
+<div id="ellooBrandFooter" style="max-width:1120px;margin:18px auto 0;padding:14px 14px 20px;border-top:1px solid #e2e8f0;color:#64748b;font-family:system-ui,-apple-system,'Malgun Gothic','Apple SD Gothic Neo',sans-serif;font-size:12.5px;line-height:1.7;text-align:center">
+  <b style="color:#0f172a">엘루툴즈 (Elloo Tools)</b> · 공식 사이트 <a href="https://ellootools.com" style="color:#0e5b48;font-weight:700;text-decoration:underline">ellootools.com</a> · 문의 <a href="mailto:ellootools@gmail.com" style="color:#0e5b48;text-decoration:underline">ellootools@gmail.com</a>
+</div>
+<!--/ELLOO-BRAND-FOOTER-->
+</body>
+</html>

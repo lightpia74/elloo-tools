@@ -1,0 +1,1742 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>출장경비킷 — 출장 경비 정산 · 법인/개인카드 분리 · 영수증 첨부 A4 지출결의서 즉시 인쇄 (BizTripKit)</title>
+<meta name="description" content="출장·외근 직장인과 중소기업 총무용 출장 경비 정산 웹앱. 유류비·톨비·숙박·식대·일비를 법인카드/개인카드/현금으로 나눠 등록하면 개인 부담 환급액·법인카드 사용액·규정 초과 경고가 실시간 계산됩니다. 회사 규정(일비·식대·숙박 상한·km당 유류비) 설정, 영수증 사진 첨부(로컬 축소), A4 출장비 지출결의서·영수증 사진대지(2/4/6분할) 인쇄, 월별 출장비 대장, CSV·JSON 백업. 설치 0·서버 전송 0.">
+<style>
+  :root{--ink:#0f1b2d;--ink2:#3a4b61;--muted:#66788c;--line:#dbe2ec;--line2:#c3cedd;--bg:#f1f4f9;--card:#fff;--accent:#1d4f91;--accent2:#173e73;--ok:#0f7b4f;--okbg:#e6f6ee;--warn:#9a5405;--warnbg:#fdf1e1;--bad:#b42318;--badbg:#fdecea;--info:#0b5cad;--infobg:#e8f1fb;--pers:#5b3fa8;--persbg:#f0ebfb;--shadow:0 1px 2px rgba(16,32,46,.05),0 10px 26px rgba(16,32,46,.06)}
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans CJK KR",system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-text-size-adjust:100%;overflow-wrap:anywhere}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 12px 90px}
+  header.top{background:linear-gradient(135deg,#0d1a33 0%,#1b3765 56%,#1d4f91 100%);color:#fff;padding:16px 12px}
+  header.top .wrap{padding:0;max-width:1176px}
+  .brandline{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .brand{display:inline-block;font-size:12.5px;font-weight:900;color:#12305c;background:#fff;border-radius:7px;padding:3px 9px;letter-spacing:.02em}
+  .branden{font-size:11.5px;font-weight:800;color:#bcd3f3;letter-spacing:.05em}
+  .ver{font-size:10.5px;font-weight:800;color:#dbe8fb;background:rgba(255,255,255,.14);border-radius:999px;padding:2px 8px}
+  header.top h1{font-size:21px;margin:8px 0 5px;letter-spacing:-.02em;line-height:1.3}
+  .lead{font-size:13px;color:#d2e0f3;margin:0;line-height:1.68;max-width:980px}
+  .lead b{color:#fff}
+  .toprow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:11px}
+  header.top button.primary{background:#fff;border-color:#fff;color:#12305c}
+  header.top button.primary:hover{background:#eef4fc}
+  .privacy{display:inline-block;font-size:12px;font-weight:800;color:#c5f3dd;background:rgba(255,255,255,.12);border-radius:999px;padding:4px 10px}
+  .quickstart{margin-top:10px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#e2ebf5;border-radius:10px;padding:8px 12px;font-size:12.5px;line-height:1.65}
+  .quickstart b{color:#fff;margin-right:6px}
+  .why{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+  .why div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:8px 10px;min-width:0}
+  .why b{display:block;font-size:12.5px;color:#fff;font-weight:900}
+  .why span{display:block;font-size:11px;color:#cfe0f3;line-height:1.5;margin-top:2px}
+  .disc{font-size:11.5px;color:#7a5a12;background:#fff8e6;border:1px solid #efd48a;border-radius:8px;padding:7px 10px;line-height:1.6;margin:10px 0 0}
+  header.top .disc{color:#ffe9b8;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18)}
+  .card{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0;box-shadow:var(--shadow)}
+  h2{font-size:15px;margin:0 0 8px;letter-spacing:-.01em}
+  h3{font-size:13px;margin:12px 0 6px}
+  .sub{font-size:12px;color:var(--muted);line-height:1.6;margin:0 0 8px}
+  .sub b{color:var(--ink2)}
+  .layout{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:0 14px;align-items:start}
+  .col-l,.col-r{min-width:0}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}
+  label{display:block;font-size:12px;font-weight:700;color:var(--ink2);margin-bottom:4px}
+  .field{flex:1 1 140px;min-width:0}
+  .field.wide{flex:2 1 220px}
+  input[type=text],input[type=email],input[type=number],input[type=month],input[type=date],select,textarea{width:100%;font:inherit;font-size:14px;padding:9px 10px;border:1px solid var(--line2);border-radius:9px;background:#fff;color:var(--ink);min-width:0}
+  input[readonly],input.ro{background:#eef4fb;color:#173e73;font-weight:800;border-style:dashed;cursor:default}
+  textarea{min-height:60px;resize:vertical;line-height:1.55}
+  input:focus-visible,button:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  button{font:inherit;font-weight:800;border-radius:10px;border:1px solid var(--line2);background:#fff;color:var(--ink);padding:9px 13px;cursor:pointer;min-height:42px}
+  button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  button.primary:hover{background:var(--accent2)}
+  button.ghost{background:#fff}
+  button.sm{min-height:32px;padding:4px 9px;font-size:12px;font-weight:800;border-radius:8px}
+  button.big{min-height:46px;padding:11px 18px;font-size:14.5px}
+  button:active{transform:translateY(1px)}
+  button:disabled{opacity:.45;cursor:not-allowed}
+  [hidden]{display:none !important}
+  .hint{font-size:11.5px;color:var(--muted);line-height:1.6;margin:7px 0 0}
+  .hint b{color:var(--ink2)}
+  .tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0 0}
+  .tab{display:flex;flex-direction:column;align-items:flex-start;gap:1px;border:1px solid var(--line2);background:#fff;border-radius:13px;padding:10px 12px;text-align:left;cursor:pointer;min-height:62px;font:inherit;color:var(--ink);position:relative}
+  .tab i{font-style:normal;font-size:11px;font-weight:900;color:var(--accent);background:#e9f1fb;border-radius:6px;padding:1px 6px;position:absolute;right:9px;top:9px}
+  .tab b{font-size:13.5px;font-weight:900;letter-spacing:-.02em;padding-right:26px}
+  .tab span{font-size:11px;color:var(--muted);font-weight:700}
+  .tab.on{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 8px 18px rgba(29,79,145,.26)}
+  .tab.on span{color:#d6e2f7}
+  .tab.on i{background:rgba(255,255,255,.22);color:#fff}
+  .tabpane{display:none}
+  .tabpane.on{display:block}
+  .tblwrap{overflow-x:auto;max-width:100%}
+  .filechip{display:inline-flex;align-items:center;cursor:pointer;margin:0;background:#fff;border:1px solid var(--line2);border-radius:999px;padding:7px 12px;font-size:12.5px;font-weight:800;min-height:36px;position:relative}
+  .filechip input{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+  table.data{width:100%;border-collapse:collapse;font-size:12.5px}
+  table.data th,table.data td{padding:6px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+  table.data th{font-size:11px;color:var(--muted);font-weight:800;white-space:nowrap;background:#f7fafd}
+  table.data td.num,table.data th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  table.data td.nw,table.data th.nw{white-space:nowrap}
+  table.data.exp{min-width:860px}
+  table.data.led{min-width:940px}
+  table.data.led th,table.data.led td{padding:6px 5px;font-size:12px}
+  table.data.ledmon{min-width:520px}
+  table.data tr.selrow td{background:#eef4fc}
+  .memoline{display:block;font-size:11px;color:var(--muted);line-height:1.45}
+  .subn{font-size:11px;color:var(--muted);font-weight:700}
+  .thumb{width:34px;height:26px;object-fit:cover;border:1px solid var(--line2);border-radius:4px;vertical-align:middle;background:#fff}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+  .kpis.kpis5{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .kpi{border:1px solid var(--line);border-radius:11px;padding:9px 10px;min-width:0;background:#fff}
+  .kpi span{display:block;font-size:11px;color:var(--muted);font-weight:800}
+  .kpi b{display:block;font-size:16.5px;font-variant-numeric:tabular-nums;letter-spacing:-.02em;margin-top:1px}
+  .kpi i{display:block;font-style:normal;font-size:10.5px;color:var(--muted);line-height:1.4;margin-top:2px}
+  .kpi.hero{background:#17315a;border-color:#17315a;color:#fff}
+  .kpi.hero span,.kpi.hero i{color:#b9cdea}
+  .kpi.hero b{color:#fff}
+  .kpi.warnk{border-color:#f0c98a;background:#fff8ea}
+  .kpi.warnk b{color:var(--warn)}
+  .badge{display:inline-block;font-size:10.5px;font-weight:900;border-radius:999px;padding:2px 7px;white-space:nowrap}
+  .badge.mute{background:#eef2f7;color:var(--muted)}
+  .badge.info{background:var(--infobg);color:var(--info)}
+  .badge.okv{background:var(--okbg);color:var(--ok)}
+  .badge.warn{background:var(--warnbg);color:var(--warn)}
+  .badge.bad{background:var(--badbg);color:var(--bad)}
+  .badge.corp{background:var(--infobg);color:var(--info)}
+  .badge.personal{background:var(--persbg);color:var(--pers)}
+  .badge.cash{background:var(--okbg);color:var(--ok)}
+  .undobar{margin-top:10px;background:#eef4fc;border:1px solid #bdd3ee;border-radius:10px;padding:8px 11px;font-size:12.5px;font-weight:700;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .lockcard{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border:1px dashed #c2d0dd;border-radius:11px;padding:10px 12px;margin-top:10px;background:#f9fbfd}
+  .lockcard .lk-t{flex:1 1 220px;min-width:0}
+  .lockcard b{display:block;font-size:13px}
+  .lockcard .lk-d{display:block;font-size:11.5px;color:var(--muted);line-height:1.5;margin-top:2px}
+  .empty{padding:12px 6px;color:var(--muted);font-size:12.5px;line-height:1.7}
+  .outbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+  .preview{margin-top:10px;background:#f3f8fd;border:1px solid #bdd3ee;border-radius:11px;padding:11px 13px;font-size:13px;line-height:1.7;color:var(--ink2)}
+  .preview b{color:var(--ink)}
+  .preview div+div{margin-top:3px}
+  .demo-banner{background:#fff8e6;border:1px solid #efd48a;color:#7a5a12;border-radius:11px;padding:10px 12px;font-size:12.5px;line-height:1.6;margin-top:12px;font-weight:700}
+  .fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .fgrid.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .fgrid.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .field.full{grid-column:1/-1}
+  .req{color:var(--bad);font-weight:900}
+  .auto{font-size:10px;font-weight:800;color:var(--accent);background:#e9f1fb;border-radius:5px;padding:1px 5px;margin-left:3px;letter-spacing:0}
+  .chk{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:700;color:var(--ink2);margin:0}
+  .chk input{width:18px;height:18px;min-height:0;padding:0;flex:0 0 auto}
+  .warnbox{margin-top:10px;border:1px solid #f0c98a;background:#fff8ea;border-radius:11px;padding:10px 12px;font-size:12.5px;line-height:1.6;color:#7a4b00}
+  .warnbox:empty{display:none}
+  .warnbox b{display:block;margin-bottom:3px;font-size:13px}
+  .warnbox ul{margin:0;padding-left:16px}
+  .warnbox li{margin:1px 0}
+  #eReceiptThumbWrap{margin-top:8px}
+  #eReceiptThumb{max-width:170px;max-height:220px;border:1px solid var(--line2);border-radius:8px;background:#fff;display:block}
+  .seg{display:inline-flex;border:1px solid var(--line2);border-radius:10px;overflow:hidden;background:#fff}
+  .segbtn{border:0;border-radius:0;min-height:40px;padding:6px 14px;font-size:12.5px;background:#fff;font-weight:800}
+  .segbtn+.segbtn{border-left:1px solid var(--line2)}
+  .segbtn.on{background:var(--accent);color:#fff}
+  .nowrap{white-space:nowrap}
+  #toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%) translateY(20px);background:#0f1b2d;color:#fff;font-size:13px;font-weight:700;border-radius:10px;padding:10px 15px;max-width:min(92vw,560px);line-height:1.5;box-shadow:0 8px 22px rgba(0,0,0,.28);opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;z-index:60}
+  #toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+  .preview-host{background:#e7edf5;border:1px solid var(--line);border-radius:12px;padding:10px;margin-top:10px;overflow:hidden;min-height:120px}
+  #previewInner{width:794px;transform-origin:top left}
+  #previewInner .doc{width:794px;min-height:1080px;padding:36px 40px 30px;border:1px solid #cfd8e3;border-radius:4px;box-shadow:0 4px 14px rgba(0,0,0,.08);margin:0 0 12px;background:#fff;font-size:11.6px}
+
+  /* ---------------- 인쇄 영역 ---------------- */
+  #printHost{display:none}
+  #sheet{background:#fff;color:#111}
+  .doc{width:794px;min-height:1080px;padding:36px 40px 30px;color:#111;font-family:'Apple SD Gothic Neo','Malgun Gothic','Noto Sans CJK KR',system-ui,sans-serif;font-size:11.6px;line-height:1.5;display:flex;flex-direction:column;background:#fff}
+  .doc .wm{display:block;text-align:center;font-size:11.5px;font-weight:900;color:#b42318;border:1.5px dashed #b42318;border-radius:6px;padding:5px 8px;margin:0 0 10px;letter-spacing:.02em}
+  .doc .dno{text-align:right;font-size:10.5px;color:#555;letter-spacing:.01em}
+  .doc .dhead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-top:4px}
+  .doc .dcomp b{display:block;font-size:15.5px;color:#12305c;letter-spacing:-.01em}
+  .doc .dcomp span{display:block;font-size:10.5px;color:#555;margin-top:1px}
+  .doc table.appr{border-collapse:collapse;font-size:10px;text-align:center;flex:0 0 auto}
+  .doc table.appr th,.doc table.appr td{border:1px solid #555;padding:2px 0;width:54px}
+  .doc table.appr th{background:#f3f5f8;font-weight:700;letter-spacing:.06em}
+  .doc table.appr td{height:30px}
+  .doc .dtitle{font-size:24px;font-weight:800;text-align:center;letter-spacing:.28em;margin:8px 0 12px;padding-left:.28em}
+  .doc .dt{width:100%;border-collapse:collapse;margin:4px 0 8px;font-size:10.6px;table-layout:fixed}
+  .doc .dt th,.doc .dt td{border:1px solid #b9c2ce;padding:4px 6px;vertical-align:top;text-align:left;word-break:break-word}
+  .doc .dt th{background:#f3f5f8;width:74px;font-weight:700;color:#333;white-space:normal}
+  .doc .dt td{width:auto}
+  .doc .dt td.c,.doc .dt th.c{text-align:center}
+  .doc .dt td.r,.doc .dt th.r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .doc .dt.list th{width:auto;background:#eef2f7;white-space:nowrap}
+  .doc .dt.list td.c{white-space:nowrap}
+  .doc .dt.list tfoot td{background:#f7f9fc;font-weight:700}
+  .doc .dt.sum th{width:auto;background:#f3f5f8}
+  .doc .dt.sum tr.hl th,.doc .dt.sum tr.hl td{background:#eaf1fb;color:#12305c}
+  .doc .dt.sum tr.hl th{font-weight:800}
+  .doc .subline{display:block;font-size:9.2px;color:#555;line-height:1.4}
+  .doc .dmute{color:#888}
+  .doc .dwarn{color:#b42318;font-weight:800;font-size:9.6px}
+  .doc .dsec{font-size:12px;margin:10px 0 4px;padding-left:6px;border-left:3px solid #1b3765;color:#12305c}
+  .doc .dbox{border:1px solid #b9c2ce;padding:7px 9px;margin:4px 0 8px;white-space:pre-wrap;line-height:1.65;min-height:30px;font-size:10.6px;color:#333}
+  .doc .dsay{border:1.5px solid #1b3765;border-radius:2px;padding:8px 11px;margin:8px 0 2px;font-size:10.8px;line-height:1.7;background:#f7faff}
+  .doc .dsay b{color:#12305c}
+  .doc ul.dwlist{margin:2px 0 4px;padding-left:16px;font-size:10.4px;line-height:1.65;color:#7a2c12}
+  .doc .dsign{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:10.6px;margin-top:12px;padding-top:8px;border-top:1px solid #d5dbe3}
+  .doc .dnote{font-size:9.2px;color:#555;line-height:1.6;margin-top:8px;border-top:1px solid #d5dbe3;padding-top:5px}
+  .doc.rsheet .rshead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-bottom:2px solid #1b3765;padding-bottom:5px;margin:6px 0 8px}
+  .doc.rsheet .rshead b{font-size:15px;color:#12305c}
+  .doc.rsheet .rshead span{font-size:10px;color:#555}
+  .doc.rsheet .rgrid{display:grid;gap:5mm;grid-template-rows:repeat(2,117mm)}
+  .doc.rsheet .rcell{border:1px solid #8a94a3;border-radius:2.5mm;padding:1.8mm 2.2mm;display:flex;flex-direction:column;min-height:0;min-width:0;overflow:hidden}
+  .doc.rsheet .rcap{font-size:8pt;line-height:1.45;color:#222;flex:0 0 auto;padding-bottom:1mm;border-bottom:1px solid #cfd6df;margin-bottom:1.2mm;word-break:break-word}
+  .doc.rsheet .rcap b{color:#12305c}
+  .doc.rsheet .rimg{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .doc.rsheet .rimg img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+
+  @media(max-width:1000px){
+    .layout{grid-template-columns:minmax(0,1fr)}
+    .why{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .kpis.kpis5{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .fgrid.g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media(max-width:700px){
+    .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .kpis.kpis5{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .tab span{display:none}
+    .tab{min-height:52px;padding:8px 10px}
+    .tab b{font-size:12.5px}
+    .tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .fgrid.g3{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media(max-width:520px){
+    .fgrid{grid-template-columns:minmax(0,1fr)}
+    .fgrid.g3,.fgrid.g4{grid-template-columns:minmax(0,1fr)}
+    .why{grid-template-columns:repeat(2,minmax(0,1fr))}
+    header.top h1{font-size:18px}
+  }
+  @media(max-width:360px){
+    .kpis,.kpis.kpis5{grid-template-columns:minmax(0,1fr)}
+  }
+  @page{size:A4;margin:12mm}
+  @media print{
+    html,body{background:#fff !important;margin:0 !important;padding:0 !important}
+    body > header.top, body > .wrap > *:not(#printHost), body > #toast, body > #notify, body > .tbsib, body > script{display:none !important}
+    .wrap{display:block !important;max-width:none !important;width:auto !important;margin:0 !important;padding:0 !important}
+    #printHost{display:block !important}
+    #sheet{display:block !important;width:auto !important;max-width:none !important;border:0 !important;padding:0 !important;margin:0 !important;box-shadow:none !important;background:#fff !important}
+    #sheet .doc{width:auto !important;min-height:auto !important;padding:0 !important;margin:0 !important;border:0 !important;box-shadow:none !important;border-radius:0 !important}
+    #sheet .doc + .doc{page-break-before:always;break-before:page}
+    #sheet .wm{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    #sheet .dt th,#sheet .dt.sum tr.hl th,#sheet .dt.sum tr.hl td,#sheet .dsay,#sheet .dt.list tfoot td{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    #sheet .dtitle{font-size:20pt;margin:6px 0 10pt}
+    #sheet .dcomp b{font-size:12.5pt}
+    #sheet .dt{font-size:9.2pt}
+    #sheet .dt th,#sheet .dt td{padding:2px 5px}
+    #sheet .dt{margin:2px 0 5px;line-height:1.38}
+    #sheet .dsec{font-size:9.6pt;margin:6pt 0 2pt}
+    #sheet .dbox,#sheet .dsay{font-size:8.8pt}
+    #sheet .dsay{padding:5px 9px;margin:5pt 0 1pt;line-height:1.55}
+    #sheet .dnote{font-size:7.8pt;margin-top:4pt;padding-top:3pt}
+    #sheet ul.dwlist{font-size:8.4pt;line-height:1.5;margin:1pt 0 2pt}
+    #sheet .dt.list .subline{font-size:7.4pt;line-height:1.28}
+    #sheet .dsign{margin-top:6pt;padding-top:4pt;font-size:9pt}
+    #sheet .dtitle{margin:4pt 0 7pt}
+    tr,td,th{page-break-inside:avoid;break-inside:avoid}
+  }
+</style>
+<link rel="icon" type="image/webp" href="data:image/webp;base64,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">
+<style id="ellooLogoStyle">
+.ellooBadge{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:40px;height:40px;padding:2px;border-radius:10px;background:#fff;box-sizing:border-box;line-height:0;vertical-align:middle;overflow:hidden;margin-right:2px}
+.ellooBadge img.elloo{display:block;width:36px;height:36px;aspect-ratio:1/1;object-fit:contain;border-radius:8px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="brandline"><span class="ellooBadge" id="ellooBadge"><img class="elloo" id="ellooImg" src="data:image/webp;base64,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" width="36" height="36" alt="엘루 Elloo 로고"></span><span class="brand">출장경비킷</span><span class="branden">BizTripKit</span><span class="ver">v1.0</span></div>
+  <h1>출장 다녀온 뒤 반나절 걸리던 경비 정산 — 유류비·톨비·숙박·식대·일비, 법인/개인카드 분리, 영수증 붙은 A4 지출결의서까지 한 번에</h1>
+  <p class="lead">영업·현장·외근 직장인과 중소기업 총무가 매달 엑셀과 영수증 사진 더미로 씨름하는 <b>출장 경비 정산</b>을 브라우저 한 곳에서 끝냅니다. <b>출장 정보</b>(기간 자동 일수)와 <b>회사 규정</b>(일비 단가·식대·숙박 상한·km당 유류비)을 넣고, <b>법인카드 / 개인카드 / 현금</b>으로 나눠 경비를 등록하면 <b>개인 부담 환급액 vs 법인카드 사용액 vs 규정 초과 경고</b>가 실시간으로 계산됩니다. 영수증 사진을 첨부하면 다음 장에 <b>영수증 첨부 사진대지(2/4/6분할)</b>까지 붙은 <b>A4 출장비 지출결의서</b>를 인쇄·PDF 저장하고, <b>월별 출장비 대장·CSV·JSON 백업</b>까지 챙깁니다. 설치·회원가입 없이 HTML 파일 하나로 동작하며 입력한 내용은 브라우저에만 저장되고 서버로 전송되지 않습니다.</p>
+  <div class="toprow">
+    <button class="primary big" id="sample" type="button">예시로 채워 보기 (출장·경비 예시)</button>
+    <span class="privacy">100% 브라우저 로컬 · 서버 전송 0</span>
+  </div>
+  <div class="quickstart"><b>10초 사용법</b>① [예시로 채워 보기] → ② [출장 정보]에서 기간·목적 확인 → ③ [경비 등록]에서 날짜·구분·결제수단·금액·영수증 사진 → ④ [결의서·인쇄]에서 영수증 분할을 고르고 [A4 지출결의서 인쇄 / PDF 저장] → ⑤ [대장·백업]에서 [현재 출장을 대장에 저장]하고 월별 대장·CSV·JSON 백업.</div>
+  <div class="why" aria-label="출장경비킷의 4가지 약속">
+    <div><b>법인 / 개인 분리</b><span>법인카드 사용액과 개인카드·현금 환급 청구액을 결제수단별로 실시간 분리 합산</span></div>
+    <div><b>규정 초과 자동 경고</b><span>식대·숙박·일비 상한과 출장 기간 밖 날짜를 등록 즉시 배지로 표시</span></div>
+    <div><b>A4 지출결의서 + 사진대지</b><span>결재란·경비 내역표·환급 합계·한글 금액 + 영수증 사진대지 2/4/6분할을 다음 장에</span></div>
+    <div><b>월별 대장 · CSV · JSON</b><span>출장별 스냅샷 대장, 월별 합계, CSV 3종(수식 방어), JSON 백업·복원</span></div>
+  </div>
+  <p class="disc" id="discTop">이 도구는 회사 내부 경비 정산을 돕는 보조 도구이며 세무·노무 자문이 아닙니다. 지급 기준·증빙 요건은 회사 규정과 세법에 맞게 확인하세요. 입력한 출장 정보·경비 내역·영수증 사진은 이 브라우저에만 저장되며 서버로 전송되지 않습니다. 브라우저 저장 데이터를 지우면 기록이 사라지니 [대장·백업]에서 JSON 백업을 주기적으로 받아 두세요. 카드번호·주민등록번호·계좌번호는 입력하지 않습니다.</p>
+</div></header>
+
+<div class="wrap">
+<!--DEMO-ONLY-->
+  <script>
+  window.__BT_DEMO_MSG__={
+    wm:"체험판 — 출장경비킷 정식판 아님",
+    exp:"체험판은 경비 5건까지 등록할 수 있습니다 (정식판은 무제한 · 크티 9,000원)",
+    trip:"체험판은 출장 1건까지 대장에 저장할 수 있습니다 (정식판은 무제한 · 크티 9,000원)",
+    csv:"CSV 내보내기는 정식판 기능입니다 (크티 9,000원)",
+    backup:"JSON 백업·복원은 정식판 기능입니다 (크티 9,000원)",
+    sample:"예시 데이터를 채웠습니다 — 체험판 예시: 출장 1건 · 경비 5건 (규정 초과 2건). 결의서·사진대지·대장을 둘러보세요 (체험판: 경비 5건·출장 1건 제한)"
+  };
+  </script>
+  <div class="demo-banner" id="demoBanner">체험판 — <b>출장 1건 · 경비 5건</b>까지 등록할 수 있고 인쇄물에는 <b>워터마크</b>가 표시되며 <b>CSV·JSON 백업</b>은 잠겨 있습니다. 정식판(지금 판매 중, <b>9,000원 · 1회 결제</b>)은 출장·경비 무제한·워터마크 없는 인쇄·CSV 3종·JSON 백업입니다. 아래 <a href="https://ctee.kr/item/store/130513" target="_blank" rel="noopener" style="color:#7a4b00;font-weight:800">정식판 구매 — 9,000원 →</a></div>
+<!--/DEMO-ONLY-->
+
+  <div class="card" id="settingsBar">
+    <h2>회사 기준 설정 <span class="badge mute" style="vertical-align:1px">결의서·규정 초과 경고에 자동 반영 · 입력 즉시 저장</span></h2>
+    <div class="fgrid g4">
+      <div class="field"><label for="setCompany">회사명</label><input id="setCompany" type="text" placeholder="예: 한빛솔루션 주식회사" autocomplete="off"></div>
+      <div class="field"><label for="setApprover">대표(결재권자) 성명</label><input id="setApprover" type="text" placeholder="예: 정승현" autocomplete="off"></div>
+      <div class="field"><label for="setPerDiem">일비 단가(원/일)</label><input id="setPerDiem" type="number" min="0" step="1000" placeholder="30000"></div>
+      <div class="field"><label for="setMealCap">식대 상한(원/건)</label><input id="setMealCap" type="number" min="0" step="1000" placeholder="15000"></div>
+      <div class="field"><label for="setLodgingCap">숙박 상한(원/박)</label><input id="setLodgingCap" type="number" min="0" step="5000" placeholder="100000"></div>
+      <div class="field"><label for="setMileageMode">유류비 계산 방식</label><select id="setMileageMode"><option value="rate">km당 단가 자동 계산</option><option value="actual">주유 영수증 실비 그대로</option></select></div>
+      <div class="field"><label for="setMileageRate">km당 유류비 단가(원/km)</label><input id="setMileageRate" type="number" min="0" step="10" placeholder="250"></div>
+    </div>
+    <p class="hint">식대 상한은 1건(1끼) 기준, 숙박 상한은 1박 기준입니다. 상한을 넘으면 저장은 되지만 <b>[규정 초과]</b> 경고 배지와 결의서 비고가 붙습니다. 유류비를 'km당 단가 자동 계산'으로 두면 <b>주행거리(km) × 단가</b>로 금액이 자동 계산됩니다.</p>
+  </div>
+
+  <div id="undoBar"></div>
+
+  <div class="tabs" id="mainTabs" role="tablist" aria-label="단계">
+    <button class="tab on" id="tab-trip" type="button" role="tab" aria-selected="true" aria-controls="pane-trip" data-tab="trip"><i>1</i><b>출장 정보</b><span>출장자·기간(일수)·목적 · 일비 자동</span></button>
+    <button class="tab" id="tab-exp" type="button" role="tab" aria-selected="false" aria-controls="pane-exp" data-tab="exp"><i>2</i><b>경비 등록</b><span>법인/개인 구분 · 영수증 · 규정 경고</span></button>
+    <button class="tab" id="tab-report" type="button" role="tab" aria-selected="false" aria-controls="pane-report" data-tab="report"><i>3</i><b>결의서·인쇄</b><span>A4 지출결의서 · 영수증 사진대지</span></button>
+    <button class="tab" id="tab-ledger" type="button" role="tab" aria-selected="false" aria-controls="pane-ledger" data-tab="ledger"><i>4</i><b>대장·백업</b><span>월별 출장비 대장 · CSV · JSON</span></button>
+  </div>
+
+  <!-- ================= 1. 출장 정보 ================= -->
+  <section class="tabpane on" id="pane-trip" role="tabpanel" aria-labelledby="tab-trip">
+    <div class="card" id="tripCard">
+      <h2>출장 기본정보 <span class="badge mute" id="tripDaysBadge" style="vertical-align:1px">기간 미입력</span></h2>
+      <div class="fgrid g3">
+        <div class="field"><label for="tTraveler">출장자 성명 <span class="req">*</span></label><input id="tTraveler" type="text" placeholder="예: 김도현" autocomplete="off"></div>
+        <div class="field"><label for="tDept">부서</label><input id="tDept" type="text" placeholder="예: 영업2팀" autocomplete="off"></div>
+        <div class="field"><label for="tRank">직급</label><input id="tRank" type="text" placeholder="예: 대리" autocomplete="off"></div>
+        <div class="field"><label for="tDestination">출장지 <span class="req">*</span></label><input id="tDestination" type="text" placeholder="예: 부산 해운대" autocomplete="off"></div>
+        <div class="field"><label for="tStart">시작일 <span class="req">*</span></label><input id="tStart" type="date"></div>
+        <div class="field"><label for="tEnd">종료일 <span class="req">*</span></label><input id="tEnd" type="date"></div>
+        <div class="field" style="grid-column:1/-1"><label for="tPurpose">출장 목적</label><input id="tPurpose" type="text" placeholder="예: 부산 신규 거래처 현장 실측 및 계약 조건 협의" autocomplete="off"></div>
+        <div class="field"><label for="tDocNo">기안 번호 <span class="auto">비우면 자동</span></label><input id="tDocNo" type="text" placeholder="예: 기안 2026-12-014" autocomplete="off"></div>
+      </div>
+      <p class="hint" id="tripRangeMsg" style="color:#b42318;font-weight:800"></p>
+      <p class="hint">기간은 시작일~종료일을 모두 포함해 계산합니다(예: 12/15~12/17 = 3일·2박). 여기 입력한 내용은 결의서·대장·CSV에 그대로 쓰이며 이 브라우저에만 저장됩니다.</p>
+      <div class="outbar">
+        <button type="button" class="primary" id="autoPerDiem">일비 자동 추가 (기간 × 1일 단가)</button>
+        <button type="button" class="ghost" id="gotoExp">다음: 경비 등록 →</button>
+      </div>
+      <p class="hint">[일비 자동 추가]는 출장 기간의 매일마다 1일 단가(현재 <b id="perDiemHint">30,000원</b>)의 일비를 <b>개인 부담 환급(개인카드)</b>으로 등록합니다. 이미 일비가 등록된 날짜는 건너뜁니다.</p>
+      <div class="kpis" id="tripKpis" style="margin-top:10px"></div>
+      <div class="preview" id="tripSummary"></div>
+    </div>
+  </section>
+
+  <!-- ================= 2. 경비 등록 ================= -->
+  <section class="tabpane" id="pane-exp" role="tabpanel" aria-labelledby="tab-exp">
+    <div class="card" id="expFormCard">
+      <h2>경비 내역 등록 <span class="badge info" id="expFormMode">새 경비</span></h2>
+      <div class="fgrid g3">
+        <div class="field"><label for="eDate">날짜 <span class="req">*</span></label><input id="eDate" type="date"></div>
+        <div class="field"><label for="eCat">구분 <span class="req">*</span></label><select id="eCat"><option value="transport">교통</option><option value="fuel">유류</option><option value="toll">통행료</option><option value="lodging">숙박</option><option value="meal">식대</option><option value="perdiem">일비</option><option value="other">기타</option></select></div>
+        <div class="field"><label for="ePay">결제수단 <span class="req">*</span></label><select id="ePay"><option value="corp">법인카드 (회사 부담)</option><option value="personal">개인카드 (환급)</option><option value="cash">현금 (환급)</option></select></div>
+        <div class="field" id="eKmWrap" hidden><label for="eKm">주행거리(km) <span class="req" id="eKmReq">*</span></label><input id="eKm" type="number" min="0" step="1" inputmode="numeric" placeholder="예: 180"></div>
+        <div class="field"><label for="eAmount">금액(원) <span class="req">*</span> <span class="auto" id="eAmtAuto" hidden>km × 250원 자동 계산</span></label><input id="eAmount" type="number" min="0" step="100" inputmode="numeric" placeholder="예: 18000"></div>
+        <div class="field"><label for="eVendor">사용처 <span class="req">*</span></label><input id="eVendor" type="text" placeholder="예: 해운대 밀면집 · 한국도로공사 하이패스" autocomplete="off"></div>
+        <div class="field" style="grid-column:1/-1"><label for="eMemo">메모(선택)</label><input id="eMemo" type="text" placeholder="예: 거래처 점심 2인분 · 1박 조식 포함" autocomplete="off"></div>
+      </div>
+      <div class="row" style="margin-top:8px;align-items:center">
+        <label class="filechip" for="eReceipt">📷 영수증 사진 첨부<input id="eReceipt" type="file" accept="image/*"></label>
+        <button type="button" class="ghost sm" id="eReceiptClear">사진 빼기</button>
+        <span class="hint" id="eReceiptInfo" style="margin:0">첨부된 사진 없음 · 사진은 최대 900px로 줄여 이 브라우저에만 저장</span>
+      </div>
+      <div id="eReceiptThumbWrap" hidden><img id="eReceiptThumb" alt="첨부 영수증 미리보기"></div>
+      <div class="outbar">
+        <button type="button" class="primary big" id="eSave">경비 추가</button>
+        <button type="button" class="ghost" id="eCancel">입력 비우기</button>
+      </div>
+      <p class="hint" id="expLimitNote" hidden></p>
+      <p class="hint">유류비가 <b>km당 단가 자동 계산</b>이면 주행거리(km)를 넣는 순간 금액이 계산됩니다. 같은 날짜·구분·결제수단·사용처·금액의 경비는 중복 등록되지 않습니다.</p>
+    </div>
+
+    <div class="card">
+      <h2>등록된 경비 <span class="badge mute" id="expCountBadge" style="vertical-align:1px">등록 0건</span></h2>
+      <div class="row">
+        <div class="field" style="flex:0 1 180px"><label for="expPayFilter">결제수단 필터</label><select id="expPayFilter"><option value="">전체</option><option value="corp">법인카드</option><option value="personal">개인카드</option><option value="cash">현금</option></select></div>
+        <div class="field" style="flex:0 1 180px"><label for="expCatFilter">구분 필터</label><select id="expCatFilter"><option value="">전체</option><option value="transport">교통</option><option value="fuel">유류</option><option value="toll">통행료</option><option value="lodging">숙박</option><option value="meal">식대</option><option value="perdiem">일비</option><option value="other">기타</option></select></div>
+      </div>
+      <div class="tblwrap" id="expTableWrap" style="margin-top:8px"></div>
+      <div class="kpis" id="expKpis" style="margin-top:10px"></div>
+      <div class="warnbox" id="warnBox"></div>
+    </div>
+  </section>
+
+  <!-- ================= 3. 결의서·인쇄 ================= -->
+  <section class="tabpane" id="pane-report" role="tabpanel" aria-labelledby="tab-report">
+    <div class="card" id="reportCard">
+      <h2>A4 출장비 지출결의서 · 영수증 첨부 사진대지</h2>
+      <p class="sub">1쪽(<b>출장비 지출결의서</b>: 기안·결재란[담당/팀장/대표] + 출장 정보 + 경비 내역표 + 법인/개인 분리 합계 + 한글 금액 + 규정 초과 내역)에 이어 <b>다음 장부터 영수증 첨부 사진대지</b>가 붙습니다. [인쇄 / PDF 저장]을 누르면 브라우저 인쇄 창이 열리고, 거기서 프린터 또는 <b>PDF로 저장</b>을 고르면 A4 PDF가 됩니다.</p>
+      <div class="row" style="align-items:center">
+        <div class="field" style="flex:0 1 auto"><label>영수증 사진대지 분할</label>
+          <div class="seg" id="rsSlice" role="group" aria-label="영수증 사진대지 분할">
+            <button type="button" class="segbtn" data-slice="2" aria-pressed="false">2분할</button>
+            <button type="button" class="segbtn on" data-slice="4" aria-pressed="true">4분할</button>
+            <button type="button" class="segbtn" data-slice="6" aria-pressed="false">6분할</button>
+          </div>
+        </div>
+        <label class="chk"><input type="checkbox" id="rpAttach" checked> 영수증 사진대지 다음 장에 포함</label>
+        <button type="button" class="primary big" id="printBtn">🖨 A4 지출결의서 인쇄 / PDF 저장</button>
+      </div>
+      <p class="hint" id="reportHint"></p>
+      <div class="preview-host" id="reportPreview"><div id="previewInner"></div></div>
+    </div>
+  </section>
+
+  <!-- ================= 4. 대장·백업 ================= -->
+  <section class="tabpane" id="pane-ledger" role="tabpanel" aria-labelledby="tab-ledger">
+    <div class="card" id="ledgerCard">
+      <h2>월별 출장비 대장 <span class="badge mute" id="ledCount" style="vertical-align:1px">전체 0건</span></h2>
+      <p class="sub">지금 편집 중인 출장(출장 정보 + 경비 내역 + 영수증 사진)을 한 번에 <b>스냅샷</b>으로 대장에 저장합니다. 대장의 [불러오기]로 다시 열어 고치거나 [삭제]할 수 있고, 월별로 총 경비·법인카드·개인 환급·규정 경고를 합산합니다.</p>
+      <div class="row" style="align-items:flex-end">
+        <button type="button" class="primary" id="ledSave">현재 출장을 대장에 저장</button>
+        <button type="button" class="ghost" id="newTrip">새 출장 시작</button>
+        <div class="field" style="flex:0 1 190px"><label for="ledMonth">조회 월</label><select id="ledMonth"><option value="">전체 월</option></select></div>
+      </div>
+      <div class="kpis kpis5" id="ledKpis" style="margin-top:10px"></div>
+      <div class="tblwrap" id="ledTableWrap" style="margin-top:8px"></div>
+      <h3>월별 요약</h3>
+      <div class="tblwrap" id="ledSummaryWrap"></div>
+      <p class="hint">대장의 금액·경고는 저장한 시점의 회사 기준(상한·단가)으로 고정된 스냅샷입니다. 지금 기준으로 다시 계산하려면 [불러오기] 후 [현재 출장을 대장에 저장]을 다시 누르세요(같은 출장은 새로 추가되지 않고 업데이트됩니다).</p>
+    </div>
+
+<!--DEMO-ONLY-->
+    <div class="card" id="backupCard">
+      <h2>CSV · JSON 백업</h2>
+      <p class="sub">CSV 내보내기와 JSON 백업·복원은 정식판 기능입니다.</p>
+      <div class="lockcard"><div class="lk-t"><b>🔒 CSV 3종 내보내기</b><span class="lk-d">월별 출장비 대장, 현재 출장 경비 내역, 월별 요약을 CSV로 내려받습니다(UTF-8 BOM · 수식 주입 방어).</span></div><button type="button" class="ghost sm" data-lock="csv">정식판에서 사용</button></div>
+      <div class="lockcard"><div class="lk-t"><b>🔒 JSON 백업 · 복원</b><span class="lk-d">회사 기준·출장 정보·경비 내역(영수증 사진 포함)·대장을 JSON 파일 하나로 백업하고 다른 기기에서 복원합니다.</span></div><button type="button" class="ghost sm" data-lock="backup">정식판에서 사용</button></div>
+    </div>
+<!--/DEMO-ONLY-->
+
+  </section>
+
+  <p class="disc" id="discBottom">이 도구는 회사 내부 경비 정산을 돕는 보조 도구이며 세무·노무 자문이 아닙니다. 입력한 출장 정보·경비 내역·영수증 사진은 <b>이 브라우저에만 저장되고 서버로 전송되지 않습니다</b>. 브라우저 저장 데이터를 지우거나 다른 기기로 옮기면 자료가 사라지니 JSON 백업을 주기적으로 받아 두세요. 카드번호·주민등록번호·계좌번호는 입력하지 마세요.</p>
+
+  <div id="printHost" aria-hidden="true"><div id="sheet"></div></div>
+</div>
+
+<!--DEMO-ONLY-->
+<!--TB-WAITLIST-->
+<section id="notify" style="max-width:1200px;margin:18px auto 0;padding:0 12px 44px;font-family:inherit">
+  <div style="border:1px solid #d9e3ee;border-radius:14px;background:#f7fafd;padding:16px;font-family:inherit">
+    <h2 style="font-size:16px;margin:0 0 6px;color:#0f172a">정식판 구매 — 9,000원</h2>
+    <p style="font-size:13px;color:#475569;line-height:1.6;margin:0 0 12px">지금 바로 구매할 수 있습니다. <b>1회 결제 · 평생 사용</b> — 체험판의 모든 제한과 워터마크가 사라집니다.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <a href="https://ctee.kr/item/store/130513" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:10px;background:#0e5b48;color:#fff;font-size:14px;font-weight:800;text-decoration:none">크티에서 구매 — 9,000원 (즉시 다운로드) →</a>
+      <a href="https://code-market.kr/resources/출장경비킷-출장-경비-정산-법인-개인카드-분리-영수증-첨부-지출결의서-인쇄-웹앱-1vha" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid #c2d0dd;background:#fff;color:#0f172a;font-size:13.5px;font-weight:700;text-decoration:none">코드마켓에서 보기</a>
+    </div>
+    <p style="font-size:12px;color:#64748b;line-height:1.5;margin:10px 0 0">크티: 결제 즉시 다운로드 · 코드마켓: 결제 확인 후 평일 24시간 이내 판매자 전달 · 문의·환불은 판매처 규정 기준입니다.</p>
+  </div>
+</section>
+<!--/TB-WAITLIST-->
+<!--/DEMO-ONLY-->
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+var DEMO=true;
+var DM=window['__BT_DEMO'+'_MSG__']||{};
+var DEMO_MAX_TRIPS=1;
+var DEMO_MAX_EXPENSES=5;
+var LS_SET='biztrip_v1_settings', LS_TRIP='biztrip_v1_trip', LS_EXP='biztrip_v1_expenses', LS_LED='biztrip_v1_ledger';
+var CAT_KO={transport:'교통', fuel:'유류', toll:'통행료', lodging:'숙박', meal:'식대', perdiem:'일비', other:'기타'};
+var CAT_KEYS=['transport','fuel','toll','lodging','meal','perdiem','other'];
+var PAY_KO={corp:'법인카드', personal:'개인카드', cash:'현금'};
+var PAY_KEYS=['corp','personal','cash'];
+var SLICES=[2,4,6];
+var MAX_AMOUNT=99999999;
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function nl2br(s){return String(s).replace(/\r\n|\r|\n/g,'<br>')}
+function has(v){return String(v==null?'':v).trim()!==''}
+function num(v){var s=String(v==null?'':v).replace(/,/g,'').replace(/[^0-9.\-]/g,'');var n=parseFloat(s);return isFinite(n)?n:0}
+function intval(v){return Math.floor(Math.abs(num(v)))}
+function comma(n){n=Math.round(num(n));return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,',')}
+function pad2(n){return (n<10?'0':'')+n}
+function newId(p){return p+Date.now().toString(36)+Math.floor(Math.random()*46656).toString(36)}
+function clone(o){return JSON.parse(JSON.stringify(o))}
+var toastTimer=null;
+function toast(msg){var t=$('toast');if(!t)return;t.textContent=msg;t.className='on';clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.className=''},3000)}
+
+/* ---------------- 날짜 ---------------- */
+function parseDate(s){
+  var m=/^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(String(s==null?'':s).trim());
+  if(!m)return null;
+  var d=new Date(Date.UTC(+m[1],+m[2]-1,+m[3]));
+  if(isNaN(d.getTime()))return null;
+  if(d.getUTCMonth()!==+m[2]-1||d.getUTCDate()!==+m[3])return null;
+  return d;
+}
+function iso(d){return d.getUTCFullYear()+'-'+pad2(d.getUTCMonth()+1)+'-'+pad2(d.getUTCDate())}
+function todayIso(){
+  if(S.todayOverride){var o=parseDate(S.todayOverride);if(o)return S.todayOverride}
+  var d=new Date();
+  return iso(new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())));
+}
+function addDays(isoStr, n){
+  var d=parseDate(isoStr); if(!d)return '';
+  return iso(new Date(d.getTime()+Math.round(num(n))*86400000));
+}
+function daysBetween(a, b){
+  var da=parseDate(a), db=parseDate(b);
+  if(!da||!db)return null;
+  return Math.round((db.getTime()-da.getTime())/86400000);
+}
+function longDate(s){
+  var d=parseDate(s);
+  if(!d)return '○○○○년 ○○월 ○○일';
+  return d.getUTCFullYear()+'년 '+(d.getUTCMonth()+1)+'월 '+d.getUTCDate()+'일';
+}
+
+/* ---------------- 한글 금액 ---------------- */
+function amountToKorean(n){
+  n=intval(n);
+  if(n===0)return '영';
+  var D=['','일','이','삼','사','오','육','칠','팔','구'];
+  var U=['','십','백','천'];
+  var G=['','만','억','조','경'];
+  var s='', gi=0;
+  while(n>0 && gi<G.length){
+    var part=n%10000; n=Math.floor(n/10000);
+    if(part>0){
+      var t='', p=part, ui=0;
+      while(p>0){
+        var dg=p%10;
+        if(dg>0)t=D[dg]+U[ui]+t;
+        p=Math.floor(p/10); ui++;
+      }
+      s=t+G[gi]+s;
+    }
+    gi++;
+  }
+  return s||'영';
+}
+
+/* ---------------- 기본값 ---------------- */
+function defaultSettings(){return {company:'○○ 주식회사', approver:'', perDiem:30000, mealCap:15000, lodgingCap:100000, mileageRate:250, mileageMode:'rate', rsSlice:4, attach:true}}
+function defaultTrip(){return {traveler:'', dept:'', rank:'', destination:'', startDate:'', endDate:'', purpose:'', docNo:'', ledgerId:null}}
+function normSettings(o){
+  var s=Object.assign(defaultSettings(), (o&&typeof o==='object')?o:{});
+  s.company=String(s.company||'○○ 주식회사');
+  s.approver=String(s.approver||'');
+  s.perDiem=intval(s.perDiem);
+  s.mealCap=intval(s.mealCap);
+  s.lodgingCap=intval(s.lodgingCap);
+  s.mileageRate=intval(s.mileageRate)||250;
+  s.mileageMode=(s.mileageMode==='actual')?'actual':'rate';
+  s.rsSlice=(SLICES.indexOf(intval(s.rsSlice))>=0)?intval(s.rsSlice):4;
+  s.attach=(s.attach!==false);
+  return s;
+}
+function normTrip(o){
+  var t=Object.assign(defaultTrip(), (o&&typeof o==='object')?o:{});
+  ['traveler','dept','rank','destination','startDate','endDate','purpose','docNo'].forEach(function(k){ t[k]=String(t[k]==null?'':t[k]) });
+  t.ledgerId=(has(t.ledgerId)?String(t.ledgerId):null);
+  return t;
+}
+function mileageMode(){return (S.settings&&S.settings.mileageMode==='actual')?'actual':'rate'}
+function rateMode(){return mileageMode()==='rate'}
+function rateOf(){var r=num(S.settings&&S.settings.mileageRate);return r>0?r:250}
+function fuelAmountFromKm(km){return Math.round(intval(km)*rateOf())}
+function sliceOf(){var n=intval(S.settings&&S.settings.rsSlice);return SLICES.indexOf(n)>=0?n:4}
+function attachOn(){return !(S.settings&&S.settings.attach===false)}
+
+/* ---------------- 상태 ---------------- */
+var S={settings:null, trip:null, expenses:[], ledger:[], tab:'trip', editId:null, formReceipt:null, formReceiptName:'', todayOverride:null, lastDeleted:null, lastPrint:null, lastDownload:null, ledMonthFilter:'', previewZoom:1, _resetArm:0, _newTripArm:0};
+function loadLS(k,def){try{var r=localStorage.getItem(k);if(!r)return def;var v=JSON.parse(r);return v==null?def:v}catch(e){return def}}
+function saveLS(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
+function saveSettings(){return saveLS(LS_SET,S.settings)}
+function saveTrip(){return saveLS(LS_TRIP,S.trip)}
+function saveExpenses(){return saveLS(LS_EXP,S.expenses)}
+function saveLedger(){return saveLS(LS_LED,S.ledger)}
+function saveAll(){saveSettings();saveTrip();saveExpenses();saveLedger()}
+
+/* ---------------- 출장 기간 ---------------- */
+function tripDays(trip){
+  trip=trip||S.trip||{};
+  var d=daysBetween(trip.startDate, trip.endDate);
+  if(d==null||d<0)return null;
+  return d+1;
+}
+function tripRangeInvalid(trip){
+  trip=trip||S.trip||{};
+  var d=daysBetween(trip.startDate, trip.endDate);
+  return d!=null && d<0;
+}
+function tripDaysLabel(trip){
+  var d=tripDays(trip);
+  if(d==null)return tripRangeInvalid(trip)?'기간 오류':'기간 미입력';
+  return d+'일 ('+(d-1)+'박)';
+}
+
+/* ---------------- 규정 초과 경고 ---------------- */
+function warningsFor(e, trip, st){
+  var out=[]; st=st||S.settings||defaultSettings(); trip=trip||S.trip||{}; e=e||{};
+  var amt=intval(e.amount);
+  if(e.cat==='meal'){ var cap=intval(st.mealCap); if(cap>0 && amt>cap) out.push({code:'meal', short:'식대 초과', text:'식대 상한('+comma(cap)+'원) 초과 +'+comma(amt-cap)+'원'}); }
+  if(e.cat==='lodging'){ var lcap=intval(st.lodgingCap); if(lcap>0 && amt>lcap) out.push({code:'lodging', short:'숙박 초과', text:'숙박 상한('+comma(lcap)+'원) 초과 +'+comma(amt-lcap)+'원'}); }
+  if(e.cat==='perdiem'){ var pd=intval(st.perDiem); if(pd>0 && amt>pd) out.push({code:'perdiem', short:'일비 초과', text:'일비 단가('+comma(pd)+'원) 초과 +'+comma(amt-pd)+'원'}); }
+  if(parseDate(trip.startDate)&&parseDate(trip.endDate)&&daysBetween(trip.startDate,trip.endDate)>=0 && parseDate(e.date)){
+    if(e.date<trip.startDate||e.date>trip.endDate) out.push({code:'period', short:'기간 외', text:'출장 기간 밖('+trip.startDate+'~'+trip.endDate+')'});
+  }
+  if(e.cat==='fuel'){
+    var mode=(st.mileageMode==='actual')?'actual':'rate';
+    var rate=intval(st.mileageRate)||250;
+    if(mode==='rate'){
+      var km=intval(e.km);
+      if(km<=0) out.push({code:'fuelkm', short:'km 없음', text:'유류비 주행거리(km) 없음'});
+      else { var calc=Math.round(km*rate); if(calc!==amt) out.push({code:'fuelrate', short:'단가 불일치', text:'유류비 단가 불일치('+comma(km)+'km × '+comma(rate)+'원 = '+comma(calc)+'원, 등록 '+comma(amt)+'원)'}); }
+    }
+  }
+  return out;
+}
+function calcTotals(list, trip, st){
+  st=st||S.settings||defaultSettings(); trip=trip||S.trip||{};
+  var o={count:0,total:0,corp:0,personal:0,cash:0,refund:0,warnCount:0,warnItems:[],byCat:{},payCount:{corp:0,personal:0,cash:0}};
+  CAT_KEYS.forEach(function(k){o.byCat[k]=0});
+  (list||[]).forEach(function(e){
+    var a=intval(e.amount);
+    o.count++; o.total+=a;
+    if(e.pay==='corp'){o.corp+=a;o.payCount.corp++;} else if(e.pay==='cash'){o.cash+=a;o.payCount.cash++;} else {o.personal+=a;o.payCount.personal++;}
+    if(o.byCat[e.cat]!=null)o.byCat[e.cat]+=a; else o.byCat.other+=a;
+    var ws=warningsFor(e,trip,st);
+    ws.forEach(function(w){ o.warnCount++; o.warnItems.push({id:e.id,date:e.date,cat:e.cat,vendor:e.vendor,amount:a,code:w.code,short:w.short,text:w.text}); });
+  });
+  o.refund=o.personal+o.cash;
+  return o;
+}
+
+/* ---------------- 정렬 · 조회 ---------------- */
+function idxOfExpense(id){for(var i=0;i<S.expenses.length;i++)if(S.expenses[i].id===id)return i;return -1}
+function sortedExpenses(){
+  var idx={}; S.expenses.forEach(function(e,i){idx[e.id]=i});
+  return S.expenses.slice().sort(function(a,b){ if(a.date!==b.date)return a.date<b.date?-1:1; return idx[a.id]-idx[b.id]; });
+}
+function ledgerIdx(id){for(var i=0;i<S.ledger.length;i++)if(S.ledger[i].id===id)return i;return -1}
+function ledgerSorted(){
+  return S.ledger.slice().sort(function(a,b){
+    var am=(a.trip&&a.trip.startDate)||'', bm=(b.trip&&b.trip.startDate)||'';
+    if(am!==bm)return am<bm?1:-1;
+    return String(b.savedAt||'').localeCompare(String(a.savedAt||''));
+  });
+}
+function ledgerMonths(){
+  var m={}; S.ledger.forEach(function(l){ if(l&&l.month)m[l.month]=1 });
+  return Object.keys(m).sort().reverse();
+}
+function monthTotals(){
+  var map={};
+  S.ledger.forEach(function(l){
+    var to=l.totals||snapshotTotals(l.expenses||[], l.trip||{});
+    var m=l.month||'';
+    if(!map[m])map[m]={month:m,trips:0,exp:0,total:0,corp:0,personal:0,cash:0,refund:0,warn:0};
+    var x=map[m]; x.trips++; x.exp+=intval(to.count); x.total+=intval(to.total); x.corp+=intval(to.corp); x.personal+=intval(to.personal); x.cash+=intval(to.cash); x.refund+=intval(to.refund); x.warn+=intval(to.warnCount);
+  });
+  return Object.keys(map).sort().reverse().map(function(k){return map[k]});
+}
+function snapshotTotals(expenses, trip){
+  var t=calcTotals(expenses, trip, S.settings);
+  return {count:t.count,total:t.total,corp:t.corp,personal:t.personal,cash:t.cash,refund:t.refund,warnCount:t.warnCount};
+}
+
+/* ---------------- 경비 등록 · 수정 · 삭제 ---------------- */
+function validExpenseInput(d, skipId){
+  d=d||{};
+  if(!parseDate(d.date)) return {ok:false, msg:'날짜를 입력하세요'};
+  if(!CAT_KO[d.cat]) return {ok:false, msg:'구분을 선택하세요'};
+  if(!PAY_KO[d.pay]) return {ok:false, msg:'결제수단을 선택하세요'};
+  var vendor=String(d.vendor==null?'':d.vendor).trim();
+  if(!vendor) return {ok:false, msg:'사용처를 입력하세요'};
+  var amt=0, km=intval(d.km);
+  if(d.cat==='fuel' && rateMode()){
+    if(!(km>0)) return {ok:false, msg:'유류비는 주행거리(km)를 1km 이상 입력하세요'};
+    amt=fuelAmountFromKm(km);
+    if(!(amt>0)) return {ok:false, msg:'주행거리와 km당 단가를 확인하세요'};
+  } else {
+    amt=intval(d.amount);
+    if(d.cat!=='fuel') km=0;
+    if(!(amt>0)) return {ok:false, msg:'금액을 1원 이상 입력하세요'};
+  }
+  if(amt>MAX_AMOUNT) return {ok:false, msg:'금액이 너무 큽니다 (최대 '+comma(MAX_AMOUNT)+'원)'};
+  return {ok:true, amount:amt, km:km, vendor:vendor};
+}
+function findDuplicate(d, amt, skipId){
+  var v=String(d.vendor==null?'':d.vendor).trim();
+  for(var i=0;i<S.expenses.length;i++){
+    var e=S.expenses[i];
+    if(skipId && e.id===skipId)continue;
+    if(e.date===d.date && e.cat===d.cat && e.pay===d.pay && intval(e.amount)===amt && String(e.vendor==null?'':e.vendor).trim()===v)return e;
+  }
+  return null;
+}
+function pickReceipt(d, fallback, fallbackName){
+  var rc=(d && d.receipt!==undefined) ? d.receipt : fallback;
+  if(!rc || !/^data:image\//.test(String(rc))) return {receipt:null, receiptName:''};
+  var nm=(d && d.receipt!==undefined) ? (S.formReceiptName||fallbackName||'receipt.jpg') : (fallbackName||'receipt.jpg');
+  return {receipt:String(rc), receiptName:String(nm)};
+}
+function addExpense(d){
+  d=d||{};
+  var v=validExpenseInput(d);
+  if(!v.ok) return v;
+  if(findDuplicate(d, v.amount, null)) return {ok:false, msg:'같은 날짜·구분·결제수단·사용처·금액의 경비가 이미 있습니다'};
+  if(DEMO && S.expenses.length>=DEMO_MAX_EXPENSES) return {ok:false, msg:DM.exp||'등록 한도를 넘었습니다'};
+  var rc=pickReceipt(d, S.formReceipt, S.formReceiptName);
+  var e={id:newId('e'), date:d.date, cat:d.cat, pay:d.pay, amount:v.amount, km:(d.cat==='fuel'?v.km:0), vendor:v.vendor, memo:String(d.memo==null?'':d.memo).trim(), receipt:rc.receipt, receiptName:rc.receiptName};
+  S.expenses.push(e); saveExpenses();
+  return {ok:true, id:e.id, amount:e.amount, warnings:warningsFor(e,S.trip,S.settings)};
+}
+function updateExpense(id, d){
+  var idx=idxOfExpense(id); if(idx<0)return {ok:false,msg:'수정할 경비를 찾을 수 없습니다'};
+  d=d||{};
+  var v=validExpenseInput(d);
+  if(!v.ok) return v;
+  if(findDuplicate(d, v.amount, id)) return {ok:false, msg:'같은 날짜·구분·결제수단·사용처·금액의 경비가 이미 있습니다'};
+  var old=S.expenses[idx];
+  var rc=pickReceipt(d, old.receipt, old.receiptName);
+  S.expenses[idx]={id:id, date:d.date, cat:d.cat, pay:d.pay, amount:v.amount, km:(d.cat==='fuel'?v.km:0), vendor:v.vendor, memo:String(d.memo==null?'':d.memo).trim(), receipt:rc.receipt, receiptName:rc.receiptName};
+  saveExpenses();
+  return {ok:true, id:id, amount:v.amount, warnings:warningsFor(S.expenses[idx],S.trip,S.settings)};
+}
+function deleteExpense(id){
+  var idx=idxOfExpense(id); if(idx<0)return {ok:false,msg:'삭제할 경비를 찾을 수 없습니다'};
+  var e=S.expenses.splice(idx,1)[0]; saveExpenses();
+  S.lastDeleted={type:'expense', item:e, index:idx};
+  armUndoTimer();
+  return {ok:true, item:e};
+}
+var undoTimer=null;
+function armUndoTimer(){ try{clearTimeout(undoTimer)}catch(e){} undoTimer=setTimeout(function(){ if(S.lastDeleted && S.lastDeleted.type==='expense'){ S.lastDeleted=null; renderUndoBar(); } }, 9000); }
+function undoDelete(){
+  var d=S.lastDeleted; if(!d)return {ok:false, msg:'되돌릴 항목이 없습니다'};
+  if(d.type==='expense'){ S.expenses.splice(Math.min(d.index,S.expenses.length),0,d.item); saveExpenses(); }
+  else if(d.type==='ledger'){ S.ledger.splice(Math.min(d.index,S.ledger.length),0,d.item); saveLedger(); }
+  S.lastDeleted=null;
+  return {ok:true, type:d.type};
+}
+
+/* ---------------- 일비 자동 추가 ---------------- */
+function addAutoPerDiem(){
+  var days=tripDays(S.trip);
+  if(tripRangeInvalid(S.trip))return {ok:false, msg:'종료일이 시작일보다 빠릅니다 — 출장 기간을 확인하세요'};
+  if(days==null)return {ok:false, msg:'출장 기간(시작일·종료일)을 먼저 입력하세요'};
+  var pd=intval(S.settings.perDiem);
+  if(!(pd>0))return {ok:false, msg:'회사 기준의 일비 단가를 1원 이상으로 설정하세요'};
+  var added=0, skipped=0, blocked=0;
+  for(var i=0;i<days;i++){
+    var dt=addDays(S.trip.startDate,i);
+    var exists=S.expenses.some(function(e){return e.date===dt && e.cat==='perdiem'});
+    if(exists){ skipped++; continue; }
+    var r=addExpense({date:dt, cat:'perdiem', pay:'personal', amount:pd, vendor:'일비', memo:((i+1)+'일차')});
+    if(r.ok)added++; else if(DEMO && S.expenses.length>=DEMO_MAX_EXPENSES)blocked++; else { return {ok:false, msg:r.msg, added:added, skipped:skipped}; }
+  }
+  return {ok:true, added:added, skipped:skipped, blocked:blocked, days:days, perDiem:pd};
+}
+
+/* ---------------- 영수증 사진(로컬 축소) ---------------- */
+function handleReceiptFile(file){
+  if(!file)return;
+  if(!/^image\//.test(file.type||'')){ toast('이미지 파일(JPG·PNG)만 첨부할 수 있습니다'); return; }
+  var fr=new FileReader();
+  fr.onload=function(){
+    var img=new Image();
+    img.onload=function(){
+      try{
+        var mx=900, w=img.naturalWidth||img.width||100, h=img.naturalHeight||img.height||100;
+        var s=Math.min(1, mx/Math.max(w,h));
+        var cw=Math.max(1,Math.round(w*s)), ch=Math.max(1,Math.round(h*s));
+        var cv=document.createElement('canvas'); cv.width=cw; cv.height=ch;
+        var cx=cv.getContext('2d'); cx.fillStyle='#ffffff'; cx.fillRect(0,0,cw,ch); cx.drawImage(img,0,0,cw,ch);
+        S.formReceipt=cv.toDataURL('image/jpeg',0.72);
+        S.formReceiptName=String(file.name||'receipt.jpg');
+        renderReceiptForm();
+        toast('영수증 사진을 첨부했습니다 — '+cw+'×'+ch+'px로 줄여 저장합니다');
+      }catch(err){ toast('영수증 사진을 변환하지 못했습니다'); }
+    };
+    img.onerror=function(){ toast('이미지 파일을 읽지 못했습니다'); };
+    img.src=String(fr.result||'');
+  };
+  fr.onerror=function(){ toast('파일을 읽지 못했습니다'); };
+  fr.readAsDataURL(file);
+}
+
+/* ---------------- 대장 ---------------- */
+function tripSaveError(){
+  if(!has(S.trip.traveler))return '출장자 성명을 입력하세요 (출장 정보)';
+  if(!has(S.trip.destination))return '출장지를 입력하세요 (출장 정보)';
+  if(tripRangeInvalid(S.trip))return '종료일이 시작일보다 빠릅니다 — 출장 기간을 확인하세요';
+  if(tripDays(S.trip)==null)return '출장 기간(시작일·종료일)을 입력하세요';
+  if(!S.expenses.length)return '등록된 경비가 없습니다 — 경비를 1건 이상 등록하세요';
+  return '';
+}
+function saveTripToLedger(){
+  var err=tripSaveError(); if(err)return {ok:false, msg:err};
+  var trip=normTrip(clone(S.trip)), exps=clone(S.expenses);
+  var totals=snapshotTotals(exps, trip), days=tripDays(trip)||0;
+  var idx=-1; if(S.trip.ledgerId) idx=ledgerIdx(S.trip.ledgerId);
+  if(idx>=0){
+    S.ledger[idx]=Object.assign({}, S.ledger[idx], {savedAt:new Date().toISOString(), month:String(trip.startDate).slice(0,7), trip:trip, expenses:exps, totals:totals, days:days});
+    saveLedger();
+    return {ok:true, updated:true, id:S.ledger[idx].id, ledgerCount:S.ledger.length};
+  }
+  if(DEMO && S.ledger.length>=DEMO_MAX_TRIPS) return {ok:false, msg:DM.trip||'대장 저장 한도를 넘었습니다'};
+  var id=newId('l');
+  S.ledger.push({id:id, savedAt:new Date().toISOString(), month:String(trip.startDate).slice(0,7), trip:trip, expenses:exps, totals:totals, days:days});
+  S.trip.ledgerId=id; saveTrip(); saveLedger();
+  return {ok:true, updated:false, id:id, ledgerCount:S.ledger.length};
+}
+function loadLedger(id){
+  var idx=ledgerIdx(id); if(idx<0)return {ok:false, msg:'대장 항목을 찾을 수 없습니다'};
+  var l=S.ledger[idx];
+  S.trip=Object.assign(defaultTrip(), normTrip(clone(l.trip)), {ledgerId:id});
+  S.expenses=(l.expenses||[]).map(normExpense).filter(function(x){return !!x});
+  S.editId=null; S.formReceipt=null; S.formReceiptName='';
+  saveTrip(); saveExpenses();
+  return {ok:true, id:id, count:S.expenses.length};
+}
+function deleteLedger(id){
+  var idx=ledgerIdx(id); if(idx<0)return {ok:false, msg:'삭제할 대장 항목을 찾을 수 없습니다'};
+  var item=S.ledger.splice(idx,1)[0]; saveLedger();
+  if(S.trip.ledgerId===id){ S.trip.ledgerId=null; saveTrip(); }
+  S.lastDeleted={type:'ledger', item:item, index:idx};
+  try{clearTimeout(undoTimer)}catch(e){}
+  undoTimer=setTimeout(function(){ if(S.lastDeleted && S.lastDeleted.type==='ledger'){ S.lastDeleted=null; renderUndoBar(); } }, 9000);
+  return {ok:true, item:item};
+}
+function newTrip(){
+  S.trip=defaultTrip(); S.expenses=[]; S.editId=null; S.formReceipt=null; S.formReceiptName=''; S.lastDeleted=null;
+  saveTrip(); saveExpenses();
+  return {ok:true};
+}
+
+/* ---------------- CSV · 백업 ---------------- */
+function sanitizeCell(v){
+  if(typeof v==='number'&&isFinite(v))return String(v);
+  var s=String(v==null?'':v);
+  if(/^[=+\-@\t\r]/.test(s))s="'"+s;
+  if(/[",\r\n]/.test(s))s='"'+s.replace(/"/g,'""')+'"';
+  return s;
+}
+function toCsv(rows){ return '\uFEFF'+rows.map(function(r){return r.map(sanitizeCell).join(',')}).join('\r\n'); }
+function csvLedger(){
+  var rows=[['월','출장 시작일','출장 종료일','출장 일수','출장자','부서','직급','출장지','출장 목적','기안 번호','경비 건수','총 경비(원)','법인카드(원)','개인카드(원)','현금(원)','개인 환급(원)','규정 경고(건)']];
+  var t={count:0,total:0,corp:0,personal:0,cash:0,refund:0,warn:0,exp:0};
+  ledgerSorted().forEach(function(l){
+    var tr=l.trip||{}, to=l.totals||snapshotTotals(l.expenses||[], tr);
+    rows.push([l.month||'', tr.startDate||'', tr.endDate||'', intval(l.days)||tripDays(tr)||0, tr.traveler||'', tr.dept||'', tr.rank||'', tr.destination||'', tr.purpose||'', tr.docNo||'', intval(to.count), intval(to.total), intval(to.corp), intval(to.personal), intval(to.cash), intval(to.refund), intval(to.warnCount)]);
+    t.count++; t.total+=intval(to.total); t.corp+=intval(to.corp); t.personal+=intval(to.personal); t.cash+=intval(to.cash); t.refund+=intval(to.refund); t.warn+=intval(to.warnCount); t.exp+=intval(to.count);
+  });
+  rows.push(['합계','','','','','','','','','',t.exp,t.total,t.corp,t.personal,t.cash,t.refund,t.warn]);
+  return toCsv(rows);
+}
+function csvExpenses(){
+  var rows=[['No','날짜','구분','결제수단','사용처','금액(원)','주행거리(km)','규정 경고','메모','영수증']];
+  sortedExpenses().forEach(function(e,i){
+    var ws=warningsFor(e,S.trip,S.settings).map(function(w){return w.text}).join('; ');
+    rows.push([i+1, e.date, CAT_KO[e.cat]||e.cat, PAY_KO[e.pay]||e.pay, e.vendor||'', intval(e.amount), e.cat==='fuel'?(intval(e.km)||''):'', ws, e.memo||'', e.receipt?'있음':'없음']);
+  });
+  return toCsv(rows);
+}
+function csvMonthly(){
+  var rows=[['월','출장 건수','경비 건수','총 경비(원)','법인카드(원)','개인카드(원)','현금(원)','개인 환급(원)','규정 경고(건)']];
+  var t={trips:0,exp:0,total:0,corp:0,personal:0,cash:0,refund:0,warn:0};
+  monthTotals().forEach(function(m){
+    rows.push([m.month, m.trips, m.exp, m.total, m.corp, m.personal, m.cash, m.refund, m.warn]);
+    t.trips+=m.trips; t.exp+=m.exp; t.total+=m.total; t.corp+=m.corp; t.personal+=m.personal; t.cash+=m.cash; t.refund+=m.refund; t.warn+=m.warn;
+  });
+  rows.push(['합계', t.trips, t.exp, t.total, t.corp, t.personal, t.cash, t.refund, t.warn]);
+  return toCsv(rows);
+}
+function backupObj(){
+  return {app:'biztrip', v:1, exportedAt:new Date().toISOString(), settings:S.settings, trip:S.trip, expenses:S.expenses, ledger:S.ledger};
+}
+function normExpense(e){
+  if(!e||typeof e!=='object')return null;
+  var date=String(e.date||''); if(!parseDate(date))return null;
+  var amt=intval(e.amount); if(!(amt>0))return null;
+  var cat=CAT_KO[e.cat]?e.cat:'other', pay=PAY_KO[e.pay]?e.pay:'personal';
+  var rc=(typeof e.receipt==='string'&&/^data:image\//.test(e.receipt))?e.receipt:null;
+  return {id:String(e.id||newId('e')), date:date, cat:cat, pay:pay, amount:Math.min(amt,MAX_AMOUNT), km:(cat==='fuel'?intval(e.km):0), vendor:String(e.vendor||''), memo:String(e.memo||''), receipt:rc, receiptName:String(e.receiptName||'')};
+}
+function normLedgerEntry(l){
+  if(!l||typeof l!=='object')return null;
+  var tr=normTrip(l.trip); if(!parseDate(tr.startDate))return null;
+  var ex=(Array.isArray(l.expenses)?l.expenses:[]).map(normExpense).filter(function(x){return !!x});
+  var to=(l.totals&&typeof l.totals==='object')?l.totals:null;
+  var o={id:String(l.id||newId('l')), savedAt:String(l.savedAt||new Date().toISOString()), month:String(l.month||tr.startDate.slice(0,7)), trip:tr, expenses:ex, days:intval(l.days)||tripDays(tr)||0};
+  o.totals=to?{count:intval(to.count),total:intval(to.total),corp:intval(to.corp),personal:intval(to.personal),cash:intval(to.cash),refund:intval(to.refund),warnCount:intval(to.warnCount)}:snapshotTotals(ex,tr);
+  return o;
+}
+function restoreBackup(text){
+  if(DEMO)return {ok:false, msg:DM.backup||'백업·복원은 잠긴 기능입니다'};
+  var o; try{o=JSON.parse(String(text||''))}catch(e){return {ok:false, msg:'백업 파일이 올바른 JSON이 아닙니다'}}
+  if(!o||o.app!=='biztrip'||o.v!==1||!Array.isArray(o.expenses)||!Array.isArray(o.ledger))return {ok:false, msg:'출장경비킷 백업 파일이 아닙니다'};
+  var st=normSettings(o.settings), tr=normTrip(o.trip);
+  var exps=o.expenses.map(normExpense).filter(function(x){return !!x});
+  var led=o.ledger.map(normLedgerEntry).filter(function(x){return !!x});
+  if(has(tr.ledgerId) && !led.some(function(l){return l.id===tr.ledgerId})) tr.ledgerId=null;
+  S.settings=st; S.trip=tr; S.expenses=exps; S.ledger=led;
+  S.editId=null; S.formReceipt=null; S.formReceiptName=''; S.lastDeleted=null; S.ledMonthFilter='';
+  saveAll();
+  return {ok:true, expenses:exps.length, ledger:led.length};
+}
+function resetAll(){
+  S.settings=defaultSettings(); S.trip=defaultTrip(); S.expenses=[]; S.ledger=[];
+  S.editId=null; S.formReceipt=null; S.formReceiptName=''; S.lastDeleted=null; S.lastPrint=null; S.ledMonthFilter='';
+  saveAll();
+  return {ok:true};
+}
+
+/* ---------------- 예시 영수증 이미지(로컬 캔버스) ---------------- */
+function makeSampleReceipt(title, vendor, amount, date){
+  try{
+    var cv=document.createElement('canvas'); cv.width=480; cv.height=640;
+    var c=cv.getContext('2d');
+    c.fillStyle='#fbfaf5'; c.fillRect(0,0,480,640);
+    c.strokeStyle='#9aa3ae'; c.lineWidth=3; c.strokeRect(14,14,452,612);
+    c.textAlign='center'; c.fillStyle='#1b2b44'; c.font='bold 34px sans-serif';
+    c.fillText('영수증 (예시)', 240, 84);
+    c.font='bold 22px sans-serif'; c.fillStyle='#243b5a';
+    c.fillText(String(title).slice(0,18), 240, 128);
+    c.font='20px sans-serif'; c.fillStyle='#555';
+    c.fillText(String(vendor).slice(0,20), 240, 162);
+    c.fillText(String(date), 240, 192);
+    c.strokeStyle='#c5ccd6'; c.beginPath(); c.moveTo(44,216); c.lineTo(436,216); c.stroke();
+    c.font='19px sans-serif'; c.fillStyle='#444'; c.textAlign='left';
+    var lines=['공급가액','부 가 세','합    계','결제수단','승인번호'];
+    lines.forEach(function(l,i){ c.fillText(l, 56, 262+i*44); });
+    c.textAlign='right';
+    c.fillText(comma(Math.round(amount/1.1))+'원', 424, 262);
+    c.fillText(comma(amount-Math.round(amount/1.1))+'원', 424, 306);
+    c.fillText(comma(amount)+'원', 424, 350);
+    c.fillText('카드/현금', 424, 394);
+    c.fillText('0000-0000', 424, 438);
+    c.strokeStyle='#c5ccd6'; c.beginPath(); c.moveTo(44,472); c.lineTo(436,472); c.stroke();
+    c.textAlign='center'; c.font='bold 40px sans-serif'; c.fillStyle='#12305c';
+    c.fillText(comma(amount)+'원', 240, 544);
+    c.font='17px sans-serif'; c.fillStyle='#777';
+    c.fillText('본 이미지는 예시용으로 만들어진 영수증입니다', 240, 600);
+    return cv.toDataURL('image/jpeg',0.78);
+  }catch(e){ return null; }
+}
+
+/* ---------------- 예시 데이터 ---------------- */
+function sampleSettings(){return {company:'한빛솔루션 주식회사', approver:'정승현', perDiem:30000, mealCap:15000, lodgingCap:100000, mileageRate:250, mileageMode:'rate', rsSlice:4, attach:true}}
+function sampleRc(e){
+  if(!e.rc)return null;
+  var img=makeSampleReceipt(CAT_KO[e.cat], e.vendor, intval(e.amount), e.date);
+  return img;
+}
+function sampleData(){
+  var settings=sampleSettings();
+  var trip={traveler:'김도현', dept:'영업2팀', rank:'대리', destination:'부산 해운대', startDate:'2026-12-15', endDate:'2026-12-17', purpose:'부산 신규 거래처 현장 실측 및 계약 조건 협의', docNo:'기안 2026-12-014', ledgerId:null};
+  var raw=[
+    {id:'e1', date:'2026-12-15', cat:'fuel', pay:'corp', amount:45000, km:180, vendor:'S-OIL 부산사상주유소', memo:'왕복 주행 180km', rc:true},
+    {id:'e2', date:'2026-12-15', cat:'toll', pay:'corp', amount:12400, km:0, vendor:'한국도로공사 하이패스', memo:'', rc:true},
+    {id:'e3', date:'2026-12-15', cat:'transport', pay:'corp', amount:59800, km:0, vendor:'KTX 서울→부산', memo:'1인 편도', rc:true},
+    {id:'e4', date:'2026-12-15', cat:'lodging', pay:'corp', amount:110000, km:0, vendor:'해운대 오션호텔', memo:'1박 · 조식 포함', rc:true},
+    {id:'e5', date:'2026-12-15', cat:'meal', pay:'personal', amount:18000, km:0, vendor:'해운대 밀면집', memo:'거래처 점심 2인분', rc:true},
+    {id:'e6', date:'2026-12-15', cat:'perdiem', pay:'personal', amount:30000, km:0, vendor:'일비', memo:'1일차', rc:false},
+    {id:'e7', date:'2026-12-16', cat:'meal', pay:'personal', amount:12000, km:0, vendor:'부산 돼지국밥', memo:'1인 저녁', rc:true},
+    {id:'e8', date:'2026-12-16', cat:'transport', pay:'cash', amount:4800, km:0, vendor:'부산 도시철도 1일권', memo:'현금 결제', rc:false},
+    {id:'e9', date:'2026-12-16', cat:'perdiem', pay:'personal', amount:30000, km:0, vendor:'일비', memo:'2일차', rc:false},
+    {id:'e10', date:'2026-12-17', cat:'toll', pay:'personal', amount:11900, km:0, vendor:'한국도로공사 하이패스(귀경)', memo:'', rc:true},
+    {id:'e11', date:'2026-12-17', cat:'perdiem', pay:'personal', amount:30000, km:0, vendor:'일비', memo:'3일차', rc:false}
+  ];
+  var keep=DEMO?['e1','e2','e4','e5','e6']:null;
+  var expenses=raw.filter(function(e){return !keep||keep.indexOf(e.id)>=0}).map(function(e){
+    var rc=sampleRc(e);
+    return {id:e.id, date:e.date, cat:e.cat, pay:e.pay, amount:e.amount, km:e.km, vendor:e.vendor, memo:e.memo, receipt:rc, receiptName:rc?('sample_'+e.id+'.jpg'):''};
+  });
+  var l1r=[
+    {id:'x1', date:'2026-12-08', cat:'fuel', pay:'corp', amount:25000, km:100, vendor:'GS칼텍스 대전IC주유소', memo:'왕복 100km', rc:true},
+    {id:'x2', date:'2026-12-08', cat:'toll', pay:'corp', amount:6300, km:0, vendor:'한국도로공사 하이패스', memo:'', rc:false},
+    {id:'x3', date:'2026-12-08', cat:'lodging', pay:'personal', amount:85000, km:0, vendor:'유성 온천호텔', memo:'1박', rc:true},
+    {id:'x4', date:'2026-12-08', cat:'meal', pay:'personal', amount:12000, km:0, vendor:'유성 국수집', memo:'1인 저녁', rc:false},
+    {id:'x5', date:'2026-12-09', cat:'perdiem', pay:'personal', amount:30000, km:0, vendor:'일비', memo:'1일차', rc:false},
+    {id:'x6', date:'2026-12-09', cat:'perdiem', pay:'personal', amount:30000, km:0, vendor:'일비', memo:'2일차', rc:false}
+  ];
+  var l2r=[
+    {id:'y1', date:'2026-11-19', cat:'transport', pay:'corp', amount:47600, km:0, vendor:'KTX 용산→광주송정', memo:'1인 편도', rc:true},
+    {id:'y2', date:'2026-11-19', cat:'lodging', pay:'corp', amount:120000, km:0, vendor:'광주 컨벤션호텔', memo:'1박', rc:true},
+    {id:'y3', date:'2026-11-19', cat:'meal', pay:'personal', amount:9000, km:0, vendor:'송정 떡갈비', memo:'1인 저녁', rc:false},
+    {id:'y4', date:'2026-11-19', cat:'perdiem', pay:'personal', amount:30000, km:0, vendor:'일비', memo:'1일차', rc:false},
+    {id:'y5', date:'2026-11-20', cat:'transport', pay:'personal', amount:3200, km:0, vendor:'광주 도시철도', memo:'', rc:false},
+    {id:'y6', date:'2026-11-20', cat:'perdiem', pay:'personal', amount:30000, km:0, vendor:'일비', memo:'2일차', rc:false}
+  ];
+  function mkEx(arr){ return arr.map(function(e){ var rc=sampleRc(e); return {id:e.id, date:e.date, cat:e.cat, pay:e.pay, amount:e.amount, km:e.km, vendor:e.vendor, memo:e.memo, receipt:rc, receiptName:rc?('sample_'+e.id+'.jpg'):''}; }); }
+  var ledger=[
+    {id:'l1', savedAt:'2026-12-09T10:00:00.000Z', month:'2026-12', trip:{traveler:'김도현', dept:'영업2팀', rank:'대리', destination:'대전 유성구', startDate:'2026-12-08', endDate:'2026-12-09', purpose:'대전 지점 정기 미팅', docNo:'기안 2026-12-009', ledgerId:null}, expenses:mkEx(l1r)},
+  ];
+  if(!DEMO) ledger.push({id:'l2', savedAt:'2026-11-20T10:00:00.000Z', month:'2026-11', trip:{traveler:'김도현', dept:'영업2팀', rank:'대리', destination:'광주 서구', startDate:'2026-11-19', endDate:'2026-11-20', purpose:'광주 신규 현장 사전 답사', docNo:'기안 2026-11-022', ledgerId:null}, expenses:mkEx(l2r)});
+  return {settings:settings, trip:trip, expenses:expenses, ledger:ledger};
+}
+function loadSample(){
+  var sd=sampleData();
+  S.settings=normSettings(sd.settings); S.trip=normTrip(sd.trip); S.expenses=sd.expenses;
+  S.ledger=sd.ledger.map(function(l){
+    var tr=normTrip(l.trip), ex=(l.expenses||[]).map(normExpense).filter(function(x){return !!x});
+    return {id:l.id, savedAt:l.savedAt, month:tr.startDate.slice(0,7), trip:tr, expenses:ex, totals:snapshotTotals(ex,tr), days:tripDays(tr)};
+  });
+  S.editId=null; S.formReceipt=null; S.formReceiptName=''; S.lastDeleted=null; S.ledMonthFilter='';
+  saveAll(); syncForms(); fillExpenseDefaults(); renderOutputs();
+  toast(DEMO?(DM.sample||'예시 데이터를 채웠습니다'):('예시 데이터를 채웠습니다 — 출장 1건(경비 '+S.expenses.length+'건 · 규정 경고 '+calcTotals(S.expenses,S.trip,S.settings).warnCount+'건)의 결의서·인쇄·대장을 둘러보세요'));
+  return {ok:true, expenses:S.expenses.length, ledger:S.ledger.length};
+}
+
+/* ---------------- 인쇄 문서 (A4 지출결의서 + 영수증 사진대지) ---------------- */
+function docNoText(){ return has(S.trip.docNo) ? String(S.trip.docNo).trim() : ('기안 '+(parseDate(S.trip.startDate)?S.trip.startDate.slice(0,7):todayIso().slice(0,7))+'-001'); }
+function wmHtml(){ return DEMO ? ('<div class="wm">'+(DM.wm||'')+'</div>') : ''; }
+function receiptExpenses(){ return sortedExpenses().filter(function(e){return !!e.receipt}); }
+function receiptCount(){ return receiptExpenses().length; }
+function receiptPagesCount(){ if(!attachOn())return 0; var n=receiptCount(); return n?Math.ceil(n/sliceOf()):0; }
+function docSummaryHtml(){
+  var st=S.settings||defaultSettings(), tr=S.trip||{}, days=tripDays(tr), t=calcTotals(S.expenses,tr,st);
+  var list=sortedExpenses();
+  function v(x, alt){ return has(x)? esc(x) : '<span class="dmute">'+(alt||'—')+'</span>'; }
+  var h='<section class="doc pg">'+wmHtml();
+  h+='<div class="dno">문서번호: '+esc(docNoText())+' · 작성일: '+esc(todayIso())+'</div>';
+  h+='<div class="dhead"><div class="dcomp"><b>'+esc(st.company||'○○ 주식회사')+'</b><span>'+(has(st.approver)?('대표 '+esc(st.approver)):'대표 서명')+'</span></div>';
+  h+='<table class="appr"><tbody><tr><th>담당</th><th>팀장</th><th>대표</th></tr><tr><td></td><td></td><td></td></tr></tbody></table></div>';
+  h+='<h1 class="dtitle">출장비 지출결의서</h1>';
+  h+='<table class="dt info"><tbody>';
+  h+='<tr><th>출장자</th><td>'+v(tr.traveler,'(미입력)')+'</td><th>부서·직급</th><td>'+v([tr.dept,tr.rank].filter(has).join(' · '),'—')+'</td></tr>';
+  h+='<tr><th>출장지</th><td colspan="3">'+v(tr.destination,'(미입력)')+'</td></tr>';
+  h+='<tr><th>출장기간</th><td>'+esc(tr.startDate||'—')+' ~ '+esc(tr.endDate||'—')+' ('+(days!=null?(days+'일'):'—')+')</td><th>출장 목적</th><td>'+v(tr.purpose,'—')+'</td></tr>';
+  h+='<tr><th>경비 건수</th><td>'+t.count+'건</td><th>영수증 첨부</th><td>'+receiptCount()+'건'+(attachOn()?' (사진대지 '+receiptPagesCount()+'장)':'')+'</td></tr>';
+  h+='</tbody></table>';
+  h+='<h2 class="dsec">경비 내역</h2>';
+  if(!list.length) h+='<div class="dbox">등록된 경비가 없습니다.</div>';
+  else {
+    h+='<table class="dt list"><thead><tr><th style="width:30px">No</th><th style="width:54px">날짜</th><th style="width:44px">구분</th><th style="width:62px">결제수단</th><th>사용처</th><th style="width:74px" class="r">금액</th><th style="width:62px">비고</th></tr></thead><tbody>';
+    list.forEach(function(e,i){
+      var ws=warningsFor(e,tr,st);
+      var sub=[];
+      if(e.cat==='fuel'&&intval(e.km)>0) sub.push('주행 '+comma(e.km)+'km');
+      if(has(e.memo)) sub.push(e.memo);
+      h+='<tr><td class="c">'+(i+1)+'</td><td class="c">'+esc(String(e.date).slice(5))+'</td><td class="c">'+esc(CAT_KO[e.cat]||e.cat)+'</td><td class="c">'+esc(PAY_KO[e.pay]||e.pay)+'</td><td>'+esc(e.vendor||'')+(sub.length?('<span class="subline">'+esc(sub.join(' · '))+'</span>'):'')+'</td><td class="r">'+comma(e.amount)+'원</td><td class="c">'+(ws.length?('<span class="dwarn">초과 '+ws.length+'</span>'):'')+'</td></tr>';
+    });
+    h+='</tbody><tfoot><tr><td colspan="5" class="r"><b>합 계</b></td><td class="r"><b>'+comma(t.total)+'원</b></td><td></td></tr></tfoot></table>';
+  }
+  h+='<table class="dt sum"><tbody>';
+  h+='<tr><th>총 출장 경비</th><td class="r"><b>'+comma(t.total)+'원</b></td><th>법인카드 결제 (회사 부담)</th><td class="r">'+comma(t.corp)+'원</td></tr>';
+  h+='<tr><th>개인카드 사용</th><td class="r">'+comma(t.personal)+'원</td><th>현금 사용</th><td class="r">'+comma(t.cash)+'원</td></tr>';
+  h+='<tr class="hl"><th colspan="2">개인 부담 환급 청구액 (개인카드+현금)</th><td class="r" colspan="2"><b>'+comma(t.refund)+'원</b></td></tr>';
+  h+='</tbody></table>';
+  h+='<div class="dsay"><div>총 출장 경비: <b>일금 '+amountToKorean(t.total)+'원정</b> (₩'+comma(t.total)+')</div><div>환급 청구액: <b>일금 '+amountToKorean(t.refund)+'원정</b> (₩'+comma(t.refund)+')</div><div>위 금액을 출장비로 청구합니다.</div></div>';
+  h+='<h2 class="dsec">규정 초과 내역 ('+t.warnItems.length+'건)</h2>';
+  if(!t.warnItems.length) h+='<div class="dbox">규정 초과 내역이 없습니다.</div>';
+  else {
+    h+='<ul class="dwlist">';
+    t.warnItems.forEach(function(w){ h+='<li>'+esc(String(w.date).slice(5))+' '+esc(CAT_KO[w.cat]||w.cat)+' '+esc(w.vendor||'')+' '+comma(w.amount)+'원 — '+esc(w.text)+'</li>'; });
+    h+='</ul>';
+  }
+  h+='<div class="dsign"><span>작성일: '+esc(longDate(todayIso()))+'</span><span>작성자(출장자): '+esc(tr.traveler||'')+' (서명)</span></div>';
+  h+='<div class="dnote">※ 첨부: 영수증 사진대지 '+(attachOn()?receiptPagesCount():0)+'장 (영수증 '+receiptCount()+'건) · 규정 기준: 일비 '+comma(st.perDiem)+'원/일 · 식대 상한 '+comma(st.mealCap)+'원/건 · 숙박 상한 '+comma(st.lodgingCap)+'원/박 · 유류비 '+(rateMode()?('km당 '+comma(rateOf())+'원'):'주유 영수증 실비')+'</div>';
+  h+='</section>';
+  return h;
+}
+function receiptSheetHtml(){
+  if(!attachOn())return '';
+  var list=receiptExpenses();
+  if(!list.length)return '';
+  var slice=sliceOf();
+  var pages=Math.ceil(list.length/slice);
+  var cols=(slice===2)?1:((slice===4)?2:3);
+  var out='';
+  for(var pg=0; pg<pages; pg++){
+    var part=list.slice(pg*slice,(pg+1)*slice);
+    var h='<section class="doc pg rsheet rs'+slice+'">'+wmHtml();
+    h+='<div class="dno">출장비 지출결의서 첨부 · 문서번호: '+esc(docNoText())+'</div>';
+    h+='<div class="rshead"><b>영수증 첨부 사진대지</b><span>'+esc(S.trip.traveler||'')+' · '+esc(S.trip.destination||'')+' · '+(pg+1)+' / '+pages+' 페이지 (총 '+list.length+'건 · '+slice+'분할)</span></div>';
+    h+='<div class="rgrid" style="grid-template-columns:repeat('+cols+',minmax(0,1fr))">';
+    part.forEach(function(e,i){
+      var idx=pg*slice+i+1;
+      h+='<div class="rcell"><div class="rcap"><b>#'+idx+'</b> '+esc(e.date)+' · '+esc(CAT_KO[e.cat]||e.cat)+' · '+esc(PAY_KO[e.pay]||e.pay)+' · <b>'+comma(e.amount)+'원</b><br>'+esc(e.vendor||'')+'</div>';
+      h+='<div class="rimg"><img src="'+esc(e.receipt)+'" alt="영수증 '+(idx)+'"></div></div>';
+    });
+    h+='</div>';
+    h+='<div class="dnote">※ 영수증 사진은 출장경비킷에서 최대 900px로 축소해 저장한 첨부 사진입니다.</div>';
+    h+='</section>';
+    out+=h;
+  }
+  return out;
+}
+function reportHtml(){ var h=docSummaryHtml(); if(attachOn())h+=receiptSheetHtml(); return h; }
+function printErrors(){
+  var errs=[];
+  if(!has(S.trip.traveler))errs.push('출장자 성명을 입력하세요 (출장 정보)');
+  if(!has(S.trip.destination))errs.push('출장지를 입력하세요 (출장 정보)');
+  if(tripRangeInvalid(S.trip))errs.push('종료일이 시작일보다 빠릅니다 — 출장 기간을 확인하세요');
+  else if(tripDays(S.trip)==null)errs.push('출장 기간(시작일·종료일)을 입력하세요');
+  if(!S.expenses.length)errs.push('등록된 경비가 없습니다 — 경비를 1건 이상 등록하세요');
+  return errs;
+}
+function buildPrint(){
+  var errs=printErrors();
+  if(errs.length){ toast(errs[0]); return {ok:false, msg:errs[0]}; }
+  var sh=$('sheet'); if(!sh)return {ok:false, msg:'인쇄 영역을 찾을 수 없습니다'};
+  sh.innerHTML=reportHtml();
+  S.lastPrint={html:sh.innerHTML, at:new Date().toISOString(), pages:sh.querySelectorAll('.doc').length, slice:sliceOf(), demo:DEMO};
+  return {ok:true, pages:S.lastPrint.pages};
+}
+function doPrint(){
+  var r=buildPrint(); if(!r.ok)return r;
+  try{ window.print(); }catch(e){}
+  return r;
+}
+function setSlice(n){
+  n=intval(n); if(SLICES.indexOf(n)<0)return sliceOf();
+  S.settings.rsSlice=n; saveSettings(); renderReportUI(); return n;
+}
+function setAttach(v){ S.settings.attach=!!v; saveSettings(); renderReportUI(); return attachOn(); }
+function applyPreviewZoom(){
+  var host=$('reportPreview'), inner=$('previewInner'); if(!host||!inner)return S.previewZoom;
+  var w=host.clientWidth-20; if(w<80)return S.previewZoom;
+  var s=Math.max(.2, Math.min(1, w/794));
+  try{ inner.style.zoom=s; }catch(e){}
+  S.previewZoom=Math.round(s*1000)/1000;
+  return S.previewZoom;
+}
+
+/* ---------------- 렌더 ---------------- */
+function countPayText(t){ return '법인 '+t.payCount.corp+'건 · 개인 '+t.payCount.personal+'건 · 현금 '+t.payCount.cash+'건'; }
+function renderTripUI(){
+  var days=tripDays(S.trip), inv=tripRangeInvalid(S.trip), t=calcTotals(S.expenses,S.trip,S.settings);
+  if($('tripDaysBadge')){
+    var b=$('tripDaysBadge');
+    if(inv){ b.className='badge bad'; b.textContent='기간 오류'; }
+    else if(days!=null){ b.className='badge info'; b.textContent=days+'일 ('+(days-1)+'박)'; }
+    else { b.className='badge mute'; b.textContent='기간 미입력'; }
+  }
+  if($('tripRangeMsg')) $('tripRangeMsg').textContent = inv ? ('종료일('+S.trip.endDate+')이 시작일('+S.trip.startDate+')보다 빠릅니다 — 기간을 다시 확인하세요.') : '';
+  if($('perDiemHint')) $('perDiemHint').textContent=comma(S.settings.perDiem)+'원';
+  if($('tripKpis')) $('tripKpis').innerHTML=
+    '<div class="kpi hero"><span>총 출장 경비</span><b>'+comma(t.total)+'원</b><i>경비 '+t.count+'건 · '+(days!=null?(days+'일'):'기간 미입력')+'</i></div>'+
+    '<div class="kpi"><span>법인카드 사용 (회사 부담)</span><b>'+comma(t.corp)+'원</b><i>법인카드 '+t.payCount.corp+'건</i></div>'+
+    '<div class="kpi"><span>개인 부담 환급액</span><b>'+comma(t.refund)+'원</b><i>개인카드 '+comma(t.personal)+'원 · 현금 '+comma(t.cash)+'원</i></div>'+
+    '<div class="kpi'+(t.warnCount?' warnk':'')+'"><span>규정 초과 경고</span><b>'+t.warnCount+'건</b><i>식대 '+comma(S.settings.mealCap)+'원 · 숙박 '+comma(S.settings.lodgingCap)+'원 · 일비 '+comma(S.settings.perDiem)+'원</i></div>';
+  if($('tripSummary')){
+    var who=[S.trip.traveler, S.trip.rank, (S.trip.dept?('('+S.trip.dept+')'):'')].filter(has).join(' ');
+    $('tripSummary').innerHTML='<div><b>'+esc(who||'출장자 미입력')+'</b> · '+esc(S.trip.destination||'출장지 미입력')+' · '+esc((S.trip.startDate||'—')+' ~ '+(S.trip.endDate||'—'))+' ('+(days!=null?(days+'일'):'기간 미입력')+')</div>'+
+      '<div>'+esc(S.trip.purpose||'출장 목적 미입력')+' — 문서번호 <b>'+esc(docNoText())+'</b></div>'+
+      '<div>경비 <b>'+t.count+'건</b> · 총 경비 <b>'+comma(t.total)+'원</b> · 법인카드 <b>'+comma(t.corp)+'원</b> · 개인 부담 환급 <b>'+comma(t.refund)+'원</b>'+(t.warnCount?(' · <span style="color:#9a5405;font-weight:800">규정 초과 경고 '+t.warnCount+'건</span>'):' · 규정 초과 없음')+'</div>';
+  }
+}
+function renderReceiptForm(){
+  var hasRc=!!(S.formReceipt&&/^data:image\//.test(S.formReceipt));
+  var wrap=$('eReceiptThumbWrap'), img=$('eReceiptThumb'), clr=$('eReceiptClear'), info=$('eReceiptInfo');
+  if(wrap){ if(hasRc){ wrap.hidden=false; if(img)img.src=S.formReceipt; } else { wrap.hidden=true; if(img){ try{img.removeAttribute('src')}catch(e){} } } }
+  if(clr)clr.disabled=!hasRc;
+  if(info)info.textContent=hasRc?('영수증 사진 첨부됨'+(S.formReceiptName?(' · '+S.formReceiptName):'')+' · 최대 900px로 축소 저장'):'첨부된 사진 없음 · 사진은 최대 900px로 줄여 이 브라우저에만 저장';
+}
+function renderExpFormMeta(){
+  var editing=!!S.editId;
+  if($('expFormMode')){ $('expFormMode').textContent=editing?'수정 중':'새 경비'; $('expFormMode').className='badge '+(editing?'warn':'info'); }
+  if($('eSave')) $('eSave').textContent=editing?'수정 저장':'경비 추가';
+  var lim=$('expLimitNote');
+  if(lim){
+    if(DEMO && DM.exp){ lim.hidden=false; lim.textContent=DM.exp+' — 현재 '+S.expenses.length+'/'+DEMO_MAX_EXPENSES+'건'; }
+    else { lim.hidden=true; lim.textContent=''; }
+  }
+}
+function renderExpenses(){
+  var list=sortedExpenses();
+  var pf=$('expPayFilter')?$('expPayFilter').value:'';
+  var cf=$('expCatFilter')?$('expCatFilter').value:'';
+  var shown=list.filter(function(e){ return (!pf||e.pay===pf)&&(!cf||e.cat===cf); });
+  if($('expCountBadge')) $('expCountBadge').textContent='등록 '+list.length+'건'+(shown.length!==list.length?(' · 표시 '+shown.length+'건'):'');
+  var wrap=$('expTableWrap');
+  if(wrap){
+    if(!list.length){ wrap.innerHTML='<div class="empty">아직 등록된 경비가 없습니다. 위 <b>경비 내역 등록</b>에서 첫 경비를 추가하거나 상단 [예시로 채워 보기]로 예시를 불러오세요.</div>'; }
+    else if(!shown.length){ wrap.innerHTML='<div class="empty">선택한 필터에 맞는 경비가 없습니다.</div>'; }
+    else {
+      var h='<table class="data exp"><thead><tr><th style="width:30px">No</th><th>날짜</th><th>구분</th><th>결제수단</th><th>사용처</th><th class="num">금액</th><th>영수증</th><th>규정</th><th>관리</th></tr></thead><tbody>';
+      shown.forEach(function(e){
+        var ws=warningsFor(e,S.trip,S.settings);
+        var wb=ws.length? ws.map(function(w){return '<span class="badge bad">'+esc(w.short)+'</span>'}).join(' '):'<span class="badge okv">정상</span>';
+        var no=list.indexOf(e)+1;
+        h+='<tr data-id="'+esc(e.id)+'"'+(S.editId===e.id?' class="selrow"':'')+'>';
+        h+='<td class="nw">'+no+'</td>';
+        h+='<td class="nw">'+esc(e.date)+'</td>';
+        h+='<td class="nw">'+esc(CAT_KO[e.cat]||e.cat)+'</td>';
+        h+='<td class="nw"><span class="badge '+esc(e.pay)+'">'+esc(PAY_KO[e.pay]||e.pay)+'</span></td>';
+        h+='<td>'+esc(e.vendor||'')+(e.cat==='fuel'&&intval(e.km)>0?'<span class="subn"> · '+comma(e.km)+'km</span>':'')+(has(e.memo)?'<span class="memoline">'+esc(e.memo)+'</span>':'')+'</td>';
+        h+='<td class="num"><b>'+comma(e.amount)+'원</b></td>';
+        h+='<td class="nw">'+(e.receipt?'<img class="thumb" src="'+esc(e.receipt)+'" alt="영수증 있음" title="영수증 있음">':'<span class="badge mute">없음</span>')+'</td>';
+        h+='<td class="nw">'+wb+'</td>';
+        h+='<td class="nw nowrap"><button type="button" class="sm" data-act="edit" data-id="'+esc(e.id)+'">수정</button> <button type="button" class="sm ghost" data-act="del" data-id="'+esc(e.id)+'">삭제</button></td>';
+        h+='</tr>';
+      });
+      h+='</tbody></table>';
+      wrap.innerHTML=h;
+    }
+  }
+  var t=calcTotals(list,S.trip,S.settings);
+  if($('expKpis')) $('expKpis').innerHTML=
+    '<div class="kpi hero"><span>총 출장 경비</span><b>'+comma(t.total)+'원</b><i>'+t.count+'건 · '+esc(countPayText(t))+'</i></div>'+
+    '<div class="kpi"><span>법인카드 사용 (회사 부담)</span><b>'+comma(t.corp)+'원</b><i>법인카드 '+t.payCount.corp+'건 — 환급 대상 아님</i></div>'+
+    '<div class="kpi"><span>개인 부담 환급액</span><b>'+comma(t.refund)+'원</b><i>개인카드 '+comma(t.personal)+'원 · 현금 '+comma(t.cash)+'원</i></div>'+
+    '<div class="kpi'+(t.warnCount?' warnk':'')+'"><span>규정 초과 경고</span><b>'+t.warnCount+'건</b><i>'+(t.warnCount?'결의서 비고·경고 배지에 표시':'규정 초과 없음')+'</i></div>';
+  var wb2=$('warnBox');
+  if(wb2){
+    if(t.warnItems.length){
+      var hh='<b>⚠ 규정 초과·확인 필요 '+t.warnItems.length+'건 — 저장은 되었지만 결의서에 표시됩니다</b><ul>';
+      t.warnItems.forEach(function(w){ hh+='<li>'+esc(String(w.date).slice(5))+' · '+esc(CAT_KO[w.cat]||w.cat)+' · '+esc(w.vendor||'')+' '+comma(w.amount)+'원 — '+esc(w.text)+'</li>'; });
+      hh+='</ul>';
+      wb2.innerHTML=hh;
+    } else wb2.innerHTML='';
+  }
+  renderTripUI();
+}
+function renderReportUI(){
+  var sl=sliceOf();
+  var btns=document.querySelectorAll('#rsSlice .segbtn');
+  for(var i=0;i<btns.length;i++){ var on=(intval(btns[i].getAttribute('data-slice'))===sl); btns[i].classList.toggle('on',on); btns[i].setAttribute('aria-pressed',on?'true':'false'); }
+  if($('rpAttach')) $('rpAttach').checked=attachOn();
+  var inner=$('previewInner');
+  if(inner) inner.innerHTML=reportHtml();
+  if($('reportHint')){
+    var pages=1+receiptPagesCount(), rc=receiptCount();
+    $('reportHint').textContent='A4 '+pages+'쪽 미리보기 — 지출결의서 1쪽'+(attachOn()?(receiptPagesCount()?(' + 영수증 사진대지 '+receiptPagesCount()+'장('+sl+'분할, 영수증 '+rc+'건)'):' (첨부된 영수증 사진 없음)'):' (영수증 사진대지 제외)')+' · [인쇄 / PDF 저장]을 누르고 브라우저 인쇄 창에서 프린터 또는 "PDF로 저장"을 고르세요.';
+  }
+  applyPreviewZoom();
+}
+function renderLedgerUI(){
+  var sel=$('ledMonth'); var cur=S.ledMonthFilter||'';
+  var months=ledgerMonths();
+  if(cur && months.indexOf(cur)<0){ cur=''; S.ledMonthFilter=''; }
+  if(sel){
+    sel.innerHTML='<option value="">전체 월</option>'+months.map(function(m){return '<option value="'+esc(m)+'">'+esc(m)+'</option>'}).join('');
+    sel.value=cur;
+  }
+  var all=ledgerSorted();
+  var shown=cur? all.filter(function(l){return l.month===cur;}):all;
+  var tot={trips:0,exp:0,total:0,corp:0,personal:0,cash:0,refund:0,warn:0};
+  shown.forEach(function(l){
+    var to=l.totals||snapshotTotals(l.expenses||[],l.trip||{});
+    tot.trips++; tot.exp+=intval(to.count); tot.total+=intval(to.total); tot.corp+=intval(to.corp); tot.personal+=intval(to.personal); tot.cash+=intval(to.cash); tot.refund+=intval(to.refund); tot.warn+=intval(to.warnCount);
+  });
+  if($('ledCount')) $('ledCount').textContent='전체 '+all.length+'건'+(cur?(' · '+cur+' '+shown.length+'건'):'');
+  if($('ledKpis')) $('ledKpis').innerHTML=
+    '<div class="kpi hero"><span>총 경비'+(cur?(' ('+esc(cur)+')'):'')+'</span><b>'+comma(tot.total)+'원</b><i>'+tot.trips+'건 출장 · 경비 '+tot.exp+'건</i></div>'+
+    '<div class="kpi"><span>법인카드</span><b>'+comma(tot.corp)+'원</b><i>회사 부담</i></div>'+
+    '<div class="kpi"><span>개인 부담 환급</span><b>'+comma(tot.refund)+'원</b><i>개인카드 '+comma(tot.personal)+' · 현금 '+comma(tot.cash)+'</i></div>'+
+    '<div class="kpi"><span>출장 건수</span><b>'+tot.trips+'건</b><i>'+(cur?esc(cur):'전체 월')+'</i></div>'+
+    '<div class="kpi'+(tot.warn?' warnk':'')+'"><span>규정 경고</span><b>'+tot.warn+'건</b><i>대장 저장 당시 기준</i></div>';
+  var wrap=$('ledTableWrap');
+  if(wrap){
+    if(!all.length){ wrap.innerHTML='<div class="empty">아직 대장에 저장된 출장이 없습니다. 출장 정보와 경비를 입력한 뒤 <b>[현재 출장을 대장에 저장]</b>을 누르면 월별 대장에 쌓입니다.</div>'; }
+    else if(!shown.length){ wrap.innerHTML='<div class="empty">이 달에 저장된 출장이 없습니다.</div>'; }
+    else {
+      var h='<table class="data led"><thead><tr><th>월</th><th>출장 기간 (일수)</th><th>출장자</th><th>출장지</th><th>목적</th><th class="num">경비</th><th class="num">총 경비</th><th class="num">법인카드</th><th class="num">개인 환급</th><th>경고</th><th>관리</th></tr></thead><tbody>';
+      shown.forEach(function(l){
+        var tr=l.trip||{}, to=l.totals||snapshotTotals(l.expenses||[],tr);
+        var days=intval(l.days)||tripDays(tr)||0;
+        h+='<tr data-id="'+esc(l.id)+'">';
+        h+='<td class="nw">'+esc(l.month||'')+'</td>';
+        h+='<td class="nw">'+esc(tr.startDate||'')+' ~ '+esc(tr.endDate||'')+' ('+days+'일)</td>';
+        h+='<td class="nw">'+esc(tr.traveler||'')+(S.trip.ledgerId===l.id?' <span class="badge info">편집 중</span>':'')+'</td>';
+        h+='<td>'+esc(tr.destination||'')+'</td>';
+        h+='<td>'+esc(tr.purpose||'')+'</td>';
+        h+='<td class="num">'+intval(to.count)+'</td>';
+        h+='<td class="num"><b>'+comma(to.total)+'원</b></td>';
+        h+='<td class="num">'+comma(to.corp)+'원</td>';
+        h+='<td class="num">'+comma(to.refund)+'원</td>';
+        h+='<td class="nw">'+(intval(to.warnCount)?('<span class="badge bad">'+intval(to.warnCount)+'건</span>'):'<span class="badge okv">정상</span>')+'</td>';
+        h+='<td class="nw nowrap"><button type="button" class="sm" data-act="load" data-id="'+esc(l.id)+'">불러오기</button> <button type="button" class="sm ghost" data-act="del" data-id="'+esc(l.id)+'">삭제</button></td>';
+        h+='</tr>';
+      });
+      h+='</tbody></table>';
+      wrap.innerHTML=h;
+    }
+  }
+  var sw=$('ledSummaryWrap');
+  if(sw){
+    var mt=monthTotals();
+    if(!mt.length){ sw.innerHTML='<div class="empty">대장에 저장된 출장이 없어 월별 요약이 비어 있습니다.</div>'; }
+    else {
+      var th='<table class="data ledmon"><thead><tr><th>월</th><th class="num">출장</th><th class="num">경비</th><th class="num">총 경비</th><th class="num">법인카드</th><th class="num">개인 환급</th><th class="num">규정 경고</th></tr></thead><tbody>';
+      var g={trips:0,exp:0,total:0,corp:0,refund:0,warn:0};
+      mt.forEach(function(m){
+        th+='<tr><td class="nw"><b>'+esc(m.month)+'</b></td><td class="num">'+m.trips+'</td><td class="num">'+m.exp+'</td><td class="num">'+comma(m.total)+'원</td><td class="num">'+comma(m.corp)+'원</td><td class="num">'+comma(m.refund)+'원</td><td class="num">'+m.warn+'건</td></tr>';
+        g.trips+=m.trips; g.exp+=m.exp; g.total+=m.total; g.corp+=m.corp; g.refund+=m.refund; g.warn+=m.warn;
+      });
+      th+='<tr><td class="nw"><b>합계</b></td><td class="num"><b>'+g.trips+'</b></td><td class="num"><b>'+g.exp+'</b></td><td class="num"><b>'+comma(g.total)+'원</b></td><td class="num"><b>'+comma(g.corp)+'원</b></td><td class="num"><b>'+comma(g.refund)+'원</b></td><td class="num"><b>'+g.warn+'건</b></td></tr></tbody></table>';
+      sw.innerHTML=th;
+    }
+  }
+}
+function renderDataUI(){
+  var info=$('dataInfo'); if(!info)return;
+  var rc=0; S.expenses.forEach(function(e){if(e.receipt)rc++});
+  S.ledger.forEach(function(l){(l.expenses||[]).forEach(function(e){if(e.receipt)rc++})});
+  var kb=Math.round(JSON.stringify({s:S.settings,t:S.trip,e:S.expenses,l:S.ledger}).length/1024);
+  info.textContent='저장 현황: 대장 출장 '+S.ledger.length+'건 · 편집 중 경비 '+S.expenses.length+'건(영수증 '+rc+'장) · 브라우저 저장 사용량 약 '+kb+' KB';
+}
+function renderUndoBar(){
+  var bar=$('undoBar'); if(!bar)return;
+  var d=S.lastDeleted;
+  if(!d){ bar.innerHTML=''; return; }
+  var txt = d.type==='expense' ? ('경비 1건을 삭제했습니다 — '+esc(CAT_KO[d.item.cat]||d.item.cat)+' '+comma(d.item.amount)+'원 · '+esc(d.item.vendor||''))
+                               : ('대장 1건을 삭제했습니다 — '+esc((d.item.trip&&d.item.trip.destination)||'')+' '+esc((d.item.month)||''));
+  bar.innerHTML='<div class="undobar">'+txt+' <button type="button" class="sm" id="undoBtn">되돌리기</button></div>';
+}
+function renderOutputs(){
+  renderTripUI();
+  renderExpFormMeta();
+  renderExpenses();
+  renderLedgerUI();
+  renderDataUI();
+  if(S.tab==='report') renderReportUI();
+  renderUndoBar();
+}
+
+/* ---------------- 폼 ↔ 상태 ---------------- */
+function syncForms(){
+  var st=S.settings||defaultSettings(), tr=S.trip||defaultTrip();
+  if($('setCompany'))$('setCompany').value=st.company||'';
+  if($('setApprover'))$('setApprover').value=st.approver||'';
+  if($('setPerDiem'))$('setPerDiem').value=String(intval(st.perDiem));
+  if($('setMealCap'))$('setMealCap').value=String(intval(st.mealCap));
+  if($('setLodgingCap'))$('setLodgingCap').value=String(intval(st.lodgingCap));
+  if($('setMileageMode'))$('setMileageMode').value=(st.mileageMode==='actual')?'actual':'rate';
+  if($('setMileageRate'))$('setMileageRate').value=String(intval(st.mileageRate));
+  if($('rpAttach'))$('rpAttach').checked=(st.attach!==false);
+  if($('tTraveler'))$('tTraveler').value=tr.traveler||'';
+  if($('tDept'))$('tDept').value=tr.dept||'';
+  if($('tRank'))$('tRank').value=tr.rank||'';
+  if($('tDestination'))$('tDestination').value=tr.destination||'';
+  if($('tStart'))$('tStart').value=tr.startDate||'';
+  if($('tEnd'))$('tEnd').value=tr.endDate||'';
+  if($('tPurpose'))$('tPurpose').value=tr.purpose||'';
+  if($('tDocNo'))$('tDocNo').value=tr.docNo||'';
+}
+function onSettingInput(){
+  var st=S.settings||defaultSettings();
+  if($('setCompany'))st.company=$('setCompany').value;
+  if($('setApprover'))st.approver=$('setApprover').value;
+  if($('setPerDiem'))st.perDiem=intval($('setPerDiem').value);
+  if($('setMealCap'))st.mealCap=intval($('setMealCap').value);
+  if($('setLodgingCap'))st.lodgingCap=intval($('setLodgingCap').value);
+  if($('setMileageMode'))st.mileageMode=($('setMileageMode').value==='actual')?'actual':'rate';
+  if($('setMileageRate')){ st.mileageRate=intval($('setMileageRate').value); if(!(st.mileageRate>0))st.mileageRate=250; }
+  S.settings=normSettings(st);
+  saveSettings();
+  renderOutputs();
+  return S.settings;
+}
+function onTripInput(){
+  var tr=S.trip||defaultTrip();
+  if($('tTraveler'))tr.traveler=$('tTraveler').value;
+  if($('tDept'))tr.dept=$('tDept').value;
+  if($('tRank'))tr.rank=$('tRank').value;
+  if($('tDestination'))tr.destination=$('tDestination').value;
+  if($('tStart'))tr.startDate=$('tStart').value;
+  if($('tEnd'))tr.endDate=$('tEnd').value;
+  if($('tPurpose'))tr.purpose=$('tPurpose').value;
+  if($('tDocNo'))tr.docNo=$('tDocNo').value;
+  S.trip=normTrip(tr);
+  saveTrip();
+  renderOutputs();
+  return S.trip;
+}
+function updateExpFormByCat(){
+  var cat=$('eCat')?$('eCat').value:'transport';
+  var isFuel=(cat==='fuel');
+  if($('eKmWrap')) $('eKmWrap').hidden=!isFuel;
+  var amt=$('eAmount'), auto=$('eAmtAuto');
+  if(amt){
+    if(isFuel && rateMode()){
+      amt.readOnly=true; amt.classList.add('ro'); amt.placeholder='주행거리 × '+comma(rateOf())+'원 자동';
+      if(auto){ auto.hidden=false; auto.textContent='km × '+comma(rateOf())+'원 자동 계산'; }
+      syncFuelAmount();
+    } else {
+      amt.readOnly=false; amt.classList.remove('ro'); amt.placeholder='예: 18000';
+      if(auto) auto.hidden=true;
+    }
+  }
+  if($('eKmReq')) $('eKmReq').textContent=(isFuel&&rateMode())?'*':'(선택)';
+  if($('eVendor')){
+    if(cat==='perdiem' && !has($('eVendor').value)) $('eVendor').value='일비';
+    if(cat!=='perdiem' && $('eVendor').value==='일비') $('eVendor').value='';
+  }
+  return cat;
+}
+function syncFuelAmount(){
+  var amt=$('eAmount'); if(!amt)return '';
+  if($('eCat') && $('eCat').value==='fuel' && rateMode()){
+    var km=intval($('eKm')?$('eKm').value:0);
+    amt.value = km>0 ? String(fuelAmountFromKm(km)) : '';
+    return amt.value;
+  }
+  return amt.value;
+}
+function fillExpenseDefaults(){
+  var d = parseDate(S.trip.startDate) ? S.trip.startDate : todayIso();
+  if($('eDate')) $('eDate').value=d;
+  if($('eCat')) $('eCat').value='transport';
+  if($('ePay')) $('ePay').value='corp';
+  if($('eAmount')) $('eAmount').value='';
+  if($('eKm')) $('eKm').value='';
+  if($('eVendor')) $('eVendor').value='';
+  if($('eMemo')) $('eMemo').value='';
+  S.formReceipt=null; S.formReceiptName='';
+  updateExpFormByCat(); renderReceiptForm();
+}
+function startEditExpense(id){
+  var idx=idxOfExpense(id); if(idx<0)return {ok:false, msg:'수정할 경비를 찾을 수 없습니다'};
+  var e=S.expenses[idx];
+  S.editId=id; S.formReceipt=e.receipt||null; S.formReceiptName=e.receiptName||'';
+  if($('eDate'))$('eDate').value=e.date;
+  if($('eCat'))$('eCat').value=e.cat;
+  if($('ePay'))$('ePay').value=e.pay;
+  if($('eKm'))$('eKm').value=e.km?String(e.km):'';
+  if($('eVendor'))$('eVendor').value=e.vendor||'';
+  if($('eMemo'))$('eMemo').value=e.memo||'';
+  updateExpFormByCat();
+  if($('eAmount'))$('eAmount').value=String(e.amount);
+  renderReceiptForm(); renderExpFormMeta(); renderExpenses(); renderUndoBar();
+  if($('expFormCard')&&$('expFormCard').scrollIntoView){ try{$('expFormCard').scrollIntoView({behavior:'smooth',block:'start'})}catch(err){} }
+  toast('경비를 수정합니다 — 값을 고친 뒤 [수정 저장]을 누르세요');
+  return {ok:true, id:id};
+}
+function onSaveExpenseForm(){
+  var d={ date:$('eDate')?$('eDate').value:'', cat:$('eCat')?$('eCat').value:'', pay:$('ePay')?$('ePay').value:'', amount:$('eAmount')?$('eAmount').value:'', km:$('eKm')?$('eKm').value:'', vendor:$('eVendor')?$('eVendor').value:'', memo:$('eMemo')?$('eMemo').value:'', receipt:S.formReceipt };
+  var editing=!!S.editId;
+  var r=editing?updateExpense(S.editId,d):addExpense(d);
+  if(!r.ok){ toast(r.msg); return r; }
+  S.editId=null;
+  fillExpenseDefaults(); renderOutputs();
+  toast((editing?'경비를 수정했습니다':'경비를 추가했습니다')+' — '+(CAT_KO[d.cat]||'')+' '+comma(r.amount)+'원'+(r.warnings&&r.warnings.length?(' · 규정 경고 '+r.warnings.length+'건'):''));
+  return r;
+}
+function onLedSaveBtn(){
+  var r=saveTripToLedger();
+  if(!r.ok){ toast(r.msg); return r; }
+  renderOutputs();
+  toast(r.updated?('대장의 같은 출장을 최신 내용으로 업데이트했습니다 (대장 '+S.ledger.length+'건)'):('출장을 대장에 저장했습니다 — '+S.trip.startDate.slice(0,7)+' · 대장 '+S.ledger.length+'건'));
+  return r;
+}
+function download(name, text, mime){
+  try{
+    var blob=new Blob([text],{type:mime||'text/plain;charset=utf-8'});
+    var url=URL.createObjectURL(blob);
+    var a=document.createElement('a'); a.href=url; a.download=name;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function(){URL.revokeObjectURL(url)},1500);
+    S.lastDownload={name:name, size:String(text||'').length};
+    return true;
+  }catch(e){ return false; }
+}
+function csvFileName(part){ return '출장경비킷_'+part+'_'+todayIso().replace(/-/g,'')+'.csv'; }
+function showTab(name){
+  if(['trip','exp','report','ledger'].indexOf(name)<0)name='trip';
+  S.tab=name;
+  ['trip','exp','report','ledger'].forEach(function(t){
+    var tab=$('tab-'+t), pane=$('pane-'+t); var on=(t===name);
+    if(tab){ tab.classList.toggle('on',on); tab.setAttribute('aria-selected',on?'true':'false'); }
+    if(pane)pane.classList.toggle('on',on);
+  });
+  if(name==='report')renderReportUI();
+  if(name==='ledger')renderLedgerUI();
+  if(name==='exp')renderExpenses();
+  if(name==='trip')renderTripUI();
+  return name;
+}
+
+/* ---------------- 바인딩 ---------------- */
+function bind(){
+  if($('sample'))$('sample').addEventListener('click', loadSample);
+  ['setCompany','setApprover','setPerDiem','setMealCap','setLodgingCap','setMileageRate'].forEach(function(id){
+    var el=$(id); if(!el)return;
+    el.addEventListener('input', onSettingInput);
+    el.addEventListener('change', onSettingInput);
+  });
+  if($('setMileageMode'))$('setMileageMode').addEventListener('change', function(){ onSettingInput(); updateExpFormByCat(); });
+  ['tTraveler','tDept','tRank','tDestination','tStart','tEnd','tPurpose','tDocNo'].forEach(function(id){
+    var el=$(id); if(!el)return;
+    el.addEventListener('input', onTripInput);
+    el.addEventListener('change', onTripInput);
+  });
+  if($('mainTabs'))$('mainTabs').addEventListener('click', function(e){ var b=e.target.closest('.tab'); if(!b)return; showTab(b.getAttribute('data-tab')); });
+  if($('gotoExp'))$('gotoExp').addEventListener('click', function(){ showTab('exp'); try{var t=$('expFormCard'); if(t&&t.scrollIntoView)t.scrollIntoView({behavior:'smooth',block:'start'})}catch(err){} });
+  if($('autoPerDiem'))$('autoPerDiem').addEventListener('click', function(){
+    var r=addAutoPerDiem();
+    if(!r.ok){ toast(r.msg); return; }
+    renderOutputs();
+    if(r.blocked){ toast('경비 등록 한도에 걸려 일비 '+r.added+'건만 추가했습니다'+(r.skipped?(' · 이미 있던 날짜 '+r.skipped+'일 건너뜀'):'')); }
+    else if(r.added>0) toast('일비 '+r.added+'건을 추가했습니다 — 1일 '+comma(r.perDiem)+'원 · 개인 부담 환급'+(r.skipped?(' (이미 있던 날짜 '+r.skipped+'일 건너뜀)'):''));
+    else toast('추가할 일비가 없습니다 — 이미 일비가 등록된 날짜 '+r.skipped+'일');
+  });
+  if($('eCat'))$('eCat').addEventListener('change', updateExpFormByCat);
+  if($('eKm'))$('eKm').addEventListener('input', syncFuelAmount);
+  if($('eReceipt'))$('eReceipt').addEventListener('change', function(e){ var f=(e.target.files||[])[0]; e.target.value=''; if(f)handleReceiptFile(f); });
+  if($('eReceiptClear'))$('eReceiptClear').addEventListener('click', function(){ if(!S.formReceipt)return; S.formReceipt=null; S.formReceiptName=''; renderReceiptForm(); toast('첨부한 영수증 사진을 뺐습니다'); });
+  if($('eSave'))$('eSave').addEventListener('click', onSaveExpenseForm);
+  if($('eCancel'))$('eCancel').addEventListener('click', function(){ S.editId=null; fillExpenseDefaults(); renderExpFormMeta(); renderExpenses(); renderUndoBar(); toast('입력을 지웠습니다'); });
+  if($('expPayFilter'))$('expPayFilter').addEventListener('change', renderExpenses);
+  if($('expCatFilter'))$('expCatFilter').addEventListener('change', renderExpenses);
+  if($('expTableWrap'))$('expTableWrap').addEventListener('click', function(e){
+    var b=e.target.closest('[data-act]'); if(!b)return;
+    var act=b.getAttribute('data-act'), id=b.getAttribute('data-id');
+    if(act==='edit'){ startEditExpense(id); }
+    else if(act==='del'){
+      var name=(function(){var i=idxOfExpense(id);return i>=0?(CAT_KO[S.expenses[i].cat]+' '+comma(S.expenses[i].amount)+'원'):''})();
+      if(S.editId===id){ S.editId=null; fillExpenseDefaults(); }
+      var r=deleteExpense(id);
+      if(r.ok){ renderOutputs(); toast('경비 1건을 삭제했습니다 — '+name+' (9초 안에 [되돌리기])'); }
+    }
+  });
+  if($('rsSlice'))$('rsSlice').addEventListener('click', function(e){ var b=e.target.closest('[data-slice]'); if(!b)return; var n=setSlice(b.getAttribute('data-slice')); toast('영수증 사진대지를 '+n+'분할로 바꿨습니다'); });
+  if($('rpAttach'))$('rpAttach').addEventListener('change', function(){ setAttach(this.checked); toast(this.checked?'영수증 사진대지를 다음 장에 포함합니다':'영수증 사진대지를 제외합니다'); });
+  if($('printBtn'))$('printBtn').addEventListener('click', function(){ var r=doPrint(); if(r.ok)toast('A4 지출결의서 '+r.pages+'쪽을 인쇄 창으로 보냈습니다 — "PDF로 저장"을 고르면 PDF가 됩니다'); });
+  if($('ledSave'))$('ledSave').addEventListener('click', onLedSaveBtn);
+  if($('newTrip'))$('newTrip').addEventListener('click', function(){
+    var now=Date.now();
+    if(S._newTripArm && now-S._newTripArm<4000){ S._newTripArm=0; newTrip(); syncForms(); fillExpenseDefaults(); renderOutputs(); toast('새 출장을 시작했습니다 — 대장에 저장하지 않은 내용은 비워졌습니다'); }
+    else { S._newTripArm=now; toast('한 번 더 누르면 현재 출장 정보와 경비가 비워집니다 (대장에 저장했다면 대장에 남아 있습니다)'); }
+  });
+  if($('ledMonth'))$('ledMonth').addEventListener('change', function(){ S.ledMonthFilter=this.value; renderLedgerUI(); });
+  if($('ledTableWrap'))$('ledTableWrap').addEventListener('click', function(e){
+    var b=e.target.closest('[data-act]'); if(!b)return;
+    var act=b.getAttribute('data-act'), id=b.getAttribute('data-id');
+    if(act==='load'){
+      var r=loadLedger(id);
+      if(!r.ok){ toast(r.msg); return; }
+      S.editId=null; syncForms(); fillExpenseDefaults(); renderOutputs();
+      toast('대장의 출장을 불러왔습니다 — 경비 '+r.count+'건 · 이제 수정하거나 다시 인쇄할 수 있습니다');
+    } else if(act==='del'){
+      var li=ledgerIdx(id); var nm=li>=0?((S.ledger[li].trip&&S.ledger[li].trip.destination)||''):'';
+      var d=deleteLedger(id);
+      if(d.ok){ renderOutputs(); toast('대장에서 1건을 삭제했습니다 — '+nm+' (9초 안에 [되돌리기])'); }
+    }
+  });
+  if($('undoBar'))$('undoBar').addEventListener('click', function(e){
+    if(!e.target.closest('#undoBtn'))return;
+    var r=undoDelete();
+    if(r.ok){ renderOutputs(); toast(r.type==='expense'?'삭제한 경비를 되돌렸습니다':'삭제한 대장 항목을 되돌렸습니다'); }
+  });
+  if($('csvLedger'))$('csvLedger').addEventListener('click', function(){ download(csvFileName('월별출장비대장'), csvLedger(), 'text/csv;charset=utf-8'); toast('월별 출장비 대장 CSV를 내려받았습니다'); });
+  if($('csvExpenses'))$('csvExpenses').addEventListener('click', function(){ download(csvFileName('현재출장경비내역'), csvExpenses(), 'text/csv;charset=utf-8'); toast('현재 출장 경비 내역 CSV를 내려받았습니다'); });
+  if($('csvMonthly'))$('csvMonthly').addEventListener('click', function(){ download(csvFileName('월별요약'), csvMonthly(), 'text/csv;charset=utf-8'); toast('월별 요약 CSV를 내려받았습니다'); });
+  if($('bkExport'))$('bkExport').addEventListener('click', function(){ download('출장경비킷_백업_'+todayIso().replace(/-/g,'')+'.json', JSON.stringify(backupObj(),null,2), 'application/json;charset=utf-8'); toast('JSON 백업을 내려받았습니다'); });
+  if($('bkFile'))$('bkFile').addEventListener('change', function(e){
+    var f=(e.target.files||[])[0]; e.target.value=''; if(!f)return;
+    var fr=new FileReader();
+    fr.onload=function(){ var r=restoreBackup(String(fr.result||'')); if(r.ok){ S.editId=null; syncForms(); fillExpenseDefaults(); renderOutputs(); toast('백업을 복원했습니다 — 경비 '+r.expenses+'건 · 대장 '+r.ledger+'건'); } else toast(r.msg); };
+    fr.onerror=function(){ toast('백업 파일을 읽지 못했습니다'); };
+    fr.readAsText(f);
+  });
+  if($('dataReset'))$('dataReset').addEventListener('click', function(){
+    var now=Date.now();
+    if(S._resetArm && now-S._resetArm<4000){ S._resetArm=0; resetAll(); syncForms(); fillExpenseDefaults(); renderOutputs(); toast('전체 데이터를 초기화했습니다'); }
+    else { S._resetArm=now; toast('한 번 더 누르면 전체 데이터가 초기화됩니다 (설정·출장·경비·대장)'); }
+  });
+  document.addEventListener('click', function(e){
+    var b=e.target.closest?e.target.closest('[data-lock]'):null; if(!b)return;
+    var k=b.getAttribute('data-lock');
+    toast(k==='csv'?(DM.csv||'잠긴 기능입니다'):(k==='backup'?(DM.backup||'잠긴 기능입니다'):'잠긴 기능입니다'));
+  });
+  window.addEventListener('resize', function(){ if(S.tab==='report')applyPreviewZoom(); });
+}
+
+/* ---------------- 부팅 ---------------- */
+function boot(){
+  S.settings=normSettings(loadLS(LS_SET,{}));
+  S.trip=normTrip(loadLS(LS_TRIP,{}));
+  var ex=loadLS(LS_EXP,[]);
+  S.expenses=(Array.isArray(ex)?ex:[]).map(normExpense).filter(function(x){return !!x});
+  var ld=loadLS(LS_LED,[]);
+  S.ledger=(Array.isArray(ld)?ld:[]).map(normLedgerEntry).filter(function(x){return !!x});
+  if(has(S.trip.ledgerId) && ledgerIdx(S.trip.ledgerId)<0) S.trip.ledgerId=null;
+  syncForms(); fillExpenseDefaults(); bind(); renderOutputs();
+}
+
+window.__BT__={
+  isDemo:function(){return !!DEMO},
+  state:function(){return S},
+  setToday:function(s){ S.todayOverride=s; renderOutputs(); return s; },
+  todayIso:todayIso, parseDate:parseDate, daysBetween:daysBetween, addDays:addDays,
+  tripDays:tripDays, tripRangeInvalid:tripRangeInvalid, tripDaysLabel:tripDaysLabel,
+  warningsFor:warningsFor, calcTotals:calcTotals, fuelAmountFromKm:fuelAmountFromKm, rateOf:rateOf, mileageMode:mileageMode,
+  amountToKorean:amountToKorean,
+  sortedExpenses:sortedExpenses, addExpense:addExpense, updateExpense:updateExpense, deleteExpense:deleteExpense, undoDelete:undoDelete,
+  startEditExpense:startEditExpense, addAutoPerDiem:addAutoPerDiem,
+  saveTripToLedger:saveTripToLedger, loadLedger:loadLedger, deleteLedger:deleteLedger, newTrip:newTrip,
+  ledgerSorted:ledgerSorted, ledgerMonths:ledgerMonths, monthTotals:monthTotals, snapshotTotals:snapshotTotals,
+  csvLedger:csvLedger, csvExpenses:csvExpenses, csvMonthly:csvMonthly, backupObj:backupObj, restoreBackup:restoreBackup, resetAll:resetAll,
+  reportHtml:reportHtml, docSummaryHtml:docSummaryHtml, receiptSheetHtml:receiptSheetHtml, buildPrint:buildPrint, doPrint:doPrint, printErrors:printErrors,
+  sliceOf:sliceOf, setSlice:setSlice, setAttach:setAttach, applyPreviewZoom:applyPreviewZoom, docNoText:docNoText,
+  receiptCount:receiptCount, receiptPagesCount:receiptPagesCount,
+  loadSample:loadSample, syncForms:syncForms, fillExpenseDefaults:fillExpenseDefaults, renderOutputs:renderOutputs, showTab:showTab,
+  handleReceiptFile:handleReceiptFile, onSaveExpenseForm:onSaveExpenseForm, clone:clone,
+  DEMO_MAX_TRIPS:DEMO_MAX_TRIPS, DEMO_MAX_EXPENSES:DEMO_MAX_EXPENSES
+};
+
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+})();
+</script>
+</body>
+</html>
+
+<!--TB-FUNNEL-->
+<section class="tbf" id="tbFunnel" aria-label="정식판 구매 안내">
+<style>
+.tbf{max-width:1120px;margin:18px auto 0;padding:0 12px 8px;font-family:inherit;color:#0f1b2d;line-height:1.6;text-align:left}
+.tbf *{box-sizing:border-box}
+.tbf-card{border:1px solid #d9e3ee;border-radius:16px;background:#ffffff;padding:18px 16px;box-shadow:0 8px 22px rgba(15,27,45,.06)}
+.tbf-kicker{display:inline-block;font-size:12px;font-weight:800;color:#0e5b48;background:#e8f7f0;border:1px solid #bfe3d4;border-radius:999px;padding:4px 10px;margin:0 0 10px}
+.tbf h2{font-size:20px;line-height:1.3;margin:0 0 6px;letter-spacing:-.02em;color:#0f1b2d}
+.tbf-sub{font-size:13.5px;color:#475569;margin:0 0 12px}
+.tbf-trust{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:0;margin:0 0 14px}
+.tbf-trust li{font-size:12.5px;font-weight:700;color:#0f1b2d;background:#f3f7fb;border:1px solid #dbe5f0;border-radius:10px;padding:8px 10px;min-width:0;word-break:keep-all}
+.tbf-cmp{width:100%;border-collapse:collapse;margin:0 0 14px;font-size:12.5px;table-layout:fixed}
+.tbf-cmp th,.tbf-cmp td{border:1px solid #dbe5f0;padding:8px 8px;text-align:left;vertical-align:top;word-break:keep-all;overflow-wrap:anywhere}
+.tbf-cmp thead th{background:#f3f7fb;font-size:12px}
+.tbf-cmp th:first-child{width:24%}
+.tbf-cmp .win{background:#f1fbf6;font-weight:800;color:#0e5b48}
+.tbf-btns{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 8px}
+.tbf-btns a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 18px;border-radius:12px;font-size:14.5px;font-weight:900;text-decoration:none;text-align:center;line-height:1.35}
+.tbf-buy{flex:1 1 260px;background:#0e5b48;color:#ffffff !important}
+.tbf-alt{flex:1 1 160px;border:1px solid #c2d0dd;background:#ffffff;color:#0f1b2d !important}
+.tbf-note{font-size:11.5px;color:#64748b;margin:0}
+.tbf-faq{margin:14px 0 0;border-top:1px dashed #d9e3ee;padding-top:12px}
+.tbf-faq h3{font-size:15px;margin:0 0 6px;color:#0f1b2d}
+.tbf-faq details{border:1px solid #dbe5f0;border-radius:10px;padding:10px 12px;margin:6px 0;background:#fbfdff}
+.tbf-faq summary{font-size:13px;font-weight:800;cursor:pointer;color:#0f1b2d}
+.tbf-faq details p{font-size:12.5px;color:#475569;margin:6px 0 0}
+@media(max-width:600px){.tbf-trust{grid-template-columns:1fr}.tbf h2{font-size:18px}.tbf-cmp{font-size:11.5px}.tbf-cmp th,.tbf-cmp td{padding:6px 6px}}
+#tbSticky{position:fixed;left:0;right:0;bottom:0;z-index:9999;display:none;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid #d9e3ee;box-shadow:0 -6px 18px rgba(15,27,45,.12);font-family:inherit;text-align:left}
+#tbSticky.on{display:block}
+#tbSticky .in{max-width:1120px;margin:0 auto;display:flex;align-items:center;gap:8px}
+#tbSticky .tx{flex:1 1 auto;min-width:0;font-size:12px;line-height:1.35;color:#0f1b2d;font-weight:700;overflow:hidden;text-overflow:ellipsis}
+#tbSticky .tx b{display:block;font-size:13px;color:#0e5b48}
+#tbSticky a.go{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:10px;background:#0e5b48;color:#ffffff !important;font-size:13.5px;font-weight:900;text-decoration:none;white-space:nowrap}
+#tbSticky button.x{flex:0 0 auto;width:36px;height:44px;border:0;background:transparent;color:#64748b;font-size:18px;cursor:pointer}
+@media print{#tbSticky{display:none !important}}
+</style>
+<div class="tbf-card">
+  <span class="tbf-kicker">정식판 9,000원 · 1회 결제 · 평생 사용</span>
+  <h2>출장경비킷 정식판 — 체험판에서 확인하셨다면, 이제 제한 없이 쓰세요.</h2>
+  <p class="tbf-sub">설치·회원가입 없이 파일 하나로 동작합니다. 체험판의 모든 제한이 풀리고, 결제 후 바로 내려받아 지금부터 계속 씁니다.</p>
+  <ul class="tbf-trust">
+    <li>✓ 결제 즉시 다운로드 (크티)</li>
+    <li>✓ 1회 결제 · 평생 사용</li>
+    <li>✓ 설치·회원가입 없음</li>
+    <li>✓ 입력 자료 서버 전송 0</li>
+  </ul>
+  <table class="tbf-cmp">
+    <thead><tr><th>비교</th><th>체험판 (무료)</th><th class="win">정식판 (9,000원)</th></tr></thead>
+    <tbody>
+      <tr><td>가격</td><td>0원</td><td class="win">9,000원 · 1회 결제</td></tr>
+      <tr><td>사용 기간</td><td>무제한</td><td class="win">평생 소장 (파일 1개)</td></tr>
+      <tr><td>기능 제한</td><td>일부 제한·체험판 표시</td><td class="win">모든 제한 해제</td></tr>
+      <tr><td>받는 방법</td><td>지금 이 페이지</td><td class="win">크티 결제 즉시 다운로드 · 코드마켓 평일 24시간 이내 전달</td></tr>
+      <tr><td>설치·회원가입</td><td>없음</td><td class="win">없음 (동일)</td></tr>
+    </tbody>
+  </table>
+  <div class="tbf-btns">
+    <a class="tbf-buy" href="https://ctee.kr/item/store/130513" target="_blank" rel="noopener">크티에서 구매 — 9,000원 (즉시 다운로드) →</a>
+    <a class="tbf-alt" href="https://code-market.kr/resources/출장경비킷-출장-경비-정산-법인-개인카드-분리-영수증-첨부-지출결의서-인쇄-웹앱-1vha" target="_blank" rel="noopener">코드마켓에서 보기</a>
+  </div>
+  <p class="tbf-note">크티: 결제 즉시 다운로드 · 코드마켓: 결제 확인 후 평일 24시간 이내 판매자 전달 · 문의·환불은 판매처 규정 기준입니다.</p>
+  <div class="tbf-faq"><h3>구매 전 자주 묻는 질문</h3><details><summary>정식판은 어떻게 받나요?</summary><p>크티에서는 결제 즉시 다운로드로 받고, 코드마켓에서는 결제 확인 후 평일 24시간 이내에 판매자가 전달합니다. 받은 파일 하나를 브라우저에서 열면 바로 씁니다.</p></details><details><summary>설치나 회원가입이 필요한가요?</summary><p>아니요. 설치·회원가입·로그인 없이 브라우저에서 파일 하나만 열면 됩니다.</p></details><details><summary>어떤 기기에서 쓸 수 있나요?</summary><p>PC·태블릿·휴대폰의 최신 브라우저에서 동작합니다. 현장에서 휴대폰으로 열어 바로 쓸 수 있습니다.</p></details><details><summary>입력한 자료는 서버로 전송되나요?</summary><p>아니요. 모든 계산과 처리는 지금 쓰는 브라우저 안에서만 이루어지고 서버로 전송되지 않습니다.</p></details><details><summary>결제 후 환불·문의는 어떻게 하나요?</summary><p>결제·환불은 판매처(크티·코드마켓)의 규정에 따르며, 상품 문의는 판매처 메시지로 남겨 주세요.</p></details></div>
+</div>
+</section>
+<!--/TB-FUNNEL-->
+
+<!--TB-SIBLINGS-->
+<section class="tbsib" id="siblings" aria-label="함께 쓰는 무료 도구">
+  <h2>함께 쓰는 무료 도구</h2>
+  <p class="tbsib-lead">같이 쓰면 좋은 업무 도구입니다. 모두 설치·회원가입 없이 브라우저에서만 동작하고, 입력한 내용은 서버로 전송되지 않습니다.</p>
+  <div class="tbsib-grid">
+    <a class="tbsib-item" href="https://ellootools.com/quotekit-demo/" target="_blank" rel="noopener"><b>견적킷 QuoteKit</b><span>시공·인테리어 견적서 — 원가·마진·부가세·한글 금액과 A4 견적서 PDF</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/launchcheck/" target="_blank" rel="noopener"><b>LaunchCheck</b><span>출시 전 개인정보 처리방침·AI 고지 초안과 점검 결과</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/receiptkit/" target="_blank" rel="noopener"><b>영수증킷 ReceiptKit</b><span>영수증·카드내역을 경비 CSV로 — 계약서 위험 조항도 표시</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/fieldlog/" target="_blank" rel="noopener"><b>현장로그 FieldLog</b><span>현장 사진을 넣으면 사진+설명이 정리된 A4 작업일지 PDF</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/shiftcheck/" target="_blank" rel="noopener"><b>ShiftCheck</b><span>3교대 근무표의 중복·최소 휴식·주휴 위반을 브라우저에서 검사</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/yearend-kit/" target="_blank" rel="noopener"><b>연말정산 서류 취합</b><span>직원별 제출 현황과 독촉 문구 — 주민등록번호·금액 저장 없음</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/bidmargin/" target="_blank" rel="noopener"><b>낙찰계산킷 BidMargin Kit</b><span>경매 입찰 전 실질 총매입원가·취득세·최대 입찰가 계산</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/sellerpick/" target="_blank" rel="noopener"><b>셀러픽킷 SellerPick Kit</b><span>상품명 SEO·썸네일 규격·마진·손익분기 ROAS·상품 CSV 정리</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/datapick/" target="_blank" rel="noopener"><b>데이터픽킷 DataPick Kit</b><span>SEO 점검·표 추출·CSV 병합·PDF 병합과 텍스트 추출</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/orderkit/" target="_blank" rel="noopener"><b>발주변환킷 OrderKit</b><span>의뢰사 주문 표를 5대 택배사 CSV로 — 합포장·수식 방어</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/sessionkit/" target="_blank" rel="noopener"><b>회차킷 SessionKit</b><span>학원·필라테스 수강권 회차·출결·홀딩·미납 관리</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/subtitlekit/" target="_blank" rel="noopener"><b>자막픽킷 SubtitlePick Kit</b><span>SRT·VTT 자막 오류 진단·싱크·줄바꿈·용어 일괄 치환</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/adcheck/" target="_blank" rel="noopener"><b>협찬검수킷 AdCheckKit</b><span>공정위 표시 문구·위험 표현 87종·UTM/QR·해시태그 검수</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/rentkit/" target="_blank" rel="noopener"><b>임대정산킷 RentKit</b><span>호실 계약·관리비 안분·월세 수납·퇴실 정산 — 개인 임대인</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/laborcheck/" target="_blank" rel="noopener"><b>노무계약킷 LaborCheckKit</b><span>주휴·연차·퇴직금·4대보험 실수령·표준근로계약서 A4 인쇄</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/detailcut/" target="_blank" rel="noopener"><b>상세컷킷 DetailCutKit</b><span>상세페이지 긴 이미지 자동 분할·여백 트리밍·용량 최적화</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/clubsplit/" target="_blank" rel="noopener"><b>총무정산킷 ClubSplitKit</b><span>동호회·모임 회비·지출 더치페이·미납 독촉문·A4 정산표</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/lessonroll/" target="_blank" rel="noopener"><b>회차출결킷 LessonRollKit</b><span>공부방·PT·미용실 회차권 차감·보강·재등록 문자</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/freebill/" target="_blank" rel="noopener"><b>프리랜서정산킷 FreeBillKit</b><span>3.3% 원천징수·분할 입금·미수금 독촉·A4 견적서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/sitedoc/" target="_blank" rel="noopener"><b>현장공무킷 SiteDocKit</b><span>작업일보·일용직 노무비(15만 원 공제)·자재검수·A4 사진대지</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/menumargin/" target="_blank" rel="noopener"><b>메뉴마진킷 MenuMarginKit</b><span>카페·음식점 메뉴 원가·배달 수수료 반영 실마진과 목표 마진 역산</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/shiftroster/" target="_blank" rel="noopener"><b>교대근무킷 ShiftRosterKit</b><span>3교대 근무표·주휴·야간·연장수당·4대보험·A4 급여명세서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/receipt2csv/" target="_blank" rel="noopener"><b>Receipt2CSV (EN)</b><span>영수증 사진을 QuickBooks·Xero용 CSV로 바꾸는 글로벌 도구</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/importmargin/" target="_blank" rel="noopener"><b>직구마진킷 ImportMarginKit</b><span>해외구매대행 원가·관세·부가세·마켓 수수료·마진 계산</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/docform/" target="_blank" rel="noopener"><b>서식문서킷 DocFormKit</b><span>재직·경력·퇴직증명서·위임장·차용증·합의서 12종 A4 문서 즉시 인쇄</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/aptadmin/" target="_blank" rel="noopener"><b>단지관리킷 AptAdminKit</b><span>아파트 시설점검·하자보수·장기수선충당금·비교견적·A4 보고서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/revisit/" target="_blank" rel="noopener"><b>예약리콜킷 RevisitKit</b><span>미용실·네일 1인샵 시술 주기 리콜·정액권 잔액·카톡 문구 관리</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/localpdf/" target="_blank" rel="noopener"><b>로컬PDF킷 LocalPDFKit</b><span>PDF 합치기·나누기·회전·워터마크·이미지 PDF — 서버 업로드 0</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/cardnews/" target="_blank" rel="noopener"><b>카드뉴스킷 CardNewsKit</b><span>표지·본문·CTA 슬라이드 1080 카드뉴스 자동 줄바꿈과 PNG·ZIP 일괄 저장</span></a>
+  </div>
+  <style>
+.tbsib{max-width:1120px;margin:22px auto 0;padding:0 12px 40px;font-family:inherit;color:#0f1b2d}
+.tbsib h2{font-size:15px;margin:0 0 6px;color:#0f1b2d}
+.tbsib .tbsib-lead{font-size:12.5px;color:#51637a;line-height:1.6;margin:0 0 10px}
+.tbsib .tbsib-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tbsib a.tbsib-item{display:block;min-width:0;border:1px solid #d9e3ee;border-radius:12px;background:#fff;padding:11px 13px;text-decoration:none;color:inherit}
+.tbsib a.tbsib-item:hover,.tbsib a.tbsib-item:focus-visible{border-color:#1d4f91}
+.tbsib a.tbsib-item b{display:block;font-size:13.5px;line-height:1.35;color:#0f1b2d}
+.tbsib a.tbsib-item span{display:block;font-size:12px;line-height:1.55;color:#51637a;margin-top:2px}
+@media(max-width:560px){.tbsib .tbsib-grid{grid-template-columns:1fr}}
+</style>
+</section>
+<!--/TB-SIBLINGS-->
+
+
+<div id="tbSticky" role="complementary" aria-label="정식판 구매">
+  <div class="in">
+    <div class="tx">출장경비킷 정식판<b>9,000원 · 결제 즉시 다운로드</b></div>
+    <a class="go" href="https://ctee.kr/item/store/130513" target="_blank" rel="noopener">정식판 구매 →</a>
+    <button class="x" type="button" aria-label="닫기">×</button>
+  </div>
+</div>
+<script>
+(function(){
+  try{
+    var bar=document.getElementById('tbSticky'); if(!bar) return;
+    var closed=false;
+    var xb=bar.querySelector('.x'); if(xb) xb.addEventListener('click',function(){closed=true;bar.classList.remove('on');});
+    function vis(el){ if(!el) return false; var r=el.getBoundingClientRect(); return r.top < window.innerHeight && r.bottom > 0; }
+    function upd(){
+      if(closed){return;}
+      var y=window.scrollY||document.documentElement.scrollTop||0;
+      var show=(y>420) && !vis(document.getElementById('tbFunnel')) && !vis(document.getElementById('notify'));
+      if(show) bar.classList.add('on'); else bar.classList.remove('on');
+    }
+    window.addEventListener('scroll',upd,{passive:true});
+    window.addEventListener('resize',upd);
+    upd();
+  }catch(e){}
+})();
+</script>
+<!--/TB-STICKY-->
+
+<!--ELLOO-BRAND-FOOTER-->
+<style>@media print{#ellooBrandFooter{display:none!important}}</style>
+<div id="ellooBrandFooter" style="max-width:1120px;margin:18px auto 0;padding:14px 14px 20px;border-top:1px solid #e2e8f0;color:#64748b;font-family:system-ui,-apple-system,'Malgun Gothic','Apple SD Gothic Neo',sans-serif;font-size:12.5px;line-height:1.7;text-align:center">
+  <b style="color:#0f172a">엘루툴즈 (Elloo Tools)</b> · 공식 사이트 <a href="https://ellootools.com" style="color:#0e5b48;font-weight:700;text-decoration:underline">ellootools.com</a> · 문의 <a href="mailto:ellootools@gmail.com" style="color:#0e5b48;text-decoration:underline">ellootools@gmail.com</a>
+</div>
+<!--/ELLOO-BRAND-FOOTER-->
+</body>
+</html>

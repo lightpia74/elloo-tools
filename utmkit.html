@@ -1,0 +1,1732 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>마케팅링크킷 UTMKit — UTM 링크 8채널 일괄 생성·규칙 검증·QR 코드·캠페인 링크 시트</title>
+<meta name="description" content="마케터·쇼핑몰·1인 브랜드·SNS 운영자를 위한 UTM 링크 생성기. 원본 주소 1개로 인스타그램 프로필·스토리·릴스, 네이버 블로그·파워링크, 유튜브, 카카오톡, 이메일 8개 채널의 utm_source·utm_medium·utm_campaign·utm_content·utm_term 링크를 한 번에 만들고, 대소문자·공백·한글 인코딩 규칙을 자동 검증하며, 내장 QR 코드(SVG·PNG)와 A4 캠페인 링크 시트·CSV·JSON 백업까지 단일 HTML에서 끝냅니다. 설치 0·서버 전송 0·외부 CDN 0.">
+<link rel="icon" type="image/webp" href="data:image/webp;base64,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">
+<style>
+:root{--ink:#141a33;--ink2:#39425c;--muted:#66708a;--line:#dde2ee;--line2:#bdc6dc;--bg:#eef1f8;--card:#fff;--accent:#4338ca;--accent2:#3730a3;--accent3:#6366f1;--ok:#0f7b4f;--okbg:#e6f6ee;--warn:#8a5a05;--warnbg:#fdf1e1;--bad:#b42318;--badbg:#fdecea;--info:#1d4f91;--infobg:#e8f1fb;--shadow:0 1px 2px rgba(16,24,60,.05),0 10px 26px rgba(16,24,60,.08)}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-text-size-adjust:100%;overflow-wrap:anywhere}
+[hidden]{display:none !important}
+.wrap{max-width:1180px;margin:0 auto;padding:0 12px 60px}
+header.top{background:linear-gradient(135deg,#12173a 0%,#2c2f86 52%,#5058d6 100%);color:#fff;padding:16px 12px}
+header.top .wrap{padding:0;max-width:1156px}
+.brandline{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.brandlogo{display:inline-flex;align-items:center;justify-content:center;border-radius:10px;background:#fff;padding:2px;line-height:0;flex:0 0 auto}
+.elloo{display:block;flex:0 0 auto;width:36px;height:36px;aspect-ratio:1/1;border-radius:8px;object-fit:contain}
+.brand{display:inline-block;font-size:13px;font-weight:900;color:#2c2f86;background:#fff;border-radius:7px;padding:3px 9px;letter-spacing:.02em}
+.branden{font-size:11.5px;font-weight:800;color:#cdd2ff;letter-spacing:.05em}
+.ver{font-size:10.5px;font-weight:800;color:#eef0ff;background:rgba(255,255,255,.14);border-radius:999px;padding:2px 8px}
+.tag-demo{font-size:10.5px;font-weight:900;color:#7a4b00;background:#ffe6a8;border-radius:999px;padding:2px 9px}
+header.top h1{font-size:21px;margin:8px 0 5px;letter-spacing:-.02em;line-height:1.32}
+.lead{font-size:13px;color:#d8dcff;margin:0;line-height:1.68;max-width:1060px}
+.lead b{color:#fff}
+.toprow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:11px}
+.privacy{display:inline-block;font-size:12px;font-weight:800;color:#d4f7ea;background:rgba(255,255,255,.12);border-radius:999px;padding:4px 10px}
+.toprow button.ghost{background:rgba(255,255,255,.92);border-color:transparent;color:#2c2f86}
+.why{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+.why div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:10px;padding:8px 10px;min-width:0}
+.why b{display:block;font-size:12.5px;color:#fff;font-weight:900}
+.why span{display:block;font-size:11px;color:#d8dcff;line-height:1.5;margin-top:2px}
+.demo-banner{margin-top:12px;border:1px solid #efd48a;background:#fff8e6;color:#7a5a12;border-radius:11px;padding:10px 13px;font-size:12.5px;line-height:1.65}
+.demo-banner b{color:#5c4306}
+.demo-banner button{margin-left:6px}
+.card{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0;box-shadow:var(--shadow)}
+h2{font-size:15px;margin:0 0 8px;letter-spacing:-.01em;line-height:1.4}
+h3{font-size:13px;margin:0 0 6px;color:var(--ink2)}
+.sub{font-size:12px;color:var(--muted);line-height:1.65;margin:0 0 8px}
+.sub b{color:var(--ink2)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}
+.row+.row{margin-top:8px}
+label{display:block;font-size:12px;font-weight:700;color:var(--ink2);margin-bottom:4px}
+.field{flex:1 1 140px;min-width:0}
+input[type=text],input[type=email],input[type=number],input[type=date],input[type=month],input[type=search],select,textarea{width:100%;font:inherit;font-size:14px;padding:9px 10px;border:1px solid var(--line2);border-radius:9px;background:#fff;color:var(--ink);min-width:0}
+input:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible,.btnlike:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button{font:inherit;font-weight:800;border-radius:10px;border:1px solid var(--line2);background:#fff;color:var(--ink);padding:9px 13px;cursor:pointer;min-height:42px}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+button.primary:hover{background:var(--accent2)}
+button.ghost{background:#fff}
+button.danger{background:var(--bad);border-color:var(--bad);color:#fff}
+button.sm{min-height:32px;padding:4px 9px;font-size:12px;font-weight:800;border-radius:8px}
+button:active{transform:translateY(1px)}
+.btnlike{display:inline-flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;border-radius:10px;border:1px solid var(--line2);background:#fff;color:var(--ink);padding:9px 13px;min-height:42px;cursor:pointer;position:relative}
+.hint{font-size:11.5px;color:var(--muted);line-height:1.6;margin:7px 0 0}
+.hint b{color:var(--ink2)}
+.okbox{margin-top:8px;border:1px solid #bfe3d0;background:var(--okbg);color:#0b5e3c;border-radius:10px;padding:8px 11px;font-size:12px;line-height:1.6;font-weight:700}
+.warn{margin-top:8px;border:1px solid #f1c2bc;background:var(--badbg);color:#8f1d14;border-radius:10px;padding:9px 12px;font-size:12.5px;line-height:1.65;font-weight:700}
+.warn ul{margin:4px 0 0;padding-left:18px;font-weight:600}
+.note{margin-top:8px;border:1px solid #f3d79a;background:var(--warnbg);color:#6d4a08;border-radius:10px;padding:8px 11px;font-size:12px;line-height:1.6}
+.note ul{margin:3px 0 0;padding-left:18px}
+.req{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 0}
+.req-chip{font-size:11.5px;font-weight:800;border-radius:999px;padding:4px 10px;border:1px solid #f1c2bc;background:#fdecea;color:#8f1d14}
+.req-chip.ok{border-color:#bfe3d0;background:#e6f6ee;color:#0b5e3c}
+.fixchips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.fixchip{font-size:11.5px;font-weight:800;border-radius:8px;padding:3px 8px;background:#e8ecff;color:#2c2f86;border:1px solid #c5ccf5}
+.fixchip.info{background:#eef2f6;color:#4a5a6a;border-color:#d7e0ea}
+.urlbox{margin-top:8px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.7;background:#101735;color:#e7eaff;border-radius:10px;padding:10px 12px;word-break:break-all;overflow-wrap:anywhere;min-height:42px}
+.urlbox.empty{color:#8b95c9}
+.outbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.tblwrap{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}
+table.tbl{width:100%;border-collapse:collapse;font-size:12px;min-width:0}
+table.tbl th,table.tbl td{border-bottom:1px solid var(--line);padding:6px 6px;text-align:left;vertical-align:middle}
+table.tbl th{font-size:11px;color:var(--muted);font-weight:800;white-space:nowrap;background:#f4f6fb}
+table.tbl td.num,table.tbl th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+table.tbl td.mid{text-align:center}
+table.tbl td.acts{white-space:nowrap}
+table.tbl td.acts button{margin-right:4px}
+table.tbl td.idle{white-space:nowrap;font-weight:800}
+table.tbl td.idle div{font-size:10.5px;font-weight:600;color:var(--muted);white-space:normal}
+code.u{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;line-height:1.55;word-break:break-all;overflow-wrap:anywhere;color:#2a3163}
+#bulkTable{min-width:860px}
+#ledgerTable{min-width:820px}
+.bulklist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:6px}
+.bulkchip{display:flex;align-items:center;gap:7px;border:1px solid var(--line2);border-radius:10px;padding:7px 10px;background:#fff;font-size:12.5px;font-weight:800;margin:0;cursor:pointer;min-height:40px;line-height:1.3}
+.bulkchip input{width:17px;height:17px;margin:0;accent-color:var(--accent);flex:0 0 auto}
+.bulkchip .bcm{font-weight:600;color:var(--muted);font-size:10.8px}
+.bulkchip.locked{opacity:.6;background:#f3f5f9;cursor:not-allowed}
+.lktag{font-size:10px;font-weight:800;background:#e3e6f1;color:#46506a;border-radius:999px;padding:1px 6px;margin-left:auto;white-space:nowrap}
+.lockcard{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;border:1px dashed #c9d4e0;border-radius:11px;background:#f7f9fb;padding:9px 12px;margin-top:8px}
+.lk-t{flex:1 1 260px;min-width:0}
+.lk-t b{display:block;font-size:12.5px}
+.lk-d{display:block;font-size:11.5px;color:var(--muted);line-height:1.55;margin-top:2px}
+.confirm{margin-top:10px;border:1px solid #f1c2bc;background:var(--badbg);border-radius:11px;padding:10px 12px;font-size:12.5px;line-height:1.7}
+.confirm .row{margin-top:8px}
+details{border:1px solid var(--line);border-radius:11px;padding:8px 12px;background:#f8f9fc}
+summary{cursor:pointer;font-size:13px;font-weight:800;line-height:1.5}
+details[open] summary{margin-bottom:6px}
+details ul{margin:4px 0 0;padding-left:18px;font-size:12px;line-height:1.7;color:var(--ink2)}
+details ul code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px;background:#eef1f8;border-radius:4px;padding:0 4px}
+.disc{font-size:11.5px;color:#5a6878;background:#f6f8fb;border:1px solid var(--line);border-radius:9px;padding:8px 11px;line-height:1.65;margin:12px 0 0}
+.visually-hidden{position:absolute !important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;opacity:0}
+.qrwrap{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap;margin-top:4px}
+.qrbox{width:230px;height:230px;border:1px solid var(--line);border-radius:12px;background:#fff;padding:8px;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.qrbox svg{width:100%;height:100%;display:block}
+.qrbox .empty{padding:6px;text-align:center;font-size:12px;color:var(--muted);line-height:1.6}
+.qrside{flex:1 1 240px;min-width:0}
+.qrnote{font-size:11.5px;color:var(--muted);line-height:1.6;margin-top:6px}
+.qrnote b{color:var(--ink2)}
+#toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:#141a33;color:#fff;font-size:12.5px;font-weight:700;padding:10px 16px;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;z-index:50;max-width:92vw;text-align:center;line-height:1.5}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ---- 인쇄 미리보기 & A4 캠페인 링크 시트 ---- */
+#printRoot{max-width:920px;margin:0 auto;padding:0 12px 60px}
+.previewHead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:6px 0 8px}
+.previewHead h2{margin:0}
+.paper{position:relative;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);max-width:820px;margin:0 auto;padding:22px 24px 18px;font-size:11.5px;line-height:1.5;color:#111;overflow:hidden}
+.paper .ph{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;border-bottom:2px solid #141a33;padding-bottom:8px;margin-bottom:9px}
+.paper .ph-title{font-size:20px;font-weight:900;letter-spacing:-.01em}
+.paper .ph-sub{font-size:11px;color:#556;font-weight:700;margin-top:2px}
+.paper .ph-r{text-align:right;font-size:10.5px;color:#445;line-height:1.6}
+.paper .ph-r b{color:#111;font-size:12px}
+.paper table{width:100%;border-collapse:collapse;margin-top:6px}
+.paper th,.paper td{border:1px solid #b9c4d2;padding:3.5px 6px;text-align:left;font-size:10.6px;vertical-align:middle}
+.paper th{background:#eef1f8;font-weight:800;white-space:nowrap}
+.paper td.num,.paper th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.paper td.qrtd{text-align:center;width:17%}
+.paper td.qrtd svg{width:58px;height:58px;display:block;margin:0 auto}
+.paper td.sn{text-align:center;font-weight:900;width:6%;white-space:nowrap}
+.paper td.chn b{display:block;font-size:10.8px;font-weight:900;line-height:1.35}
+.paper td.chn span{display:block;font-size:9.2px;color:#556;line-height:1.4}
+.paper code.surl{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:9.2px;line-height:1.5;word-break:break-all;overflow-wrap:anywhere;color:#111}
+.paper .pnote{margin-top:8px;font-size:9.6px;color:#556;line-height:1.55;border-top:1px solid #ccd6dd;padding-top:5px}
+.paper .pempty{text-align:center;color:#778;padding:40px 0;font-size:12px}
+.paper .pfoot{display:flex;justify-content:space-between;gap:12px;margin-top:8px;font-size:9.4px;color:#556;line-height:1.5}
+@media screen and (max-width:760px){
+  .why{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid2{grid-template-columns:1fr}
+  .bulklist{grid-template-columns:1fr}
+  .paper{padding:14px 12px}
+  .qrbox{width:196px;height:196px}
+}
+@media screen and (max-width:480px){
+  header.top h1{font-size:18px}
+}
+@media print{
+  @page{size:A4;margin:10mm}
+  html,body{background:#fff}
+  body > *:not(#printRoot){display:none !important}
+  #printRoot{display:block !important;max-width:none;margin:0;padding:0}
+  #printRoot .no-print{display:none !important}
+  #printRoot .paper{max-width:none;width:auto;min-height:0;margin:0;padding:0;border:0;border-radius:0;box-shadow:none;font-size:10.5px}
+  .paper th,.paper td{font-size:9.2px;padding:2.6px 4.5px}
+  .paper td.qrtd svg{width:15mm;height:15mm}
+  .paper code.surl{font-size:8.4px}
+  .paper .ph-title{font-size:18px}
+}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="wrap">
+    <div class="brandline">
+      <span class="brandlogo" id="ellooBadge"><img class="elloo" id="ellooImg" src="data:image/webp;base64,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" width="36" height="36" alt="엘루 Elloo 로고"></span>
+      <span class="brand">마케팅링크킷</span>
+      <span class="branden">UTMKit</span>
+      <span class="ver">v1.0 · UTM 5개 파라미터 · 8채널 프리셋</span>
+      <!--DEMO-ONLY--><span class="tag-demo">체험판</span><!--/DEMO-ONLY-->
+    </div>
+    <h1>마케팅 링크, 8개 채널 UTM 한 번에 — 규칙 검증·QR 코드·A4 캠페인 시트까지</h1>
+    <p class="lead">마케터·쇼핑몰·1인 브랜드·SNS 운영자를 위한 <b>UTM 링크 일괄 생성기</b>입니다. 원본 주소 하나에 <b>캠페인명</b>을 붙이면 인스타그램 프로필·스토리·릴스, 네이버 블로그·파워링크, 유튜브, 카카오톡, 이메일 <b>8개 채널의 추적 링크</b>가 한 번에 만들어지고, <b>대소문자·공백·한글 인코딩 규칙</b>을 자동으로 검사합니다. 링크마다 <b>오프라인 QR 코드(SVG·PNG)</b>를 바로 뽑고 <b>A4 캠페인 링크 시트</b>·CSV·JSON으로 정리합니다.</p>
+    <div class="toprow">
+      <span class="privacy">설치 0 · 서버 전송 0 · 이 브라우저에서만 생성·저장</span>
+      <button class="ghost sm" id="sampleBtn" type="button">예시로 채워 보기</button>
+    </div>
+    <div class="why">
+      <div><b>8채널 UTM 일괄 생성</b><span>인스타 3종 · 네이버 2종 · 유튜브 · 카카오톡 · 이메일</span></div>
+      <div><b>네이밍 규칙 자동 검증</b><span>소문자·공백 치환·한글 인코딩·필수값 누락 경고</span></div>
+      <div><b>내장 QR 코드</b><span>외부 API 0 · SVG·PNG · 크기·여백·제목 라벨</span></div>
+      <div><b>캠페인 대장 · A4 시트</b><span>대장 저장 · A4 인쇄 · CSV(UTF-8 BOM) · JSON 백업</span></div>
+    </div>
+    <!--DEMO-ONLY-->
+    <div class="demo-banner" id="demoBanner"><b>체험판 안내</b> — 체험판은 링크 대장 5건까지 저장할 수 있고, 일괄 생성이 2개 채널까지이며, 인쇄물에 <b>체험판 워터마크가</b> 표시되고 QR PNG 저장·CSV·JSON 저장이 잠깁니다. <b>정식판(크티 7,000원 · 1회 결제)</b>은 무제한·전 채널 일괄·워터마크 0·QR PNG/SVG 무제한·CSV·JSON을 제공합니다. <button class="sm ghost" id="demoReset" type="button">처음부터 시작</button><a href="https://ctee.kr/item/store/130814" target="_blank" rel="noopener" style="display:inline-block;margin-left:8px;font-weight:800;text-decoration:underline;white-space:nowrap;color:#0e5b48">정식판 구매 — 7,000원 →</a></div>
+    <!--/DEMO-ONLY-->
+  </div>
+</header>
+
+<section class="card" id="urlCard">
+  <h2>① 원본 URL — 추적할 목적지 주소</h2>
+  <p class="sub">인스타 프로필·블로그 글·상품 페이지 등 <b>방문자를 보내고 싶은 주소</b>를 넣으세요. <code>?ref=blog</code> 같은 <b>기존 쿼리는 그대로 보존</b>되고, 이미 붙어 있던 <code>utm_*</code> 값은 새 값으로 교체합니다. 주소 앞의 https 는 빼고 <b>shop.example.com/sale?ref=blog</b> 처럼 넣어도 자동으로 붙습니다.</p>
+  <div class="row">
+    <div class="field" style="flex:2.2 1 260px">
+      <label for="rawUrl">원본 URL (목적지)</label>
+      <input type="text" id="rawUrl" spellcheck="false" autocomplete="off" inputmode="url" placeholder="예: shop.example.com/sale?ref=blog" maxlength="600">
+    </div>
+    <div class="field" style="flex:0 0 auto">
+      <button type="button" class="ghost" id="clearUrlBtn">입력 지우기</button>
+    </div>
+  </div>
+  <div class="req" id="reqList" aria-label="필수값 확인">
+    <span class="req-chip" id="reqUrl">원본 URL</span>
+    <span class="req-chip" id="reqSource">utm_source</span>
+    <span class="req-chip" id="reqMedium">utm_medium</span>
+    <span class="req-chip" id="reqCampaign">utm_campaign</span>
+  </div>
+  <details id="ruleDetails" style="margin-top:10px">
+    <summary>캠페인 네이밍 규칙 — 어떤 값이 자동으로 바뀌나요?</summary>
+    <ul>
+      <li><b>소문자 자동 변환</b> — <code>Instagram</code> → <code>instagram</code>. 분석 도구에서 대소문자가 다른 채널로 집계되는 것을 막습니다.</li>
+      <li><b>공백 자동 치환</b> — <code>utm_source·utm_medium·utm_campaign</code>의 공백은 <code>_</code>(언더바)로, <code>utm_content·utm_term</code>의 공백은 <code>-</code>(하이픈)으로 바꿉니다. 예: <code>Winter Sale</code> → <code>winter-sale</code>.</li>
+      <li><b>한글·특수문자 URL 인코딩</b> — 한글 캠페인명은 UTF-8로 인코딩합니다. 예: <code>겨울할인</code> → <code>%EA%B2%A8%EC%9A%B8%ED%95%A0%EC%9D%B8</code>.</li>
+      <li><b>예약문자 제거</b> — 값 안의 <code>&amp; = ? # / \ %</code>는 주소를 깨뜨리므로 자동으로 지웁니다.</li>
+      <li><b>기존 쿼리 보존 · 기존 UTM 교체</b> — <code>?ref=blog</code>는 그대로 두고, 이미 있던 <code>utm_source</code> 등은 새 값으로 바꿉니다.</li>
+      <li><b>필수값 실시간 확인</b> — 원본 URL·<code>utm_source</code>·<code>utm_medium</code>·<code>utm_campaign</code> 중 비어 있는 값은 즉시 빨간 경고로 알립니다. <code>utm_content</code>·<code>utm_term</code>은 선택입니다.</li>
+      <li><b>표준 medium 권장</b> — <code>social · cpc · email · referral · video · message · newsletter</code> 등 표준 목록 밖의 값은 노란 안내로 알려 줍니다.</li>
+      <li><b>파라미터 순서 고정</b> — <code>utm_source → utm_medium → utm_campaign → utm_content → utm_term</code> 순서로 붙여 같은 캠페인의 링크 모양을 통일합니다.</li>
+    </ul>
+  </details>
+</section>
+
+<section class="card" id="builderCard">
+  <h2>② 채널 프리셋 · UTM 링크 만들기</h2>
+  <p class="sub">채널을 고르면 <b>utm_source·utm_medium·utm_content</b>가 프리셋 값으로 채워집니다. 값을 고치면 <b>규칙에 맞게 자동 변환</b>되고, 비어 있는 필수값과 위험한 값은 <b>실시간으로</b> 알려 줍니다. 직접 입력을 고르면 다섯 파라미터를 모두 손으로 넣을 수 있습니다.</p>
+  <div class="row">
+    <div class="field" style="flex:1.4 1 200px">
+      <label for="presetSelect">채널 프리셋</label>
+      <select id="presetSelect"></select>
+    </div>
+    <div class="field">
+      <label for="fSource">utm_source <span class="hint" style="display:inline;margin:0">(필수)</span></label>
+      <input type="text" id="fSource" spellcheck="false" autocomplete="off" maxlength="80" placeholder="예: instagram">
+    </div>
+    <div class="field">
+      <label for="fMedium">utm_medium <span class="hint" style="display:inline;margin:0">(필수)</span></label>
+      <input type="text" id="fMedium" spellcheck="false" autocomplete="off" maxlength="80" placeholder="예: social">
+    </div>
+  </div>
+  <div class="row">
+    <div class="field" style="flex:1.2 1 180px">
+      <label for="fCampaign">utm_campaign <span class="hint" style="display:inline;margin:0">(필수 · 캠페인명)</span></label>
+      <input type="text" id="fCampaign" spellcheck="false" autocomplete="off" maxlength="100" placeholder="예: 20261219_겨울할인">
+    </div>
+    <div class="field">
+      <label for="fContent">utm_content <span class="hint" style="display:inline;margin:0">(선택 · 소재 구분)</span></label>
+      <input type="text" id="fContent" spellcheck="false" autocomplete="off" maxlength="80" placeholder="예: story">
+    </div>
+    <div class="field">
+      <label for="fTerm">utm_term <span class="hint" style="display:inline;margin:0">(선택 · 검색 키워드)</span></label>
+      <input type="text" id="fTerm" spellcheck="false" autocomplete="off" maxlength="80" placeholder="예: led조명">
+    </div>
+  </div>
+  <div class="fixchips" id="fixNotes" aria-live="polite"></div>
+  <div class="warn" id="utmWarn" hidden></div>
+  <div class="note" id="utmHints" hidden></div>
+  <div class="okbox" id="utmOk" hidden></div>
+  <div class="urlbox empty" id="utmOut" aria-live="polite">원본 URL과 utm_source·utm_medium·utm_campaign을 넣으면 완성 링크가 여기에 표시됩니다.</div>
+  <div class="outbar">
+    <button type="button" class="primary" id="copySingleBtn">링크 복사</button>
+    <button type="button" class="ghost" id="qrSingleBtn">이 링크 QR 보기</button>
+    <button type="button" class="ghost" id="saveSingleBtn">대장에 저장</button>
+    <span class="hint" id="urlLen" style="margin:0"></span>
+  </div>
+</section>
+
+<section class="card" id="bulkCard">
+  <h2>③ 다채널 일괄 생성 — 원본 URL 1개 → 8개 채널</h2>
+  <p class="sub">위 ①의 원본 URL과 ②의 <b>utm_campaign</b>을 그대로 써서, 체크한 채널의 UTM 링크를 <b>한 번에</b> 만듭니다. 채널마다 utm_source·utm_medium·utm_content가 프리셋으로 들어갑니다.</p>
+  <div class="row">
+    <div class="field" style="flex:1.2 1 200px">
+      <label for="bulkTerm">검색광고 키워드 (utm_term · 선택 — 파워링크 등에 공통 적용)</label>
+      <input type="text" id="bulkTerm" spellcheck="false" autocomplete="off" maxlength="80" placeholder="예: led조명">
+    </div>
+    <div class="field" style="flex:0 0 auto">
+      <button type="button" class="primary" id="bulkBtn">일괄 생성</button>
+    </div>
+    <div class="field" style="flex:0 0 auto">
+      <button type="button" class="ghost" id="bulkCopyAll">전체 복사</button>
+    </div>
+    <div class="field" style="flex:0 0 auto">
+      <button type="button" class="ghost" id="bulkSaveAll">전체 대장 저장</button>
+    </div>
+  </div>
+  <div class="bulklist" id="bulkList"></div>
+  <div class="warn" id="bulkWarn" hidden></div>
+  <p class="hint" id="bulkSummary" style="font-weight:700;color:#39425c"></p>
+  <div class="tblwrap"><table class="tbl" id="bulkTable">
+    <thead><tr><th>채널</th><th>파라미터</th><th>완성 UTM 링크</th><th>작업</th></tr></thead>
+    <tbody id="bulkBody"><tr><td colspan="4" class="hint">[일괄 생성]을 누르면 채널별 UTM 링크가 여기에 쌓입니다.</td></tr></tbody>
+  </table></div>
+</section>
+
+<section class="card" id="qrCard">
+  <h2>④ QR 코드 — 전단지·포스터·명함용 (외부 API 0)</h2>
+  <p class="sub">QR 코드는 이 브라우저 안에서 <b>순수 JavaScript</b>로 만듭니다. 인쇄 품질을 위해 <b>SVG</b>(무한 확대)와 <b>PNG</b>(256·512·1024px)로 저장하고, QR 아래에 <b>제목 라벨</b>을 넣을 수 있습니다.</p>
+  <p class="hint" id="qrTarget" style="margin:0 0 6px;font-weight:700"></p>
+  <div class="qrwrap">
+    <div class="qrbox" id="qrBox"><div class="empty">링크를 만들거나 결과 표에서 [QR]을 누르면 QR 코드가 여기에 표시됩니다.</div></div>
+    <div class="qrside">
+      <div class="row">
+        <div class="field" style="flex:0 1 130px">
+          <label for="qrSize">PNG 크기 (px)</label>
+          <select id="qrSize">
+            <option value="256">256 × 256</option>
+            <option value="512" selected>512 × 512</option>
+            <option value="1024">1024 × 1024</option>
+          </select>
+        </div>
+        <div class="field" style="flex:0 1 130px">
+          <label for="qrMargin">여백 (모듈)</label>
+          <select id="qrMargin">
+            <option value="0">0 (여백 없음)</option>
+            <option value="2">2</option>
+            <option value="4" selected>4 (표준)</option>
+            <option value="8">8 (넉넉히)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="qrLabel">제목 라벨 (QR 아래 인쇄 · 선택)</label>
+          <input type="text" id="qrLabel" autocomplete="off" maxlength="40" placeholder="예: 인스타그램 스토리">
+        </div>
+      </div>
+      <div class="outbar">
+        
+
+        <!--DEMO-ONLY--><button type="button" class="primary" id="qrPngBtn" data-lock="qrpng">QR PNG 저장</button><!--/DEMO-ONLY-->
+        <button type="button" class="ghost" id="qrSvgBtn">QR SVG 저장</button>
+      </div>
+      <p class="qrnote" id="qrNote"></p>
+    </div>
+  </div>
+</section>
+
+<section class="card" id="ledgerCard">
+  <h2>⑤ 캠페인 링크 대장</h2>
+  <p class="sub">[대장에 저장]을 누른 링크가 번호(<b>LK-YYYYMMDD-001</b>부터)와 함께 쌓입니다. 행의 [복사]·[QR]·[삭제]로 관리하고, 아래 <b>A4 캠페인 링크 시트</b>는 이 대장을 그대로 인쇄합니다. <!--DEMO-ONLY--><span id="limitNote"><b>체험판은 링크 대장 5건까지</b> 저장할 수 있습니다.</span><!--/DEMO-ONLY--></p>
+  <p class="hint" id="ledgerSummary" style="font-weight:700;color:#39425c"></p>
+  <div class="tblwrap"><table class="tbl" id="ledgerTable">
+    <thead><tr><th>번호</th><th>채널</th><th>캠페인</th><th>UTM 링크</th><th>작업</th></tr></thead>
+    <tbody id="ledgerBody"><tr><td colspan="5" class="hint">저장한 링크가 없습니다.</td></tr></tbody>
+  </table></div>
+</section>
+
+<section class="card" id="printCard">
+  <h2>⑥ A4 캠페인 링크 시트 인쇄</h2>
+  <p class="sub">대장에 저장한 링크를 <b>채널별 QR 코드와 함께 A4 한 장</b>으로 인쇄합니다. 미리보기는 페이지 맨 아래에 있고, [A4 인쇄 / PDF 저장]을 누르면 인쇄 창이 열립니다(용지 A4, “PDF로 저장” 선택).</p>
+  <div class="row">
+    <button type="button" class="primary" id="printBtn">A4 인쇄 / PDF 저장</button>
+    <button type="button" class="ghost" id="printTopBtn">미리보기로 이동</button>
+  </div>
+</section>
+
+<section class="card" id="dataCard">
+  <h2>⑦ 저장 · 백업 · 초기화</h2>
+  <p class="sub">모든 자료는 이 브라우저(localStorage)에만 있습니다. 다른 기기로 옮기거나 브라우저 기록을 지우기 전에 백업하세요.</p>
+  
+
+  <!--DEMO-ONLY-->
+  <div class="lockcard" id="csvCard"><div class="lk-t"><b>CSV 저장 — 캠페인 링크</b><span class="lk-d">CSV 저장은 정식판 기능입니다(크티 7,000원). UTF-8 BOM과 수식 주입 방어가 들어간 엑셀용 CSV를 내려받습니다.</span></div><button type="button" class="ghost sm" data-lock="csv">CSV 저장</button></div>
+  <div class="lockcard" id="jsonCard"><div class="lk-t"><b>JSON 백업 · 복원</b><span class="lk-d">JSON 백업·복원은 정식판 기능입니다(크티 7,000원).</span></div><button type="button" class="ghost sm" data-lock="json">JSON 백업</button></div>
+  <!--/DEMO-ONLY-->
+  <div class="row" style="margin-top:8px">
+    <button type="button" class="ghost" id="resetBtn">전체 초기화</button>
+    <span class="hint" style="margin:0">두 번 확인합니다.</span>
+  </div>
+  <div class="confirm" id="resetConfirm" hidden>
+    <b>정말 모든 데이터를 지울까요?</b> 저장한 캠페인 링크 대장·입력값·QR 설정이 모두 삭제됩니다.
+    <div class="row"><button type="button" class="danger" id="resetYes">삭제</button><button type="button" class="ghost" id="resetNo">취소</button></div>
+  </div>
+</section>
+
+<p class="disc" id="discBottom"><b>이 도구는 UTM 파라미터 링크를 만들어 주는 도우미이며, 방문 통계를 수집·전송하지 않습니다.</b> 완성한 링크는 구글 애널리틱스·네이버 검색광고·메타 픽셀 등 각 채널의 분석 도구가 <code>utm_source·utm_medium·utm_campaign·utm_content·utm_term</code> 값을 읽어 집계하는 방식으로 동작합니다. 각 플랫폼의 UTM 해석 방식과 집계 기준은 플랫폼 안내를 확인하세요. 입력한 주소·캠페인 정보는 이 브라우저(localStorage)에만 저장되며 서버로 전송되지 않습니다.</p>
+</div>
+
+<div id="printRoot">
+  <div class="previewHead no-print"><h2>인쇄 미리보기 (A4 캠페인 링크 시트)</h2><button type="button" class="primary sm" id="printBtn2">A4 인쇄 / PDF 저장</button></div>
+  <div id="paperPrint" class="paper" aria-label="A4 캠페인 링크 시트 미리보기"></div>
+</div>
+
+<!--DEMO-ONLY-->
+<section id="notify" style="max-width:1156px;margin:18px auto 0;padding:0 12px 44px;font-family:inherit">
+  <div style="border:1px solid #d9e3ee;border-radius:14px;background:#f7fafd;padding:16px;font-family:inherit">
+    <h2 style="font-size:16px;margin:0 0 6px;color:#0f172a">정식판 구매 — 7,000원</h2>
+    <p style="font-size:13px;color:#475569;line-height:1.6;margin:0 0 12px">지금 바로 구매할 수 있습니다. <b>1회 결제 · 평생 사용</b> — 체험판의 모든 제한과 워터마크가 사라집니다.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <a href="https://ctee.kr/item/store/130814" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:10px;background:#0e5b48;color:#fff;font-size:14px;font-weight:800;text-decoration:none">크티에서 구매 — 7,000원 (즉시 다운로드) →</a>
+      <a href="https://code-market.kr/resources/마케팅링크킷-인스타-블로그-유튜브-카톡-이메일-utm-링크-일괄-생성기-qr-9wrp" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid #c2d0dd;background:#fff;color:#0f172a;font-size:13.5px;font-weight:700;text-decoration:none">코드마켓에서 보기</a>
+    </div>
+    <p style="font-size:12px;color:#64748b;line-height:1.5;margin:10px 0 0">크티: 결제 즉시 다운로드 · 코드마켓: 결제 확인 후 평일 24시간 이내 판매자 전달 · 문의·환불은 판매처 규정 기준입니다.</p>
+  </div>
+</section>
+<style>
+.paper::after{content:"체험판 — 마케팅링크킷 정식판 아님";position:absolute;left:-10px;right:-10px;top:44%;text-align:center;font-size:23px;font-weight:900;color:rgba(180,35,24,.15);transform:rotate(-22deg);pointer-events:none;letter-spacing:1px;white-space:nowrap}
+</style>
+<script>
+window.__UTLIMIT__ = {
+  maxLinks: 5,
+  maxBulk: 2,
+  msg: {
+    wm: '체험판 — 마케팅링크킷 정식판 아님',
+    link: '체험판은 링크 대장 5건까지 저장할 수 있습니다. 정식판(9,000원)은 무제한입니다.',
+    bulk: '체험판은 일괄 생성이 2개 채널까지입니다. 정식판(9,000원)은 8개 채널을 한 번에 만듭니다.',
+    qrpng: 'QR PNG 저장은 정식판 기능입니다(크티 7,000원). 체험판에서는 QR SVG 저장만 됩니다.',
+    csv: 'CSV 저장은 정식판 기능입니다(크티 7,000원). 체험판에서는 잠겨 있습니다.',
+    json: 'JSON 백업·복원은 정식판 기능입니다(크티 7,000원).',
+    lock: '정식판 기능입니다(크티 7,000원).',
+    bulkLock: '일괄 생성은 2개 채널까지입니다(크티 7,000원).'
+  }
+};
+document.querySelectorAll('[data-lock]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var k = b.getAttribute('data-lock');
+    if (window.__UTM__ && window.__UTM__.toast) window.__UTM__.toast(window.__UTLIMIT__.msg[k] || window.__UTLIMIT__.msg.lock);
+  });
+});
+</script>
+<!--/DEMO-ONLY-->
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* =====================================================================
+   마케팅링크킷 UTMKit v1.0 — 단일 HTML 앱 (외부 요청 0 · localStorage)
+   var DEMO 플래그(true/false)로 한 소스에서 두 빌드를 만든다.
+   ===================================================================== */
+var DEMO = true;
+var SVGNS = 'http:' + '//www.w3.org/2000/svg';
+var SCHEME = 'https:' + '//';
+var LS_FORM = 'utmkit_v1_form';
+var LS_LINKS = 'utmkit_v1_links';
+
+/* 채널 프리셋 8종 — 순서가 곧 일괄 생성 순서 */
+var PRESETS = [
+  { id: 'insta_profile', name: '인스타그램 프로필', source: 'instagram', medium: 'social', content: 'profile_link' },
+  { id: 'insta_story', name: '인스타그램 스토리', source: 'instagram', medium: 'social', content: 'story' },
+  { id: 'insta_reels', name: '인스타그램 릴스', source: 'instagram', medium: 'social', content: 'reels' },
+  { id: 'naver_blog', name: '네이버 블로그', source: 'naver_blog', medium: 'referral', content: 'blog_post' },
+  { id: 'naver_ad', name: '네이버 파워링크', source: 'naver', medium: 'cpc', content: 'powerlink' },
+  { id: 'youtube', name: '유튜브', source: 'youtube', medium: 'video', content: 'description' },
+  { id: 'kakao', name: '카카오톡 채널', source: 'kakao', medium: 'message', content: 'channel_talk' },
+  { id: 'email', name: '이메일 뉴스레터', source: 'email', medium: 'newsletter', content: 'newsletter' }
+];
+var STD_MEDIUMS = ['social', 'cpc', 'email', 'referral', 'video', 'message', 'newsletter', 'display', 'banner',
+  'affiliate', 'paid_social', 'paid_search', 'organic', 'qr', 'print', 'offline', 'blog'];
+var UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
+var KIND_LABEL = { source: 'utm_source', medium: 'utm_medium', campaign: 'utm_campaign', content: 'utm_content', term: 'utm_term' };
+
+var state = {
+  rawUrl: '',
+  presetId: 'insta_story',
+  f: { source: 'instagram', medium: 'social', campaign: '', content: 'story', term: '' },
+  qr: { px: '512', margin: 4, label: '인스타그램 스토리', labelAuto: true },
+  links: [],
+  bulk: [],
+  qrTarget: null,
+  touched: false
+};
+var lastSingle = null;
+var qrCur = null;
+
+/* ---------- 기본 도우미 ---------- */
+function $(id) { return document.getElementById(id); }
+function pad2(n) { return (n < 10 ? '0' : '') + n; }
+function pad3(n) { return n < 10 ? '00' + n : (n < 100 ? '0' + n : '' + n); }
+function todayYmd() { var d = new Date(); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+function nowStamp() { var d = new Date(); return todayYmd() + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes()); }
+function escHtml(s) {
+  return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+function escXml(s) { return escHtml(s); }
+function presetById(id) { for (var i = 0; i < PRESETS.length; i++) { if (PRESETS[i].id === id) return PRESETS[i]; } return null; }
+function presetLabel(id) { var p = presetById(id); return p ? p.name : '직접 입력'; }
+
+var toastTimer = null;
+function toast(msg) {
+  var el = $('toast'); if (!el) return;
+  el.textContent = String(msg == null ? '' : msg);
+  el.classList.add('on');
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () { el.classList.remove('on'); }, 2600);
+}
+
+function triggerDownload(name, href, revoke) {
+  var a = document.createElement('a');
+  a.href = href; a.download = name;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  if (revoke) setTimeout(function () { try { URL.revokeObjectURL(href); } catch (e) {} }, 1500);
+}
+
+function doCopy(text) {
+  if (!text) { toast('복사할 링크가 없습니다.'); return; }
+  var fallback = function () {
+    var ok = false;
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.focus(); ta.select();
+      ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+    } catch (e) { ok = false; }
+    toast(ok ? '링크를 복사했습니다.' : '복사가 허용되지 않았습니다 — 링크를 선택해 직접 복사하세요.');
+  };
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { toast('링크를 복사했습니다.'); }, fallback);
+      return;
+    }
+  } catch (e) {}
+  fallback();
+}
+
+/* ---------- 제한값 (limit() === null 이면 제한 없음) ---------- */
+function limit() { return window['__UT' + 'LIMIT__'] || null; }
+function maxLinks() { var l = limit(); return l ? l.maxLinks : 100000; }
+function maxBulk() { var l = limit(); return l ? l.maxBulk : PRESETS.length; }
+
+/* =====================================================================
+   규칙 엔진 — 값 정리·URL 파싱·UTM 링크 생성·검증
+   ===================================================================== */
+function cleanVal(raw, kind) {
+  var s = String(raw == null ? '' : raw);
+  s = s.trim().toLowerCase();
+  var sep = (kind === 'content' || kind === 'term') ? '-' : '_';
+  s = s.replace(/[\s\u3000]+/g, sep);
+  s = s.replace(/[&=?#\/\\%]+/g, '');
+  var reDup = new RegExp('\\' + sep + '{2,}', 'g');
+  var reEnds = new RegExp('^\\' + sep + '+|\\' + sep + '+$', 'g');
+  s = s.replace(reDup, sep).replace(reEnds, '');
+  return s;
+}
+
+function parseUrl(raw) {
+  var s = String(raw == null ? '' : raw).trim();
+  if (!s) return { ok: false, error: '원본 URL을 입력하세요.' };
+  if (/\s/.test(s)) return { ok: false, error: '원본 URL에 공백이 있습니다. 주소를 한 줄로 붙여 넣으세요.' };
+  if (!/^[a-zA-Z][a-zA-Z0-9+.\-]*:\/\//.test(s)) s = SCHEME + s;
+  var m = s.match(/^(https?):\/\/([^\/?#]+)([^?#]*)(\?[^#]*)?(#.*)?$/i);
+  if (!m) return { ok: false, error: 'URL 형식이 아닙니다. 예: shop.example.com/sale' };
+  var host = m[2];
+  if (!/^[a-z0-9\u00a1-\uffff.-]+(:\d+)?$/i.test(host) || host.indexOf('.') < 0) {
+    return { ok: false, error: '주소 형식이 아닙니다(도메인에 점이 필요합니다). 예: shop.example.com/sale' };
+  }
+  return { ok: true, scheme: m[1].toLowerCase(), host: host, path: m[3] || '', query: m[4] || '', hash: m[5] || '' };
+}
+
+function buildLink(rawUrl, p) {
+  p = p || {};
+  var errs = [], hints = [], notes = [];
+  var P = parseUrl(rawUrl);
+  var kinds = ['source', 'medium', 'campaign', 'content', 'term'];
+  if (!P.ok) {
+    return { ok: false, url: '', errors: [P.error], hints: [], notes: [], clean: {}, replaced: [], preserved: [], len: 0 };
+  }
+  var clean = {};
+  kinds.forEach(function (k) {
+    var rawV = String(p[k] == null ? '' : p[k]);
+    var c = cleanVal(rawV, k);
+    clean[k] = c;
+    var r = rawV.trim();
+    if (!r) return;
+    var sep = (k === 'content' || k === 'term') ? '-' : '_';
+    if (r !== r.toLowerCase()) notes.push(KIND_LABEL[k] + ': 대문자 → 소문자');
+    if (/\s/.test(r)) notes.push(KIND_LABEL[k] + ': 공백 → ' + sep);
+    if (/[&=?#\/\\%]/.test(r)) notes.push(KIND_LABEL[k] + ': 예약문자(& = ? # / %) 제거');
+    if (encodeURIComponent(c) !== c) notes.push(KIND_LABEL[k] + ': 한글·특수문자 URL 인코딩');
+  });
+  ['source', 'medium', 'campaign'].forEach(function (k) {
+    if (!clean[k]) errs.push(KIND_LABEL[k] + ' 값이 비어 있습니다.');
+  });
+
+  var preserved = [], replaced = [];
+  var q = P.query ? P.query.slice(1) : '';
+  var parts = q ? q.split('&') : [];
+  parts.forEach(function (part) {
+    if (!part) return;
+    var eq = part.indexOf('=');
+    var key = eq >= 0 ? part.slice(0, eq) : part;
+    var kl = key.toLowerCase();
+    var idx = UTM_KEYS.indexOf(kl);
+    if (idx >= 0) { if (replaced.indexOf(UTM_KEYS[idx]) < 0) replaced.push(UTM_KEYS[idx]); return; }
+    preserved.push(part);
+  });
+  if (replaced.length) {
+    hints.push('기존 ' + replaced.join(', ') + ' 을(를) 새 값으로 교체했습니다.');
+  }
+  if (preserved.length) {
+    var pq = preserved.join('&');
+    notes.push('기존 쿼리 보존: ' + (pq.length > 60 ? pq.slice(0, 60) + '…' : pq));
+  }
+
+  var add = [];
+  kinds.forEach(function (k) { if (clean[k]) add.push(KIND_LABEL[k] + '=' + encodeURIComponent(clean[k])); });
+  var finalQuery = preserved.concat(add).join('&');
+  var url = P.scheme + '://' + P.host + P.path + (finalQuery ? '?' + finalQuery : '') + P.hash;
+
+  if (clean.medium && STD_MEDIUMS.indexOf(clean.medium) < 0) {
+    hints.push('utm_medium "' + clean.medium + '"은(는) 표준 목록에 없습니다. social·cpc·email·referral·video·message·newsletter 등을 권장합니다.');
+  }
+  if (clean.medium === 'cpc' && !clean.term) {
+    hints.push('유료 검색(cpc)이면 utm_term에 검색 키워드를 넣으면 키워드별 성과를 볼 수 있습니다.');
+  }
+  if (clean.campaign && encodeURIComponent(clean.campaign) !== clean.campaign) {
+    hints.push('utm_campaign에 한글이 들어가 인코딩되었습니다. 영문 소문자·숫자·_ 조합을 권장합니다(예: 20261219_winter_sale).');
+  }
+  if (url.length > 2000) {
+    hints.push('완성 링크가 2,000자를 넘습니다(' + url.length + '자) — 일부 광고 도구·브라우저에서 잘릴 수 있습니다.');
+  }
+  var dedupNotes = [];
+  notes.forEach(function (n) { if (dedupNotes.indexOf(n) < 0) dedupNotes.push(n); });
+  var dedupHints = [];
+  hints.forEach(function (n) { if (dedupHints.indexOf(n) < 0) dedupHints.push(n); });
+
+  return {
+    ok: errs.length === 0, url: url, errors: errs, hints: dedupHints, notes: dedupNotes,
+    clean: clean, replaced: replaced, preserved: preserved, len: url.length
+  };
+}
+
+function bulkList(rawUrl, campaign, term, selectedIds) {
+  var out = [];
+  PRESETS.forEach(function (pr, idx) {
+    if (selectedIds && selectedIds.indexOf(pr.id) < 0) return;
+    if (idx >= maxBulk()) return;
+    var r = buildLink(rawUrl, { source: pr.source, medium: pr.medium, campaign: campaign, content: pr.content, term: term || '' });
+    out.push({ preset: pr, ok: r.ok, url: r.url, errors: r.errors, hints: r.hints, clean: r.clean });
+  });
+  return out;
+}
+
+/* =====================================================================
+   순수 JS QR 코드 인코더 (외부 API·라이브러리 0) — ECC Level M, 버전 1~15
+   ===================================================================== */
+var QR_EXP=new Array(512), QR_LOG=new Array(256);
+(function(){var x=1;for(var i=0;i<255;i++){QR_EXP[i]=x;QR_LOG[x]=i;x<<=1;if(x&256)x^=0x11d}for(var j=255;j<512;j++)QR_EXP[j]=QR_EXP[j-255]})();
+function qrMul(a,b){if(a===0||b===0)return 0;return QR_EXP[QR_LOG[a]+QR_LOG[b]]}
+function qrGenPoly(deg){
+  var g=[1];
+  for(var i=0;i<deg;i++){
+    var ng=new Array(g.length+1);
+    for(var k=0;k<ng.length;k++) ng[k]=0;
+    for(var j=0;j<g.length;j++){ ng[j]^=g[j]; ng[j+1]^=qrMul(g[j],QR_EXP[i]); }
+    g=ng;
+  }
+  return g;
+}
+function qrEcc(data,deg){
+  var g=qrGenPoly(deg);
+  var res=data.concat(new Array(deg).fill(0));
+  for(var i=0;i<data.length;i++){
+    var coef=res[i];
+    if(coef!==0){ for(var j=0;j<g.length;j++) res[i+j]^=qrMul(g[j],coef); }
+  }
+  return res.slice(data.length);
+}
+/* ECL M, 버전 1~15: [오류정정 바이트/블록, [[블록수, 데이터 바이트], ...]] */
+var QR_ECC_M=[[10,[[1,16]]],[16,[[1,28]]],[26,[[1,44]]],[18,[[2,32]]],[24,[[2,43]]],[16,[[4,27]]],[18,[[4,31]]],[22,[[2,38],[2,39]]],[22,[[3,36],[2,37]]],[26,[[4,43],[1,44]]],[30,[[1,50],[4,51]]],[22,[[6,36],[2,37]]],[22,[[8,37],[1,38]]],[24,[[4,40],[5,41]]],[24,[[5,41],[5,42]]]];
+var QR_ALIGN=[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70]];
+function qrEncode(text){
+  var bytes=Array.prototype.slice.call(new TextEncoder().encode(String(text==null?'':text)));
+  var ver=-1;
+  for(var v=1;v<=15;v++){
+    var t=QR_ECC_M[v-1], dc=0;
+    t[1].forEach(function(gr){dc+=gr[0]*gr[1]});
+    if(4+(v<=9?8:16)+8*bytes.length<=dc*8){ver=v;break}
+  }
+  if(ver<0) return null;
+  var tbl=QR_ECC_M[ver-1], totalData=0;
+  tbl[1].forEach(function(gr){totalData+=gr[0]*gr[1]});
+  var bits=[];
+  function pushBits(val,len){for(var i=len-1;i>=0;i--)bits.push((val>>>i)&1)}
+  pushBits(4,4);
+  pushBits(bytes.length, ver<=9?8:16);
+  bytes.forEach(function(b){pushBits(b,8)});
+  var capBits=totalData*8;
+  for(var z=0;z<4 && bits.length<capBits;z++) bits.push(0);
+  while(bits.length%8!==0) bits.push(0);
+  var dataBytes=[];
+  for(var i=0;i<bits.length;i+=8){var b=0;for(var j=0;j<8;j++)b=(b<<1)|bits[i+j];dataBytes.push(b)}
+  var padIdx=0, pads=[0xEC,0x11];
+  while(dataBytes.length<totalData){dataBytes.push(pads[padIdx%2]);padIdx++}
+
+  var blocks=[], pos=0, ecLen=tbl[0];
+  tbl[1].forEach(function(gr){
+    for(var n=0;n<gr[0];n++){
+      var d=dataBytes.slice(pos,pos+gr[1]); pos+=gr[1];
+      blocks.push({d:d,e:qrEcc(d,ecLen)});
+    }
+  });
+  var maxD=0; blocks.forEach(function(bk){if(bk.d.length>maxD)maxD=bk.d.length});
+  var codewords=[];
+  for(var i2=0;i2<maxD;i2++) blocks.forEach(function(bk){if(i2<bk.d.length)codewords.push(bk.d[i2])});
+  for(var i3=0;i3<ecLen;i3++) blocks.forEach(function(bk){codewords.push(bk.e[i3])});
+
+  var size=ver*4+17;
+  var mod=[], fn=[];
+  for(var y=0;y<size;y++){var mr=[],fr=[];for(var x=0;x<size;x++){mr.push(false);fr.push(false)}mod.push(mr);fn.push(fr)}
+  function setFn(x,y,dark){ if(x<0||y<0||x>=size||y>=size)return; mod[y][x]=!!dark; fn[y][x]=true; }
+  /* 타이밍 → 파인더 → 정렬 → 형식/버전 정보 예약 */
+  for(var i4=0;i4<size;i4++){ setFn(6,i4,i4%2===0); setFn(i4,6,i4%2===0); }
+  function finder(cx,cy){
+    for(var dy=-4;dy<=4;dy++)for(var dx=-4;dx<=4;dx++){
+      var dist=Math.max(Math.abs(dx),Math.abs(dy));
+      setFn(cx+dx,cy+dy,dist!==2&&dist!==4);
+    }
+  }
+  finder(3,3); finder(size-4,3); finder(3,size-4);
+  var al=QR_ALIGN[ver-1];
+  for(var ai=0;ai<al.length;ai++)for(var aj=0;aj<al.length;aj++){
+    var ax=al[ai], ay=al[aj];
+    if((ax===6&&ay===6)||(ax===6&&ay===size-7)||(ax===size-7&&ay===6)) continue;
+    for(var dy2=-2;dy2<=2;dy2++)for(var dx2=-2;dx2<=2;dx2++){
+      setFn(ax+dx2,ay+dy2,Math.max(Math.abs(dx2),Math.abs(dy2))!==1);
+    }
+  }
+  function drawFormat(mask){
+    var data=(0<<3)|mask, rem=data; /* ECL M = 00 */
+    for(var k=0;k<10;k++) rem=(rem<<1)^((rem>>>9)*0x537);
+    var bitsF=((data<<10)|rem)^0x5412;
+    function gb(i){return ((bitsF>>>i)&1)!==0}
+    for(var k1=0;k1<=5;k1++) setFn(8,k1,gb(k1));
+    setFn(8,7,gb(6)); setFn(8,8,gb(7)); setFn(7,8,gb(8));
+    for(var k2=9;k2<15;k2++) setFn(14-k2,8,gb(k2));
+    for(var k3=0;k3<8;k3++) setFn(size-1-k3,8,gb(k3));
+    for(var k4=8;k4<15;k4++) setFn(8,size-15+k4,gb(k4));
+    setFn(8,size-8,true);
+  }
+  drawFormat(0);
+  if(ver>=7){
+    var remV=ver;
+    for(var kv=0;kv<12;kv++) remV=(remV<<1)^((remV>>>11)*0x1F25);
+    var bitsV=(ver<<12)|remV;
+    for(var kk=0;kk<18;kk++){
+      var bit=((bitsV>>>kk)&1)!==0;
+      var va=size-11+kk%3, vb=Math.floor(kk/3);
+      setFn(va,vb,bit); setFn(vb,va,bit);
+    }
+  }
+  /* 데이터 배치 (오른쪽 아래부터 지그재그) */
+  var dIdx=0;
+  for(var right=size-1;right>=1;right-=2){
+    if(right===6) right=5;
+    for(var vert=0;vert<size;vert++){
+      for(var jj=0;jj<2;jj++){
+        var x2=right-jj;
+        var upward=((right+1)&2)===0;
+        var y2=upward?size-1-vert:vert;
+        if(!fn[y2][x2] && dIdx<codewords.length*8){
+          mod[y2][x2]=((codewords[dIdx>>>3]>>>(7-(dIdx&7)))&1)!==0;
+          dIdx++;
+        }
+      }
+    }
+  }
+  function maskBit(mask,x,y){
+    switch(mask){
+      case 0:return (x+y)%2===0;
+      case 1:return y%2===0;
+      case 2:return x%3===0;
+      case 3:return (x+y)%3===0;
+      case 4:return (Math.floor(x/3)+Math.floor(y/2))%2===0;
+      case 5:return (x*y)%2+(x*y)%3===0;
+      case 6:return ((x*y)%2+(x*y)%3)%2===0;
+      case 7:return (((x+y)%2)+((x*y)%3))%2===0;
+    }
+    return false;
+  }
+  function applyMask(mask){
+    for(var yy=0;yy<size;yy++)for(var xx=0;xx<size;xx++){
+      if(!fn[yy][xx] && maskBit(mask,xx,yy)) mod[yy][xx]=!mod[yy][xx];
+    }
+  }
+  var N1=3,N2=3,N3=40,N4=10;
+  function addHist(len,hist){ if(hist[0]===0) len+=size; hist.pop(); hist.unshift(len); }
+  function countPat(hist){
+    var n=hist[1];
+    var core=n>0&&hist[2]===n&&hist[3]===n*3&&hist[4]===n&&hist[5]===n;
+    return (core&&hist[0]>=n*4&&hist[6]>=n?1:0)+(core&&hist[6]>=n*4&&hist[0]>=n?1:0);
+  }
+  function termCount(color,len,hist){ if(color){addHist(len,hist);len=0} len+=size; addHist(len,hist); return countPat(hist); }
+  function penalty(){
+    var res=0;
+    for(var py=0;py<size;py++){
+      var rc=false,rx=0,hist=[0,0,0,0,0,0,0];
+      for(var px=0;px<size;px++){
+        if(mod[py][px]===rc){rx++; if(rx===5)res+=N1; else if(rx>5)res++;}
+        else { addHist(rx,hist); if(!rc)res+=countPat(hist)*N3; rc=mod[py][px]; rx=1; }
+      }
+      res+=termCount(rc,rx,hist)*N3;
+    }
+    for(var px2=0;px2<size;px2++){
+      var rc2=false,rx2=0,hist2=[0,0,0,0,0,0,0];
+      for(var py2=0;py2<size;py2++){
+        if(mod[py2][px2]===rc2){rx2++; if(rx2===5)res+=N1; else if(rx2>5)res++;}
+        else { addHist(rx2,hist2); if(!rc2)res+=countPat(hist2)*N3; rc2=mod[py2][px2]; rx2=1; }
+      }
+      res+=termCount(rc2,rx2,hist2)*N3;
+    }
+    for(var by=0;by<size-1;by++)for(var bx=0;bx<size-1;bx++){
+      var cc=mod[by][bx];
+      if(cc===mod[by][bx+1]&&cc===mod[by+1][bx]&&cc===mod[by+1][bx+1]) res+=N2;
+    }
+    var dark=0;
+    for(var dy3=0;dy3<size;dy3++)for(var dx3=0;dx3<size;dx3++) if(mod[dy3][dx3]) dark++;
+    var total=size*size;
+    var kbal=Math.ceil(Math.abs(dark*20-total*10)/total)-1;
+    res+=kbal*N4;
+    return res;
+  }
+  var bestMask=0,bestPen=1e12;
+  for(var m=0;m<8;m++){
+    applyMask(m); drawFormat(m);
+    var pen=penalty();
+    if(pen<bestPen){bestPen=pen;bestMask=m}
+    applyMask(m);
+  }
+  applyMask(bestMask); drawFormat(bestMask);
+  return {size:size,version:ver,mask:bestMask,modules:mod};
+}
+function clampMargin(m) { m = parseInt(m, 10); if (isNaN(m)) m = 4; return Math.max(0, Math.min(8, m)); }
+
+function qrSvgEl(qr, margin) {
+  var q = clampMargin(margin), n = qr.size, total = n + q * 2;
+  var svg = document.createElementNS(SVGNS, 'svg');
+  svg.setAttribute('viewBox', '0 0 ' + total + ' ' + total);
+  svg.setAttribute('shape-rendering', 'crispEdges');
+  svg.setAttribute('role', 'img');
+  svg.setAttribute('aria-label', 'QR 코드');
+  var d = '';
+  for (var y = 0; y < n; y++) for (var x = 0; x < n; x++) if (qr.modules[y][x]) d += 'M' + (x + q) + ' ' + (y + q) + 'h1v1h-1z';
+  var rect = document.createElementNS(SVGNS, 'rect');
+  rect.setAttribute('width', total); rect.setAttribute('height', total); rect.setAttribute('fill', '#ffffff');
+  var path = document.createElementNS(SVGNS, 'path');
+  path.setAttribute('d', d); path.setAttribute('fill', '#000000');
+  svg.appendChild(rect); svg.appendChild(path);
+  return svg;
+}
+
+function qrSvgString(qr, margin, label) {
+  var q = clampMargin(margin), n = qr.size, total = n + q * 2, d = '';
+  for (var y = 0; y < n; y++) for (var x = 0; x < n; x++) if (qr.modules[y][x]) d += 'M' + (x + q) + ' ' + (y + q) + 'h1v1h-1z';
+  var lab = String(label == null ? '' : label).trim();
+  var lh = lab ? Math.max(10, Math.round(total * 0.14)) : 0;
+  var open = '<' + 'svg xmlns="' + SVGNS + '" viewBox="0 0 ' + total + ' ' + (total + lh) + '" width="' + (total * 8) + '" height="' + ((total + lh) * 8) + '" shape-rendering="crispEdges" role="img" aria-label="QR 코드">';
+  var out = open + '<rect width="' + total + '" height="' + (total + lh) + '" fill="#ffffff"/><path d="' + d + '" fill="#000000"/>';
+  if (lab) {
+    out += '<text x="' + (total / 2) + '" y="' + (total + lh * 0.7) + '" text-anchor="middle" font-family="sans-serif" font-size="' + Math.round(lh * 0.62) + '" font-weight="700" fill="#141a33">' + escXml(lab) + '</text>';
+  }
+  out += '</' + 'svg>';
+  return out;
+}
+
+function qrPngCanvas(qr, targetPx, margin, label) {
+  var q = clampMargin(margin), n = qr.size, total = n + q * 2;
+  var scale = Math.max(1, Math.floor((parseInt(targetPx, 10) || 512) / total));
+  var w = scale * total;
+  var lab = String(label == null ? '' : label).trim();
+  var fs = Math.max(14, Math.round(w * 0.05));
+  var lh = lab ? Math.round(fs * 1.7) : 0;
+  var cv = document.createElement('canvas'); cv.width = w; cv.height = w + lh;
+  var ctx = cv.getContext('2d');
+  ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, cv.width, cv.height);
+  ctx.fillStyle = '#000000';
+  for (var y = 0; y < n; y++) for (var x = 0; x < n; x++) if (qr.modules[y][x]) ctx.fillRect((x + q) * scale, (y + q) * scale, scale, scale);
+  if (lab) {
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#141a33';
+    var fontPx = fs, text = lab, guard = 0;
+    ctx.font = '700 ' + fontPx + 'px "Malgun Gothic","Noto Sans CJK KR",sans-serif';
+    while (ctx.measureText(text).width > w * 0.94 && fontPx > 11 && guard < 30) {
+      fontPx -= 1; ctx.font = '700 ' + fontPx + 'px "Malgun Gothic","Noto Sans CJK KR",sans-serif'; guard++;
+    }
+    if (ctx.measureText(text).width > w * 0.94) {
+      while (text.length > 3 && ctx.measureText(text + '…').width > w * 0.94) text = text.slice(0, -1);
+      text = text + '…';
+    }
+    ctx.fillText(text, w / 2, w + lh / 2);
+  }
+  return cv;
+}
+
+function qrPngDataUrl(qr, targetPx, margin, label) {
+  return qrPngCanvas(qr, targetPx, margin, label).toDataURL('image/png');
+}
+
+/* ---------- 상태 저장·복원 ---------- */
+function saveForm() {
+  try {
+    localStorage.setItem(LS_FORM, JSON.stringify({
+      rawUrl: state.rawUrl, presetId: state.presetId, f: state.f, qr: state.qr
+    }));
+  } catch (e) {}
+}
+function saveLinks() {
+  try { localStorage.setItem(LS_LINKS, JSON.stringify(state.links)); } catch (e) {}
+}
+function sanitizeForm(f) {
+  f = f && typeof f === 'object' ? f : {};
+  return {
+    source: String(f.source == null ? '' : f.source), medium: String(f.medium == null ? '' : f.medium),
+    campaign: String(f.campaign == null ? '' : f.campaign), content: String(f.content == null ? '' : f.content),
+    term: String(f.term == null ? '' : f.term)
+  };
+}
+function normalizeLinks(arr) {
+  var out = [];
+  (Array.isArray(arr) ? arr : []).forEach(function (l) {
+    if (!l || typeof l !== 'object' || typeof l.url !== 'string' || !l.url) return;
+    out.push({
+      no: String(l.no || ''), createdAt: String(l.createdAt || ''), channelId: String(l.channelId || 'custom'),
+      channelName: String(l.channelName || '직접 입력'), campaign: String(l.campaign || ''),
+      source: String(l.source || ''), medium: String(l.medium || ''), content: String(l.content || ''),
+      term: String(l.term || ''), rawUrl: String(l.rawUrl || ''), url: l.url
+    });
+  });
+  return out.slice(0, maxLinks());
+}
+
+function applyPresetToState(id, fillAll) {
+  state.presetId = id;
+  var pr = presetById(id);
+  if (pr) {
+    state.f.source = pr.source; state.f.medium = pr.medium; state.f.content = pr.content;
+    state.qr.labelAuto = true; state.qr.label = pr.name;
+  } else {
+    if (fillAll) {
+      state.f.source = ''; state.f.medium = ''; state.f.content = '';
+    }
+    state.qr.labelAuto = true; state.qr.label = '';
+  }
+}
+
+function loadState() {
+  var loadedForm = false;
+  try {
+    var f = JSON.parse(localStorage.getItem(LS_FORM) || 'null');
+    if (f && typeof f === 'object') {
+      loadedForm = true;
+      state.rawUrl = String(f.rawUrl == null ? '' : f.rawUrl).slice(0, 600);
+      state.presetId = (f.presetId === 'custom' || presetById(f.presetId)) ? f.presetId : 'insta_story';
+      state.f = sanitizeForm(f.f);
+      var q = f.qr && typeof f.qr === 'object' ? f.qr : {};
+      state.qr = {
+        px: ['256', '512', '1024'].indexOf(String(q.px)) >= 0 ? String(q.px) : '512',
+        margin: [0, 2, 4, 8].indexOf(Number(q.margin)) >= 0 ? Number(q.margin) : 4,
+        label: String(q.label == null ? '' : q.label).slice(0, 40),
+        labelAuto: q.labelAuto === false ? false : true
+      };
+    }
+  } catch (e) {}
+  try {
+    var l = JSON.parse(localStorage.getItem(LS_LINKS) || 'null');
+    if (Array.isArray(l)) state.links = normalizeLinks(l);
+  } catch (e) {}
+  if (!loadedForm) {
+    applyPresetToState('insta_story', true);
+  }
+}
+
+function syncInputsFromState() {
+  $('rawUrl').value = state.rawUrl;
+  $('presetSelect').value = state.presetId;
+  $('fSource').value = state.f.source;
+  $('fMedium').value = state.f.medium;
+  $('fCampaign').value = state.f.campaign;
+  $('fContent').value = state.f.content;
+  $('fTerm').value = state.f.term;
+  $('qrSize').value = state.qr.px;
+  $('qrMargin').value = String(state.qr.margin);
+  $('qrLabel').value = state.qr.label;
+}
+
+function readInputs() {
+  state.rawUrl = $('rawUrl').value;
+  state.f.source = $('fSource').value;
+  state.f.medium = $('fMedium').value;
+  state.f.campaign = $('fCampaign').value;
+  state.f.content = $('fContent').value;
+  state.f.term = $('fTerm').value;
+}
+
+/* ---------- 렌더링 ---------- */
+function renderPresetOptions() {
+  var sel = $('presetSelect'), html = '';
+  PRESETS.forEach(function (pr) {
+    html += '<option value="' + pr.id + '">' + escHtml(pr.name) + ' — ' + escHtml(pr.source) + ' / ' + escHtml(pr.medium) + ' / ' + escHtml(pr.content) + '</option>';
+  });
+  html += '<option value="custom">직접 입력 — 다섯 파라미터를 손으로 입력</option>';
+  sel.innerHTML = html;
+}
+
+function renderReq(res) {
+  var P = parseUrl(state.rawUrl);
+  $('reqUrl').classList.toggle('ok', !!P.ok);
+  $('reqSource').classList.toggle('ok', !!cleanVal(state.f.source, 'source'));
+  $('reqMedium').classList.toggle('ok', !!cleanVal(state.f.medium, 'medium'));
+  $('reqCampaign').classList.toggle('ok', !!cleanVal(state.f.campaign, 'campaign'));
+}
+
+function renderFix(res) {
+  var host = $('fixNotes');
+  if (!res.notes || !res.notes.length) {
+    host.innerHTML = '<span class="hint" style="margin:0">자동으로 바뀐 값이 없습니다.</span>';
+    return;
+  }
+  var html = '';
+  res.notes.forEach(function (n) {
+    var cls = n.indexOf('기존 쿼리 보존') === 0 ? 'fixchip info' : 'fixchip';
+    html += '<span class="' + cls + '">' + escHtml(n) + '</span>';
+  });
+  host.innerHTML = html;
+}
+
+function renderBuilder() {
+  readInputs();
+  var res = buildLink(state.rawUrl, state.f);
+  lastSingle = res;
+  renderReq(res);
+  renderFix(res);
+  var w = $('utmWarn'), h = $('utmHints'), ok = $('utmOk'), out = $('utmOut'), len = $('urlLen');
+  if (state.touched && res.errors.length) {
+    w.hidden = false;
+    w.innerHTML = '<b>규칙 검증 경고 — 아래 값을 채우거나 고치세요</b><ul>' + res.errors.map(function (e) { return '<li>' + escHtml(e) + '</li>'; }).join('') + '</ul>';
+  } else { w.hidden = true; w.innerHTML = ''; }
+  if (state.touched && res.hints.length) {
+    h.hidden = false;
+    h.innerHTML = '<b>참고</b><ul>' + res.hints.map(function (e) { return '<li>' + escHtml(e) + '</li>'; }).join('') + '</ul>';
+  } else { h.hidden = true; h.innerHTML = ''; }
+  if (res.ok) {
+    ok.hidden = false;
+    ok.textContent = '규칙 검증 통과 — 필수값(원본 URL·utm_source·utm_medium·utm_campaign)이 모두 있고 규칙 위반이 없습니다. 이 링크를 복사해 배포하세요.';
+  } else { ok.hidden = true; ok.textContent = ''; }
+  if (res.url) {
+    out.textContent = res.url;
+    out.classList.remove('empty');
+    len.textContent = '링크 길이 ' + res.url.length + '자';
+  } else {
+    out.textContent = '원본 URL과 utm_source·utm_medium·utm_campaign을 넣으면 완성 링크가 여기에 표시됩니다.';
+    out.classList.add('empty');
+    len.textContent = '';
+  }
+  if (res.ok && res.url) {
+    state.qrTarget = { text: res.url, channelId: state.presetId, channelName: presetLabel(state.presetId) };
+    if (state.qr.labelAuto) {
+      state.qr.label = state.presetId === 'custom' ? '' : presetLabel(state.presetId);
+      $('qrLabel').value = state.qr.label;
+    }
+  } else {
+    state.qrTarget = null;
+  }
+  renderQr();
+}
+
+function renderQr() {
+  var box = $('qrBox'), note = $('qrNote'), tgt = $('qrTarget');
+  var t = state.qrTarget;
+  if (!t || !t.text) {
+    box.innerHTML = '<div class="empty">링크를 만들거나 결과 표에서 [QR]을 누르면 QR 코드가 여기에 표시됩니다.</div>';
+    note.textContent = '';
+    tgt.textContent = 'QR 대상: 아직 링크가 없습니다.';
+    qrCur = null;
+    return;
+  }
+  var qr = qrEncode(t.text);
+  tgt.textContent = 'QR 대상: ' + (t.channelName || 'UTM 링크') + ' · ' + (t.text.length > 110 ? t.text.slice(0, 110) + '…' : t.text);
+  if (!qr) {
+    box.innerHTML = '<div class="empty">링크가 너무 길어 QR 코드로 만들 수 없습니다(최대 약 400자). 링크를 줄여 보세요.</div>';
+    note.textContent = '';
+    qrCur = null;
+    return;
+  }
+  box.innerHTML = '';
+  box.appendChild(qrSvgEl(qr, state.qr.margin));
+  qrCur = { text: t.text, channelId: t.channelId || '', channelName: t.channelName || '', qr: qr, label: state.qr.label };
+  note.innerHTML = 'QR 버전 <b>' + qr.version + '</b> · ' + qr.size + '×' + qr.size + ' 모듈 · PNG <b>' + state.qr.px + '×' + state.qr.px + 'px</b> 기준 · 여백 ' + state.qr.margin + '모듈' +
+    (state.qr.label ? ' · 라벨 “' + escHtml(state.qr.label) + '”' : ' · 라벨 없음') + ' · 외부 요청 0';
+}
+
+function renderBulkList() {
+  var host = $('bulkList'), html = '';
+  var mb = maxBulk();
+  PRESETS.forEach(function (pr, idx) {
+    var locked = idx >= mb;
+    html += '<label class="bulkchip' + (locked ? ' locked' : '') + '" title="' + escHtml(pr.name) + '">' +
+      '<input type="checkbox" data-preset="' + pr.id + '"' + (locked ? ' disabled' : ' checked') + '>' +
+      '<b>' + escHtml(pr.name) + '</b><span class="bcm">' + escHtml(pr.source + ' / ' + pr.medium + ' / ' + pr.content) + '</span>' +
+      (locked ? '<span class="lktag">잠금</span>' : '') + '</label>';
+  });
+  host.innerHTML = html;
+}
+
+function renderBulk() {
+  var tb = $('bulkBody');
+  if (!state.bulk.length) {
+    tb.innerHTML = '<tr><td colspan="4" class="hint">[일괄 생성]을 누르면 채널별 UTM 링크가 여기에 쌓입니다.</td></tr>';
+    return;
+  }
+  var html = '';
+  state.bulk.forEach(function (b, i) {
+    var pr = b.preset;
+    html += '<tr>' +
+      '<td class="idle"><b>' + escHtml(pr.name) + '</b></td>' +
+      '<td><code class="u">' + escHtml(pr.source + ' / ' + pr.medium + ' / ' + pr.content) + '</code></td>' +
+      '<td><code class="u">' + escHtml(b.url) + '</code></td>' +
+      '<td class="acts"><button type="button" class="sm" data-bact="copy" data-idx="' + i + '">복사</button>' +
+      '<button type="button" class="sm" data-bact="qr" data-idx="' + i + '">QR</button>' +
+      '<button type="button" class="sm" data-bact="save" data-idx="' + i + '">저장</button></td>' +
+      '</tr>';
+  });
+  tb.innerHTML = html;
+}
+
+function renderLedger() {
+  var tb = $('ledgerBody');
+  if (!state.links.length) {
+    tb.innerHTML = '<tr><td colspan="5" class="hint">저장한 링크가 없습니다.</td></tr>';
+  } else {
+    var html = '';
+    state.links.forEach(function (l, i) {
+      html += '<tr>' +
+        '<td class="idle">' + escHtml(l.no) + '</td>' +
+        '<td class="idle"><b>' + escHtml(l.channelName) + '</b><div>' + escHtml(l.source + ' / ' + l.medium + (l.content ? ' / ' + l.content : '') + (l.term ? ' / ' + l.term : '')) + '</div></td>' +
+        '<td>' + escHtml(l.campaign) + '</td>' +
+        '<td><code class="u">' + escHtml(l.url) + '</code></td>' +
+        '<td class="acts"><button type="button" class="sm" data-lact="copy" data-idx="' + i + '">복사</button>' +
+        '<button type="button" class="sm" data-lact="qr" data-idx="' + i + '">QR</button>' +
+        '<button type="button" class="sm" data-lact="del" data-idx="' + i + '">삭제</button></td>' +
+        '</tr>';
+    });
+    tb.innerHTML = html;
+  }
+  $('ledgerSummary').textContent = '저장 ' + state.links.length + '건' +
+    (state.links.length ? ' · 최근 ' + state.links[state.links.length - 1].no : ' · [대장에 저장]을 누르면 여기에 쌓입니다.');
+}
+
+function renderSheet() {
+  var paper = $('paperPrint');
+  paper.innerHTML = '';
+  var camp = '';
+  for (var i = state.links.length - 1; i >= 0; i--) { if (state.links[i].campaign) { camp = state.links[i].campaign; break; } }
+  var ph = document.createElement('div'); ph.className = 'ph';
+  ph.innerHTML = '<div><div class="ph-title">캠페인 링크 시트</div><div class="ph-sub">UTM 캠페인 배포용 · 링크 ' + state.links.length + '개' + (camp ? ' · ' + escHtml(camp) : '') + '</div></div>' +
+    '<div class="ph-r">작성일 ' + todayYmd() + '<br><b>UTMKit v1.0</b></div>';
+  paper.appendChild(ph);
+  if (!state.links.length) {
+    var e = document.createElement('div'); e.className = 'pempty';
+    e.textContent = '대장에 저장한 링크가 없습니다. ②·③에서 링크를 [대장에 저장]하면 채널별 QR 코드와 함께 여기에 인쇄됩니다.';
+    paper.appendChild(e);
+  } else {
+    var table = document.createElement('table');
+    table.className = 'sheet';
+    table.innerHTML = '<thead><tr><th style="width:6%">번호</th><th style="width:17%">채널</th><th>UTM 링크 (길게 눌러 복사하거나 QR 스캔)</th><th style="width:17%">QR 코드</th></tr></thead>';
+    var tbody = document.createElement('tbody');
+    state.links.forEach(function (l) {
+      var tr = document.createElement('tr');
+      var td1 = document.createElement('td'); td1.className = 'sn'; td1.textContent = l.no ? l.no.slice(-3) : '';
+      var td2 = document.createElement('td'); td2.className = 'chn';
+      td2.innerHTML = '<b>' + escHtml(l.channelName) + '</b><span>' + escHtml(l.source + ' / ' + l.medium + (l.content ? ' / ' + l.content : '') + (l.term ? ' / ' + l.term : '')) + '</span>';
+      var td3 = document.createElement('td');
+      td3.innerHTML = '<code class="surl">' + escHtml(l.url) + '</code>';
+      var td4 = document.createElement('td'); td4.className = 'qrtd';
+      var qr = qrEncode(l.url);
+      if (qr) td4.appendChild(qrSvgEl(qr, 4)); else td4.textContent = '링크 김';
+      tr.appendChild(td1); tr.appendChild(td2); tr.appendChild(td3); tr.appendChild(td4);
+      tbody.appendChild(tr);
+    });
+    table.appendChild(tbody);
+    paper.appendChild(table);
+  }
+  var note = document.createElement('div'); note.className = 'pnote';
+  note.textContent = '이 시트의 링크에는 utm_source·utm_medium·utm_campaign(선택: utm_content·utm_term) 값이 그대로 들어 있습니다. 인쇄 후 QR 코드를 스캔하거나 링크를 길게 눌러 복사해 각 채널에 배포하세요. 이 문서는 브라우저에서만 만들어졌으며 서버로 전송되지 않았습니다.';
+  paper.appendChild(note);
+}
+
+/* ---------- 대장 저장 ---------- */
+function nextNo() {
+  var d = todayYmd().replace(/-/g, '');
+  var max = 0;
+  state.links.forEach(function (l) {
+    if (l.no && l.no.indexOf('LK-' + d + '-') === 0) {
+      var n = parseInt(l.no.slice(-3), 10) || 0;
+      if (n > max) max = n;
+    }
+  });
+  return 'LK-' + d + '-' + pad3(max + 1);
+}
+
+function makeEntry(channelId, channelName, url, clean) {
+  return {
+    no: nextNo(), createdAt: nowStamp(), channelId: channelId, channelName: channelName,
+    campaign: (clean && clean.campaign) || '', source: (clean && clean.source) || '', medium: (clean && clean.medium) || '',
+    content: (clean && clean.content) || '', term: (clean && clean.term) || '',
+    rawUrl: String(state.rawUrl == null ? '' : state.rawUrl).trim(), url: url
+  };
+}
+
+function saveEntry(entry) {
+  var lim = limit();
+  if (lim && state.links.length >= lim.maxLinks) { toast(lim.msg.link); return false; }
+  state.links.push(entry);
+  saveLinks(); renderLedger(); renderSheet();
+  toast('대장에 저장했습니다 (' + entry.no + ')');
+  return true;
+}
+
+function saveSingle() {
+  if (!lastSingle || !lastSingle.ok || !lastSingle.url) {
+    toast('먼저 원본 URL과 필수 UTM 값(utm_source·utm_medium·utm_campaign)을 채워 링크를 완성하세요.');
+    return false;
+  }
+  var pr = presetById(state.presetId);
+  return saveEntry(makeEntry(pr ? pr.id : 'custom', pr ? pr.name : '직접 입력', lastSingle.url, lastSingle.clean));
+}
+
+function bulkSaveAll() {
+  if (!state.bulk.length) { toast('먼저 [일괄 생성]을 누르세요.'); return 0; }
+  var saved = 0, stopped = false, lim = limit();
+  state.bulk.forEach(function (b) {
+    if (!b.url || stopped) return;
+    if (lim && state.links.length >= lim.maxLinks) { stopped = true; return; }
+    state.links.push(makeEntry(b.preset.id, b.preset.name, b.url, b.clean));
+    saved++;
+  });
+  if (saved) { saveLinks(); renderLedger(); renderSheet(); }
+  if (stopped) toast(lim.msg.link);
+  else if (saved) toast('대장에 ' + saved + '건 저장했습니다.');
+  else toast('저장할 링크가 없습니다.');
+  return saved;
+}
+
+/* ---------- 일괄 생성 ---------- */
+function runBulk() {
+  var w = $('bulkWarn'); w.hidden = true; w.innerHTML = '';
+  var errs = [];
+  var P = parseUrl(state.rawUrl);
+  if (!P.ok) errs.push('①의 원본 URL을 먼저 올바르게 입력하세요.');
+  if (!cleanVal(state.f.campaign, 'campaign')) errs.push('②의 utm_campaign(캠페인명)을 먼저 입력하세요.');
+  var sel = [];
+  document.querySelectorAll('#bulkList input[type=checkbox]').forEach(function (cb) {
+    if (cb.checked && !cb.disabled) sel.push(cb.getAttribute('data-preset'));
+  });
+  if (!sel.length) errs.push('일괄 생성할 채널을 하나 이상 체크하세요.');
+  if (errs.length) {
+    w.hidden = false;
+    w.innerHTML = '<b>일괄 생성을 할 수 없습니다</b><ul>' + errs.map(function (e) { return '<li>' + escHtml(e) + '</li>'; }).join('') + '</ul>';
+    return false;
+  }
+  var term = $('bulkTerm').value;
+  state.bulk = bulkList(state.rawUrl, state.f.campaign, term, sel);
+  renderBulk();
+  var lim = limit();
+  var sum = state.bulk.length + '개 채널 생성 · 링크 ' + state.bulk.length + '개' + (term ? ' · utm_term “' + term + '” 공통' : '');
+  if (lim && lim.maxBulk < PRESETS.length) sum += ' · ' + lim.msg.bulk;
+  $('bulkSummary').textContent = sum;
+  $('bulkWarn').hidden = true;
+  toast(state.bulk.length + '개 채널 UTM 링크를 만들었습니다.');
+  return true;
+}
+
+/* ---------- CSV · JSON ---------- */
+function csvSafe(v) {
+  var s = String(v == null ? '' : v);
+  if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+  if (/[",\n\r]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
+  return s;
+}
+function buildCsv() {
+  var rows = [['번호', '생성일', '채널', '캠페인', 'utm_source', 'utm_medium', 'utm_content', 'utm_term', '원본 URL', 'UTM 링크']];
+  state.links.forEach(function (l) {
+    rows.push([l.no, l.createdAt, l.channelName, l.campaign, l.source, l.medium, l.content, l.term, l.rawUrl, l.url]);
+  });
+  var out = '\uFEFF' + rows.map(function (r) { return r.map(csvSafe).join(','); }).join('\r\n') + '\r\n';
+  out += '\r\n[요약]\r\n저장 건수,' + state.links.length + '\r\n';
+  return out;
+}
+function downloadCsv() {
+  try {
+    var blob = new Blob([buildCsv()], { type: 'text/csv;charset=utf-8' });
+    triggerDownload('UTMKit_캠페인링크.csv', URL.createObjectURL(blob), true);
+    toast('CSV를 저장했습니다 — 링크 ' + state.links.length + '건');
+  } catch (e) { toast('CSV 저장에 실패했습니다.'); }
+}
+function exportObj() {
+  return {
+    app: 'utmkit', v: 1, exportedAt: new Date().toISOString(),
+    state: { rawUrl: state.rawUrl, presetId: state.presetId, f: state.f, qr: { px: state.qr.px, margin: state.qr.margin, label: state.qr.label }, links: state.links }
+  };
+}
+function downloadJson() {
+  try {
+    var blob = new Blob([JSON.stringify(exportObj(), null, 2)], { type: 'application/json' });
+    triggerDownload('UTMKit_백업_' + todayYmd() + '.json', URL.createObjectURL(blob), true);
+    toast('JSON 백업을 저장했습니다 — 링크 ' + state.links.length + '건');
+  } catch (e) { toast('JSON 백업 저장에 실패했습니다.'); }
+}
+function restoreObj(obj) {
+  if (!obj || typeof obj !== 'object' || obj.app !== 'utmkit' || !obj.state || !Array.isArray(obj.state.links)) {
+    return { ok: false, error: '이 도구(UTMKit)의 백업 파일이 아닙니다.' };
+  }
+  var st = obj.state;
+  state.rawUrl = String(st.rawUrl == null ? '' : st.rawUrl).slice(0, 600);
+  state.presetId = (st.presetId === 'custom' || presetById(st.presetId)) ? st.presetId : 'custom';
+  state.f = sanitizeForm(st.f);
+  if (st.qr && typeof st.qr === 'object') {
+    state.qr.px = ['256', '512', '1024'].indexOf(String(st.qr.px)) >= 0 ? String(st.qr.px) : state.qr.px;
+    state.qr.margin = [0, 2, 4, 8].indexOf(Number(st.qr.margin)) >= 0 ? Number(st.qr.margin) : state.qr.margin;
+    state.qr.label = String(st.qr.label == null ? '' : st.qr.label).slice(0, 40);
+  }
+  state.links = normalizeLinks(st.links).slice(0, maxLinks());
+  state.touched = true;
+  saveForm(); saveLinks();
+  syncInputsFromState();
+  state.bulk = [];
+  $('bulkSummary').textContent = '';
+  renderBulk(); renderLedger(); renderSheet(); renderBuilder();
+  return { ok: true, count: state.links.length };
+}
+function onJsonFile(file) {
+  if (!file) return;
+  var fr = new FileReader();
+  fr.onload = function () {
+    var obj = null;
+    try { obj = JSON.parse(String(fr.result)); } catch (e) { toast('JSON 파일을 읽을 수 없습니다 — 파일이 손상되었거나 JSON이 아닙니다.'); return; }
+    var r = restoreObj(obj);
+    if (r.ok) toast('백업을 복원했습니다 — 링크 ' + r.count + '건');
+    else toast(r.error);
+  };
+  fr.onerror = function () { toast('JSON 파일을 읽을 수 없습니다.'); };
+  fr.readAsText(file, 'utf-8');
+}
+
+/* ---------- QR 저장 ---------- */
+function downloadQrPng() {
+  if (!qrCur) { toast('먼저 링크를 만들거나 결과 표·대장에서 [QR]을 누르세요.'); return; }
+  try {
+    var url = qrPngDataUrl(qrCur.qr, parseInt(state.qr.px, 10) || 512, state.qr.margin, state.qr.label);
+    triggerDownload('UTMKit_QR_' + (qrCur.channelId || 'link') + '.png', url, false);
+    toast('QR PNG를 저장했습니다.');
+  } catch (e) { toast('QR PNG 저장에 실패했습니다.'); }
+}
+function downloadQrSvg() {
+  if (!qrCur) { toast('먼저 링크를 만들거나 결과 표·대장에서 [QR]을 누르세요.'); return; }
+  try {
+    var svg = qrSvgString(qrCur.qr, state.qr.margin, state.qr.label);
+    var blob = new Blob([svg], { type: 'image/svg+xml;charset=utf-8' });
+    triggerDownload('UTMKit_QR_' + (qrCur.channelId || 'link') + '.svg', URL.createObjectURL(blob), true);
+    toast('QR SVG를 저장했습니다.');
+  } catch (e) { toast('QR SVG 저장에 실패했습니다.'); }
+}
+
+/* ---------- 전체 초기화 (2회 확인) ---------- */
+function resetAll() {
+  state.links = []; state.bulk = []; state.qrTarget = null; state.rawUrl = ''; state.touched = false;
+  state.f = { source: '', medium: '', campaign: '', content: '', term: '' };
+  state.presetId = 'insta_story';
+  state.qr = { px: '512', margin: 4, label: '인스타그램 스토리', labelAuto: true };
+  applyPresetToState('insta_story', true);
+  $('bulkTerm').value = '';
+  $('bulkSummary').textContent = '';
+  $('bulkWarn').hidden = true;
+  $('resetConfirm').hidden = true;
+  try { localStorage.removeItem(LS_FORM); localStorage.removeItem(LS_LINKS); } catch (e) {}
+  syncInputsFromState();
+  saveForm(); saveLinks();
+  renderBulk(); renderLedger(); renderSheet(); renderBuilder();
+  toast('모든 데이터를 초기화했습니다.');
+}
+
+/* ---------- 전체 다시 그리기 ---------- */
+function renderAll() {
+  syncInputsFromState();
+  renderBulkList();
+  renderBulk();
+  renderLedger();
+  renderSheet();
+  renderBuilder();
+}
+
+/* ---------- 예시 ---------- */
+function fillSample() {
+  state.rawUrl = 'shop.example.com/sale?ref=blog';
+  state.presetId = 'insta_story';
+  state.f = { source: 'instagram', medium: 'social', campaign: '20261219_겨울할인', content: 'story', term: '' };
+  state.qr.labelAuto = true; state.qr.label = '인스타그램 스토리';
+  state.touched = true;
+  state.bulk = [];
+  $('bulkSummary').textContent = '';
+  $('bulkTerm').value = '';
+  $('bulkWarn').hidden = true;
+  syncInputsFromState();
+  saveForm();
+  renderBulk(); renderBuilder();
+  toast('예시를 채웠습니다 — [일괄 생성]으로 8개 채널 링크를 만들어 보세요.');
+}
+
+/* ---------- 이벤트 연결 ---------- */
+function onBuilderInput(kind) {
+  readInputs();
+  state.touched = true;
+  if (kind === 'source' || kind === 'medium' || kind === 'content') {
+    if (state.presetId !== 'custom') { state.presetId = 'custom'; $('presetSelect').value = 'custom'; }
+  }
+  saveForm();
+  renderBuilder();
+}
+
+function bindEvents() {
+  $('rawUrl').addEventListener('input', function () { readInputs(); state.touched = true; saveForm(); renderBuilder(); });
+  $('fSource').addEventListener('input', function () { onBuilderInput('source'); });
+  $('fMedium').addEventListener('input', function () { onBuilderInput('medium'); });
+  $('fCampaign').addEventListener('input', function () { onBuilderInput('campaign'); });
+  $('fContent').addEventListener('input', function () { onBuilderInput('content'); });
+  $('fTerm').addEventListener('input', function () { onBuilderInput('term'); });
+  $('presetSelect').addEventListener('change', function () {
+    state.touched = true;
+    var id = $('presetSelect').value;
+    readInputs();
+    state.presetId = id;
+    var pr = presetById(id);
+    if (pr) {
+      state.f.source = pr.source; state.f.medium = pr.medium; state.f.content = pr.content;
+      state.qr.labelAuto = true; state.qr.label = pr.name;
+      $('qrLabel').value = pr.name;
+    }
+    syncInputsFromState();
+    saveForm();
+    renderBuilder();
+  });
+  $('clearUrlBtn').addEventListener('click', function () {
+    state.rawUrl = ''; $('rawUrl').value = ''; state.touched = true; saveForm(); renderBuilder(); $('rawUrl').focus();
+  });
+  $('sampleBtn').addEventListener('click', fillSample);
+
+  $('copySingleBtn').addEventListener('click', function () {
+    if (!lastSingle || !lastSingle.url) { toast('먼저 링크를 완성하세요.'); return; }
+    doCopy(lastSingle.url);
+  });
+  $('qrSingleBtn').addEventListener('click', function () {
+    if (!lastSingle || !lastSingle.url) { toast('먼저 링크를 완성하세요.'); return; }
+    renderBuilder();
+    document.getElementById('qrCard').scrollIntoView({ block: 'start' });
+  });
+  $('saveSingleBtn').addEventListener('click', saveSingle);
+
+  $('bulkBtn').addEventListener('click', runBulk);
+  $('bulkCopyAll').addEventListener('click', function () {
+    if (!state.bulk.length) { toast('먼저 [일괄 생성]을 누르세요.'); return; }
+    doCopy(state.bulk.map(function (b) { return b.url; }).join('\n'));
+  });
+  $('bulkSaveAll').addEventListener('click', bulkSaveAll);
+
+  $('bulkBody').addEventListener('click', function (ev) {
+    var btn = ev.target.closest ? ev.target.closest('button[data-bact]') : null;
+    if (!btn) return;
+    var b = state.bulk[parseInt(btn.getAttribute('data-idx'), 10)];
+    if (!b) return;
+    var act = btn.getAttribute('data-bact');
+    if (act === 'copy') doCopy(b.url);
+    else if (act === 'qr') {
+      state.qrTarget = { text: b.url, channelId: b.preset.id, channelName: b.preset.name };
+      state.qr.labelAuto = true; state.qr.label = b.preset.name; $('qrLabel').value = b.preset.name;
+      saveForm();
+      renderQr();
+      document.getElementById('qrCard').scrollIntoView({ block: 'start' });
+    } else if (act === 'save') {
+      saveEntry(makeEntry(b.preset.id, b.preset.name, b.url, b.clean));
+    }
+  });
+
+  $('ledgerBody').addEventListener('click', function (ev) {
+    var btn = ev.target.closest ? ev.target.closest('button[data-lact]') : null;
+    if (!btn) return;
+    var idx = parseInt(btn.getAttribute('data-idx'), 10);
+    var l = state.links[idx];
+    if (!l) return;
+    var act = btn.getAttribute('data-lact');
+    if (act === 'copy') doCopy(l.url);
+    else if (act === 'qr') {
+      state.qrTarget = { text: l.url, channelId: l.channelId, channelName: l.channelName };
+      state.qr.labelAuto = true; state.qr.label = l.channelName; $('qrLabel').value = l.channelName;
+      saveForm();
+      renderQr();
+      document.getElementById('qrCard').scrollIntoView({ block: 'start' });
+    } else if (act === 'del') {
+      state.links.splice(idx, 1);
+      saveLinks(); renderLedger(); renderSheet();
+      toast('대장에서 삭제했습니다.');
+    }
+  });
+
+  $('qrSize').addEventListener('change', function () { state.qr.px = $('qrSize').value; saveForm(); renderQr(); });
+  $('qrMargin').addEventListener('change', function () { state.qr.margin = parseInt($('qrMargin').value, 10); saveForm(); renderQr(); });
+  $('qrLabel').addEventListener('input', function () {
+    state.qr.label = $('qrLabel').value.slice(0, 40); state.qr.labelAuto = false; saveForm(); renderQr();
+  });
+  $('qrSvgBtn').addEventListener('click', downloadQrSvg);
+
+  $('printBtn').addEventListener('click', function () { window.print(); });
+  $('printBtn2').addEventListener('click', function () { window.print(); });
+  $('printTopBtn').addEventListener('click', function () { document.getElementById('printRoot').scrollIntoView({ block: 'start' }); });
+
+  $('resetBtn').addEventListener('click', function () { $('resetConfirm').hidden = false; });
+  $('resetNo').addEventListener('click', function () { $('resetConfirm').hidden = true; });
+  $('resetYes').addEventListener('click', resetAll);
+
+  var jb = $('jsonBtn'); if (jb) jb.addEventListener('click', downloadJson);
+  var cb = $('csvBtn'); if (cb) cb.addEventListener('click', downloadCsv);
+  var jf = $('jsonFile'); if (jf) jf.addEventListener('change', function () {
+    var f = jf.files && jf.files[0];
+    onJsonFile(f);
+    jf.value = '';
+  });
+  var dr = $('demo' + 'Reset'); if (dr) dr.addEventListener('click', resetAll);
+}
+
+/* ---------- 공개 API (QA·검증용) ---------- */
+window.__UTM__ = {
+  version: '1.0',
+  isDemo: function () { return DEMO; },
+  state: function () {
+    return JSON.parse(JSON.stringify({
+      rawUrl: state.rawUrl, presetId: state.presetId, f: state.f, qr: state.qr, links: state.links,
+      qrTarget: state.qrTarget, bulkCount: state.bulk.length, touched: state.touched
+    }));
+  },
+  single: function () { return lastSingle; },
+  bulk: function () { return state.bulk; },
+  build: buildLink,
+  clean: cleanVal,
+  parse: parseUrl,
+  presets: function () { return PRESETS; },
+  csv: buildCsv,
+  csvSafe: csvSafe,
+  exportObj: exportObj,
+  restoreObj: restoreObj,
+  saveSingle: saveSingle,
+  bulkSaveAll: bulkSaveAll,
+  runBulk: runBulk,
+  fillSample: fillSample,
+  resetAll: resetAll,
+  downloadQrPng: downloadQrPng,
+  downloadQrSvg: downloadQrSvg,
+  qrInfo: function () { return qrCur ? { text: qrCur.text, version: qrCur.qr.version, mask: qrCur.qr.mask, size: qrCur.qr.size, channelId: qrCur.channelId, channelName: qrCur.channelName, label: qrCur.label, px: state.qr.px } : null; },
+  qrMatrix: function (text) { var q = qrEncode(String(text == null ? '' : text)); if (!q) return null; return q.modules.map(function (row) { return row.map(function (v) { return v ? 1 : 0; }); }); },
+  qrEncodeInfo: function (text) { var q = qrEncode(String(text == null ? '' : text)); return q ? { version: q.version, mask: q.mask, size: q.size } : null; },
+  qrSvgText: function (text, margin, label) { var q = qrEncode(String(text == null ? '' : text)); return q ? qrSvgString(q, margin, label) : null; },
+  qrPng: function (text, px, margin, label) { var q = qrEncode(String(text == null ? '' : text)); return q ? qrPngDataUrl(q, px, margin, label) : null; },
+  lastDownload: function () { return ''; },
+  toast: toast,
+  todayYmd: todayYmd,
+  maxLinks: maxLinks,
+  maxBulk: maxBulk,
+  previewSheet: renderSheet
+};
+
+/* ---------- 시작 ---------- */
+function init() {
+  renderPresetOptions();
+  loadState();
+  bindEvents();
+  renderAll();
+  if (DEMO) { /* limit object lives in the DEMO block of the page */ }
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+else init();
+
+</script>
+<!--TB-FUNNEL-->
+<section class="tbf" id="tbFunnel" aria-label="정식판 구매 안내">
+<style>
+.tbf{max-width:1120px;margin:18px auto 0;padding:0 12px 8px;font-family:inherit;color:#0f1b2d;line-height:1.6;text-align:left}
+.tbf *{box-sizing:border-box}
+.tbf-card{border:1px solid #d9e3ee;border-radius:16px;background:#ffffff;padding:18px 16px;box-shadow:0 8px 22px rgba(15,27,45,.06)}
+.tbf-kicker{display:inline-block;font-size:12px;font-weight:800;color:#0e5b48;background:#e8f7f0;border:1px solid #bfe3d4;border-radius:999px;padding:4px 10px;margin:0 0 10px}
+.tbf h2{font-size:20px;line-height:1.3;margin:0 0 6px;letter-spacing:-.02em;color:#0f1b2d}
+.tbf-sub{font-size:13.5px;color:#475569;margin:0 0 12px}
+.tbf-trust{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:0;margin:0 0 14px}
+.tbf-trust li{font-size:12.5px;font-weight:700;color:#0f1b2d;background:#f3f7fb;border:1px solid #dbe5f0;border-radius:10px;padding:8px 10px;min-width:0;word-break:keep-all}
+.tbf-cmp{width:100%;border-collapse:collapse;margin:0 0 14px;font-size:12.5px;table-layout:fixed}
+.tbf-cmp th,.tbf-cmp td{border:1px solid #dbe5f0;padding:8px 8px;text-align:left;vertical-align:top;word-break:keep-all;overflow-wrap:anywhere}
+.tbf-cmp thead th{background:#f3f7fb;font-size:12px}
+.tbf-cmp th:first-child{width:24%}
+.tbf-cmp .win{background:#f1fbf6;font-weight:800;color:#0e5b48}
+.tbf-btns{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 8px}
+.tbf-btns a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 18px;border-radius:12px;font-size:14.5px;font-weight:900;text-decoration:none;text-align:center;line-height:1.35}
+.tbf-buy{flex:1 1 260px;background:#0e5b48;color:#ffffff !important}
+.tbf-alt{flex:1 1 160px;border:1px solid #c2d0dd;background:#ffffff;color:#0f1b2d !important}
+.tbf-note{font-size:11.5px;color:#64748b;margin:0}
+.tbf-faq{margin:14px 0 0;border-top:1px dashed #d9e3ee;padding-top:12px}
+.tbf-faq h3{font-size:15px;margin:0 0 6px;color:#0f1b2d}
+.tbf-faq details{border:1px solid #dbe5f0;border-radius:10px;padding:10px 12px;margin:6px 0;background:#fbfdff}
+.tbf-faq summary{font-size:13px;font-weight:800;cursor:pointer;color:#0f1b2d}
+.tbf-faq details p{font-size:12.5px;color:#475569;margin:6px 0 0}
+@media(max-width:600px){.tbf-trust{grid-template-columns:1fr}.tbf h2{font-size:18px}.tbf-cmp{font-size:11.5px}.tbf-cmp th,.tbf-cmp td{padding:6px 6px}}
+#tbSticky{position:fixed;left:0;right:0;bottom:0;z-index:9999;display:none;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid #d9e3ee;box-shadow:0 -6px 18px rgba(15,27,45,.12);font-family:inherit;text-align:left}
+#tbSticky.on{display:block}
+#tbSticky .in{max-width:1120px;margin:0 auto;display:flex;align-items:center;gap:8px}
+#tbSticky .tx{flex:1 1 auto;min-width:0;font-size:12px;line-height:1.35;color:#0f1b2d;font-weight:700;overflow:hidden;text-overflow:ellipsis}
+#tbSticky .tx b{display:block;font-size:13px;color:#0e5b48}
+#tbSticky a.go{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:10px;background:#0e5b48;color:#ffffff !important;font-size:13.5px;font-weight:900;text-decoration:none;white-space:nowrap}
+#tbSticky button.x{flex:0 0 auto;width:36px;height:44px;border:0;background:transparent;color:#64748b;font-size:18px;cursor:pointer}
+@media print{#tbSticky{display:none !important}}
+</style>
+<div class="tbf-card">
+  <span class="tbf-kicker">정식판 7,000원 · 1회 결제 · 평생 사용</span>
+  <h2>마케팅링크킷 정식판 — 체험판에서 확인하셨다면, 이제 제한 없이 쓰세요.</h2>
+  <p class="tbf-sub">설치·회원가입 없이 파일 하나로 동작합니다. 체험판의 모든 제한이 풀리고, 결제 후 바로 내려받아 지금부터 계속 씁니다.</p>
+  <ul class="tbf-trust">
+    <li>✓ 결제 즉시 다운로드 (크티)</li>
+    <li>✓ 1회 결제 · 평생 사용</li>
+    <li>✓ 설치·회원가입 없음</li>
+    <li>✓ 입력 자료 서버 전송 0</li>
+  </ul>
+  <table class="tbf-cmp">
+    <thead><tr><th>비교</th><th>체험판 (무료)</th><th class="win">정식판 (7,000원)</th></tr></thead>
+    <tbody>
+      <tr><td>가격</td><td>0원</td><td class="win">7,000원 · 1회 결제</td></tr>
+      <tr><td>사용 기간</td><td>무제한</td><td class="win">평생 소장 (파일 1개)</td></tr>
+      <tr><td>기능 제한</td><td>일부 제한·체험판 표시</td><td class="win">모든 제한 해제</td></tr>
+      <tr><td>받는 방법</td><td>지금 이 페이지</td><td class="win">크티 결제 즉시 다운로드 · 코드마켓 평일 24시간 이내 전달</td></tr>
+      <tr><td>설치·회원가입</td><td>없음</td><td class="win">없음 (동일)</td></tr>
+    </tbody>
+  </table>
+  <div class="tbf-btns">
+    <a class="tbf-buy" href="https://ctee.kr/item/store/130814" target="_blank" rel="noopener">크티에서 구매 — 7,000원 (즉시 다운로드) →</a>
+    <a class="tbf-alt" href="https://code-market.kr/resources/마케팅링크킷-인스타-블로그-유튜브-카톡-이메일-utm-링크-일괄-생성기-qr-9wrp" target="_blank" rel="noopener">코드마켓에서 보기</a>
+  </div>
+  <p class="tbf-note">크티: 결제 즉시 다운로드 · 코드마켓: 결제 확인 후 평일 24시간 이내 판매자 전달 · 문의·환불은 판매처 규정 기준입니다.</p>
+  <div class="tbf-faq"><h3>구매 전 자주 묻는 질문</h3><details><summary>정식판은 어떻게 받나요?</summary><p>크티에서는 결제 즉시 다운로드로 받고, 코드마켓에서는 결제 확인 후 평일 24시간 이내에 판매자가 전달합니다. 받은 파일 하나를 브라우저에서 열면 바로 씁니다.</p></details><details><summary>설치나 회원가입이 필요한가요?</summary><p>아니요. 설치·회원가입·로그인 없이 브라우저에서 파일 하나만 열면 됩니다.</p></details><details><summary>어떤 기기에서 쓸 수 있나요?</summary><p>PC·태블릿·휴대폰의 최신 브라우저에서 동작합니다. 현장에서 휴대폰으로 열어 바로 쓸 수 있습니다.</p></details><details><summary>입력한 자료는 서버로 전송되나요?</summary><p>아니요. 모든 계산과 처리는 지금 쓰는 브라우저 안에서만 이루어지고 서버로 전송되지 않습니다.</p></details><details><summary>결제 후 환불·문의는 어떻게 하나요?</summary><p>결제·환불은 판매처(크티·코드마켓)의 규정에 따르며, 상품 문의는 판매처 메시지로 남겨 주세요.</p></details></div>
+</div>
+</section>
+<!--/TB-FUNNEL-->
+
+<!--TB-SIBLINGS-->
+<section class="tbsib" id="siblings" aria-label="함께 쓰는 무료 도구">
+  <h2>함께 쓰는 무료 도구</h2>
+  <p class="tbsib-lead">같이 쓰면 좋은 도구입니다. 모두 설치·회원가입 없이 브라우저에서만 동작하고, 입력 내용은 서버로 전송되지 않습니다.</p>
+  <div class="tbsib-grid">
+    <a class="tbsib-item" href="https://ellootools.com/quotekit-demo/" target="_blank" rel="noopener"><b>견적킷 QuoteKit</b><span>시공·인테리어 견적서 — 원가·마진·부가세·한글 금액과 A4 견적서 PDF</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/launchcheck/" target="_blank" rel="noopener"><b>LaunchCheck</b><span>출시 전 개인정보 처리방침·AI 고지 초안과 점검 결과</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/receiptkit/" target="_blank" rel="noopener"><b>영수증킷 ReceiptKit</b><span>영수증·카드내역을 경비 CSV로 — 계약서 위험 조항도 표시</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/fieldlog/" target="_blank" rel="noopener"><b>현장로그 FieldLog</b><span>현장 사진을 넣으면 사진+설명이 정리된 A4 작업일지 PDF</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/shiftcheck/" target="_blank" rel="noopener"><b>ShiftCheck</b><span>3교대 근무표의 중복·최소 휴식·주휴 위반을 브라우저에서 검사</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/yearend-kit/" target="_blank" rel="noopener"><b>연말정산 서류 취합</b><span>직원별 제출 현황과 독촉 문구 — 주민등록번호·금액 저장 없음</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/bidmargin/" target="_blank" rel="noopener"><b>낙찰계산킷 BidMargin Kit</b><span>경매 입찰 전 실질 총매입원가·취득세·최대 입찰가 계산</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/sellerpick/" target="_blank" rel="noopener"><b>셀러픽킷 SellerPick Kit</b><span>상품명 SEO·썸네일 규격·마진·손익분기 ROAS·상품 CSV 정리</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/datapick/" target="_blank" rel="noopener"><b>데이터픽킷 DataPick Kit</b><span>SEO 점검·표 추출·CSV 병합·PDF 병합과 텍스트 추출</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/orderkit/" target="_blank" rel="noopener"><b>발주변환킷 OrderKit</b><span>의뢰사 주문 표를 5대 택배사 CSV로 — 합포장·수식 방어</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/sessionkit/" target="_blank" rel="noopener"><b>회차킷 SessionKit</b><span>학원·필라테스 수강권 회차·출결·홀딩·미납 관리</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/subtitlekit/" target="_blank" rel="noopener"><b>자막픽킷 SubtitlePick Kit</b><span>SRT·VTT 자막 오류 진단·싱크·줄바꿈·용어 일괄 치환</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/adcheck/" target="_blank" rel="noopener"><b>협찬검수킷 AdCheckKit</b><span>공정위 표시 문구·위험 표현 87종·UTM/QR·해시태그 검수</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/rentkit/" target="_blank" rel="noopener"><b>임대정산킷 RentKit</b><span>호실 계약·관리비 안분·월세 수납·퇴실 정산 — 개인 임대인</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/laborcheck/" target="_blank" rel="noopener"><b>노무계약킷 LaborCheckKit</b><span>주휴·연차·퇴직금·4대보험 실수령·표준근로계약서 A4 인쇄</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/detailcut/" target="_blank" rel="noopener"><b>상세컷킷 DetailCutKit</b><span>상세페이지 긴 이미지 자동 분할·여백 트리밍·용량 최적화</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/clubsplit/" target="_blank" rel="noopener"><b>총무정산킷 ClubSplitKit</b><span>동호회·모임 회비·지출 더치페이·미납 독촉문·A4 정산표</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/lessonroll/" target="_blank" rel="noopener"><b>회차출결킷 LessonRollKit</b><span>공부방·PT·미용실 회차권 차감·보강·재등록 문자</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/freebill/" target="_blank" rel="noopener"><b>프리랜서정산킷 FreeBillKit</b><span>3.3% 원천징수·분할 입금·미수금 독촉·A4 견적서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/sitedoc/" target="_blank" rel="noopener"><b>현장공무킷 SiteDocKit</b><span>작업일보·일용직 노무비(15만 원 공제)·자재검수·A4 사진대지</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/menumargin/" target="_blank" rel="noopener"><b>메뉴마진킷 MenuMarginKit</b><span>카페·음식점 메뉴 원가·배달 수수료 반영 실마진과 목표 마진 역산</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/shiftroster/" target="_blank" rel="noopener"><b>교대근무킷 ShiftRosterKit</b><span>3교대 근무표·주휴·야간·연장수당·4대보험·A4 급여명세서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/receipt2csv/" target="_blank" rel="noopener"><b>Receipt2CSV (EN)</b><span>영수증 사진을 QuickBooks·Xero용 CSV로 바꾸는 글로벌 도구</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/importmargin/" target="_blank" rel="noopener"><b>직구마진킷 ImportMarginKit</b><span>해외구매대행 원가·관세·부가세·마켓 수수료·마진 계산</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/docform/" target="_blank" rel="noopener"><b>서식문서킷 DocFormKit</b><span>재직·경력·퇴직증명서·위임장·차용증·합의서 12종 A4 문서 즉시 인쇄</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/aptadmin/" target="_blank" rel="noopener"><b>단지관리킷 AptAdminKit</b><span>아파트 시설점검·하자보수·장기수선충당금·비교견적·A4 보고서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/revisit/" target="_blank" rel="noopener"><b>예약리콜킷 RevisitKit</b><span>미용실·네일 1인샵 시술 주기 리콜·정액권 잔액·카톡 문구 관리</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/localpdf/" target="_blank" rel="noopener"><b>로컬PDF킷 LocalPDFKit</b><span>PDF 합치기·나누기·회전·워터마크·이미지 PDF — 서버 업로드 0</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/cardnews/" target="_blank" rel="noopener"><b>카드뉴스킷 CardNewsKit</b><span>1080×1080·1080×1350 인스타·블로그 카드뉴스 제작과 PNG·ZIP 저장</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/biztrip/" target="_blank" rel="noopener"><b>출장경비킷 BizTripKit</b><span>출장 유류비·통행료·숙박·식대 정산과 A4 지출결의서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/giftledger/" target="_blank" rel="noopener"><b>경조사맞교환킷 GiftLedgerKit</b><span>축의금·부의금 장부, 사람별 주고받은 내역 검색과 내 행사 정산</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/propbrief/" target="_blank" rel="noopener"><b>부동산브리핑킷 PropBriefKit</b><span>매물 비교·취득세·중개보수·대출 한도·수익률 계산과 A4 매물 브리핑서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/seatplan/" target="_blank" rel="noopener"><b>행사좌석킷 SeatPlanKit</b><span>결혼식·세미나 하객 좌석 배치·정원 초과 경고·A4 좌석 배치도·안내 명단표 인쇄</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/blurkit/" target="_blank" rel="noopener"><b>사진가림킷 PhotoBlurKit</b><span>얼굴·번호판·주소·계좌번호 가림 + EXIF 위치정보 자동 삭제</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/wagereverse/" target="_blank" rel="noopener"><b>인건비역산킷 WageReverseKit</b><span>실수령액에서 세전 월급·사업주 4대보험·퇴직충당금 역산과 A4 인건비 내역서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/careguide/" target="_blank" rel="noopener"><b>시술안내킷 CareGuideKit</b><span>피부·네일·헤어·필라테스 시술 후 주의사항과 재방문 안내문·A4 안내지</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/freightrate/" target="_blank" rel="noopener"><b>운임단가킷 FreightRateKit</b><span>화물·용달·택배 운임·부피중량·팔레트 적재 계산과 A4 운임 견적서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/tripsplit/" target="_blank" rel="noopener"><b>여행정산킷 TripSplitKit</b><span>다통화 여행 경비·멤버 가중치·최소 송금 경로와 A4 정산서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/foodlabel/" target="_blank" rel="noopener"><b>식자재라벨킷 FoodLabelKit</b><span>식품 표시사항·알레르기 19종·소비기한·영양성분 A4 라벨지 인쇄</span></a>
+  </div>
+  <style>
+.tbsib{max-width:1120px;margin:22px auto 0;padding:0 12px 40px;font-family:inherit;color:#14212b}
+.tbsib h2{font-size:15px;margin:0 0 6px;color:#14212b}
+.tbsib .tbsib-lead{font-size:12.5px;color:#67788a;line-height:1.6;margin:0 0 10px}
+.tbsib .tbsib-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tbsib a.tbsib-item{display:block;min-width:0;border:1px solid #dce4ec;border-radius:12px;background:#fff;padding:11px 13px;text-decoration:none;color:inherit}
+.tbsib a.tbsib-item:hover,.tbsib a.tbsib-item:focus-visible{border-color:#0f766e}
+.tbsib a.tbsib-item b{display:block;font-size:13.5px;line-height:1.35;color:#14212b}
+.tbsib a.tbsib-item span{display:block;font-size:12px;line-height:1.55;color:#67788a;margin-top:2px}
+@media(max-width:560px){.tbsib .tbsib-grid{grid-template-columns:1fr}}
+</style>
+</section>
+<!--/TB-SIBLINGS-->
+
+
+<div id="tbSticky" role="complementary" aria-label="정식판 구매">
+  <div class="in">
+    <div class="tx">마케팅링크킷 정식판<b>7,000원 · 결제 즉시 다운로드</b></div>
+    <a class="go" href="https://ctee.kr/item/store/130814" target="_blank" rel="noopener">정식판 구매 →</a>
+    <button class="x" type="button" aria-label="닫기">×</button>
+  </div>
+</div>
+<script>
+(function(){
+  try{
+    var bar=document.getElementById('tbSticky'); if(!bar) return;
+    var closed=false;
+    var xb=bar.querySelector('.x'); if(xb) xb.addEventListener('click',function(){closed=true;bar.classList.remove('on');});
+    function vis(el){ if(!el) return false; var r=el.getBoundingClientRect(); return r.top < window.innerHeight && r.bottom > 0; }
+    function upd(){
+      if(closed){return;}
+      var y=window.scrollY||document.documentElement.scrollTop||0;
+      var show=(y>420) && !vis(document.getElementById('tbFunnel')) && !vis(document.getElementById('notify'));
+      if(show) bar.classList.add('on'); else bar.classList.remove('on');
+    }
+    window.addEventListener('scroll',upd,{passive:true});
+    window.addEventListener('resize',upd);
+    upd();
+  }catch(e){}
+})();
+</script>
+<!--/TB-STICKY-->
+
+<!--ELLOO-BRAND-FOOTER-->
+<style>@media print{#ellooBrandFooter{display:none!important}}</style>
+<div id="ellooBrandFooter" style="max-width:1120px;margin:18px auto 0;padding:14px 14px 20px;border-top:1px solid #e2e8f0;color:#64748b;font-family:system-ui,-apple-system,'Malgun Gothic','Apple SD Gothic Neo',sans-serif;font-size:12.5px;line-height:1.7;text-align:center">
+  <b style="color:#0f172a">엘루툴즈 (Elloo Tools)</b> · 공식 사이트 <a href="https://ellootools.com" style="color:#0e5b48;font-weight:700;text-decoration:underline">ellootools.com</a> · 문의 <a href="mailto:ellootools@gmail.com" style="color:#0e5b48;text-decoration:underline">ellootools@gmail.com</a>
+</div>
+<!--/ELLOO-BRAND-FOOTER-->
+</body>
+</html>

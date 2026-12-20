@@ -1,0 +1,2042 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LocalPDF Studio — Merge, Split, Rotate, Watermark &amp; Sanitize PDFs 100% in Your Browser (Zero Upload)</title>
+<meta name="description" content="Merge and reorder PDFs, extract page ranges, rotate pages 90°/180°, turn JPG/PNG into A4 or US Letter PDFs, stamp CONFIDENTIAL/DRAFT/COPY watermarks, inspect and strip metadata — all inside your browser with zero server uploads. Single HTML file, works offline.">
+<link rel="icon" type="image/webp" href="data:image/webp;base64,UklGRmwFAABXRUJQVlA4IGAFAACwJACdASqgAKAAPj0ci0OiIaEVTByoIAPEs4ULZCFhS6EcX2V5ZC1wE7MPos28fmf84P03f6r0wOqb3oxwVpANSTCia5bNJ3yv9ZiHb5YCHebEgXGBv5L9Eh4qp0KRAFfZg9kJ/1RWGiQki5ioZ82l3qeFVq7tA0go7y6RIe15pjbNUThivSFECaRoSTqmtt3zFzbvb9ztrkP1OKWDhu9/y0hUMVpQ8QHAWqgMIgPHWmBC0xujz69FnaEoiC+5pBqEjUO9mn4vWjRb+yyCiLvvZ3Qt7IxXbvDVKPT/AM4nGfpKOk2GDpXyQWsDtEJvZW2Z9bzFVn6OFmEIXntB8TnnvnprKnzDIaWm8U/j+okGoqQMQgb0FyZ07FgrGDjRCvbOwkOZejy4vDkaNDXgAAD+/79AHDDTnJy3nz5SPYcjgg+cndcdAjb+rCCjHux8gb4wn029lvnl+UFDFqjzlTmywx4Glu+HAEAfjneIaECtndlchG/nS1cULvoFEV6U89a+52nK0J+QgyJIihBmobeRqPM0BfcIOx1iuxRhYQCybqd6+U4MvUTYXZpKwoLRQjFKW7h1nTurScEyojWLhSKg9kQ7oluZQgbcxkCjtF4WE4TdgPbhGUCXoGR2j2mYfiH7odb/Og4u6L25y1nXBGac3F9YfgnlFoKv53CDaqeUxxVS1U8vWz7zDiwfHPPzHX8Tw+Gc//dIV9GH/OXeUSL/JtB1+DOdtuI/FRZq7jbwv9u7Vdm3+lh9Olsq4nXobBOrjGWg+Gb/9ZJ8rmbTGKjNbeenVLEcnBYdZZ4K2Hj5EDwr24aP0fprlATVh+3fo2ovfuVDnwI00aXdvkCRtbBLXXuBrhtKYQ5ilpVQSb5hmJnjEinVybCYrsWIL8DnrmvLhZmY0eJqauuMNKGxPSCLM2HuWiCu1jQ3YZeGVU79epbN3xqK/JW+FzxX4AdjwMI934KP1SZ+Ym6uyTm2vx72f0AzOK9hscnvWhJPM8UYoGUFlRlDuLYf4OhmrR4H2MGxfXwQ3gYl6HX+kcOrdSvFXriHEPH9io6812U1YZqgGd4b7Ek/RHgKXiNchlezrDOzinZWjnuN1VJndMREQ58gbYxJTCDDLJfTuatINWfPzYGxzCEs4UmhfcXNK1/vDA/rfKo3rQp4RbEOJUJcSYR62uPLMYCneaFDdtAWQuGdy1L0sbf7ofXy+IBhxVa3sq0Hf5z3KaFbhYeUsAnT9BP9iWdE+q6DOXu8772y/L3qvcsoY27sp3wujDuMzONAnct4SjKFeYDZ8tioyDE22D3j5Luoe8RDCcjAMxurHLgFC3JrQ5CEB4AQY0ZCL+Xo+BUbblKt2OCxPNomBtK1600+UWA9ia1KVKx0ET1sa4hb3EMnYH5fy76SLsh44KbVX39IxBkEc7ZQC09gGZbGh7EtQOY6QpQrxG3+gkvQgCf68yeHROmBTzK2N/u9YSRWArOeZsWDcri+9UU+/TZv0C5Y1iYnlLBl3+Ha+lvdcAlw6CgO/90dfPllUoOit55BtLUbKW4OdcTwJ16pahW5ds3JoKjHOBFYkn8RoJ5mDw8WaXeQONShwbEEQ0fSMOQKLrwL9F4NXOU9MZ1nNEXKxcZTq5WwOiMnQQp1JLWq2nKCMesy+av2N73bRM0qukDo9qTxfLfsjOzp5dwkYlqj4igTw4UPtNGBGMxtRiW9nAUCPxndw6AxcSzVMa6tAsETeveN3BDdtBO362JNiKuBOkf6v8eaz06pF9Wr25x6ReXAm5IDSiXb3uVT+6a9qfzuxCgiXCJR44SW3qoOaH+kSySBQjbBcsgtydsT1d1FAAAAAA==">
+<style>:root{--ink:#0f1b2d;--ink2:#3a4b61;--muted:#66788c;--line:#dbe2ec;--line2:#c3cedd;--bg:#f1f4f9;--card:#fff;--accent:#1d4f91;--accent2:#173e73;--ok:#0f7b4f;--okbg:#e6f6ee;--warn:#9a5405;--warnbg:#fdf1e1;--bad:#b42318;--badbg:#fdecea;--info:#0b5cad;--infobg:#e8f1fb;--shadow:0 1px 2px rgba(16,32,46,.05),0 10px 26px rgba(16,32,46,.06)}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-text-size-adjust:100%;overflow-wrap:anywhere}
+.wrap{max-width:1140px;margin:0 auto;padding:0 12px 90px}
+header.top{background:linear-gradient(135deg,#0d1a33 0%,#1b3765 56%,#1d4f91 100%);color:#fff;padding:16px 12px}
+header.top .wrap{padding:0;max-width:1116px}
+.brandline{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.brandlogo{display:inline-flex;align-items:center;justify-content:center;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);border-radius:11px;padding:3px 4px}
+.elloo{display:block;flex:0 0 auto;border-radius:8px;background:#fff;padding:2px;object-fit:contain}
+.sublogo{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:12.5px;font-weight:800;color:var(--ink2);line-height:1.5}
+.sublogo .elloo{background:#fff;border-radius:10px;padding:2px}
+.brand{display:inline-block;font-size:12.5px;font-weight:900;color:#12305c;background:#fff;border-radius:7px;padding:3px 9px;letter-spacing:.02em}
+.branden{font-size:11.5px;font-weight:800;color:#bcd3f3;letter-spacing:.05em}
+.ver{font-size:10.5px;font-weight:800;color:#dbe8fb;background:rgba(255,255,255,.14);border-radius:999px;padding:2px 8px}
+header.top h1{font-size:21px;margin:8px 0 5px;letter-spacing:-.02em;line-height:1.3}
+.lead{font-size:13px;color:#d2e0f3;margin:0;line-height:1.68;max-width:960px}
+.lead b{color:#fff}
+.toprow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:11px}
+header.top button.primary{background:#fff;border-color:#fff;color:#12305c}
+header.top button.primary:hover{background:#eef4fc}
+.privacy{display:inline-block;font-size:12px;font-weight:800;color:#c5f3dd;background:rgba(255,255,255,.12);border-radius:999px;padding:4px 10px}
+.privacy.net{color:#ffe9b8}
+.quickstart{margin-top:10px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#e2ebf5;border-radius:10px;padding:8px 12px;font-size:12.5px;line-height:1.65}
+.quickstart b{color:#fff;margin-right:6px}
+.why{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+.why div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:8px 10px;min-width:0}
+.why b{display:block;font-size:12.5px;color:#fff;font-weight:900}
+.why span{display:block;font-size:11px;color:#cfe0f3;line-height:1.5;margin-top:2px}
+.disc{font-size:11.5px;color:#7a5a12;background:#fff8e6;border:1px solid #efd48a;border-radius:8px;padding:7px 10px;line-height:1.6;margin:10px 0 0}
+header.top .disc{color:#ffe9b8;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18)}
+.card{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0;box-shadow:var(--shadow)}
+h2{font-size:15px;margin:0 0 8px;letter-spacing:-.01em}
+h3{font-size:13px;margin:13px 0 6px}
+.sub{font-size:12px;color:var(--muted);line-height:1.6;margin:0 0 8px}
+.sub b{color:var(--ink2)}
+.layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:0 16px;align-items:start}
+.col-l,.col-r{min-width:0}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}
+label{display:block;font-size:12px;font-weight:700;color:var(--ink2);margin-bottom:4px}
+.field{flex:1 1 140px;min-width:0}
+.field.wide{flex:2 1 220px}
+input[type=text],input[type=email],input[type=number],select,textarea{width:100%;font:inherit;font-size:14px;padding:9px 10px;border:1px solid var(--line2);border-radius:9px;background:#fff;color:var(--ink);min-width:0}
+input[type=range]{width:100%;accent-color:var(--accent);min-height:24px}
+input:focus-visible,button:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button{font:inherit;font-weight:800;border-radius:10px;border:1px solid var(--line2);background:#fff;color:var(--ink);padding:9px 13px;cursor:pointer;min-height:42px}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+button.primary:hover{background:var(--accent2)}
+button.ghost{background:#fff}
+button.sm{min-height:32px;padding:4px 9px;font-size:12px;font-weight:800;border-radius:8px}
+button.big{min-height:46px;padding:11px 18px;font-size:14.5px}
+button:active{transform:translateY(1px)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.hint{font-size:11.5px;color:var(--muted);line-height:1.6;margin:7px 0 0}
+.hint b{color:var(--ink2)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.chip{font:inherit;font-size:12.5px;font-weight:800;border:1px solid var(--line2);background:#fff;border-radius:999px;padding:7px 12px;cursor:pointer;min-height:36px;color:var(--ink)}
+.chip:hover{border-color:var(--accent)}
+.chip.on{background:#eaf1fc;border-color:var(--accent);color:var(--accent)}
+.filechip{display:inline-flex;align-items:center;cursor:pointer;margin:0;background:#fff;border:1px solid var(--line2);border-radius:999px;padding:7px 12px;font-size:12.5px;font-weight:800;min-height:36px}
+.filechip input{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.kpi{border:1px solid var(--line);border-radius:11px;padding:9px 10px;min-width:0;background:#fff}
+.kpi span{display:block;font-size:11px;color:var(--muted);font-weight:800}
+.kpi b{display:block;font-size:16.5px;font-variant-numeric:tabular-nums;letter-spacing:-.02em;margin-top:1px}
+.kpi i{display:block;font-style:normal;font-size:10.5px;color:var(--muted);line-height:1.4;margin-top:2px}
+.kpi.hero{background:#17315a;border-color:#17315a;color:#fff}
+.kpi.hero span,.kpi.hero i{color:#b9cdea}
+.kpi.hero b{color:#fff}
+.badge{display:inline-block;font-size:10.5px;font-weight:900;border-radius:999px;padding:2px 7px;white-space:nowrap}
+.badge.ok{background:var(--okbg);color:var(--ok)}
+.badge.warn{background:var(--warnbg);color:var(--warn)}
+.badge.bad{background:var(--badbg);color:var(--bad)}
+.badge.info{background:var(--infobg);color:var(--info)}
+.badge.mute{background:#eef2f7;color:var(--muted)}
+.empty{padding:18px 10px;color:var(--muted);font-size:12.5px;line-height:1.75;text-align:center;border:1.5px dashed var(--line2);border-radius:12px;margin-top:10px;background:#fafcfe}
+.empty b{color:var(--ink2)}
+.drop{margin-top:8px;border:1.5px dashed #b9c9dc;border-radius:12px;background:#f7fafd;padding:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.drop.hot{border-color:var(--accent);background:#eaf1fc}
+.drop .filechip{background:var(--accent);border-color:var(--accent);color:#fff;font-size:13px;padding:9px 15px;min-height:42px}
+.drop .drop-note{font-size:12px;color:var(--muted);font-weight:700;line-height:1.5}
+.filelist{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.fitem{display:flex;gap:8px;align-items:center;flex-wrap:wrap;border:1px solid var(--line);border-radius:10px;background:#fbfdff;padding:7px 10px;font-size:12.5px;min-width:0}
+.fitem .fname{font-weight:800;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1 1 160px}
+.fitem.err{border-color:#f0a39a;background:#fff7f6}
+.pgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin-top:10px}
+.pgcard{border:1px solid var(--line);border-radius:11px;background:#fbfdff;padding:7px;min-width:0;cursor:grab}
+.pgcard.dragging{opacity:.4}
+.pgcard.dragover{outline:2px dashed var(--accent);outline-offset:1px}
+.pgcard.off{background:#f1f4f9;border-style:dashed}
+.pgcard.off canvas{opacity:.38}
+.pthumbwrap{position:relative;border:1px solid var(--line);border-radius:8px;background:#eef2f7;overflow:hidden;aspect-ratio:4/5}
+canvas.pthumb{display:block;width:100%;height:100%}
+.pseq{position:absolute;left:5px;top:5px;background:#17315a;color:#fff;font-size:10.5px;font-weight:900;border-radius:999px;padding:1px 7px;line-height:1.5}
+.pgcard.off .pseq{background:#8a99ab}
+.prot{position:absolute;right:5px;top:5px;background:#e8f1fb;color:var(--accent);font-size:10px;font-weight:900;border-radius:999px;padding:1px 6px;line-height:1.5}
+.psrc{font-size:10.5px;color:var(--muted);font-weight:700;line-height:1.4;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pctl{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin-top:5px}
+.pctl button{min-height:30px;padding:2px 0;font-size:12px;border-radius:7px}
+.pctl button.sp2{grid-column:span 2}
+.pctl button.sp3{grid-column:span 3}
+.pctl button[data-act=toggle]{grid-column:1/-1;font-weight:900}
+.outbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.prevbox{margin-top:10px;background:#f3f8fd;border:1px solid #bdd3ee;border-radius:11px;padding:10px 12px;font-size:12.5px;line-height:1.65;color:var(--ink2)}
+.prevbox b{color:var(--ink)}
+.savebox{margin-top:12px;background:#17315a;border-radius:13px;padding:14px;color:#fff}
+.savebox h3{margin:0 0 6px;color:#fff;font-size:14px}
+.savebox .sum{font-size:12.5px;color:#c9dcf5;line-height:1.65;margin:0 0 10px}
+.savebox .sum b{color:#fff}
+.savebox button.primary{background:#fff;border-color:#fff;color:#12305c;width:100%}
+.savebox button.primary:hover{background:#eef4fc}
+.savebox .savenote{font-size:11px;color:#9fc3f2;line-height:1.55;margin:8px 0 0}
+.splitbox{margin-top:8px}
+.splitrow{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}
+.splitrow .field{flex:1 1 220px}
+#splitInfo{margin-top:7px;font-size:12px;font-weight:700;color:var(--accent)}
+#splitInfo.err{color:var(--bad)}
+.wmchips{margin-top:6px}
+.rangewrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:6px}
+.rangewrap .field label{display:flex;justify-content:space-between;gap:6px}
+.rangewrap output{font-size:11px;font-weight:900;color:var(--accent)}
+.checkline{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;color:var(--ink);margin:2px 0 4px;cursor:pointer}
+.checkline input{width:18px;height:18px;accent-color:var(--accent)}
+.tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:11px;background:#fff}
+table.metatbl{width:100%;border-collapse:collapse;font-size:11.5px;min-width:720px}
+table.metatbl th,table.metatbl td{padding:6px 7px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;line-height:1.45}
+table.metatbl th{background:#f7fafd;font-size:10.5px;color:var(--muted);font-weight:800;white-space:nowrap}
+table.metatbl tr:last-child td{border-bottom:0}
+table.metatbl td.mfile{font-weight:800;min-width:120px;max-width:200px}
+table.metatbl td.mfile .msize{display:block;font-weight:600;color:var(--muted);font-size:10.5px}
+table.metatbl .mno{color:#9fb0c4}
+table.metatbl td.mempty{text-align:center;color:var(--muted);padding:14px 10px}
+.sizebox{margin-top:9px;background:#f3f8fd;border:1px solid #bdd3ee;border-radius:11px;padding:9px 12px;font-size:12.5px;line-height:1.65;color:var(--ink2)}
+.sizebox b{color:var(--ink)}
+.sizebox .good{color:var(--ok)}
+.sizebox .bad{color:var(--bad)}
+#metaSummary{margin-top:8px;font-size:12px;font-weight:700;color:var(--ink2);line-height:1.6}
+.faq dl{margin:0}
+.faq dt{font-size:13px;font-weight:900;margin-top:10px}
+.faq dd{margin:3px 0 0;font-size:12px;color:var(--ink2);line-height:1.65}
+table.cmp{width:100%;border-collapse:collapse;font-size:12px}
+table.cmp th,table.cmp td{padding:6px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+table.cmp th{font-size:11px;color:var(--muted);font-weight:800;background:#f7fafd}
+table.cmp td:nth-child(2),table.cmp td:nth-child(3),table.cmp th:nth-child(2),table.cmp th:nth-child(3){text-align:center}
+.buycard{border-color:#b9d0ee;background:#f7fbff}
+.buycard ul{margin:0 0 10px;padding-left:18px;font-size:12.5px;line-height:1.75;color:var(--ink2)}
+.buybtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:#1d4ed8;border:1px solid #1d4ed8;color:#fff !important;font-weight:900;font-size:13px;text-decoration:none;border-radius:10px;padding:9px 14px;min-height:42px;white-space:nowrap}
+.buybtn:hover{background:#1e3a8a}
+.buybtn.sm{min-height:34px;padding:5px 11px;font-size:12px;border-radius:8px}
+.buybtn.big{min-height:48px;padding:12px 20px;font-size:15px}
+.buycard .hint{margin-top:8px}
+#toast{position:fixed;left:50%;bottom:18px;transform:translate(-50%,20px);background:#0f1b2d;color:#fff;font-size:13px;font-weight:700;padding:11px 15px;border-radius:11px;opacity:0;pointer-events:none;transition:.22s;max-width:92vw;text-align:center;z-index:99;line-height:1.5}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+.demo-banner{display:none;background:#fff7e6;border:1px solid #e8b04a;color:#7a4b00;border-radius:12px;padding:11px 14px;font-size:13px;font-weight:700;line-height:1.6;margin:14px 0 0;align-items:center;gap:10px;flex-wrap:wrap}
+body.demo .demo-banner{display:flex}
+.demo-banner b{color:#5a3d04}
+.demo-banner .buybtn{margin-left:auto}
+@media(max-width:980px){
+  .layout{grid-template-columns:minmax(0,1fr)}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:640px){
+  .why{display:none}
+  .quickstart{display:none}
+  header.top{padding:12px 12px 10px}
+  header.top h1{font-size:17px;margin:6px 0 4px}
+  .lead{font-size:12px;line-height:1.55}
+  .disc{font-size:11px}
+  .toprow{margin-top:8px}
+  .kpi b{font-size:15px}
+  .pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rangewrap{grid-template-columns:minmax(0,1fr)}
+  .demo-banner .buybtn{margin-left:0;width:100%}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="brandline"><span class="brandlogo"><img class="elloo" src="data:image/webp;base64,UklGRmwFAABXRUJQVlA4IGAFAACwJACdASqgAKAAPj0ci0OiIaEVTByoIAPEs4ULZCFhS6EcX2V5ZC1wE7MPos28fmf84P03f6r0wOqb3oxwVpANSTCia5bNJ3yv9ZiHb5YCHebEgXGBv5L9Eh4qp0KRAFfZg9kJ/1RWGiQki5ioZ82l3qeFVq7tA0go7y6RIe15pjbNUThivSFECaRoSTqmtt3zFzbvb9ztrkP1OKWDhu9/y0hUMVpQ8QHAWqgMIgPHWmBC0xujz69FnaEoiC+5pBqEjUO9mn4vWjRb+yyCiLvvZ3Qt7IxXbvDVKPT/AM4nGfpKOk2GDpXyQWsDtEJvZW2Z9bzFVn6OFmEIXntB8TnnvnprKnzDIaWm8U/j+okGoqQMQgb0FyZ07FgrGDjRCvbOwkOZejy4vDkaNDXgAAD+/79AHDDTnJy3nz5SPYcjgg+cndcdAjb+rCCjHux8gb4wn029lvnl+UFDFqjzlTmywx4Glu+HAEAfjneIaECtndlchG/nS1cULvoFEV6U89a+52nK0J+QgyJIihBmobeRqPM0BfcIOx1iuxRhYQCybqd6+U4MvUTYXZpKwoLRQjFKW7h1nTurScEyojWLhSKg9kQ7oluZQgbcxkCjtF4WE4TdgPbhGUCXoGR2j2mYfiH7odb/Og4u6L25y1nXBGac3F9YfgnlFoKv53CDaqeUxxVS1U8vWz7zDiwfHPPzHX8Tw+Gc//dIV9GH/OXeUSL/JtB1+DOdtuI/FRZq7jbwv9u7Vdm3+lh9Olsq4nXobBOrjGWg+Gb/9ZJ8rmbTGKjNbeenVLEcnBYdZZ4K2Hj5EDwr24aP0fprlATVh+3fo2ovfuVDnwI00aXdvkCRtbBLXXuBrhtKYQ5ilpVQSb5hmJnjEinVybCYrsWIL8DnrmvLhZmY0eJqauuMNKGxPSCLM2HuWiCu1jQ3YZeGVU79epbN3xqK/JW+FzxX4AdjwMI934KP1SZ+Ym6uyTm2vx72f0AzOK9hscnvWhJPM8UYoGUFlRlDuLYf4OhmrR4H2MGxfXwQ3gYl6HX+kcOrdSvFXriHEPH9io6812U1YZqgGd4b7Ek/RHgKXiNchlezrDOzinZWjnuN1VJndMREQ58gbYxJTCDDLJfTuatINWfPzYGxzCEs4UmhfcXNK1/vDA/rfKo3rQp4RbEOJUJcSYR62uPLMYCneaFDdtAWQuGdy1L0sbf7ofXy+IBhxVa3sq0Hf5z3KaFbhYeUsAnT9BP9iWdE+q6DOXu8772y/L3qvcsoY27sp3wujDuMzONAnct4SjKFeYDZ8tioyDE22D3j5Luoe8RDCcjAMxurHLgFC3JrQ5CEB4AQY0ZCL+Xo+BUbblKt2OCxPNomBtK1600+UWA9ia1KVKx0ET1sa4hb3EMnYH5fy76SLsh44KbVX39IxBkEc7ZQC09gGZbGh7EtQOY6QpQrxG3+gkvQgCf68yeHROmBTzK2N/u9YSRWArOeZsWDcri+9UU+/TZv0C5Y1iYnlLBl3+Ha+lvdcAlw6CgO/90dfPllUoOit55BtLUbKW4OdcTwJ16pahW5ds3JoKjHOBFYkn8RoJ5mDw8WaXeQONShwbEEQ0fSMOQKLrwL9F4NXOU9MZ1nNEXKxcZTq5WwOiMnQQp1JLWq2nKCMesy+av2N73bRM0qukDo9qTxfLfsjOzp5dwkYlqj4igTw4UPtNGBGMxtRiW9nAUCPxndw6AxcSzVMa6tAsETeveN3BDdtBO362JNiKuBOkf6v8eaz06pF9Wr25x6ReXAm5IDSiXb3uVT+6a9qfzuxCgiXCJR44SW3qoOaH+kSySBQjbBcsgtydsT1d1FAAAAAA==" alt="Elloo" width="40" height="40" style="width:40px;height:40px;border-radius:8px;background:#fff;padding:2px;object-fit:contain;display:inline-block;vertical-align:middle;"></span><span class="brand">LocalPDF Studio</span><span class="branden">100% OFFLINE · ZERO UPLOAD</span><span class="ver">v1.0</span></div>
+  <h1>Merge, split, rotate &amp; watermark PDFs — without uploading a single byte</h1>
+  <p class="lead">Stop sending contracts, IDs, bank statements and tax forms to $9–$15/month cloud PDF sites. Open this one HTML file and <b>merge PDFs</b>, <b>extract page ranges</b> (1-3, 5, 8-10 · odd/even), <b>reorder pages by drag or arrows</b>, <b>rotate 90° / 180°</b>, <b>turn JPG/PNG photos into A4 or US Letter PDFs</b>, <b>stamp CONFIDENTIAL / DRAFT / COPY watermarks</b>, and <b>inspect &amp; strip document metadata</b> — all inside your own browser. No install, no sign-up, <b>not one byte leaves your computer.</b></p>
+  <div class="toprow">
+    <button class="primary big" id="sample" type="button">Load sample PDFs</button>
+    <span class="privacy">100% browser-local · 0 uploads</span>
+    <span class="privacy net" id="netBadge">External requests: 0</span>
+  </div>
+  <div class="quickstart"><b>10-second tour</b>① Drop PDFs, JPGs or PNGs (or pick them) → ② On each page card: ↺ ↻ 180° rotate · ← → move or drag the card · Exclude → ③ Type <b>1-3, 5</b> in [Split &amp; extract] → ④ Pick <b>CONFIDENTIAL</b> in [Watermark] → ⑤ [Save included pages as PDF]. Section 3 shows every PDF's Title / Author / Producer and strips them on save.</div>
+  <div class="why" aria-label="LocalPDF Studio promises">
+    <div><b>Zero uploads</b><span>No CDN, fonts or server calls exist in the code — it works with the internet unplugged</span></div>
+    <div><b>Page-level editing</b><span>Thumbnails · rotate 90°/180° · reorder by drag or arrows · exclude/restore</span></div>
+    <div><b>Merge · split · extract</b><span>1-3, 5, 8-10 ranges or odd/even pages saved into a new PDF</span></div>
+    <div><b>Watermark &amp; sanitizer</b><span>CONFIDENTIAL / DRAFT / COPY stamps + metadata inspector that removes Title, Author, Producer</span></div>
+  </div>
+  <p class="disc" id="discTop">This tool is a document utility. Password-protected (encrypted) PDFs are not supported. Originals are never uploaded or overwritten — output is always saved as a new file downloaded by your browser.</p>
+</div></header>
+
+<div class="wrap">
+<!--DEMO-ONLY-->
+  <script>
+  window.__LPS_DEMO_MSG__={
+    autoWm:"TRIAL VERSION — LocalPDF Studio · full version removes this",
+    wmShort:"trial watermark",
+    trialPreview:"a red trial watermark is added to every page",
+    maxFilesNote:"Trial: up to 2 files",
+    files:"Trial version accepts up to 2 files (full version: unlimited · $12 one-time)",
+    pages:"Trial version loads up to 5 pages — only the first 5 pages were loaded (full version: unlimited · $12 one-time)",
+    nopages:"Nothing to save — load a PDF or image first",
+    sample:"Loaded 2 sample PDFs (5 pages) — try rotate, reorder, exclude, watermark and the metadata inspector"
+  };
+  </script>
+  <div class="demo-banner" id="demoBanner">
+    <span><b>Trial version</b> — load up to <b>2 files · 5 pages</b>; every saved PDF carries a <b>trial watermark</b>. <b>LocalPDF Studio</b> is <b>$12 one-time</b>: unlimited files &amp; pages, your own watermark only.</span>
+    <a class="buybtn" id="buyLink" href="https://buy.polar.sh/polar_cl_qBf2UlUkMNubBfwGtsKW6uk4U3ORsEvUcz2Oj1m6bLV" target="_blank" rel="noopener">Buy LocalPDF Studio — $12 →</a>
+  </div>
+
+<div id="bundleBar" style="margin-top:8px;padding:10px 12px;border:1px solid #bfe3d4;background:#f1fbf6;color:#0f3d33;border-radius:10px;font-size:12.5px;line-height:1.65"><b>Runs right in your browser — no install. One-time payment, yours for life.</b><span style="display:block;margin-top:3px">Save with a bundle: <a href="https://buy.polar.sh/polar_cl_hwjOWjnWm9XqFWCxZoffIaKJJTDVMaNfP0ITd0QUhzO" target="_blank" rel="noopener" style="font-weight:800;color:#0e5b48">Solo Founder Pack (G1–G5) — $39</a> (save $30) · <a href="https://buy.polar.sh/polar_cl_jP7HaB1ShwvK5AHg51olHJEXlbRv0GqgiQFe12wY1bP" target="_blank" rel="noopener" style="font-weight:800;color:#0e5b48">Creator &amp; Maker Pack (G6–G10) — $35</a> (save $19)</span></div>
+<!--/DEMO-ONLY-->
+
+  <!-- ================= FILES & PAGE EDITOR ================= -->
+  <section class="card" id="editorCard">
+    <h2>1 · Load files &amp; edit pages</h2>
+    <p class="sub">Drop any number of PDFs, JPGs and PNGs at once. On every page card: <b>↺ ↻ rotate 90° · 180° flip · ← → move or drag the card · Exclude/Include</b>. Cards are saved in reading order (left to right, top to bottom) as one new PDF.</p>
+    <div class="drop" id="dropZone">
+      <label class="filechip big" for="fileInput">Choose PDF · images<input id="fileInput" type="file" accept="application/pdf,.pdf,image/jpeg,image/png,.jpg,.jpeg,.png" multiple></label>
+      <span class="drop-note">or drop PDF · JPG · PNG files here (multiple files allowed)</span>
+    </div>
+    <div class="kpis" id="kpis" style="margin-top:10px"></div>
+    <div class="filelist" id="fileList"></div>
+    <div class="pgrid" id="pageGrid"></div>
+    <div class="outbar">
+      <button type="button" class="ghost sm" id="btnAllOn">Include all</button>
+      <button type="button" class="ghost sm" id="btnAllOff">Exclude all</button>
+      <button type="button" class="ghost sm" id="btnReset">Reset all (click twice)</button>
+      <span class="hint" style="margin:0 0 0 4px">The number on a thumbnail = page order in the saved PDF (excluded pages are skipped). Drag a card to reorder.</span>
+    </div>
+    <p class="hint" id="editorHint">Files are read only in this browser's memory and disappear when you refresh. Password-protected (encrypted) PDFs are not supported.</p>
+  </section>
+
+  <!-- ================= SAVE OPTIONS ================= -->
+  <section class="card" id="optionsCard">
+    <h2>2 · Save options — images, watermark, metadata</h2>
+    <div class="layout">
+      <div class="col-l">
+        <h3>① Images (JPG/PNG) → PDF pages</h3>
+        <div class="row">
+          <div class="field"><label for="imgSize">Image page size</label>
+            <select id="imgSize">
+              <option value="a4p">A4 portrait (210×297 mm)</option>
+              <option value="a4l">A4 landscape (297×210 mm)</option>
+              <option value="letterp">US Letter portrait (8.5×11 in)</option>
+              <option value="letterl">US Letter landscape (11×8.5 in)</option>
+              <option value="auto">Match the image size</option>
+            </select>
+          </div>
+          <div class="field"><label for="imgMargin">Margin</label>
+            <select id="imgMargin">
+              <option value="0">0 mm (full bleed)</option>
+              <option value="10" selected>10 mm (default)</option>
+              <option value="15">15 mm</option>
+              <option value="20">20 mm</option>
+            </select>
+          </div>
+        </div>
+        <p class="hint">Photos and scans are centred on each page with these settings. Rotate a card with ↺ ↻ or 180°.</p>
+
+        <h3>② Watermark &amp; stamp (added to every page of the saved PDF)</h3>
+        <label class="checkline" for="wmOn"><input type="checkbox" id="wmOn" checked> Stamp a watermark when saving</label>
+        <div class="chips wmchips" id="wmPresets" aria-label="Watermark text presets">
+          <button type="button" class="chip" data-wm="CONFIDENTIAL">CONFIDENTIAL</button>
+          <button type="button" class="chip" data-wm="DRAFT">DRAFT</button>
+          <button type="button" class="chip" data-wm="COPY">COPY</button>
+          <button type="button" class="chip" data-wm="SAMPLE">SAMPLE</button>
+          <button type="button" class="chip" data-wm="VOID">VOID</button>
+          <button type="button" class="chip" data-wm="INTERNAL">INTERNAL</button>
+        </div>
+        <div class="row" style="margin-top:8px">
+          <div class="field wide"><label for="wmText">Watermark text (max 30 characters)</label><input id="wmText" type="text" maxlength="30" value="CONFIDENTIAL" placeholder="e.g. CONFIDENTIAL / DRAFT / COPY" autocomplete="off"></div>
+          <div class="field"><label for="wmColor">Colour</label>
+            <select id="wmColor">
+              <option value="#111111">Black</option>
+              <option value="#666666">Gray</option>
+              <option value="#c0392b">Red</option>
+              <option value="#1d4f91">Blue</option>
+            </select>
+          </div>
+        </div>
+        <div class="rangewrap">
+          <div class="field"><label for="wmOpacity">Opacity <output id="wmOpacityVal">22%</output></label><input id="wmOpacity" type="range" min="5" max="100" step="1" value="22"></div>
+          <div class="field"><label for="wmSize">Size <output id="wmSizeVal">60%</output></label><input id="wmSize" type="range" min="20" max="100" step="1" value="60"></div>
+          <div class="field"><label for="wmAngle">Angle <output id="wmAngleVal">35°</output></label><input id="wmAngle" type="range" min="-90" max="90" step="5" value="35"></div>
+        </div>
+        <div class="prevbox" id="wmPreview" aria-live="polite"></div>
+
+        <h3>③ Document metadata sanitizer</h3>
+        <label class="checkline" for="stripMeta"><input type="checkbox" id="stripMeta" checked> Remove metadata on save — Title, Author, Producer, Creator, Subject, Keywords and XMP</label>
+        <p class="hint">The <b>inspector in section 3</b> shows what each loaded PDF says about itself. With this on, the saved PDF carries only a neutral Producer/Creator line and usually gets smaller. Turn it off to keep the first loaded PDF's metadata.</p>
+      </div>
+      <div class="col-r">
+        <div class="savebox">
+          <h3>④ Save PDF</h3>
+          <p class="sum" id="saveSummary">No pages loaded yet.</p>
+          <button type="button" class="primary big" id="btnSave">Save included pages as PDF</button>
+          <p class="savenote" id="saveInfo">Clicking Save builds a new PDF in the card order and downloads it. Your original files are never modified.</p>
+          <p class="savenote" id="lastSaveNote" style="display:none"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= METADATA INSPECTOR ================= -->
+  <section class="card" id="metaCard">
+    <h2>3 · Metadata inspector &amp; sanitizer</h2>
+    <p class="sub">See exactly what each loaded PDF says about itself — <b>Title, Author, Producer, Creator, Subject, Keywords, dates and XMP</b> — then compare the size of your saved PDF against the originals.</p>
+    <div class="tblwrap">
+      <table class="metatbl" id="metaTable">
+        <thead><tr><th>File</th><th>Title</th><th>Author</th><th>Producer · Creator</th><th>Subject · Keywords</th><th>Created · Modified</th><th>XMP</th></tr></thead>
+        <tbody id="metaBody"><tr><td class="mempty" colspan="7">Load a PDF to inspect its document properties.</td></tr></tbody>
+      </table>
+    </div>
+    <p id="metaSummary">Load a PDF to inspect its document properties.</p>
+    <div class="sizebox" id="sizeCompare">Save a PDF to compare the output size with the loaded originals.</div>
+  </section>
+
+  <!-- ================= SPLIT & EXTRACT ================= -->
+  <section class="card" id="splitCard">
+    <h2>4 · Split &amp; extract pages</h2>
+    <p class="sub">Numbers refer to the <b>included pages</b> above, starting at 1. Example: <b>1-3, 5, 8-10</b> → pages 1, 2, 3, 5, 8, 9, 10. The watermark and metadata settings above apply to these PDFs too.</p>
+    <div class="splitbox">
+      <div class="splitrow">
+        <div class="field"><label for="splitRange">Page range to extract</label><input id="splitRange" type="text" placeholder="e.g. 1-3, 5, 8-10" autocomplete="off"></div>
+        <button type="button" class="primary" id="btnSplitRange">Save selected range</button>
+      </div>
+      <div class="outbar">
+        <button type="button" class="ghost" id="btnSplitOdd">Save odd pages only</button>
+        <button type="button" class="ghost" id="btnSplitEven">Save even pages only</button>
+        <button type="button" class="ghost sm" id="btnSplitClear">Clear input</button>
+      </div>
+      <div id="splitInfo" aria-live="polite">Load pages to see which pages will be extracted.</div>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="card faq" id="faqCard">
+    <h2>FAQ · using it safely</h2>
+    <dl>
+      <dt>Q. Does any file really stay on my computer?</dt>
+      <dd>Yes. This file contains <b>no code that sends data out — no network requests (fetch, XHR, beacon), external script, font or CDN.</b> Files are read in browser memory only, and PDF building happens on this computer. The <b>External requests: 0</b> badge counts real network resource requests. It keeps working with the internet unplugged.</dd>
+      <dt>Q. Which PDFs are supported?</dt>
+      <dd>Standard PDF 1.4–1.7 documents (government forms, Word/Excel exports, scanned image PDFs). <b>Password-protected (encrypted) PDFs</b> are not supported — they are listed as errors and left out of the saved PDF.</dd>
+      <dt>Q. How is the watermark drawn?</dt>
+      <dd>Your text is turned into a 1-bit transparent mask and overlaid on top of each page at the chosen opacity, size, angle and colour. The original text underneath is kept. Adjust everything in section 2.</dd>
+      <dt>Q. How do rotation, order and exclusion work?</dt>
+      <dd>The card order is the saved order — use ← → or drag a card. Rotations (90° / 180°) are stored in each PDF page's rotation value, and excluded pages are left out of the saved file.</dd>
+      <dt>Q. What exactly does the metadata sanitizer remove?</dt>
+      <dd>The Title, Author, Subject, Keywords, Creator, Producer, CreationDate and ModDate entries in the document Info dictionary, plus any XMP metadata stream. With the checkbox off, the first loaded PDF's metadata is written to the output instead.</dd>
+      <dt>Q. How large can my PDFs be?</dt>
+      <dd>Tens of pages and tens of MB work fine; very large documents depend on your browser memory. Close other tabs for huge files. The app itself is a single HTML file about 100 KB.</dd>
+    </dl>
+  </section>
+
+<!--DEMO-ONLY-->
+  <section class="card" id="compareCard">
+    <h2>Trial vs full version</h2>
+    <div class="tblwrap">
+      <table class="cmp">
+        <thead><tr><th>Feature</th><th>Trial (this page)</th><th>Full version — $12 one-time</th></tr></thead>
+        <tbody>
+          <tr><td>Files you can load</td><td>2 files</td><td>Unlimited</td></tr>
+          <tr><td>Pages</td><td>Up to 5 pages</td><td>Unlimited</td></tr>
+          <tr><td>Watermark</td><td>Your watermark + <b>trial watermark</b></td><td>Your watermark only (turn it off for none)</td></tr>
+          <tr><td>Merge · split · extract · rotate · reorder</td><td>Within trial limits</td><td>Unlimited</td></tr>
+          <tr><td>Images → A4 / US Letter PDF</td><td>Yes</td><td>Yes</td></tr>
+          <tr><td>Metadata inspector &amp; sanitizer</td><td>Yes</td><td>Yes</td></tr>
+          <tr><td>Server upload</td><td>0</td><td>0</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="hint" style="margin-top:8px">Full version is a <b>$12 one-time</b> purchase with lifetime updates — no subscription. <a href="#buy" style="color:var(--accent);font-weight:900">Get the full version →</a></p>
+  </section>
+
+  <section class="card buycard" id="buy">
+    <h2>LocalPDF Studio — $12 one-time</h2>
+    <p class="sublogo"><img class="elloo" src="data:image/webp;base64,UklGRmwFAABXRUJQVlA4IGAFAACwJACdASqgAKAAPj0ci0OiIaEVTByoIAPEs4ULZCFhS6EcX2V5ZC1wE7MPos28fmf84P03f6r0wOqb3oxwVpANSTCia5bNJ3yv9ZiHb5YCHebEgXGBv5L9Eh4qp0KRAFfZg9kJ/1RWGiQki5ioZ82l3qeFVq7tA0go7y6RIe15pjbNUThivSFECaRoSTqmtt3zFzbvb9ztrkP1OKWDhu9/y0hUMVpQ8QHAWqgMIgPHWmBC0xujz69FnaEoiC+5pBqEjUO9mn4vWjRb+yyCiLvvZ3Qt7IxXbvDVKPT/AM4nGfpKOk2GDpXyQWsDtEJvZW2Z9bzFVn6OFmEIXntB8TnnvnprKnzDIaWm8U/j+okGoqQMQgb0FyZ07FgrGDjRCvbOwkOZejy4vDkaNDXgAAD+/79AHDDTnJy3nz5SPYcjgg+cndcdAjb+rCCjHux8gb4wn029lvnl+UFDFqjzlTmywx4Glu+HAEAfjneIaECtndlchG/nS1cULvoFEV6U89a+52nK0J+QgyJIihBmobeRqPM0BfcIOx1iuxRhYQCybqd6+U4MvUTYXZpKwoLRQjFKW7h1nTurScEyojWLhSKg9kQ7oluZQgbcxkCjtF4WE4TdgPbhGUCXoGR2j2mYfiH7odb/Og4u6L25y1nXBGac3F9YfgnlFoKv53CDaqeUxxVS1U8vWz7zDiwfHPPzHX8Tw+Gc//dIV9GH/OXeUSL/JtB1+DOdtuI/FRZq7jbwv9u7Vdm3+lh9Olsq4nXobBOrjGWg+Gb/9ZJ8rmbTGKjNbeenVLEcnBYdZZ4K2Hj5EDwr24aP0fprlATVh+3fo2ovfuVDnwI00aXdvkCRtbBLXXuBrhtKYQ5ilpVQSb5hmJnjEinVybCYrsWIL8DnrmvLhZmY0eJqauuMNKGxPSCLM2HuWiCu1jQ3YZeGVU79epbN3xqK/JW+FzxX4AdjwMI934KP1SZ+Ym6uyTm2vx72f0AzOK9hscnvWhJPM8UYoGUFlRlDuLYf4OhmrR4H2MGxfXwQ3gYl6HX+kcOrdSvFXriHEPH9io6812U1YZqgGd4b7Ek/RHgKXiNchlezrDOzinZWjnuN1VJndMREQ58gbYxJTCDDLJfTuatINWfPzYGxzCEs4UmhfcXNK1/vDA/rfKo3rQp4RbEOJUJcSYR62uPLMYCneaFDdtAWQuGdy1L0sbf7ofXy+IBhxVa3sq0Hf5z3KaFbhYeUsAnT9BP9iWdE+q6DOXu8772y/L3qvcsoY27sp3wujDuMzONAnct4SjKFeYDZ8tioyDE22D3j5Luoe8RDCcjAMxurHLgFC3JrQ5CEB4AQY0ZCL+Xo+BUbblKt2OCxPNomBtK1600+UWA9ia1KVKx0ET1sa4hb3EMnYH5fy76SLsh44KbVX39IxBkEc7ZQC09gGZbGh7EtQOY6QpQrxG3+gkvQgCf68yeHROmBTzK2N/u9YSRWArOeZsWDcri+9UU+/TZv0C5Y1iYnlLBl3+Ha+lvdcAlw6CgO/90dfPllUoOit55BtLUbKW4OdcTwJ16pahW5ds3JoKjHOBFYkn8RoJ5mDw8WaXeQONShwbEEQ0fSMOQKLrwL9F4NXOU9MZ1nNEXKxcZTq5WwOiMnQQp1JLWq2nKCMesy+av2N73bRM0qukDo9qTxfLfsjOzp5dwkYlqj4igTw4UPtNGBGMxtRiW9nAUCPxndw6AxcSzVMa6tAsETeveN3BDdtBO362JNiKuBOkf6v8eaz06pF9Wr25x6ReXAm5IDSiXb3uVT+6a9qfzuxCgiXCJR44SW3qoOaH+kSySBQjbBcsgtydsT1d1FAAAAAA==" alt="Elloo" width="64" height="64" style="width:64px;height:64px;border-radius:8px;background:#fff;padding:2px;object-fit:contain;display:inline-block;vertical-align:middle;"> <span>Elloo says: one file, zero uploads, your documents stay yours.</span></p>
+    <ul>
+      <li>Unlimited files and pages — merge, split, extract, reorder, rotate.</li>
+      <li>No trial watermark; only the watermark you choose, or none.</li>
+      <li>JPG/PNG → A4 or US Letter PDF pages, metadata inspector &amp; sanitizer.</li>
+      <li>One single HTML file — no install, no account, no internet connection, no server uploads. Works offline forever.</li>
+    </ul>
+    <a class="buybtn big" id="buyCta" href="https://buy.polar.sh/polar_cl_qBf2UlUkMNubBfwGtsKW6uk4U3ORsEvUcz2Oj1m6bLV" target="_blank" rel="noopener">Buy LocalPDF Studio — $12 →</a>
+    <p class="hint">Secure checkout and instant download via Polar. After payment Polar shows your download link and emails a copy — save <b>index.html</b> and open it in any browser (double-click it).</p>
+  </section>
+<!--/DEMO-ONLY-->
+
+  <p class="disc" id="discBottom">Every step runs <b>inside this browser only</b>; files are never sent to a server. Saved PDFs download as new files and the originals stay untouched. Closing the browser tab clears the loaded page list — load the original files again to repeat a job.</p>
+</div>
+
+<!--TB-FUNNEL-->
+<section class="tbf" id="tbFunnel" aria-label="Full version">
+<style>
+.tbf{max-width:1120px;margin:18px auto 0;padding:0 12px 8px;font-family:inherit;color:#0f1b2d;line-height:1.6;text-align:left}
+.tbf *{box-sizing:border-box}
+.tbf-card{border:1px solid #d9e3ee;border-radius:16px;background:#ffffff;padding:18px 16px;box-shadow:0 8px 22px rgba(15,27,45,.06)}
+.tbf-kicker{display:inline-block;font-size:12px;font-weight:800;color:#0e5b48;background:#e8f7f0;border:1px solid #bfe3d4;border-radius:999px;padding:4px 10px;margin:0 0 10px}
+.tbf h2{font-size:20px;line-height:1.3;margin:0 0 6px;letter-spacing:-.02em;color:#0f1b2d}
+.tbf-sub{font-size:13.5px;color:#475569;margin:0 0 12px}
+.tbf-trust{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:0;margin:0 0 14px}
+.tbf-trust li{font-size:12.5px;font-weight:700;color:#0f1b2d;background:#f3f7fb;border:1px solid #dbe5f0;border-radius:10px;padding:8px 10px;min-width:0;word-break:keep-all}
+.tbf-cmp{width:100%;border-collapse:collapse;margin:0 0 14px;font-size:12.5px;table-layout:fixed}
+.tbf-cmp th,.tbf-cmp td{border:1px solid #dbe5f0;padding:8px 8px;text-align:left;vertical-align:top;word-break:keep-all;overflow-wrap:anywhere}
+.tbf-cmp thead th{background:#f3f7fb;font-size:12px}
+.tbf-cmp th:first-child{width:24%}
+.tbf-cmp .win{background:#f1fbf6;font-weight:800;color:#0e5b48}
+.tbf-btns{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 8px}
+.tbf-btns a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 18px;border-radius:12px;font-size:14.5px;font-weight:900;text-decoration:none;text-align:center;line-height:1.35}
+.tbf-buy{flex:1 1 260px;background:#0e5b48;color:#ffffff !important}
+.tbf-alt{flex:1 1 160px;border:1px solid #c2d0dd;background:#ffffff;color:#0f1b2d !important}
+.tbf-note{font-size:11.5px;color:#64748b;margin:0}
+.tbf-faq{margin:14px 0 0;border-top:1px dashed #d9e3ee;padding-top:12px}
+.tbf-faq h3{font-size:15px;margin:0 0 6px;color:#0f1b2d}
+.tbf-faq details{border:1px solid #dbe5f0;border-radius:10px;padding:10px 12px;margin:6px 0;background:#fbfdff}
+.tbf-faq summary{font-size:13px;font-weight:800;cursor:pointer;color:#0f1b2d}
+.tbf-faq details p{font-size:12.5px;color:#475569;margin:6px 0 0}
+@media(max-width:600px){.tbf-trust{grid-template-columns:1fr}.tbf h2{font-size:18px}.tbf-cmp{font-size:11.5px}.tbf-cmp th,.tbf-cmp td{padding:6px 6px}}
+#tbSticky{position:fixed;left:0;right:0;bottom:0;z-index:9999;display:none;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid #d9e3ee;box-shadow:0 -6px 18px rgba(15,27,45,.12);font-family:inherit;text-align:left}
+#tbSticky.on{display:block}
+#tbSticky .in{max-width:1120px;margin:0 auto;display:flex;align-items:center;gap:8px}
+#tbSticky .tx{flex:1 1 auto;min-width:0;font-size:12px;line-height:1.35;color:#0f1b2d;font-weight:700;overflow:hidden;text-overflow:ellipsis}
+#tbSticky .tx b{display:block;font-size:13px;color:#0e5b48}
+#tbSticky a.go{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:10px;background:#0e5b48;color:#ffffff !important;font-size:13.5px;font-weight:900;text-decoration:none;white-space:nowrap}
+#tbSticky button.x{flex:0 0 auto;width:36px;height:44px;border:0;background:transparent;color:#64748b;font-size:18px;cursor:pointer}
+@media print{#tbSticky{display:none !important}}
+</style>
+<div class="tbf-card">
+  <span class="tbf-kicker">Full version — $12 · one-time payment · yours for life</span>
+  <h2>LocalPDF Studio — you have tried the demo. Now use it without limits.</h2>
+  <p class="tbf-sub">One HTML file, 100% in your browser. No install, no account, no cloud, no subscription — your data never leaves your device.</p>
+  <ul class="tbf-trust">
+    <li>✓ Instant download after checkout (Polar)</li>
+    <li>✓ One-time payment · lifetime use</li>
+    <li>✓ 100% browser-local · zero upload</li>
+    <li>✓ No install · no sign-up</li>
+  </ul>
+  <table class="tbf-cmp">
+    <thead><tr><th>Compare</th><th>Free demo</th><th class="win">Full version ($12)</th></tr></thead>
+    <tbody>
+      <tr><td>Price</td><td>$0</td><td class="win">$12 one-time</td></tr>
+      <tr><td>Limits</td><td>Demo limits &amp; trial watermark</td><td class="win">All limits removed</td></tr>
+      <tr><td>Delivery</td><td>This page</td><td class="win">Polar checkout — instant download</td></tr>
+      <tr><td>Data</td><td>Stays on your device</td><td class="win">Stays on your device (same)</td></tr>
+      <tr><td>Bundles</td><td>—</td><td class="win">Solo Founder Pack (G1–G5) $39 (save $30) · Creator &amp; Maker Pack (G6–G10) $35 (save $19)</td></tr>
+    </tbody>
+  </table>
+  <div class="tbf-btns">
+    <a class="tbf-buy" href="https://buy.polar.sh/polar_cl_qBf2UlUkMNubBfwGtsKW6uk4U3ORsEvUcz2Oj1m6bLV" target="_blank" rel="noopener">Get the full version — $12 →</a>
+    <a class="tbf-alt" href="https://buy.polar.sh/polar_cl_hwjOWjnWm9XqFWCxZoffIaKJJTDVMaNfP0ITd0QUhzO" target="_blank" rel="noopener">Solo Founder Pack — $39</a>
+    <a class="tbf-alt" href="https://buy.polar.sh/polar_cl_jP7HaB1ShwvK5AHg51olHJEXlbRv0GqgiQFe12wY1bP" target="_blank" rel="noopener">Creator &amp; Maker Pack — $35</a>
+  </div>
+  <p class="tbf-note">Secure checkout and instant download via Polar (Elloo Tools). VAT excluded. Bundles save $30 / $19 versus buying separately.</p>
+  
+</div>
+</section>
+<!--/TB-FUNNEL-->
+
+<!--TB-SIBLINGS-->
+<section class="tbsib" id="siblings" aria-label="More free browser tools">
+  <style>*{box-sizing:border-box}
+.tbsib{max-width:1176px;margin:22px auto 0;padding:0 12px 40px;color:#0f1b2d}
+.tbsib h2{font-size:15px;margin:0 0 6px}
+.tbsib .tbsib-lead{font-size:12.5px;color:#64748b;line-height:1.6;margin:0 0 10px}
+.tbsib .tbsib-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tbsib a.tbsib-item{display:block;min-width:0;border:1px solid #dbe3ee;border-radius:12px;background:#fff;padding:11px 13px;text-decoration:none;color:inherit}
+.tbsib a.tbsib-item:hover,.tbsib a.tbsib-item:focus-visible{border-color:#1d4f91}
+.tbsib a.tbsib-item b{display:block;font-size:13.5px;line-height:1.35;color:#0f1b2d}
+.tbsib a.tbsib-item span{display:block;font-size:12px;line-height:1.55;color:#64748b;margin-top:2px}
+@media(max-width:620px){.tbsib .tbsib-grid{grid-template-columns:1fr}}
+</style>
+  <h2>More free browser tools</h2>
+  <p class="tbsib-lead">Other single-file tools that run only in your browser — no sign-up, nothing uploaded.</p>
+  <div class="tbsib-grid">
+    <a class="tbsib-item" href="https://ellootools.com/receipt2csv/" target="_blank" rel="noopener"><b>Receipt2CSV (EN)</b><span>Paste receipts, get a clean expense CSV for QuickBooks &amp; Xero</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/solobizos/" target="_blank" rel="noopener"><b>SoloBiz OS (EN)</b><span>Freelancer CRM, projects, invoices &amp; estimated tax in one file</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/sellerprofit/" target="_blank" rel="noopener"><b>SellerProfit Pro (EN)</b><span>Amazon, Shopify, Etsy &amp; eBay fees, margins and break-even price</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/quotekit-demo/" target="_blank" rel="noopener"><b>QuoteKit (KR)</b><span>Estimates &amp; quotes with cost, margin and tax — A4 quote PDF</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/rentkit/" target="_blank" rel="noopener"><b>RentKit (KR)</b><span>Korean monthly rent, utility split and move-out proration statements</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/launchcheck/" target="_blank" rel="noopener"><b>LaunchCheck (KR)</b><span>Privacy policy &amp; AI notice checklist before you launch</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/localpdf/" target="_blank" rel="noopener"><b>LocalPDFKit (KR)</b><span>Korean PDF merge, split, rotate &amp; watermark tool — browser-local</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/yearend-kit/" target="_blank" rel="noopener"><b>YearEnd Kit (KR)</b><span>Track year-end document collection per employee</span></a>
+  </div>
+</section>
+<!--/TB-SIBLINGS-->
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+var DEMO=true;
+var DM=window['__LPS_DEMO'+'_MSG__']||{};
+var DEMO_MAX_FILES=2, DEMO_MAX_PAGES=5;
+var PRO_MAX=1000000;
+var MAX_PREV=40;
+var SAMPLE_FONT='"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif';
+
+/* ================= common utilities ================= */
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+var toastTimer=null;
+function toast(msg){ if(!msg) return; var t=$('toast'); if(!t) return; t.textContent=msg; t.className='on'; clearTimeout(toastTimer); toastTimer=setTimeout(function(){ t.className=''; }, 3600); }
+function fmtBytes(n){ n=n||0; return n>=1048576 ? (n/1048576).toFixed(1)+' MB' : n>=1024 ? Math.round(n/1024)+' KB' : n+' B'; }
+function todayTag(){ var d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+function cut(s,n){ s=String(s||''); return s.length>n ? s.slice(0,n)+'…' : s; }
+function clamp(n,a,b){ n=parseFloat(n); if(!isFinite(n)) n=a; return Math.max(a, Math.min(b, n)); }
+function readFileBytes(file){ return new Promise(function(res, rej){ var r=new FileReader(); r.onload=function(){ res(new Uint8Array(r.result)); }; r.onerror=function(){ rej(r.error||new Error('Could not read the file.')); }; r.readAsArrayBuffer(file); }); }
+function downloadBytes(name, bytes, mime){
+  var blob=new Blob([bytes], {type:mime||'application/octet-stream'});
+  var url=URL.createObjectURL(blob), a=document.createElement('a');
+  a.href=url; a.download=name; a.style.display='none'; document.body.appendChild(a); a.click();
+  setTimeout(function(){ URL.revokeObjectURL(url); if(a.parentNode) a.parentNode.removeChild(a); }, 1600);
+}
+function loadImgEl(url){
+  return new Promise(function(res, rej){
+    var im=new Image();
+    im.onload=function(){ res(im); };
+    im.onerror=function(){ rej(new Error('Could not load the image.')); };
+    im.src=url;
+  });
+}
+
+/* live counter for external requests (badge) */
+window.__LPS_NET_COUNT__=0;
+function refreshNet(){
+  try{
+    var es=performance.getEntriesByType('resource')||[], c=0;
+    for(var i=0;i<es.length;i++){ if(/^https?:/i.test(es[i].name||'')) c++; }
+    window.__LPS_NET_COUNT__=c;
+    var el=$('netBadge'); if(el){ el.textContent='External requests: '+c; el.className='privacy net'; }
+  }catch(e){}
+}
+
+/* ================= PDF low level: byte/value parser ================= */
+function fnum(x){ return String(Math.round(x*100)/100); }
+function latin1FromBytes(u8){
+  var s='', CH=0x8000;
+  for(var i=0;i<u8.length;i+=CH){ s+=String.fromCharCode.apply(null, u8.subarray(i, Math.min(u8.length, i+CH))); }
+  return s;
+}
+function bytesFromLatin1(s){ var u8=new Uint8Array(s.length); for(var i=0;i<s.length;i++) u8[i]=s.charCodeAt(i)&0xFF; return u8; }
+function b64FromLatin1(s){ var out='', CH=0x7FFE; for(var i=0;i<s.length;i+=CH){ out+=btoa(s.slice(i, i+CH)); } return out; }
+function pad10(n){ var s=String(n); while(s.length<10) s='0'+s; return s; }
+
+async function inflateBytes(u8){
+  if(typeof DecompressionStream==='undefined') return null;
+  var variants=[u8];
+  if(u8.length>2) variants.push(u8.subarray(0, u8.length-1));
+  if(u8.length>3) variants.push(u8.subarray(0, u8.length-2));
+  var fmts=['deflate','deflate-raw'];
+  for(var fi=0; fi<fmts.length; fi++){
+    for(var vi=0; vi<variants.length; vi++){
+      var bytes=variants[vi];
+      try{
+        var ds=new DecompressionStream(fmts[fi]);
+        var w=ds.writable.getWriter();
+        var pw=w.write(bytes); if(pw && pw.catch) pw.catch(function(){});
+        var pc=w.close(); if(pc && pc.catch) pc.catch(function(){});
+        var chunks=[], total=0, r=ds.readable.getReader();
+        while(true){ var rr=await r.read(); if(rr.done) break; chunks.push(rr.value); total+=rr.value.length; }
+        var out=new Uint8Array(total), off=0;
+        chunks.forEach(function(c){ out.set(c, off); off+=c.length; });
+        return out;
+      }catch(e){}
+    }
+  }
+  return null;
+}
+
+function pdfSkipWs(s,i){ while(i<s.length && /[\s\x00]/.test(s[i])) i++; return i; }
+function pdfSkipLiteral(s,i){
+  var depth=1, j=i+1;
+  while(j<s.length && depth>0){
+    if(s[j]==='\\'){ j+=2; continue; }
+    if(s[j]==='(') depth++; else if(s[j]===')') depth--;
+    j++;
+  }
+  return j;
+}
+function pdfParseValue(s,i){
+  i=pdfSkipWs(s, i);
+  if(s[i]==='<' && s[i+1]==='<'){
+    var depth=0, j=i;
+    while(j<s.length){
+      if(s[j]==='<' && s[j+1]==='<'){ depth++; j+=2; continue; }
+      if(s[j]==='>' && s[j+1]==='>'){ depth--; j+=2; if(depth===0) break; continue; }
+      if(s[j]==='('){ j=pdfSkipLiteral(s, j); continue; }
+      if(s[j]==='<' && s[j+1]!=='<'){ var e0=s.indexOf('>', j); j=e0<0?s.length:e0+1; continue; }
+      j++;
+    }
+    return {val:s.slice(i,j), next:j};
+  }
+  if(s[i]==='['){
+    var depth2=1, j2=i+1;
+    while(j2<s.length && depth2>0){
+      if(s[j2]==='[') depth2++;
+      else if(s[j2]===']') depth2--;
+      else if(s[j2]==='('){ j2=pdfSkipLiteral(s, j2); continue; }
+      j2++;
+    }
+    return {val:s.slice(i,j2), next:j2};
+  }
+  if(s[i]==='('){ var e2=pdfSkipLiteral(s, i); return {val:s.slice(i,e2), next:e2}; }
+  if(s[i]==='<'){ var e3=s.indexOf('>', i); e3=e3<0?s.length:e3+1; return {val:s.slice(i,e3), next:e3}; }
+  if(s[i]==='/'){ var j3=i+1; while(j3<s.length && !/[\s\/\[\]<>()]/.test(s[j3])) j3++; return {val:s.slice(i,j3), next:j3}; }
+  var mm=/^(\d+)\s+(\d+)\s+R\b/.exec(s.slice(i, i+48));
+  if(mm) return {val:mm[0], next:i+mm[0].length};
+  var j4=i; while(j4<s.length && !/[\s\/\[\]<>()]/.test(s[j4])) j4++;
+  if(j4===i) j4=i+1;
+  return {val:s.slice(i,j4), next:j4};
+}
+function pdfDictGet(dict, key){
+  if(!dict) return null;
+  var idx=dict.indexOf(key);
+  while(idx>=0){
+    var after=dict[idx+key.length];
+    var okAfter=(after===undefined)||/[\s\/\[\]<>()]/.test(after);
+    if(okAfter){ var v=pdfParseValue(dict, idx+key.length); return v.val; }
+    idx=dict.indexOf(key, idx+1);
+  }
+  return null;
+}
+function pdfDictEntries(dictText){
+  if(!dictText) return [];
+  var i=dictText.indexOf('<<'); if(i<0) return [];
+  var j=i+2, out=[], guard=0;
+  while(j<dictText.length && guard++<5000){
+    while(j<dictText.length && /[\s\x00]/.test(dictText[j])) j++;
+    if(dictText[j]==='>' && dictText[j+1]==='>') break;
+    if(dictText[j]==='%'){ while(j<dictText.length && dictText[j]!=='\n' && dictText[j]!=='\r') j++; continue; }
+    if(dictText[j]!=='/'){ var v0=pdfParseValue(dictText, j); if(v0.next<=j){ j++; } else j=v0.next; continue; }
+    var k=j+1; while(k<dictText.length && !/[\s\/\[\]<>()]/.test(dictText[k])) k++;
+    var key=dictText.slice(j+1, k);
+    var v=pdfParseValue(dictText, k);
+    out.push({key:key, val:v.val});
+    j=v.next;
+  }
+  return out;
+}
+function entriesGet(list, key){ for(var i=0;i<list.length;i++){ if(list[i].key===key) return list[i].val; } return null; }
+function entriesHas(list, key){ for(var i=0;i<list.length;i++){ if(list[i].key===key) return true; } return false; }
+function entriesRemove(list, key){ return list.filter(function(e){ return e.key!==key; }); }
+function entriesSet(list, key, val){
+  var found=false;
+  for(var i=0;i<list.length;i++){ if(list[i].key===key){ list[i].val=val; found=true; } }
+  if(!found) list.push({key:key, val:val});
+  return list;
+}
+function entriesToDict(list){ return '<< ' + list.map(function(e){ return '/'+e.key+' '+e.val; }).join(' ') + ' >>'; }
+
+/* ================= PDF parser ================= */
+function pdfStreamRaw(p, o){
+  var end=o.dataEnd;
+  var lm=(o.dict.match(/\/Length\s+(\d+)(?!\s+\d+\s+R)/)||[])[1];
+  if(lm){ var L=parseInt(lm,10); if(L>=0 && o.dataStart+L<=o.dataEnd) end=o.dataStart+L; }
+  else { while(end>o.dataStart && (p.s[end-1]==='\n'||p.s[end-1]==='\r'||p.s[end-1]===' ')) end--; }
+  return bytesFromLatin1(p.s.slice(o.dataStart, end));
+}
+function pdfResolveDictText(objs, val){
+  if(val==null) return null;
+  var m=/^\s*(\d+)\s+\d+\s+R\s*$/.exec(val);
+  if(m){ var o=objs[parseInt(m[1],10)]; return o ? o.dict : null; }
+  return val;
+}
+function pdfParseArrNums(t){
+  if(!t) return null;
+  var a=(t.match(/[-+]?\d*\.?\d+/g)||[]).map(Number);
+  return a.length>=4 ? [a[0],a[1],a[2],a[3]] : null;
+}
+function pdfCollectPageInfos(objs){
+  var keys=Object.keys(objs), catalog=null;
+  for(var i=0;i<keys.length;i++){ var o=objs[keys[i]]; if(o && /\/Type\s*\/Catalog\b/.test(o.dict)){ catalog=o; break; } }
+  if(!catalog) return [];
+  var pm=/\bPages\s+(\d+)\s+\d+\s+R/.exec(catalog.dict);
+  if(!pm) return [];
+  var out=[], seen={}, guard=0;
+  function walk(num, inh){
+    if(guard++>20000 || seen[num]) return;
+    var o=objs[num]; if(!o) return;
+    seen[num]=1;
+    var entries=pdfDictEntries(o.dict);
+    var cur={Resources:inh.Resources, MediaBox:inh.MediaBox, CropBox:inh.CropBox, Rotate:inh.Rotate};
+    ['Resources','MediaBox','CropBox','Rotate'].forEach(function(k){ var v=entriesGet(entries, k); if(v!=null) cur[k]=v; });
+    if(/\/Type\s*\/Pages\b/.test(o.dict)){
+      var kidsTxt=pdfResolveDictText(objs, entriesGet(entries, 'Kids')) || '';
+      (kidsTxt.match(/(\d+)\s+\d+\s+R/g)||[]).forEach(function(r){ walk(parseInt(r,10), cur); });
+      return;
+    }
+    if(/\/Type\s*\/Page\b/.test(o.dict)){
+      var resTxt=pdfResolveDictText(objs, cur.Resources) || '';
+      var mb=pdfParseArrNums(pdfResolveDictText(objs, cur.MediaBox)) || [0,0,612,792];
+      var cb=cur.CropBox ? pdfParseArrNums(pdfResolveDictText(objs, cur.CropBox)) : null;
+      var rotRaw=cur.Rotate!=null ? pdfResolveDictText(objs, cur.Rotate) : '0';
+      var rot=parseInt(String(rotRaw||'0').replace(/[^0-9\-]/g,''), 10)||0;
+      rot=((rot%360)+360)%360;
+      out.push({num:num, resDict: resTxt && resTxt.indexOf('<<')>=0 ? resTxt : '', mediaBox: mb, cropBox: cb, rotate: rot});
+    }
+  }
+  walk(parseInt(pm[1],10), {});
+  return out;
+}
+
+/* ---- metadata (Info dictionary + XMP detection) ---- */
+function pdfStringBytes(str){
+  if(str[0]==='<'){
+    var h=str.slice(1,-1).replace(/[^0-9A-Fa-f]/g,'');
+    if(h.length%2) h+='0';
+    var a=[]; for(var i=0;i<h.length;i+=2) a.push(parseInt(h.substr(i,2),16));
+    return a;
+  }
+  var s=str.slice(1,-1), out=[];
+  for(var j=0;j<s.length;j++){
+    var c=s[j];
+    if(c==='\\'){
+      var n=s[j+1];
+      if(n==='n'){ out.push(10); j++; } else if(n==='r'){ out.push(13); j++; } else if(n==='t'){ out.push(9); j++; }
+      else if(n==='b'){ out.push(8); j++; } else if(n==='f'){ out.push(12); j++; }
+      else if(n==='('||n===')'||n==='\\'){ out.push(n.charCodeAt(0)); j++; }
+      else if(n>='0' && n<='7'){ var oct=n, k2=1; while(k2<3 && s[j+1+k2]>='0' && s[j+1+k2]<='7'){ oct+=s[j+1+k2]; k2++; } out.push(parseInt(oct,8)&0xFF); j+=k2; }
+      else if(n==='\n'){ j++; } else if(n==='\r'){ j++; if(s[j+2]==='\n') j++; } else j++;
+    } else out.push(c.charCodeAt(0)&0xFF);
+  }
+  return out;
+}
+function decodePdfTextValue(val){
+  if(val==null) return '';
+  var v=String(val).trim();
+  if(!v) return '';
+  if(v[0]!=='(' && v[0]!=='<') return '';
+  var bytes=pdfStringBytes(v), i=0;
+  if(bytes.length>=2 && bytes[0]===0xFE && bytes[1]===0xFF){
+    var s='';
+    for(i=2; i+1<bytes.length; i+=2){ var code=(bytes[i]<<8)|bytes[i+1]; if(code) s+=String.fromCharCode(code); }
+    return s.replace(/\u0000+$/,'').trim();
+  }
+  var out='';
+  for(i=0; i<bytes.length; i++){ var b=bytes[i]; if(b===0) continue; if(b>=32 || b===9 || b===10 || b===13) out+=String.fromCharCode(b); }
+  return out.trim();
+}
+function pdfMetaInfo(s, objs){
+  var meta={title:'',author:'',subject:'',keywords:'',creator:'',producer:'',creationDate:'',modDate:'',found:false,xmp:false,infoNums:[],xmpNums:[],rawEntries:[]};
+  var reInfo=/\/Info\s+(\d+)\s+0\s+R/g, mm, seen={};
+  while((mm=reInfo.exec(s))!==null){
+    var n=parseInt(mm[1],10);
+    if(!seen[n] && objs[n]){ seen[n]=1; meta.infoNums.push(n); }
+  }
+  if(!meta.infoNums.length){
+    Object.keys(objs).forEach(function(k){
+      var o=objs[k]; if(!o || o.hasStream) return;
+      if(/\/Type\s*\//.test(o.dict)) return;
+      if(/\/(Producer|Creator|Author|Title)\b/.test(o.dict)) meta.infoNums.push(parseInt(k,10));
+    });
+  }
+  meta.infoNums.forEach(function(n){
+    var o=objs[n]; if(!o) return;
+    var entries=pdfDictEntries(o.dict);
+    if(!entries.length) return;
+    meta.found=true;
+    if(!meta.rawEntries.length) meta.rawEntries=entries;
+    function gv(key){ var v=entriesGet(entries, key); return v!=null ? decodePdfTextValue(v) : ''; }
+    if(!meta.title) meta.title=gv('Title');
+    if(!meta.author) meta.author=gv('Author');
+    if(!meta.subject) meta.subject=gv('Subject');
+    if(!meta.keywords) meta.keywords=gv('Keywords');
+    if(!meta.creator) meta.creator=gv('Creator');
+    if(!meta.producer) meta.producer=gv('Producer');
+    if(!meta.creationDate) meta.creationDate=gv('CreationDate');
+    if(!meta.modDate) meta.modDate=gv('ModDate');
+  });
+  Object.keys(objs).forEach(function(k){
+    var o=objs[k]; if(!o) return;
+    if(/\/Type\s*\/Metadata\b/.test(o.dict)){ meta.xmp=true; var kn=parseInt(k,10); if(meta.xmpNums.indexOf(kn)<0) meta.xmpNums.push(kn); }
+    if(/\/Type\s*\/Catalog\b/.test(o.dict)){
+      var md=pdfDictGet(o.dict, '/Metadata');
+      if(md){
+        var mr=/^(\d+)\s+\d+\s+R/.exec(String(md).trim());
+        if(mr){ var xn=parseInt(mr[1],10); if(objs[xn]){ meta.xmp=true; if(meta.xmpNums.indexOf(xn)<0) meta.xmpNums.push(xn); } }
+      }
+    }
+  });
+  return meta;
+}
+
+async function parsePdf(u8){
+  var s=latin1FromBytes(u8);
+  if(s.indexOf('%PDF-')<0) throw new Error('This is not a PDF file.');
+  var tail=s.slice(Math.max(0, s.length-20000));
+  if(/\/Encrypt\s*[<\[(]|\/Encrypt\s+\d+\s+\d+\s+R/.test(tail)) throw new Error('Password-protected (encrypted) PDFs are not supported.');
+  var objs={}, objStms=[], re=/(\d+)\s+(\d+)\s+obj\b/g, m;
+  while((m=re.exec(s))!==null){
+    var num=parseInt(m[1],10), start=m.index+m[0].length;
+    var eo=s.indexOf('endobj', start);
+    if(eo<0) break;
+    var hasStream=false, dictEnd=eo, dataStart=-1, dataEnd=-1, streamStr='';
+    var st=s.indexOf('stream', start);
+    if(st>=0 && st<eo){
+      var after=st+6, ss=-1;
+      if(s[after]==='\r' && s[after+1]==='\n') ss=after+2; else if(s[after]==='\n'||s[after]==='\r') ss=after+1;
+      if(ss>=0){
+        var es=s.indexOf('endstream', ss);
+        if(es>=0){
+          hasStream=true; dictEnd=st; dataStart=ss; dataEnd=es;
+          streamStr=s.slice(st, es+9);
+          var eo2=s.indexOf('endobj', es+9); if(eo2>=0) eo=eo2;
+        }
+      }
+    }
+    var dict=s.slice(start, dictEnd);
+    var typ=(dict.match(/\/Type\s*\/([A-Za-z0-9]+)/)||[])[1]||'';
+    if(typ==='ObjStm'){ objStms.push({num:num, dict:dict, dataStart:dataStart, dataEnd:dataEnd}); }
+    else if(typ!=='XRef'){ objs[num]={num:num, dict:dict, hasStream:hasStream, stream:streamStr, dataStart:dataStart, dataEnd:dataEnd}; }
+    re.lastIndex=Math.max(re.lastIndex, eo+6);
+  }
+  for(var oi=0; oi<objStms.length; oi++){
+    var os=objStms[oi];
+    if(os.dataStart<0) continue;
+    var p0={s:s};
+    try{
+      var inf=await inflateBytes(pdfStreamRaw(p0, os));
+      if(!inf) continue;
+      var dat=latin1FromBytes(inf);
+      var N=parseInt((os.dict.match(/\/N\s+(\d+)/)||[])[1]||'0', 10);
+      var First=parseInt((os.dict.match(/\/First\s+(\d+)/)||[])[1]||'0', 10);
+      var pairs=dat.slice(0, First).trim().split(/\s+/).map(Number);
+      for(var j=0;j<N;j++){
+        var onum=pairs[j*2], off=pairs[j*2+1];
+        var nextOff=(j+1<N)?pairs[(j+1)*2+1]:(dat.length-First);
+        var btxt=dat.slice(First+off, First+nextOff).replace(/\s+$/,'');
+        if(!objs[onum]) objs[onum]={num:onum, dict:btxt, hasStream:false, stream:'', dataStart:-1, dataEnd:-1};
+      }
+    }catch(e){}
+  }
+  var pages=pdfCollectPageInfos(objs);
+  if(!pages.length) throw new Error('No pages found in this PDF (unsupported structure).');
+  var pageByNum={}; pages.forEach(function(pg){ pageByNum[pg.num]=pg; });
+  var meta=pdfMetaInfo(s, objs);
+  return {bytes:u8, s:s, objs:objs, pages:pages, pageByNum:pageByNum, meta:meta};
+}
+
+/* ---- page thumbnail from scanned-image PDFs (DCTDecode) ---- */
+function pdfPageJpegDataUrl(p, info){
+  try{
+    var res=info.resDict||'';
+    var xo=pdfResolveDictText(p.objs, pdfDictGet(res, '/XObject')) || '';
+    var re=/(\/[A-Za-z0-9_.+-]+)\s+(\d+)\s+\d+\s+R/g, m;
+    while((m=re.exec(xo))!==null){
+      var o=p.objs[parseInt(m[2],10)];
+      if(!o || o.dataStart<0) continue;
+      if(/\/Subtype\s*\/Image\b/.test(o.dict) && /\/DCTDecode\b/.test(o.dict) && !/\/ImageMask\s+true/.test(o.dict)){
+        if(/\/SMask\s/.test(o.dict)) continue;
+        var raw=pdfStreamRaw(p, o);
+        if(raw.length>200) return 'data:image/jpeg;base64,'+b64FromLatin1(latin1FromBytes(raw));
+      }
+    }
+  }catch(e){}
+  return null;
+}
+
+/* ================= PDF text extraction (for thumbnails) ================= */
+function pdfResolve(objs, val){
+  if(val==null) return null;
+  var m=/^\s*(\d+)\s+\d+\s+R\s*$/.exec(val);
+  if(m){ var o=objs[parseInt(m[1],10)]; return o ? o.dict : null; }
+  return val;
+}
+function hexToStr(h){
+  if(!h) return '';
+  if(h.length<=2) return String.fromCharCode(parseInt(h,16));
+  var out='';
+  for(var i=0;i<h.length;i+=4) out+=String.fromCharCode(parseInt((h.substr(i,4)+'0000').slice(0,4),16));
+  return out;
+}
+function parseCMap(text){
+  var map={}, bytesPer=2;
+  var cs=text.match(/begincodespacerange([\s\S]*?)endcodespacerange/);
+  if(cs){ var hm=cs[1].match(/<([0-9A-Fa-f]+)>/); if(hm) bytesPer=Math.max(1, Math.ceil(hm[1].length/2)); }
+  var re1=/beginbfchar([\s\S]*?)endbfchar/g, m;
+  while((m=re1.exec(text))!==null){
+    var pairs=m[1].match(/<([0-9A-Fa-f]+)>\s*<([0-9A-Fa-f]+)>/g)||[];
+    pairs.forEach(function(p){ var mm=/<([0-9A-Fa-f]+)>\s*<([0-9A-Fa-f]+)>/.exec(p); if(mm) map[parseInt(mm[1],16)]=hexToStr(mm[2]); });
+  }
+  var re2=/beginbfrange([\s\S]*?)endbfrange/g;
+  while((m=re2.exec(text))!==null){
+    var body=m[1];
+    var arrRe=/<([0-9A-Fa-f]+)>\s*<([0-9A-Fa-f]+)>\s*\[([\s\S]*?)\]/g, am;
+    while((am=arrRe.exec(body))!==null){
+      var s0=parseInt(am[1],16), e0=parseInt(am[2],16), dsts=am[3].match(/<([0-9A-Fa-f]+)>/g)||[];
+      for(var c=s0, k=0; c<=e0 && k<dsts.length; c++, k++) map[c]=hexToStr(dsts[k].replace(/[<>]/g,''));
+    }
+    var sRe=/<([0-9A-Fa-f]+)>\s*<([0-9A-Fa-f]+)>\s*<([0-9A-Fa-f]+)>/g, sm;
+    while((sm=sRe.exec(body))!==null){
+      var s1=parseInt(sm[1],16), e1=parseInt(sm[2],16), d1=parseInt(sm[3],16);
+      if(e1-s1>65535) continue;
+      for(var c2=s1; c2<=e1; c2++) map[c2]=String.fromCharCode(d1+(c2-s1));
+    }
+  }
+  return {map:map, bytesPer:bytesPer};
+}
+function decodePdfString(str, fontInfo){
+  var bytes=pdfStringBytes(str), out='';
+  if(fontInfo && fontInfo.map){
+    var bpc=fontInfo.bytesPer||2, map=fontInfo.map;
+    for(var i=0; i+bpc<=bytes.length; i+=bpc){
+      var code=0; for(var k=0;k<bpc;k++) code=(code<<8)|bytes[i+k];
+      if(map[code]!=null) out+=map[code];
+      else if(bpc===1) out+=String.fromCharCode(code);
+    }
+    return out;
+  }
+  for(var j=0;j<bytes.length;j++){
+    var b=bytes[j];
+    if(b===10||b===13) out+='\n';
+    else if((b>=32 && b<127)||b>=160) out+=String.fromCharCode(b);
+  }
+  return out;
+}
+function extractTextFromContent(content, fonts){
+  var out='', stack=[], i=0, n=content.length, curFont=null, lastTmY=null;
+  while(i<n){
+    var ch=content[i];
+    if(/[\s\x00]/.test(ch)){ i++; continue; }
+    if(ch==='%'){ while(i<n && content[i]!=='\n' && content[i]!=='\r') i++; continue; }
+    if(ch==='('){ var e=pdfSkipLiteral(content, i); stack.push({t:'str', v:content.slice(i,e)}); i=e; continue; }
+    if(ch==='<' && content[i+1]!=='<'){ var e2=content.indexOf('>', i); e2=e2<0?n:e2+1; stack.push({t:'str', v:content.slice(i,e2)}); i=e2; continue; }
+    if(ch==='<' && content[i+1]==='<'){ var v=pdfParseValue(content, i); stack.push({t:'val', v:v.val}); i=v.next; continue; }
+    if(ch==='['){ var v2=pdfParseValue(content, i); stack.push({t:'arr', v:v2.val}); i=v2.next; continue; }
+    if(ch==='/'){ var j=i+1; while(j<n && !/[\s\/\[\]<>()]/.test(content[j])) j++; stack.push({t:'name', v:content.slice(i,j)}); i=j; continue; }
+    if(ch===']'||ch===')'||ch==='>'){ i++; continue; }
+    var j2=i; while(j2<n && !/[\s\/\[\]<>()]/.test(content[j2])) j2++;
+    var tok=content.slice(i,j2); i=j2;
+    if(/^[-+]?\d*\.?\d+$/.test(tok)){ stack.push({t:'num', v:parseFloat(tok)}); continue; }
+    var op=tok;
+    if(op==='Tf'){
+      var nm=null; for(var k=stack.length-1;k>=0;k--){ if(stack[k].t==='name'){ nm=stack[k].v; break; } }
+      curFont=nm ? (fonts[nm]||null) : null; stack=[]; continue;
+    }
+    if(op==='Tj'||op==="'"){
+      if(op==="'") out+='\n';
+      var sv=null; for(var k2=stack.length-1;k2>=0;k2--){ if(stack[k2].t==='str'){ sv=stack[k2].v; break; } }
+      if(sv) out+=decodePdfString(sv, curFont);
+      stack=[]; continue;
+    }
+    if(op==='"'){
+      out+='\n'; var sv2=null; for(var k3=stack.length-1;k3>=0;k3--){ if(stack[k3].t==='str'){ sv2=stack[k3].v; break; } }
+      if(sv2) out+=decodePdfString(sv2, curFont);
+      stack=[]; continue;
+    }
+    if(op==='TJ'){
+      var arr=null; for(var k4=stack.length-1;k4>=0;k4--){ if(stack[k4].t==='arr'){ arr=stack[k4].v; break; } }
+      if(arr){
+        var inner=arr.slice(1,-1), re=/\((?:\\\\.|[^\\\\()])*\)|<[0-9A-Fa-f\s]*>|[-+]?\d*\.?\d+/g, mm;
+        while((mm=re.exec(inner))!==null){
+          var t=mm[0];
+          if(t[0]==='('||t[0]==='<') out+=decodePdfString(t, curFont);
+          else { var num=parseFloat(t); if(num<=-150) out+=' '; }
+        }
+      }
+      stack=[]; continue;
+    }
+    if(op==='Td'||op==='TD'){
+      var nums=stack.filter(function(s){ return s.t==='num'; });
+      var ty=nums.length>=2 ? nums[nums.length-1].v : 0;
+      if(Math.abs(ty)>0.01) out+='\n';
+      stack=[]; continue;
+    }
+    if(op==='T*'){ out+='\n'; stack=[]; continue; }
+    if(op==='Tm'){
+      var tmn=stack.filter(function(s){ return s.t==='num'; });
+      if(tmn.length>=6){
+        var fy=tmn[tmn.length-1].v;
+        if(lastTmY!==null && Math.abs(fy-lastTmY)>2) out+='\n';
+        lastTmY=fy;
+      }
+      stack=[]; continue;
+    }
+    if(op==='ET'||op==='BT'){ stack=[]; continue; }
+    stack=[];
+  }
+  return out.replace(/[ \t]+\n/g,'\n').replace(/\n{3,}/g,'\n\n').replace(/[ \t]{2,}/g,' ').trim();
+}
+async function pdfStreamDecodedText(p, so){
+  if(!so || so.dataStart<0) return '';
+  try{
+    var raw=pdfStreamRaw(p, so);
+    if(/\/FlateDecode/.test(so.dict)){ var inf=await inflateBytes(raw); return inf ? latin1FromBytes(inf) : ''; }
+    if(/\/Filter/.test(so.dict)) return '';
+    return latin1FromBytes(raw);
+  }catch(e){ return ''; }
+}
+async function pdfPageText(p, info){
+  try{
+    var objs=p.objs, resDict=info.resDict||'';
+    var fontDict=pdfResolve(objs, pdfDictGet(resDict, '/Font')) || '';
+    var fonts={};
+    var fre=/(\/[A-Za-z0-9_.+-]+)\s+(\d+)\s+\d+\s+R/g, fm;
+    while((fm=fre.exec(fontDict))!==null){
+      var fo=objs[parseInt(fm[2],10)];
+      if(!fo) continue;
+      var tu=pdfDictGet(fo.dict, '/ToUnicode');
+      if(!tu) continue;
+      var tm=/^\s*(\d+)\s+\d+\s+R/.exec(tu);
+      if(!tm) continue;
+      var cmObj=objs[parseInt(tm[1],10)];
+      if(!cmObj || cmObj.dataStart<0) continue;
+      var cmText=await pdfStreamDecodedText(p, cmObj);
+      if(cmText) fonts[fm[1]]=parseCMap(cmText);
+    }
+    var pgObj=objs[info.num]; if(!pgObj) return '';
+    var cVal=pdfDictGet(pgObj.dict, '/Contents'), streams=[];
+    if(cVal){
+      var cv=cVal.trim();
+      if(cv[0]==='['){ (cv.match(/(\d+)\s+\d+\s+R/g)||[]).forEach(function(r){ var o=objs[parseInt(r,10)]; if(o) streams.push(o); }); }
+      else { var pm=/^(\d+)\s+\d+\s+R/.exec(cv); if(pm){ var o2=objs[parseInt(pm[1],10)]; if(o2) streams.push(o2); } }
+    }
+    var contents=[];
+    for(var si=0; si<streams.length; si++){
+      var txt=await pdfStreamDecodedText(p, streams[si]);
+      if(txt) contents.push(txt);
+    }
+    return extractTextFromContent(contents.join('\n'), fonts).slice(0, 600);
+  }catch(e){ return ''; }
+}
+
+/* ================= PDF writer ================= */
+function remapRefs(text, map){
+  return String(text).replace(/(\d+)\s+(\d+)\s+R\b/g, function(all, a){ var n=parseInt(a,10); return map[n]!=null ? (map[n]+' 0 R') : all; });
+}
+function serializePdfObjects(objs, rootNum, infoNum){
+  objs.sort(function(a,b){ return a.num-b.num; });
+  var chunks=[], offsets={}, pos=0;
+  function put(s){ chunks.push(s); pos+=s.length; }
+  put('%PDF-1.7\n%\xE2\xE3\xCF\xD3\n');
+  var maxNum=0;
+  objs.forEach(function(o){
+    offsets[o.num]=pos; if(o.num>maxNum) maxNum=o.num;
+    put(o.num+' 0 obj\n');
+    if(o.parts) o.parts.forEach(function(p){ put(p); }); else put(o.body);
+    put('\nendobj\n');
+  });
+  var xref=pos;
+  var x='xref\n0 '+(maxNum+1)+'\n0000000000 65535 f \n';
+  for(var i=1;i<=maxNum;i++) x += offsets[i]!=null ? pad10(offsets[i])+' 00000 n \n' : '0000000000 65535 f \n';
+  x += 'trailer\n<< /Size '+(maxNum+1)+' /Root '+rootNum+' 0 R'+(infoNum?' /Info '+infoNum+' 0 R':'')+' >>\nstartxref\n'+xref+'\n%%EOF\n';
+  put(x);
+  var u8=new Uint8Array(pos), off=0;
+  chunks.forEach(function(c){
+    if(typeof c==='string'){ for(var k=0;k<c.length;k++) u8[off++]=c.charCodeAt(k)&0xFF; }
+    else { u8.set(c, off); off+=c.length; }
+  });
+  return u8;
+}
+function hexToRgb(h){
+  var m=/^#?([0-9a-f]{6})$/i.exec(String(h||''));
+  if(!m) return [0.07, 0.07, 0.07];
+  var n=parseInt(m[1], 16);
+  return [Math.round(((n>>16)&255)/255*100)/100, Math.round(((n>>8)&255)/255*100)/100, Math.round((n&255)/255*100)/100];
+}
+function makeWmMask(text){
+  var txt=String(text||'').trim()||'CONFIDENTIAL';
+  var fp=txt.length>30 ? 44 : (txt.length>18 ? 58 : (txt.length>10 ? 76 : 96));
+  var cv=document.createElement('canvas');
+  var ctx=cv.getContext('2d');
+  var font='900 '+fp+'px '+SAMPLE_FONT;
+  ctx.font=font;
+  var tw=Math.ceil(ctx.measureText(txt).width);
+  var padX=Math.ceil(fp*0.22), padY=Math.ceil(fp*0.30);
+  var W=Math.max(8, tw+padX*2), H=Math.max(8, Math.round(fp*1.18)+padY*2);
+  cv.width=W; cv.height=H;
+  ctx=cv.getContext('2d');
+  ctx.font=font; ctx.textAlign='left'; ctx.textBaseline='middle';
+  ctx.fillStyle='#000';
+  ctx.fillText(txt, padX, Math.round(H/2));
+  var data=ctx.getImageData(0,0,W,H).data;
+  var rowBytes=Math.ceil(W/8), bits=new Uint8Array(rowBytes*H);
+  for(var y=0;y<H;y++){
+    var base=y*rowBytes, off=y*W*4;
+    for(var x=0;x<W;x++){
+      if(data[off+x*4+3] > 90) bits[base+(x>>3)] |= (0x80 >> (x&7));
+    }
+  }
+  return {w:W, h:H, bits:bits, latin1:latin1FromBytes(bits)};
+}
+function wmDefsFor(opts){
+  var defs=[];
+  var wmOn=opts.wmOn!==false;
+  var txt=String(opts.wmText||'').trim();
+  if(wmOn && txt){
+    defs.push({text:txt, opacity:clamp(opts.wmOpacity,5,100)/100, size:clamp(opts.wmSize,20,100), angle:clamp(opts.wmAngle,-90,90), color:hexToRgb(opts.wmColor), isTrial:false, footer:false});
+  }
+  if(DEMO && DM.autoWm && !opts.noTrial){
+    defs.push({text:DM.autoWm, opacity:0.3, size:88, angle:0, color:[0.75, 0.1, 0.1], isTrial:true, footer:true});
+  }
+  return defs;
+}
+/* map a point given in display coordinates back to unrotated PDF user space */
+function dispToUser(dx, dy, w, h, rot){
+  rot=((rot%360)+360)%360;
+  if(rot===90) return [w-dy, dx];
+  if(rot===180) return [w-dx, h-dy];
+  if(rot===270) return [dy, h-dx];
+  return [dx, dy];
+}
+function wmOpsFor(def, ml, rotDeg){
+  var x0=ml[0], y0=ml[1], x1=ml[2], y1=ml[3];
+  var w=Math.abs(x1-x0)||595, h=Math.abs(y1-y0)||842;
+  var rot=((rotDeg%360)+360)%360;
+  var dispW=(rot%180===0) ? w : h;
+  var targetW=dispW*(0.28+0.58*(def.size/100));
+  var scale=targetW/def.w;
+  var Hpt=def.h*scale;
+  var ang=(def.angle+rot)*Math.PI/180;
+  var cosA=Math.cos(ang), sinA=Math.sin(ang);
+  var a=cosA*targetW, b=sinA*targetW, c=-sinA*Hpt, d=cosA*Hpt;
+  var cx, cy;
+  if(def.footer){
+    var dx=dispW/2, dy=Math.max(12, 10+Hpt/2);
+    var uc=dispToUser(dx, dy, w, h, rot);
+    cx=uc[0]+x0; cy=uc[1]+y0;
+  } else {
+    cx=(x0+x1)/2; cy=(y0+y1)/2;
+  }
+  var e=cx-(a+c)/2, f=cy-(b+d)/2;
+  var col=def.color;
+  return 'q /'+def.gsName+' gs '+fnum(col[0])+' '+fnum(col[1])+' '+fnum(col[2])+' rg '+fnum(a)+' '+fnum(b)+' '+fnum(c)+' '+fnum(d)+' '+fnum(e)+' '+fnum(f)+' cm /'+def.imgName+' Do Q\n';
+}
+function metaSkipSet(p){
+  var skip={}, m=p && p.meta;
+  if(m){
+    (m.infoNums||[]).forEach(function(n){ skip[n]=1; });
+    (m.xmpNums||[]).forEach(function(n){ skip[n]=1; });
+  }
+  return skip;
+}
+function outputInfoBody(opts, items){
+  if(opts && opts.stripMeta===false){
+    for(var i=0;i<items.length;i++){
+      var it=items[i];
+      if(it.kind==='pdf' && it.src && it.src.parsed && it.src.parsed.meta && it.src.parsed.meta.found){
+        var re=it.src.parsed.meta.rawEntries||[];
+        if(re.length){ return '<< '+re.map(function(e){ return '/'+e.key+' '+e.val; }).join(' ')+' >>'; }
+      }
+    }
+  }
+  return '<< /Producer (LocalPDF Studio 1.0 - offline) /Creator (LocalPDF Studio) >>';
+}
+
+async function buildOutputPages(items, opts){
+  opts=opts||{};
+  if(!items || !items.length) throw new Error('There are no pages to save.');
+  var out=[], next=3, pageRefs=[];
+  var defs=wmDefsFor(opts);
+  defs.forEach(function(d, i){
+    d.imgName='LPSWM'+(i+1); d.gsName='LPSGS'+(i+1);
+    var mask=makeWmMask(d.text);
+    d.w=mask.w; d.h=mask.h; d.latin1=mask.latin1;
+    d.imgNum=next++; d.gsNum=next++;
+  });
+  defs.forEach(function(d){
+    out.push({num:d.imgNum, parts:['<< /Type /XObject /Subtype /Image /ImageMask true /Width '+d.w+' /Height '+d.h+' /BitsPerComponent 1 /Decode [1 0] /Length '+d.latin1.length+' >>\nstream\n', d.latin1, '\nendstream']});
+    out.push({num:d.gsNum, body:'<< /Type /ExtGState /ca '+fnum(d.opacity)+' /CA '+fnum(d.opacity)+' /BM /Normal >>'});
+  });
+  var srcMaps={};
+  function ensureSource(src){
+    if(srcMaps[src.id]) return srcMaps[src.id];
+    var p=src.parsed, objs=p.objs;
+    var map={}, nums=Object.keys(objs).map(Number).sort(function(a,b){ return a-b; });
+    nums.forEach(function(n){ map[n]=next++; });
+    var skip = opts.stripMeta ? metaSkipSet(p) : {};
+    nums.forEach(function(n){
+      var o=objs[n];
+      if(skip[n]){ out.push({num:map[n], body:'<< >>'}); return; }
+      var dict=remapRefs(o.dict, map);
+      out.push({num:map[n], body: o.hasStream ? (dict + o.stream) : dict});
+    });
+    srcMaps[src.id]={map:map, p:p};
+    return srcMaps[src.id];
+  }
+  var marginMm = opts.imgMargin!=null ? parseFloat(opts.imgMargin)||0 : 10;
+  var margin = marginMm*72/25.4;
+
+  for(var ii=0; ii<items.length; ii++){
+    var it=items[ii];
+    if(it.kind==='image'){
+      var pw, ph;
+      if(opts.imgSize==='a4l'){ pw=841.89; ph=595.28; }
+      else if(opts.imgSize==='letterp'){ pw=612; ph=792; }
+      else if(opts.imgSize==='letterl'){ pw=792; ph=612; }
+      else if(opts.imgSize==='auto'){ pw=Math.max(72, it.w*0.75+margin*2); ph=Math.max(72, it.h*0.75+margin*2); }
+      else { pw=595.28; ph=841.89; }
+      var bx=pw-2*margin, by=ph-2*margin;
+      var sc=Math.min(bx/it.w, by/it.h);
+      var dw=it.w*sc, dh=it.h*sc;
+      var ix=margin+(bx-dw)/2, iy=margin+(by-dh)/2;
+      var rot=((it.rot||0)%360+360)%360;
+      var imgNum=next++, baseContNum=next++;
+      out.push({num:imgNum, parts:['<< /Type /XObject /Subtype /Image /Width '+it.w+' /Height '+it.h+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+it.jpeg.length+' >>\nstream\n', it.jpeg, '\nendstream']});
+      var base='q '+fnum(dw)+' 0 0 '+fnum(dh)+' '+fnum(ix)+' '+fnum(iy)+' cm /Im0 Do Q\n';
+      out.push({num:baseContNum, parts:['<< /Length '+base.length+' >>\nstream\n'+base+'endstream']});
+      var contVal=baseContNum+' 0 R';
+      var resParts='/XObject << /Im0 '+imgNum+' 0 R';
+      if(defs.length){
+        var wmStr='', ml=[0,0,pw,ph];
+        defs.forEach(function(d){ wmStr+=wmOpsFor(d, ml, rot); });
+        var wmContNum=next++;
+        out.push({num:wmContNum, parts:['<< /Length '+wmStr.length+' >>\nstream\n'+wmStr+'endstream']});
+        contVal='[ '+baseContNum+' 0 R '+wmContNum+' 0 R ]';
+        defs.forEach(function(d){ resParts+=' /'+d.imgName+' '+d.imgNum+' 0 R'; });
+        resParts+=' >> /ExtGState << '+defs.map(function(d){ return '/'+d.gsName+' '+d.gsNum+' 0 R'; }).join(' ')+' >>';
+      } else resParts+=' >>';
+      var pageOutNum=next++;
+      out.push({num:pageOutNum, body:'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+fnum(pw)+' '+fnum(ph)+'] /Resources << '+resParts+' >> /Contents '+contVal+(rot?' /Rotate '+rot:'')+' >>'});
+      pageRefs.push(pageOutNum);
+      continue;
+    }
+
+    /* ---- PDF page ---- */
+    var sr=ensureSource(it.src), p=sr.p, map=sr.map;
+    var info=it.src.pages[it.srcPage] || p.pageByNum[it.pageNum];
+    if(!info) throw new Error('Original page not found.');
+    var o=p.objs[info.num];
+    var origEntries=pdfDictEntries(o.dict);
+    var origContents=entriesGet(origEntries, 'Contents');
+    var mb=info.mediaBox;
+    var rot=((info.rotate + (it.rot||0))%360+360)%360;
+    var resParsed=pdfDictEntries(info.resDict||'');
+    var xoRaw=entriesGet(resParsed, 'XObject');
+    var esRaw=entriesGet(resParsed, 'ExtGState');
+    function remapList(list){
+      return list.map(function(e){ return {key:e.key, val:remapRefs(e.val, map)}; });
+    }
+    var xoEntries=remapList(pdfDictEntries(xoRaw!=null ? (pdfResolveDictText(p.objs, xoRaw)||'') : ''));
+    var esEntries=remapList(pdfDictEntries(esRaw!=null ? (pdfResolveDictText(p.objs, esRaw)||'') : ''));
+    if(defs.length){
+      defs.forEach(function(d){
+        xoEntries=entriesRemove(xoEntries, d.imgName); xoEntries.push({key:d.imgName, val:d.imgNum+' 0 R'});
+        esEntries=entriesRemove(esEntries, d.gsName); esEntries.push({key:d.gsName, val:d.gsNum+' 0 R'});
+      });
+    }
+    var resOut=[];
+    resParsed.forEach(function(e){
+      if(e.key==='XObject') resOut.push({key:'XObject', val:entriesToDict(xoEntries)});
+      else if(e.key==='ExtGState') resOut.push({key:'ExtGState', val:entriesToDict(esEntries)});
+      else resOut.push({key:e.key, val:remapRefs(e.val, map)});
+    });
+    if(!entriesHas(resParsed, 'XObject')) resOut.push({key:'XObject', val:entriesToDict(xoEntries)});
+    if(defs.length && !entriesHas(resParsed, 'ExtGState')) resOut.push({key:'ExtGState', val:entriesToDict(esEntries)});
+
+    var contVal2=null;
+    if(defs.length){
+      var wmStr2='';
+      defs.forEach(function(d){ wmStr2+=wmOpsFor(d, mb, rot); });
+      var wmContNum2=next++;
+      out.push({num:wmContNum2, parts:['<< /Length '+wmStr2.length+' >>\nstream\n'+wmStr2+'endstream']});
+      if(origContents==null) contVal2=wmContNum2+' 0 R';
+      else {
+        var oc=remapRefs(String(origContents).trim(), map);
+        if(oc[0]==='[') contVal2='[ '+oc.slice(1, oc.length-1).trim()+' '+wmContNum2+' 0 R ]';
+        else contVal2='[ '+oc+' '+wmContNum2+' 0 R ]';
+      }
+    } else if(origContents!=null){
+      contVal2=remapRefs(String(origContents).trim(), map);
+    }
+
+    var clean=entriesRemove(entriesRemove(entriesRemove(entriesRemove(entriesRemove(entriesRemove(origEntries, 'Type'), 'Parent'), 'Rotate'), 'Resources'), 'MediaBox'), 'CropBox');
+    clean=entriesRemove(clean, 'Contents');
+    var parts=['<< /Type /Page /Parent 2 0 R'];
+    parts.push('/MediaBox ['+mb.map(fnum).join(' ')+']');
+    if(info.cropBox) parts.push('/CropBox ['+info.cropBox.map(fnum).join(' ')+']');
+    clean.forEach(function(e){ parts.push('/'+e.key+' '+remapRefs(e.val, map)); });
+    parts.push('/Resources '+entriesToDict(resOut));
+    if(contVal2) parts.push('/Contents '+contVal2);
+    if(rot) parts.push('/Rotate '+rot);
+    parts.push('>>');
+    var pageNumOut=next++;
+    out.push({num:pageNumOut, body:parts.join(' ')});
+    pageRefs.push(pageNumOut);
+  }
+  if(!pageRefs.length) throw new Error('There are no pages to save.');
+  var infoNum=next++;
+  out.push({num:infoNum, body:outputInfoBody(opts, items)});
+  out.push({num:1, body:'<< /Type /Catalog /Pages 2 0 R >>'});
+  out.push({num:2, body:'<< /Type /Pages /Kids [ '+pageRefs.map(function(n){ return n+' 0 R'; }).join(' ')+' ] /Count '+pageRefs.length+' >>'});
+  var bytes=serializePdfObjects(out, 1, infoNum);
+  return {bytes:bytes, pages:pageRefs.length};
+}
+
+/* ================= range parser ================= */
+function parseRange(text, total){
+  var s=String(text==null?'':text).replace(/[–—~〜]/g,'-').trim();
+  if(!s) return {error:'Enter the page range to extract (e.g. 1-3, 5, 8-10).', pages:[], dropped:0};
+  if(!total || total<1) return {error:'Load pages first.', pages:[], dropped:0};
+  var tokens=s.split(/[,;\/\s]+/).filter(Boolean);
+  if(!tokens.length) return {error:'Enter a page range (e.g. 1-3, 5).', pages:[], dropped:0};
+  var set={}, dropped=0, bad='';
+  function add(n){ if(n<1 || n>total){ dropped++; return; } set[n]=1; }
+  for(var i=0;i<tokens.length;i++){
+    var t=tokens[i], m;
+    if((m=/^(\d+)$/.exec(t))){ add(parseInt(m[1],10)); }
+    else if((m=/^(\d+)\s*-\s*(\d+)$/.exec(t))){
+      var a=parseInt(m[1],10), b=parseInt(m[2],10);
+      if(a>b){ var tmp=a; a=b; b=tmp; }
+      if(b-a>2000){ bad=t; break; }
+      for(var n=a;n<=b;n++) add(n);
+    }
+    else { bad=t; break; }
+  }
+  if(bad) return {error:'“'+bad+'” is not a page range. Use the form 1-3, 5, 8-10.', pages:[], dropped:0};
+  var pages=Object.keys(set).map(Number).sort(function(x,y){ return x-y; });
+  if(!pages.length) return {error:'There are no pages between 1 and '+total+'.', pages:[], dropped:dropped};
+  return {error:null, pages:pages, dropped:dropped};
+}
+
+/* ================= state ================= */
+var S={nextId:1, sources:[], pages:[], busy:false, lastSave:null, _resetArm:false, _resetT:null, dragPid:null,
+  opts:{imgSize:'a4p', imgMargin:10, wmOn:true, wmText:'CONFIDENTIAL', wmOpacity:22, wmSize:60, wmAngle:35, wmColor:'#111111', stripMeta:true}};
+
+function sourceById(id){ for(var i=0;i<S.sources.length;i++){ if(S.sources[i].id===id) return S.sources[i]; } return null; }
+function pageById(id){ for(var i=0;i<S.pages.length;i++){ if(String(S.pages[i].id)===String(id)) return S.pages[i]; } return null; }
+function includedPages(){ return S.pages.filter(function(p){ return p.included; }); }
+function totalLoadedPages(){ return S.pages.length; }
+function validSourceCount(){ return S.sources.filter(function(s){ return !s.error; }).length; }
+
+/* ================= thumbnails ================= */
+async function buildPdfPreviews(p, limit){
+  var out=[], n=Math.min(p.pages.length, limit||MAX_PREV);
+  for(var i=0;i<n;i++){
+    var info=p.pages[i];
+    var wpt=Math.abs(info.mediaBox[2]-info.mediaBox[0])||595, hpt=Math.abs(info.mediaBox[3]-info.mediaBox[1])||842;
+    var pv={kind:'text', text:'', wpt:wpt, hpt:hpt, img:null, url:''};
+    var jpg=pdfPageJpegDataUrl(p, info);
+    if(jpg){ try{ pv.img=await loadImgEl(jpg); pv.kind='img'; pv.url=jpg; }catch(e){} }
+    if(!pv.img && i<24){ try{ pv.text=await pdfPageText(p, info); }catch(e){ pv.text=''; } }
+    out.push(pv);
+  }
+  for(var j=n;j<p.pages.length;j++){
+    var inf=p.pages[j];
+    out.push({kind:'text', text:'', wpt:Math.abs(inf.mediaBox[2]-inf.mediaBox[0])||595, hpt:Math.abs(inf.mediaBox[3]-inf.mediaBox[1])||842, img:null, url:''});
+  }
+  return out;
+}
+function wrapLines(ctx, text, maxW, maxLines){
+  var out=[], cur='';
+  var s=String(text||'').replace(/\s+/g,' ').trim();
+  for(var i=0;i<s.length;i++){
+    var ch=s[i];
+    if(ctx.measureText(cur+ch).width > maxW && cur){ out.push(cur); cur=ch; if(out.length>=maxLines) break; }
+    else cur+=ch;
+  }
+  if(cur && out.length<maxLines) out.push(cur);
+  return out;
+}
+function drawThumb(cv, pg, src, pv, rot){
+  var ctx=cv.getContext('2d'), W=cv.width, H=cv.height;
+  ctx.clearRect(0,0,W,H);
+  var pw=pv&&pv.wpt?pv.wpt:595, ph=pv&&pv.hpt?pv.hpt:842;
+  var r=((rot%360)+360)%360;
+  var pad=12, bw=W-pad*2, bh=H-pad*2;
+  var sc = (r%180===0) ? Math.min(bw/pw, bh/ph) : Math.min(bw/ph, bh/pw);
+  var uw=pw*sc, uh=ph*sc;
+  ctx.save();
+  ctx.translate(W/2, H/2);
+  ctx.rotate(r*Math.PI/180);
+  ctx.fillStyle='#ffffff';
+  ctx.fillRect(-uw/2, -uh/2, uw, uh);
+  ctx.strokeStyle='#c3cedd'; ctx.lineWidth=1.2; ctx.strokeRect(-uw/2, -uh/2, uw, uh);
+  if(pv && pv.kind==='img' && pv.img){
+    try{ ctx.drawImage(pv.img, -uw/2, -uh/2, uw, uh); }catch(e){}
+  } else {
+    ctx.save();
+    ctx.beginPath(); ctx.rect(-uw/2+2, -uh/2+2, uw-4, uh-4); ctx.clip();
+    var txt=(pv && pv.text) ? pv.text : '';
+    if(txt){
+      var fs=Math.max(7, Math.min(11, Math.round(uw/24)));
+      ctx.font='600 '+fs+'px '+SAMPLE_FONT;
+      ctx.fillStyle='#39485b'; ctx.textBaseline='top';
+      var lines=wrapLines(ctx, txt, uw-14, 9);
+      for(var li=0; li<lines.length; li++){ ctx.fillText(lines[li], -uw/2+8, -uh/2+10+li*(fs+4)); }
+    } else {
+      ctx.fillStyle='#e6edf6';
+      for(var k=0;k<4;k++){ var lw=uw*(0.7-(k%2)*0.22); ctx.fillRect(-uw/2+10, -uh/2+14+k*12, lw, 5); }
+      ctx.fillStyle='#9fb0c4'; ctx.font='700 '+Math.max(7, Math.round(uw/22))+'px '+SAMPLE_FONT; ctx.textAlign='center'; ctx.textBaseline='middle';
+      ctx.fillText('No preview', 0, uh*0.28); ctx.textAlign='left';
+    }
+    ctx.restore();
+  }
+  ctx.restore();
+  if(pg && !pg.included){
+    ctx.fillStyle='rgba(15,27,45,.42)'; ctx.fillRect(0,0,W,H);
+    ctx.fillStyle='#ffffff'; ctx.font='900 '+Math.max(14, Math.round(W/16))+'px '+SAMPLE_FONT; ctx.textAlign='center'; ctx.textBaseline='middle';
+    ctx.fillText('Excluded', W/2, H/2); ctx.textAlign='left';
+  }
+}
+
+/* ================= adding files ================= */
+function isImageFile(f){ return /^image\//.test(f.type||'') || /\.(jpe?g|png|gif|webp|bmp)$/i.test(f.name||''); }
+async function imageToJpegEl(url, maxDim){
+  var im=await loadImgEl(url);
+  var w=im.naturalWidth||im.width, h=im.naturalHeight||im.height;
+  var sc=Math.min(1, (maxDim||2400)/Math.max(w,h));
+  var cw=Math.max(1, Math.round(w*sc)), ch=Math.max(1, Math.round(h*sc));
+  var cv=document.createElement('canvas'); cv.width=cw; cv.height=ch;
+  var c=cv.getContext('2d'); c.fillStyle='#fff'; c.fillRect(0,0,cw,ch); c.drawImage(im, 0, 0, cw, ch);
+  var blob=await new Promise(function(res){ cv.toBlob(function(b){ res(b); }, 'image/jpeg', 0.9); });
+  var bytes=new Uint8Array(await blob.arrayBuffer());
+  return {bytes:bytes, w:cw, h:ch};
+}
+async function addParsedPdf(p, name, size){
+  var take=p.pages.length;
+  if(DEMO){
+    var room=Math.max(0, DEMO_MAX_PAGES - totalLoadedPages());
+    if(room<=0){ var e=new Error(DM.pages||'Page limit reached'); e.limit=true; throw e; }
+    take=Math.min(take, room);
+  }
+  var previews=await buildPdfPreviews(p, DEMO?DEMO_MAX_PAGES:MAX_PREV);
+  var src={id:S.nextId++, kind:'pdf', name:name, size:size||p.bytes.length, pageCount:p.pages.length, pages:p.pages.slice(0, take), previews:previews, parsed:p, error:'', truncated: take<p.pages.length};
+  S.sources.push(src);
+  for(var k=0;k<take;k++) S.pages.push({id:S.nextId++, sid:src.id, srcPage:k, rot:0, included:true});
+  return src;
+}
+async function addFiles(fileList){
+  var files=Array.prototype.slice.call(fileList||[]);
+  if(!files.length) return;
+  if(S.busy){ toast('Still working — please wait a moment'); return; }
+  S.busy=true; setBusy(true);
+  var added=0, errors=[], limitHit=false, fileLimitHit=false;
+  for(var i=0;i<files.length;i++){
+    var f=files[i];
+    if(DEMO && validSourceCount()>=DEMO_MAX_FILES){ fileLimitHit=true; continue; }
+    try{
+      if(isImageFile(f)){
+        if(DEMO && totalLoadedPages()>=DEMO_MAX_PAGES){ limitHit=true; continue; }
+        var url=URL.createObjectURL(f);
+        var imgEl=await loadImgEl(url);
+        var small=await imageToJpegEl(url, 2400);
+        var srcI={id:S.nextId++, kind:'image', name:f.name, size:f.size, pageCount:1, url:url,
+          previews:[{kind:'img', text:'', img:imgEl, url:url, wpt:(imgEl.naturalWidth||imgEl.width)*0.75, hpt:(imgEl.naturalHeight||imgEl.height)*0.75}],
+          jpeg:small.bytes, jpegW:small.w, jpegH:small.h, imgW:imgEl.naturalWidth||imgEl.width, imgH:imgEl.naturalHeight||imgEl.height, error:'', truncated:false};
+        S.sources.push(srcI);
+        S.pages.push({id:S.nextId++, sid:srcI.id, srcPage:0, rot:0, included:true});
+        added++;
+      } else {
+        var u8=await readFileBytes(f);
+        var p=await parsePdf(u8);
+        if(DEMO && totalLoadedPages()>=DEMO_MAX_PAGES){ limitHit=true; continue; }
+        var srcP=await addParsedPdf(p, f.name, f.size);
+        if(srcP.truncated) limitHit=true;
+        added++;
+      }
+    }catch(e){
+      if(e && e.limit){ limitHit=true; continue; }
+      var msg=(e && e.message) || 'Could not read the file.';
+      S.sources.push({id:S.nextId++, kind:'file', name:f.name, size:f.size, pageCount:0, pages:[], previews:[], error:msg, truncated:false});
+      errors.push(f.name+': '+msg);
+    }
+  }
+  S.busy=false; setBusy(false);
+  renderAll();
+  if(fileLimitHit) toast(DM.files||'File limit reached');
+  else if(limitHit) toast(DM.pages||'Page limit reached');
+  else if(errors.length) toast(errors[0]);
+  else if(added) toast(added+(added===1?' file loaded — ':' files loaded — ')+S.pages.length+' page'+(S.pages.length===1?'':'s')+' total');
+}
+
+/* ================= sample PDFs ================= */
+var SAMPLE_DOCS1=[
+  {title:'INVOICE', sub:'Sample — Brightline Electric Co. → Oakview Apartments', lines:[
+    'Invoice No: QK-2026-019 / Issued: 2026-12-19',
+    'Supplier: Brightline Electric Co. (Reg. 123-45-67890)',
+    'Bill to: Oakview Apartments Management Office',
+    'Project: LED floodlight replacement — 120 W × 24 units',
+    'Subtotal: $11,200.00 / Tax (10%): $1,120.00',
+    'Total due: $12,320.00',
+    'Valid for 30 days from the issue date']},
+  {title:'CONTRACT', sub:'Sample — Works contract (key clauses)', lines:[
+    'Clause 2 (Term): 5 Jan 2027 – 20 Feb 2027',
+    'Clause 3 (Price): $12,320.00 including tax',
+    'Clause 4 (Deposit): 30% within 7 days of signing',
+    'Clause 5 (Delay): 0.1% of the contract price per day',
+    'Clause 6 (Warranty): 12 months after completion',
+    'Clause 7 (Disputes): courts of the supplier\'s district']},
+  {title:'BUSINESS REGISTRATION', sub:'Sample — tax office document', lines:[
+    'Registration No: 123-45-67890',
+    'Company: Brightline Electric Co.',
+    'Representative: Alex Morgan',
+    'Established: 2 March 2014',
+    'Address: 00 Sample Road, Springfield',
+    'Business: Manufacturing / lighting & electrical supplies']}
+];
+var SAMPLE_DOCS2=[
+  {title:'BANK DETAILS', sub:'Sample — remittance account', lines:[
+    'Account holder: Brightline Electric Co.',
+    'Bank: Sample Bank, Main Branch',
+    'Account No: 000-000000-00-000',
+    'Note: sample document — not a real account']},
+  {title:'ID COPY', sub:'Sample — representative ID (front)', lines:[
+    'Name: Alex Morgan',
+    'Date of birth: 00 / 00 / 0000',
+    'Address: 00 Sample Road, Springfield',
+    'Note: sample document — not a real ID']}
+];
+function drawSamplePage(doc, no, total){
+  var cv=document.createElement('canvas'); cv.width=1240; cv.height=1754;
+  var c=cv.getContext('2d');
+  c.fillStyle='#fff'; c.fillRect(0,0,1240,1754);
+  c.strokeStyle='#c9d4e3'; c.lineWidth=3; c.strokeRect(64,64,1112,1626);
+  c.fillStyle='#eaf1fc'; c.fillRect(64,64,1112,150);
+  c.fillStyle='#17315a'; c.font='900 62px '+SAMPLE_FONT; c.textBaseline='alphabetic'; c.fillText(doc.title, 110, 158);
+  c.fillStyle='#51637a'; c.font='700 26px '+SAMPLE_FONT; c.fillText(doc.sub, 112, 198);
+  c.textAlign='right'; c.fillText(no+' / '+total+' · SAMPLE DOCUMENT', 1130, 150); c.textAlign='left';
+  var y=340;
+  doc.lines.forEach(function(t){
+    c.fillStyle='#1f2d3d'; c.font='600 36px '+SAMPLE_FONT; c.fillText(t, 112, y);
+    c.strokeStyle='#e4ebf3'; c.lineWidth=2; c.beginPath(); c.moveTo(110, y+26); c.lineTo(1130, y+26); c.stroke();
+    y+=94;
+  });
+  c.save(); c.translate(990, 1430); c.rotate(-0.18);
+  c.strokeStyle='#c0392b'; c.lineWidth=8; c.strokeRect(-150,-64,300,128);
+  c.fillStyle='#c0392b'; c.font='900 62px '+SAMPLE_FONT; c.textAlign='center'; c.fillText('SAMPLE', 0, 22); c.restore();
+  c.fillStyle='#8a99ab'; c.font='600 24px '+SAMPLE_FONT; c.fillText('Sample document for LocalPDF Studio · not a real document', 110, 1640);
+  return cv;
+}
+async function makeSamplePdfBytes(docs){
+  var items=[];
+  for(var i=0;i<docs.length;i++){
+    var cv=drawSamplePage(docs[i], i+1, docs.length);
+    var blob=await new Promise(function(res){ cv.toBlob(function(b){ res(b); }, 'image/jpeg', 0.88); });
+    var bytes=new Uint8Array(await blob.arrayBuffer());
+    items.push({kind:'image', jpeg:bytes, w:cv.width, h:cv.height, rot:0});
+  }
+  var res=await buildOutputPages(items, {imgSize:'auto', imgMargin:0, wmOn:false, noTrial:true, stripMeta:true});
+  return res.bytes;
+}
+async function loadSample(){
+  if(S.busy) return;
+  S.busy=true; setBusy(true);
+  try{
+    resetAll(true);
+    var b1=await makeSamplePdfBytes(SAMPLE_DOCS1);
+    var b2=await makeSamplePdfBytes(SAMPLE_DOCS2);
+    await addParsedPdf(await parsePdf(b1), 'sample_invoice_contract_registration.pdf', b1.length);
+    await addParsedPdf(await parsePdf(b2), 'sample_bank_details_id.pdf', b2.length);
+    renderAll();
+    toast(DM.sample || 'Loaded 2 sample PDFs (5 pages) — try rotate, reorder, exclude, watermark and the metadata inspector');
+  }catch(e){
+    toast('Could not build the sample: '+((e && e.message) || e));
+    renderAll();
+  }
+  S.busy=false; setBusy(false);
+}
+
+/* ================= editing actions ================= */
+function rotatePage(pid, delta){
+  var pg=pageById(pid); if(!pg) return;
+  pg.rot=((pg.rot+delta)%360+360)%360;
+  renderAll();
+}
+function movePage(pid, dir){
+  var idx=-1; for(var i=0;i<S.pages.length;i++){ if(String(S.pages[i].id)===String(pid)){ idx=i; break; } }
+  if(idx<0) return;
+  var j=idx+dir;
+  if(j<0 || j>=S.pages.length) return;
+  var t=S.pages[idx]; S.pages[idx]=S.pages[j]; S.pages[j]=t;
+  renderAll();
+}
+function movePageTo(pid, tid){
+  if(String(pid)===String(tid)) return false;
+  var from=-1; for(var i=0;i<S.pages.length;i++){ if(String(S.pages[i].id)===String(pid)){ from=i; break; } }
+  if(from<0) return false;
+  var pg=S.pages.splice(from,1)[0];
+  var to=-1; for(var j=0;j<S.pages.length;j++){ if(String(S.pages[j].id)===String(tid)){ to=j; break; } }
+  if(to<0){ S.pages.splice(from,0,pg); return false; }
+  S.pages.splice(to,0,pg);
+  renderAll();
+  return true;
+}
+function togglePage(pid){
+  var pg=pageById(pid); if(!pg) return;
+  pg.included=!pg.included;
+  renderAll();
+}
+function setAllPages(on){
+  S.pages.forEach(function(p){ p.included=!!on; });
+  renderAll();
+}
+function removeSource(sid){
+  var s=sourceById(sid); if(!s) return;
+  if(s.url){ try{ URL.revokeObjectURL(s.url); }catch(e){} }
+  S.sources=S.sources.filter(function(x){ return x.id!==sid; });
+  S.pages=S.pages.filter(function(p){ return p.sid!==sid; });
+  renderAll();
+  toast('File removed from the list');
+}
+function resetAll(silent){
+  S.sources.forEach(function(s){ if(s.url){ try{ URL.revokeObjectURL(s.url); }catch(e){} } });
+  S.sources=[]; S.pages=[]; S.lastSave=null;
+  S._resetArm=false; clearTimeout(S._resetT);
+  if($('btnReset')) $('btnReset').textContent='Reset all (click twice)';
+  if($('lastSaveNote')) $('lastSaveNote').style.display='none';
+  if(!silent) renderAll();
+}
+function setBusy(b){
+  ['btnSave','btnSplitOdd','btnSplitEven','btnSplitRange','sample','fileInput'].forEach(function(id){ var el=$(id); if(el) el.disabled=!!b; });
+}
+
+/* ================= saving ================= */
+async function collectItems(pageList){
+  var items=[];
+  for(var i=0;i<pageList.length;i++){
+    var pg=pageList[i], src=sourceById(pg.sid);
+    if(!src || src.error) continue;
+    if(src.kind==='pdf'){
+      var info=src.pages[pg.srcPage]; if(!info) continue;
+      items.push({kind:'pdf', src:src, srcPage:pg.srcPage, rot:pg.rot});
+    } else if(src.kind==='image'){
+      items.push({kind:'image', jpeg:src.jpeg, w:src.jpegW, h:src.jpegH, rot:pg.rot});
+    }
+  }
+  return items;
+}
+function inputBytesFor(pageList){
+  var seen={}, tot=0;
+  for(var i=0;i<pageList.length;i++){
+    var sid=pageList[i].sid;
+    if(seen[sid]) continue;
+    seen[sid]=1;
+    var s=sourceById(sid);
+    if(s && !s.error) tot += (s.size||0);
+  }
+  return tot;
+}
+async function savePdf(pageList, fname){
+  if(S.busy){ toast('Still working — please wait a moment'); return false; }
+  if(!pageList || !pageList.length){ toast(DM.nopages||'Nothing to save — load a PDF or image first'); return false; }
+  S.busy=true; setBusy(true);
+  try{
+    var items=await collectItems(pageList);
+    var res=await buildOutputPages(items, S.opts);
+    downloadBytes(fname, res.bytes, 'application/pdf');
+    S.lastSave={name:fname, pages:res.pages, bytes:res.bytes.length, inputBytes:inputBytesFor(pageList),
+      wmOn:!!S.opts.wmOn, wmText:S.opts.wmText, stripMeta:!!S.opts.stripMeta, demo:DEMO};
+    renderAll();
+    toast(res.pages+' page PDF saved ('+fmtBytes(res.bytes.length)+')');
+    S.busy=false; setBusy(false);
+    return true;
+  }catch(e){
+    toast((e && e.message) || 'Could not build the PDF');
+    S.busy=false; setBusy(false);
+    return false;
+  }
+}
+function splitByMode(mode){
+  var inc=includedPages();
+  if(!inc.length){ toast(DM.nopages||'Nothing to save — load a PDF or image first'); return; }
+  var list, tag;
+  if(mode==='odd'){ list=inc.filter(function(_, i){ return i%2===0; }); tag='odd'; }
+  else if(mode==='even'){ list=inc.filter(function(_, i){ return i%2===1; }); tag='even'; }
+  else {
+    var r=parseRange($('splitRange').value, inc.length);
+    if(r.error){ toast(r.error); renderSplitInfo(); return; }
+    list=r.pages.map(function(n){ return inc[n-1]; });
+    tag='range';
+  }
+  if(!list.length){ toast('No pages match'); return; }
+  savePdf(list, 'LocalPDFStudio_'+tag+'_'+todayTag()+'.pdf');
+}
+
+/* ================= rendering ================= */
+function renderKpis(){
+  var box=$('kpis'); if(!box) return;
+  var files=validSourceCount(), all=S.pages.length, inc=includedPages().length, exc=all-inc;
+  var wmLabel='None';
+  var utxt=String(S.opts.wmText||'').trim();
+  if(S.opts.wmOn && utxt) wmLabel='“'+cut(utxt, 12)+'”';
+  if(DEMO) wmLabel = (S.opts.wmOn && utxt) ? (wmLabel+' + '+(DM.wmShort||'')) : (DM.wmShort||'');
+  function k(label, val, sub, cls){
+    return '<div class="kpi'+(cls?' '+cls:'')+'"><span>'+label+'</span><b>'+val+'</b>'+(sub?'<i>'+sub+'</i>':'')+'</div>';
+  }
+  box.innerHTML = k('Files loaded', files+(DEMO?' / '+DEMO_MAX_FILES:''), (DEMO && DM.maxFilesNote)?DM.maxFilesNote:'PDF + images')
+    + k('Included pages', inc+(DEMO?' / '+DEMO_MAX_PAGES:''), 'pages to save', 'hero')
+    + k('All pages', all, 'excluded '+exc)
+    + k('Watermark', wmLabel, S.opts.wmOn?('opacity '+S.opts.wmOpacity+'% · '+S.opts.wmAngle+'°'):'off');
+}
+function renderFileList(){
+  var box=$('fileList'); if(!box) return;
+  if(!S.sources.length){ box.innerHTML=''; return; }
+  box.innerHTML=S.sources.map(function(s){
+    if(s.error){
+      return '<div class="fitem err" data-sid="'+s.id+'"><span class="fname">✕ '+esc(s.name)+'</span><span class="badge bad">'+esc(s.error)+'</span><button type="button" class="ghost sm" data-act="rmfile" data-sid="'+s.id+'">Remove</button></div>';
+    }
+    var cnt=S.pages.filter(function(p){ return p.sid===s.id; }).length;
+    var kindTxt = s.kind==='image' ? 'Image · 1 page' : 'PDF · '+s.pageCount+(s.pageCount===1?' page':' pages');
+    return '<div class="fitem" data-sid="'+s.id+'"><span class="fname">'+esc(s.name)+'</span><span class="badge '+(s.kind==='image'?'info':'mute')+'">'+kindTxt+'</span>'
+      + (s.truncated ? '<span class="badge warn">first '+cnt+' pages loaded</span>' : '')
+      + '<span class="badge mute">'+fmtBytes(s.size||0)+'</span>'
+      + '<button type="button" class="ghost sm" data-act="rmfile" data-sid="'+s.id+'">Remove</button></div>';
+  }).join('');
+}
+function renderGrid(){
+  var box=$('pageGrid'); if(!box) return;
+  if(!S.pages.length){
+    box.innerHTML='<div class="empty" id="gridEmpty"><b>No pages loaded yet.</b><br>Press [Choose PDF · images] above or drop files onto this area.<br>Several PDFs + JPG/PNG files at once are stacked here as page cards.</div>';
+    return;
+  }
+  var inc=0;
+  box.innerHTML=S.pages.map(function(pg, i){
+    var src=sourceById(pg.sid);
+    var seq = pg.included ? (++inc) : 'Excluded';
+    var nm=src?cut(src.name, 18):'';
+    var typ=src&&src.kind==='image' ? 'image' : ('p.'+(pg.srcPage+1));
+    return '<div class="pgcard'+(pg.included?'':' off')+'" data-pid="'+pg.id+'" draggable="true">'
+      +'<div class="pthumbwrap"><canvas class="pthumb" data-cv="'+pg.id+'" width="240" height="300"></canvas>'
+      +'<span class="pseq">'+seq+'</span>'
+      +(pg.rot?'<span class="prot">'+pg.rot+'°</span>':'')
+      +'</div>'
+      +'<div class="psrc" title="'+esc(src?src.name:'')+'">'+esc(nm)+' · '+typ+'</div>'
+      +'<div class="pctl">'
+      +'<button type="button" class="sm ghost sp2" data-act="rotl" data-pid="'+pg.id+'" title="Rotate 90° left" aria-label="Rotate 90 degrees left">↺</button>'
+      +'<button type="button" class="sm ghost sp2" data-act="rotr" data-pid="'+pg.id+'" title="Rotate 90° right" aria-label="Rotate 90 degrees right">↻</button>'
+      +'<button type="button" class="sm ghost sp2" data-act="rot180" data-pid="'+pg.id+'" title="Flip 180°" aria-label="Rotate 180 degrees">180°</button>'
+      +'<button type="button" class="sm ghost sp3" data-act="left" data-pid="'+pg.id+'" title="Move earlier" aria-label="Move earlier"'+(i===0?' disabled':'')+'>←</button>'
+      +'<button type="button" class="sm ghost sp3" data-act="right" data-pid="'+pg.id+'" title="Move later" aria-label="Move later"'+(i===S.pages.length-1?' disabled':'')+'>→</button>'
+      +'<button type="button" class="sm '+(pg.included?'ghost':'primary')+'" data-act="toggle" data-pid="'+pg.id+'">'+(pg.included?'Exclude':'Include')+'</button>'
+      +'</div>'
+      +'</div>';
+  }).join('');
+  box.querySelectorAll('canvas[data-cv]').forEach(function(cv){
+    var pid=cv.getAttribute('data-cv'), pg=pageById(pid); if(!pg) return;
+    var src=sourceById(pg.sid); var pv=src && src.previews ? src.previews[pg.srcPage] : null;
+    try{ drawThumb(cv, pg, src, pv, pg.rot); }catch(e){}
+  });
+}
+function readOptsFromForm(){
+  S.opts.imgSize=$('imgSize').value;
+  S.opts.imgMargin=parseFloat($('imgMargin').value)||0;
+  S.opts.wmOn=$('wmOn').checked;
+  S.opts.wmText=$('wmText').value;
+  S.opts.wmOpacity=parseInt($('wmOpacity').value, 10)||22;
+  S.opts.wmSize=parseInt($('wmSize').value, 10)||60;
+  S.opts.wmAngle=parseInt($('wmAngle').value, 10);
+  if(isNaN(S.opts.wmAngle)) S.opts.wmAngle=0;
+  S.opts.wmColor=$('wmColor').value;
+  S.opts.stripMeta=$('stripMeta').checked;
+  $('wmOpacityVal').textContent=S.opts.wmOpacity+'%';
+  $('wmSizeVal').textContent=S.opts.wmSize+'%';
+  $('wmAngleVal').textContent=S.opts.wmAngle+'°';
+  document.querySelectorAll('#wmPresets .chip').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-wm')===S.opts.wmText); });
+}
+var COLOR_NAMES={'#111111':'Black','#666666':'Gray','#c0392b':'Red','#1d4f91':'Blue'};
+function renderOptions(){
+  var wmOn=$('wmOn').checked;
+  ['wmText','wmColor','wmOpacity','wmSize','wmAngle'].forEach(function(id){ var el=$(id); if(el) el.disabled=!wmOn; });
+  var txt=String(S.opts.wmText||'').trim();
+  var pv=$('wmPreview');
+  if(pv){
+    if(!wmOn || !txt){
+      pv.innerHTML = 'Watermark: <b>none</b> — the original pages are saved as they are.' + (DEMO ? ' ('+(DM.trialPreview||'')+')' : '');
+    } else {
+      pv.innerHTML = 'Watermark <b>“'+esc(txt)+'”</b> · opacity <b>'+S.opts.wmOpacity+'%</b> · size <b>'+S.opts.wmSize+'%</b> · angle <b>'+S.opts.wmAngle+'°</b> · colour <b>'+(COLOR_NAMES[S.opts.wmColor]||'Black')+'</b>'
+        + (DEMO ? ' · '+(DM.trialPreview||'') : '');
+    }
+  }
+  var inc=includedPages().length, all=S.pages.length, exc=all-inc;
+  var sum=$('saveSummary');
+  if(sum){
+    if(!all){ sum.textContent='No pages loaded yet.'; }
+    else {
+      var imgTxt=$('imgSize').selectedOptions[0] ? $('imgSize').selectedOptions[0].textContent : 'A4 portrait';
+      sum.innerHTML='Saving <b>'+inc+' page'+(inc===1?'':'s')+'</b> (all '+all+' · excluded '+exc+')<br>Order: card order · image pages: '+esc(imgTxt)+' · margin '+S.opts.imgMargin+' mm<br>Watermark: '+(wmOn && txt ? '<b>“'+esc(txt)+'”</b> '+S.opts.wmOpacity+'%' : '<b>none</b>')+(DEMO ? ' + '+(DM.wmShort||'') : '')
+        +'<br>Metadata: '+(S.opts.stripMeta?'<b>stripped</b> (neutral Producer/Creator only)':'<b>kept</b> from the first PDF');
+    }
+  }
+  var sinfo=$('saveInfo');
+  if(sinfo){
+    sinfo.textContent = inc ? (inc+' page'+(inc===1?'':'s')+' will be saved as one PDF. The file downloads right after you press the button.') : 'No pages to save — load a file first.';
+  }
+  var ls=$('lastSaveNote');
+  if(ls){
+    if(S.lastSave){
+      var o=S.lastSave.bytes, ib=S.lastSave.inputBytes||0;
+      var pct = ib ? Math.round((o-ib)/ib*1000)/10 : null;
+      ls.style.display='block';
+      ls.textContent='Last save: '+S.lastSave.name+' · '+S.lastSave.pages+' page'+(S.lastSave.pages===1?'':'s')+' · '+fmtBytes(o)
+        + (ib ? (' (input '+fmtBytes(ib)+(pct!=null ? ', '+(pct>0?'+':'')+pct+'%' : '')+')') : '')
+        + ' · metadata '+(S.lastSave.stripMeta?'stripped':'kept');
+    }
+    else ls.style.display='none';
+  }
+  var ds=$('btnSave'); if(ds && !S.busy){ ds.textContent = inc?('Save '+inc+' included page'+(inc===1?'':'s')+' as PDF'):'Save included pages as PDF'; }
+}
+function metaCell(v){
+  if(!v) return '<span class="mno">—</span>';
+  return '<span title="'+esc(v)+'">'+esc(cut(v, 44))+'</span>';
+}
+function renderMeta(){
+  var tb=$('metaBody'); if(!tb) return;
+  var pdfs=S.sources.filter(function(s){ return s.kind==='pdf' && !s.error; });
+  if(!pdfs.length){
+    tb.innerHTML='<tr><td class="mempty" colspan="7">Load a PDF to inspect its document properties.</td></tr>';
+  } else {
+    tb.innerHTML=pdfs.map(function(s){
+      var m=(s.parsed && s.parsed.meta) || {};
+      var pc=[m.producer,m.creator].filter(Boolean).join(' / ');
+      var sk=[m.subject,m.keywords].filter(Boolean).join(' / ');
+      var dates=[m.creationDate,m.modDate].filter(Boolean).join(' / ');
+      return '<tr data-sid="'+s.id+'"><td class="mfile">'+esc(cut(s.name, 30))+'<span class="msize">'+fmtBytes(s.size||0)+'</span></td>'
+        +'<td>'+metaCell(m.title)+'</td><td>'+metaCell(m.author)+'</td><td>'+metaCell(pc)+'</td><td>'+metaCell(sk)+'</td><td>'+metaCell(dates)+'</td>'
+        +'<td>'+(m.xmp?'<span class="badge warn">present</span>':'<span class="badge mute">none</span>')+'</td></tr>';
+    }).join('');
+  }
+  var sum=$('metaSummary');
+  if(sum){
+    if(!pdfs.length){ sum.textContent='Load a PDF to inspect its document properties.'; }
+    else {
+      var withMeta=pdfs.filter(function(s){ var m=(s.parsed&&s.parsed.meta)||{}; return m.found || m.xmp; }).length;
+      var fields=['title','author','producer','creator','subject','keywords','creationDate','modDate'];
+      var anyField=false;
+      pdfs.forEach(function(s){ var m=(s.parsed&&s.parsed.meta)||{}; fields.forEach(function(f){ if(m[f]) anyField=true; }); });
+      sum.innerHTML = pdfs.length+' PDF'+(pdfs.length===1?'':'s')+' loaded · metadata found in <b>'+withMeta+'</b>'
+        + (anyField ? '' : ' (no Title/Author/Producer fields)')
+        + ' · ' + (S.opts.stripMeta ? '<b>metadata will be stripped on save</b> (only a neutral Producer/Creator line stays).' : '<b>metadata is kept on save</b> — the first PDF\'s properties are written to the output.');
+    }
+  }
+  var sc=$('sizeCompare');
+  if(sc){
+    if(S.lastSave){
+      var o=S.lastSave.bytes, ib=S.lastSave.inputBytes||0;
+      var diff = ib ? Math.round((o-ib)/ib*1000)/10 : null;
+      sc.innerHTML='Last save: output <b>'+fmtBytes(o)+'</b> vs input <b>'+fmtBytes(ib)+'</b>'
+        + (diff!=null ? ' · <b class="'+(diff<=0?'good':'bad')+'">'+(diff>0?'+':'')+diff+'%</b>' : '')
+        + ' · metadata '+(S.lastSave.stripMeta?'<b class="good">stripped</b>':'kept');
+    } else {
+      sc.innerHTML='Save a PDF to compare the output size with the loaded originals.';
+    }
+  }
+}
+function renderSplitInfo(){
+  var el=$('splitInfo'); if(!el) return;
+  var inc=includedPages();
+  if(!inc.length){ el.className=''; el.textContent='Load pages to see which pages will be extracted.'; return; }
+  var txt=$('splitRange').value.trim();
+  if(!txt){ el.className=''; el.textContent='Included pages are numbered 1–'+inc.length+' (currently '+inc.length+' page'+(inc.length===1?'':'s')+'). Enter a range or press the odd/even buttons.'; return; }
+  var r=parseRange(txt, inc.length);
+  if(r.error){ el.className='err'; el.textContent=r.error; return; }
+  el.className='';
+  el.textContent='→ '+r.pages.length+' page'+(r.pages.length===1?'':'s')+' will be saved: '+r.pages.join(', ')+(r.dropped?' · '+r.dropped+' out-of-range number'+(r.dropped===1?'':'s')+' ignored':'');
+}
+function renderAll(){
+  readOptsFromForm();
+  renderKpis();
+  renderFileList();
+  renderGrid();
+  renderOptions();
+  renderMeta();
+  renderSplitInfo();
+  refreshNet();
+}
+
+/* ================= events ================= */
+function bind(){
+  $('fileInput').addEventListener('change', function(ev){
+    var fs=Array.prototype.slice.call(ev.target.files||[]);
+    ev.target.value='';
+    if(fs.length) addFiles(fs);
+  });
+  var dz=$('dropZone');
+  ['dragenter','dragover'].forEach(function(ev){ dz.addEventListener(ev, function(e){ e.preventDefault(); dz.classList.add('hot'); }); });
+  ['dragleave','dragend','drop'].forEach(function(ev){ dz.addEventListener(ev, function(e){ e.preventDefault(); dz.classList.remove('hot'); }); });
+  dz.addEventListener('drop', function(e){ var fs=e.dataTransfer && e.dataTransfer.files; if(fs && fs.length) addFiles(Array.prototype.slice.call(fs)); });
+  $('pageGrid').addEventListener('click', function(e){
+    var b=e.target.closest('button[data-act]'); if(!b) return;
+    var act=b.getAttribute('data-act'), pid=b.getAttribute('data-pid');
+    if(act==='rotl') rotatePage(pid, -90);
+    else if(act==='rotr') rotatePage(pid, 90);
+    else if(act==='rot180') rotatePage(pid, 180);
+    else if(act==='left') movePage(pid, -1);
+    else if(act==='right') movePage(pid, 1);
+    else if(act==='toggle') togglePage(pid);
+  });
+  /* drag & drop page reorder */
+  var grid=$('pageGrid');
+  grid.addEventListener('dragstart', function(e){
+    var card=e.target.closest('.pgcard'); if(!card) return;
+    S.dragPid=card.getAttribute('data-pid');
+    try{ if(e.dataTransfer){ e.dataTransfer.setData('text/plain', String(S.dragPid)); e.dataTransfer.effectAllowed='move'; } }catch(err){}
+    card.classList.add('dragging');
+  });
+  grid.addEventListener('dragover', function(e){
+    var card=e.target.closest('.pgcard'); if(!card || !S.dragPid) return;
+    e.preventDefault();
+    grid.querySelectorAll('.pgcard.dragover').forEach(function(c){ if(c!==card) c.classList.remove('dragover'); });
+    card.classList.add('dragover');
+  });
+  grid.addEventListener('drop', function(e){
+    var card=e.target.closest('.pgcard'); if(!card) return;
+    e.preventDefault();
+    var tid=card.getAttribute('data-pid');
+    var pid=S.dragPid;
+    if(!pid){ try{ pid=e.dataTransfer.getData('text/plain'); }catch(err){} }
+    grid.querySelectorAll('.pgcard.dragover').forEach(function(c){ c.classList.remove('dragover'); });
+    S.dragPid=null;
+    if(pid && tid && String(pid)!==String(tid)) movePageTo(pid, tid);
+  });
+  grid.addEventListener('dragend', function(){
+    S.dragPid=null;
+    grid.querySelectorAll('.pgcard.dragging, .pgcard.dragover').forEach(function(c){ c.classList.remove('dragging'); c.classList.remove('dragover'); });
+  });
+  $('fileList').addEventListener('click', function(e){
+    var b=e.target.closest('button[data-act="rmfile"]'); if(!b) return;
+    removeSource(parseInt(b.getAttribute('data-sid'), 10));
+  });
+  $('btnAllOn').addEventListener('click', function(){ setAllPages(true); });
+  $('btnAllOff').addEventListener('click', function(){ setAllPages(false); });
+  $('btnReset').addEventListener('click', function(){
+    var btn=$('btnReset');
+    if(!S._resetArm){
+      S._resetArm=true; btn.textContent='Really reset? Click once more';
+      clearTimeout(S._resetT);
+      S._resetT=setTimeout(function(){ S._resetArm=false; btn.textContent='Reset all (click twice)'; }, 4000);
+      return;
+    }
+    resetAll(false); toast('All pages cleared');
+  });
+  $('sample').addEventListener('click', loadSample);
+  ['imgSize','imgMargin','wmOn','wmText','wmColor','wmOpacity','wmSize','wmAngle','stripMeta'].forEach(function(id){
+    var el=$(id); if(!el) return;
+    el.addEventListener('input', function(){ renderAll(); });
+    el.addEventListener('change', function(){ renderAll(); });
+  });
+  $('wmPresets').addEventListener('click', function(e){
+    var b=e.target.closest('button[data-wm]'); if(!b) return;
+    $('wmText').value=b.getAttribute('data-wm');
+    $('wmOn').checked=true;
+    renderAll();
+  });
+  $('btnSave').addEventListener('click', function(){ savePdf(includedPages(), 'LocalPDFStudio_'+todayTag()+'.pdf'); });
+  $('btnSplitRange').addEventListener('click', function(){ splitByMode('range'); });
+  $('btnSplitOdd').addEventListener('click', function(){ splitByMode('odd'); });
+  $('btnSplitEven').addEventListener('click', function(){ splitByMode('even'); });
+  $('btnSplitClear').addEventListener('click', function(){ $('splitRange').value=''; renderSplitInfo(); });
+  $('splitRange').addEventListener('input', renderSplitInfo);
+}
+
+/* ================= init ================= */
+function init(){
+  var opts=S.opts;
+  $('imgSize').value=opts.imgSize;
+  $('imgMargin').value=String(opts.imgMargin);
+  $('wmOn').checked=opts.wmOn;
+  $('wmText').value=opts.wmText;
+  $('wmColor').value=opts.wmColor;
+  $('wmOpacity').value=String(opts.wmOpacity);
+  $('wmSize').value=String(opts.wmSize);
+  $('wmAngle').value=String(opts.wmAngle);
+  $('stripMeta').checked=!!opts.stripMeta;
+  bind();
+  if(DEMO) document.body.classList.add('demo');
+  renderAll();
+}
+
+window.__LPS__={
+  isDemo:function(){ return DEMO; },
+  state:function(){ return S; },
+  parseRange:parseRange,
+  parsePdf:parsePdf,
+  buildOutputPages:buildOutputPages,
+  wmDefsFor:wmDefsFor,
+  makeWmMask:makeWmMask,
+  pdfPageText:pdfPageText,
+  pdfPageJpegDataUrl:pdfPageJpegDataUrl,
+  loadSample:loadSample,
+  addFiles:addFiles,
+  addBytes:function(name, bytes){ return parsePdf(bytes).then(function(p){ return addParsedPdf(p, name, bytes.length); }).then(function(){ renderAll(); }); },
+  rotatePage:rotatePage, movePage:movePage, movePageTo:movePageTo, togglePage:togglePage, setAllPages:setAllPages, removeSource:removeSource,
+  includedPages:includedPages, totalLoadedPages:totalLoadedPages,
+  saveCurrent:function(){ return savePdf(includedPages(), 'LocalPDFStudio_'+todayTag()+'.pdf'); },
+  savePages:function(list, name){ return savePdf(list, name||'localpdfstudio_test.pdf'); },
+  splitByMode:splitByMode,
+  lastSave:function(){ return S.lastSave; },
+  netCount:function(){ return window.__LPS_NET_COUNT__||0; },
+  reset:function(){ resetAll(false); },
+  renderAll:renderAll,
+  drawSamplePage:drawSamplePage
+};
+
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', init);
+else init();
+})();
+
+</script>
+
+<div id="tbSticky" role="complementary" aria-label="Full version">
+  <div class="in">
+    <div class="tx">LocalPDF Studio — full version<b>$12 · instant download</b></div>
+    <a class="go" href="https://buy.polar.sh/polar_cl_qBf2UlUkMNubBfwGtsKW6uk4U3ORsEvUcz2Oj1m6bLV" target="_blank" rel="noopener">Get full version →</a>
+    <button class="x" type="button" aria-label="Close">×</button>
+  </div>
+</div>
+<script>
+(function(){
+  try{
+    var bar=document.getElementById('tbSticky'); if(!bar) return;
+    var closed=false;
+    var xb=bar.querySelector('.x'); if(xb) xb.addEventListener('click',function(){closed=true;bar.classList.remove('on');});
+    function vis(el){ if(!el) return false; var r=el.getBoundingClientRect(); return r.top < window.innerHeight && r.bottom > 0; }
+    function upd(){
+      if(closed){return;}
+      var y=window.scrollY||document.documentElement.scrollTop||0;
+      var show=(y>420) && !vis(document.getElementById('tbFunnel'));
+      if(show) bar.classList.add('on'); else bar.classList.remove('on');
+    }
+    window.addEventListener('scroll',upd,{passive:true});
+    window.addEventListener('resize',upd);
+    upd();
+  }catch(e){}
+})();
+</script>
+<!--/TB-STICKY-->
+
+<!--ELLOO-BRAND-FOOTER-->
+<style>@media print{#ellooBrandFooter{display:none!important}}</style>
+<div id="ellooBrandFooter" style="max-width:1120px;margin:18px auto 0;padding:14px 14px 20px;border-top:1px solid #e2e8f0;color:#64748b;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;font-size:12.5px;line-height:1.7;text-align:center">
+  <b style="color:#0f172a">Elloo Tools</b> · Official site <a href="https://ellootools.com/en/" style="color:#0e5b48;font-weight:700;text-decoration:underline">ellootools.com/en</a> · Contact <a href="mailto:ellootools@gmail.com" style="color:#0e5b48;text-decoration:underline">ellootools@gmail.com</a>
+</div>
+<!--/ELLOO-BRAND-FOOTER-->
+</body>
+</html>

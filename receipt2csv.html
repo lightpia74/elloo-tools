@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Receipt2CSV — Free receipt to CSV converter (private, in-browser)</title>
+<meta name="description" content="Paste receipts or card statement lines and get a clean expense CSV — categories included. Runs entirely in your browser: nothing you paste is uploaded. Free, no sign-up.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ellootools.com/receipt2csv/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Receipt2CSV — Paste receipts. Get a clean expense CSV.">
+<meta property="og:description" content="Free in-browser receipt to CSV converter. No sign-up, nothing uploaded. QuickBooks &amp; Xero export after email unlock.">
+<meta property="og:url" content="https://ellootools.com/receipt2csv/">
+<meta name="theme-color" content="#0f2a43">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f2a43'/%3E%3Ctext x='32' y='42' font-size='30' text-anchor='middle' fill='%236ee7c8' font-family='Arial' font-weight='700'%3E2%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Receipt2CSV","applicationCategory":"BusinessApplication","operatingSystem":"Any (browser)","url":"https://ellootools.com/receipt2csv/","description":"Free in-browser tool that turns pasted receipt or card statement lines into a clean expense CSV, with QuickBooks and Xero export.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Receipt text to CSV","Automatic category guess","QuickBooks and Xero CSV export","Runs locally in your browser"]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is Receipt2CSV free?","acceptedAnswer":{"@type":"Answer","text":"Yes. You get 3 free conversions per day without signing up. Entering your email for early access unlocks more conversions today and QuickBooks/Xero CSV formats."}},{"@type":"Question","name":"Is my receipt data uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. Parsing and CSV generation happen in your browser only. The only thing ever sent is the email address you choose to submit to the early-access list."}},{"@type":"Question","name":"Does it connect to QuickBooks or Xero automatically?","acceptedAnswer":{"@type":"Answer","text":"Not yet. For now you can download a QuickBooks-style (Date, Description, Amount) or Xero bank-statement CSV after unlocking with your email, and import it into your accounting app."}}]}
+</script>
+<style>
+:root{--ink:#0f2133;--ink2:#3f5670;--mut:#62788e;--line:#d8e2ec;--line2:#c2d0dd;--bg:#f4f7fb;--card:#fff;--acc:#0e7c66;--accbg:#e2f5ee;--gold:#b7791f;--goldbg:#fdf3e2;--warn:#a4530a;--bad:#b42318;--badbg:#fdecea;--radius:13px}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-text-size-adjust:100%}
+a{color:var(--acc)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 14px 72px}
+header.top{border-bottom:1px solid var(--line);background:#fff}
+header.top .wrap{display:flex;align-items:center;gap:10px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:17px;letter-spacing:-.01em;color:var(--ink);text-decoration:none}
+.brand .mark{width:30px;height:30px;border-radius:8px;background:#0f2a43;color:#6ee7c8;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:15px}
+.brand small{font-weight:600;font-size:11px;color:var(--mut);letter-spacing:.02em}
+.badges{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.badges span{font-size:11.5px;font-weight:700;color:var(--acc);background:var(--accbg);border:1px solid #bfe6d9;border-radius:999px;padding:4px 9px;white-space:nowrap}
+.hero{padding:26px 0 6px}
+.hero h1{font-size:clamp(24px,4.6vw,38px);line-height:1.2;margin:0 0 8px;letter-spacing:-.02em}
+.hero h1 em{font-style:normal;color:var(--acc)}
+.hero p.lead{margin:0;color:var(--ink2);font-size:15px;max-width:760px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:15px;margin-top:14px;box-shadow:0 1px 2px rgba(16,32,46,.04)}
+.card h2{font-size:15.5px;margin:0 0 9px;letter-spacing:-.01em}
+label.field{display:block;font-size:12.5px;font-weight:700;color:var(--ink2);margin-bottom:6px}
+textarea{width:100%;min-height:150px;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;padding:10px 11px;border:1px solid var(--line2);border-radius:10px;background:#fff;color:var(--ink);resize:vertical}
+textarea:focus-visible,input:focus-visible,button:focus-visible,.btn:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+button,.btn{font:inherit;font-weight:800;border-radius:10px;border:1px solid var(--line2);background:#fff;color:var(--ink);padding:10px 14px;cursor:pointer;min-height:44px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+button.primary,.btn.primary{background:var(--acc);border-color:var(--acc);color:#fff}
+button.ghost,.btn.ghost{background:#fff}
+button.sm,.btn.sm{min-height:36px;padding:6px 10px;font-size:12.5px;border-radius:9px}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:active:not(:disabled){transform:translateY(1px)}
+.hint{font-size:12px;color:var(--mut);margin:8px 0 0;line-height:1.6}
+.stat{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.stat b{font-size:18px;display:block}
+.stat .s{flex:1 1 110px;background:#f7fafd;border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-width:0}
+.stat .s span{font-size:11.5px;color:var(--mut)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.chips span{font-size:11.5px;font-weight:700;background:#eef4f9;border:1px solid var(--line);border-radius:999px;padding:3px 8px;color:var(--ink2)}
+pre#out{margin:10px 0 0;max-height:280px;overflow:auto;background:#0f2133;color:#dce9f5;border-radius:10px;padding:11px 12px;font:12px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre;display:none}
+pre#out.on{display:block}
+.err{color:var(--bad);background:var(--badbg);border:1px solid #f3c3bd;border-radius:9px;padding:8px 10px;font-size:12.5px;margin-top:9px}
+.ok{color:#0b5d4c;background:var(--accbg);border:1px solid #bfe6d9;border-radius:9px;padding:8px 10px;font-size:12.5px;margin-top:9px}
+.quota{font-size:12px;color:var(--mut);margin-top:8px}
+.gate{margin-top:12px;border:1px dashed var(--line2);border-radius:12px;padding:13px;background:#fbfdff}
+.gate h3{margin:0 0 5px;font-size:14px}
+.gate p{margin:0 0 9px;font-size:12.5px;color:var(--ink2)}
+.gate form{display:flex;gap:7px;flex-wrap:wrap}
+.gate input[type=email]{flex:1 1 220px;min-width:0;font:inherit;font-size:14px;padding:10px 11px;border:1px solid var(--line2);border-radius:10px;background:#fff;color:var(--ink);min-height:44px}
+.gate .done{color:#0b5d4c;font-weight:700;font-size:13px}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.plan{border:1px solid var(--line);border-radius:12px;padding:13px;background:#fff;display:flex;flex-direction:column;gap:6px;min-width:0}
+.plan.hot{border-color:var(--acc);box-shadow:0 0 0 3px rgba(14,124,102,.12)}
+.plan b.tier{font-size:13px;letter-spacing:.02em;color:var(--ink2)}
+.plan .price{font-size:24px;font-weight:800;letter-spacing:-.02em}
+.plan .price small{font-size:11.5px;font-weight:600;color:var(--mut)}
+.plan ul{margin:2px 0 8px;padding-left:17px;font-size:12.5px;color:var(--ink2);flex:1}
+.plan li{margin:2px 0}
+.plan .btn{width:100%;min-height:40px;font-size:13px}
+.tag{display:inline-block;font-size:11px;font-weight:800;border-radius:999px;padding:2px 7px;background:var(--goldbg);color:var(--gold);border:1px solid #eed6a8}
+footer.foot{margin-top:22px;font-size:12px;color:var(--mut);line-height:1.7}
+footer.foot a{color:var(--ink2)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.faq{border-top:1px solid var(--line);padding:10px 0 2px}
+.faq summary{cursor:pointer;font-weight:700;font-size:13.5px;color:var(--ink)}
+.faq p{margin:6px 0 8px;font-size:12.5px;color:var(--ink2)}
+@media(max-width:760px){.plans{grid-template-columns:1fr}.plan.hot{order:-1}}
+@media(max-width:420px){.wrap{padding-left:11px;padding-right:11px}.card{padding:13px}header.top .wrap{padding-top:10px;padding-bottom:10px}.badges{width:100%;margin-left:0}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="./" aria-label="Receipt2CSV home"><span class="mark" aria-hidden="true">2</span><span>Receipt2CSV <small>receipt → expense CSV</small></span></a>
+  <div class="badges"><span>Free · no sign-up</span><span>Runs in your browser</span><span>Nothing uploaded</span></div>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Paste receipts. Get a clean <em>expense CSV</em>.</h1>
+    <p class="lead">One line per receipt or card-statement line — date, merchant, amount. Receipt2CSV fills in the category and produces a CSV you can open in Excel, Google Sheets, QuickBooks or Xero. Everything happens on this device.</p>
+  </section>
+
+  <section class="card" aria-labelledby="toolTitle">
+    <h2 id="toolTitle">1. Paste your lines</h2>
+    <label class="field" for="src">Receipt or card-statement lines — one per line</label>
+    <textarea id="src" spellcheck="false" placeholder="2026-12-14 Starbucks 4.50&#10;12/13 Uber trip 23.40&#10;2026-12-12 Shell Gas Station 60.00&#10;2026-12-11 Amazon Web Services 12.00&#10;12/10 Office Depot -8.50 refund"></textarea>
+    <div class="row">
+      <button id="btnSample" class="ghost" type="button">Load sample</button>
+      <button id="btnRun" class="primary" type="button">Make expense CSV</button>
+      <button id="btnClear" class="ghost" type="button">Clear</button>
+    </div>
+    <p class="quota" id="quota"></p>
+    <div id="msg" role="status" aria-live="polite"></div>
+    <div class="stat" id="stats" hidden></div>
+    <div class="chips" id="chips"></div>
+    <pre id="out" tabindex="0" aria-label="CSV output"></pre>
+    <div class="row" id="dlRow" hidden>
+      <button id="btnDl" type="button">Download standard CSV</button>
+      <button id="btnDlQb" type="button" disabled>QuickBooks CSV</button>
+      <button id="btnDlXero" type="button" disabled>Xero CSV</button>
+    </div>
+    <div class="gate" id="gate" hidden>
+      <h3 id="gateTitle">Unlock more conversions + QuickBooks / Xero CSV</h3>
+      <p id="gateText">You've used your 3 free conversions for today. Enter your email to keep going today (20 more conversions) and unlock QuickBooks &amp; Xero CSV formats. We only use it to tell you when Receipt2CSV Pro launches — no spam, unsubscribe anytime.</p>
+      <form id="wlForm" action="https://docs.google.com/forms/d/e/1FAIpQLSce8sADA5Xr-NQj8niv-upLvGz5GtlJxa8dccOVxVNMDvyWYQ/formResponse" method="POST" target="wlSink" novalidate>
+        <label class="sr" for="wlEmail">Email address</label>
+        <input id="wlEmail" type="email" name="entry.668272135" placeholder="you@company.com" autocomplete="email" required>
+        <button class="primary" type="submit">Unlock free conversions</button>
+      </form>
+      <p class="hint">Submitting adds only this email to the early-access list (Google Forms). Your pasted data is never sent.</p>
+    </div>
+    <p class="hint">No date? The line is still parsed and gets a <b>No date</b> flag. Negative amounts (or a line containing <b>refund</b>) are kept as refunds. Amounts with a currency sign (€, £, $) keep that currency. If a line has a <b>VAT</b> or <b>tax</b> figure it is kept in the Tax column; otherwise tax is left blank (no guessing).</p>
+  </section>
+
+  <section class="card" aria-labelledby="plansTitle">
+    <h2 id="plansTitle">2. Pricing — early access</h2>
+    <p class="hint" style="margin-top:0">Payments aren't open yet, so nothing here is a checkout button. Leave your email and we'll notify you the day Pro opens (honest early-access list, no charge).</p>
+    <div class="plans">
+      <div class="plan">
+        <b class="tier">FREE</b>
+        <div class="price">$0</div>
+        <ul><li>3 conversions per day</li><li>Standard expense CSV</li><li>Category guess &amp; duplicates flag</li><li>Nothing uploaded</li></ul>
+        <button class="ghost" type="button" data-goto-tool="1">Use free version</button>
+      </div>
+      <div class="plan hot">
+        <b class="tier">PRO</b>
+        <div class="price">$19<small>/month</small></div>
+        <ul><li>Unlimited conversions</li><li>QuickBooks &amp; Xero CSV export</li><li>Bank-statement paste &amp; rule editor</li><li>Saved categories &amp; merchant memory</li></ul>
+        <button class="primary" type="button" data-focus-email="1">Join early access</button>
+      </div>
+      <div class="plan">
+        <b class="tier">LIFETIME <span class="tag">First 100</span></b>
+        <div class="price">$49<small> one-time</small></div>
+        <ul><li>Everything in Pro, forever</li><li>First 100 early-access members</li><li>No subscription</li></ul>
+        <button type="button" data-focus-email="1">Notify me ($49 lifetime)</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="howTitle">
+    <h2 id="howTitle">How line parsing works</h2>
+    <ul style="margin:0;padding-left:18px;font-size:13px;color:var(--ink2)">
+      <li><b>Date</b> — 2026-12-14, 12/14, 14.12.2026 or Dec 14 are recognised.</li>
+      <li><b>Amount</b> — the last number on the line is the total; a trailing minus or a leading minus is a refund; <code>(12.00)</code> is read as negative.</li>
+      <li><b>Merchant</b> — whatever remains after removing the date and the amount.</li>
+      <li><b>Category</b> — keyword rules (meals, travel, software, office, marketing, fees, utilities, repairs, other).</li>
+      <li><b>Duplicate flag</b> — same date + merchant + amount appears twice is marked <code>duplicate</code>.</li>
+    </ul>
+  </section>
+
+  <section class="card" aria-labelledby="faqTitle">
+    <h2 id="faqTitle">FAQ</h2>
+    <details class="faq"><summary>Is Receipt2CSV free?</summary><p>Yes. You get 3 free conversions per day without signing up. Entering your email for early access unlocks 20 more conversions today and QuickBooks/Xero CSV formats.</p></details>
+    <details class="faq"><summary>Is my receipt data uploaded?</summary><p>No. Parsing and CSV generation happen in your browser only. The only thing ever sent is the email address you choose to submit to the early-access list.</p></details>
+    <details class="faq"><summary>Does it connect to QuickBooks or Xero automatically?</summary><p>Not yet. For now you can download a QuickBooks-style (Date, Description, Amount) or Xero bank-statement CSV after unlocking with your email, and import it into your accounting app.</p></details>
+    <details class="faq"><summary>What happens after I enter my email?</summary><p>You unlock today's extra conversions and the QuickBooks/Xero export buttons immediately. We also add you to the early-access list and email you once when Pro ($19/mo) or the $49 lifetime plan opens — nothing else is sent.</p></details>
+  </section>
+
+  <footer class="foot">
+    <p>Receipt2CSV is a small independent tool — not accounting or tax advice. Check totals against your original receipts before filing. Korean version: <a href="https://ellootools.com/receiptkit/">영수증킷 ReceiptKit</a>.</p>
+  </footer>
+</main>
+
+<iframe name="wlSink" title="waitlist submit" style="display:none" aria-hidden="true"></iframe>
+
+<script>
+(function(){
+  'use strict';
+  var $ = function(s){ return document.querySelector(s); };
+  var QUOTA_KEY = 'r2c_quota_v1';
+  var FREE_PER_DAY = 3;
+  var EXTRA_TODAY = 20;
+  var today = function(){ var d = new Date(); return d.getFullYear() + '-' + ('0'+(d.getMonth()+1)).slice(-2) + '-' + ('0'+d.getDate()).slice(-2); };
+
+  /* ── 쿼터(로컬 전용): 하루 3회 무료, 이메일 제출 시 오늘 20회 추가 + QB/Xero 열림 ── */
+  function loadQuota(){
+    var q = {date: today(), used: 0, unlocked: false, extra: 0};
+    try { var r = JSON.parse(localStorage.getItem(QUOTA_KEY) || 'null'); if (r && r.date === today()) q = r; } catch(e){}
+    if (q.date !== today()) { q = {date: today(), used: 0, unlocked: false, extra: 0}; }
+    if (typeof q.used !== 'number') q.used = 0;
+    if (typeof q.extra !== 'number') q.extra = 0;
+    return q;
+  }
+  function saveQuota(q){ try { localStorage.setItem(QUOTA_KEY, JSON.stringify(q)); } catch(e){} }
+  var Q = loadQuota();
+  function remaining(){ return Q.unlocked ? (EXTRA_TODAY - Q.used) : (FREE_PER_DAY - Q.used); }
+  function paintQuota(){
+    var el = $('#quota');
+    if (Q.unlocked) el.textContent = 'Unlocked today: ' + Math.max(0, remaining()) + ' extra conversions left · QuickBooks / Xero CSV enabled.';
+    else el.textContent = 'Free today: ' + Math.max(0, remaining()) + ' of ' + FREE_PER_DAY + ' conversions left. No sign-up.';
+    var qb = $('#btnDlQb'), xero = $('#btnDlXero');
+    if (qb) qb.disabled = !Q.unlocked;
+    if (xero) xero.disabled = !Q.unlocked;
+  }
+
+  /* ── 파싱: 영수증킷(ReceiptKit) 규칙 기반을 영문·USD 입력에 맞게 적용 ── */
+  var MONTHS = {jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12};
+  var RULES = [
+    ['Meals', /(starbucks|coffee|cafe|caf\u00e9|restaurant|lunch|dinner|breakfast|doordash|grubhub|uber eats|mcdonald|chipotle|pizza|bakery|deli|bar\b|pub\b|grocery|supermarket|whole foods|trader joe|safeway|kroger|costco|aldi|tesco)/i],
+    ['Travel', /(uber(?! eats)|lyft|shell|chevron|gas|fuel|parking|airline|delta|united|american airlines|hotel|marriott|hilton|airbnb|amtrak|train|bus\b|metro|toll|hertz|avis|expedia|booking)/i],
+    ['Software', /(aws|amazon web|google (one|workspace|cloud)|microsoft|notion|slack|github|openai|anthropic|adobe|zoom|dropbox|figma|canva|atlassian|salesforce|hubspot|vercel|cloudflare|digitalocean)/i],
+    ['Office', /(staples|office depot|officeworks|paper|printer|ink\b|toner|supplies|stationery|amazon)/i],
+    ['Marketing', /(google ads|facebook ads|meta ads|linkedin|mailchimp|advertis|promotion|canva pro)/i],
+    ['Fees', /(bank fee|service fee|interest|late fee|fee\b|charge\b)/i],
+    ['Utilities', /(electric|water\b|internet|comcast|verizon|at&t|vodafone|utility|utilities)/i],
+    ['Repairs', /(repair|maintenance|parts\b|hardware|tool|fix\b)/i]
+  ];
+  function classify(text){
+    for (var i=0;i<RULES.length;i++) if (RULES[i][1].test(text)) return RULES[i][0];
+    return 'Other';
+  }
+  function pad2(n){ return (n<10?'0':'')+n; }
+  var CUR_RE = /(^|[\s(\[,;])([$€£])?\s?(-?)(\d{1,3}(?:,\d{3})+|\d+)(?:\.(\d{1,2}))?(?![\d])/g;
+
+  function parseLine(raw, lineNo, seen, year){
+    var line = String(raw == null ? '' : raw).replace(/\u00a0/g,' ').trim();
+    if (!line) return {row:null, error:null};
+    var row = {line:lineNo, date:'', vendor:'', amount:0, currency:'USD', category:'', tax:'', flags:[]};
+    var work = line;
+
+    /* 시간(11:23)은 금액이 아니므로 먼저 제거 */
+    work = work.replace(/\b\d{1,2}:\d{2}(:\d{2})?\b/g, ' ');
+
+    /* 통화 */
+    if (/€/.test(work) || /\bEUR\b/i.test(work)) row.currency = 'EUR';
+    else if (/£/.test(work) || /\bGBP\b/i.test(work)) row.currency = 'GBP';
+    else if (/₩|\bKRW\b/i.test(work)) row.currency = 'KRW';
+    else row.currency = 'USD';
+
+    /* 날짜: YYYY-MM-DD · MM/DD · DD.MM.YYYY · Mon DD */
+    var y=null, mo=null, d=null, hasYear=false, m;
+    m = work.match(/(\d{4})\s*[.\-\/]\s*(\d{1,2})\s*[.\-\/]\s*(\d{1,2})/);
+    if (m) { y=+m[1]; mo=+m[2]; d=+m[3]; hasYear=true; work = work.replace(m[0], ' '); }
+    if (mo === null) {
+      m = work.match(/(?:^|\s)(\d{1,2})\s*\/\s*(\d{1,2})(?=\s|$)/);
+      if (m) { mo=+m[1]; d=+m[2]; work = work.replace(m[0], ' '); }
+    }
+    if (mo === null) {
+      m = work.match(/(?:^|\s)(\d{1,2})\s*[.\-]\s*(\d{1,2})\s*[.\-]\s*(\d{2,4})(?=\s|$)/);
+      if (m) { d=+m[1]; mo=+m[2]; y=+m[3]; if (y<100) y+=2000; hasYear=true; work = work.replace(m[0], ' '); }
+    }
+    if (mo === null) {
+      m = work.match(/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+(\d{1,2})(?:,?\s*(\d{4}))?/i);
+      if (m) { mo = MONTHS[m[1].slice(0,3).toLowerCase()]; d = +m[2]; if (m[3]) { y = +m[3]; hasYear = true; } work = work.replace(m[0], ' '); }
+    }
+    if (mo !== null) {
+      if (!(mo>=1 && mo<=12 && d>=1 && d<=31)) return {row:null, error:'Line ' + lineNo + ': invalid date — ' + line};
+      if (!hasYear) row.flags.push('no year');
+      row.date = (hasYear ? y : year) + '-' + pad2(mo) + '-' + pad2(d);
+    } else {
+      row.flags.push('no date');
+    }
+
+    /* Tax / VAT 명시값 */
+    m = work.match(/\b(?:vat|tax)\s*[:=]?\s*[$€£]?\s*(\d{1,3}(?:,\d{3})*|\d+)(?:\.(\d{1,2}))?/i);
+    if (m) { row.tax = m[1].replace(/,/g,'') + (m[2] ? '.' + m[2] : ''); work = work.replace(m[0], ' '); }
+
+    /* 금액: 남은 숫자 중 마지막을 총액으로 */
+    var amounts = [], mm;
+    CUR_RE.lastIndex = 0;
+    while ((mm = CUR_RE.exec(work)) !== null) {
+      var val = Number(mm[4].replace(/,/g,'') + (mm[5] ? '.' + mm[5] : ''));
+      var neg = (mm[3] === '-');
+      if (!neg) {
+        var before = work.slice(0, mm.index).replace(/\s+$/,'');
+        if (/-$/.test(before)) neg = true;
+      }
+      var digitCount = mm[4].replace(/,/g,'').length;
+      /* 연도 같은 4자리 정수는 금액 후보에서 제외(예: '2026') */
+      if (!mm[5] && digitCount === 4 && !mm[2] && +mm[4] > 1900 && +mm[4] < 2100) continue;
+      amounts.push({ idx: mm.index + (mm[1] ? mm[1].length : 0), text: mm[0].slice(mm[1] ? mm[1].length : 0), value: (neg ? -val : val) });
+    }
+    if (!amounts.length) return {row:null, error:'Line ' + lineNo + ': no amount found — ' + line};
+    var last = amounts[amounts.length - 1];
+    row.amount = Math.round(last.value * 100) / 100;
+
+    var vendor = work;
+    for (var i = amounts.length - 1; i >= 0; i--) {
+      vendor = vendor.slice(0, amounts[i].idx) + ' ' + vendor.slice(amounts[i].idx + amounts[i].text.length);
+    }
+    vendor = vendor.replace(/[()\[\]{}]/g,' ').replace(/\b(refund|return(ed)?|credit)\b/gi,' ').replace(/\s+/g,' ').trim();
+    vendor = vendor.replace(/^[\s\-–—:,*]+|[\s\-–—:,*]+$/g,'');
+    if (!vendor) vendor = '(unknown)';
+    row.vendor = vendor;
+    row.category = classify(line);
+
+    if (row.amount < 0 || /\b(refund|return(ed)?|credit)\b/i.test(line)) row.flags.push('refund');
+
+    var key = row.date + '|' + row.vendor.toLowerCase() + '|' + row.amount;
+    if (seen[key]) row.flags.push('duplicate');
+    seen[key] = true;
+    return {row: row, error: null};
+  }
+
+  function parse(text){
+    var lines = String(text == null ? '' : text).split(/\r?\n/);
+    var rows = [], errors = [], seen = {}, year = new Date().getFullYear();
+    for (var i=0;i<lines.length;i++){
+      if (!lines[i].trim()) continue;
+      var r = parseLine(lines[i], i+1, seen, year);
+      if (r.error) errors.push(r.error);
+      else if (r.row) rows.push(r.row);
+    }
+    return {rows: rows, errors: errors};
+  }
+
+  function csvCell(v){
+    var s = String(v == null ? '' : v);
+    if (/^[=+\-@]/.test(s)) s = "'" + s;          /* CSV 수식 주입 방어 */
+    if (/[",\n]/.test(s)) s = '"' + s.replace(/"/g,'""') + '"';
+    return s;
+  }
+  function toStandardCsv(rows){
+    var out = ['Date,Vendor,Amount,Currency,Category,Tax,Flags'];
+    for (var i=0;i<rows.length;i++){ var r=rows[i];
+      out.push([r.date, csvCell(r.vendor), r.amount.toFixed(2), r.currency, r.category, r.tax, r.flags.join('; ')].join(','));
+    }
+    return out.join('\n') + '\n';
+  }
+  function toQuickBooksCsv(rows){
+    var out = ['Date,Description,Amount'];
+    for (var i=0;i<rows.length;i++){ var r=rows[i];
+      out.push([r.date, csvCell(r.vendor + (r.category ? ' [' + r.category + ']' : '')), r.amount.toFixed(2)].join(','));
+    }
+    return out.join('\n') + '\n';
+  }
+  function toXeroCsv(rows){
+    var out = ['Date,Amount,Payee,Description,Reference'];
+    for (var i=0;i<rows.length;i++){ var r=rows[i];
+      out.push([r.date, r.amount.toFixed(2), csvCell(r.vendor), csvCell(r.category + (r.flags.length ? ' (' + r.flags.join('; ') + ')' : '')), ''].join(','));
+    }
+    return out.join('\n') + '\n';
+  }
+  function download(name, text){
+    var blob = new Blob(['\ufeff' + text], {type: 'text/csv;charset=utf-8'});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(url); a.remove(); }, 50);
+  }
+
+  var LAST = {rows: [], std: '', qb: '', xero: ''};
+
+  function showMsg(text, cls){
+    var m = $('#msg');
+    m.innerHTML = text ? '<div class="' + cls + '">' + text + '</div>' : '';
+  }
+  function renderStats(rows){
+    var box = $('#stats'), chips = $('#chips');
+    if (!rows.length){ box.hidden = true; chips.innerHTML=''; return; }
+    var total = 0, by = {};
+    for (var i=0;i<rows.length;i++){ total += rows[i].amount; by[rows[i].category] = (by[rows[i].category]||0) + 1; }
+    box.hidden = false;
+    box.innerHTML = '<div class="s"><span>Lines</span><b>' + rows.length + '</b></div>'
+      + '<div class="s"><span>Total</span><b>$' + total.toFixed(2) + '</b></div>'
+      + '<div class="s"><span>Refunds</span><b>' + rows.filter(function(r){return r.flags.indexOf('refund')>=0}).length + '</b></div>'
+      + '<div class="s"><span>Categories</span><b>' + Object.keys(by).length + '</b></div>';
+    chips.innerHTML = Object.keys(by).map(function(k){ return '<span>' + k + ' ' + by[k] + '</span>'; }).join('');
+  }
+
+  function run(){
+    var text = $('#src').value;
+    if (!text.trim()) { showMsg('Paste at least one line first.', 'err'); return; }
+    if (remaining() <= 0 && !Q.unlocked) {
+      showGate('limit'); showMsg('Daily free limit reached — unlock more conversions below.', 'err'); return;
+    }
+    var res = parse(text);
+    if (res.errors.length && !res.rows.length) { showMsg(res.errors.slice(0,3).join('<br>'), 'err'); return; }
+    if (!res.rows.length) { showMsg('No lines could be parsed.', 'err'); return; }
+    if (!Q.unlocked) { Q.used += 1; saveQuota(Q); }
+    paintQuota();
+
+    LAST.rows = res.rows;
+    LAST.std = toStandardCsv(res.rows);
+    LAST.qb = toQuickBooksCsv(res.rows);
+    LAST.xero = toXeroCsv(res.rows);
+    var out = $('#out'); out.textContent = LAST.std; out.classList.add('on');
+    $('#dlRow').hidden = false;
+    renderStats(res.rows);
+    showMsg('Converted ' + res.rows.length + ' line' + (res.rows.length>1?'s':'') + (res.errors.length ? ' · ' + res.errors.length + ' line(s) skipped' : ''), 'ok');
+    if (res.errors.length) showMsg('Converted ' + res.rows.length + ' line(s), skipped: ' + res.errors.slice(0,2).join(' | '), 'ok');
+    if (remaining() <= 0 && !Q.unlocked) { showGate('limit'); }
+  }
+
+  /* 게이트를 여는 까닭: 오늘 3회 소진(limit) vs 가격표 버튼(invite) — 문구가 다르다. */
+  function showGate(reason){
+    var g = $('#gate');
+    g.hidden = false;
+    var t = $('#gateTitle'), p = $('#gateText');
+    if (Q.unlocked) {
+      t.textContent = 'You are on the early-access list';
+      p.textContent = 'QuickBooks & Xero CSV are unlocked for today. We will email you once when Receipt2CSV Pro opens — nothing else is sent.';
+    } else if (reason === 'limit') {
+      t.textContent = 'Unlock more conversions + QuickBooks / Xero CSV';
+      p.textContent = "You've used your 3 free conversions for today. Enter your email to keep going today (20 more conversions) and unlock QuickBooks & Xero CSV formats. We only use it to tell you when Receipt2CSV Pro launches — no spam, unsubscribe anytime.";
+    } else {
+      t.textContent = 'Join early access — 20 more conversions today';
+      p.textContent = 'Enter your email to unlock 20 more conversions today plus QuickBooks & Xero CSV export. We only use it to tell you when Receipt2CSV Pro launches — no spam, unsubscribe anytime.';
+    }
+  }
+
+  $('#btnRun').addEventListener('click', run);
+  $('#btnSample').addEventListener('click', function(){
+    $('#src').value = '2026-12-14 Starbucks 4.50\n12/13 Uber trip 23.40\n2026-12-12 Shell Gas Station 60.00\n2026-12-11 Amazon Web Services 12.00\n12/10 Office Depot -8.50 refund\nDec 9 Delta Air Lines 184.20';
+    $('#gate').hidden = true; showMsg('', ''); $('#out').classList.remove('on'); $('#dlRow').hidden = true;
+    $('#stats').hidden = true; $('#chips').innerHTML = '';
+    run();   /* 1클릭 샘플 — 불러오고 바로 변환해 결과까지 보여준다 */
+  });
+  $('#btnClear').addEventListener('click', function(){
+    $('#src').value=''; $('#out').textContent=''; $('#out').classList.remove('on'); $('#dlRow').hidden = true;
+    $('#stats').hidden = true; $('#chips').innerHTML=''; showMsg('', '');
+  });
+  $('#btnDl').addEventListener('click', function(){ if (LAST.std) download('receipt2csv_expenses_' + today().replace(/-/g,'') + '.csv', LAST.std); });
+  $('#btnDlQb').addEventListener('click', function(){ if (Q.unlocked && LAST.qb) download('receipt2csv_quickbooks_' + today().replace(/-/g,'') + '.csv', LAST.qb); });
+  $('#btnDlXero').addEventListener('click', function(){ if (Q.unlocked && LAST.xero) download('receipt2csv_xero_' + today().replace(/-/g,'') + '.csv', LAST.xero); });
+
+  /* 이메일 제출 → Google Form(대기자 명단)으로 POST + 오늘 잠금 해제 */
+  function onWaitlistSubmit(e){
+    var form = e.currentTarget || this;
+    var input = form.querySelector('input[type=email]');
+    var v = (input.value || '').trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) { e.preventDefault(); showMsg('Enter a valid email address.', 'err'); input.focus(); return; }
+    Q.unlocked = true; Q.used = 0; saveQuota(Q);
+    paintQuota();
+    $('#gate').hidden = true;
+    showMsg('Thanks! Unlocked for today: ' + EXTRA_TODAY + ' extra conversions + QuickBooks / Xero CSV.', 'ok');
+    setTimeout(function(){ form.innerHTML = '<span class="done">✓ You are on the early-access list — $19/mo Pro · $49 lifetime (first 100).</span>'; paintQuota(); }, 400);
+  }
+  $('#wlForm').addEventListener('submit', onWaitlistSubmit);
+
+  /* 가격표 버튼 → 이메일 입력칸으로 이동 (이미 잠금 해제했으면 안내만) */
+  Array.prototype.forEach.call(document.querySelectorAll('[data-focus-email]'), function(b){
+    b.addEventListener('click', function(){
+      if (Q.unlocked) {
+        showMsg("You're already on the early-access list — QuickBooks & Xero CSV are unlocked today. We'll email you when Pro opens.", 'ok');
+        $('#quota').scrollIntoView({behavior:'smooth', block:'center'});
+        return;
+      }
+      showGate('invite');
+      $('#gate').scrollIntoView({behavior:'smooth', block:'center'});
+      var i = $('#wlEmail'); if (i) { try { i.focus({preventScroll:true}); } catch(e) { i.focus(); } }
+    });
+  });
+  /* 'Use free version' → 무료로 쓰는 입력칸으로 되돌아간다 */
+  Array.prototype.forEach.call(document.querySelectorAll('[data-goto-tool]'), function(b){
+    b.addEventListener('click', function(){
+      $('#src').scrollIntoView({behavior:'smooth', block:'center'});
+      try { $('#src').focus({preventScroll:true}); } catch(e) { $('#src').focus(); }
+    });
+  });
+
+  paintQuota();
+  if (Q.unlocked) $('#gate').hidden = true;
+})();
+</script>
+
+<!--ELLOO-BRAND-FOOTER-->
+<style>@media print{#ellooBrandFooter{display:none!important}}</style>
+<div id="ellooBrandFooter" style="max-width:1120px;margin:18px auto 0;padding:14px 14px 20px;border-top:1px solid #e2e8f0;color:#64748b;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;font-size:12.5px;line-height:1.7;text-align:center">
+  <b style="color:#0f172a">Elloo Tools</b> · Official site <a href="https://ellootools.com/en/" style="color:#0e5b48;font-weight:700;text-decoration:underline">ellootools.com/en</a> · Contact <a href="mailto:ellootools@gmail.com" style="color:#0e5b48;text-decoration:underline">ellootools@gmail.com</a>
+</div>
+<!--/ELLOO-BRAND-FOOTER-->
+</body>
+</html>

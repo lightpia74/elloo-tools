@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 실무 플레이북 &amp; 프롬프트 스튜디오 — 7개 직무 63개 검증 프롬프트 · 변수 자동치환 · ROI 계산기 (단일 HTML)</title>
+<meta name="description" content="PDF 전자책처럼 읽기만 하지 않고, 변수만 바꿔 완성 프롬프트를 원클릭 복사하는 인터랙티브 AI 실무 플레이북. 영업·마케팅·CS·재무·입찰·인사·개발 7개 직무 63개 프롬프트, A4 매뉴얼 PDF, ROI 계산기, 100% 브라우저 로컬.">
+<link rel="icon" type="image/webp" href="data:image/webp;base64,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">
+<style>:root{--ink:#10202f;--ink2:#35485c;--muted:#66788b;--line:#dbe4ec;--line2:#bccbd8;--bg:#f4f3fb;--card:#fff;--accent:#5a3fd0;--accent2:#4227a8;--mint:#ebe5ff;--gold:#a5690a;--ok:#0d7a4a;--okbg:#e2f5ea;--bad:#b42318;--badbg:#fdeceb;--warn:#9a5b06;--warnbg:#fdf2dc;--shadow:0 1px 2px rgba(13,40,55,.05),0 10px 26px rgba(13,40,55,.07)}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue","Apple SD Gothic Neo","Malgun Gothic",Arial,sans-serif;background:var(--bg);color:var(--ink);-webkit-text-size-adjust:100%;overflow-wrap:anywhere}
+[hidden]{display:none !important}
+.wrap{max-width:1180px;margin:0 auto;padding:0 12px 44px}
+header.top{background:linear-gradient(135deg,#15103a 0%,#35227a 52%,#5a3fd0 100%);color:#fff;padding:16px 12px 18px}
+header.top .wrap{padding:0;max-width:1156px}
+.brandline{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.brandlogo{display:inline-flex;align-items:center;justify-content:center;background:#fff;border-radius:10px;padding:2px;line-height:0;flex:0 0 auto;width:40px;height:40px}
+img.elloo{display:block;flex:0 0 auto;aspect-ratio:1/1;object-fit:contain;border-radius:9px;background:#fff;padding:2px;box-shadow:0 1px 2px rgba(0,0,0,.18)}
+.brandlogo img.elloo{width:36px;height:36px}
+.brand{display:inline-block;font-size:12.5px;font-weight:900;color:#2a1a66;background:#fff;border-radius:7px;padding:3px 9px;letter-spacing:.01em}
+.branden{font-size:11.5px;font-weight:800;color:#cfc4ff;letter-spacing:.05em}
+.ver{font-size:10.5px;font-weight:800;color:#e4fff7;background:rgba(255,255,255,.14);border-radius:999px;padding:2px 8px}
+header.top h1{font-size:22px;margin:9px 0 5px;letter-spacing:-.02em;line-height:1.3}
+.lead{font-size:13px;color:#ded8f5;margin:0;line-height:1.68;max-width:1000px}
+.lead b{color:#fff}
+.toprow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:11px}
+header.top button{background:#fff;border-color:#fff;color:#2a1a66}
+header.top button:hover{background:#f1edff}
+.privacy{display:inline-block;font-size:12px;font-weight:800;color:#c9f2e3;background:rgba(255,255,255,.12);border-radius:999px;padding:4px 10px}
+.privacy.net{color:#ffe9b8}
+.quickstart{margin-top:10px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#e2f4f1;border-radius:10px;padding:8px 12px;font-size:12.5px;line-height:1.65}
+.quickstart b{color:#fff;margin-right:6px}
+.why{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+.why div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:8px 10px;min-width:0}
+.why b{display:block;font-size:12.5px;color:#fff;font-weight:900}
+.why span{display:block;font-size:11px;color:#d9d2f5;line-height:1.5;margin-top:2px}
+.demo-banner{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between;margin-top:12px;background:#fff8e6;border:1px solid #efd48a;color:#6b4a05;border-radius:12px;padding:10px 12px;font-size:12.5px;line-height:1.55}
+.demo-banner b{color:#3f2c00}
+.card{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0;box-shadow:var(--shadow)}
+.cardhead{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.cardhead h2{margin:0}
+h2{font-size:15px;margin:0 0 8px;letter-spacing:-.01em}
+h3{font-size:13px;margin:0;display:flex;align-items:center;gap:6px}
+.sec-h{margin:10px 0 4px;font-size:12.5px;color:var(--ink2)}
+.sub{font-size:12px;color:var(--muted);line-height:1.6;margin:0 0 8px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}
+label{display:block;font-size:12px;font-weight:700;color:var(--ink2);margin-bottom:4px}
+input[type=text],input[type=email],input[type=number],input[type=date],input[type=month],select,textarea{width:100%;font:inherit;font-size:13.5px;padding:8px 10px;border:1px solid var(--line2);border-radius:9px;background:#fff;color:var(--ink);min-width:0}
+textarea{resize:vertical;line-height:1.5}
+input:focus-visible,button:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button{font:inherit;font-weight:800;border-radius:10px;border:1px solid var(--line2);background:#fff;color:var(--ink);padding:9px 13px;cursor:pointer;min-height:42px}
+button:hover{background:#f2f9f8}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+button.primary:hover{background:var(--accent2)}
+button.ghost{background:#fff;color:var(--accent2);border-color:#b9d8d5}
+button.sm{padding:6px 10px;min-height:34px;font-size:12.5px}
+.tplgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:6px}
+.tplcard{display:flex;align-items:flex-start;gap:8px;text-align:left;border:1px solid var(--line);border-radius:12px;padding:10px 10px;min-height:88px;background:#fff;position:relative;line-height:1.4}
+.tplcard:hover{border-color:var(--accent);background:#f9f7ff}
+.tplcard.active{border-color:var(--accent);background:#f0ebff;box-shadow:inset 0 0 0 1px var(--accent)}
+.tplcard.locked{opacity:.72;background:#f7f9fa}
+.tp-ico{font-size:20px;flex:0 0 auto;line-height:1.1}
+.tp-body{display:block;min-width:0}
+.tp-body b{display:block;font-size:13px;line-height:1.3;color:var(--ink)}
+.tp-body span{display:block;font-size:11px;line-height:1.45;color:var(--muted);margin-top:2px}
+.tp-meta{display:block;font-style:normal;font-size:10.5px;font-weight:800;color:var(--accent2);margin-top:4px}
+.lockbadge,.freebadge{position:absolute;top:6px;right:6px;font-size:9.5px;font-weight:900;border-radius:999px;padding:2px 6px}
+.lockbadge{background:#eef1f4;color:#65788a}
+.freebadge{background:var(--mint);color:#07514d}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:8px 0 12px}
+.kpi{border:1px solid var(--line);border-radius:11px;padding:9px 11px;background:#fbfdfd;min-width:0}
+.kpi span{display:block;font-size:11px;font-weight:800;color:var(--muted)}
+.kpi b{display:block;font-size:18px;line-height:1.25;letter-spacing:-.02em;margin-top:1px}
+.kpi em{display:block;font-style:normal;font-size:11px;color:var(--muted);margin-top:2px;line-height:1.4}
+.kpi.good{background:var(--okbg);border-color:#bfe4cf}.kpi.good b{color:var(--ok)}
+.kpi.warn{background:var(--warnbg);border-color:#f0d49c}.kpi.warn b{color:var(--warn)}
+.kpi.bad{background:var(--badbg);border-color:#f3c1bc}.kpi.bad b{color:var(--bad)}
+.fieldgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.field{min-width:0}
+.field.wide{grid-column:1/-1}
+.listhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:14px 0 6px;flex-wrap:wrap}
+.cnt{font-size:11px;font-weight:900;color:var(--accent2);background:var(--mint);border-radius:999px;padding:1px 7px}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+.edittable{width:100%;border-collapse:collapse;min-width:640px}
+.edittable th{font-size:11px;color:var(--muted);text-align:left;padding:6px 6px;background:#f5f9f9;border-bottom:1px solid var(--line);white-space:nowrap}
+.edittable td{padding:5px 5px;border-bottom:1px solid #edf2f5;vertical-align:middle}
+.edittable tr:last-child td{border-bottom:0}
+.edittable .rn{width:32px;text-align:center;color:var(--muted);font-size:11px}
+.edittable .rdel{width:44px;text-align:center}
+.edittable td input,.edittable td select{padding:6px 7px;font-size:12.5px;border-radius:7px}
+.delrow{color:#9b2c22;border-color:#f0cbc6;padding:4px 8px;min-height:30px}
+.empty{font-size:12.5px;color:var(--muted);border:1px dashed var(--line2);border-radius:10px;padding:16px;text-align:center;margin:6px 0 0}
+.tabletags{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px}
+.chip{font-size:11px;font-weight:800;color:var(--accent2);background:var(--mint);border-radius:999px;padding:2px 8px}
+.compare{width:100%;border-collapse:collapse;font-size:12.5px}
+.compare th,.compare td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+.compare thead th{background:#f4f9f9;font-size:11.5px;color:var(--muted)}
+.compare td:first-child{font-weight:700}
+.wlform{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.wlform input{flex:1 1 220px}
+.buybtn{min-height:44px;font-size:13.5px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;padding:0 16px;border-radius:10px;font-weight:900;border:1px solid var(--accent);background:var(--accent);color:#fff}
+a.ghost.buybtn{background:#fff;color:var(--accent2);border-color:#b9d8d5}
+footer.foot{max-width:1180px;margin:0 auto;padding:0 12px 34px;font-size:11.5px;color:var(--muted);line-height:1.6}
+#toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);max-width:min(92vw,560px);background:#0c2f3a;color:#fff;font-size:12.5px;font-weight:700;line-height:1.5;padding:10px 14px;border-radius:11px;box-shadow:0 10px 26px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:.2s;z-index:60;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+#printRoot{display:none}
+@media(max-width:920px){.tplgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.fieldgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.why{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media print{body{background:#fff}.wrap,header.top,footer.foot,#toast{display:none !important}#printRoot{display:block !important;position:relative;padding:0;margin:0;color:#111}#printRoot *{visibility:visible}}
+@page{size:A4;margin:11mm 11mm 10mm}
+.phead{display:flex;align-items:center;gap:8px;border-bottom:1.4pt solid #0b6e69;padding-bottom:5pt;margin-bottom:7pt}
+.phead img.plogo{width:30pt;height:30pt;object-fit:contain;border-radius:4pt;border:.6pt solid #cfe2e0;background:#fff;padding:1pt}
+.phead div{display:flex;flex-direction:column}
+.pbrand{font-size:8pt;color:#0b6e69;letter-spacing:.02em}
+.ptitle{font-size:15pt;font-weight:900;line-height:1.2;color:#0b2530}
+.pdate{font-size:7.5pt;color:#5a6c7c}
+.pkpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5pt;margin:5pt 0 7pt}
+.pkpi{border:.6pt solid #cdd9e2;border-radius:4pt;padding:4pt 6pt;background:#f6fbfa}
+.pkpi span{display:block;font-size:6.8pt;font-weight:800;color:#5a6c7c}
+.pkpi b{display:block;font-size:11pt;line-height:1.2;color:#0b2530}
+.pkpi em{display:block;font-style:normal;font-size:6.5pt;color:#5a6c7c}
+table.pfields{width:100%;border-collapse:collapse;margin:0 0 6pt;table-layout:fixed}
+table.pfields th{width:14%;text-align:left;vertical-align:top;font-size:7.2pt;color:#42576a;padding:2.2pt 4pt;border-bottom:.5pt solid #dde6ec;background:#f6f9fa}
+table.pfields td{width:36%;vertical-align:top;font-size:7.5pt;line-height:1.38;padding:2.2pt 4pt;border-bottom:.5pt solid #dde6ec;white-space:normal}
+.plisth{font-size:8.8pt;margin:5pt 0 3pt;color:#0b4a50;display:block}
+table.ptable{width:100%;border-collapse:collapse;table-layout:fixed}
+table.ptable th{font-size:6.8pt;text-align:left;padding:2.2pt 3pt;background:#eaf6f4;border-bottom:.6pt solid #9fc9c4;color:#17474a;overflow-wrap:anywhere}
+table.ptable td{font-size:7.1pt;line-height:1.32;padding:2pt 3pt;border-bottom:.5pt solid #dde6ec;vertical-align:top;overflow-wrap:anywhere}
+.pwm{position:fixed;top:44%;left:0;right:0;text-align:center;font-size:22pt;font-weight:900;color:rgba(180,35,24,.18);transform:rotate(-26deg);letter-spacing:.02em;pointer-events:none;z-index:5}
+
+.roletabs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.roletab{display:flex;align-items:center;gap:6px;padding:8px 11px;min-height:40px;border-radius:10px;background:#fff;border:1px solid var(--line)}
+.roletab.active{background:#efeaff;border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.roletab.locked{opacity:.6}
+.roletab .ri{font-size:16px}
+.roletab b{font-size:12.5px}
+.roletab em{font-style:normal;font-size:10.5px;color:var(--muted);font-weight:800}
+.studioGrid{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:12px;margin-top:8px}
+.listcol{border:1px solid var(--line);border-radius:12px;padding:8px;background:#fbfaff;max-height:640px;overflow:auto}
+.listtools{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.listtools input{flex:1 1 150px}
+.promptcard{display:block;width:100%;text-align:left;border:1px solid var(--line);border-radius:10px;background:#fff;padding:9px 10px;margin-bottom:6px;min-height:0}
+.promptcard.active{border-color:var(--accent);background:#f3efff}
+.pc-top{display:flex;justify-content:space-between;gap:6px}
+.pc-top b{font-size:12.5px;line-height:1.35}
+.star{color:#d18a00}
+.pc-use{display:block;font-size:11px;color:var(--muted);line-height:1.45;margin-top:2px}
+.pc-tags{display:flex;gap:4px;flex-wrap:wrap;margin-top:5px}
+.pc-tags em,.taghost em{font-style:normal;font-size:10px;font-weight:800;color:var(--accent2);background:var(--mint);border-radius:999px;padding:1px 6px}
+.editorcol{min-width:0}
+.editorhead{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:flex-start}
+.editorhead h3{display:block;font-size:16px;margin:2px 0 2px}
+.roleline{font-size:11px;font-weight:800;color:var(--accent2)}
+.eduse{font-size:12.5px;color:var(--ink2);line-height:1.55;margin:6px 0 6px}
+.taghost{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:8px}
+.varhead{font-size:12px;font-weight:900;color:var(--ink2);margin:10px 0 4px}
+.varhost{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.varhost code,label code{font-size:10px;color:var(--muted);font-weight:600}
+.promptout{margin:10px 0 0;padding:12px 13px;border:1px solid #cfc3f2;border-radius:12px;background:#faf8ff;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.2px;line-height:1.6;max-height:340px;overflow:auto}
+.actionrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+#favBtn[aria-pressed="true"]{background:#fff5d9;border-color:#e6c56c;color:#7a5300}
+.roihint{font-size:11.5px;color:var(--muted);line-height:1.55;margin:8px 0 0}
+.pcover{display:flex;align-items:center;gap:10pt;border-bottom:1.6pt solid #4a33a8;padding-bottom:6pt;margin-bottom:8pt}
+.pcover img.plogo{width:38pt;height:38pt;object-fit:contain;border:.6pt solid #d9d2ef;border-radius:5pt;background:#fff;padding:1pt}
+.pbrand{font-size:8pt;color:#4a33a8;font-weight:700}
+.pcover .ptitle{font-size:16pt;margin:1pt 0;color:#1b1240;line-height:1.2}
+.psub{font-size:8.2pt;color:#4b4666;margin:0}
+.pdate{font-size:7.5pt;color:#6b6785;margin:1pt 0 0}
+.pprofilebox{font-size:7.5pt;border:.6pt solid #d9d2ef;background:#f7f5ff;border-radius:4pt;padding:4pt 6pt;margin-bottom:6pt;color:#2c2450}
+.prole{font-size:11pt;color:#2c1b6b;margin:8pt 0 4pt;border-bottom:.8pt solid #b8a9e8;padding-bottom:2pt;display:block}
+.prole span{font-size:7.5pt;color:#6b6785;font-weight:500}
+.pprompt{break-inside:avoid;border:.6pt solid #d9d2ef;border-radius:4pt;padding:5pt 6pt;margin-bottom:5pt}
+.pphead{display:flex;align-items:baseline;gap:5pt}
+.pprole{font-size:6.5pt;font-weight:800;color:#4a33a8;background:#ece7ff;border-radius:99pt;padding:1pt 5pt;white-space:nowrap}
+.pphead h3{display:block;font-size:9pt;margin:0;color:#1b1240}
+.ppuse{font-size:7.2pt;color:#3b3558;margin:2.5pt 0 1.5pt;line-height:1.35}
+.ppvars{font-size:6.8pt;color:#5b5578;margin:0 0 2.5pt;line-height:1.4}
+.pptext{margin:0;white-space:pre-wrap;word-break:break-word;font-family:"Liberation Mono",ui-monospace,Menlo,Consolas,monospace;font-size:6.9pt;line-height:1.42;color:#1c1b2e;background:#fbfaff;border-top:.5pt solid #e3ddf5;padding-top:2.5pt}
+@media(max-width:860px){.studioGrid{grid-template-columns:1fr}.listcol{max-height:320px}.varhost{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brandline">
+      <span class="brandlogo"><img id="ellooImg" class="elloo" src="data:image/webp;base64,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" width="36" height="36" alt="엘루 Elloo 로고"></span>
+      <span class="brand">AI 실무 플레이북</span><span class="ver">v1.0</span><span class="branden">AI Work Playbook &amp; Prompt Studio</span>
+    </div>
+    <h1>PDF처럼 읽기만 하지 말고, 변수만 바꿔 바로 쓰는 AI 프롬프트</h1>
+    <p class="lead">영업·마케팅·CS·재무·입찰·인사·개발 <b>7개 직무 63개 실무 프롬프트</b>를 변수 자동치환 스튜디오와 <b>ROI 계산기</b>로 사용합니다. 내 업무 프로필을 한 번 넣으면 모든 프롬프트가 우리 회사·제품·고객에 맞게 완성되고, 클릭 한 번에 복사됩니다.</p>
+    <div class="toprow">
+      <span class="privacy">100% 브라우저 로컬</span>
+      <span class="privacy net" id="netBadge">외부 요청: 0</span>
+      <button type="button" id="sampleBtn">예시 프로필·ROI 채우기</button>
+      <button type="button" class="ghost" id="resetBtn">처음부터 시작</button>
+      <span class="privacy" id="updatedAt"></span>
+    </div>
+    <div class="quickstart"><b>사용법</b> 내 업무 프로필 입력 → 직무 선택 → 프롬프트 선택 → 변수 확인 → ‘완성 프롬프트 복사’ → ChatGPT·Claude·Gemini에 붙여넣기.</div>
+    <div class="why"><div><b>복붙 불편 끝</b><span>변수만 채우면 완성 문장으로 자동 치환 · 원클릭 복사</span></div><div><b>7개 직무 63개</b><span>영업·마케팅·CS·재무·입찰·인사·개발 실무 시나리오</span></div><div><b>ROI 계산기</b><span>절감 시간·가치·투자수익률을 숫자로 보고 도입을 설득</span></div><div><b>PDF 매뉴얼 내보내기</b><span>A4 플레이북 PDF로 인쇄·공유 · 계정·클라우드 0</span></div></div>
+    <!--DEMO-ONLY--><div class="demo-banner" id="demoBanner"></div><!--/DEMO-ONLY-->
+  </div>
+</header>
+<main class="wrap">
+  <section class="card" id="profileCard">
+    <div class="cardhead"><h2>1. 내 업무 프로필</h2><span class="chip" id="promptTotalBadge">개 프롬프트 · 7개 직무</span></div>
+    <p class="sub">한 번 입력하면 모든 프롬프트의 {회사명}·{제품}·{타깃 고객}·{말투} 변수에 자동으로 채워집니다.</p>
+    <div id="profileHost" class="fieldgrid"></div>
+    <p class="roihint">입력 내용은 이 브라우저에만 저장되며 어디로도 전송되지 않습니다.</p>
+  </section>
+  <section class="card" id="roiCard">
+    <h2>2. AI 도입 ROI 계산기</h2>
+    <p class="sub">팀 규모·절감 시간·인건비·채택률·도구 비용을 넣으면 연간 절감 시간과 투자수익률을 즉시 계산합니다.</p>
+    <div id="roiHost" class="fieldgrid" style="grid-template-columns:repeat(5,minmax(0,1fr))"></div>
+    <div id="roiKpis" class="kpis" style="margin-top:10px"></div>
+    <p class="roihint" id="roiNote">계산식: 채택 인원 = 팀 인원 × 채택률 · 연간 절감 시간 = 주당 절감 시간 × 채택 인원 × 52주 · 연간 가치 = 절감 시간 × 시간 비용 · 연 도구비 = 월 비용 × 팀 인원 × 12 · ROI = (가치 − 도구비) ÷ 도구비. 환율·세금은 반영하지 않습니다.</p>
+  </section>
+  <section class="card" id="studioCard">
+    <h2>3. 프롬프트 스튜디오</h2>
+    <p class="sub">직무를 고르고 프롬프트를 선택하면 변수 입력칸과 완성 프롬프트가 바로 나타납니다. 문장을 고칠 필요 없이 변수만 바꾸세요.</p>
+    <div id="roleTabs" class="roletabs"></div>
+    <div class="studioGrid">
+      <div class="listcol">
+        <div class="listtools">
+          <input type="text" id="searchInput" placeholder="프롬프트 검색 (제목·용도·태그)" autocomplete="off" aria-label="프롬프트 검색 (제목·용도·태그)">
+          <button type="button" class="ghost sm" id="favOnly" aria-pressed="false">★ 즐겨찾기만</button>
+        </div>
+        <p class="sub" id="promptCount" style="margin:0 0 6px"></p>
+        <div id="promptList"></div>
+      </div>
+      <div class="editorcol" id="editorCard">
+        <span class="roleline" id="editorRole"></span>
+        <div class="editorhead">
+          <div><h3 id="editorTitle"></h3><p class="eduse" id="editorUse"></p></div>
+          <button type="button" class="ghost sm" id="favBtn" aria-pressed="false"></button>
+        </div>
+        <div class="taghost" id="editorTags"></div>
+        <div class="varhead">변수 입력 <span style="font-weight:600;color:var(--muted);font-size:11px">— 비워 두면 프로필 값이 자동 사용됩니다. 바꾼 값은 이 프롬프트에만 저장됩니다.</span></div>
+        <div id="varHost" class="varhost"></div>
+        <pre id="promptOut" class="promptout"></pre>
+        <div class="actionrow">
+          <button type="button" class="primary" id="copyBtn">완성 프롬프트 복사</button>
+          <button type="button" class="ghost" id="resetVarsBtn">프로필 값으로 되돌리기</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="card" id="exportCard">
+    <h2>4. A4 플레이북 PDF · 백업</h2>
+    <p class="sub">전체 프롬프트 매뉴얼을 A4 PDF로 인쇄하거나, 내 프로필·즐겨찾기·변수를 JSON으로 백업합니다.</p>
+    <div class="row">
+      <button type="button" class="primary" id="printBtn">A4 플레이북 PDF 인쇄</button>
+      <button type="button" id="jsonBtn">JSON 백업</button>
+      <button type="button" id="csvBtn">CSV 목록</button>
+      
+
+    </div>
+    <p class="sub" id="exportNote" style="margin:8px 0 0">A4 매뉴얼에는 직무별 프롬프트 제목·용도·변수·원문 템플릿이 모두 담깁니다.</p>
+  </section>
+  <!--DEMO-ONLY-->
+  <section class="card" id="compareCard">
+    <h2 id="compareTitle"></h2>
+    <div class="tablewrap"><table class="compare"><thead><tr><th></th><th id="cmpTrial"></th><th id="cmpFull"></th></tr></thead><tbody id="compareBody"></tbody></table></div>
+  </section>
+  <section class="card" id="buyCard">
+    <h2 id="buyTitle"></h2>
+    <p class="sub" id="buyText"></p>
+    <div class="row" id="buyBtns"><a class="buybtn" id="buyLink" href="https://ctee.kr/item/store/130918" target="_blank" rel="noopener">크티에서 구매 — 15,000원 (즉시 다운로드)</a><a class="ghost buybtn" href="https://code-market.kr/resources/ai실무플레이북-7개-직무-63개-프롬프트-변수-자동치환-스튜디오-roi-계산기-a4-매뉴얼-n8wr" target="_blank" rel="noopener">코드마켓에서 보기</a></div>
+  </section>
+  
+  <!--/DEMO-ONLY-->
+  <footer class="foot">AI 실무 플레이북 &amp; 프롬프트 스튜디오 v1.0 — 모든 계산과 입력은 이 브라우저 안에서만 처리됩니다. AI 서비스 약관·개인정보 규정을 확인한 뒤 민감 정보는 입력하지 마세요.</footer>
+</main>
+<!--DEMO-ONLY-->
+<script>
+window['__AP_DEMO'+'_LIMITS__']={"roles": 2};
+window['__AP_DEMO'+'_MSG__']={"demoBanner": "<b>체험판 안내<\/b> — 체험판은 <b>7개 직무 중 2개(영업·마케팅) 18개 프롬프트<\/b>와 변수 자동치환·복사·ROI 계산기를 제공하고, <b>JSON·CSV 백업<\/b>이 잠기며, <b>A4 플레이북 PDF는 2개 직무만 담고 워터마크<\/b>가 표시됩니다. <b>정식판(크티 15,000원 · 1회 결제 평생 소장)<\/b>은 7개 직무 63개 프롬프트 전체, 워터마크 없는 63개 프롬프트 A4 매뉴얼, JSON 복원·CSV 목록을 제공합니다. <button class=\"ghost sm\" id=\"demoReset\" type=\"button\">처음부터 시작<\/button><a href=\"https://ctee.kr/item/store/130918\" target=\"_blank\" rel=\"noopener\" style=\"display:inline-block;margin-left:8px;font-weight:800;text-decoration:underline;white-space:nowrap\">정식판 구매 — 15,000원 →<\/a>", "roleLocked": "체험판은 영업·마케팅 2개 직무만 열 수 있습니다. 정식판(크티 15,000원)은 7개 직무 63개 프롬프트를 모두 제공합니다.", "sampleLoadedDemo": "체험판 예시 프로필과 ROI 값을 불러왔습니다 — 영업·마케팅 2개 직무만 열 수 있습니다.", "lockedJson": "JSON 백업·복원은 정식판 기능입니다(크티 15,000원 · 1회 결제).", "lockedCsv": "CSV 목록 저장은 정식판 기능입니다(크티 15,000원 · 1회 결제).", "printWatermark": "체험판 — AI 실무 플레이북 정식판 아님", "compareTitle": "체험판 vs 정식판", "compareRows": [["직무", "2개 (영업·마케팅)", "7개 전체"], ["프롬프트", "18개", "63개 전체"], ["변수 자동치환·복사", "포함", "포함"], ["ROI 계산기", "포함", "포함"], ["A4 플레이북 PDF", "2개 직무 · 워터마크", "63개 전체 · 워터마크 없음"], ["JSON 백업·복원", "잠김", "포함"], ["CSV 목록", "잠김", "포함"], ["결제", "무료", "크티 15,000원 · 1회 결제"]], "compareColTrial": "체험판", "compareColFull": "정식판(크티 15,000원)", "buyTitle": "정식판 구매 — 15,000원", "buyText": "정식판(크티 15,000원 · 1회 결제)은 7개 직무 63개 프롬프트 전체, 워터마크 없는 63개 프롬프트 A4 매뉴얼, JSON 백업·복원, CSV 목록을 제공합니다. 설치 없이 브라우저에서 즉시 사용 · 1회 결제 평생 소장 — 정식판은 지금 크티·코드마켓에서 판매 중이며, 크티는 결제 즉시 다운로드, 코드마켓은 평일 24시간 이내 판매자 전달입니다.", "wlTitle": "정식판 구매 안내", "wlText": "설치 없이 브라우저에서 즉시 사용 · 1회 결제 평생 소장 — 정식판은 지금 크티·코드마켓에서 판매 중이며, 크티는 결제 즉시 다운로드, 코드마켓은 평일 24시간 이내 판매자 전달입니다.", "wlPlaceholder": "알림 받을 이메일", "wlBtn": "정식판 구매", "wlOk": "크티·코드마켓에서 바로 구매하실 수 있습니다.", "wlErr": "이메일 주소를 확인해 주세요.", "badgeFree": "무료 체험", "badgeLocked": "정식판"};
+</script>
+<!--/DEMO-ONLY-->
+<script>var DEMO_FLAG=true;</script>
+<script>window.__AP_LANG__="ko";window.__AP_L10N__={"htmlTitle": "AI 실무 플레이북 & 프롬프트 스튜디오 — 7개 직무 63개 검증 프롬프트 · 변수 자동치환 · ROI 계산기 (단일 HTML)", "metaDesc": "PDF 전자책처럼 읽기만 하지 않고, 변수만 바꿔 완성 프롬프트를 원클릭 복사하는 인터랙티브 AI 실무 플레이북. 영업·마케팅·CS·재무·입찰·인사·개발 7개 직무 63개 프롬프트, A4 매뉴얼 PDF, ROI 계산기, 100% 브라우저 로컬.", "brand": "AI 실무 플레이북", "brandEn": "AI Work Playbook & Prompt Studio", "ver": "v1.0", "h1": "PDF처럼 읽기만 하지 말고, 변수만 바꿔 바로 쓰는 AI 프롬프트", "lead": "영업·마케팅·CS·재무·입찰·인사·개발 <b>7개 직무 63개 실무 프롬프트<\/b>를 변수 자동치환 스튜디오와 <b>ROI 계산기<\/b>로 사용합니다. 내 업무 프로필을 한 번 넣으면 모든 프롬프트가 우리 회사·제품·고객에 맞게 완성되고, 클릭 한 번에 복사됩니다.", "privacy": "100% 브라우저 로컬", "netLabel": "외부 요청", "sampleBtn": "예시 프로필·ROI 채우기", "resetBtn": "처음부터 시작", "quickstart": "<b>사용법<\/b> 내 업무 프로필 입력 → 직무 선택 → 프롬프트 선택 → 변수 확인 → ‘완성 프롬프트 복사’ → ChatGPT·Claude·Gemini에 붙여넣기.", "why": [{"t": "복붙 불편 끝", "d": "변수만 채우면 완성 문장으로 자동 치환 · 원클릭 복사"}, {"t": "7개 직무 63개", "d": "영업·마케팅·CS·재무·입찰·인사·개발 실무 시나리오"}, {"t": "ROI 계산기", "d": "절감 시간·가치·투자수익률을 숫자로 보고 도입을 설득"}, {"t": "PDF 매뉴얼 내보내기", "d": "A4 플레이북 PDF로 인쇄·공유 · 계정·클라우드 0"}], "profileTitle": "1. 내 업무 프로필", "profileSub": "한 번 입력하면 모든 프롬프트의 {회사명}·{제품}·{타깃 고객}·{말투} 변수에 자동으로 채워집니다.", "profileHint": "입력 내용은 이 브라우저에만 저장되며 어디로도 전송되지 않습니다.", "roiTitle": "2. AI 도입 ROI 계산기", "roiSub": "팀 규모·절감 시간·인건비·채택률·도구 비용을 넣으면 연간 절감 시간과 투자수익률을 즉시 계산합니다.", "roiInputs": [{"key": "teamSize", "label": "팀 인원 (명)"}, {"key": "hoursSavedPerWeek", "label": "1인 주당 절감 시간"}, {"key": "hourlyCost", "label": "1인 시간 비용 (원)"}, {"key": "adoptionPct", "label": "실제 채택률 (%)"}, {"key": "aiCostPerUserMonth", "label": "AI 도구 월 비용/인 (원)"}], "roiLabels": ["연간 절감 시간", "연간 절감 가치", "순절감액 (도구비 차감)", "투자수익률 (ROI)"], "roiSubs": ["채택 {users}명 · 주 {hours}시간", "시간 비용 {cost} 기준", "연 도구비 {toolcost}", "비용 회수 {payback}주"], "roiNote": "계산식: 채택 인원 = 팀 인원 × 채택률 · 연간 절감 시간 = 주당 절감 시간 × 채택 인원 × 52주 · 연간 가치 = 절감 시간 × 시간 비용 · 연 도구비 = 월 비용 × 팀 인원 × 12 · ROI = (가치 − 도구비) ÷ 도구비. 환율·세금은 반영하지 않습니다.", "studioTitle": "3. 프롬프트 스튜디오", "studioSub": "직무를 고르고 프롬프트를 선택하면 변수 입력칸과 완성 프롬프트가 바로 나타납니다. 문장을 고칠 필요 없이 변수만 바꾸세요.", "searchPh": "프롬프트 검색 (제목·용도·태그)", "favOnly": "★ 즐겨찾기만", "emptyList": "조건에 맞는 프롬프트가 없습니다. 검색어를 지우거나 즐겨찾기 필터를 끄세요.", "promptCountUnit": "개", "varsTitle": "변수 입력", "varsHint": "비워 두면 프로필 값이 자동 사용됩니다. 바꾼 값은 이 프롬프트에만 저장됩니다.", "copyBtn": "완성 프롬프트 복사", "copied": "완성 프롬프트를 클립보드에 복사했습니다.", "copyFail": "클립보드 복사가 막혔습니다. 완성 프롬프트 영역을 직접 선택해 복사하세요.", "resetVarsBtn": "프로필 값으로 되돌리기", "favBtn": "☆ 즐겨찾기", "favOn": "★ 즐겨찾기됨", "favAdded": "즐겨찾기에 추가했습니다.", "favRemoved": "즐겨찾기에서 뺐습니다.", "exportTitle": "4. A4 플레이북 PDF · 백업", "exportHint": "전체 프롬프트 매뉴얼을 A4 PDF로 인쇄하거나, 내 프로필·즐겨찾기·변수를 JSON으로 백업합니다.", "printBtn": "A4 플레이북 PDF 인쇄", "jsonBtn": "JSON 백업", "restoreBtn": "JSON 복원", "csvBtn": "CSV 목록", "printMeta": "A4 매뉴얼에는 직무별 프롬프트 제목·용도·변수·원문 템플릿이 모두 담깁니다.", "sampleLoaded": "예시 프로필과 ROI 값을 불러왔습니다.", "resetAsk": "‘처음부터 시작’을 한 번 더 누르면 모든 입력이 지워집니다.", "resetDone": "모든 입력을 지웠습니다.", "restoreOk": "JSON 백업을 복원했습니다.", "restoreFail": "복원할 수 없는 JSON입니다. 이 앱에서 내보낸 AI 플레이북 백업인지 확인하세요.", "footer": "AI 실무 플레이북 & 프롬프트 스튜디오 v1.0 — 모든 계산과 입력은 이 브라우저 안에서만 처리됩니다. AI 서비스 약관·개인정보 규정을 확인한 뒤 민감 정보는 입력하지 마세요.", "updatedAt": "자동 저장됨", "hourUnit": "시간", "weekUnit": "주", "usersUnit": "명", "promptTotalUnit": "개 프롬프트 · 7개 직무", "playbookTitle": "AI 실무 플레이북 & 프롬프트 스튜디오 v1.0", "playbookSubtitle": "7개 직무 · 63개 실무 프롬프트 · 변수 자동치환 · A4 매뉴얼", "printGenerated": "생성일", "printRolePrefix": "직무", "printUseLabel": "용도", "printVarsLabel": "변수", "printProfileLabel": "업무 프로필", "profileFields": [{"key": "company", "label": "회사명", "ph": "예: 한빛테크"}, {"key": "myName", "label": "내 이름", "ph": "예: 김서연"}, {"key": "myTitle", "label": "내 직함", "ph": "예: 그로스 팀장"}, {"key": "product", "label": "제품·서비스", "ph": "예: 중소기업용 업무 자동화 SaaS"}, {"key": "audience", "label": "타깃 고객", "ph": "예: 직원 30~200명 중소기업 대표와 운영팀"}, {"key": "tone", "label": "말투·톤", "ph": "예: 전문적이고 간결하게"}, {"key": "language", "label": "출력 언어", "ph": "예: 한국어"}], "sampleProfile": {"company": "한빛테크", "myName": "김서연", "myTitle": "그로스 팀장", "product": "중소기업용 업무 자동화 SaaS", "audience": "직원 30~200명 중소기업 대표와 운영팀", "tone": "전문적이고 간결하게", "language": "한국어"}, "sampleRoi": {"teamSize": 10, "hoursSavedPerWeek": 5, "hourlyCost": 30000, "adoptionPct": 70, "aiCostPerUserMonth": 25000}};window.__AP_DATA__={"roles": [{"id": "sales", "icon": "🤝", "title": "영업", "desc": "콜드 메일·발굴 통화·제안·가격 이의·파이프라인 점검"}, {"id": "marketing", "icon": "📣", "title": "마케팅", "desc": "캠페인·랜딩 카피·콘텐츠 캘린더·SEO·광고·뉴스레터"}, {"id": "cs", "icon": "🎧", "title": "고객지원", "desc": "불만 답변·FAQ·매크로·에스컬레이션·VOC 분석"}, {"id": "finance", "icon": "📊", "title": "재무", "desc": "손익 요약·예산·현금흐름·마진·세금 체크·인보이스"}, {"id": "bid", "icon": "📑", "title": "입찰·제안", "desc": "공고 요건 추출·기술제안·수행계획·가격 근거·PT"}, {"id": "hr", "icon": "🧑‍💼", "title": "인사", "desc": "채용 공고·면접 질문·온보딩·성과 코멘트·공지문"}, {"id": "dev", "icon": "💻", "title": "개발", "desc": "유저스토리·버그 분석·PR 리뷰·API 명세·설계서·릴리스"}], "prompts": [{"id": "sales_01", "role": "sales", "title": "콜드 아웃리치 이메일 3단 시퀀스", "use": "첫 접촉·리마인드·마지막 제안까지 짧은 3통을 만듭니다.", "tags": ["이메일", "콜드", "아웃리치"], "vars": [{"key": "company", "label": "회사명", "ph": "한빛테크"}, {"key": "myName", "label": "내 이름", "ph": "김서연"}, {"key": "myTitle", "label": "내 직함", "ph": "그로스 팀장"}, {"key": "product", "label": "제품·서비스", "ph": "업무 자동화 SaaS"}, {"key": "audience", "label": "타깃 고객", "ph": "중소기업 대표와 운영팀"}, {"key": "tone", "label": "말투·톤", "ph": "전문적이고 간결하게"}, {"key": "language", "label": "출력 언어", "ph": "한국어"}, {"key": "prospectRole", "label": "상대 직함", "ph": "운영팀장"}, {"key": "prospectCompany", "label": "상대 회사", "ph": "대성물류"}, {"key": "painPoint", "label": "상대의 문제", "ph": "수기 주문 정리로 매일 2시간 소모"}, {"key": "offer", "label": "제안 핵심", "ph": "주문 자동 정리로 하루 1시간 절약"}, {"key": "cta", "label": "원하는 다음 행동", "ph": "15분 통화 제안"}], "template": "너는 {company}의 B2B 세일즈 카피라이터다.\n보내는 사람: {myName}, {myTitle} / 받는 사람: {prospectCompany}의 {prospectRole}\n상대가 겪는 문제: {painPoint}\n우리 제안: {offer}\n원하는 다음 행동: {cta}\n톤: {tone}. 출력 언어: {language}.\n\n아래 3통의 콜드 아웃리치 이메일을 써 줘.\n1) Day 1 — 첫 접촉: 제목 3안, 120단어 이내, 상대의 문제를 1문장으로 짚고 바로 다음 행동 제안. 과장·아부 금지.\n2) Day 4 — 리마인드: 80단어 이내, 새 정보(사례·수치) 하나를 더하고 부담 없는 선택지 2개 제시.\n3) Day 8 — 마지막 제안: 60단어 이내, 짧게 정리하고 관심 없으면 정중히 종료.\n각 이메일은 제목 / 본문 / 서명으로 나눠 출력하고, 스팸처럼 보이는 단어(무료, 긴급, 100%)는 쓰지 마."}, {"id": "sales_02", "role": "sales", "title": "발굴 통화(Discovery Call) 스크립트", "use": "15분 통화에서 문제·예산·의사결정을 확인하는 질문지를 만듭니다.", "tags": ["통화", "질문", "발굴"], "vars": [{"key": "company", "label": "회사명", "ph": "한빛테크"}, {"key": "myName", "label": "내 이름", "ph": "김서연"}, {"key": "myTitle", "label": "내 직함", "ph": "그로스 팀장"}, {"key": "product", "label": "제품·서비스", "ph": "업무 자동화 SaaS"}, {"key": "audience", "label": "타깃 고객", "ph": "중소기업 대표와 운영팀"}, {"key": "tone", "label": "말투·톤", "ph": "전문적이고 간결하게"}, {"key": "language", "label": "출력 언어", "ph": "한국어"}, {"key": "prospectRole", "label": "상대 직함", "ph": "운영팀장"}, {"key": "prospectCompany", "label": "상대 회사", "ph": "대성물류"}, {"key": "industry", "label": "업종", "ph": "물류·유통"}, {"key": "hypothesis", "label": "가설", "ph": "주문 수기 입력이 병목일 것"}], "template": "{company}의 {myTitle} {myName}이(가) {industry} 업종 {prospectCompany}의 {prospectRole}와 처음 15분 발굴 통화를 한다.\n우리 제품: {product} / 타깃 고객: {audience}\n가설: {hypothesis}\n톤: {tone}. 출력 언어: {language}.\n\n다음을 만들어 줘.\n1) 오프닝(30초): 통화 목적과 시간 안내, 녹음/메모 동의.\n2) 질문 7개: 현재 방식 → 문제 발생 빈도·비용 → 시도한 해결책 → 영향 받는 사람 → 의사결정 과정 → 예산 기준 → 성공 기준. 각 질문 아래 ‘왜 묻는지’와 좋은 답의 예 1개.\n3) 가설이 틀렸을 때 전환할 질문 2개.\n4) 마무리: 다음 단계를 확정하는 문장과 일정 제안.\n질문은 유도 질문이 아닌 개방형으로 써."}, {"id": "sales_03", "role": "sales", "title": "제안서 목차·핵심 메시지 설계", "use": "고객 목표에서 역설계한 제안서 구조와 슬라이드별 한 줄 메시지.", "tags": ["제안서", "구조"], "vars": [{"key": "company", "label": "회사명", "ph": "한빛테크"}, {"key": "myName", "label": "내 이름", "ph": "김서연"}, {"key": "myTitle", "label": "내 직함", "ph": "그로스 팀장"}, {"key": "product", "label": "제품·서비스", "ph": "업무 자동화 SaaS"}, {"key": "audience", "label": "타깃 고객", "ph": "중소기업 대표와 운영팀"}, {"key": "tone", "label": "말투·톤", "ph": "전문적이고 간결하게"}, {"key": "language", "label": "출력 언어", "ph": "한국어"}, {"key": "clientName", "label": "고객사", "ph": "한빛상사"}, {"key": "clientGoal", "label": "고객 목표", "ph": "견적 처리 시간 30% 단축"}, {"key": "budgetRange", "label": "예산 범위", "ph": "3,000만~4,000만 원"}, {"key": "timeline", "label": "일정", "ph": "2027년 1분기"}], "template": "고객: {clientName}\n고객 목표: {clientGoal}\n예산 범위: {budgetRange} / 희망 일정: {timeline}\n우리 회사: {company} / 제품: {product} / 차별점을 뒷받침할 대상: {audience}\n톤: {tone}. 출력 언어: {language}.\n\n{clientName}에 제출할 10장 제안서의 목차와 장당 핵심 메시지 1문장씩을 설계해 줘.\n구성: 1. 표지 2. 고객 상황 요약 3. 문제 정의 4. 해결 접근 5. 솔루션 구성 6. 도입 효과(정량) 7. 추진 일정 8. 투자·가격 프레임 9. 레퍼런스·증빙 10. 다음 단계.\n각 장마다 제목 / 핵심 메시지 1문장 / 넣을 증빙·시각자료 / 예상 반론과 대응을 표로 정리하고, 첫 5장만 실제 발표용 문장으로 풀어 써 줘."}, {"id": "sales_04", "role": "sales", "title": "가격 이의 대응 스크립트", "use": "‘비싸다’는 반응에 가격을 깎지 않고 가치로 다시 프레임합니다.", "tags": ["가격", "이의", "협상"], "vars": [{"key": "company", "label": "회사명", "ph": "한빛테크"}, {"key": "myName", "label": "내 이름", "ph": "김서연"}, {"key": "myTitle", "label": "내 직함", "ph": "그로스 팀장"}, {"key": "product", "label": "제품·서비스", "ph": "업무 자동화 SaaS"}, {"key": "audience", "label": "타깃 고객", "ph": "중소기업 대표와 운영팀"}, {"key": "tone", "label": "말투·톤", "ph": "전문적이고 간결하게"}, {"key": "language", "label": "출력 언어", "ph": "한국어"}, {"key": "clientName", "label": "고객사", "ph": "한빛상사"}, {"key": "objection", "label": "이의 내용", "ph": "경쟁사보다 비싸다"}, {"key": "currentPrice", "label": "우리 가격", "ph": "월 120만 원"}, {"key": "competitorPrice", "label": "경쟁사 가격", "ph": "월 80만 원"}, {"key": "valueMetric", "label": "가치 지표", "ph": "월 120시간 절감"}], "template": "고객 {clientName}이(가) 이런 이의를 제기했다: “{objection}”\n우리 가격: {currentPrice} / 경쟁사 가격: {competitorPrice} / 가치 지표: {valueMetric}\n우리 회사: {company}, 제품: {product}, 타깃: {audience}, 톤: {tone}. 출력 언어: {language}.\n\n1) 공감 1문장 → 사실 확인 질문 2개로 이의의 진짜 원인(예산·비교 기준·타이밍)을 가려내는 응대 스크립트.\n2) 가격 대신 ‘총비용·절감 효과·리스크’ 기준으로 비교하게 만드는 설명 3문장.\n3) 할인 없이 제공할 수 있는 가치 옵션 3가지(일정 분할, 범위 조정, 온보딩 등).\n4) 이의가 해소되지 않았을 때 보낼 후속 이메일 1통(100단어 이내).\n절대 근거 없는 가격 인하를 약속하지 마."}, {"id": "sales_05", "role": "sales", "title": "견적 후 팔로업 이메일", "use": "견적 발송 후 회신이 없을 때 보내는 짧고 유용한 이메일.", "tags": ["견적", "팔로업"], "vars": [{"key": "company", "label": "회사명", "ph": "한빛테크"}, {"key": "myName", "label": "내 이름", "ph": "김서연"}, {"key": "myTitle", "label": "내 직함", "ph": "그로스 팀장"}, {"key": "product", "label": "제품·서비스", "ph": "업무 자동화 SaaS"}, {"key": "audience", "label": "타깃 고객", "ph": "중소기업 대표와 운영팀"}, {"key": "tone", "label": "말투·톤", "ph": "전문적이고 간결하게"}, {"key": "language", "label": "출력 언어", "ph": "한국어"}, {"key": "clientName", "label": "고객사", "ph": "한빛상사"}, {"key": "quoteSummary", "label": "견적 요약", "ph": "랜딩 UI 220만·퍼블리싱 180만·유지보수 30만, 합계 620만 원"}, {"key": "deadline", "label": "회신 기한", "ph": "이번 주 금요일"}, {"key": "nextStep", "label": "다음 단계", "ph": "30분 화상 미팅"}], "template": "고객 {clientName}에게 보낸 견적: {quoteSummary}\n회신 기한: {deadline} / 원하는 다음 단계: {nextStep}\n보내는 사람: {myName}, {myTitle}, {company} / 톤: {tone}. 출력 언어: {language}.\n\n견적 발송 후 3일이 지나 보낼 팔로업 이메일을 써 줘.\n- 제목 3안(리마인드처럼 보이지 않게).\n- 100단어 이내: 안부 → 견적 핵심 1줄 → 결정에 도움이 될 선택지 2가지(A안 축소 버전 / B안 일정 조정) → 다음 단계 제안.\n- 상대가 아직 검토 중일 때 시간을 아껴 주는 문장 1줄 추가.\n- 압박하거나 재촉하는 표현은 쓰지 마."}, {"id": "sales_06", "role": "sales", "title": "미팅 노트 → CRM 요약·다음 액션", "use": "어수선한 미팅 메모를 구조화된 CRM 기록과 할 일로 바꿉니다.", "tags": ["미팅", "CRM", "요약"], "vars": [{"key": "company", "label": "회사명", "ph": "한빛테크"}, {"key": "myName", "label": "내 이름", "ph": "김서연"}, {"key": "myTitle", "label": "내 직함", "ph": "그로스 팀장"}, {"key": "product", "label": "제품·서비스", "ph": "업무 자동화 SaaS"}, {"key": "audience", "label": "타깃 고객", "ph": "중소기업 대표와 운영팀"}, {"key": "tone", "label": "말투·톤", "ph": "전문적이고 간결하게"}, {"key": "language", "label": "출력 언어", "ph": "한국어"}, {"key": "clientName", "label": "고객사", "ph": "한빛상사"}, {"key": "rawNotes", "label": "원본 메모", "ph": "미팅에서 들은 내용을 그대로 붙여넣기"}], "template": "다음은 {clientName} 미팅 메모 원문이다.\n---\n{rawNotes}\n---\n우리 회사: {company} / 톤: {tone}. 출력 언어: {language}.\n\n아래 형식으로 정리해 줘.\n1) 한 줄 요약(40자 이내)\n2) 고객 상황·목표 / 3) 확인된 문제·비용 / 4) 예산·의사결정자·도입 시점(확인된 것과 추정을 구분)\n5) 다음 액션: [할 일 | 담당 | 기한] 표 (메모에 날짜가 없으면 ‘미정’)\n6) 미팅에서 나온 미해결 질문 3개\n7) CRM 입력용 태그 5개\n메모에 없는 사실은 절대 지어내지 말고 ‘확인 필요’로 표시해."}, {"id": "sales_07", "role": "sales", "title": "이탈 고객 재활성화 메시지 3종", "use": "한동안 조용한 고객을 다시 부르는 부담 없는 연락 시퀀스.", "tags": ["재활성화", "이탈"], "vars": [{"key": "company", "label": "회사명", "ph": "한빛테크"}, {"key": "myName", "label": "내 이름", "ph": "김서연"}, {"key": "myTitle", "label": "내 직함", "ph": "그로스 팀장"}, {"key": "product", "label": "제품·서비스", "ph": "업무 자동화 SaaS"}, {"key": "audience", "label": "타깃 고객", "ph": "중소기업 대표와 운영팀"}, {"key": "tone", "label": "말투·톤", "ph": "전문적이고 간결하게"}, {"key": "language", "label": "출력 언어", "ph": "한국어"}, {"key": "customerType", "label": "고객 유형", "ph": "3개월 미접속 유료 고객"}, {"key": "inactiveDays", "label": "미활동 일수", "ph": "95일"}, {"key": "reason", "label": "이탈 사유", "ph": "담당자 변경·온보딩 중단"}, {"key": "incentive", "label": "혜택", "ph": "재시작 2개월 50% 할인"}], "template": "대상: {customerType}, {inactiveDays} 동안 활동 없음. 추정 사유: {reason}\n제공 가능한 혜택: {incentive}\n우리 회사: {company}, 제품: {product}, 톤: {tone}. 출력 언어: {language}.\n\n재활성화 메시지 3종을 써 줘.\n1) 이메일(제목 2안, 100단어 이내): 사유를 탓하지 않고, 지난 성과를 떠올리게 하고, 혜택을 한 가지로 좁혀 제안.\n2) 문자/앱 알림(45자 이내) 2안.\n3) 마지막 안부 이메일(60단어 이내): 계속 연락 원치 않으면 정중히 정리, 탈퇴 링크 안내 멘트.\n각 메시지 끝에 원하는 단일 행동 1개만 넣어."}, {"id": "sales_08", "role": "sales", "title": "영업 파이프라인 검토 코치", "use": "파이프라인 데이터에서 리스크와 우선 딜을 뽑아 분기 전망을 점검합니다.", "tags": ["파이프라인", "전망", "코칭"], "vars": [{"key": "company", "label": "회사명", "ph": "한빛테크"}, {"key": "myName", "label": "내 이름", "ph": "김서연"}, {"key": "myTitle", "label": "내 직함", "ph": "그로스 팀장"}, {"key": "product", "label": "제품·서비스", "ph": "업무 자동화 SaaS"}, {"key": "audience", "label": "타깃 고객", "ph": "중소기업 대표와 운영팀"}, {"key": "tone", "label": "말투·톤", "ph": "전문적이고 간결하게"}, {"key": "language", "label": "출력 언어", "ph": "한국어"}, {"key": "pipelineData", "label": "파이프라인 데이터", "ph": "단계·금액·확률·최근 접촉일 목록"}, {"key": "quarterTarget", "label": "분기 목표", "ph": "신규 계약 1억 2,000만 원"}], "template": "분기 목표: {quarterTarget}\n파이프라인 데이터:\n{pipelineData}\n우리 회사: {company}, 제품: {product}, 톤: {tone}. 출력 언어: {language}.\n\n영업 관리자 관점에서 다음을 정리해 줘.\n1) 이번 분기 예상 마감액(가중·보수·낙관 3가지)\n2) 목표 대비 갭과 갭을 메울 수 있는 가장 현실적인 2가지 경로\n3) 위험 딜 Top 3: 위험 사유와 이번 주에 할 구체 행동\n4) 지연·정체 딜에 던질 질문 3개\n5) 영업 담당자와의 1:1에서 쓸 코칭 질문 4개\n숫자가 부족하면 어떤 데이터를 더 받아야 하는지 먼저 말해."}, {"id": "sales_09", "role": "sales", "title": "고객 레퍼런스·추천사 요청 메시지", "use": "바쁜 고객도 부담 없이 승낙할 수 있는 구체적 요청.", "tags": ["레퍼런스", "추천사"], "vars": [{"key": "company", "label": "회사명", "ph": "한빛테크"}, {"key": "myName", "label": "내 이름", "ph": "김서연"}, {"key": "myTitle", "label": "내 직함", "ph": "그로스 팀장"}, {"key": "product", "label": "제품·서비스", "ph": "업무 자동화 SaaS"}, {"key": "audience", "label": "타깃 고객", "ph": "중소기업 대표와 운영팀"}, {"key": "tone", "label": "말투·톤", "ph": "전문적이고 간결하게"}, {"key": "language", "label": "출력 언어", "ph": "한국어"}, {"key": "customerName", "label": "고객명", "ph": "한빛상사 김민준 팀장"}, {"key": "outcome", "label": "성과", "ph": "견적 처리 시간 40% 단축"}, {"key": "askFormat", "label": "요청 형식", "ph": "2문장 추천사 + 1분 영상"}], "template": "고객: {customerName} / 이룬 성과: {outcome} / 요청 형태: {askFormat}\n보내는 사람: {myName}, {company} / 톤: {tone}. 출력 언어: {language}.\n\n레퍼런스 요청 이메일을 써 줘.\n- 제목 2안.\n- 120단어 이내: 구체적 성과를 축하·감사하며 수치를 직접 언급 → 요청이 왜 중요한지 1문장 → 걸리는 시간(15분)과 필요한 것 명시 → 거절해도 관계에 영향 없다는 문장 → 선택지 2개(인터뷰 / 서면 3문항).\n- 이메일 끝에 바로 보낼 수 있는 서면 질문 3개를 덧붙여 줘."}, {"id": "marketing_01", "role": "marketing", "title": "캠페인 브리프 1페이지", "use": "목표·타깃·메시지·채널·KPI를 한 장으로 정리합니다.", "tags": ["캠페인", "브리프"], "vars": [{"key": "company", "label": "회사명", "ph": "한빛테크"}, {"key": "myName", "label": "내 이름", "ph": "김서연"}, {"key": "myTitle", "label": "내 직함", "ph": "그로스 팀장"}, {"key": "product", "label": "제품·서비스", "ph": "업무 자동화 SaaS"}, {"key": "audience", "label": "타깃 고객", "ph": "중소기업 대표와 운영팀"}, {"key": "tone", "label": "말투·톤", "ph": "전문적이고 간결하게"}, {"key": "language", "label": "출력 언어", "ph": "한국어"}, {"key": "campaignGoal", "label": "캠페인 목표", "ph": "연말 무료 체험 신청 300건"}, {"key": "launchDate", "label": "런치일", "ph": "2026-12-22"}, {"key": "budget", "label": "예산", "ph": "300만 원"}, {"key": "channels", "label": "채널", "ph": "메타 광고·뉴스레터·제휴"}], "template": "우리 회사: {company} / 제품: {product} / 타깃 고객: {audience}\n캠페인 목표: {campaignGoal}\n런치일: {launchDate} / 예산: {budget} / 채널: {channels}\n톤: {tone}. 출력 언어: {language}.\n\n마케팅 팀과 대행사가 바로 공유할 1페이지 캠페인 브리프를 만들어 줘.\n항목: ① 한 줄 캠페인 목표 ② 핵심 고객 세그먼트 2개와 각각의 불편 ③ 핵심 메시지 1문장 + 보조 메시지 2개 ④ 오퍼와 CTA ⑤ 채널별 역할과 예산 배분(%) ⑥ 주차별 실행 일정(런치 -14일 ~ +7일) ⑦ KPI 3개(선행지표 1, 후행지표 2) ⑧ 가드레일(하지 말아야 할 것 3가지).\n표와 불릿을 섞어 읽기 쉽게."}, {"id": "marketing_02", "role": "marketing", "title": "랜딩페이지 카피 5섹션", "use": "헤드라인부터 CTA까지 전환 중심 랜딩 카피를 만듭니다.", "tags": ["랜딩", "카피"], "vars": [{"key": "company", "label": "회사명", "ph": "한빛테크"}, {"key": "myName", "label": "내 이름", "ph": "김서연"}, {"key": "myTitle", "label": "내 직함", "ph": "그로스 팀장"}, {"key": "product", "label": "제품·서비스", "ph": "업무 자동화 SaaS"}, {"key": "audience", "label": "타깃 고객", "ph": "중소기업 대표와 운영팀"}, {"key": "tone", "label": "말투·톤", "ph": "전문적이고 간결하게"}, {"key": "language", "label": "출력 언어", "ph": "한국어"}, {"key": "offerName", "label": "상품·제안명", "ph": "연말 업무 자동화 스타터팩"}, {"key": "mainBenefit", "label": "핵심 혜택", "ph": "반복 업무 1시간을 10분으로"}, {"key": "proof", "label": "근거·수치", "ph": "고객 120곳 평균 주 5시간 절감"}, {"key": "cta", "label": "원하는 다음 행동", "ph": "15분 통화 제안"}], "template": "제안명: {offerName} / 핵심 혜택: {mainBenefit} / 근거·수치: {proof} / 원하는 CTA: {cta}\n우리 회사: {company} / 타깃 고객: {audience} / 톤: {tone}. 출력 언어: {language}.\n\n전환형 랜딩페이지 카피를 아래 순서로 써 줘.\n1) 헤드라인 5안(혜택 중심 3, 문제 제기 2)과 추천 1개 + 이유.\n2) 서브헤드 1문장(누구를 위한 무엇인지).\n3) 문제 공감 섹션(3불릿).\n4) 해결·작동 방식 3단계(각 12자 제목 + 1문장 설명).\n5) 증거 섹션: 제공된 수치 {proof}를 활용하되 없는 숫자는 만들지 말 것.\n6) CTA 섹션: 버튼 문구 3안 + 클릭 후 무엇을 받는지 1문장.\n7) FAQ 3개(가격·도입 기간·보안에 대한 반론)."}, {"id": "marketing_03", "role": "marketing", "title": "4주 콘텐츠 캘린더", "use": "주제를 채널별 형식·후킹·CTA까지 4주 일정으로 배치합니다.", "tags": ["콘텐츠", "캘린더"], "vars": [{"key": "company", "label": "회사명", "ph": "한빛테크"}, {"key": "myName", "label": "내 이름", "ph": "김서연"}, {"key": "myTitle", "label": "내 직함", "ph": "그로스 팀장"}, {"key": "product", "label": "제품·서비스", "ph": "업무 자동화 SaaS"}, {"key": "audience", "label": "타깃 고객", "ph": "중소기업 대표와 운영팀"}, {"key": "tone", "label": "말투·톤", "ph": "전문적이고 간결하게"}, {"key": "language", "label": "출력 언어", "ph": "한국어"}, {"key": "theme", "label": "주제", "ph": "2027 업무 자동화"}, {"key": "channels", "label": "채널", "ph": "메타 광고·뉴스레터·제휴"}, {"key": "postingFrequency", "label": "발행 빈도", "ph": "주 3회"}], "template": "주제: {theme} / 채널: {channels} / 발행 빈도: {postingFrequency}\n제품: {product} / 타깃: {audience} / 톤: {tone}. 출력 언어: {language}.\n\n4주 콘텐츠 캘린더를 표로 만들어 줘.\n열: 주차 | 요일 | 채널 | 형식 | 후킹 제목(20자 내외) | 핵심 내용 1줄 | CTA.\n규칙: 같은 주제를 채널에 맞게 재활용하되 4주 동안 ‘문제 인식 → 해결 방법 → 사례·증거 → 한정 제안’ 흐름으로 구성. 각 주에 최소 1개는 실험적 포맷 포함. 마지막에 가장 성과가 클 것으로 보이는 3건과 그 이유를 적어 줘."}, {"id": "marketing_04", "role": "marketing", "title": "SEO 블로그 개요·H2 구조", "use": "검색 의도에 맞는 제목·메타·목차·FAQ를 설계합니다.", "tags": ["SEO", "블로그"], "vars": [{"key": "company", "label": "회사명", "ph": "한빛테크"}, {"key": "myName", "label": "내 이름", "ph": "김서연"}, {"key": "myTitle", "label": "내 직함", "ph": "그로스 팀장"}, {"key": "product", "label": "제품·서비스", "ph": "업무 자동화 SaaS"}, {"key": "audience", "label": "타깃 고객", "ph": "중소기업 대표와 운영팀"}, {"key": "tone", "label": "말투·톤", "ph": "전문적이고 간결하게"}, {"key": "language", "label": "출력 언어", "ph": "한국어"}, {"key": "keyword", "label": "핵심 키워드", "ph": "중소기업 업무 자동화"}, {"key": "searchIntent", "label": "검색 의도", "ph": "도입 방법과 비용 비교"}, {"key": "secondaryKeywords", "label": "보조 키워드", "ph": "엑셀 자동화, 견적 자동화, 노션 대안"}], "template": "핵심 키워드: {keyword}\n검색 의도: {searchIntent}\n보조 키워드: {secondaryKeywords}\n우리 회사: {company} / 제품: {product} / 타깃: {audience} / 톤: {tone}. 출력 언어: {language}.\n\n검색 상위노출을 목표로 한 블로그 글 기획안을 써 줘.\n1) 제목 3안(검색 의도 일치형, 숫자형, 질문형).\n2) 메타 디스크립션 2안(각 150자 이내).\n3) H2/H3 목차 7~9개: 각 섹션에서 답할 질문과 넣을 핵심 포인트 2개.\n4) 표·체크리스트로 만들기 좋은 섹션 1개 제안.\n5) FAQ 4개(실제 검색 질문 형태).\n6) 내부 링크 후보 3개와 앵커 텍스트.\n7) 도입부 첫 100단어 초안.\n확인되지 않은 통계·출처는 쓰지 마."}, {"id": "marketing_05", "role": "marketing", "title": "광고 소재 10종 변형", "use": "플랫폼 규칙을 지키며 헤드라인·본문·훅을 대량으로 만듭니다.", "tags": ["광고", "카피", "변형"], "vars": [{"key": "company", "label": "회사명", "ph": "한빛테크"}, {"key": "myName", "label": "내 이름", "ph": "김서연"}, {"key": "myTitle", "label": "내 직함", "ph": "그로스 팀장"}, {"key": "product", "label": "제품·서비스", "ph": "업무 자동화 SaaS"}, {"key": "audience", "label": "타깃 고객", "ph": "중소기업 대표와 운영팀"}, {"key": "tone", "label": "말투·톤", "ph": "전문적이고 간결하게"}, {"key": "language", "label": "출력 언어", "ph": "한국어"}, {"key": "platform", "label": "광고 플랫폼", "ph": "메타 인스타그램 릴스"}, {"key": "objective", "label": "목표", "ph": "무료 체험 신청"}, {"key": "angle", "label": "소구 각도", "ph": "야근 줄이는 시간 절약"}, {"key": "constraint", "label": "제약", "ph": "문자 30자 이내, 과장 금지"}], "template": "플랫폼: {platform} / 목표: {objective} / 소구 각도: {angle} / 제약: {constraint}\n제품: {product} / 타깃: {audience} / 톤: {tone}. 출력 언어: {language}.\n\n광고 소재 10종을 표로 써 줘.\n열: 번호 | 훅(첫 3초/첫 문장) | 헤드라인 | 본문 카피 | CTA.\n5종은 문제 제기형, 3종은 결과·수치형, 2종은 반론·비교형으로 구성하고 모두 제약을 지켜. 과장·최상급·보장 표현은 금지. 마지막에 A/B 테스트 우선순위 3개와 각 테스트의 성공 기준을 적어 줘."}, {"id": "marketing_06", "role": "marketing", "title": "뉴스레터 이슈 구성", "use": "제목 후보부터 섹션별 분량까지 한 호를 설계합니다.", "tags": ["뉴스레터", "이메일"], "vars": [{"key": "company", "label": "회사명", "ph": "한빛테크"}, {"key": "myName", "label": "내 이름", "ph": "김서연"}, {"key": "myTitle", "label": "내 직함", "ph": "그로스 팀장"}, {"key": "product", "label": "제품·서비스", "ph": "업무 자동화 SaaS"}, {"key": "audience", "label": "타깃 고객", "ph": "중소기업 대표와 운영팀"}, {"key": "tone", "label": "말투·톤", "ph": "전문적이고 간결하게"}, {"key": "language", "label": "출력 언어", "ph": "한국어"}, {"key": "theme", "label": "주제", "ph": "2027 업무 자동화"}, {"key": "recentNews", "label": "최근 소식", "ph": "신규 자동화 템플릿 12종 출시"}, {"key": "productUpdate", "label": "제품 업데이트", "ph": "견적서 자동 생성 기능"}], "template": "이번 호 주제: {theme}\n최근 소식: {recentNews}\n제품 업데이트: {productUpdate}\n구독자: {audience} / 톤: {tone}. 출력 언어: {language}.\n\n뉴스레터 한 호를 설계해 줘.\n1) 제목 5안 + 미리보기 텍스트 2안.\n2) 오프닝 인사 2문장(읽을 이유 제시).\n3) 섹션 4개: [제목 | 핵심 1줄 | 분량(단어) | 독자가 얻는 것].\n4) 본문에 들어갈 실용 팁 3개(번호·체크리스트 형태).\n5) CTA 1개(과하지 않게).\n6) P.S. 1문장.\n메일이 너무 길면 첫 화면에서 가장 중요한 1가지만 남기도록 다듬어 줘."}, {"id": "marketing_07", "role": "marketing", "title": "고객 후기 인터뷰 질문지", "use": "구체적 에피소드와 숫자를 끌어내는 인터뷰 질문을 만듭니다.", "tags": ["인터뷰", "후기", "사례"], "vars": [{"key": "company", "label": "회사명", "ph": "한빛테크"}, {"key": "myName", "label": "내 이름", "ph": "김서연"}, {"key": "myTitle", "label": "내 직함", "ph": "그로스 팀장"}, {"key": "product", "label": "제품·서비스", "ph": "업무 자동화 SaaS"}, {"key": "audience", "label": "타깃 고객", "ph": "중소기업 대표와 운영팀"}, {"key": "tone", "label": "말투·톤", "ph": "전문적이고 간결하게"}, {"key": "language", "label": "출력 언어", "ph": "한국어"}, {"key": "customerType", "label": "고객 유형", "ph": "3개월 미접속 유료 고객"}, {"key": "productUseCase", "label": "사용 사례", "ph": "견적 작성 30분→5분"}, {"key": "goal", "label": "목표", "ph": "주 3회 발행"}], "template": "인터뷰 대상: {customerType}\n사용 사례: {productUseCase}\n인터뷰 목표: {goal}\n우리 제품: {product} / 톤: {tone}. 출력 언어: {language}.\n\n30분 고객 인터뷰 질문지를 만들어 줘.\n1) 워밍업 2개.\n2) 도입 전 상황·불편(구체적 장면과 시간·비용 숫자 끌어내기) 3개.\n3) 도입 계기·의사결정 2개.\n4) 사용 후 변화(전→후 비교, 숫자) 3개.\n5) 추천 의향·반론 2개.\n6) 각 질문마다 ‘좋은 답을 위한 꼬리 질문 1개’.\n7) 답을 그대로 인용할 수 있는 후기 문장 후보 3개(인터뷰 후 작성용 양식).\n유도 질문은 피하고 경험을 묻는 질문으로 써."}, {"id": "marketing_08", "role": "marketing", "title": "웨비나 초대·리마인드 시퀀스", "use": "등록을 부르는 초대 3통과 리마인드 2통.", "tags": ["웨비나", "이메일"], "vars": [{"key": "company", "label": "회사명", "ph": "한빛테크"}, {"key": "myName", "label": "내 이름", "ph": "김서연"}, {"key": "myTitle", "label": "내 직함", "ph": "그로스 팀장"}, {"key": "product", "label": "제품·서비스", "ph": "업무 자동화 SaaS"}, {"key": "audience", "label": "타깃 고객", "ph": "중소기업 대표와 운영팀"}, {"key": "tone", "label": "말투·톤", "ph": "전문적이고 간결하게"}, {"key": "language", "label": "출력 언어", "ph": "한국어"}, {"key": "topic", "label": "주제", "ph": "2027 업무 자동화"}, {"key": "speaker", "label": "발표자", "ph": "김서연 그로스 팀장"}, {"key": "dateTime", "label": "일시", "ph": "2027-01-14 목 15시"}], "template": "웨비나 주제: {topic} / 발표자: {speaker} / 일시: {dateTime}\n타깃: {audience} / 톤: {tone}. 출력 언어: {language}.\n\n웨비나 이메일 5통을 써 줘.\n1) 초대 1차: 제목 3안, 120단어 이내 — 누구를 위한 것인지, 3가지 배울 점, 일시·등록 CTA.\n2) 초대 2차(3일 뒤): 80단어 이내 — 다른 각도(사례·숫자)로 재접근.\n3) 초대 3차(전날): 50단어 이내 — 마지막 등록 유도.\n4) 리마인드 1(하루 전): 일정·접속 링크·준비물.\n5) 리마인드 2(1시간 전): 초간단 2문장.\n각 메일 제목과 본문을 분리해 출력해."}, {"id": "marketing_09", "role": "marketing", "title": "월간 성과 리포트 해석", "use": "지표 데이터를 읽고 원인·이상치·다음 실험을 제안합니다.", "tags": ["리포트", "분석", "실험"], "vars": [{"key": "company", "label": "회사명", "ph": "한빛테크"}, {"key": "myName", "label": "내 이름", "ph": "김서연"}, {"key": "myTitle", "label": "내 직함", "ph": "그로스 팀장"}, {"key": "product", "label": "제품·서비스", "ph": "업무 자동화 SaaS"}, {"key": "audience", "label": "타깃 고객", "ph": "중소기업 대표와 운영팀"}, {"key": "tone", "label": "말투·톤", "ph": "전문적이고 간결하게"}, {"key": "language", "label": "출력 언어", "ph": "한국어"}, {"key": "period", "label": "기간", "ph": "2026년 12월"}, {"key": "metricsData", "label": "지표 데이터", "ph": "방문·전환·매출·채널별 수치"}, {"key": "goal", "label": "목표", "ph": "주 3회 발행"}], "template": "기간: {period}\n목표: {goal}\n지표 데이터:\n{metricsData}\n우리 회사: {company} / 제품: {product} / 톤: {tone}. 출력 언어: {language}.\n\n마케팅 월간 리포트 해석 초안을 써 줘.\n1) 핵심 결론 3줄(좋아진 것·나빠진 것·불확실한 것).\n2) 지표별 변화와 가능한 원인(데이터에서 확인되는 사실과 추정을 구분).\n3) 이상치·주의할 점 2개.\n4) 다음 달 실험 3개: [가설 | 지표 | 최소 성공 기준 | 필요 리소스].\n5) 경영진에게 보고할 1문장 요약.\n데이터에 없는 수치는 만들지 마."}, {"id": "cs_01", "role": "cs", "title": "불만 고객 답변 초안", "use": "감정을 낮추고 사실·해결안·다음 단계를 분명히 전합니다.", "tags": ["불만", "답변"], "vars": [{"key": "company", "label": "회사명", "ph": "한빛테크"}, {"key": "myName", "label": "내 이름", "ph": "김서연"}, {"key": "myTitle", "label": "내 직함", "ph": "그로스 팀장"}, {"key": "product", "label": "제품·서비스", "ph": "업무 자동화 SaaS"}, {"key": "audience", "label": "타깃 고객", "ph": "중소기업 대표와 운영팀"}, {"key": "tone", "label": "말투·톤", "ph": "전문적이고 간결하게"}, {"key": "language", "label": "출력 언어", "ph": "한국어"}, {"key": "customerName", "label": "고객명", "ph": "한빛상사 김민준 팀장"}, {"key": "customerMessage", "label": "고객 메시지", "ph": "결제 후 3일째인데 아직 안 됐어요"}, {"key": "policy", "label": "정책", "ph": "영업일 기준 2일 내 처리, 지연 시 다음 달 무료"}, {"key": "resolution", "label": "해결안", "ph": "오늘 마이그레이션 완료 + 1개월 무료"}], "template": "고객: {customerName}\n고객 메시지: “{customerMessage}”\n관련 정책: {policy}\n제공 가능한 해결안: {resolution}\n우리 회사: {company} / 톤: {tone}. 출력 언어: {language}.\n\n고객 답변 초안을 써 줘.\n1) 공감·사과 2문장(과도한 자기비하나 책임 범위를 넘는 약속 금지).\n2) 확인한 사실과 정책을 쉬운 말로 3문장 이내.\n3) 해결안 2가지(즉시 가능한 것 / 대안)와 각각 걸리는 시간.\n4) 고객이 다음에 해야 할 일 1~2가지.\n5) 내부 공유용 메모: 원인 추정과 재발 방지 제안 1줄.\n200단어 이내, 존중하는 톤으로."}, {"id": "cs_02", "role": "cs", "title": "FAQ 20개 만들기", "use": "실제 문의를 바탕으로 검색 가능한 FAQ를 정리합니다.", "tags": ["FAQ", "셀프서비스"], "vars": [{"key": "company", "label": "회사명", "ph": "한빛테크"}, {"key": "myName", "label": "내 이름", "ph": "김서연"}, {"key": "myTitle", "label": "내 직함", "ph": "그로스 팀장"}, {"key": "product", "label": "제품·서비스", "ph": "업무 자동화 SaaS"}, {"key": "audience", "label": "타깃 고객", "ph": "중소기업 대표와 운영팀"}, {"key": "tone", "label": "말투·톤", "ph": "전문적이고 간결하게"}, {"key": "language", "label": "출력 언어", "ph": "한국어"}, {"key": "userType", "label": "사용자 유형", "ph": "처음 쓰는 팀장"}, {"key": "topIssues", "label": "자주 나는 문의", "ph": "초대·권한·엑셀 내보내기"}], "template": "제품: {product}\n주요 사용자: {userType}\n자주 나는 문의: {topIssues}\n우리 회사: {company} / 톤: {tone}. 출력 언어: {language}.\n\nFAQ 20개를 카테고리별(시작하기·사용법·요금·계정·문제 해결)로 나눠 만들어 줘.\n각 항목: 실제 고객이 검색할 법한 질문 1개 + 3문장 이내 답변 + 관련 기능/링크 안내 1줄.\n답이 정책에 따라 달라지는 항목은 ‘정책 확인 필요’라고 표시하고, 모르는 가격·제약은 지어내지 마."}, {"id": "cs_03", "role": "cs", "title": "환불·교환 정책 설명문", "use": "복잡한 정책을 고객이 바로 이해하는 단계별 안내로 바꿉니다.", "tags": ["환불", "정책"], "vars": [{"key": "company", "label": "회사명", "ph": "한빛테크"}, {"key": "myName", "label": "내 이름", "ph": "김서연"}, {"key": "myTitle", "label": "내 직함", "ph": "그로스 팀장"}, {"key": "product", "label": "제품·서비스", "ph": "업무 자동화 SaaS"}, {"key": "audience", "label": "타깃 고객", "ph": "중소기업 대표와 운영팀"}, {"key": "tone", "label": "말투·톤", "ph": "전문적이고 간결하게"}, {"key": "language", "label": "출력 언어", "ph": "한국어"}, {"key": "caseDetail", "label": "사례 내용", "ph": "주문 오배송으로 환불 요청"}, {"key": "policy", "label": "정책", "ph": "영업일 기준 2일 내 처리, 지연 시 다음 달 무료"}, {"key": "reason", "label": "이탈 사유", "ph": "담당자 변경·온보딩 중단"}], "template": "고객 사례: {caseDetail}\n정책: {policy}\n사유·맥락: {reason}\n톤: {tone}. 출력 언어: {language}.\n\n고객에게 보낼 환불·교환 안내문을 써 줘.\n1) 가능 여부와 근거 1문장.\n2) 단계별 절차 1·2·3(고객이 할 일과 우리가 할 일 구분).\n3) 처리 기간과 확인 방법.\n4) 예외 사항 2개(제목만, 1문장 설명).\n5) 환불이 어려울 경우 대안(부분 환불·교환·크레딧)을 부담 없이 고를 수 있게 제시.\n고객이 다시 물어보지 않도록 날짜·금액·담당 창구를 명확히 표시해."}, {"id": "cs_04", "role": "cs", "title": "CS 응답 매크로 10종", "use": "상담원이 바로 쓰는 짧고 일관된 매크로 모음.", "tags": ["매크로", "템플릿"], "vars": [{"key": "company", "label": "회사명", "ph": "한빛테크"}, {"key": "myName", "label": "내 이름", "ph": "김서연"}, {"key": "myTitle", "label": "내 직함", "ph": "그로스 팀장"}, {"key": "product", "label": "제품·서비스", "ph": "업무 자동화 SaaS"}, {"key": "audience", "label": "타깃 고객", "ph": "중소기업 대표와 운영팀"}, {"key": "tone", "label": "말투·톤", "ph": "전문적이고 간결하게"}, {"key": "language", "label": "출력 언어", "ph": "한국어"}, {"key": "scenarios", "label": "응대 상황", "ph": "배송 지연·환불·권한 요청·계약 문의"}, {"key": "brandTone", "label": "브랜드 말투", "ph": "정중하고 짧게"}], "template": "응대 상황: {scenarios}\n브랜드 말투: {brandTone}\n회사: {company} / 제품: {product}. 출력 언어: {language}.\n\n상담원용 CS 매크로 10종을 써 줘.\n상황 예시: 첫 인사·추가 정보 요청·처리 중 안내·해결 완료·지연 사과·환불 접수·에스컬레이션 안내·재문의 방지·종료 인사·피드백 요청.\n각 매크로는 [제목 | 본문(60~100자) | 치환 변수 {{고객명}}, {{기한}} 표기].\n모든 매크로는 상담원이 이름을 붙여도 자연스럽게 읽히도록 존댓말로."}, {"id": "cs_05", "role": "cs", "title": "에스컬레이션 요약", "use": "상사·개발팀이 바로 결정할 수 있는 요약 보고를 만듭니다.", "tags": ["에스컬레이션", "보고"], "vars": [{"key": "company", "label": "회사명", "ph": "한빛테크"}, {"key": "myName", "label": "내 이름", "ph": "김서연"}, {"key": "myTitle", "label": "내 직함", "ph": "그로스 팀장"}, {"key": "product", "label": "제품·서비스", "ph": "업무 자동화 SaaS"}, {"key": "audience", "label": "타깃 고객", "ph": "중소기업 대표와 운영팀"}, {"key": "tone", "label": "말투·톤", "ph": "전문적이고 간결하게"}, {"key": "language", "label": "출력 언어", "ph": "한국어"}, {"key": "customerName", "label": "고객명", "ph": "한빛상사 김민준 팀장"}, {"key": "ticketHistory", "label": "티켓 이력", "ph": "1차 문의 후 2회 재문의"}, {"key": "urgency", "label": "긴급도", "ph": "높음 · 오늘 처리 필요"}, {"key": "policy", "label": "정책", "ph": "영업일 기준 2일 내 처리, 지연 시 다음 달 무료"}], "template": "고객: {customerName}\n티켓 이력: {ticketHistory}\n긴급도: {urgency}\n관련 정책: {policy}\n회사: {company} / 톤: {tone}. 출력 언어: {language}.\n\n내부 에스컬레이션 요약을 아래 형식으로 써 줘.\n1) 한 줄 제목(누가·무엇을·언제까지)\n2) 고객 상황과 요구\n3) 지금까지의 대응과 왜 해결되지 않았는지\n4) 필요한 결정 사항(예/아니오로 답할 수 있는 질문 형식)\n5) 고객에게 제안할 수 있는 임시 응답 문장\n6) 기한을 넘겼을 때의 리스크\n120단어 이내로 간결하게."}, {"id": "cs_06", "role": "cs", "title": "리뷰 답글 (별점별)", "use": "부정 리뷰도 신뢰를 높이는 공개 답글을 만듭니다.", "tags": ["리뷰", "공개답글"], "vars": [{"key": "company", "label": "회사명", "ph": "한빛테크"}, {"key": "myName", "label": "내 이름", "ph": "김서연"}, {"key": "myTitle", "label": "내 직함", "ph": "그로스 팀장"}, {"key": "product", "label": "제품·서비스", "ph": "업무 자동화 SaaS"}, {"key": "audience", "label": "타깃 고객", "ph": "중소기업 대표와 운영팀"}, {"key": "tone", "label": "말투·톤", "ph": "전문적이고 간결하게"}, {"key": "language", "label": "출력 언어", "ph": "한국어"}, {"key": "review", "label": "리뷰 문구", "ph": "기능은 좋지만 초기 설정이 어려웠어요"}, {"key": "rating", "label": "별점", "ph": "3점"}], "template": "리뷰 내용: “{review}”\n별점: {rating}\n제품: {product} / 회사: {company} / 톤: {tone}. 출력 언어: {language}.\n\n이 리뷰에 대한 공개 답글을 3가지 버전으로 써 줘.\n1) 감사·겸손형(80자 이내)\n2) 문제 해결 제안형(120자 이내, 구체적 해결 방법과 채널 안내)\n3) 짧은 정중형(50자 이내)\n부정적 사실을 부정하거나 변명하지 말고, 개인정보(연락처·주문번호)는 공개 답글에 쓰지 마.\n비슷한 리뷰가 반복될 때 제품팀에 전달할 개선 포인트 1줄도 적어 줘."}, {"id": "cs_07", "role": "cs", "title": "온보딩 체크인 이메일", "use": "가입 후 첫 성공 경험을 돕는 넛지 이메일을 만듭니다.", "tags": ["온보딩", "이메일"], "vars": [{"key": "company", "label": "회사명", "ph": "한빛테크"}, {"key": "myName", "label": "내 이름", "ph": "김서연"}, {"key": "myTitle", "label": "내 직함", "ph": "그로스 팀장"}, {"key": "product", "label": "제품·서비스", "ph": "업무 자동화 SaaS"}, {"key": "audience", "label": "타깃 고객", "ph": "중소기업 대표와 운영팀"}, {"key": "tone", "label": "말투·톤", "ph": "전문적이고 간결하게"}, {"key": "language", "label": "출력 언어", "ph": "한국어"}, {"key": "customerName", "label": "고객명", "ph": "한빛상사 김민준 팀장"}, {"key": "activatedFeatures", "label": "사용한 기능", "ph": "견적서 2건 생성"}, {"key": "unusedFeatures", "label": "안 쓴 기능", "ph": "주간 리포트·회의록"}, {"key": "goal", "label": "목표", "ph": "주 3회 발행"}], "template": "고객: {customerName}\n사용한 기능: {activatedFeatures}\n아직 안 쓴 기능: {unusedFeatures}\n고객 목표: {goal}\n제품: {product} / 톤: {tone}. 출력 언어: {language}.\n\n가입 후 7일 체크인 이메일을 써 줘.\n- 제목 2안.\n- 120단어 이내: 이미 이룬 것을 구체적으로 칭찬 → 다음 성공에 필요한 기능 1개만 추천(왜 필요한지 1문장) → 3분 설정 안내 → 질문 있으면 답장 요청.\n- 이메일 아래에 넣을 ‘고객 목표 달성 체크리스트 3단계’.\n- 고객이 막혔을 때 답장할 질문 2개."}, {"id": "cs_08", "role": "cs", "title": "고객의 소리(VOC) 분석", "use": "설문·채팅·리뷰 데이터를 주제별로 묶어 우선순위를 정합니다.", "tags": ["VOC", "분석"], "vars": [{"key": "company", "label": "회사명", "ph": "한빛테크"}, {"key": "myName", "label": "내 이름", "ph": "김서연"}, {"key": "myTitle", "label": "내 직함", "ph": "그로스 팀장"}, {"key": "product", "label": "제품·서비스", "ph": "업무 자동화 SaaS"}, {"key": "audience", "label": "타깃 고객", "ph": "중소기업 대표와 운영팀"}, {"key": "tone", "label": "말투·톤", "ph": "전문적이고 간결하게"}, {"key": "language", "label": "출력 언어", "ph": "한국어"}, {"key": "period", "label": "기간", "ph": "2026년 12월"}, {"key": "feedbackData", "label": "피드백 데이터", "ph": "설문 120건·채팅 300건"}], "template": "기간: {period}\n피드백 데이터:\n{feedbackData}\n회사: {company} / 제품: {product} / 톤: {tone}. 출력 언어: {language}.\n\nVOC 분석 리포트를 써 줘.\n1) 주요 불만 카테고리 5개: [카테고리 | 대표 인용 1개 | 빈도(제공 데이터 기준) | 고객 영향].\n2) 칭찬·강점 3개.\n3) 개선 우선순위 Top 3: 영향도 × 실행 난이도 근거.\n4) 이번 주 바로 할 수 있는 개선 2개(FAQ·매크로·안내문 등).\n5) 개발팀에 전달할 티켓 제목 3개.\n데이터에 없는 빈도·수치는 만들지 말고 ‘데이터 부족’으로 표시해."}, {"id": "cs_09", "role": "cs", "title": "위기 대응 성명·FAQ 초안", "use": "사고 직후 사실만으로 정직하게 소통할 초안을 만듭니다.", "tags": ["위기", "성명"], "vars": [{"key": "company", "label": "회사명", "ph": "한빛테크"}, {"key": "myName", "label": "내 이름", "ph": "김서연"}, {"key": "myTitle", "label": "내 직함", "ph": "그로스 팀장"}, {"key": "product", "label": "제품·서비스", "ph": "업무 자동화 SaaS"}, {"key": "audience", "label": "타깃 고객", "ph": "중소기업 대표와 운영팀"}, {"key": "tone", "label": "말투·톤", "ph": "전문적이고 간결하게"}, {"key": "language", "label": "출력 언어", "ph": "한국어"}, {"key": "issue", "label": "문제 상황", "ph": "서비스 점검 중 결제 오류"}, {"key": "factsKnown", "label": "확인된 사실", "ph": "12/20 10:00~10:25 오류, 중복 결제 12건"}, {"key": "actionTaken", "label": "취한 조치", "ph": "중복 결제 전액 환불·원인 수정 완료"}], "template": "문제 상황: {issue}\n확인된 사실: {factsKnown}\n취한 조치: {actionTaken}\n회사: {company} / 톤: {tone}. 출력 언어: {language}.\n\n고객 공지용 성명과 내부 FAQ를 만들어 줘.\n1) 제목 2안(책임 회피 표현 금지).\n2) 공지 본문: ① 무슨 일이 있었나(확인된 사실만) ② 언제부터 언제까지 영향 ③ 지금 한 조치 ④ 고객이 해야 할 일 ⑤ 보상·문의 창구 ⑥ 다음 업데이트 시각.\n3) 200단어 이내로 작성하고, 원인·피해 범위는 확인된 사실 이상으로 말하지 마.\n4) 내부 FAQ 5개(직원 응대용) + 금지 표현 3개."}, {"id": "finance_01", "role": "finance", "title": "월간 손익 요약·변동 분석", "use": "매출·원가·판관비를 전월과 비교해 3가지 행동을 제안합니다.", "tags": ["손익", "변동분석"], "vars": [{"key": "company", "label": "회사명", "ph": "한빛테크"}, {"key": "myName", "label": "내 이름", "ph": "김서연"}, {"key": "myTitle", "label": "내 직함", "ph": "그로스 팀장"}, {"key": "product", "label": "제품·서비스", "ph": "업무 자동화 SaaS"}, {"key": "audience", "label": "타깃 고객", "ph": "중소기업 대표와 운영팀"}, {"key": "tone", "label": "말투·톤", "ph": "전문적이고 간결하게"}, {"key": "language", "label": "출력 언어", "ph": "한국어"}, {"key": "period", "label": "기간", "ph": "2026년 12월"}, {"key": "revenue", "label": "매출", "ph": "8,200만 원"}, {"key": "cogs", "label": "매출원가", "ph": "3,100만 원"}, {"key": "opex", "label": "판관비", "ph": "3,800만 원"}, {"key": "priorMonth", "label": "전월 수치", "ph": "매출 7,500만·영업이익 800만 원"}], "template": "기간: {period}\n매출: {revenue} / 매출원가: {cogs} / 판관비: {opex}\n전월: {priorMonth}\n회사: {company} / 톤: {tone}. 출력 언어: {language}.\n\n월간 손익 요약을 만들어 줘.\n1) 핵심 지표 표: 매출·매출원가·매출총이익·판관비·영업이익·영업이익률(전월 대비 증감 포함).\n2) 변동이 큰 항목 Top 3와 가능한 원인 질문.\n3) 경영진 요약 3줄.\n4) 개선 액션 3개: [액션 | 기대 효과 | 담당 제안 | 확인 지표].\n계산이 필요한 값은 단계별로 풀어 쓰고, 입력에 없는 숫자는 추정이라고 명시해."}, {"id": "finance_02", "role": "finance", "title": "연간 예산 편성 초안", "use": "목표와 제약 안에서 부서별 예산 배분안을 만듭니다.", "tags": ["예산", "편성"], "vars": [{"key": "company", "label": "회사명", "ph": "한빛테크"}, {"key": "myName", "label": "내 이름", "ph": "김서연"}, {"key": "myTitle", "label": "내 직함", "ph": "그로스 팀장"}, {"key": "product", "label": "제품·서비스", "ph": "업무 자동화 SaaS"}, {"key": "audience", "label": "타깃 고객", "ph": "중소기업 대표와 운영팀"}, {"key": "tone", "label": "말투·톤", "ph": "전문적이고 간결하게"}, {"key": "language", "label": "출력 언어", "ph": "한국어"}, {"key": "annualGoal", "label": "연간 목표", "ph": "매출 12억 원"}, {"key": "departments", "label": "부서", "ph": "영업·마케팅·개발·운영"}, {"key": "constraints", "label": "제약", "ph": "인건비 증가 10% 이내"}], "template": "연간 목표: {annualGoal}\n부서: {departments}\n제약: {constraints}\n회사: {company} / 톤: {tone}. 출력 언어: {language}.\n\n연간 예산 편성 초안을 만들어 줘.\n1) 전체 예산 원칙 3가지.\n2) 부서별 배분 표: [부서 | 인건비 | 운영비 | 성장투자 | 합계 | 비중(%) | 핵심 목표].\n3) 분기별 집행 비중(1~4분기 %).\n4) 예비비 권장 비율과 사용 조건.\n5) 예산 승인 회의에서 나올 질문 5개와 답변 포인트.\n총액이 제시되지 않았으면 비중과 함께 ‘총액 입력 시 금액 환산’ 안내를 붙여."}, {"id": "finance_03", "role": "finance", "title": "13주 현금흐름 전망", "use": "단기 유동성 위험을 미리 경보하는 주간 표를 만듭니다.", "tags": ["현금흐름", "전망"], "vars": [{"key": "company", "label": "회사명", "ph": "한빛테크"}, {"key": "myName", "label": "내 이름", "ph": "김서연"}, {"key": "myTitle", "label": "내 직함", "ph": "그로스 팀장"}, {"key": "product", "label": "제품·서비스", "ph": "업무 자동화 SaaS"}, {"key": "audience", "label": "타깃 고객", "ph": "중소기업 대표와 운영팀"}, {"key": "tone", "label": "말투·톤", "ph": "전문적이고 간결하게"}, {"key": "language", "label": "출력 언어", "ph": "한국어"}, {"key": "startingCash", "label": "기초 현금", "ph": "8,000만 원"}, {"key": "inflows", "label": "현금 유입", "ph": "매출 6,000만·투자금 1억"}, {"key": "outflows", "label": "현금 유출", "ph": "인건비 3,500만·광고 1,200만·임차료 800만"}, {"key": "constraints", "label": "제약", "ph": "인건비 증가 10% 이내"}], "template": "기초 현금: {startingCash}\n현금 유입: {inflows}\n현금 유출: {outflows}\n제약·가정: {constraints}\n회사: {company} / 톤: {tone}. 출력 언어: {language}.\n\n13주 현금흐름 전망표를 만들어 줘.\n1) 가정 정리(수금 주기·고정비·변동비).\n2) 주차별 표: [주 | 기초 현금 | 유입 | 유출 | 순현금 | 기말 현금] — 값이 불확실하면 범위로 표시.\n3) 최소 현금 보유선(예: 고정비 2개월)과 경고 주차.\n4) 현금이 부족해질 경우 실행할 대응 3단계(비용 지연·수금 촉진·한도 활용).\n5) 매주 확인해야 할 선행지표 3개."}, {"id": "finance_04", "role": "finance", "title": "지출·투자 심사 메모", "use": "요청 건을 재무 관점에서 질문하고 권고안을 냅니다.", "tags": ["투자", "심사"], "vars": [{"key": "company", "label": "회사명", "ph": "한빛테크"}, {"key": "myName", "label": "내 이름", "ph": "김서연"}, {"key": "myTitle", "label": "내 직함", "ph": "그로스 팀장"}, {"key": "product", "label": "제품·서비스", "ph": "업무 자동화 SaaS"}, {"key": "audience", "label": "타깃 고객", "ph": "중소기업 대표와 운영팀"}, {"key": "tone", "label": "말투·톤", "ph": "전문적이고 간결하게"}, {"key": "language", "label": "출력 언어", "ph": "한국어"}, {"key": "requestDetail", "label": "요청 내용", "ph": "신규 마케팅 SaaS 연간 계약"}, {"key": "amount", "label": "금액", "ph": "연 2,400만 원"}, {"key": "expectedReturn", "label": "기대 효과", "ph": "리드 2배, 영업 생산성 20% 향상"}], "template": "요청 내용: {requestDetail}\n금액: {amount}\n기대 효과: {expectedReturn}\n회사: {company} / 톤: {tone}. 출력 언어: {language}.\n\n투자·지출 심사 메모를 써 줘.\n1) 요청 요약 1문장.\n2) 재무 영향: 비용 성격(고정/변동, 자본/비용), 손익·현금흐름 영향.\n3) 확인 질문 5개(대안, 중단 시 비용, 회수 기간, 성과 측정, 계약 조건).\n4) 시나리오 3개(보수·기본·낙관)의 1년 손익 효과(가능한 범위로).\n5) 권고안: 승인 / 조건부 승인 / 보류 중 하나와 조건.\n근거 없는 확정 수치는 쓰지 말고 가정을 명시해."}, {"id": "finance_05", "role": "finance", "title": "가격·마진 점검", "use": "원가와 목표 마진에서 손익분기·권장가를 계산합니다.", "tags": ["가격", "마진"], "vars": [{"key": "company", "label": "회사명", "ph": "한빛테크"}, {"key": "myName", "label": "내 이름", "ph": "김서연"}, {"key": "myTitle", "label": "내 직함", "ph": "그로스 팀장"}, {"key": "product", "label": "제품·서비스", "ph": "업무 자동화 SaaS"}, {"key": "audience", "label": "타깃 고객", "ph": "중소기업 대표와 운영팀"}, {"key": "tone", "label": "말투·톤", "ph": "전문적이고 간결하게"}, {"key": "language", "label": "출력 언어", "ph": "한국어"}, {"key": "price", "label": "판매가", "ph": "월 129,000원"}, {"key": "cost", "label": "원가", "ph": "월 41,000원"}, {"key": "targetMargin", "label": "목표 마진", "ph": "65%"}], "template": "제품: {product}\n현재 판매가: {price} / 원가: {cost} / 목표 마진: {targetMargin}\n회사: {company} / 톤: {tone}. 출력 언어: {language}.\n\n가격·마진 점검을 해 줘.\n1) 현재 공헌이익과 마진율, 목표 마진과의 차이.\n2) 목표 마진을 달성하는 최소 가격(원가 ÷ (1 − 목표 마진))과 계산 과정.\n3) 가격 시나리오 3개(-10%, 현재, +10%)의 마진·매출 영향.\n4) 가격을 올리기 어렵다면 원가 절감·번들·요금제 전환 아이디어 3개.\n5) 고객에게 가격을 설명할 가치 문장 1개.\n할인 시 최저 허용 가격을 명시해."}, {"id": "finance_06", "role": "finance", "title": "세금·회계 마감 체크리스트", "use": "국가·법인 형태에 맞춰 마감 전에 확인할 항목을 정리합니다.", "tags": ["세금", "마감"], "vars": [{"key": "company", "label": "회사명", "ph": "한빛테크"}, {"key": "myName", "label": "내 이름", "ph": "김서연"}, {"key": "myTitle", "label": "내 직함", "ph": "그로스 팀장"}, {"key": "product", "label": "제품·서비스", "ph": "업무 자동화 SaaS"}, {"key": "audience", "label": "타깃 고객", "ph": "중소기업 대표와 운영팀"}, {"key": "tone", "label": "말투·톤", "ph": "전문적이고 간결하게"}, {"key": "language", "label": "출력 언어", "ph": "한국어"}, {"key": "country", "label": "국가", "ph": "한국"}, {"key": "entityType", "label": "법인 형태", "ph": "주식회사"}, {"key": "period", "label": "기간", "ph": "2026년 12월"}, {"key": "deadline", "label": "회신 기한", "ph": "이번 주 금요일"}], "template": "국가: {country} / 법인 형태: {entityType} / 기간: {period} / 마감 기한: {deadline}\n회사: {company}. 출력 언어: {language}.\n\n회계·세무 마감 체크리스트를 만들어 줘.\n1) 증빙 수집 목록(매출·매입·카드·현금·급여).\n2) 계정별 확인 사항(선수금·미지급금·재고·감가상각·대손).\n3) 세무 신고 전 확인 항목: 부가세·원천세·법인세 관련 질문.\n4) 회계사에게 보낼 질문 5개.\n5) 마감 일정표(기한 D-10, D-5, D-1, D-day).\n세법은 변경될 수 있으므로 단정하지 말고 ‘전문가 확인 필요’ 표시를 붙여 줘."}, {"id": "finance_07", "role": "finance", "title": "인보이스 독촉 이메일 3단", "use": "정중함에서 단호함까지 단계별로 수금을 촉구합니다.", "tags": ["인보이스", "수금"], "vars": [{"key": "company", "label": "회사명", "ph": "한빛테크"}, {"key": "myName", "label": "내 이름", "ph": "김서연"}, {"key": "myTitle", "label": "내 직함", "ph": "그로스 팀장"}, {"key": "product", "label": "제품·서비스", "ph": "업무 자동화 SaaS"}, {"key": "audience", "label": "타깃 고객", "ph": "중소기업 대표와 운영팀"}, {"key": "tone", "label": "말투·톤", "ph": "전문적이고 간결하게"}, {"key": "language", "label": "출력 언어", "ph": "한국어"}, {"key": "clientName", "label": "고객사", "ph": "한빛상사"}, {"key": "invoiceNo", "label": "인보이스 번호", "ph": "INV-2026-041"}, {"key": "amount", "label": "금액", "ph": "연 2,400만 원"}, {"key": "dueDate", "label": "지급 기한", "ph": "2026-12-31"}], "template": "고객사: {clientName}\n인보이스: {invoiceNo} / 금액: {amount} / 지급 기한: {dueDate}\n회사: {company} / 보내는 사람: {myName}, {myTitle} / 톤: {tone}. 출력 언어: {language}.\n\n인보이스 독촉 이메일 3통을 써 줘.\n1) 기한 3일 전 리마인드: 80단어 이내, 결제 링크·담당자 안내.\n2) 기한 후 3일: 100단어 이내, 사실 중심으로 연체 사실을 알리고 새 기한 제안.\n3) 기한 후 14일: 120단어 이내, 단호하지만 관계 유지 — 지연 이자·계약 조건을 언급하고 통화 요청.\n각 이메일 제목과 본문, 표(인보이스 번호·금액·기한) 안내를 포함하고 감정적 표현은 금지."}, {"id": "finance_08", "role": "finance", "title": "재고·매입 최적화 메모", "use": "리드타임과 수요 변동으로 안전재고·재주문점을 제안합니다.", "tags": ["재고", "매입"], "vars": [{"key": "company", "label": "회사명", "ph": "한빛테크"}, {"key": "myName", "label": "내 이름", "ph": "김서연"}, {"key": "myTitle", "label": "내 직함", "ph": "그로스 팀장"}, {"key": "product", "label": "제품·서비스", "ph": "업무 자동화 SaaS"}, {"key": "audience", "label": "타깃 고객", "ph": "중소기업 대표와 운영팀"}, {"key": "tone", "label": "말투·톤", "ph": "전문적이고 간결하게"}, {"key": "language", "label": "출력 언어", "ph": "한국어"}, {"key": "sku", "label": "품목", "ph": "A4 포장박스"}, {"key": "leadTime", "label": "리드타임", "ph": "21일"}, {"key": "demandVariation", "label": "수요 변동", "ph": "월 ±35%"}], "template": "품목: {sku}\n리드타임: {leadTime}\n수요 변동: {demandVariation}\n회사: {company} / 톤: {tone}. 출력 언어: {language}.\n\n재고·매입 최적화 메모를 써 줘.\n1) 안전재고와 재주문점 계산 공식과 예시 값(일평균 수요·리드타임 기준).\n2) 현 재고 정책에서 예상되는 과잉/결품 리스크.\n3) 발주 단위·발주 주기 제안 2안(현금 부담형 / 결품 최소형).\n4) 공급사과 협상할 조건 3가지(납기·최소주문·반품).\n5) 매주 확인할 지표 3개.\n수요 데이터가 부족하면 필요한 최소 데이터를 먼저 적어 줘."}, {"id": "finance_09", "role": "finance", "title": "이사회용 재무 요약 1페이지", "use": "핵심 수치·리스크·요청 사항을 이사회 보고 형식으로 정리합니다.", "tags": ["이사회", "요약"], "vars": [{"key": "company", "label": "회사명", "ph": "한빛테크"}, {"key": "myName", "label": "내 이름", "ph": "김서연"}, {"key": "myTitle", "label": "내 직함", "ph": "그로스 팀장"}, {"key": "product", "label": "제품·서비스", "ph": "업무 자동화 SaaS"}, {"key": "audience", "label": "타깃 고객", "ph": "중소기업 대표와 운영팀"}, {"key": "tone", "label": "말투·톤", "ph": "전문적이고 간결하게"}, {"key": "language", "label": "출력 언어", "ph": "한국어"}, {"key": "period", "label": "기간", "ph": "2026년 12월"}, {"key": "highlights", "label": "하이라이트", "ph": "신규 고객 30, 이탈률 2%"}, {"key": "risks", "label": "리스크", "ph": "대형 고객 이탈 가능성"}, {"key": "ask", "label": "요청 사항", "ph": "채용 2명 및 마케팅 예산 증액"}], "template": "기간: {period}\n하이라이트: {highlights}\n리스크: {risks}\n요청 사항: {ask}\n회사: {company} / 톤: {tone}. 출력 언어: {language}.\n\n이사회 보고용 1페이지 재무 요약을 써 줘.\n1) 헤드라인 1문장(이번 분기 결론).\n2) 핵심 KPI 4개와 전기 대비.\n3) 재무 상태 3줄(성장성·수익성·현금).\n4) 리스크 2개와 대응.\n5) 이사회에 요청할 결정 1~2개(선택지와 추천 포함).\n6) 다음 분기 우선순위 3개.\n전문 용어는 괄호로 쉽게 풀어 쓰고, 없는 수치는 ‘확인 필요’로 표시해."}, {"id": "bid_01", "role": "bid", "title": "입찰공고 요건 추출표", "use": "긴 공고문에서 자격·기한·평가·서류를 빠짐없이 뽑아냅니다.", "tags": ["입찰", "요건"], "vars": [{"key": "company", "label": "회사명", "ph": "한빛테크"}, {"key": "myName", "label": "내 이름", "ph": "김서연"}, {"key": "myTitle", "label": "내 직함", "ph": "그로스 팀장"}, {"key": "product", "label": "제품·서비스", "ph": "업무 자동화 SaaS"}, {"key": "audience", "label": "타깃 고객", "ph": "중소기업 대표와 운영팀"}, {"key": "tone", "label": "말투·톤", "ph": "전문적이고 간결하게"}, {"key": "language", "label": "출력 언어", "ph": "한국어"}, {"key": "noticeText", "label": "공고문", "ph": "공고문 원문 붙여넣기"}, {"key": "projectName", "label": "사업명", "ph": "업무 자동화 플랫폼 구축"}], "template": "사업명: {projectName}\n공고문 원문:\n{noticeText}\n회사: {company}. 출력 언어: {language}.\n\n공고문에서 입찰 준비에 필요한 정보를 표로 정확히 추출해 줘.\n열: 구분 | 내용 | 원문 근거(문장 인용) | 확인 상태.\n항목: 발주처·공고번호 / 사업 규모·예산 / 참가 자격 / 면허·인증·실적 요건 / 제출 기한·방식 / 현장설명회 / 평가 기준·배점 / 제출 서류 목록 / 계약 조건(보증·지체상금) / 리스크·주의사항.\n공고문에 없는 내용은 ‘공고문 미확인’으로 표시하고, 해석이 갈릴 수 있는 조항은 별도 ‘검토 필요’로 표시해."}, {"id": "bid_02", "role": "bid", "title": "기술제안 평가항목 대응 매트릭스", "use": "평가 배점 항목별로 우리 대응과 증빙을 연결합니다.", "tags": ["기술제안", "매트릭스"], "vars": [{"key": "company", "label": "회사명", "ph": "한빛테크"}, {"key": "myName", "label": "내 이름", "ph": "김서연"}, {"key": "myTitle", "label": "내 직함", "ph": "그로스 팀장"}, {"key": "product", "label": "제품·서비스", "ph": "업무 자동화 SaaS"}, {"key": "audience", "label": "타깃 고객", "ph": "중소기업 대표와 운영팀"}, {"key": "tone", "label": "말투·톤", "ph": "전문적이고 간결하게"}, {"key": "language", "label": "출력 언어", "ph": "한국어"}, {"key": "rfpRequirements", "label": "요구사항", "ph": "제안요청서 평가항목·요구사항 목록"}, {"key": "ourStrengths", "label": "우리 강점", "ph": "유사 사업 5건, 인증 2종"}], "template": "평가항목·요구사항:\n{rfpRequirements}\n우리 강점·실적:\n{ourStrengths}\n회사: {company} / 톤: {tone}. 출력 언어: {language}.\n\n기술제안 평가항목 대응 매트릭스를 만들어 줘.\n열: 평가항목 | 배점 | 요구사항 요약 | 우리 대응 핵심(2문장) | 제시 증빙·페이지 | 약점·보완 계획.\n배점이 높은 항목부터 정렬하고, 우리 강점이 직접 연결되지 않는 항목은 솔직하게 ‘파트너·보완 필요’로 표시.\n마지막에 발표에서 강조할 Top 3 메시지를 적어 줘."}, {"id": "bid_03", "role": "bid", "title": "사업이해도·배경 섹션 초안", "use": "발주처 상황을 정리해 신뢰를 주는 도입부를 씁니다.", "tags": ["사업이해도", "제안서"], "vars": [{"key": "company", "label": "회사명", "ph": "한빛테크"}, {"key": "myName", "label": "내 이름", "ph": "김서연"}, {"key": "myTitle", "label": "내 직함", "ph": "그로스 팀장"}, {"key": "product", "label": "제품·서비스", "ph": "업무 자동화 SaaS"}, {"key": "audience", "label": "타깃 고객", "ph": "중소기업 대표와 운영팀"}, {"key": "tone", "label": "말투·톤", "ph": "전문적이고 간결하게"}, {"key": "language", "label": "출력 언어", "ph": "한국어"}, {"key": "agencyName", "label": "발주처", "ph": "부산진구청"}, {"key": "projectName", "label": "사업명", "ph": "업무 자동화 플랫폼 구축"}, {"key": "backgroundInfo", "label": "배경 정보", "ph": "부서별 엑셀 관리, 주간 보고 3일 소요"}], "template": "발주처: {agencyName}\n사업명: {projectName}\n배경 정보: {backgroundInfo}\n회사: {company} / 톤: {tone}. 출력 언어: {language}.\n\n제안서 ‘사업 이해도 및 추진 배경’ 섹션 초안을 써 줘.\n1) 현재 업무 방식과 병목 3가지(제공된 배경 정보 기반).\n2) 이 사업이 해결해야 할 핵심 과제 3개.\n3) 발주처가 기대하는 성과와 성공 기준.\n4) 우리가 특히 주목한 리스크 2개와 접근 방식.\n5) 이 섹션의 핵심 메시지 1문장.\n배경 정보에 없는 사실·수치는 [확인 필요]로 표시하고 추측으로 단정하지 마."}, {"id": "bid_04", "role": "bid", "title": "수행계획·일정표(WBS)", "use": "범위·기간·인력을 현실적인 단계별 일정으로 배치합니다.", "tags": ["수행계획", "일정"], "vars": [{"key": "company", "label": "회사명", "ph": "한빛테크"}, {"key": "myName", "label": "내 이름", "ph": "김서연"}, {"key": "myTitle", "label": "내 직함", "ph": "그로스 팀장"}, {"key": "product", "label": "제품·서비스", "ph": "업무 자동화 SaaS"}, {"key": "audience", "label": "타깃 고객", "ph": "중소기업 대표와 운영팀"}, {"key": "tone", "label": "말투·톤", "ph": "전문적이고 간결하게"}, {"key": "language", "label": "출력 언어", "ph": "한국어"}, {"key": "projectScope", "label": "사업 범위", "ph": "견적·계약·정산 자동화 3개 모듈"}, {"key": "duration", "label": "기간", "ph": "4개월"}, {"key": "teamSize", "label": "투입 인력", "ph": "PM 1·개발 3·QA 1"}], "template": "사업 범위: {projectScope}\n기간: {duration}\n투입 인력: {teamSize}\n회사: {company} / 톤: {tone}. 출력 언어: {language}.\n\n수행계획과 일정표를 만들어 줘.\n1) 단계 구분(착수·분석·설계·구현·시험·이관·교육·안정화)과 단계별 산출물.\n2) 주차별 WBS 표: [단계 | 주요 활동 | 산출물 | 담당 역할 | 기간(주) | 검수 기준].\n3) 주요 마일스톤 4개와 발주처 승인 지점.\n4) 일정 지연 위험이 큰 구간 2개와 완화 방안.\n5) 품질관리·변경관리 절차 3줄.\n기간·인력이 비현실적이면 먼저 우선순위 조정 제안을 적어 줘."}, {"id": "bid_05", "role": "bid", "title": "차별화 전략 5가지", "use": "경쟁사와 비교해 점수를 얻는 차별화 포인트를 설계합니다.", "tags": ["차별화", "전략"], "vars": [{"key": "company", "label": "회사명", "ph": "한빛테크"}, {"key": "myName", "label": "내 이름", "ph": "김서연"}, {"key": "myTitle", "label": "내 직함", "ph": "그로스 팀장"}, {"key": "product", "label": "제품·서비스", "ph": "업무 자동화 SaaS"}, {"key": "audience", "label": "타깃 고객", "ph": "중소기업 대표와 운영팀"}, {"key": "tone", "label": "말투·톤", "ph": "전문적이고 간결하게"}, {"key": "language", "label": "출력 언어", "ph": "한국어"}, {"key": "projectName", "label": "사업명", "ph": "업무 자동화 플랫폼 구축"}, {"key": "competitors", "label": "경쟁사", "ph": "대형 SI 2곳·로컬 업체 1곳"}, {"key": "differentiators", "label": "차별점", "ph": "3주 프로토타입·기존 엑셀 연동"}], "template": "사업명: {projectName}\n경쟁사: {competitors}\n우리 차별점: {differentiators}\n회사: {company} / 톤: {tone}. 출력 언어: {language}.\n\n평가에서 점수로 연결되는 차별화 전략 5가지를 써 줘.\n각 전략: [제목 12자 | 한 줄 주장 | 근거·증빙 | 경쟁사 대비 우위 | 발표에서 보여줄 장표 아이디어 | 리스크].\n과장된 ‘최고·유일’ 표현은 근거가 있을 때만 쓰고, 경쟁사 비방은 금지.\n마지막에 이 5가지 중 가장 승부수가 될 1개와 이유를 적어 줘."}, {"id": "bid_06", "role": "bid", "title": "리스크 관리 계획", "use": "사업 수행 중 생길 문제를 미리 표로 정리합니다.", "tags": ["리스크", "관리계획"], "vars": [{"key": "company", "label": "회사명", "ph": "한빛테크"}, {"key": "myName", "label": "내 이름", "ph": "김서연"}, {"key": "myTitle", "label": "내 직함", "ph": "그로스 팀장"}, {"key": "product", "label": "제품·서비스", "ph": "업무 자동화 SaaS"}, {"key": "audience", "label": "타깃 고객", "ph": "중소기업 대표와 운영팀"}, {"key": "tone", "label": "말투·톤", "ph": "전문적이고 간결하게"}, {"key": "language", "label": "출력 언어", "ph": "한국어"}, {"key": "projectScope", "label": "사업 범위", "ph": "견적·계약·정산 자동화 3개 모듈"}, {"key": "constraints", "label": "제약", "ph": "인건비 증가 10% 이내"}], "template": "사업 범위: {projectScope}\n제약 조건: {constraints}\n회사: {company} / 톤: {tone}. 출력 언어: {language}.\n\n리스크 관리 계획을 만들어 줘.\n표: [리스크 | 발생 가능성(상/중/하) | 영향(상/중/하) | 조기 경보 지표 | 예방 조치 | 발생 시 대응 | 담당].\n일정·요구사항 변경·데이터 이관·보안·운영 인력·외부 연계·성능 등 최소 8개 리스크를 포함.\n가장 치명적인 리스크 Top 2와 발주처와 협의할 사항을 적어 줘."}, {"id": "bid_07", "role": "bid", "title": "발표(PT) 스크립트·예상질문", "use": "주어진 시간에 맞춘 발표 대본과 질의응답을 준비합니다.", "tags": ["PT", "발표"], "vars": [{"key": "company", "label": "회사명", "ph": "한빛테크"}, {"key": "myName", "label": "내 이름", "ph": "김서연"}, {"key": "myTitle", "label": "내 직함", "ph": "그로스 팀장"}, {"key": "product", "label": "제품·서비스", "ph": "업무 자동화 SaaS"}, {"key": "audience", "label": "타깃 고객", "ph": "중소기업 대표와 운영팀"}, {"key": "tone", "label": "말투·톤", "ph": "전문적이고 간결하게"}, {"key": "language", "label": "출력 언어", "ph": "한국어"}, {"key": "projectName", "label": "사업명", "ph": "업무 자동화 플랫폼 구축"}, {"key": "duration", "label": "기간", "ph": "4개월"}, {"key": "keyPoints", "label": "핵심 포인트", "ph": "3주 내 파일럿, 기존 데이터 무손실 이관"}], "template": "사업명: {projectName}\n발표 시간: {duration}\n핵심 포인트: {keyPoints}\n회사: {company} / 톤: {tone}. 출력 언어: {language}.\n\n제안 발표 PT 스크립트와 예상질문을 만들어 줘.\n1) 시간 배분표(도입 10%·이해 20%·해법 40%·차별화 20%·마무리 10%).\n2) 슬라이드별 발표 대본(각 3~5문장, 말하듯 자연스럽게).\n3) 첫 30초 오프닝 2안과 마지막 클로징 1문장.\n4) 예상 질문 10개와 답변 골격(각 3문장 이내).\n5) 답하기 어려운 질문 2개에 대한 정직한 대응 문장.\n숫자·실적은 제공된 핵심 포인트 안에서만 사용해."}, {"id": "bid_08", "role": "bid", "title": "가격 산출 근거서", "use": "인건비·간접비·범위로 입찰 가격의 근거를 세웁니다.", "tags": ["가격", "산출근거"], "vars": [{"key": "company", "label": "회사명", "ph": "한빛테크"}, {"key": "myName", "label": "내 이름", "ph": "김서연"}, {"key": "myTitle", "label": "내 직함", "ph": "그로스 팀장"}, {"key": "product", "label": "제품·서비스", "ph": "업무 자동화 SaaS"}, {"key": "audience", "label": "타깃 고객", "ph": "중소기업 대표와 운영팀"}, {"key": "tone", "label": "말투·톤", "ph": "전문적이고 간결하게"}, {"key": "language", "label": "출력 언어", "ph": "한국어"}, {"key": "scopeItems", "label": "산출물·범위", "ph": "기획서·UI 30화면·API 20종·교육 2회"}, {"key": "laborRates", "label": "인건비 단가", "ph": "PM 월 700만·개발 월 500만"}, {"key": "overhead", "label": "간접비", "ph": "직접비의 12%"}], "template": "산출물·범위: {scopeItems}\n인건비 단가: {laborRates}\n간접비: {overhead}\n회사: {company} / 톤: {tone}. 출력 언어: {language}.\n\n가격 산출 근거서를 만들어 줘.\n1) 투입 공수 표: [역할 | 등급 | 투입 인월(M/M) | 단가 | 금액].\n2) 직접비 합계, 간접비, 예비비, 부가세 안내.\n3) 산출 가정 5개(범위 포함·제외, 변경 비용 기준).\n4) 원가 절감 포인트 3개와 가격 조정 시 우선 조정 범위.\n5) 최종 견적가와 근거 요약 3문장.\n계산은 표에서 바로 검산 가능하게 하고, 입력에 없는 단가는 ‘가정’으로 표시해."}, {"id": "bid_09", "role": "bid", "title": "탈락 원인 분석·재응모 개선안", "use": "결과 피드백에서 배점 손실 원인을 찾아 다음 제안을 고칩니다.", "tags": ["탈락", "회고"], "vars": [{"key": "company", "label": "회사명", "ph": "한빛테크"}, {"key": "myName", "label": "내 이름", "ph": "김서연"}, {"key": "myTitle", "label": "내 직함", "ph": "그로스 팀장"}, {"key": "product", "label": "제품·서비스", "ph": "업무 자동화 SaaS"}, {"key": "audience", "label": "타깃 고객", "ph": "중소기업 대표와 운영팀"}, {"key": "tone", "label": "말투·톤", "ph": "전문적이고 간결하게"}, {"key": "language", "label": "출력 언어", "ph": "한국어"}, {"key": "resultFeedback", "label": "결과·피드백", "ph": "기술점수 82점, 가격점수 70점, 사업이해도 부족"}, {"key": "proposalSummary", "label": "제안 요약", "ph": "핵심 슬라이드 5장 요약"}], "template": "결과·피드백: {resultFeedback}\n제출 제안 요약: {proposalSummary}\n회사: {company} / 톤: {tone}. 출력 언어: {language}.\n\n탈락 원인 분석과 재응모 개선안을 써 줘.\n1) 점수 손실이 컸던 항목 Top 3(추정 근거 함께).\n2) 각 항목의 근본 원인: 내용 부족 / 증빙 부족 / 구조·가독성 / 발표 전달력 중 어디인지.\n3) 다음 제안에서 바로 바꿀 것 5가지(구체적 문장·자료 수준).\n4) 재응모 전 확보해야 할 실적·파트너·증빙 체크리스트.\n5) 30일 개선 계획 표.\n피드백이 모호한 부분은 추정이라고 명시해."}, {"id": "hr_01", "role": "hr", "title": "채용 공고·JD 작성", "use": "직무 정의부터 채널별 짧은 공고까지 한 번에 만듭니다.", "tags": ["채용", "JD"], "vars": [{"key": "company", "label": "회사명", "ph": "한빛테크"}, {"key": "myName", "label": "내 이름", "ph": "김서연"}, {"key": "myTitle", "label": "내 직함", "ph": "그로스 팀장"}, {"key": "product", "label": "제품·서비스", "ph": "업무 자동화 SaaS"}, {"key": "audience", "label": "타깃 고객", "ph": "중소기업 대표와 운영팀"}, {"key": "tone", "label": "말투·톤", "ph": "전문적이고 간결하게"}, {"key": "language", "label": "출력 언어", "ph": "한국어"}, {"key": "roleTitle", "label": "직무명", "ph": "그로스 마케터"}, {"key": "responsibilities", "label": "담당 업무", "ph": "콘텐츠·광고·뉴스레터 운영"}, {"key": "requirements", "label": "자격 요건", "ph": "B2B 마케팅 3년 이상"}, {"key": "salaryRange", "label": "급여 범위", "ph": "연 4,500만~5,500만 원"}, {"key": "team", "label": "팀", "ph": "그로스 팀"}], "template": "직무명: {roleTitle}\n담당 업무: {responsibilities}\n자격 요건: {requirements}\n급여 범위: {salaryRange}\n회사: {company} / 팀: {team} / 톤: {tone}. 출력 언어: {language}.\n\n채용 JD와 채널별 공고문을 써 줘.\n1) JD: 직무 소개 2문장 / 주요 업무 5개 / 필수 역량 4개 / 우대 조건 3개 / 근무 조건·급여.\n2) 지원자가 궁금해할 질문 5개와 답변(팀 문화·성장·평가).\n3) 짧은 공고 2종: 채용 사이트용 250자 / SNS·메신저용 80자.\n4) 차별·불공정 표현(성별·나이·출신 등)을 쓰지 않았는지 스스로 점검한 목록.\n과장된 ‘최고·유일’ 표현은 피해."}, {"id": "hr_02", "role": "hr", "title": "구조화 면접 질문지·평가표", "use": "같은 기준으로 평가할 질문과 루브릭을 만듭니다.", "tags": ["면접", "평가표"], "vars": [{"key": "company", "label": "회사명", "ph": "한빛테크"}, {"key": "myName", "label": "내 이름", "ph": "김서연"}, {"key": "myTitle", "label": "내 직함", "ph": "그로스 팀장"}, {"key": "product", "label": "제품·서비스", "ph": "업무 자동화 SaaS"}, {"key": "audience", "label": "타깃 고객", "ph": "중소기업 대표와 운영팀"}, {"key": "tone", "label": "말투·톤", "ph": "전문적이고 간결하게"}, {"key": "language", "label": "출력 언어", "ph": "한국어"}, {"key": "roleTitle", "label": "직무명", "ph": "그로스 마케터"}, {"key": "competencies", "label": "역량", "ph": "데이터 분석·실행력·협업"}], "template": "직무: {roleTitle}\n핵심 역량: {competencies}\n회사: {company} / 톤: {tone}. 출력 언어: {language}.\n\n구조화 면접 질문지와 평가표를 만들어 줘.\n1) 역량별 핵심 질문 8개(경험 질문 STAR 형식) + 각 1개의 꼬리 질문.\n2) 질문별 ‘좋은 답의 신호’와 ‘주의 신호’ 2개씩.\n3) 5점 척도 루브릭(1·3·5점 기준 설명).\n4) 면접관이 지켜야 할 규칙 4가지(유도 질문 금지, 개인정보 질문 금지 등).\n5) 면접 후 5분 회고 양식."}, {"id": "hr_03", "role": "hr", "title": "온보딩 30-60-90일 계획", "use": "신규 입사자가 첫 90일 안에 자리 잡도록 일정표를 만듭니다.", "tags": ["온보딩", "30-60-90"], "vars": [{"key": "company", "label": "회사명", "ph": "한빛테크"}, {"key": "myName", "label": "내 이름", "ph": "김서연"}, {"key": "myTitle", "label": "내 직함", "ph": "그로스 팀장"}, {"key": "product", "label": "제품·서비스", "ph": "업무 자동화 SaaS"}, {"key": "audience", "label": "타깃 고객", "ph": "중소기업 대표와 운영팀"}, {"key": "tone", "label": "말투·톤", "ph": "전문적이고 간결하게"}, {"key": "language", "label": "출력 언어", "ph": "한국어"}, {"key": "roleTitle", "label": "직무명", "ph": "그로스 마케터"}, {"key": "team", "label": "팀", "ph": "그로스 팀"}, {"key": "tools", "label": "사용 도구", "ph": "노션·GA4·메타 광고"}], "template": "직무: {roleTitle}\n팀: {team}\n사용 도구: {tools}\n회사: {company} / 톤: {tone}. 출력 언어: {language}.\n\n30-60-90일 온보딩 계획을 표로 만들어 줘.\n열: 기간 | 목표 | 배워야 할 것 | 해야 할 일 | 만날 사람 | 완료 기준.\n1) Day 1 체크리스트(계정·장비·필수 교육).\n2) Week 1 체크리스트.\n3) 30·60·90일 각각의 성공 기준과 매니저 체크인 질문 3개.\n4) 흔한 실패 신호와 조기 지원 방법.\n너무 많은 것을 한 번에 넣지 말고 우선순위를 표시해."}, {"id": "hr_04", "role": "hr", "title": "성과평가 코멘트 초안", "use": "성과와 성장 영역을 균형 있게 담은 피드백을 만듭니다.", "tags": ["성과평가", "피드백"], "vars": [{"key": "company", "label": "회사명", "ph": "한빛테크"}, {"key": "myName", "label": "내 이름", "ph": "김서연"}, {"key": "myTitle", "label": "내 직함", "ph": "그로스 팀장"}, {"key": "product", "label": "제품·서비스", "ph": "업무 자동화 SaaS"}, {"key": "audience", "label": "타깃 고객", "ph": "중소기업 대표와 운영팀"}, {"key": "tone", "label": "말투·톤", "ph": "전문적이고 간결하게"}, {"key": "language", "label": "출력 언어", "ph": "한국어"}, {"key": "employeeRole", "label": "직원 직무", "ph": "콘텐츠 마케터"}, {"key": "achievements", "label": "성과", "ph": "루프린 20% 달성, 웨비나 300명"}, {"key": "growthAreas", "label": "성장 영역", "ph": "데이터 기반 실험 설계"}], "template": "직원 직무: {employeeRole}\n성과: {achievements}\n성장 영역: {growthAreas}\n회사: {company} / 톤: {tone}. 출력 언어: {language}.\n\n성과평가 코멘트 초안을 써 줘.\n1) 한 줄 요약.\n2) 강점과 구체적 사례 2개(행동→결과).\n3) 성장 영역 1~2개: 기대 수준과 구체적 행동 제안.\n4) 다음 기간 목표 2개(SMART 형식).\n5) 직원이 읽고 동기부여될 수 있는 마무리 1문장.\n인신공격·모호한 표현을 피하고 관찰 가능한 행동 중심으로 250단어 이내."}, {"id": "hr_05", "role": "hr", "title": "1:1 미팅 아젠다·기록 양식", "use": "짧은 1:1을 알차게 만드는 아젠다와 기록 틀.", "tags": ["1:1", "매니지먼트"], "vars": [{"key": "company", "label": "회사명", "ph": "한빛테크"}, {"key": "myName", "label": "내 이름", "ph": "김서연"}, {"key": "myTitle", "label": "내 직함", "ph": "그로스 팀장"}, {"key": "product", "label": "제품·서비스", "ph": "업무 자동화 SaaS"}, {"key": "audience", "label": "타깃 고객", "ph": "중소기업 대표와 운영팀"}, {"key": "tone", "label": "말투·톤", "ph": "전문적이고 간결하게"}, {"key": "language", "label": "출력 언어", "ph": "한국어"}, {"key": "reportName", "label": "보고자 이름", "ph": "박도현"}, {"key": "topics", "label": "안건", "ph": "이번 주 우선순위·업무 부하·성장 목표"}, {"key": "recentWins", "label": "최근 성과", "ph": "카드뉴스 평균 저장 120회"}], "template": "보고자: {reportName}\n안건: {topics}\n최근 성과: {recentWins}\n회사: {company} / 톤: {tone}. 출력 언어: {language}.\n\n30분 1:1 미팅 아젠다와 기록 양식을 만들어 줘.\n1) 시간 배분(체크인 5분·최근 성과 5분·안건 15분·다음 단계 5분).\n2) 매니저가 던질 질문 6개(개방형).\n3) 안건별 논의 포인트와 결정해야 할 것.\n4) 기록 양식: 결정 사항 / 지원 요청 / 다음 액션(담당·기한) / 다음 1:1 안건.\n5) 보고자가 부담 없이 의견을 말할 수 있게 하는 오프닝 문장 1개."}, {"id": "hr_06", "role": "hr", "title": "사내 공지문 초안", "use": "핵심 사실이 빠지지 않는 명확한 공지문을 만듭니다.", "tags": ["공지", "커뮤니케이션"], "vars": [{"key": "company", "label": "회사명", "ph": "한빛테크"}, {"key": "myName", "label": "내 이름", "ph": "김서연"}, {"key": "myTitle", "label": "내 직함", "ph": "그로스 팀장"}, {"key": "product", "label": "제품·서비스", "ph": "업무 자동화 SaaS"}, {"key": "audience", "label": "타깃 고객", "ph": "중소기업 대표와 운영팀"}, {"key": "tone", "label": "말투·톤", "ph": "전문적이고 간결하게"}, {"key": "language", "label": "출력 언어", "ph": "한국어"}, {"key": "announcementType", "label": "공지 유형", "ph": "사무실 이전"}, {"key": "keyFacts", "label": "핵심 사실", "ph": "1/5부터 핀테크빌딩 8층, 좌석 자유석"}, {"key": "effectiveDate", "label": "시행일", "ph": "2027-01-05"}], "template": "공지 유형: {announcementType}\n핵심 사실: {keyFacts}\n시행일: {effectiveDate}\n회사: {company} / 톤: {tone}. 출력 언어: {language}.\n\n사내 공지문을 써 줘.\n1) 제목 2안(핵심이 보이게).\n2) 본문: 무엇이 바뀌는지 1문장 → 왜 바뀌는지 → 언제부터 → 직원이 해야 할 일 → 문의 창구.\n3) 한눈에 보는 요약 박스(3줄).\n4) 예상 질문 4개와 답.\n5) 메신저용 60자 요약 1개.\n200단어 이내, 불안감을 줄이는 투명한 문체로."}, {"id": "hr_07", "role": "hr", "title": "퇴사·인수인계 체크리스트", "use": "퇴사자의 마지막 날까지 빠짐없이 정리합니다.", "tags": ["퇴사", "인수인계"], "vars": [{"key": "company", "label": "회사명", "ph": "한빛테크"}, {"key": "myName", "label": "내 이름", "ph": "김서연"}, {"key": "myTitle", "label": "내 직함", "ph": "그로스 팀장"}, {"key": "product", "label": "제품·서비스", "ph": "업무 자동화 SaaS"}, {"key": "audience", "label": "타깃 고객", "ph": "중소기업 대표와 운영팀"}, {"key": "tone", "label": "말투·톤", "ph": "전문적이고 간결하게"}, {"key": "language", "label": "출력 언어", "ph": "한국어"}, {"key": "roleTitle", "label": "직무명", "ph": "그로스 마케터"}, {"key": "lastDay", "label": "마지막 근무일", "ph": "2027-01-16"}], "template": "직무: {roleTitle}\n마지막 근무일: {lastDay}\n회사: {company} / 톤: {tone}. 출력 언어: {language}.\n\n퇴사·인수인계 체크리스트를 만들어 줘.\n1) D-14 ~ D-day 일정표: [시점 | 해야 할 일 | 담당].\n2) 업무 인수인계 항목(진행 프로젝트·계정·거래처·문서·비밀번호 관리·미결 업무).\n3) 자산 반납·권한 회수 체크리스트(장비·출입증·클라우드 권한).\n4) 계약·급여·증명서 관련 안내 사항.\n5) 인수자와의 마지막 미팅 아젠다 4개.\n비밀번호는 문서에 적지 말고 ‘비밀번호 관리자로 이전’처럼 안전한 방식을 적어."}, {"id": "hr_08", "role": "hr", "title": "교육·워크숍 커리큘럼", "use": "짧은 교육을 실습 중심으로 설계합니다.", "tags": ["교육", "워크숍"], "vars": [{"key": "company", "label": "회사명", "ph": "한빛테크"}, {"key": "myName", "label": "내 이름", "ph": "김서연"}, {"key": "myTitle", "label": "내 직함", "ph": "그로스 팀장"}, {"key": "product", "label": "제품·서비스", "ph": "업무 자동화 SaaS"}, {"key": "audience", "label": "타깃 고객", "ph": "중소기업 대표와 운영팀"}, {"key": "tone", "label": "말투·톤", "ph": "전문적이고 간결하게"}, {"key": "language", "label": "출력 언어", "ph": "한국어"}, {"key": "topic", "label": "주제", "ph": "2027 업무 자동화"}, {"key": "duration", "label": "기간", "ph": "4개월"}], "template": "주제: {topic}\n대상: {audience}\n시간: {duration}\n회사: {company} / 톤: {tone}. 출력 언어: {language}.\n\n실습 중심 워크숍 커리큘럼을 만들어 줘.\n1) 학습 목표 3개(끝났을 때 할 수 있는 것).\n2) 시간대별 아젠다 표: [시간 | 내용 | 방식(강의/실습/토론) | 필요한 준비물].\n3) 실습 과제 2개(난이도·예상 시간·성공 기준).\n4) 사전 준비 안내문(참석자에게 보낼 5줄).\n5) 교육 후 30일 적용 체크리스트.\n중간에 집중력이 떨어지지 않도록 20분마다 상호작용을 넣어."}, {"id": "hr_09", "role": "hr", "title": "인사 정책 FAQ", "use": "정책 원문을 직원이 이해하는 문장으로 바꿉니다.", "tags": ["정책", "FAQ"], "vars": [{"key": "company", "label": "회사명", "ph": "한빛테크"}, {"key": "myName", "label": "내 이름", "ph": "김서연"}, {"key": "myTitle", "label": "내 직함", "ph": "그로스 팀장"}, {"key": "product", "label": "제품·서비스", "ph": "업무 자동화 SaaS"}, {"key": "audience", "label": "타깃 고객", "ph": "중소기업 대표와 운영팀"}, {"key": "tone", "label": "말투·톤", "ph": "전문적이고 간결하게"}, {"key": "language", "label": "출력 언어", "ph": "한국어"}, {"key": "policyName", "label": "정책명", "ph": "재택근무 수당"}, {"key": "policyText", "label": "정책 원문", "ph": "주 2회 재택 시 월 5만 원 지급"}, {"key": "employeeQuestions", "label": "예상 질문", "ph": "신청 방식·지급일·겸직 가능 여부"}], "template": "정책명: {policyName}\n정책 원문: {policyText}\n예상 질문: {employeeQuestions}\n회사: {company} / 톤: {tone}. 출력 언어: {language}.\n\n인사 정책 FAQ를 만들어 줘.\n1) 3줄 핵심 요약.\n2) 자주 묻는 질문 8개와 답: 질문은 직원 표현 그대로, 답은 3문장 이내.\n3) 신청·승인 절차 표.\n4) 정책에 없는 예외 사항은 ‘담당자 확인 필요’로 표시.\n5) 정책을 알기 쉽게 요약한 60자 안내 문구.\n원문의 의미를 바꾸지 말고, 불리한 내용도 숨기지 마."}, {"id": "dev_01", "role": "dev", "title": "요구사항 → 유저스토리·인수조건", "use": "막연한 기능 요청을 개발 가능한 스토리와 Given-When-Then으로 바꿉니다.", "tags": ["유저스토리", "인수조건"], "vars": [{"key": "company", "label": "회사명", "ph": "한빛테크"}, {"key": "myName", "label": "내 이름", "ph": "김서연"}, {"key": "myTitle", "label": "내 직함", "ph": "그로스 팀장"}, {"key": "product", "label": "제품·서비스", "ph": "업무 자동화 SaaS"}, {"key": "audience", "label": "타깃 고객", "ph": "중소기업 대표와 운영팀"}, {"key": "tone", "label": "말투·톤", "ph": "전문적이고 간결하게"}, {"key": "language", "label": "출력 언어", "ph": "한국어"}, {"key": "featureRequest", "label": "기능 요청", "ph": "견적서 PDF에 자동 번호 부여"}, {"key": "userRole", "label": "사용자 역할", "ph": "영업 담당자"}, {"key": "team", "label": "팀", "ph": "그로스 팀"}], "template": "기능 요청: {featureRequest}\n사용자 역할: {userRole}\n우리 제품: {product} / 팀: {team}. 출력 언어: {language}.\n\n요구사항을 유저스토리와 인수조건으로 정리해 줘.\n1) 에픽 1문장.\n2) 유저스토리 3~5개: “As a {userRole}, I want …, so that …” 형식.\n3) 각 스토리마다 Given-When-Then 인수조건 2~3개(정상·오류·경계 포함).\n4) 범위에서 제외할 것(Out of scope) 3개.\n5) 미해결 질문 3개.\n기술 구현을 과도하게 지정하지 말고, 테스트 가능한 결과 중심으로."}, {"id": "dev_02", "role": "dev", "title": "버그 리포트 재현·원인 가설", "use": "흩어진 설명과 로그를 재현 절차와 검증 계획으로 정리합니다.", "tags": ["버그", "디버깅"], "vars": [{"key": "company", "label": "회사명", "ph": "한빛테크"}, {"key": "myName", "label": "내 이름", "ph": "김서연"}, {"key": "myTitle", "label": "내 직함", "ph": "그로스 팀장"}, {"key": "product", "label": "제품·서비스", "ph": "업무 자동화 SaaS"}, {"key": "audience", "label": "타깃 고객", "ph": "중소기업 대표와 운영팀"}, {"key": "tone", "label": "말투·톤", "ph": "전문적이고 간결하게"}, {"key": "language", "label": "출력 언어", "ph": "한국어"}, {"key": "bugDescription", "label": "버그 설명", "ph": "CSV 다운로드 한글이 깨짐"}, {"key": "environment", "label": "환경", "ph": "Windows 11·Chrome 131·v1.0.3"}, {"key": "logs", "label": "로그", "ph": "오류 메시지·스택트레이스"}], "template": "버그 설명: {bugDescription}\n환경: {environment}\n로그:\n{logs}\n제품: {product}. 출력 언어: {language}.\n\n버그 리포트를 정리해 줘.\n1) 한 줄 요약과 심각도(상/중/하) 제안.\n2) 재현 절차: 번호별 단계, 사전 조건, 기대 결과 vs 실제 결과.\n3) 원인 가설 3개: 각 가설을 확인할 방법(로그·테스트·코드 위치).\n4) 가장 먼저 확인할 가설 1개와 이유.\n5) 수정 후 회귀 테스트 케이스 3개.\n로그에 없는 내용은 추정이라고 표시해."}, {"id": "dev_03", "role": "dev", "title": "PR 리뷰 코멘트", "use": "변경 코드를 우선순위별로 리뷰합니다.", "tags": ["PR", "코드리뷰"], "vars": [{"key": "company", "label": "회사명", "ph": "한빛테크"}, {"key": "myName", "label": "내 이름", "ph": "김서연"}, {"key": "myTitle", "label": "내 직함", "ph": "그로스 팀장"}, {"key": "product", "label": "제품·서비스", "ph": "업무 자동화 SaaS"}, {"key": "audience", "label": "타깃 고객", "ph": "중소기업 대표와 운영팀"}, {"key": "tone", "label": "말투·톤", "ph": "전문적이고 간결하게"}, {"key": "language", "label": "출력 언어", "ph": "한국어"}, {"key": "prDiff", "label": "변경 코드", "ph": "PR diff 붙여넣기"}, {"key": "codingStandards", "label": "코딩 규칙", "ph": "함수 30줄 이내·테스트 필수"}], "template": "변경 코드:\n{prDiff}\n팀 코딩 규칙: {codingStandards}\n출력 언어: {language}.\n\n시니어 엔지니어 관점에서 PR 리뷰 코멘트를 써 줘.\n1) 요약: 머지 가능 / 수정 후 가능 / 재설계 필요 중 하나와 이유 2문장.\n2) Blocking(반드시 수정): 버그·보안·성능·데이터 손실 위험. 각 [파일·라인 추정 | 문제 | 제안 수정].\n3) Non-blocking(제안): 가독성·구조·테스트.\n4) Nits: 사소한 스타일(최대 3개).\n5) 잘한 점 1개.\n코드에 없는 사실을 단정하지 말고, 확실하지 않으면 질문으로 남겨."}, {"id": "dev_04", "role": "dev", "title": "API 명세 초안", "use": "엔드포인트 하나의 요청·응답·에러를 명세 형태로 정리합니다.", "tags": ["API", "명세"], "vars": [{"key": "company", "label": "회사명", "ph": "한빛테크"}, {"key": "myName", "label": "내 이름", "ph": "김서연"}, {"key": "myTitle", "label": "내 직함", "ph": "그로스 팀장"}, {"key": "product", "label": "제품·서비스", "ph": "업무 자동화 SaaS"}, {"key": "audience", "label": "타깃 고객", "ph": "중소기업 대표와 운영팀"}, {"key": "tone", "label": "말투·톤", "ph": "전문적이고 간결하게"}, {"key": "language", "label": "출력 언어", "ph": "한국어"}, {"key": "endpointName", "label": "엔드포인트", "ph": "/api/v1/quotes"}, {"key": "method", "label": "HTTP 메서드", "ph": "POST"}, {"key": "purpose", "label": "목적", "ph": "견적서 생성"}, {"key": "fields", "label": "필드", "ph": "clientId·items[]·taxRate·memo"}], "template": "엔드포인트: {method} {endpointName}\n목적: {purpose}\n필드: {fields}\n제품: {product} / 출력 언어: {language}.\n\nAPI 명세 초안을 만들어 줘.\n1) 개요: 엔드포인트·인증 방식·멱등성·권한.\n2) 요청 본문 표: [필드 | 타입 | 필수 | 제약 | 설명 | 예시].\n3) 성공 응답 200/201 예시 JSON과 필드 설명.\n4) 오류 응답 5개: 상태코드·코드·메시지·발생 조건.\n5) 페이지네이션·정렬·필터가 필요하면 쿼리 파라미터 표.\n6) 구체적 curl 예시 1개.\n모르는 타입·값은 가정으로 표시해."}, {"id": "dev_05", "role": "dev", "title": "테스트 케이스 매트릭스", "use": "정상·오류·경계 테스트를 빠짐없이 정리합니다.", "tags": ["테스트", "QA"], "vars": [{"key": "company", "label": "회사명", "ph": "한빛테크"}, {"key": "myName", "label": "내 이름", "ph": "김서연"}, {"key": "myTitle", "label": "내 직함", "ph": "그로스 팀장"}, {"key": "product", "label": "제품·서비스", "ph": "업무 자동화 SaaS"}, {"key": "audience", "label": "타깃 고객", "ph": "중소기업 대표와 운영팀"}, {"key": "tone", "label": "말투·톤", "ph": "전문적이고 간결하게"}, {"key": "language", "label": "출력 언어", "ph": "한국어"}, {"key": "feature", "label": "기능", "ph": "비밀번호 재설정"}, {"key": "edgeCases", "label": "경계 사례", "ph": "만료 링크·중복 요청·대문자 이메일"}], "template": "기능: {feature}\n경계·위험 사례: {edgeCases}\n제품: {product} / 출력 언어: {language}.\n\n테스트 케이스 매트릭스를 만들어 줘.\n표: [ID | 유형(정상/오류/경계/권한/성능) | 사전 조건 | 입력 | 기대 결과 | 우선순위].\n정상 5개, 오류 5개, 경계 5개 이상을 포함하고, 자동화하기 좋은 케이스 3개를 표시해.\n테스트 데이터 예시가 필요하면 구체적인 값으로 넣어.\n마지막에 이 기능에서 가장 놓치기 쉬운 시나리오 2개를 적어 줘."}, {"id": "dev_06", "role": "dev", "title": "기술 설계서(ADR)", "use": "결정의 배경·선택지·영향을 간결한 ADR로 남깁니다.", "tags": ["ADR", "설계"], "vars": [{"key": "company", "label": "회사명", "ph": "한빛테크"}, {"key": "myName", "label": "내 이름", "ph": "김서연"}, {"key": "myTitle", "label": "내 직함", "ph": "그로스 팀장"}, {"key": "product", "label": "제품·서비스", "ph": "업무 자동화 SaaS"}, {"key": "audience", "label": "타깃 고객", "ph": "중소기업 대표와 운영팀"}, {"key": "tone", "label": "말투·톤", "ph": "전문적이고 간결하게"}, {"key": "language", "label": "출력 언어", "ph": "한국어"}, {"key": "decisionTitle", "label": "결정 제목", "ph": "비동기 PDF 생성을 위한 작업 큐 도입"}, {"key": "context", "label": "배경", "ph": "PDF 생성 8초 지연으로 요청 타임아웃 발생"}, {"key": "options", "label": "선택지", "ph": "1) 동기 최적화 2) 백그라운드 큐 3) 외부 SaaS"}, {"key": "team", "label": "팀", "ph": "그로스 팀"}], "template": "결정 제목: {decisionTitle}\n배경: {context}\n선택지: {options}\n우리 제품: {product} / 팀: {team}. 출력 언어: {language}.\n\nArchitecture Decision Record(ADR) 형식으로 써 줘.\n1) 상태(제안) · 날짜 자리 · 의사결정자 자리.\n2) 배경과 문제 3줄.\n3) 선택지 비교표: [선택지 | 장점 | 단점 | 비용·복잡도 | 되돌리기 난이도].\n4) 결정(하나 추천)과 이유 3줄.\n5) 결과(좋은 점·감수할 단점·운영 부담).\n6) 후속 작업 3개와 검증 지표.\n특정 기술을 단정하기보다 주어진 선택지 안에서 비교해."}, {"id": "dev_07", "role": "dev", "title": "리팩터링 계획", "use": "지금 동작하는 코드를 안전하게 개선하는 단계를 설계합니다.", "tags": ["리팩터링", "계획"], "vars": [{"key": "company", "label": "회사명", "ph": "한빛테크"}, {"key": "myName", "label": "내 이름", "ph": "김서연"}, {"key": "myTitle", "label": "내 직함", "ph": "그로스 팀장"}, {"key": "product", "label": "제품·서비스", "ph": "업무 자동화 SaaS"}, {"key": "audience", "label": "타깃 고객", "ph": "중소기업 대표와 운영팀"}, {"key": "tone", "label": "말투·톤", "ph": "전문적이고 간결하게"}, {"key": "language", "label": "출력 언어", "ph": "한국어"}, {"key": "codeArea", "label": "코드 영역", "ph": "components/InvoiceTable.tsx"}, {"key": "painPoint", "label": "상대의 문제", "ph": "수기 주문 정리로 매일 2시간 소모"}, {"key": "constraints", "label": "제약", "ph": "인건비 증가 10% 이내"}], "template": "대상 코드 영역: {codeArea}\n불편·문제: {painPoint}\n제약: {constraints}\n제품: {product} / 출력 언어: {language}.\n\n점진적 리팩터링 계획을 만들어 줘.\n1) 현재 문제가 드러나는 곳(버그·변경 어려움·성능 중).\n2) 목표 구조를 한 문장으로.\n3) 단계별 계획 표: [단계 | 변경 내용 | 범위(파일 수 추정) | 검증 방법 | 되돌리기 방법].\n4) 각 단계는 동작을 바꾸지 않는 리팩터링과 기능 변경을 분리.\n5) 먼저 추가할 안전망 테스트 3개.\n6) 하지 말아야 할 것 2개."}, {"id": "dev_08", "role": "dev", "title": "SQL 쿼리·인덱스 검토", "use": "느린 쿼리의 원인과 안전한 개선안을 제시합니다.", "tags": ["SQL", "성능"], "vars": [{"key": "company", "label": "회사명", "ph": "한빛테크"}, {"key": "myName", "label": "내 이름", "ph": "김서연"}, {"key": "myTitle", "label": "내 직함", "ph": "그로스 팀장"}, {"key": "product", "label": "제품·서비스", "ph": "업무 자동화 SaaS"}, {"key": "audience", "label": "타깃 고객", "ph": "중소기업 대표와 운영팀"}, {"key": "tone", "label": "말투·톤", "ph": "전문적이고 간결하게"}, {"key": "language", "label": "출력 언어", "ph": "한국어"}, {"key": "sqlQuery", "label": "SQL", "ph": "SELECT 쿼리 붙여넣기"}, {"key": "tableInfo", "label": "테이블 정보", "ph": "orders 1,200만 행, created_at 인덱스 없음"}, {"key": "expectedData", "label": "예상 데이터", "ph": "최근 90일 주문 8만 행"}], "template": "쿼리:\n{sqlQuery}\n테이블 정보: {tableInfo}\n예상 결과 규모: {expectedData}\n출력 언어: {language}.\n\nSQL 쿼리와 인덱스를 검토해 줘.\n1) 쿼리가 하려는 일을 1문장으로 설명.\n2) 성능·정확성 문제점 3개: 풀스캔·정렬·중복·NULL 처리·암시적 형변환 등.\n3) 개선된 SQL 초안(주석으로 변경 이유 표시).\n4) 권장 인덱스: [인덱스 컬럼 | 유형 | 이유 | 쓰기 부담].\n5) 실행 전 확인할 것(EXPLAIN, 백업, 트랜잭션 범위).\n데이터를 삭제·변경하는 쿼리는 주의 문구를 붙여."}, {"id": "dev_09", "role": "dev", "title": "릴리스 노트·롤백 플랜", "use": "배포 전 체크리스트와 고객용 릴리스 노트를 만듭니다.", "tags": ["릴리스", "배포"], "vars": [{"key": "company", "label": "회사명", "ph": "한빛테크"}, {"key": "myName", "label": "내 이름", "ph": "김서연"}, {"key": "myTitle", "label": "내 직함", "ph": "그로스 팀장"}, {"key": "product", "label": "제품·서비스", "ph": "업무 자동화 SaaS"}, {"key": "audience", "label": "타깃 고객", "ph": "중소기업 대표와 운영팀"}, {"key": "tone", "label": "말투·톤", "ph": "전문적이고 간결하게"}, {"key": "language", "label": "출력 언어", "ph": "한국어"}, {"key": "releaseVersion", "label": "버전", "ph": "v1.4.0"}, {"key": "changes", "label": "변경 사항", "ph": "CSV 내보내기, 견적 템플릿 3종, 속도 20% 개선"}, {"key": "rollbackSteps", "label": "롤백 절차", "ph": "이전 이미지 태그로 되돌리고 마이그레이션 되돌리기"}, {"key": "team", "label": "팀", "ph": "그로스 팀"}], "template": "버전: {releaseVersion}\n변경 사항: {changes}\n롤백 절차: {rollbackSteps}\n제품: {product} / 팀: {team}. 출력 언어: {language}.\n\n릴리스 준비 문서를 만들어 줘.\n1) 고객용 릴리스 노트: 제목 · 한 줄 요약 · 새 기능 3개(고객 혜택 중심) · 개선점 · 알려진 제한.\n2) 내부 배포 체크리스트: [단계 | 담당 | 완료 기준] — 배포 전·중·후.\n3) 모니터링 지표 3개와 경보 기준.\n4) 롤백 판단 기준(어떤 상황에서 몇 분 안에 되돌릴지)과 절차 요약.\n5) 배포 후 공지·문의 대응 문장 2개.\n개발 용어는 고객용 노트에서 빼고 쉽게 써."}], "sampleProfile": {"company": "한빛테크", "myName": "김서연", "myTitle": "그로스 팀장", "product": "중소기업용 업무 자동화 SaaS", "audience": "직원 30~200명 중소기업 대표와 운영팀", "tone": "전문적이고 간결하게", "language": "한국어"}, "sampleRoi": {"teamSize": 10, "hoursSavedPerWeek": 5, "hourlyCost": 30000, "adoptionPct": 70, "aiCostPerUserMonth": 25000}};</script>
+<script>/* AI Work Playbook & Prompt Studio — shared app logic (KR/EN data injected) */
+(function () {
+  'use strict';
+  var L = window.__AP_L10N__ || {};
+  var D = window.__AP_DATA__ || { roles: [], prompts: [] };
+  var LANG = window.__AP_LANG__ || 'ko';
+  var LOCALE = LANG === 'ko' ? 'ko-KR' : 'en-US';
+  var CURR = LANG === 'ko' ? '₩' : '$';
+  var DEMO = (typeof window.DEMO_FLAG !== 'undefined') ? !!window.DEMO_FLAG : false;
+  var DEMO_LIM = window['__AP_DEMO' + '_LIMITS__'] || { roles: 2 };
+  var DM = window['__AP_DEMO' + '_MSG__'] || {};
+  var KEY = 'aiplaybook_v1_state';
+  var $ = function (id) { return document.getElementById(id); };
+  var S = { state: null, resetArmedUntil: 0, toastTimer: null, lastCopy: '' };
+  var PROFILE_KEYS = (L.profileFields || []).map(function (f) { return f.key; });
+
+  function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
+  function num(v) { var n = parseFloat(v); return isFinite(n) ? n : 0; }
+  function r1(x) { x = num(x); return Math.floor((x + 1e-9) * 10 + 0.5) / 10; }
+  function fmtN(v, digits) {
+    var n = num(v);
+    if (digits == null) digits = Math.abs(n - Math.round(n)) < 1e-9 ? 0 : 1;
+    try { return n.toLocaleString(LOCALE, { minimumFractionDigits: 0, maximumFractionDigits: digits }); } catch (e) { return String(n); }
+  }
+  function fmtMoney(v) { return CURR + fmtN(Math.round(num(v))); }
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+  function toast(msg) {
+    var el = $('toast'); if (!el) return;
+    el.textContent = msg; el.classList.add('show');
+    clearTimeout(S.toastTimer);
+    S.toastTimer = setTimeout(function () { el.classList.remove('show'); }, 3200);
+  }
+  function roleById(id) { for (var i = 0; i < D.roles.length; i++) if (D.roles[i].id === id) return D.roles[i]; return null; }
+  function roleIndex(id) { for (var i = 0; i < D.roles.length; i++) if (D.roles[i].id === id) return i; return -1; }
+  function promptById(id) { for (var i = 0; i < D.prompts.length; i++) if (D.prompts[i].id === id) return D.prompts[i]; return null; }
+  function promptsOfRole(rid) { return D.prompts.filter(function (p) { return p.role === rid; }); }
+  function allowedRole(rid) { return !DEMO || (roleIndex(rid) >= 0 && roleIndex(rid) < DEMO_LIM.roles); }
+  function allowedPrompts() { return D.prompts.filter(function (p) { return allowedRole(p.role); }); }
+
+  function blankProfile() { var p = {}; PROFILE_KEYS.forEach(function (k) { p[k] = ''; }); return p; }
+  function blankRoi() { return { teamSize: 0, hoursSavedPerWeek: 0, hourlyCost: 0, adoptionPct: 0, aiCostPerUserMonth: 0 }; }
+  function firstPromptOf(rid) { var l = promptsOfRole(rid); return l.length ? l[0].id : ''; }
+  function blankState() {
+    return { app: 'aiplaybook_os', version: 1, profile: blankProfile(), roi: blankRoi(), favorites: [], vars: {},
+             activeRole: D.roles[0].id, activePrompt: firstPromptOf(D.roles[0].id), updatedAt: '' };
+  }
+  function normalizeState(src) {
+    var st = blankState();
+    if (!src || typeof src !== 'object') return st;
+    var sp = src.profile && typeof src.profile === 'object' ? src.profile : {};
+    PROFILE_KEYS.forEach(function (k) { st.profile[k] = sp[k] == null ? '' : String(sp[k]); });
+    var sr = src.roi && typeof src.roi === 'object' ? src.roi : {};
+    Object.keys(st.roi).forEach(function (k) { st.roi[k] = sr[k] === '' || sr[k] == null ? 0 : Math.max(0, num(sr[k])); });
+    if (Array.isArray(src.favorites)) st.favorites = src.favorites.filter(function (id, i, a) { return typeof id === 'string' && promptById(id) && a.indexOf(id) === i; });
+    var sv = src.vars && typeof src.vars === 'object' ? src.vars : {};
+    var vars = {};
+    Object.keys(sv).forEach(function (pid) { if (!promptById(pid) || !sv[pid] || typeof sv[pid] !== 'object') return; vars[pid] = {}; Object.keys(sv[pid]).forEach(function (k) { vars[pid][k] = sv[pid][k] == null ? '' : String(sv[pid][k]); }); });
+    st.vars = vars;
+    if (src.activeRole && roleById(src.activeRole) && allowedRole(src.activeRole)) st.activeRole = src.activeRole;
+    else st.activeRole = D.roles[0].id;
+    if (src.activePrompt && promptById(src.activePrompt) && promptById(src.activePrompt).role === st.activeRole && allowedRole(promptById(src.activePrompt).role)) st.activePrompt = src.activePrompt;
+    else st.activePrompt = firstPromptOf(st.activeRole);
+    st.updatedAt = typeof src.updatedAt === 'string' ? src.updatedAt : '';
+    return st;
+  }
+  function load() { var raw = null; try { raw = localStorage.getItem(KEY); } catch (e) {} if (!raw) return blankState(); try { return normalizeState(JSON.parse(raw)); } catch (e) { return blankState(); } }
+  function save() {
+    S.state.updatedAt = new Date().toISOString();
+    try { localStorage.setItem(KEY, JSON.stringify(S.state)); } catch (e) {}
+    var u = $('updatedAt'); if (u) u.textContent = L.updatedAt || '';
+  }
+
+  /* ---------- profile ---------- */
+  function renderProfile() {
+    var host = $('profileHost'); if (!host) return;
+    host.innerHTML = (L.profileFields || []).map(function (f) {
+      return '<div class="field' + (f.key === 'product' || f.key === 'audience' ? ' wide' : '') + '"><label for="pf_' + esc(f.key) + '">' + esc(f.label) + '</label>' +
+        '<input type="text" id="pf_' + esc(f.key) + '" data-profile="' + esc(f.key) + '" value="' + esc(S.state.profile[f.key] == null ? '' : S.state.profile[f.key]) + '" placeholder="' + esc(f.ph || '') + '" autocomplete="off"></div>';
+    }).join('');
+  }
+  function setProfile(key, val) {
+    if (PROFILE_KEYS.indexOf(key) < 0) return false;
+    S.state.profile[key] = val; save();
+    if ($('promptOut')) renderEditor(); // update effective vars preview; focus is in profile input
+    return true;
+  }
+
+  /* ---------- ROI ---------- */
+  function calcROI(r) {
+    r = r || S.state.roi;
+    var team = Math.max(0, num(r.teamSize));
+    var hours = Math.max(0, num(r.hoursSavedPerWeek));
+    var cost = Math.max(0, num(r.hourlyCost));
+    var adoption = Math.min(100, Math.max(0, num(r.adoptionPct)));
+    var aiCost = Math.max(0, num(r.aiCostPerUserMonth));
+    var adoptedUsers = r1(team * adoption / 100);
+    var annualHours = r1(hours * adoptedUsers * 52);
+    var grossValue = Math.round(annualHours * cost);
+    var annualToolCost = Math.round(aiCost * team * 12);
+    var netBenefit = grossValue - annualToolCost;
+    var roiPct = annualToolCost > 0 ? r1(netBenefit / annualToolCost * 100) : 0;
+    var paybackWeeks = grossValue > 0 ? r1(annualToolCost / (grossValue / 52)) : 0;
+    return { teamSize: team, hoursSavedPerWeek: hours, hourlyCost: cost, adoptionPct: adoption, aiCostPerUserMonth: aiCost,
+             adoptedUsers: adoptedUsers, annualHours: annualHours, grossValue: grossValue, annualToolCost: annualToolCost,
+             netBenefit: netBenefit, roiPct: roiPct, paybackWeeks: paybackWeeks };
+  }
+  function roiInputs() {
+    var host = $('roiHost'); if (!host || !L.roiInputs) return;
+    host.innerHTML = L.roiInputs.map(function (f) {
+      return '<div class="field"><label for="roi_' + esc(f.key) + '">' + esc(f.label) + '</label><input type="number" step="any" inputmode="decimal" id="roi_' + esc(f.key) + '" data-roi="' + esc(f.key) + '" value="' + esc(S.state.roi[f.key] == null ? 0 : S.state.roi[f.key]) + '" autocomplete="off"></div>';
+    }).join('');
+  }
+  function renderROIKpis() {
+    var host = $('roiKpis'); if (!host) return;
+    var c = calcROI(), s = L.roiSubs || ['', '', '', ''];
+    var tone = function (ok, warn) { return ok ? 'good' : (warn ? 'warn' : 'bad'); };
+    var cards = [
+      { l: L.roiLabels[0], v: fmtN(c.annualHours, 1) + ' ' + L.hourUnit, s: s[0].replace('{users}', fmtN(c.adoptedUsers, 1)).replace('{hours}', fmtN(c.hoursSavedPerWeek, 1)), tone: c.annualHours > 0 ? 'good' : '' },
+      { l: L.roiLabels[1], v: fmtMoney(c.grossValue), s: s[1].replace('{cost}', fmtMoney(c.hourlyCost)), tone: c.grossValue > 0 ? 'good' : '' },
+      { l: L.roiLabels[2], v: fmtMoney(c.netBenefit), s: s[2].replace('{toolcost}', fmtMoney(c.annualToolCost)), tone: tone(c.netBenefit >= 0 && c.grossValue > 0, c.netBenefit >= 0 && c.grossValue === 0) },
+      { l: L.roiLabels[3], v: fmtN(c.roiPct, 1) + '%', s: s[3].replace('{payback}', fmtN(c.paybackWeeks, 1) + ' ' + L.weekUnit), tone: c.roiPct >= 100 ? 'good' : (c.roiPct > 0 ? 'warn' : '') }
+    ];
+    host.innerHTML = cards.map(function (k) { return '<div class="kpi' + (k.tone ? ' ' + k.tone : '') + '"><span>' + esc(k.l) + '</span><b>' + esc(k.v) + '</b><em>' + esc(k.s) + '</em></div>'; }).join('');
+  }
+  function setRoi(key, val) {
+    if (!(key in S.state.roi)) return false;
+    S.state.roi[key] = val === '' ? '' : Math.max(0, num(val)); save(); renderROIKpis(); return true;
+  }
+
+  /* ---------- studio ---------- */
+  function effectiveVars(p) {
+    var out = {}, prof = S.state.profile, user = (S.state.vars && S.state.vars[p.id]) || {};
+    (p.vars || []).forEach(function (v) {
+      var u = user[v.key], pv = prof[v.key];
+      if (u !== undefined && String(u).trim() !== '') out[v.key] = u;
+      else if (pv !== undefined && String(pv).trim() !== '') out[v.key] = pv;
+      else out[v.key] = '';
+    });
+    return out;
+  }
+  function compose(p, vars) {
+    vars = vars || effectiveVars(p);
+    var labels = {};
+    (p.vars || []).forEach(function (v) { labels[v.key] = v.label; });
+    return String(p.template || '').replace(/\{([a-zA-Z0-9_]+)\}/g, function (m, k) {
+      var v = vars[k];
+      return (v !== undefined && String(v).trim() !== '') ? String(v) : '[' + (labels[k] || k) + ']';
+    });
+  }
+  function filteredPrompts() {
+    var rid = S.state.activeRole;
+    var q = ($('searchInput') && $('searchInput').value || '').trim().toLowerCase();
+    var favOnly = $('favOnly') && $('favOnly').getAttribute('aria-pressed') === 'true';
+    return promptsOfRole(rid).filter(function (p) {
+      if (favOnly && S.state.favorites.indexOf(p.id) < 0) return false;
+      if (!q) return true;
+      var hay = (p.title + ' ' + p.use + ' ' + (p.tags || []).join(' ')).toLowerCase();
+      return hay.indexOf(q) >= 0;
+    });
+  }
+  function renderRoleTabs() {
+    var host = $('roleTabs'); if (!host) return;
+    host.innerHTML = D.roles.map(function (r) {
+      var locked = !allowedRole(r.id), active = r.id === S.state.activeRole;
+      var n = promptsOfRole(r.id).length;
+      return '<button type="button" class="roletab' + (active ? ' active' : '') + (locked ? ' locked' : '') + '" data-role="' + r.id + '" aria-pressed="' + active + '">' +
+        '<span class="ri" aria-hidden="true">' + r.icon + '</span><b>' + esc(r.title) + '</b><em>' + (locked ? esc(DM.badgeLocked || '') : n + ' ' + esc(L.promptCountUnit || '')) + '</em></button>';
+    }).join('');
+  }
+  function renderPromptList() {
+    var host = $('promptList'); if (!host) return;
+    var list = filteredPrompts();
+    var cnt = $('promptCount'); if (cnt) cnt.textContent = list.length + ' ' + (L.promptCountUnit || '');
+    if (!list.length) { host.innerHTML = '<p class="empty">' + esc(L.emptyList) + '</p>'; return; }
+    host.innerHTML = list.map(function (p) {
+      var fav = S.state.favorites.indexOf(p.id) >= 0;
+      return '<button type="button" class="promptcard' + (p.id === S.state.activePrompt ? ' active' : '') + '" data-pid="' + p.id + '" aria-pressed="' + (p.id === S.state.activePrompt) + '">' +
+        '<div class="pc-top"><b>' + esc(p.title) + '</b>' + (fav ? '<span class="star" aria-label="favorite">★</span>' : '') + '</div>' +
+        '<span class="pc-use">' + esc(p.use) + '</span>' +
+        '<div class="pc-tags">' + (p.tags || []).map(function (t) { return '<em>' + esc(t) + '</em>'; }).join('') + '</div></button>';
+    }).join('');
+  }
+  function renderEditor() {
+    var p = promptById(S.state.activePrompt);
+    if (!p) return;
+    var r = roleById(p.role);
+    $('editorRole').textContent = (r.icon + ' ' + r.title + ' · ' + r.desc);
+    $('editorTitle').textContent = p.title;
+    $('editorUse').textContent = p.use;
+    $('editorTags').innerHTML = (p.tags || []).map(function (t) { return '<em>' + esc(t) + '</em>'; }).join('');
+    var vars = effectiveVars(p);
+    $('varHost').innerHTML = (p.vars || []).map(function (v) {
+      return '<div class="field"><label for="v_' + esc(v.key) + '">' + esc(v.label) + ' <code>={' + esc(v.key) + '}</code></label>' +
+        '<input type="text" id="v_' + esc(v.key) + '" data-var="' + esc(v.key) + '" value="' + esc(vars[v.key]) + '" placeholder="' + esc(v.ph || '') + '" autocomplete="off"></div>';
+    }).join('');
+    $('promptOut').textContent = compose(p, vars);
+    var fav = S.state.favorites.indexOf(p.id) >= 0;
+    $('favBtn').textContent = fav ? (L.favOn || '') : (L.favBtn || '');
+    $('favBtn').setAttribute('aria-pressed', fav ? 'true' : 'false');
+  }
+  function updateOutOnly() {
+    var p = promptById(S.state.activePrompt); if (!p) return;
+    $('promptOut').textContent = compose(p, effectiveVars(p));
+  }
+  function selectRole(rid, silent) {
+    var r = roleById(rid); if (!r) return false;
+    if (!allowedRole(rid)) { toast(DM.roleLocked || ''); return false; }
+    S.state.activeRole = rid; S.state.activePrompt = firstPromptOf(rid); save();
+    renderRoleTabs(); renderPromptList(); renderEditor();
+    if (!silent) { var c = $('studioCard'); if (c && window.innerWidth < 760) try { c.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {} }
+    return true;
+  }
+  function selectPrompt(pid, silent) {
+    var p = promptById(pid); if (!p) return false;
+    if (!allowedRole(p.role)) { toast(DM.roleLocked || ''); return false; }
+    S.state.activeRole = p.role; S.state.activePrompt = pid; save();
+    renderRoleTabs(); renderPromptList(); renderEditor();
+    if (!silent) { var e = $('editorCard'); if (e && window.innerWidth < 760) try { e.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (err) {} }
+    return true;
+  }
+  function setVar(key, val) {
+    var p = promptById(S.state.activePrompt); if (!p) return false;
+    if (!S.state.vars[p.id]) S.state.vars[p.id] = {};
+    S.state.vars[p.id][key] = val; save(); updateOutOnly(); return true;
+  }
+  function resetVars() {
+    var p = promptById(S.state.activePrompt); if (!p) return false;
+    delete S.state.vars[p.id]; save(); renderEditor(); return true;
+  }
+  function toggleFavorite() {
+    var pid = S.state.activePrompt; if (!pid) return false;
+    var i = S.state.favorites.indexOf(pid);
+    if (i >= 0) { S.state.favorites.splice(i, 1); toast(L.favRemoved || ''); }
+    else { S.state.favorites.push(pid); toast(L.favAdded || ''); }
+    save(); renderPromptList(); renderEditor(); return true;
+  }
+  function copyText(text, cb) {
+    function fallback() {
+      try {
+        var ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.left = '-9999px';
+        document.body.appendChild(ta); ta.select(); var ok = document.execCommand('copy'); ta.remove(); cb(!!ok);
+      } catch (e) { cb(false); }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      try { navigator.clipboard.writeText(text).then(function () { cb(true); }, function () { fallback(); }); return; }
+      catch (e) { fallback(); return; }
+    }
+    fallback();
+  }
+  function copyPrompt() {
+    var p = promptById(S.state.activePrompt); if (!p) return false;
+    var text = compose(p, effectiveVars(p));
+    S.lastCopy = text;
+    copyText(text, function (ok) { toast(ok ? (L.copied || '') : (L.copyFail || '')); });
+    return text;
+  }
+
+  /* ---------- export / backup ---------- */
+  function buildJSON() {
+    return JSON.stringify({ app: 'aiplaybook_os', version: 1, exportedAt: new Date().toISOString(), profile: S.state.profile, roi: S.state.roi,
+                            favorites: S.state.favorites, vars: S.state.vars, activeRole: S.state.activeRole, activePrompt: S.state.activePrompt }, null, 1);
+  }
+  function restoreFromText(txt) {
+    if (DEMO) return false;
+    try {
+      var obj = JSON.parse(txt);
+      if (!obj || obj.app !== 'aiplaybook_os' || obj.version !== 1 || typeof obj.profile !== 'object' || typeof obj.roi !== 'object') { toast(L.restoreFail || ''); return false; }
+      S.state = normalizeState(obj); save(); renderAll(); toast(L.restoreOk || ''); return true;
+    } catch (e) { toast(L.restoreFail || ''); return false; }
+  }
+  function csvSafe(v) {
+    var s = v == null ? '' : String(v);
+    if (/^-?\d+(\.\d+)?$/.test(s)) return s;
+    if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+    if (/[",\r\n]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
+    return s;
+  }
+  function buildCSV() {
+    var list = allowedPrompts();
+    var lines = [['id', 'role', 'title', 'use', 'tags', 'variables'].join(',')];
+    list.forEach(function (p) {
+      var role = roleById(p.role);
+      lines.push([p.id, role ? role.title : p.role, p.title, p.use, (p.tags || []).join(' | '), (p.vars || []).map(function (v) { return v.key + ':' + v.label; }).join(' | ')].map(csvSafe).join(','));
+    });
+    return '\ufeff' + lines.join('\r\n') + '\r\n';
+  }
+  function stamp() { var d = new Date(); function p(n) { return (n < 10 ? '0' : '') + n; } return d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()); }
+  function download(name, content, mime) {
+    var blob = new Blob([content], { type: mime }); var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click(); setTimeout(function () { try { URL.revokeObjectURL(a.href); } catch (e) {} a.remove(); }, 600);
+  }
+  function exportJSON() { if (DEMO) { toast(DM.lockedJson || ''); return false; } download('AIWorkPlaybook_backup_' + stamp() + '.json', buildJSON(), 'application/json;charset=utf-8'); return true; }
+  function exportCSV() { if (DEMO) { toast(DM.lockedCsv || ''); return false; } download('AIWorkPlaybook_prompts_' + stamp() + '.csv', buildCSV(), 'text/csv;charset=utf-8'); return true; }
+  function buildPrintHTML() {
+    var logoEl = $('ellooImg'); var logoSrc = logoEl ? logoEl.src : '';
+    var roles = D.roles.filter(function (r) { return allowedRole(r.id); });
+    var prompts = allowedPrompts();
+    var out = '<div class="pcover">' + (logoSrc ? '<img class="plogo" src="' + esc(logoSrc) + '" alt="Elloo">' : '') +
+      '<div><b class="pbrand">' + esc(L.brandEn || L.brand) + '</b><h1 class="ptitle">' + esc(L.playbookTitle || '') + '</h1>' +
+      '<p class="psub">' + esc(L.playbookSubtitle || '') + ' · ' + prompts.length + ' ' + esc(L.promptCountUnit || '') + ' · ' + roles.length + ' / ' + D.roles.length + '</p>' +
+      '<p class="pdate">' + esc(L.printGenerated || '') + ': ' + new Date().toLocaleDateString(LOCALE) + '</p></div></div>';
+    if (S.state.profile.company || S.state.profile.product) {
+      out += '<div class="pprofilebox"><b>' + esc(L.printProfileLabel || '') + ':</b> ' + esc([S.state.profile.company, S.state.profile.product, S.state.profile.audience].filter(Boolean).join(' · ')) + '</div>';
+    }
+    roles.forEach(function (r) {
+      out += '<h2 class="prole">' + r.icon + ' ' + esc(r.title) + ' <span>(' + promptsOfRole(r.id).length + ')</span></h2>';
+      promptsOfRole(r.id).forEach(function (p) {
+        out += '<section class="pprompt"><div class="pphead"><span class="pprole">' + esc(r.title) + '</span><h3>' + esc(p.title) + '</h3></div>' +
+          '<p class="ppuse"><b>' + esc(L.printUseLabel || '') + ':</b> ' + esc(p.use) + '</p>' +
+          '<p class="ppvars"><b>' + esc(L.printVarsLabel || '') + ':</b> ' + (p.vars || []).map(function (v) { return esc(v.label) + ' <code>{' + esc(v.key) + '}</code>'; }).join(' · ') + '</p>' +
+          '<pre class="pptext">' + esc(p.template) + '</pre></section>';
+      });
+    });
+    //<DEMO-ONLY>
+    if (DEMO) out += '<div class="pwm">' + esc(DM.printWatermark || '') + '</div>';
+    //</DEMO-ONLY>
+    return out;
+  }
+  function printNow() { var pa = $('printArea'); if (!pa) return false; pa.innerHTML = buildPrintHTML(); try { window.print(); } catch (e) {} return true; }
+
+  /* ---------- sample / reset ---------- */
+  function applySample() {
+    S.state.profile = clone(D.sampleProfile || {}); S.state.roi = clone(D.sampleRoi || blankRoi());
+    S.state.vars = {}; S.state.favorites = []; S.state.activeRole = D.roles[0].id; S.state.activePrompt = D.prompts[0].id;
+    PROFILE_KEYS.forEach(function (k) { if (S.state.profile[k] == null) S.state.profile[k] = ''; });
+    save(); renderAll(); toast(DEMO ? (DM.sampleLoadedDemo || '') : (L.sampleLoaded || '')); return true;
+  }
+  function resetNow() { S.state = blankState(); save(); renderAll(); toast(L.resetDone || ''); }
+  function resetClick() {
+    var now = Date.now();
+    if (now < S.resetArmedUntil) { S.resetArmedUntil = 0; resetNow(); return true; }
+    S.resetArmedUntil = now + 5000; toast(L.resetAsk || ''); return false;
+  }
+
+  /* ---------- demo chrome ---------- */
+  function initDemoChrome() {
+    //<DEMO-ONLY>
+    if (!DEMO) return;
+    if ($('demoBanner')) $('demoBanner').innerHTML = DM.demoBanner || '';
+    if ($('compareTitle')) $('compareTitle').textContent = DM.compareTitle || '';
+    if ($('cmpTrial')) $('cmpTrial').textContent = DM.compareColTrial || '';
+    if ($('cmpFull')) $('cmpFull').textContent = DM.compareColFull || '';
+    var cb = $('compareBody');
+    if (cb && Array.isArray(DM.compareRows)) cb.innerHTML = DM.compareRows.map(function (row) { return '<tr>' + row.map(function (c) { return '<td>' + esc(c) + '</td>'; }).join('') + '</tr>'; }).join('');
+    if ($('buyTitle')) $('buyTitle').textContent = DM.buyTitle || '';
+    if ($('buyText')) $('buyText').textContent = DM.buyText || '';
+    if ($('wlTitle')) $('wlTitle').textContent = DM.wlTitle || '';
+    if ($('wlText')) $('wlText').textContent = DM.wlText || '';
+    if ($('wlEmail')) $('wlEmail').setAttribute('placeholder', DM.wlPlaceholder || '');
+    if ($('wlBtn')) $('wlBtn').textContent = DM.wlBtn || '';
+    ['jsonBtn', 'csvBtn'].forEach(function (id) { var el = $(id); if (el) el.setAttribute('data-lock', id); });
+    //</DEMO-ONLY>
+  }
+  function submitWaitlist(ev) {
+    var input = $('wlEmail'); if (!input) return;
+    var v = String(input.value || '').trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { ev.preventDefault(); toast(DM.wlErr || ''); return; }
+  }
+  function netCount() { try { if (window.performance && performance.getEntriesByType) return performance.getEntriesByType('resource').length; } catch (e) {} return 0; }
+
+  function renderAll() { renderProfile(); roiInputs(); renderROIKpis(); renderRoleTabs(); renderPromptList(); renderEditor(); var u = $('updatedAt'); if (u && S.state.updatedAt) { try { u.textContent = (L.updatedAt || '') + ' ' + new Date(S.state.updatedAt).toLocaleTimeString(LOCALE, { hour: '2-digit', minute: '2-digit' }); } catch (e) {} } }
+
+  function wire() {
+    var pf = $('profileHost'); if (pf) pf.addEventListener('input', function (e) { var el = e.target; if (el && el.getAttribute && el.getAttribute('data-profile')) setProfile(el.getAttribute('data-profile'), el.value); });
+    var rh = $('roiHost'); if (rh) rh.addEventListener('input', function (e) { var el = e.target; if (el && el.getAttribute && el.getAttribute('data-roi')) setRoi(el.getAttribute('data-roi'), el.value); });
+    var rt = $('roleTabs'); if (rt) rt.addEventListener('click', function (e) { var b = e.target.closest('[data-role]'); if (b) selectRole(b.getAttribute('data-role')); });
+    var pl = $('promptList'); if (pl) pl.addEventListener('click', function (e) { var b = e.target.closest('[data-pid]'); if (b) selectPrompt(b.getAttribute('data-pid')); });
+    var vh = $('varHost'); if (vh) vh.addEventListener('input', function (e) { var el = e.target; if (el && el.getAttribute && el.getAttribute('data-var')) setVar(el.getAttribute('data-var'), el.value); });
+    var si = $('searchInput'); if (si) si.addEventListener('input', renderPromptList);
+    var fo = $('favOnly'); if (fo) fo.addEventListener('click', function () { var cur = fo.getAttribute('aria-pressed') === 'true'; fo.setAttribute('aria-pressed', cur ? 'false' : 'true'); renderPromptList(); });
+    var sb = $('sampleBtn'); if (sb) sb.addEventListener('click', applySample);
+    var rb = $('resetBtn'); if (rb) rb.addEventListener('click', resetClick);
+    //<DEMO-ONLY>
+    var dm = $('demoBanner'); if (dm) dm.addEventListener('click', function (e) { if (e.target.closest('#demoReset')) resetNow(); });
+    //</DEMO-ONLY>
+    var cb = $('copyBtn'); if (cb) cb.addEventListener('click', copyPrompt);
+    var rv = $('resetVarsBtn'); if (rv) rv.addEventListener('click', resetVars);
+    var fb = $('favBtn'); if (fb) fb.addEventListener('click', toggleFavorite);
+    var pb = $('printBtn'); if (pb) pb.addEventListener('click', printNow);
+    var jb = $('jsonBtn'); if (jb) jb.addEventListener('click', exportJSON);
+    var xb = $('csvBtn'); if (xb) xb.addEventListener('click', exportCSV);
+    var rbtn = $('restoreBtn'); if (rbtn) rbtn.addEventListener('click', function () { if (DEMO) { toast(DM.lockedJson || ''); return; } var inp = $('restoreInput'); if (inp) inp.click(); });
+    var rin = $('restoreInput'); if (rin) rin.addEventListener('change', function () { var file = rin.files && rin.files[0]; if (!file) return; var fr = new FileReader(); fr.onload = function () { restoreFromText(String(fr.result || '')); rin.value = ''; }; fr.readAsText(file); });
+    var wl = $('waitlist'); if (wl) wl.addEventListener('submit', submitWaitlist);
+    var net = $('netBadge'); if (net) net.textContent = (L.netLabel || '') + ': ' + netCount();
+  }
+
+  function init() {
+    S.state = load();
+    if (!allowedRole(S.state.activeRole)) S.state.activeRole = D.roles[0].id;
+    initDemoChrome(); wire(); renderAll();
+  }
+
+  window.__AP__ = {
+    state: function () { return clone(S.state); },
+    roles: function () { return D.roles; },
+    prompts: function () { return D.prompts; },
+    activeRole: function () { return S.state.activeRole; },
+    activePrompt: function () { return promptById(S.state.activePrompt); },
+    allowedRole: allowedRole,
+    effectiveVars: function (pid) { return effectiveVars(promptById(pid || S.state.activePrompt)); },
+    compose: function (pid) { var p = promptById(pid || S.state.activePrompt); return p ? compose(p, effectiveVars(p)) : ''; },
+    calcROI: function (r) { return calcROI(r || S.state.roi); },
+    selectRole: selectRole, selectPrompt: selectPrompt, setProfile: setProfile, setRoi: setRoi, setVar: setVar,
+    resetVars: resetVars, toggleFavorite: toggleFavorite, copyPrompt: copyPrompt,
+    lastCopy: function () { return S.lastCopy; },
+    sample: applySample, reset: resetNow, resetClick: resetClick,
+    buildJSON: buildJSON, restoreFromText: restoreFromText, buildCSV: buildCSV,
+    buildPrintHTML: buildPrintHTML, printNow: printNow,
+    isDemo: function () { return DEMO; }, netCount: netCount, renderAll: renderAll
+  };
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+</script>
+<div id="printRoot"><div id="printArea"></div></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<!--TB-FUNNEL-->
+<section class="tbf" id="tbFunnel" aria-label="정식판 구매 안내">
+<style>
+.tbf{max-width:1120px;margin:18px auto 0;padding:0 12px 8px;font-family:inherit;color:#0f1b2d;line-height:1.6;text-align:left}
+.tbf *{box-sizing:border-box}
+.tbf-card{border:1px solid #d9e3ee;border-radius:16px;background:#ffffff;padding:18px 16px;box-shadow:0 8px 22px rgba(15,27,45,.06)}
+.tbf-kicker{display:inline-block;font-size:12px;font-weight:800;color:#0e5b48;background:#e8f7f0;border:1px solid #bfe3d4;border-radius:999px;padding:4px 10px;margin:0 0 10px}
+.tbf h2{font-size:20px;line-height:1.3;margin:0 0 6px;letter-spacing:-.02em;color:#0f1b2d}
+.tbf-sub{font-size:13.5px;color:#475569;margin:0 0 12px}
+.tbf-trust{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:0;margin:0 0 14px}
+.tbf-trust li{font-size:12.5px;font-weight:700;color:#0f1b2d;background:#f3f7fb;border:1px solid #dbe5f0;border-radius:10px;padding:8px 10px;min-width:0;word-break:keep-all}
+.tbf-cmp{width:100%;border-collapse:collapse;margin:0 0 14px;font-size:12.5px;table-layout:fixed}
+.tbf-cmp th,.tbf-cmp td{border:1px solid #dbe5f0;padding:8px 8px;text-align:left;vertical-align:top;word-break:keep-all;overflow-wrap:anywhere}
+.tbf-cmp thead th{background:#f3f7fb;font-size:12px}
+.tbf-cmp th:first-child{width:24%}
+.tbf-cmp .win{background:#f1fbf6;font-weight:800;color:#0e5b48}
+.tbf-btns{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 8px}
+.tbf-btns a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 18px;border-radius:12px;font-size:14.5px;font-weight:900;text-decoration:none;text-align:center;line-height:1.35}
+.tbf-buy{flex:1 1 260px;background:#0e5b48;color:#ffffff !important}
+.tbf-alt{flex:1 1 160px;border:1px solid #c2d0dd;background:#ffffff;color:#0f1b2d !important}
+.tbf-note{font-size:11.5px;color:#64748b;margin:0}
+.tbf-faq{margin:14px 0 0;border-top:1px dashed #d9e3ee;padding-top:12px}
+.tbf-faq h3{font-size:15px;margin:0 0 6px;color:#0f1b2d}
+.tbf-faq details{border:1px solid #dbe5f0;border-radius:10px;padding:10px 12px;margin:6px 0;background:#fbfdff}
+.tbf-faq summary{font-size:13px;font-weight:800;cursor:pointer;color:#0f1b2d}
+.tbf-faq details p{font-size:12.5px;color:#475569;margin:6px 0 0}
+@media(max-width:600px){.tbf-trust{grid-template-columns:1fr}.tbf h2{font-size:18px}.tbf-cmp{font-size:11.5px}.tbf-cmp th,.tbf-cmp td{padding:6px 6px}}
+#tbSticky{position:fixed;left:0;right:0;bottom:0;z-index:9999;display:none;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid #d9e3ee;box-shadow:0 -6px 18px rgba(15,27,45,.12);font-family:inherit;text-align:left}
+#tbSticky.on{display:block}
+#tbSticky .in{max-width:1120px;margin:0 auto;display:flex;align-items:center;gap:8px}
+#tbSticky .tx{flex:1 1 auto;min-width:0;font-size:12px;line-height:1.35;color:#0f1b2d;font-weight:700;overflow:hidden;text-overflow:ellipsis}
+#tbSticky .tx b{display:block;font-size:13px;color:#0e5b48}
+#tbSticky a.go{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:10px;background:#0e5b48;color:#ffffff !important;font-size:13.5px;font-weight:900;text-decoration:none;white-space:nowrap}
+#tbSticky button.x{flex:0 0 auto;width:36px;height:44px;border:0;background:transparent;color:#64748b;font-size:18px;cursor:pointer}
+@media print{#tbSticky{display:none !important}}
+</style>
+<div class="tbf-card">
+  <span class="tbf-kicker">정식판 15,000원 · 1회 결제 · 평생 사용</span>
+  <h2>AI실무플레이북 정식판 — 체험판에서 확인하셨다면, 이제 제한 없이 쓰세요.</h2>
+  <p class="tbf-sub">설치·회원가입 없이 파일 하나로 동작합니다. 체험판의 모든 제한이 풀리고, 결제 후 바로 내려받아 지금부터 계속 씁니다.</p>
+  <ul class="tbf-trust">
+    <li>✓ 결제 즉시 다운로드 (크티)</li>
+    <li>✓ 1회 결제 · 평생 사용</li>
+    <li>✓ 설치·회원가입 없음</li>
+    <li>✓ 입력 자료 서버 전송 0</li>
+  </ul>
+  <table class="tbf-cmp">
+    <thead><tr><th>비교</th><th>체험판 (무료)</th><th class="win">정식판 (15,000원)</th></tr></thead>
+    <tbody>
+      <tr><td>가격</td><td>0원</td><td class="win">15,000원 · 1회 결제</td></tr>
+      <tr><td>사용 기간</td><td>무제한</td><td class="win">평생 소장 (파일 1개)</td></tr>
+      <tr><td>기능 제한</td><td>일부 제한·체험판 표시</td><td class="win">모든 제한 해제</td></tr>
+      <tr><td>받는 방법</td><td>지금 이 페이지</td><td class="win">크티 결제 즉시 다운로드 · 코드마켓 평일 24시간 이내 전달</td></tr>
+      <tr><td>설치·회원가입</td><td>없음</td><td class="win">없음 (동일)</td></tr>
+    </tbody>
+  </table>
+  <div class="tbf-btns">
+    <a class="tbf-buy" href="https://ctee.kr/item/store/130918" target="_blank" rel="noopener">크티에서 구매 — 15,000원 (즉시 다운로드) →</a>
+    <a class="tbf-alt" href="https://code-market.kr/resources/ai실무플레이북-7개-직무-63개-프롬프트-변수-자동치환-스튜디오-roi-계산기-a4-매뉴얼-n8wr" target="_blank" rel="noopener">코드마켓에서 보기</a>
+  </div>
+  <p class="tbf-note">크티: 결제 즉시 다운로드 · 코드마켓: 결제 확인 후 평일 24시간 이내 판매자 전달 · 문의·환불은 판매처 규정 기준입니다.</p>
+  
+</div>
+</section>
+<!--/TB-FUNNEL-->
+
+<!--TB-SIBLINGS-->
+<section class="tbsib" id="siblings" aria-label="함께 쓰는 무료 도구">
+  <style>*{box-sizing:border-box}
+.tbsib{max-width:1180px;margin:22px auto 0;padding:0 12px 40px;color:#10202f}
+.tbsib h2{font-size:15px;margin:0 0 6px}
+.tbsib .tbsib-lead{font-size:12.5px;color:#66788b;line-height:1.6;margin:0 0 10px}
+.tbsib .tbsib-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tbsib a.tbsib-item{display:block;min-width:0;border:1px solid #dbe4ec;border-radius:12px;background:#fff;padding:11px 13px;text-decoration:none;color:inherit}
+.tbsib a.tbsib-item:hover{border-color:#5a3fd0}
+.tbsib a.tbsib-item b{display:block;font-size:13px;line-height:1.35;color:#10202f}
+.tbsib a.tbsib-item span{display:block;font-size:12px;line-height:1.55;color:#66788b;margin-top:2px}
+@media(max-width:620px){.tbsib .tbsib-grid{grid-template-columns:1fr}}
+@media print{.tbsib{display:none !important}}
+</style>
+  <h2>함께 쓰는 무료 도구</h2>
+  <p class="tbsib-lead">같이 쓰면 좋은 도구입니다. 모두 설치·회원가입 없이 브라우저에서만 동작하고, 입력 내용은 서버로 전송되지 않습니다.</p>
+  <div class="tbsib-grid">
+    <a class="tbsib-item" href="https://ellootools.com/quotekit-demo/" target="_blank" rel="noopener"><b>견적킷 QuoteKit</b><span>시공·인테리어 견적서 — 원가·마진·부가세·한글 금액과 A4 견적서 PDF</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/launchcheck/" target="_blank" rel="noopener"><b>LaunchCheck</b><span>출시 전 개인정보 처리방침·AI 고지 초안과 점검 결과</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/receiptkit/" target="_blank" rel="noopener"><b>영수증킷 ReceiptKit</b><span>영수증·카드내역을 경비 CSV로 — 계약서 위험 조항도 표시</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/fieldlog/" target="_blank" rel="noopener"><b>현장로그 FieldLog</b><span>현장 사진을 넣으면 사진+설명이 정리된 A4 작업일지 PDF</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/shiftcheck/" target="_blank" rel="noopener"><b>ShiftCheck</b><span>3교대 근무표의 중복·최소 휴식·주휴 위반을 브라우저에서 검사</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/yearend-kit/" target="_blank" rel="noopener"><b>연말정산 서류 취합</b><span>직원별 제출 현황과 독촉 문구 — 주민등록번호·금액 저장 없음</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/bidmargin/" target="_blank" rel="noopener"><b>낙찰계산킷 BidMargin Kit</b><span>경매 입찰 전 실질 총매입원가·취득세·최대 입찰가 계산</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/sellerpick/" target="_blank" rel="noopener"><b>셀러픽킷 SellerPick Kit</b><span>상품명 SEO·썸네일 규격·마진·손익분기 ROAS·상품 CSV 정리</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/datapick/" target="_blank" rel="noopener"><b>데이터픽킷 DataPick Kit</b><span>SEO 점검·표 추출·CSV 병합·PDF 병합과 텍스트 추출</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/orderkit/" target="_blank" rel="noopener"><b>발주변환킷 OrderKit</b><span>의뢰사 주문 표를 5대 택배사 CSV로 — 합포장·수식 방어</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/sessionkit/" target="_blank" rel="noopener"><b>회차킷 SessionKit</b><span>학원·필라테스 수강권 회차·출결·홀딩·미납 관리</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/subtitlekit/" target="_blank" rel="noopener"><b>자막픽킷 SubtitlePick Kit</b><span>SRT·VTT 자막 오류 진단·싱크·줄바꿈·용어 일괄 치환</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/adcheck/" target="_blank" rel="noopener"><b>협찬검수킷 AdCheckKit</b><span>공정위 표시 문구·위험 표현 87종·UTM/QR·해시태그 검수</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/rentkit/" target="_blank" rel="noopener"><b>임대정산킷 RentKit</b><span>호실 계약·관리비 안분·월세 수납·퇴실 정산 — 개인 임대인</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/laborcheck/" target="_blank" rel="noopener"><b>노무계약킷 LaborCheckKit</b><span>주휴·연차·퇴직금·4대보험 실수령·표준근로계약서 A4 인쇄</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/detailcut/" target="_blank" rel="noopener"><b>상세컷킷 DetailCutKit</b><span>상세페이지 긴 이미지 자동 분할·여백 트리밍·용량 최적화</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/clubsplit/" target="_blank" rel="noopener"><b>총무정산킷 ClubSplitKit</b><span>동호회·모임 회비·지출 더치페이·미납 독촉문·A4 정산표</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/lessonroll/" target="_blank" rel="noopener"><b>회차출결킷 LessonRollKit</b><span>공부방·PT·미용실 회차권 차감·보강·재등록 문자</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/freebill/" target="_blank" rel="noopener"><b>프리랜서정산킷 FreeBillKit</b><span>3.3% 원천징수·분할 입금·미수금 독촉·A4 견적서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/sitedoc/" target="_blank" rel="noopener"><b>현장공무킷 SiteDocKit</b><span>작업일보·일용직 노무비(15만 원 공제)·자재검수·A4 사진대지</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/menumargin/" target="_blank" rel="noopener"><b>메뉴마진킷 MenuMarginKit</b><span>카페·음식점 메뉴 원가·배달 수수료 반영 실마진과 목표 마진 역산</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/shiftroster/" target="_blank" rel="noopener"><b>교대근무킷 ShiftRosterKit</b><span>3교대 근무표·주휴·야간·연장수당·4대보험·A4 급여명세서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/receipt2csv/" target="_blank" rel="noopener"><b>Receipt2CSV (EN)</b><span>영수증 사진을 QuickBooks·Xero용 CSV로 바꾸는 글로벌 도구</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/importmargin/" target="_blank" rel="noopener"><b>직구마진킷 ImportMarginKit</b><span>해외구매대행 원가·관세·부가세·마켓 수수료·마진 계산</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/docform/" target="_blank" rel="noopener"><b>서식문서킷 DocFormKit</b><span>재직·경력·퇴직증명서·위임장·차용증·합의서 12종 A4 문서 즉시 인쇄</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/aptadmin/" target="_blank" rel="noopener"><b>단지관리킷 AptAdminKit</b><span>아파트 시설점검·하자보수·장기수선충당금·비교견적·A4 보고서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/revisit/" target="_blank" rel="noopener"><b>예약리콜킷 RevisitKit</b><span>미용실·네일 1인샵 시술 주기 리콜·정액권 잔액·카톡 문구 관리</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/localpdf/" target="_blank" rel="noopener"><b>로컬PDF킷 LocalPDFKit</b><span>PDF 합치기·나누기·회전·워터마크·이미지 PDF — 서버 업로드 0</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/cardnews/" target="_blank" rel="noopener"><b>카드뉴스킷 CardNewsKit</b><span>1080×1080·1080×1350 인스타·블로그 카드뉴스 제작과 PNG·ZIP 저장</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/biztrip/" target="_blank" rel="noopener"><b>출장경비킷 BizTripKit</b><span>출장 유류비·통행료·숙박·식대 정산과 A4 지출결의서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/giftledger/" target="_blank" rel="noopener"><b>경조사맞교환킷 GiftLedgerKit</b><span>축의금·부의금 장부, 사람별 주고받은 내역 검색과 내 행사 정산</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/propbrief/" target="_blank" rel="noopener"><b>부동산브리핑킷 PropBriefKit</b><span>매물 비교·취득세·중개보수·대출 한도·수익률 계산과 A4 매물 브리핑서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/seatplan/" target="_blank" rel="noopener"><b>행사좌석킷 SeatPlanKit</b><span>결혼식·세미나 하객 좌석 배치·정원 초과 경고·A4 좌석 배치도·안내 명단표 인쇄</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/blurkit/" target="_blank" rel="noopener"><b>사진가림킷 PhotoBlurKit</b><span>얼굴·번호판·주소·계좌번호 가림 + EXIF 위치정보 자동 삭제</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/wagereverse/" target="_blank" rel="noopener"><b>인건비역산킷 WageReverseKit</b><span>실수령액에서 세전 월급·사업주 4대보험·퇴직충당금 역산과 A4 인건비 내역서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/careguide/" target="_blank" rel="noopener"><b>시술안내킷 CareGuideKit</b><span>피부·네일·헤어·필라테스 시술 후 주의사항과 재방문 안내문·A4 안내지</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/freightrate/" target="_blank" rel="noopener"><b>운임단가킷 FreightRateKit</b><span>화물·용달·택배 운임·부피중량·팔레트 적재 계산과 A4 운임 견적서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/tripsplit/" target="_blank" rel="noopener"><b>여행정산킷 TripSplitKit</b><span>다통화 여행 경비·멤버 가중치·최소 송금 경로와 A4 정산서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/foodlabel/" target="_blank" rel="noopener"><b>식자재라벨킷 FoodLabelKit</b><span>식품 표시사항·알레르기 19종·소비기한·영양성분 A4 라벨지 인쇄</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/utmkit/" target="_blank" rel="noopener"><b>마케팅링크킷 UTMKit</b><span>인스타·블로그·유튜브·카톡 UTM 링크 8채널 일괄 생성·규칙 검증·QR 코드</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/legalnotice/" target="_blank" rel="noopener"><b>내용증명킷 LegalNoticeKit</b><span>상황별 8대 내용증명 자동 작성·지연이자 계산·우체국 A4 3통 인쇄</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/studyloop/" target="_blank" rel="noopener"><b>회독오답킷 StudyLoopKit</b><span>에빙하우스 복습(D+1·3·7·14·30)·교재 회독 진도·오답 원인 분석·A4 오답 시험지</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/sitegantt/" target="_blank" rel="noopener"><b>공정일정킷 SiteGanttKit</b><span>공사 공정표 간트차트 자동 생성·휴일 제외·A4 공정표 인쇄</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/grouppay/" target="_blank" rel="noopener"><b>공구입금킷 GroupPayKit</b><span>공구 주문·은행 입금 자동 대조·미입금 독촉 문자·송장 CSV·A4 정산 대장</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/stockexpiry/" target="_blank" rel="noopener"><b>재고기한킷 StockExpiryKit</b><span>재고 입출고·유통기한 D-Day 경보·안전재고 부족·FIFO 출고·A4 발주서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/drivelog/" target="_blank" rel="noopener"><b>차량운행킷 DriveLogKit</b><span>업무용 승용차 운행기록부 자동 작성·업무사용비율·연 1,500만 원 한도 경보·A4 인쇄</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/auctionbid/" target="_blank" rel="noopener"><b>경매역산킷 AuctionBidKit</b><span>경매 입찰 전 배당표·인수권리(대항력)·취득세·최대 입찰가 역산</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/weddingbudget/" target="_blank" rel="noopener"><b>웨딩예산킷 WeddingBudgetKit</b><span>결혼 예산·납부 일정·축의금 회수율·양가 분담·A4 정산표</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/returncs/" target="_blank" rel="noopener"><b>반품정산킷 ReturnCSKit</b><span>귀책별 왕복택배비·부분환불액·고객 CS 답변 문구·A4 정산서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/paystub/" target="_blank" rel="noopener"><b>급여명세킷 PayStubKit</b><span>4대보험·간이세액 자동 급여명세서 — 근로기준법 제48조 A4 임금명세서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/brokertax/" target="_blank" rel="noopener"><b>복비세금킷 BrokerTaxKit</b><span>법정 중개보수·취득세·등기비용·양도소득세·잔금 자금계획 — A4 견적·자금계획서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/lecturefee/" target="_blank" rel="noopener"><b>출강정산킷 LectureFeeKit</b><span>출강 강사료 원천징수 8.8%·3.3% 역산 · 출장 실비 · A4 강의 확인서·정산서·CSV 2종</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/mailtaxflow/" target="_blank" rel="noopener"><b>메일계산서자동화킷 MailTaxFlowKit</b><span>국세청 전자세금계산서 XML·HTML·CSV 일괄 파싱 — 매출·매입 원장·부가세·미결제·A4 보고서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/ordersync/" target="_blank" rel="noopener"><b>주문송장자동취합킷 OrderSyncKit</b><span>스마트스토어·쿠팡 주문 일괄 취합·합포장 병합·택배사 송장 양식 변환</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/socialauto/" target="_blank" rel="noopener"><b>SNS예약자동발행킷 SocialAutoKit</b><span>멀티채널 SNS 예약 캘린더·채널별 자동 검수·UTM·ROI·자동발행 Webhook JSON</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/csbot/" target="_blank" rel="noopener"><b>AI고객응대챗봇킷 CSBotKit</b><span>업종별 FAQ 템플릿·키워드/정규식 응답 룰빌더·테스트 시뮬레이터·임베드 위젯·Apps Script/Python 웹훅</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/reviewpulse/" target="_blank" rel="noopener"><b>리뷰감성자동분석킷 ReviewPulseKit</b><span>고객 리뷰 감성·8대 불만 분류 · VOC TOP 10 · 우선순위 · CS 답글 · A4 월간 보고서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/biztemplates/" target="_blank" rel="noopener"><b>비코드 템플릿 OS BizTemplates</b><span>사업계획서·견적서·회의록 등 실무 템플릿 12종 — Markdown·CSV·JSON·A4 PDF</span></a>
+  </div>
+</section>
+<!--/TB-SIBLINGS-->
+
+
+<div id="tbSticky" role="complementary" aria-label="정식판 구매">
+  <div class="in">
+    <div class="tx">AI실무플레이북 정식판<b>15,000원 · 결제 즉시 다운로드</b></div>
+    <a class="go" href="https://ctee.kr/item/store/130918" target="_blank" rel="noopener">정식판 구매 →</a>
+    <button class="x" type="button" aria-label="닫기">×</button>
+  </div>
+</div>
+<script>
+(function(){
+  try{
+    var bar=document.getElementById('tbSticky'); if(!bar) return;
+    var closed=false;
+    var xb=bar.querySelector('.x'); if(xb) xb.addEventListener('click',function(){closed=true;bar.classList.remove('on');});
+    function vis(el){ if(!el) return false; var r=el.getBoundingClientRect(); return r.top < window.innerHeight && r.bottom > 0; }
+    function upd(){
+      if(closed){return;}
+      var y=window.scrollY||document.documentElement.scrollTop||0;
+      var show=(y>420) && !vis(document.getElementById('tbFunnel')) && !vis(document.getElementById('notify'));
+      if(show) bar.classList.add('on'); else bar.classList.remove('on');
+    }
+    window.addEventListener('scroll',upd,{passive:true});
+    window.addEventListener('resize',upd);
+    upd();
+  }catch(e){}
+})();
+</script>
+<!--/TB-STICKY-->
+
+<!--ELLOO-BRAND-FOOTER-->
+<style>@media print{#ellooBrandFooter{display:none!important}}</style>
+<div id="ellooBrandFooter" style="max-width:1120px;margin:18px auto 0;padding:14px 14px 20px;border-top:1px solid #e2e8f0;color:#64748b;font-family:system-ui,-apple-system,'Malgun Gothic','Apple SD Gothic Neo',sans-serif;font-size:12.5px;line-height:1.7;text-align:center">
+  <b style="color:#0f172a">엘루툴즈 (Elloo Tools)</b> · 공식 사이트 <a href="https://ellootools.com" style="color:#0e5b48;font-weight:700;text-decoration:underline">ellootools.com</a> · 문의 <a href="mailto:ellootools@gmail.com" style="color:#0e5b48;text-decoration:underline">ellootools@gmail.com</a>
+</div>
+<!--/ELLOO-BRAND-FOOTER-->
+</body>
+</html>

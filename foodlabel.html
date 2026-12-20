@@ -1,0 +1,1366 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>식자재라벨킷 FoodLabelKit — 식품 표시사항·알레르기 19종·소비기한·영양성분 A4 라벨지 즉시 인쇄기</title>
+<meta name="description" content="카페·베이커리·반찬가게·수제간식·로컬푸드·공유주방 소상공인을 위한 식품위생법 기준 식품표시사항 스티커 제작기. 제품명·원재료·알레르기 유발물질 19종·제조원·보관방법·소비기한(D+일 자동 계산)·영양성분 1일 기준치(%)를 넣으면 A4 라벨지(24칸 3×8 / 12칸 2×6 / 8칸 2×4 / 대형 2×2)에 딱 맞춰 바로 인쇄·PDF로 뽑는 단일 HTML. 설치 0·서버 전송 0·외부 CDN 0.">
+<link rel="icon" type="image/webp" href="data:image/webp;base64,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">
+<style>
+:root{--ink:#14212b;--ink2:#3c4c5b;--muted:#67788a;--line:#dce4ec;--line2:#bccbda;--bg:#eef4f5;--card:#fff;--accent:#0f766e;--accent2:#0b5c56;--accent3:#2a9d8f;--mint:#a9e4db;--ok:#0f7b4f;--okbg:#e6f6ee;--warn:#8a5a05;--warnbg:#fdf1e1;--bad:#b42318;--badbg:#fdecea;--info:#1d4f91;--infobg:#e8f1fb;--shadow:0 1px 2px rgba(16,36,46,.05),0 10px 26px rgba(16,36,46,.08)}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-text-size-adjust:100%;overflow-wrap:anywhere}
+[hidden]{display:none !important}
+.wrap{max-width:1180px;margin:0 auto;padding:0 12px 60px}
+header.top{background:linear-gradient(135deg,#0d2b2a 0%,#0f524c 52%,#1f8278 100%);color:#fff;padding:16px 12px}
+header.top .wrap{padding:0;max-width:1156px}
+.brandline{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.brandlogo{display:inline-flex;align-items:center;justify-content:center;border-radius:10px;background:#fff;padding:2px;line-height:0;flex:0 0 auto}
+.elloo{display:block;flex:0 0 auto;width:36px;height:36px;aspect-ratio:1/1;border-radius:8px;object-fit:contain}
+.brand{display:inline-block;font-size:13px;font-weight:900;color:#0f524c;background:#fff;border-radius:7px;padding:3px 9px;letter-spacing:.02em}
+.branden{font-size:11.5px;font-weight:800;color:#c7efe9;letter-spacing:.05em}
+.ver{font-size:10.5px;font-weight:800;color:#e6faf7;background:rgba(255,255,255,.14);border-radius:999px;padding:2px 8px}
+.tag-demo{font-size:10.5px;font-weight:900;color:#7a4b00;background:#ffe6a8;border-radius:999px;padding:2px 9px}
+header.top h1{font-size:21px;margin:8px 0 5px;letter-spacing:-.02em;line-height:1.32}
+.lead{font-size:13px;color:#d3efec;margin:0;line-height:1.68;max-width:1060px}
+.lead b{color:#fff}
+.toprow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:11px}
+.privacy{display:inline-block;font-size:12px;font-weight:800;color:#c9f7ea;background:rgba(255,255,255,.12);border-radius:999px;padding:4px 10px}
+.toprow button.ghost{background:rgba(255,255,255,.92);border-color:transparent;color:#0f524c}
+.why{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+.why div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:10px;padding:8px 10px;min-width:0}
+.why b{display:block;font-size:12.5px;color:#fff;font-weight:900}
+.why span{display:block;font-size:11px;color:#d3efec;line-height:1.5;margin-top:2px}
+.demo-banner{margin-top:12px;border:1px solid #efd48a;background:#fff8e6;color:#7a5a12;border-radius:11px;padding:10px 13px;font-size:12.5px;line-height:1.65}
+.demo-banner b{color:#5c4306}
+.demo-banner button{margin-left:6px}
+.card{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0;box-shadow:var(--shadow)}
+h2{font-size:15px;margin:0 0 8px;letter-spacing:-.01em;line-height:1.4}
+h3{font-size:13px;margin:0 0 6px;color:var(--ink2)}
+.sub{font-size:12px;color:var(--muted);line-height:1.65;margin:0 0 8px}
+.sub b{color:var(--ink2)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}
+label{display:block;font-size:12px;font-weight:700;color:var(--ink2);margin-bottom:4px}
+.field{flex:1 1 140px;min-width:0}
+input[type=text],input[type=email],input[type=number],input[type=date],input[type=month],input[type=search],select,textarea{width:100%;font:inherit;font-size:14px;padding:9px 10px;border:1px solid var(--line2);border-radius:9px;background:#fff;color:var(--ink);min-width:0}
+textarea{resize:vertical;line-height:1.55}
+input:focus-visible,button:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,.btnlike:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button{font:inherit;font-weight:800;border-radius:10px;border:1px solid var(--line2);background:#fff;color:var(--ink);padding:9px 13px;cursor:pointer;min-height:42px}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+button.primary:hover{background:var(--accent2)}
+button.ghost{background:#fff}
+button.danger{background:var(--bad);border-color:var(--bad);color:#fff}
+button.sm{min-height:32px;padding:4px 9px;font-size:12px;font-weight:800;border-radius:8px}
+button:active{transform:translateY(1px)}
+.btnlike{display:inline-flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;border-radius:10px;border:1px solid var(--line2);background:#fff;color:var(--ink);padding:9px 13px;min-height:42px;cursor:pointer;position:relative}
+.seg{display:inline-flex;flex-wrap:wrap;gap:0;border:1px solid var(--line2);border-radius:10px;overflow:hidden;background:#f6f9fa;max-width:100%}
+.segbtn{border:0;border-radius:0;min-height:40px;padding:8px 12px;font-size:12.5px;background:transparent;color:var(--ink2)}
+.segbtn+.segbtn{border-left:1px solid var(--line2)}
+.segbtn.on{background:var(--accent);color:#fff}
+.chk{flex:1 1 220px;min-width:0;display:flex;align-items:flex-end}
+.chk label{display:flex;align-items:center;gap:6px;font-weight:700;font-size:12px;margin:0;padding:9px 0;line-height:1.4}
+.chk input{width:18px;height:18px;margin:0;accent-color:var(--accent);flex:0 0 auto}
+.hint{font-size:11.5px;color:var(--muted);line-height:1.6;margin:7px 0 0}
+.hint b{color:var(--ink2)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:8px}
+.mini{border:1px solid var(--line);border-radius:12px;padding:10px 11px;background:#f9fbfc;min-width:0}
+.mini h3{margin-bottom:6px}
+.kv{font-size:12.5px;font-weight:800;color:var(--ink2);margin:0 0 6px}
+.lib{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+.libitem{display:block;text-align:left;border:1px solid var(--line2);border-radius:11px;background:#fff;padding:9px 11px;min-height:0;width:100%}
+.libitem b{display:block;font-size:13.5px;line-height:1.35;color:var(--ink)}
+.libitem span{display:block;font-size:11.5px;color:var(--muted);line-height:1.5;margin-top:2px}
+.libitem.on{border-color:var(--accent);background:#eef8f6;box-shadow:inset 0 0 0 1px var(--accent)}
+.emptyPv{font-size:12.5px;color:var(--muted);line-height:1.6;margin:4px 0;padding:12px;border:1px dashed var(--line2);border-radius:10px;background:#f9fbfc;text-align:center}
+.algrid{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.algchk{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:800;color:var(--ink2);border:1px solid var(--line2);border-radius:9px;padding:6px 9px;background:#fff;margin:0;cursor:pointer;min-height:36px;user-select:none}
+.algchk input{margin:0;accent-color:#b42318;width:16px;height:16px}
+.algchk.on{border-color:#b42318;background:#fdecea;color:#8f1d14}
+.algchk.on input{accent-color:#b42318}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chipbtn{min-height:34px;padding:4px 10px;font-size:12px;border-radius:999px;border:1px solid var(--line2);background:#fff;color:var(--ink2)}
+.chipbtn.on{border-color:var(--accent);background:var(--accent);color:#fff}
+.okbox{margin-top:8px;border:1px solid #bfe3d0;background:var(--okbg);color:#0b5e3c;border-radius:10px;padding:8px 11px;font-size:12px;line-height:1.6}
+.warn{margin-top:8px;border:1px solid #f1c2bc;background:var(--badbg);color:#8f1d14;border-radius:10px;padding:9px 12px;font-size:12.5px;line-height:1.65;font-weight:700}
+.warn ul{margin:4px 0 0;padding-left:18px;font-weight:600}
+.infobox{margin-top:8px;border:1px solid #c9def2;background:var(--infobg);color:#173f70;border-radius:10px;padding:8px 11px;font-size:12px;line-height:1.6}
+.checklist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:6px}
+.chkitem{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:9px;padding:6px 9px;font-size:12px;background:#f9fbfc;min-width:0}
+.chkitem i{font-style:normal;font-weight:900;flex:0 0 auto;width:18px;text-align:center}
+.chkitem.ok{border-color:#bfe3d0;background:#f0faf5}
+.chkitem.ok i{color:var(--ok)}
+.chkitem.no{border-color:#ecd9a3;background:#fffaf0}
+.chkitem.no i{color:#a06b00}
+.chkitem b{flex:0 0 auto}
+.chkitem span{color:var(--muted);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11.5px}
+.nutgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:6px}
+.nutgrid .field{flex:none}
+.nutout{font-size:12px;line-height:1.75;margin-top:6px;color:var(--ink2)}
+.nutout b{color:var(--accent2)}
+.lockcard{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;border:1px dashed #c9d4e0;border-radius:11px;background:#f7f9fb;padding:9px 12px;margin-top:8px}
+.lk-t{flex:1 1 260px;min-width:0}
+.lk-t b{display:block;font-size:12.5px}
+.lk-d{display:block;font-size:11.5px;color:var(--muted);line-height:1.55;margin-top:2px}
+.confirm{margin-top:10px;border:1px solid #f1c2bc;background:var(--badbg);border-radius:11px;padding:10px 12px;font-size:12.5px;line-height:1.7}
+.confirm .row{margin-top:8px}
+details{border:1px solid var(--line);border-radius:11px;padding:8px 12px;background:#f9fbfc}
+summary{cursor:pointer;font-size:13px;font-weight:800;line-height:1.5}
+details[open] summary{margin-bottom:6px}
+.tips{margin:0;padding-left:18px;font-size:12px;line-height:1.75;color:var(--ink2)}
+.tips li{margin-bottom:3px}
+.disc{font-size:11.5px;color:#5a6878;background:#f6f9fa;border:1px solid var(--line);border-radius:9px;padding:8px 11px;line-height:1.65;margin:12px 0 0}
+.visually-hidden{position:absolute !important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;opacity:0}
+.radiochip{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:800;color:var(--ink2);border:1px solid var(--line2);border-radius:9px;padding:7px 10px;background:#fff;margin:0;cursor:pointer;min-height:40px}
+.radiochip input{margin:0;accent-color:var(--accent)}
+.fmtbtns{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:4px 0 2px}
+.fmtbtn{display:block;text-align:left;border:1px solid var(--line2);border-radius:11px;background:#fff;padding:8px 10px;min-height:0;width:100%}
+.fmtbtn b{display:block;font-size:13px;color:var(--ink);line-height:1.35}
+.fmtbtn span{display:block;font-size:11px;color:var(--muted);line-height:1.45;margin-top:2px}
+.fmtbtn.on{border-color:var(--accent);background:#eef8f6;box-shadow:inset 0 0 0 1px var(--accent)}
+.fmtbtn.on b{color:var(--accent2)}
+#toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:#14212b;color:#fff;font-size:12.5px;font-weight:700;padding:10px 16px;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;z-index:50;max-width:92vw;text-align:center;line-height:1.5}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ---- 라벨 미리보기 (화면 확대) ---- */
+.pvbox{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;max-width:560px}
+.lbl.pv{position:relative;display:flex;flex-direction:column;border:1.5px solid #14212b;border-radius:10px;padding:14px 16px;font-size:12.5px;line-height:1.5;color:#111;gap:5px;background:#fff}
+.lbl.pv .lbl-in{display:flex;flex-direction:column;gap:5px}
+.lbl.pv .l-name{font-size:20px;font-weight:900;letter-spacing:-.01em;line-height:1.22}
+.lbl.pv .l-meta{font-size:12px;font-weight:700}
+.lbl.pv .l-alg{font-size:12.5px;border:1.5px solid #b42318;border-radius:8px;padding:4px 8px;background:#fdecea;color:#8f1d14;font-weight:900}
+.lbl.pv .l-ing,.lbl.pv .l-sb,.lbl.pv .l-mk{font-size:12px}
+.lbl.pv .l-nut{font-size:11.5px;border-top:1px dashed #555;padding-top:5px;font-weight:700}
+.lbl.pv mark.algm{background:#ffe08a;padding:0 2px;border-radius:3px;font-weight:900}
+
+/* ---- A4 라벨지 (인쇄·미리보기 공용) ---- */
+#printRoot{max-width:920px;margin:0 auto;padding:0 12px 60px}
+.previewHead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:6px 0 8px}
+.previewHead h2{margin:0}
+#sheetHost{display:flex;flex-direction:column;gap:14px;align-items:center}
+.sheetWrap{width:100%;max-width:794px;margin:0 auto;overflow:hidden;position:relative}
+.sheet{width:210mm;height:297mm;background:#fff;transform-origin:top left;display:grid;padding:var(--pt,4mm) var(--pr,4mm) var(--pb,4mm) var(--pl,4mm);column-gap:0;row-gap:0;box-sizing:border-box;box-shadow:0 1px 2px rgba(16,36,46,.08),0 10px 26px rgba(16,36,46,.12);color:#111;font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+.sheet[data-fmt="a24"]{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(8,minmax(0,1fr));--fs:5.1pt;--fn:8.2pt;--fp:1.3mm;--fw:4.6pt;--fg:.32mm}
+.sheet[data-fmt="a12"]{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(6,minmax(0,1fr));--fs:6.3pt;--fn:10.4pt;--fp:1.8mm;--fw:5.8pt;--fg:.42mm}
+.sheet[data-fmt="a8"]{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));--fs:7.4pt;--fn:12.4pt;--fp:2.2mm;--fw:7pt;--fg:.52mm}
+.sheet[data-fmt="big"]{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));--fs:10pt;--fn:17pt;--fp:3mm;--fw:10pt;--fg:.75mm}
+.lbl{position:relative;overflow:hidden;min-width:0;min-height:0;padding:var(--fp);font-size:var(--fs);line-height:1.28;display:flex;flex-direction:column;background:#fff}
+@media screen{.sheet .lbl:not(.empty){outline:.2mm dashed #c3cfdb;outline-offset:-.1mm}}
+.sheet.cut .lbl:not(.empty){outline:.2mm dashed #8a97a4;outline-offset:-.1mm}
+.lbl-in{display:flex;flex-direction:column;gap:var(--fg);min-height:0;flex:1 1 auto;overflow:hidden}
+.l-name{font-size:var(--fn);font-weight:900;letter-spacing:-.01em;line-height:1.16;word-break:keep-all}
+.l-meta{font-weight:700;color:#222}
+.l-alg{border:.25mm solid #b42318;background:#fdecea;color:#8f1d14;font-weight:900;padding:.25mm .7mm;border-radius:.6mm;line-height:1.22}
+.l-ing b,.l-sb b,.l-mk b{font-weight:900}
+.l-ing{word-break:break-all}
+.l-sb,.l-mk,.l-nut{color:#1c1c1c}
+.l-nut{border-top:.2mm solid #555;padding-top:.3mm;font-weight:700}
+.lbl mark.algm{background:#ffe08a;color:#111;padding:0 .2mm;font-weight:900;border-radius:.4mm}
+.lbl-wm{position:absolute;left:2%;right:2%;top:42%;text-align:center;font-size:var(--fw);font-weight:900;color:rgba(180,35,24,.3);transform:rotate(-18deg);pointer-events:none;white-space:nowrap;z-index:2;letter-spacing:.02em;line-height:1.1}
+.lbl.empty{visibility:hidden}
+
+@media screen and (max-width:760px){
+  .grid2,.nutgrid{grid-template-columns:1fr}
+  .why{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fmtbtns{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .checklist{grid-template-columns:1fr}
+}
+@media screen and (max-width:480px){
+  header.top h1{font-size:18px}
+  .seg{width:100%}
+  .segbtn{flex:1 1 50%;min-height:44px;padding:8px 8px}
+  .why{grid-template-columns:1fr}
+}
+@media print{
+  @page{size:A4;margin:0}
+  html,body{background:#fff}
+  body > *:not(#printRoot){display:none !important}
+  #printRoot{display:block !important;max-width:none;margin:0;padding:0}
+  #printRoot .no-print{display:none !important}
+  #sheetHost{display:block}
+  .sheetWrap{width:auto;max-width:none;height:auto !important;overflow:visible;margin:0}
+  .sheet{transform:none !important;margin:0;box-shadow:none;border:0;border-radius:0;break-inside:avoid;page-break-inside:avoid}
+  .sheet + .sheet{break-before:page;page-break-before:always}
+  .sheet .lbl{outline:0 !important}
+  .sheet.cut .lbl:not(.empty){outline:.2mm dashed #8a97a4 !important;outline-offset:-.1mm}
+}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="wrap">
+    <div class="brandline">
+      <span class="brandlogo"><img class="elloo" id="ellooImg" src="data:image/webp;base64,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" width="36" height="36" alt="엘루 Elloo 로고"></span>
+      <span class="brand">식자재라벨킷</span>
+      <span class="branden">FoodLabelKit</span>
+      <span class="ver">v1.0 · 식품 표시사항</span>
+      <!--DEMO-ONLY--><span class="tag-demo">체험판</span><!--/DEMO-ONLY-->
+    </div>
+    <h1>식품 표시사항 스티커, 포토샵 없이 A4 라벨지에 바로 인쇄</h1>
+    <p class="lead">카페·베이커리·반찬가게·수제간식·로컬푸드·공유주방 소상공인을 위한 <b>식품 표시사항 라벨 제작기</b>입니다. 제품명·원재료·알레르기 유발물질(19종)·제조원·보관방법·소비기한(D+일 자동 계산)·영양성분 1일 기준치(%)만 넣으면 <b>A4 라벨지(24칸 / 12칸 / 8칸 / 대형 2×2)</b>에 딱 맞춰 바로 인쇄·PDF 저장합니다.</p>
+    <div class="toprow">
+      <span class="privacy">설치 0 · 서버 전송 0 · 이 브라우저에서만 입력·저장</span>
+      <button class="ghost sm" id="sampleBtn" type="button">예시 품목 불러오기</button>
+    </div>
+    <div class="why">
+      <div><b>식품 표시사항 빌더</b><span>제품명·원재료·제조원·보관방법·내용량을 한 화면에서</span></div>
+      <div><b>알레르기 19종</b><span>원클릭 체크 → 원재료 강조 + “함유” 문구 자동</span></div>
+      <div><b>소비기한·영양성분</b><span>제조일 + D+일 자동 계산 · 1일 기준치(%) 자동</span></div>
+      <div><b>A4 라벨지 인쇄</b><span>24칸 / 12칸 / 8칸 / 대형 · 여백 미세조정 · PDF</span></div>
+    </div>
+    <!--DEMO-ONLY-->
+    <div class="demo-banner" id="demoBanner"><b>체험판 안내</b> — 체험판은 <b>품목 2개</b>까지 저장할 수 있고, 인쇄 시 <b>라벨 4칸 제한</b>과 <b>체험판 워터마크</b>가 표시되며, CSV·JSON 저장이 잠깁니다. <b>정식판(크티 9,000원 · 1회 결제)</b>은 품목 무제한·A4 전체 칸 인쇄·워터마크 0·CSV·JSON 백업을 제공합니다. <button class="sm ghost" id="demoReset" type="button">처음부터 시작</button><a href="https://ctee.kr/item/store/130812" target="_blank" rel="noopener" style="display:inline-block;margin-left:8px;font-weight:800;text-decoration:underline;white-space:nowrap;color:#0e5b48">정식판 구매 — 9,000원 →</a></div>
+    <!--/DEMO-ONLY-->
+  </div>
+</header>
+
+<section class="card" id="libCard">
+  <h2>① 품목 라이브러리</h2>
+  <p class="sub">저장한 품목을 눌러 불러오세요. 입력 내용은 이 브라우저(localStorage)에만 저장됩니다. <span id="libSummary"></span></p>
+  <div class="lib" id="libList"></div>
+  <div class="row" style="margin-top:10px">
+    <button type="button" class="primary" id="newItemBtn">+ 새 품목</button>
+    <button type="button" id="dupItemBtn">복제</button>
+    <button type="button" id="delItemBtn">삭제</button>
+    <span class="hint" style="margin:0">저장한 품목은 CSV·JSON 백업 대상입니다.</span>
+  </div>
+  <div class="confirm" id="delConfirm" hidden>
+    <b>이 품목을 삭제할까요?</b> <span id="delName"></span>
+    <div class="row"><button type="button" class="danger" id="delYes">삭제</button><button type="button" class="ghost" id="delNo">취소</button></div>
+  </div>
+</section>
+
+<section class="card" id="editCard">
+  <h2>② 식품 표시사항 입력</h2>
+  <p class="sub">값을 바꾸면 <b>라벨 미리보기와 A4 라벨지가 바로</b> 바뀝니다.</p>
+  <div class="row">
+    <div class="field" style="flex:2 1 220px"><label for="itemName">제품명 (필수)</label><input type="text" id="itemName" maxlength="60" placeholder="예: 수제 흑임자 쿠키" autocomplete="off"></div>
+    <div class="field"><label for="foodType">식품유형</label><input type="text" id="foodType" maxlength="40" placeholder="예: 과자, 빵, 음료" autocomplete="off"></div>
+    <div class="field"><label for="netContent">내용량</label><input type="text" id="netContent" maxlength="30" placeholder="예: 180 g (6개입)" autocomplete="off"></div>
+    <div class="field"><label for="lotNo">로트번호 (선택)</label><input type="text" id="lotNo" maxlength="30" placeholder="예: HB-1219" autocomplete="off"></div>
+  </div>
+
+  <div style="margin-top:10px">
+    <label for="ingredients">원재료명 — 함량이 많은 순 (복합원재료는 괄호 안에 원재료)</label>
+    <textarea id="ingredients" rows="2" maxlength="600" placeholder="예: 밀가루(밀), 버터(우유), 설탕, 달걀(난류), 베이킹파우더(대두)"></textarea>
+  </div>
+
+  <div style="margin-top:10px">
+    <label>알레르기 유발물질 19종 — 해당 항목을 체크하면 원재료 강조 + 경고 상자 문구가 자동 생성됩니다</label>
+    <div class="algrid" id="allergenGrid"></div>
+    <div class="row" style="margin-top:8px">
+      <button type="button" class="sm ghost" id="autoAlgBtn">원재료에서 자동 찾기</button>
+      <button type="button" class="sm ghost" id="clearAlgBtn">전체 해제</button>
+      <span class="hint" style="margin:0">알레르기 문구: <b id="algOut">—</b></span>
+    </div>
+  </div>
+
+  <div class="row" style="margin-top:10px">
+    <div class="field" style="flex:2 1 200px"><label for="maker">제조원 (업소명)</label><input type="text" id="maker" maxlength="60" placeholder="예: 한빛베이커리" autocomplete="off"></div>
+    <div class="field" style="flex:2 1 220px"><label for="makerAddr">제조원 소재지</label><input type="text" id="makerAddr" maxlength="80" placeholder="예: 서울 송파구 백제고분로 12" autocomplete="off"></div>
+    <div class="field" style="flex:2 1 200px"><label for="seller">유통전문판매원 (선택)</label><input type="text" id="seller" maxlength="80" placeholder="상호 · 소재지" autocomplete="off"></div>
+  </div>
+
+  <div class="row" style="margin-top:10px">
+    <div class="field"><label for="storageSelect">보관방법</label>
+      <select id="storageSelect">
+        <option value="실온 보관 (직사광선 피함)">실온 보관 (직사광선 피함)</option>
+        <option value="냉장 보관 (0~10℃)">냉장 보관 (0~10℃)</option>
+        <option value="냉동 보관 (-18℃ 이하)">냉동 보관 (-18℃ 이하)</option>
+        <option value="서늘한 곳 보관">서늘한 곳 보관</option>
+        <option value="__custom">직접 입력</option>
+      </select>
+    </div>
+    <div class="field" style="flex:2 1 240px"><label for="storage">보관방법 문구 (수정 가능)</label><input type="text" id="storage" maxlength="80" autocomplete="off"></div>
+    <div class="field" style="flex:0 1 170px"><label for="madeDate">제조일</label><input type="date" id="madeDate"></div>
+    <div class="field" style="flex:0 1 130px"><label for="shelfDays">보관일수 (일)</label><input type="number" id="shelfDays" min="0" max="3650" step="1" inputmode="numeric"></div>
+  </div>
+  <div class="row" style="margin-top:8px">
+    <div class="chips" id="shelfChips" aria-label="보관일수 빠른 선택">
+      <button type="button" class="chipbtn" data-days="3">D+3</button>
+      <button type="button" class="chipbtn" data-days="7">D+7</button>
+      <button type="button" class="chipbtn" data-days="14">D+14</button>
+      <button type="button" class="chipbtn" data-days="30">D+30</button>
+      <button type="button" class="chipbtn" data-days="90">D+90</button>
+    </div>
+    <span class="hint" style="margin:0" id="useByOut">제조일과 보관일수를 입력하면 소비기한이 자동 계산됩니다.</span>
+  </div>
+
+  <div class="row" style="margin-top:10px">
+    <div class="chk"><label><input type="checkbox" id="nutritionOn"> 영양성분 표시 포함 (100 g당 기준)</label></div>
+  </div>
+  <div class="nutgrid" id="nutBox" hidden>
+    <div class="field"><label for="nutKcal">열량 (kcal)</label><input type="number" id="nutKcal" min="0" step="1" inputmode="numeric"></div>
+    <div class="field"><label for="nutCarb">탄수화물 (g)</label><input type="number" id="nutCarb" min="0" step="0.1" inputmode="decimal"></div>
+    <div class="field"><label for="nutSugar">당류 (g)</label><input type="number" id="nutSugar" min="0" step="0.1" inputmode="decimal"></div>
+    <div class="field"><label for="nutProtein">단백질 (g)</label><input type="number" id="nutProtein" min="0" step="0.1" inputmode="decimal"></div>
+    <div class="field"><label for="nutFat">지방 (g)</label><input type="number" id="nutFat" min="0" step="0.1" inputmode="decimal"></div>
+    <div class="field"><label for="nutSodium">나트륨 (mg)</label><input type="number" id="nutSodium" min="0" step="1" inputmode="numeric"></div>
+  </div>
+  <div class="nutout" id="nutPct" hidden></div>
+  <p class="hint">1일 영양성분 기준치: 열량 2,000 kcal · 탄수화물 324 g · 당류 100 g · 단백질 55 g · 지방 54 g · 나트륨 2,000 mg. 비율(%)은 자동으로 계산됩니다.</p>
+
+  <div style="margin-top:10px">
+    <label for="highlight">포장 강조 문구 (선택 — 부정·과대광고 검사 대상)</label>
+    <input type="text" id="highlight" maxlength="120" placeholder="예: 흑임자를 듬뿍 넣은 수제 쿠키" autocomplete="off">
+  </div>
+  <div class="warn" id="claimsBox" hidden></div>
+  <div class="row" style="margin-top:10px">
+    <button type="button" class="primary" id="saveBtn">품목 저장</button>
+    <span class="hint" style="margin:0">저장한 품목은 위 ① 라이브러리와 아래 CSV·JSON 백업에 쌓입니다.</span>
+  </div>
+</section>
+
+<section class="card" id="previewCard">
+  <h2>③ 라벨 미리보기 · 표시 항목 점검</h2>
+  <div class="grid2">
+    <div>
+      <p class="sub" style="margin-bottom:6px"><b>라벨 미리보기</b> — 실제 라벨을 확대해 보기 쉽게 표시합니다.</p>
+      <div class="pvbox" id="pvBox"><div id="labelPreview"></div></div>
+    </div>
+    <div>
+      <p class="sub" style="margin-bottom:6px"><b>표시 항목 점검</b> — 식품 표시기준에서 요구하는 항목을 자동으로 확인합니다.</p>
+      <div class="checklist" id="checkList"></div>
+      <details id="tipsDetails" style="margin-top:8px">
+        <summary>부정표시 · 과대광고 체크 팁 8가지</summary>
+        <ul class="tips">
+          <li>질병의 예방·치료·효능을 말하는 표현은 식품 표시·광고에서 할 수 없습니다(식품표시광고법 제8조).</li>
+          <li>‘최고·1위·유일·100% 천연’ 같은 절대적 표현은 객관적 근거가 없으면 과대광고입니다.</li>
+          <li>원재료명은 사용량이 많은 순서로 쓰고, 복합원재료는 괄호 안에 원재료를 표시합니다.</li>
+          <li>알레르기 유발물질은 원재료명과 같은 크기 이상으로 별도 상자·강조 표시를 권장합니다.</li>
+          <li>소비기한은 제조일 기준, 보관방법을 지켰을 때의 기한입니다. ‘유통기한’ 대신 ‘소비기한’으로 표시합니다.</li>
+          <li>영양성분은 ‘총 내용량당’ 또는 ‘100 g당’ 기준을 반드시 밝힙니다.</li>
+          <li>제조원은 업소명·소재지를, 유통전문판매원은 상호·소재지를 표시합니다.</li>
+          <li>수입식품·주류 등은 별도 표시 기준이 있으니 식품안전나라에서 최신 기준을 확인하세요.</li>
+        </ul>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="card" id="printCard">
+  <h2>④ A4 라벨지 규격별 맞춤 인쇄</h2>
+  <p class="sub">라벨지 규격을 고르면 <b>A4 한 장에 딱 맞는 칸</b>으로 나눕니다. 인쇄 대화상자에서 용지 <b>A4</b>·여백 <b>없음</b>·배율 <b>100%</b>로 인쇄하거나 ‘PDF로 저장’을 고르세요.</p>
+  <div class="fmtbtns" id="fmtBtns">
+    <button type="button" class="fmtbtn" id="fmt_a24" data-fmt="a24"><b>24칸 (3×8)</b><span>약 66×33 mm · 아이라벨 24칸</span></button>
+    <button type="button" class="fmtbtn" id="fmt_a12" data-fmt="a12"><b>12칸 (2×6)</b><span>약 99×45 mm · 아이라벨 12칸</span></button>
+    <button type="button" class="fmtbtn" id="fmt_a8" data-fmt="a8"><b>8칸 (2×4)</b><span>약 99×68 mm · 아이라벨 8칸</span></button>
+    <button type="button" class="fmtbtn" id="fmt_big" data-fmt="big"><b>대형 2×2</b><span>약 99×139 mm · 낱개 대형 4장</span></button>
+  </div>
+  <div class="row" style="margin-top:8px">
+    <div class="field" style="flex:0 1 170px"><label for="printCount">인쇄할 라벨 수 (칸)</label><input type="number" id="printCount" min="1" max="240" step="1" inputmode="numeric"></div>
+    <button type="button" class="ghost" id="fillSheetBtn">한 장 가득 채우기</button>
+    <button type="button" class="primary" id="printBtn">A4 인쇄 / PDF 저장</button>
+  </div>
+  <div class="row" style="margin-top:8px">
+    <div class="field" style="flex:0 1 120px"><label for="mTop">위 여백 (mm)</label><input type="number" id="mTop" min="0" max="40" step="0.5" inputmode="decimal"></div>
+    <div class="field" style="flex:0 1 120px"><label for="mRight">오른쪽 여백 (mm)</label><input type="number" id="mRight" min="0" max="40" step="0.5" inputmode="decimal"></div>
+    <div class="field" style="flex:0 1 120px"><label for="mBottom">아래 여백 (mm)</label><input type="number" id="mBottom" min="0" max="40" step="0.5" inputmode="decimal"></div>
+    <div class="field" style="flex:0 1 120px"><label for="mLeft">왼쪽 여백 (mm)</label><input type="number" id="mLeft" min="0" max="40" step="0.5" inputmode="decimal"></div>
+    <button type="button" class="ghost" id="marginReset">여백 4mm로 복원</button>
+    <div class="chk"><label><input type="checkbox" id="cutLine"> 재단선(점선) 표시</label></div>
+  </div>
+  <p class="hint" id="printInfo"></p>
+  <div class="infobox" id="fitWarn" hidden></div>
+</section>
+
+<section class="card" id="dataCard">
+  <h2>⑤ 저장 · 백업 · 초기화</h2>
+  <p class="sub">모든 자료는 이 브라우저(localStorage)에만 있습니다. 다른 기기로 옮기거나 브라우저 기록을 지우기 전에 백업하세요.</p>
+  
+
+  <!--DEMO-ONLY-->
+  <div class="lockcard" id="csvCard"><div class="lk-t"><b>CSV 저장 — 품목 목록</b><span class="lk-d">CSV 저장은 정식판 기능입니다(크티 9,000원). UTF-8 BOM과 수식 주입 방어가 들어간 엑셀용 CSV를 내려받습니다.</span></div><button type="button" class="ghost sm" data-lock="csv">CSV 저장</button></div>
+  <div class="lockcard" id="jsonCard"><div class="lk-t"><b>JSON 백업 · 복원</b><span class="lk-d">JSON 백업·복원은 정식판 기능입니다(크티 9,000원).</span></div><button type="button" class="ghost sm" data-lock="json">JSON 백업</button></div>
+  <!--/DEMO-ONLY-->
+  <div class="row" style="margin-top:8px">
+    <button type="button" class="ghost" id="resetBtn">전체 초기화</button>
+    <span class="hint" style="margin:0">두 번 확인합니다.</span>
+  </div>
+  <div class="confirm" id="resetConfirm" hidden>
+    <b>정말 모든 데이터를 지울까요?</b> 저장한 품목·설정·입력값이 모두 삭제됩니다.
+    <div class="row"><button type="button" class="danger" id="resetYes">삭제</button><button type="button" class="ghost" id="resetNo">취소</button></div>
+  </div>
+</section>
+
+<p class="disc" id="discBottom"><b>본 도구는 식품위생법·식품 등의 표시기준을 참고해 라벨 초안을 만드는 보조 도구이며, 실제 표시 기준은 식품유형·제조 방식·유통 경로에 따라 달라질 수 있습니다.</b> 최종 표시 내용은 판매 전 식품안전나라의 최신 표시기준과 해당 지자체 위생과 안내를 확인하세요. 입력한 품목·제조 정보는 이 브라우저(localStorage)에만 저장되며 서버로 전송되지 않습니다.</p>
+</div>
+
+<div id="printRoot">
+  <div class="previewHead no-print"><h2>인쇄 미리보기 (A4 라벨지)</h2><button type="button" class="primary sm" id="printBtn2">A4 인쇄 / PDF 저장</button></div>
+  <div id="sheetHost"></div>
+</div>
+
+<!--DEMO-ONLY-->
+<section id="notify" style="max-width:1156px;margin:18px auto 0;padding:0 12px 44px;font-family:inherit">
+  <div style="border:1px solid #d9e3ee;border-radius:14px;background:#f7fafd;padding:16px;font-family:inherit">
+    <h2 style="font-size:16px;margin:0 0 6px;color:#0f172a">정식판 구매 — 9,000원</h2>
+    <p style="font-size:13px;color:#475569;line-height:1.6;margin:0 0 12px">지금 바로 구매할 수 있습니다. <b>1회 결제 · 평생 사용</b> — 체험판의 모든 제한과 워터마크가 사라집니다.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <a href="https://ctee.kr/item/store/130812" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:10px;background:#0e5b48;color:#fff;font-size:14px;font-weight:800;text-decoration:none">크티에서 구매 — 9,000원 (즉시 다운로드) →</a>
+      <a href="https://code-market.kr/resources/식자재라벨킷-식품-표시사항-알레르기-19종-소비기한-영양성분-a4-라벨-인쇄-웹앱-oi91" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid #c2d0dd;background:#fff;color:#0f172a;font-size:13.5px;font-weight:700;text-decoration:none">코드마켓에서 보기</a>
+    </div>
+    <p style="font-size:12px;color:#64748b;line-height:1.5;margin:10px 0 0">크티: 결제 즉시 다운로드 · 코드마켓: 결제 확인 후 평일 24시간 이내 판매자 전달 · 문의·환불은 판매처 규정 기준입니다.</p>
+  </div>
+</section>
+<script>
+window.__FL_DEMO__ = {
+  maxItems: 2,
+  maxPrint: 4,
+  wm: '체험판 — 식자재라벨킷 정식판 아님',
+  msg: {
+    item: '체험판은 품목 2개까지 저장할 수 있습니다. 정식판(12,000원)은 품목 무제한입니다.',
+    print: '체험판은 한 번에 라벨 4칸까지만 인쇄됩니다. 정식판(12,000원)은 A4 전체 칸을 인쇄합니다.',
+    csv: 'CSV 저장은 정식판 기능입니다(크티 9,000원). 체험판에서는 잠겨 있습니다.',
+    json: 'JSON 백업·복원은 정식판 기능입니다(크티 9,000원).',
+    lock: '정식판 기능입니다(크티 9,000원).'
+  }
+};
+</script>
+<!--/DEMO-ONLY-->
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+var DEMO=true;
+var CFG = window['__FL_DEMO'+'__'] || {};
+var LIM_ITEMS = CFG.maxItems || 1000000;
+var LIM_PRINT = CFG.maxPrint || 1000000;
+var WM = CFG.wm || '';
+var MSG = CFG.msg || {};
+var LS_ITEMS='foodlabel_v1_items', LS_SET='foodlabel_v1_settings', LS_DRAFT='foodlabel_v1_draft';
+
+var ALLERGENS = [
+  {k:'egg', n:'난류', terms:['달걀','계란','난황','난백']},
+  {k:'milk', n:'우유', terms:['우유','버터','치즈','크림','유청','분유']},
+  {k:'buckwheat', n:'메밀', terms:['메밀']},
+  {k:'peanut', n:'땅콩', terms:['땅콩']},
+  {k:'soy', n:'대두', terms:['대두','콩','두부','된장','간장','두유']},
+  {k:'wheat', n:'밀', terms:['밀가루','통밀','소맥분','글루텐','강력분','중력분','박력분']},
+  {k:'mackerel', n:'고등어', terms:['고등어']},
+  {k:'crab', n:'게', terms:['꽃게','대게','홍게','게살','게장']},
+  {k:'shrimp', n:'새우', terms:['새우']},
+  {k:'pork', n:'돼지고기', terms:['돼지고기','돼지']},
+  {k:'peach', n:'복숭아', terms:['복숭아']},
+  {k:'tomato', n:'토마토', terms:['토마토']},
+  {k:'sulfite', n:'아황산류', terms:['아황산','이산화황','메타중아황산']},
+  {k:'walnut', n:'호두', terms:['호두']},
+  {k:'chicken', n:'닭고기', terms:['닭고기','닭']},
+  {k:'beef', n:'쇠고기', terms:['쇠고기','소고기','한우']},
+  {k:'squid', n:'오징어', terms:['오징어']},
+  {k:'shellfish', n:'조개류', terms:['조개','바지락','모시조개','굴','전복','홍합']},
+  {k:'pine', n:'잣', terms:['잣']}
+];
+var NUT_REF = {kcal:2000, carb:324, sugar:100, protein:55, fat:54, sodium:2000};
+var NUT_ROWS = [['kcal','열량','kcal'],['carb','탄수화물','g'],['sugar','당류','g'],['protein','단백질','g'],['fat','지방','g'],['sodium','나트륨','mg']];
+var NUT_KEYS = ['kcal','carb','sugar','protein','fat','sodium'];
+var STORAGE_PRESETS = ['실온 보관 (직사광선 피함)','냉장 보관 (0~10℃)','냉동 보관 (-18℃ 이하)','서늘한 곳 보관'];
+var FORMATS = {
+  a24:{id:'a24', label:'24칸 (3×8)', cols:3, rows:8, cells:24, note:'약 66×33 mm'},
+  a12:{id:'a12', label:'12칸 (2×6)', cols:2, rows:6, cells:12, note:'약 99×45 mm'},
+  a8:{id:'a8', label:'8칸 (2×4)', cols:2, rows:4, cells:8, note:'약 99×68 mm'},
+  big:{id:'big', label:'대형 2×2', cols:2, rows:2, cells:4, note:'약 99×139 mm'}
+};
+var FMT_ORDER = ['a24','a12','a8','big'];
+var CLAIMS = [
+  ['치료','질병 치료'],['예방','질병 예방'],['효능','질병 효능'],['의약','의약품 오인'],['질병','질병 언급'],['항암','질병 언급'],
+  ['혈압','질병 관련'],['혈당','질병 관련'],['당뇨','질병 관련'],['숙취','질병 관련'],['해독','기능 표현'],['면역','기능 표현'],
+  ['감기','질병 언급'],['변비','질병 언급'],['아토피','질병 언급'],['관절','질병 언급'],['다이어트','체중감량 표현'],
+  ['최고','절대적 표현'],['최상','절대적 표현'],['1위','절대적 표현'],['유일','절대적 표현'],['완벽','절대적 표현'],
+  ['100% 천연','절대적 표현'],['무첨가','절대적 표현'],['노화','기능 표현'],['미백','기능 표현'],['키 성장','기능 표현'],
+  ['성장','기능 표현'],['집중력','기능 표현'],['뇌 활성','기능 표현'],['항균','기능 표현'],['살균','기능 표현']
+];
+var DEFAULTS = {fmt:'a24', count:24, mTop:4, mRight:4, mBottom:4, mLeft:4, cutLine:false};
+
+var SAMPLES = [
+  { id:'s1', name:'수제 흑임자 쿠키', foodType:'과자', netContent:'180 g (6개입)', lotNo:'HB-1219',
+    ingredients:'밀가루(밀), 버터(우유), 흑임자(참깨), 설탕, 달걀(난류), 베이킹파우더(대두), 소금',
+    allergens:['egg','milk','soy','wheat'], maker:'한빛베이커리', makerAddr:'서울 송파구 백제고분로 12', seller:'',
+    storage:'실온 보관 (직사광선 피함)', madeDate:'2026-12-19', shelfDays:7,
+    nutritionOn:true, nutrition:{kcal:480, carb:62, sugar:24, protein:7, fat:22, sodium:320},
+    highlight:'흑임자를 듬뿍 넣은 수제 쿠키' },
+  { id:'s2', name:'데리야끼 닭강정', foodType:'양념육 (가열살균제품)', netContent:'300 g', lotNo:'',
+    ingredients:'닭고기(닭고기), 간장(대두, 밀), 설탕, 물엿, 생강, 마늘, 고춧가루, 깨',
+    allergens:['soy','wheat','chicken'], maker:'한빛분식', makerAddr:'서울 송파구 방이동 45-3', seller:'',
+    storage:'냉장 보관 (0~10℃)', madeDate:'2026-12-19', shelfDays:3,
+    nutritionOn:false, nutrition:{kcal:0, carb:0, sugar:0, protein:0, fat:0, sodium:0},
+    highlight:'바삭한 닭강정' }
+];
+
+var $ = function(id){ return document.getElementById(id); };
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function num(v){ var n=parseFloat(String(v==null?'':v).replace(/[^0-9.\-]/g,'')); return isFinite(n)?n:0; }
+function comma(n){ return (n==null||n===''?'':Math.round(Number(n))).toString().replace(/\B(?=(\d{3})+(?!\d))/g,','); }
+function fmtNum(n){ var x=Number(n)||0; if(Math.abs(x-Math.round(x))<1e-9) return comma(x); return String(Math.round(x*100)/100); }
+function clone(o){ return JSON.parse(JSON.stringify(o)); }
+function clampInt(v,lo,hi){ var n=parseInt(v,10); if(!isFinite(n)) return lo; return Math.max(lo,Math.min(hi,n)); }
+var toastTimer=null;
+function toast(msg){
+  var t=$('toast'); if(!t) return;
+  t.textContent=msg; t.className='on';
+  clearTimeout(toastTimer); toastTimer=setTimeout(function(){ t.className=''; }, 3200);
+}
+function loadLS(key,def){ try{ var v=localStorage.getItem(key); return v?JSON.parse(v):def; }catch(e){ return def; } }
+function saveLS(key,val){ try{ localStorage.setItem(key, JSON.stringify(val)); }catch(e){} }
+
+/* ---------------- 날짜 ---------------- */
+function pad(n){ return (n<10?'0':'')+n; }
+function fmtDate(d){ return d.getUTCFullYear()+'-'+pad(d.getUTCMonth()+1)+'-'+pad(d.getUTCDate()); }
+function parseYmd(s){ var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s||'')); if(!m) return null; var d=new Date(Date.UTC(+m[1],+m[2]-1,+m[3])); return (d.getUTCFullYear()===+m[1]&&d.getUTCMonth()===+m[2]-1&&d.getUTCDate()===+m[3])?d:null; }
+function isValidDate(s){ return !!parseYmd(s); }
+function todayStr(){ var n=new Date(); return n.getFullYear()+'-'+pad(n.getMonth()+1)+'-'+pad(n.getDate()); }
+function addDays(d,n){ return new Date(d.getTime()+n*86400000); }
+function dayDiff(a,b){ return Math.round((b.getTime()-a.getTime())/86400000); }
+function fmtDot(ymd){ return String(ymd||'').replace(/-/g,'.'); }
+function useByYmd(d){
+  if(!d || !isValidDate(d.madeDate)) return '';
+  if(d.shelfDays==null || d.shelfDays==='') return '';
+  var days=parseInt(d.shelfDays,10);
+  if(!isFinite(days)) return '';
+  return fmtDate(addDays(parseYmd(d.madeDate), days));
+}
+function useByStr(d){ var y=useByYmd(d); return y ? fmtDot(y)+'까지' : ''; }
+function daysLeft(d){
+  var y=useByYmd(d); if(!y) return null;
+  return dayDiff(parseYmd(todayStr()), parseYmd(y));
+}
+function ddayStr(n){ if(n===null) return ''; if(n>0) return 'D-'+n; if(n===0) return 'D-day'; return 'D+'+(-n)+' 지남'; }
+function dateStamp(){ return todayStr().replace(/-/g,''); }
+
+/* ---------------- 품목 모델 ---------------- */
+function newId(){ return 'itm' + Date.now().toString(36) + Math.floor(Math.random()*46656).toString(36); }
+function blankItem(){
+  return { id:null, name:'', foodType:'', netContent:'', lotNo:'', ingredients:'', allergens:[],
+    maker:'', makerAddr:'', seller:'', storage:STORAGE_PRESETS[0], madeDate:todayStr(), shelfDays:7,
+    nutritionOn:false, nutrition:{kcal:'', carb:'', sugar:'', protein:'', fat:'', sodium:''}, highlight:'' };
+}
+function normItem(o){
+  o = (o && typeof o==='object') ? o : {};
+  var n = blankItem();
+  ['name','foodType','netContent','lotNo','ingredients','maker','makerAddr','seller','storage','highlight'].forEach(function(k){
+    var lim = (k==='ingredients') ? 600 : (k==='name'?60:(k==='highlight'?120:80));
+    n[k] = String(o[k]==null?'':o[k]).slice(0,lim);
+  });
+  if(!n.storage) n.storage='';
+  if(Array.isArray(o.allergens)){
+    var arr=[]; ALLERGENS.forEach(function(a){ if(o.allergens.indexOf(a.k)>=0) arr.push(a.k); });
+    n.allergens=arr;
+  }
+  n.madeDate = isValidDate(o.madeDate) ? o.madeDate : '';
+  if(o.shelfDays===null || o.shelfDays===undefined || o.shelfDays===''){ n.shelfDays = null; }
+  else { var sd=parseInt(o.shelfDays,10); n.shelfDays = isFinite(sd) ? Math.max(0,Math.min(3650,sd)) : null; }
+  n.nutritionOn = !!o.nutritionOn;
+  var nn = (o.nutrition && typeof o.nutrition==='object') ? o.nutrition : {};
+  var out={}; NUT_KEYS.forEach(function(k){ out[k]=Math.max(0,num(nn[k])); });
+  n.nutrition = out;
+  n.id = o.id ? String(o.id).slice(0,40) : null;
+  return n;
+}
+
+function loadState(){
+  var items = loadLS(LS_ITEMS, []);
+  if(!Array.isArray(items)) items=[];
+  var seen={}; var clean=[];
+  items.forEach(function(raw){ var it=normItem(raw); if(!it.name) return; if(!it.id||seen[it.id]) it.id=newId(); seen[it.id]=1; clean.push(it); });
+  items = clean;
+  var st = Object.assign({}, DEFAULTS, loadLS(LS_SET, {}));
+  if(!FORMATS[st.fmt]) st.fmt='a24';
+  st.count = clampInt(st.count, 1, 240);
+  ['mTop','mRight','mBottom','mLeft'].forEach(function(k){ var v=Number(st[k]); st[k]=isFinite(v)?Math.max(0,Math.min(40,Math.round(v*10)/10)):4; });
+  st.cutLine = !!st.cutLine;
+  var draft = loadLS(LS_DRAFT, null);
+  if(!draft || typeof draft!=='object'){ draft = items.length ? clone(items[0]) : blankItem(); }
+  draft = normItem(draft);
+  if(!draft.id && items.length && draft.name===items[0].name){ draft.id = items[0].id; }
+  return { items:items, settings:st, draft:draft };
+}
+var S = loadState();
+
+/* ---------------- 알레르기 · 영양 · 문구 검사 ---------------- */
+function allergenByKey(k){ for(var i=0;i<ALLERGENS.length;i++) if(ALLERGENS[i].k===k) return ALLERGENS[i]; return null; }
+function allergenNames(keys){ var out=[]; ALLERGENS.forEach(function(a){ if(keys && keys.indexOf(a.k)>=0) out.push(a.n); }); return out; }
+function allergenText(keys){ return allergenNames(keys).join(', '); }
+function detectAllergens(text){
+  var t=String(text||''); var out=[];
+  ALLERGENS.forEach(function(a){
+    if(out.indexOf(a.k)>=0) return;
+    for(var i=0;i<a.terms.length;i++){
+      var term=a.terms[i], from=0;
+      while(true){
+        var p=t.indexOf(term, from); if(p<0) break;
+        if(term==='밀가루' && p>0 && t.charAt(p-1)==='메'){ from=p+1; continue; }
+        out.push(a.k); break;
+      }
+      if(out.indexOf(a.k)>=0) break;
+    }
+  });
+  return out;
+}
+function hlIngredients(text, keys){
+  var s = esc(text||'');
+  if(!keys || !keys.length) return s;
+  var terms=[];
+  ALLERGENS.forEach(function(a){ if(keys.indexOf(a.k)>=0){ a.terms.forEach(function(t){ terms.push(esc(t)); }); } });
+  if(!terms.length) return s;
+  terms.sort(function(a,b){ return b.length-a.length; });
+  var seen={}, uniq=[];
+  terms.forEach(function(t){ if(!seen[t]){ seen[t]=1; uniq.push(t); } });
+  var out='', i=0;
+  while(i<s.length){
+    var matched=null;
+    for(var j=0;j<uniq.length;j++){
+      var tm=uniq[j];
+      if(s.substr(i,tm.length)===tm){
+        if(tm==='밀가루' && i>0 && s.charAt(i-1)==='메') continue;
+        matched=tm; break;
+      }
+    }
+    if(matched){ out+='<mark class="algm">'+matched+'</mark>'; i+=matched.length; }
+    else { out+=s.charAt(i); i++; }
+  }
+  return out;
+}
+function nutPctVal(k, v){
+  var ref = NUT_REF[k]; if(!ref) return 0;
+  return Math.round((Number(v)||0)/ref*100);
+}
+function nutParts(d){
+  if(!d || !d.nutritionOn) return [];
+  var nn = d.nutrition || {};
+  var out=[];
+  NUT_ROWS.forEach(function(r){
+    var v = Math.max(0, num(nn[r[0]]));
+    out.push(r[1] + ' ' + fmtNum(v) + ' ' + r[2] + ' (' + nutPctVal(r[0], v) + '%)');
+  });
+  return out;
+}
+function findClaims(d){
+  var text = [(d&&d.name)||'', (d&&d.foodType)||'', (d&&d.highlight)||''].join(' ');
+  var hits=[], kinds=[];
+  CLAIMS.forEach(function(c){
+    if(text.indexOf(c[0])>=0 && hits.indexOf(c[0])<0){ hits.push(c[0]); if(kinds.indexOf(c[1])<0) kinds.push(c[1]); }
+  });
+  return {hits:hits, kinds:kinds};
+}
+
+/* ---------------- 라벨 HTML ---------------- */
+function labelInner(d, withWm){
+  var h=[];
+  var name = (d.name||'').trim() || '제품명 미입력';
+  h.push('<div class="l-name">'+esc(name)+'</div>');
+  var meta=[];
+  if(d.netContent) meta.push('내용량 '+esc(d.netContent));
+  if(d.foodType) meta.push('식품유형 '+esc(d.foodType));
+  if(d.lotNo) meta.push('로트 '+esc(d.lotNo));
+  if(meta.length) h.push('<div class="l-meta">'+meta.join(' · ')+'</div>');
+  var alg = allergenText(d.allergens);
+  if(alg) h.push('<div class="l-alg">알레르기 유발물질: '+esc(alg)+' 함유</div>');
+  if(d.ingredients) h.push('<div class="l-ing"><b>원재료명</b> '+hlIngredients(d.ingredients, d.allergens)+'</div>');
+  var sb=[];
+  var ub = useByStr(d);
+  if(ub) sb.push('<b>소비기한</b> '+esc(ub));
+  if(d.storage) sb.push('<b>보관방법</b> '+esc(d.storage));
+  if(sb.length) h.push('<div class="l-sb">'+sb.join('<br>')+'</div>');
+  var mk=[];
+  if(d.maker) mk.push('제조원 '+esc(d.maker)+(d.makerAddr?' ('+esc(d.makerAddr)+')':''));
+  if(d.seller) mk.push('유통전문판매원 '+esc(d.seller));
+  if(d.madeDate) mk.push('제조일 '+fmtDot(d.madeDate));
+  if(mk.length) h.push('<div class="l-mk">'+mk.join(' · ')+'</div>');
+  if(d.nutritionOn){
+    var parts = nutParts(d);
+    if(parts.length) h.push('<div class="l-nut"><b>영양정보</b>(100 g당) '+esc(parts.join(' · '))+'</div>');
+  }
+  return h.join('');
+}
+function labelCell(d, wm){
+  return '<div class="lbl"><div class="lbl-in">'+labelInner(d,false)+'</div>'+(wm?'<div class="lbl-wm">'+esc(wm)+'</div>':'')+'</div>';
+}
+
+/* ---------------- 폼 동기화 ---------------- */
+function nutEl(k){ return $('nut'+k.charAt(0).toUpperCase()+k.slice(1)); }
+function syncForm(){
+  var d=S.draft;
+  $('itemName').value=d.name||'';
+  $('foodType').value=d.foodType||'';
+  $('netContent').value=d.netContent||'';
+  $('lotNo').value=d.lotNo||'';
+  $('ingredients').value=d.ingredients||'';
+  $('maker').value=d.maker||'';
+  $('makerAddr').value=d.makerAddr||'';
+  $('seller').value=d.seller||'';
+  $('storage').value=d.storage||'';
+  var sel=$('storageSelect'), preset=false;
+  for(var i=0;i<sel.options.length;i++){ if(sel.options[i].value===d.storage && d.storage!=='__custom'){ preset=true; break; } }
+  sel.value = preset ? d.storage : '__custom';
+  $('madeDate').value = isValidDate(d.madeDate) ? d.madeDate : '';
+  $('shelfDays').value = (d.shelfDays==null) ? '' : String(d.shelfDays);
+  $('nutritionOn').checked = !!d.nutritionOn;
+  $('nutBox').hidden = !d.nutritionOn;
+  NUT_KEYS.forEach(function(k){ nutEl(k).value = (d.nutrition && d.nutrition[k]!=='' && d.nutrition[k]!=null) ? String(d.nutrition[k]) : ''; });
+  $('highlight').value = d.highlight||'';
+  var boxes = document.querySelectorAll('#allergenGrid input[name="alg"]');
+  for(var b=0;b<boxes.length;b++){
+    var on = d.allergens.indexOf(boxes[b].value)>=0;
+    boxes[b].checked = on;
+    if(boxes[b].parentNode && boxes[b].parentNode.classList) boxes[b].parentNode.classList.toggle('on', on);
+  }
+  syncSettingsForm();
+}
+function readForm(){
+  var d=S.draft;
+  d.name=$('itemName').value.trim().slice(0,60);
+  d.foodType=$('foodType').value.trim().slice(0,40);
+  d.netContent=$('netContent').value.trim().slice(0,30);
+  d.lotNo=$('lotNo').value.trim().slice(0,30);
+  d.ingredients=$('ingredients').value.slice(0,600);
+  d.maker=$('maker').value.trim().slice(0,60);
+  d.makerAddr=$('makerAddr').value.trim().slice(0,80);
+  d.seller=$('seller').value.trim().slice(0,80);
+  d.storage=$('storage').value.trim().slice(0,80);
+  var boxes = document.querySelectorAll('#allergenGrid input[name="alg"]');
+  var arr=[]; for(var i=0;i<boxes.length;i++){ if(boxes[i].checked) arr.push(boxes[i].value); }
+  d.allergens=arr;
+  d.madeDate = isValidDate($('madeDate').value) ? $('madeDate').value : '';
+  var sv=$('shelfDays').value;
+  if(sv===''){ d.shelfDays=null; }
+  else { var n=parseInt(sv,10); d.shelfDays = isFinite(n) ? Math.max(0,Math.min(3650,n)) : null; }
+  d.nutritionOn = $('nutritionOn').checked;
+  var nn={}; NUT_KEYS.forEach(function(k){ nn[k]=Math.max(0,num(nutEl(k).value)); });
+  d.nutrition=nn;
+  d.highlight=$('highlight').value.trim().slice(0,120);
+}
+function syncSettingsForm(){
+  var st=S.settings;
+  FMT_ORDER.forEach(function(id){ var b=$('fmt_'+id); if(b) b.classList.toggle('on', st.fmt===id); });
+  $('printCount').value = String(st.count);
+  $('mTop').value=String(st.mTop); $('mRight').value=String(st.mRight); $('mBottom').value=String(st.mBottom); $('mLeft').value=String(st.mLeft);
+  $('cutLine').checked = !!st.cutLine;
+}
+function readSettings(){
+  var st=S.settings;
+  st.count = clampInt($('printCount').value, 1, 240);
+  ['mTop','mRight','mBottom','mLeft'].forEach(function(k){ var v=Number($(k).value); st[k]=isFinite(v)?Math.max(0,Math.min(40,Math.round(v*10)/10)):4; });
+  st.cutLine = $('cutLine').checked;
+}
+
+/* ---------------- 렌더 ---------------- */
+function renderLib(){
+  var box=$('libList'); var h='';
+  if(!S.items.length){
+    h='<p class="emptyPv" style="grid-column:1/-1">저장된 품목이 없습니다. ②에서 표시사항을 입력하고 <b>품목 저장</b>을 눌러 보관하세요.</p>';
+  } else {
+    S.items.forEach(function(it){
+      var ub=useByStr(it);
+      var sub=[it.foodType, it.netContent, ub].filter(Boolean).map(esc).join(' · ');
+      h+='<button type="button" class="libitem'+(S.draft.id===it.id?' on':'')+'" data-id="'+esc(it.id)+'"><b>'+esc(it.name)+'</b><span>'+(sub||'—')+'</span></button>';
+    });
+  }
+  box.innerHTML=h;
+  $('libSummary').textContent = '저장한 품목 ' + S.items.length + '개' + (DEMO ? ' (최대 ' + LIM_ITEMS + '개)' : '');
+}
+function renderPreview(){
+  var d=S.draft;
+  var ub=useByStr(d), dl=daysLeft(d);
+  $('useByOut').textContent = ub ? ('소비기한 ' + ub + (dl!==null ? ' (' + ddayStr(dl) + ')' : '')) : '제조일과 보관일수를 입력하면 소비기한이 자동 계산됩니다.';
+  var an = allergenText(d.allergens);
+  $('algOut').textContent = an ? (an + ' 함유') : '—';
+
+  var pctBox=$('nutPct'), nOn=!!d.nutritionOn;
+  pctBox.hidden = !nOn;
+  $('nutBox').hidden = !nOn;
+  if(nOn){
+    var parts=nutParts(d);
+    pctBox.innerHTML = parts.map(function(p){ return '<span>'+esc(p)+'</span>'; }).join(' &nbsp;·&nbsp; ') + '<br><b>1일 영양성분 기준치에 대한 비율</b> — 기준: 열량 2,000 kcal, 탄수화물 324 g, 당류 100 g, 단백질 55 g, 지방 54 g, 나트륨 2,000 mg';
+  } else {
+    pctBox.innerHTML='';
+  }
+
+  var cl=findClaims(d), cb=$('claimsBox');
+  if(cl.hits.length){
+    cb.hidden=false;
+    cb.innerHTML='<b>주의 — 부정·과대광고 소지 표현이 있습니다:</b> ' + esc(cl.hits.join(', ')) +
+      ' <ul><li>식품은 질병의 예방·치료·효능을 표시·광고할 수 없습니다(식품표시광고법 제8조).</li>' +
+      '<li>절대적·과장 표현은 객관적 근거가 없으면 과대광고에 해당할 수 있습니다.</li>' +
+      '<li>포장 강조 문구에서 ‘유통기한’ 대신 ‘소비기한’으로 표기하세요.</li></ul>';
+  } else {
+    cb.hidden=true; cb.innerHTML='';
+  }
+
+  var lv=$('labelPreview');
+  if(!(d.name||'').trim()){
+    lv.innerHTML='<p class="emptyPv">제품명을 입력하면 라벨 미리보기가 나타납니다.</p>';
+  } else {
+    lv.innerHTML='<div class="lbl pv"><div class="lbl-in">'+labelInner(d,false)+'</div></div>';
+  }
+
+  var rows = [
+    ['제품명', !!(d.name||'').trim(), (d.name||'').trim(), '필수'],
+    ['식품유형', !!(d.foodType||'').trim(), (d.foodType||'').trim(), '권장'],
+    ['내용량', !!(d.netContent||'').trim(), (d.netContent||'').trim(), '권장'],
+    ['원재료명', !!(d.ingredients||'').trim(), ((d.ingredients||'').trim().length + '자'), '권장'],
+    ['알레르기 유발물질', d.allergens.length>0, (an ? an+' 함유' : '없음 — 표시하지 않음'), '해당 시'],
+    ['제조원', !!(d.maker||'').trim(), ((d.maker||'').trim() || '미입력'), '권장'],
+    ['보관방법', !!(d.storage||'').trim(), ((d.storage||'').trim() || '미입력'), '권장'],
+    ['소비기한', !!useByYmd(d), (ub || '제조일+보관일수 입력'), '제조일 기준'],
+    ['영양성분', nOn, (nOn ? '100 g당 표시' : '선택 — 해당 시 표시'), '선택']
+  ];
+  $('checkList').innerHTML = rows.map(function(r){
+    var ok = r[1];
+    return '<div class="chkitem '+(ok?'ok':'no')+'"><i>'+(ok?'✓':'!')+'</i><b>'+esc(r[0])+'</b><span>'+esc(r[2])+'</span></div>';
+  }).join('');
+
+  // 보관일수 빠른 선택 칩
+  var chips=document.querySelectorAll('#shelfChips .chipbtn');
+  for(var i=0;i<chips.length;i++){
+    chips[i].classList.toggle('on', d.shelfDays!=null && parseInt(chips[i].getAttribute('data-days'),10)===d.shelfDays);
+  }
+}
+function requestedCount(){
+  var F=FORMATS[S.settings.fmt];
+  var n=clampInt(S.settings.count, 1, 240);
+  return Math.max(1, Math.min(n, F.cells*10));
+}
+function effectiveCount(){
+  var n=requestedCount();
+  if(DEMO) n=Math.min(n, LIM_PRINT);
+  return n;
+}
+function renderSheet(){
+  var d=S.draft, F=FORMATS[S.settings.fmt], host=$('sheetHost');
+  host.innerHTML='';
+  var info=$('printInfo');
+  if(!(d.name||'').trim()){
+    host.innerHTML='<p class="emptyPv">제품명을 입력하면 A4 라벨지 미리보기가 표시됩니다.</p>';
+    info.textContent = F.label + ' · ' + F.cells + '칸/장 · ' + F.note;
+    var fw0=$('fitWarn'); fw0.hidden=true;
+    return;
+  }
+  var count=effectiveCount();
+  var pages=Math.max(1, Math.ceil(count / F.cells));
+  var made=0;
+  var wm = DEMO ? WM : '';
+  for(var p=0;p<pages;p++){
+    var cells=[];
+    for(var c=0;c<F.cells;c++){
+      if(made<count){ cells.push(labelCell(d, wm)); made++; }
+      else cells.push('<div class="lbl empty"></div>');
+    }
+    var wrap=document.createElement('div'); wrap.className='sheetWrap';
+    wrap.innerHTML='<div class="sheet'+(S.settings.cutLine?' cut':'')+'" data-fmt="'+F.id+'" style="--pt:'+S.settings.mTop+'mm;--pr:'+S.settings.mRight+'mm;--pb:'+S.settings.mBottom+'mm;--pl:'+S.settings.mLeft+'mm">'+cells.join('')+'</div>';
+    host.appendChild(wrap);
+  }
+  fitSheets();
+  var notes = [F.label + ' · ' + pages + '장 · 라벨 ' + Math.min(count, F.cells*pages) + '칸', '여백 위 ' + S.settings.mTop + ' / 오 ' + S.settings.mRight + ' / 아래 ' + S.settings.mBottom + ' / 왼 ' + S.settings.mLeft + ' mm'];
+  if(DEMO && requestedCount() > LIM_PRINT) notes.push(MSG.print || '');
+  info.textContent = notes.join(' · ');
+  checkFit();
+}
+function fitSheets(){
+  var wraps=document.querySelectorAll('#sheetHost .sheetWrap');
+  for(var i=0;i<wraps.length;i++){
+    var w=wraps[i], sh=w.querySelector('.sheet'); if(!sh) continue;
+    var W=w.clientWidth; if(!W) continue;
+    var s=Math.min(1, W/(210*96/25.4));
+    w.style.height=(297*96/25.4*s)+'px';
+    sh.style.transform='scale('+s+')';
+  }
+}
+function checkFit(){
+  var fw=$('fitWarn'); if(!fw) return;
+  var first=document.querySelector('#sheetHost .lbl:not(.empty) .lbl-in');
+  if(!first){ fw.hidden=true; return; }
+  var over = first.scrollHeight > first.clientHeight + 2;
+  if(over){
+    fw.hidden=false;
+    fw.textContent='현재 라벨 내용이 칸에 다 들어가지 않습니다. 더 큰 규격(12칸·8칸·대형 2×2)을 고르거나 원재료명을 줄여 주세요.';
+  } else {
+    fw.hidden=true; fw.textContent='';
+  }
+}
+function renderAll(){ renderLib(); renderPreview(); renderSheet(); }
+
+/* ---------------- 저장 ---------------- */
+var saveTimer=null;
+function saveAll(){ saveLS(LS_ITEMS, S.items); saveLS(LS_SET, S.settings); saveLS(LS_DRAFT, S.draft); }
+function saveDraftSoon(){ clearTimeout(saveTimer); saveTimer=setTimeout(function(){ saveLS(LS_DRAFT, S.draft); saveLS(LS_ITEMS, S.items); }, 120); }
+
+function loadDraftObject(obj){
+  S.draft = normItem(clone(obj));
+  syncForm(); syncSettingsForm(); saveAll(); renderAll();
+}
+function selectItem(id){
+  var it=null;
+  for(var i=0;i<S.items.length;i++) if(S.items[i].id===id) it=S.items[i];
+  if(!it) return;
+  loadDraftObject(it);
+}
+
+/* ---------------- 예시 ---------------- */
+function loadSample(){
+  S.items = SAMPLES.map(function(s){ return normItem(clone(s)); });
+  S.draft = normItem(clone(S.items[0]));
+  saveAll(); syncForm(); renderAll();
+  toast('예시 품목 2개를 불러왔습니다 — 수제 흑임자 쿠키 · 데리야끼 닭강정');
+  try{ window.scrollTo(0,0); }catch(e){}
+}
+
+/* ---------------- CSV · JSON ---------------- */
+function csvSafe(v){
+  var s=String(v==null?'':v);
+  if(/^[=+\-@\t\r]/.test(s)) s="'"+s;
+  return '"'+s.replace(/"/g,'""')+'"';
+}
+var CSV_HEAD = ['번호','제품명','식품유형','내용량','원재료명','알레르기 유발물질','제조원','제조원 소재지','유통전문판매원','보관방법','제조일','보관일수(일)','소비기한','로트번호','영양성분','열량(kcal)','탄수화물(g)','당류(g)','단백질(g)','지방(g)','나트륨(mg)','포장 강조 문구'];
+function buildCsv(){
+  var rows=[CSV_HEAD.map(csvSafe).join(',')];
+  S.items.forEach(function(it,i){
+    var nn=it.nutrition||{};
+    var cols=[i+1, it.name, it.foodType, it.netContent, it.ingredients, allergenText(it.allergens), it.maker, it.makerAddr, it.seller,
+      it.storage, it.madeDate, (it.shelfDays==null?'':it.shelfDays), fmtDot(useByYmd(it)), it.lotNo,
+      (it.nutritionOn?'포함':'미포함'),
+      (it.nutritionOn?nn.kcal:''), (it.nutritionOn?nn.carb:''), (it.nutritionOn?nn.sugar:''),
+      (it.nutritionOn?nn.protein:''), (it.nutritionOn?nn.fat:''), (it.nutritionOn?nn.sodium:''), it.highlight];
+    rows.push(cols.map(csvSafe).join(','));
+  });
+  return '\uFEFF' + rows.join('\r\n') + '\r\n';
+}
+function jsonPayload(){
+  var o={app:'foodlabel', v:1, exportedAt:new Date().toISOString(), settings:clone(S.settings), items:clone(S.items)};
+  return o;
+}
+function importJsonText(text){
+  var o; try{ o=JSON.parse(text); }catch(e){ toast('JSON 파일을 읽을 수 없습니다.'); return false; }
+  if(!o || o.app!=='foodlabel' || !Array.isArray(o.items)){ toast('식자재라벨킷 JSON 백업 파일이 아닙니다.'); return false; }
+  var items=[], seen={};
+  o.items.forEach(function(raw){
+    var it=normItem(raw);
+    if(!it.name) return;
+    if(!it.id || seen[it.id]) it.id=newId();
+    seen[it.id]=1;
+    items.push(it);
+  });
+  S.items=items;
+  if(o.settings && FORMATS[o.settings.fmt]){
+    var st=Object.assign({}, DEFAULTS, o.settings);
+    st.fmt=o.settings.fmt;
+    st.count=clampInt(st.count,1,240);
+    ['mTop','mRight','mBottom','mLeft'].forEach(function(k){ var v=Number(st[k]); st[k]=isFinite(v)?Math.max(0,Math.min(40,Math.round(v*10)/10)):4; });
+    st.cutLine=!!st.cutLine;
+    S.settings=st;
+  }
+  S.draft = items.length ? normItem(clone(items[0])) : blankItem();
+  saveAll(); syncForm(); syncSettingsForm(); renderAll();
+  toast('백업을 복원했습니다 — 품목 ' + items.length + '개');
+  return true;
+}
+function downloadText(filename, text, mime){
+  try{
+    var blob=new Blob([text], {type:mime});
+    var url=URL.createObjectURL(blob);
+    var a=document.createElement('a'); a.href=url; a.download=filename; a.style.display='none';
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ try{ document.body.removeChild(a); URL.revokeObjectURL(url); }catch(e){} }, 500);
+  }catch(e){ toast('다운로드를 시작할 수 없습니다.'); }
+}
+function exportCsv(){
+  if(!S.items.length){ toast('저장한 품목이 없습니다. 먼저 품목 저장을 눌러 주세요.'); return; }
+  downloadText('foodlabel_items_'+dateStamp()+'.csv', buildCsv(), 'text/csv;charset=utf-8');
+  toast('CSV를 저장했습니다 — 품목 ' + S.items.length + '개');
+}
+function exportJson(){
+  downloadText('foodlabel_backup_'+dateStamp()+'.json', JSON.stringify(jsonPayload(), null, 1), 'application/json');
+  toast('JSON 백업을 저장했습니다 — 품목 ' + S.items.length + '개');
+}
+
+/* ---------------- 초기화 ---------------- */
+var resetTimer=null;
+function showResetConfirm(){
+  var p=$('resetConfirm'); if(!p) return;
+  p.hidden=false; clearTimeout(resetTimer); resetTimer=setTimeout(function(){ p.hidden=true; }, 6000);
+}
+function doReset(){
+  try{ localStorage.removeItem(LS_ITEMS); localStorage.removeItem(LS_SET); localStorage.removeItem(LS_DRAFT); }catch(e){}
+  S = { items:[], settings:clone(DEFAULTS), draft:blankItem() };
+  syncForm(); syncSettingsForm(); saveAll(); renderAll();
+  var p=$('resetConfirm'); if(p) p.hidden=true;
+  toast('모든 데이터를 지웠습니다.');
+  try{ window.scrollTo(0,0); }catch(e){}
+}
+
+/* ---------------- 액션 ---------------- */
+function saveItem(){
+  readForm();
+  var d=S.draft;
+  if(!(d.name||'').trim()){ toast('제품명을 입력하세요.'); try{$('itemName').focus();}catch(e){} return; }
+  if(!d.id){
+    if(S.items.length >= LIM_ITEMS){ toast(MSG.item || '저장 한도에 도달했습니다.'); return; }
+    d.id = newId();
+    S.items.push(normItem(clone(d)));
+  } else {
+    var idx=-1;
+    for(var i=0;i<S.items.length;i++) if(S.items[i].id===d.id) idx=i;
+    if(idx<0){
+      if(S.items.length >= LIM_ITEMS){ toast(MSG.item || '저장 한도에 도달했습니다.'); return; }
+      S.items.push(normItem(clone(d)));
+    } else {
+      S.items[idx] = normItem(clone(d));
+    }
+  }
+  saveAll(); renderAll();
+  toast('「' + (d.name||'').trim() + '」 품목을 저장했습니다.');
+}
+function newItem(){
+  S.draft = blankItem();
+  syncForm(); saveAll(); renderAll();
+  toast('새 품목 — 값을 입력하고 품목 저장을 누르세요.');
+  try{ $('itemName').focus(); }catch(e){}
+}
+function dupItem(){
+  readForm();
+  var c=normItem(clone(S.draft));
+  c.id=null; c.name=((c.name||'새 품목')+' 복사').slice(0,60);
+  S.draft=c; syncForm(); saveAll(); renderAll();
+  toast('복사본을 만들었습니다 — 수정 후 품목 저장을 누르세요.');
+}
+function delItem(){
+  if(!S.draft.id){ toast('삭제할 저장 품목이 없습니다.'); return; }
+  var nm=$('delName'); if(nm) nm.textContent='「' + (S.draft.name||'') + '」';
+  var p=$('delConfirm'); if(p) p.hidden=false;
+}
+function delYes(){
+  var id=S.draft.id;
+  S.items = S.items.filter(function(it){ return it.id!==id; });
+  S.draft = S.items.length ? normItem(clone(S.items[0])) : blankItem();
+  var p=$('delConfirm'); if(p) p.hidden=true;
+  saveAll(); syncForm(); renderAll();
+  toast('품목을 삭제했습니다.');
+}
+function setFormat(id){
+  if(!FORMATS[id]) return;
+  readSettings();
+  S.settings.fmt=id;
+  S.settings.count=FORMATS[id].cells;
+  syncSettingsForm(); saveAll(); renderSheet();
+  renderPreview();
+}
+function autoAllergens(){
+  readForm();
+  var found=detectAllergens(S.draft.ingredients);
+  if(!found.length){ toast('원재료에서 알레르기 유발물질을 찾지 못했습니다. 직접 체크하세요.'); return; }
+  var merged=S.draft.allergens.slice();
+  found.forEach(function(k){ if(merged.indexOf(k)<0) merged.push(k); });
+  S.draft.allergens=merged;
+  syncForm(); saveAll(); renderAll();
+  toast('원재료에서 ' + allergenText(found) + ' ' + found.length + '종을 찾아 체크했습니다.');
+}
+function clearAllergens(){
+  readForm();
+  S.draft.allergens=[];
+  syncForm(); saveAll(); renderAll();
+  toast('알레르기 체크를 모두 해제했습니다.');
+}
+function doPrint(){
+  readForm(); readSettings();
+  if(!(S.draft.name||'').trim()){ toast('제품명을 먼저 입력하세요.'); try{$('itemName').focus();}catch(e){} return; }
+  renderSheet();
+  if(DEMO && requestedCount() > LIM_PRINT){ toast(MSG.print || ''); }
+  saveAll();
+  try{ window.print(); }catch(e){}
+}
+
+/* ---------------- 이벤트 ---------------- */
+function bind(){
+  // 알레르기 체크박스 19종 생성
+  var grid=$('allergenGrid');
+  grid.innerHTML = ALLERGENS.map(function(a){
+    return '<label class="algchk"><input type="checkbox" name="alg" value="'+a.k+'"><span>'+esc(a.n)+'</span></label>';
+  }).join('');
+
+  $('sampleBtn').addEventListener('click', loadSample);
+  $('newItemBtn').addEventListener('click', newItem);
+  $('dupItemBtn').addEventListener('click', dupItem);
+  $('delItemBtn').addEventListener('click', delItem);
+  $('delYes').addEventListener('click', delYes);
+  $('delNo').addEventListener('click', function(){ $('delConfirm').hidden=true; });
+
+  $('libList').addEventListener('click', function(e){
+    var b = e.target && e.target.closest ? e.target.closest('.libitem') : null;
+    if(!b) return;
+    selectItem(b.getAttribute('data-id'));
+  });
+
+  var editCard=$('editCard');
+  function onEdit(){
+    readForm(); saveDraftSoon(); renderAll();
+  }
+  editCard.addEventListener('input', function(e){
+    if(e && e.target && e.target.id==='storageSelect') return;
+    onEdit();
+  });
+  editCard.addEventListener('change', function(e){
+    if(e && e.target && e.target.id==='storageSelect'){
+      var v=e.target.value;
+      if(v!=='__custom') $('storage').value=v;
+      onEdit(); return;
+    }
+    onEdit();
+  });
+  editCard.addEventListener('click', function(e){
+    var chip = e.target && e.target.closest ? e.target.closest('#shelfChips .chipbtn') : null;
+    if(chip){
+      $('shelfDays').value = chip.getAttribute('data-days');
+      onEdit(); return;
+    }
+    if(e.target && e.target.id==='autoAlgBtn'){ autoAllergens(); return; }
+    if(e.target && e.target.id==='clearAlgBtn'){ clearAllergens(); return; }
+    if(e.target && e.target.id==='saveBtn'){ saveItem(); return; }
+  });
+
+  // 인쇄 설정
+  $('fmtBtns').addEventListener('click', function(e){
+    var b = e.target && e.target.closest ? e.target.closest('.fmtbtn') : null;
+    if(b) setFormat(b.getAttribute('data-fmt'));
+  });
+  ['printCount','mTop','mRight','mBottom','mLeft','cutLine'].forEach(function(id){
+    var el=$(id); if(!el) return;
+    el.addEventListener('input', function(){ readSettings(); saveAll(); renderSheet(); });
+    el.addEventListener('change', function(){ readSettings(); saveAll(); renderSheet(); });
+  });
+  $('fillSheetBtn').addEventListener('click', function(){
+    readSettings();
+    S.settings.count = FORMATS[S.settings.fmt].cells;
+    syncSettingsForm(); saveAll(); renderSheet();
+  });
+  $('marginReset').addEventListener('click', function(){
+    readSettings();
+    S.settings.mTop=4; S.settings.mRight=4; S.settings.mBottom=4; S.settings.mLeft=4;
+    syncSettingsForm(); saveAll(); renderSheet();
+    toast('여백을 4mm로 되돌렸습니다.');
+  });
+  $('printBtn').addEventListener('click', doPrint);
+  $('printBtn2').addEventListener('click', doPrint);
+
+  // 데이터
+  var csvBtn=$('csvBtn'); if(csvBtn) csvBtn.addEventListener('click', exportCsv);
+  var jsonBtn=$('jsonBtn'); if(jsonBtn) jsonBtn.addEventListener('click', exportJson);
+  var jsonFile=$('jsonFile');
+  if(jsonFile) jsonFile.addEventListener('change', function(){
+    var f=jsonFile.files && jsonFile.files[0]; if(!f) return;
+    var fr=new FileReader();
+    fr.onload=function(){ importJsonText(String(fr.result||'')); jsonFile.value=''; };
+    fr.onerror=function(){ toast('파일을 읽을 수 없습니다.'); jsonFile.value=''; };
+    fr.readAsText(f);
+  });
+  document.addEventListener('click', function(e){
+    var el = e.target && e.target.closest ? e.target.closest('[data-lock]') : null;
+    if(el){ toast(MSG[el.getAttribute('data-lock')] || MSG.lock || '잠겨 있습니다.'); }
+  });
+
+  $('resetBtn').addEventListener('click', showResetConfirm);
+  $('resetYes').addEventListener('click', doReset);
+  $('resetNo').addEventListener('click', function(){ $('resetConfirm').hidden=true; });
+
+  var dr=$('demoReset');
+  if(dr) dr.addEventListener('click', function(){
+    try{ localStorage.removeItem(LS_ITEMS); localStorage.removeItem(LS_SET); localStorage.removeItem(LS_DRAFT); }catch(e){}
+    location.reload();
+  });
+
+  var rz=null;
+  window.addEventListener('resize', function(){ clearTimeout(rz); rz=setTimeout(fitSheets, 80); });
+}
+
+/* ---------------- 시작 ---------------- */
+function init(){
+  bind();
+  syncForm();
+  renderAll();
+  window.__FL__ = {
+    isDemo: function(){ return DEMO; },
+    state: function(){ return S; },
+    useBy: function(it){ return useByYmd(it||S.draft); },
+    useByStr: function(it){ return useByStr(it||S.draft); },
+    daysLeft: function(it){ return daysLeft(it||S.draft); },
+    allergenNames: allergenNames,
+    allergenText: allergenText,
+    detectAllergens: detectAllergens,
+    nutPct: function(k,v){ return nutPctVal(k,v); },
+    nutParts: function(d){ return nutParts(d||S.draft); },
+    findClaims: function(d){ return findClaims(d||S.draft); },
+    buildCsv: buildCsv,
+    csvSafe: csvSafe,
+    jsonPayload: jsonPayload,
+    importJsonText: importJsonText,
+    effectiveCount: effectiveCount,
+    formats: function(){ return FORMATS; },
+    samples: function(){ return SAMPLES; }
+  };
+}
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', init);
+else init();
+})();
+
+</script>
+<!--TB-FUNNEL-->
+<section class="tbf" id="tbFunnel" aria-label="정식판 구매 안내">
+<style>
+.tbf{max-width:1120px;margin:18px auto 0;padding:0 12px 8px;font-family:inherit;color:#0f1b2d;line-height:1.6;text-align:left}
+.tbf *{box-sizing:border-box}
+.tbf-card{border:1px solid #d9e3ee;border-radius:16px;background:#ffffff;padding:18px 16px;box-shadow:0 8px 22px rgba(15,27,45,.06)}
+.tbf-kicker{display:inline-block;font-size:12px;font-weight:800;color:#0e5b48;background:#e8f7f0;border:1px solid #bfe3d4;border-radius:999px;padding:4px 10px;margin:0 0 10px}
+.tbf h2{font-size:20px;line-height:1.3;margin:0 0 6px;letter-spacing:-.02em;color:#0f1b2d}
+.tbf-sub{font-size:13.5px;color:#475569;margin:0 0 12px}
+.tbf-trust{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:0;margin:0 0 14px}
+.tbf-trust li{font-size:12.5px;font-weight:700;color:#0f1b2d;background:#f3f7fb;border:1px solid #dbe5f0;border-radius:10px;padding:8px 10px;min-width:0;word-break:keep-all}
+.tbf-cmp{width:100%;border-collapse:collapse;margin:0 0 14px;font-size:12.5px;table-layout:fixed}
+.tbf-cmp th,.tbf-cmp td{border:1px solid #dbe5f0;padding:8px 8px;text-align:left;vertical-align:top;word-break:keep-all;overflow-wrap:anywhere}
+.tbf-cmp thead th{background:#f3f7fb;font-size:12px}
+.tbf-cmp th:first-child{width:24%}
+.tbf-cmp .win{background:#f1fbf6;font-weight:800;color:#0e5b48}
+.tbf-btns{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 8px}
+.tbf-btns a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 18px;border-radius:12px;font-size:14.5px;font-weight:900;text-decoration:none;text-align:center;line-height:1.35}
+.tbf-buy{flex:1 1 260px;background:#0e5b48;color:#ffffff !important}
+.tbf-alt{flex:1 1 160px;border:1px solid #c2d0dd;background:#ffffff;color:#0f1b2d !important}
+.tbf-note{font-size:11.5px;color:#64748b;margin:0}
+.tbf-faq{margin:14px 0 0;border-top:1px dashed #d9e3ee;padding-top:12px}
+.tbf-faq h3{font-size:15px;margin:0 0 6px;color:#0f1b2d}
+.tbf-faq details{border:1px solid #dbe5f0;border-radius:10px;padding:10px 12px;margin:6px 0;background:#fbfdff}
+.tbf-faq summary{font-size:13px;font-weight:800;cursor:pointer;color:#0f1b2d}
+.tbf-faq details p{font-size:12.5px;color:#475569;margin:6px 0 0}
+@media(max-width:600px){.tbf-trust{grid-template-columns:1fr}.tbf h2{font-size:18px}.tbf-cmp{font-size:11.5px}.tbf-cmp th,.tbf-cmp td{padding:6px 6px}}
+#tbSticky{position:fixed;left:0;right:0;bottom:0;z-index:9999;display:none;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid #d9e3ee;box-shadow:0 -6px 18px rgba(15,27,45,.12);font-family:inherit;text-align:left}
+#tbSticky.on{display:block}
+#tbSticky .in{max-width:1120px;margin:0 auto;display:flex;align-items:center;gap:8px}
+#tbSticky .tx{flex:1 1 auto;min-width:0;font-size:12px;line-height:1.35;color:#0f1b2d;font-weight:700;overflow:hidden;text-overflow:ellipsis}
+#tbSticky .tx b{display:block;font-size:13px;color:#0e5b48}
+#tbSticky a.go{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:10px;background:#0e5b48;color:#ffffff !important;font-size:13.5px;font-weight:900;text-decoration:none;white-space:nowrap}
+#tbSticky button.x{flex:0 0 auto;width:36px;height:44px;border:0;background:transparent;color:#64748b;font-size:18px;cursor:pointer}
+@media print{#tbSticky{display:none !important}}
+</style>
+<div class="tbf-card">
+  <span class="tbf-kicker">정식판 9,000원 · 1회 결제 · 평생 사용</span>
+  <h2>식자재라벨킷 정식판 — 체험판에서 확인하셨다면, 이제 제한 없이 쓰세요.</h2>
+  <p class="tbf-sub">설치·회원가입 없이 파일 하나로 동작합니다. 체험판의 모든 제한이 풀리고, 결제 후 바로 내려받아 지금부터 계속 씁니다.</p>
+  <ul class="tbf-trust">
+    <li>✓ 결제 즉시 다운로드 (크티)</li>
+    <li>✓ 1회 결제 · 평생 사용</li>
+    <li>✓ 설치·회원가입 없음</li>
+    <li>✓ 입력 자료 서버 전송 0</li>
+  </ul>
+  <table class="tbf-cmp">
+    <thead><tr><th>비교</th><th>체험판 (무료)</th><th class="win">정식판 (9,000원)</th></tr></thead>
+    <tbody>
+      <tr><td>가격</td><td>0원</td><td class="win">9,000원 · 1회 결제</td></tr>
+      <tr><td>사용 기간</td><td>무제한</td><td class="win">평생 소장 (파일 1개)</td></tr>
+      <tr><td>기능 제한</td><td>일부 제한·체험판 표시</td><td class="win">모든 제한 해제</td></tr>
+      <tr><td>받는 방법</td><td>지금 이 페이지</td><td class="win">크티 결제 즉시 다운로드 · 코드마켓 평일 24시간 이내 전달</td></tr>
+      <tr><td>설치·회원가입</td><td>없음</td><td class="win">없음 (동일)</td></tr>
+    </tbody>
+  </table>
+  <div class="tbf-btns">
+    <a class="tbf-buy" href="https://ctee.kr/item/store/130812" target="_blank" rel="noopener">크티에서 구매 — 9,000원 (즉시 다운로드) →</a>
+    <a class="tbf-alt" href="https://code-market.kr/resources/식자재라벨킷-식품-표시사항-알레르기-19종-소비기한-영양성분-a4-라벨-인쇄-웹앱-oi91" target="_blank" rel="noopener">코드마켓에서 보기</a>
+  </div>
+  <p class="tbf-note">크티: 결제 즉시 다운로드 · 코드마켓: 결제 확인 후 평일 24시간 이내 판매자 전달 · 문의·환불은 판매처 규정 기준입니다.</p>
+  <div class="tbf-faq"><h3>구매 전 자주 묻는 질문</h3><details><summary>정식판은 어떻게 받나요?</summary><p>크티에서는 결제 즉시 다운로드로 받고, 코드마켓에서는 결제 확인 후 평일 24시간 이내에 판매자가 전달합니다. 받은 파일 하나를 브라우저에서 열면 바로 씁니다.</p></details><details><summary>설치나 회원가입이 필요한가요?</summary><p>아니요. 설치·회원가입·로그인 없이 브라우저에서 파일 하나만 열면 됩니다.</p></details><details><summary>어떤 기기에서 쓸 수 있나요?</summary><p>PC·태블릿·휴대폰의 최신 브라우저에서 동작합니다. 현장에서 휴대폰으로 열어 바로 쓸 수 있습니다.</p></details><details><summary>입력한 자료는 서버로 전송되나요?</summary><p>아니요. 모든 계산과 처리는 지금 쓰는 브라우저 안에서만 이루어지고 서버로 전송되지 않습니다.</p></details><details><summary>결제 후 환불·문의는 어떻게 하나요?</summary><p>결제·환불은 판매처(크티·코드마켓)의 규정에 따르며, 상품 문의는 판매처 메시지로 남겨 주세요.</p></details></div>
+</div>
+</section>
+<!--/TB-FUNNEL-->
+
+<!--TB-SIBLINGS-->
+<section class="tbsib" id="siblings" aria-label="함께 쓰는 무료 도구">
+  <h2>함께 쓰는 무료 도구</h2>
+  <p class="tbsib-lead">같이 쓰면 좋은 도구입니다. 모두 설치·회원가입 없이 브라우저에서만 동작하고, 입력 내용은 서버로 전송되지 않습니다.</p>
+  <div class="tbsib-grid">
+    <a class="tbsib-item" href="https://ellootools.com/quotekit-demo/" target="_blank" rel="noopener"><b>견적킷 QuoteKit</b><span>시공·인테리어 견적서 — 원가·마진·부가세·한글 금액과 A4 견적서 PDF</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/launchcheck/" target="_blank" rel="noopener"><b>LaunchCheck</b><span>출시 전 개인정보 처리방침·AI 고지 초안과 점검 결과</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/receiptkit/" target="_blank" rel="noopener"><b>영수증킷 ReceiptKit</b><span>영수증·카드내역을 경비 CSV로 — 계약서 위험 조항도 표시</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/fieldlog/" target="_blank" rel="noopener"><b>현장로그 FieldLog</b><span>현장 사진을 넣으면 사진+설명이 정리된 A4 작업일지 PDF</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/shiftcheck/" target="_blank" rel="noopener"><b>ShiftCheck</b><span>3교대 근무표의 중복·최소 휴식·주휴 위반을 브라우저에서 검사</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/yearend-kit/" target="_blank" rel="noopener"><b>연말정산 서류 취합</b><span>직원별 제출 현황과 독촉 문구 — 주민등록번호·금액 저장 없음</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/bidmargin/" target="_blank" rel="noopener"><b>낙찰계산킷 BidMargin Kit</b><span>경매 입찰 전 실질 총매입원가·취득세·최대 입찰가 계산</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/sellerpick/" target="_blank" rel="noopener"><b>셀러픽킷 SellerPick Kit</b><span>상품명 SEO·썸네일 규격·마진·손익분기 ROAS·상품 CSV 정리</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/datapick/" target="_blank" rel="noopener"><b>데이터픽킷 DataPick Kit</b><span>SEO 점검·표 추출·CSV 병합·PDF 병합과 텍스트 추출</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/orderkit/" target="_blank" rel="noopener"><b>발주변환킷 OrderKit</b><span>의뢰사 주문 표를 5대 택배사 CSV로 — 합포장·수식 방어</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/sessionkit/" target="_blank" rel="noopener"><b>회차킷 SessionKit</b><span>학원·필라테스 수강권 회차·출결·홀딩·미납 관리</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/subtitlekit/" target="_blank" rel="noopener"><b>자막픽킷 SubtitlePick Kit</b><span>SRT·VTT 자막 오류 진단·싱크·줄바꿈·용어 일괄 치환</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/adcheck/" target="_blank" rel="noopener"><b>협찬검수킷 AdCheckKit</b><span>공정위 표시 문구·위험 표현 87종·UTM/QR·해시태그 검수</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/rentkit/" target="_blank" rel="noopener"><b>임대정산킷 RentKit</b><span>호실 계약·관리비 안분·월세 수납·퇴실 정산 — 개인 임대인</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/laborcheck/" target="_blank" rel="noopener"><b>노무계약킷 LaborCheckKit</b><span>주휴·연차·퇴직금·4대보험 실수령·표준근로계약서 A4 인쇄</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/detailcut/" target="_blank" rel="noopener"><b>상세컷킷 DetailCutKit</b><span>상세페이지 긴 이미지 자동 분할·여백 트리밍·용량 최적화</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/clubsplit/" target="_blank" rel="noopener"><b>총무정산킷 ClubSplitKit</b><span>동호회·모임 회비·지출 더치페이·미납 독촉문·A4 정산표</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/lessonroll/" target="_blank" rel="noopener"><b>회차출결킷 LessonRollKit</b><span>공부방·PT·미용실 회차권 차감·보강·재등록 문자</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/freebill/" target="_blank" rel="noopener"><b>프리랜서정산킷 FreeBillKit</b><span>3.3% 원천징수·분할 입금·미수금 독촉·A4 견적서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/sitedoc/" target="_blank" rel="noopener"><b>현장공무킷 SiteDocKit</b><span>작업일보·일용직 노무비(15만 원 공제)·자재검수·A4 사진대지</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/menumargin/" target="_blank" rel="noopener"><b>메뉴마진킷 MenuMarginKit</b><span>카페·음식점 메뉴 원가·배달 수수료 반영 실마진과 목표 마진 역산</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/shiftroster/" target="_blank" rel="noopener"><b>교대근무킷 ShiftRosterKit</b><span>3교대 근무표·주휴·야간·연장수당·4대보험·A4 급여명세서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/receipt2csv/" target="_blank" rel="noopener"><b>Receipt2CSV (EN)</b><span>영수증 사진을 QuickBooks·Xero용 CSV로 바꾸는 글로벌 도구</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/importmargin/" target="_blank" rel="noopener"><b>직구마진킷 ImportMarginKit</b><span>해외구매대행 원가·관세·부가세·마켓 수수료·마진 계산</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/docform/" target="_blank" rel="noopener"><b>서식문서킷 DocFormKit</b><span>재직·경력·퇴직증명서·위임장·차용증·합의서 12종 A4 문서 즉시 인쇄</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/aptadmin/" target="_blank" rel="noopener"><b>단지관리킷 AptAdminKit</b><span>아파트 시설점검·하자보수·장기수선충당금·비교견적·A4 보고서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/revisit/" target="_blank" rel="noopener"><b>예약리콜킷 RevisitKit</b><span>미용실·네일 1인샵 시술 주기 리콜·정액권 잔액·카톡 문구 관리</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/localpdf/" target="_blank" rel="noopener"><b>로컬PDF킷 LocalPDFKit</b><span>PDF 합치기·나누기·회전·워터마크·이미지 PDF — 서버 업로드 0</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/cardnews/" target="_blank" rel="noopener"><b>카드뉴스킷 CardNewsKit</b><span>1080×1080·1080×1350 인스타·블로그 카드뉴스 제작과 PNG·ZIP 저장</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/biztrip/" target="_blank" rel="noopener"><b>출장경비킷 BizTripKit</b><span>출장 유류비·통행료·숙박·식대 정산과 A4 지출결의서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/giftledger/" target="_blank" rel="noopener"><b>경조사맞교환킷 GiftLedgerKit</b><span>축의금·부의금 장부, 사람별 주고받은 내역 검색과 내 행사 정산</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/propbrief/" target="_blank" rel="noopener"><b>부동산브리핑킷 PropBriefKit</b><span>매물 비교·취득세·중개보수·대출 한도·수익률 계산과 A4 매물 브리핑서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/seatplan/" target="_blank" rel="noopener"><b>행사좌석킷 SeatPlanKit</b><span>결혼식·세미나 하객 좌석 배치·정원 초과 경고·A4 좌석 배치도·안내 명단표 인쇄</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/blurkit/" target="_blank" rel="noopener"><b>사진가림킷 PhotoBlurKit</b><span>얼굴·번호판·주소·계좌번호 가림 + EXIF 위치정보 자동 삭제</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/wagereverse/" target="_blank" rel="noopener"><b>인건비역산킷 WageReverseKit</b><span>실수령액에서 세전 월급·사업주 4대보험·퇴직충당금 역산과 A4 인건비 내역서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/careguide/" target="_blank" rel="noopener"><b>시술안내킷 CareGuideKit</b><span>피부·네일·헤어·필라테스 시술 후 주의사항과 재방문 안내문·A4 안내지</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/freightrate/" target="_blank" rel="noopener"><b>운임단가킷 FreightRateKit</b><span>화물·용달·택배 운임·부피중량·팔레트 적재 계산과 A4 운임 견적서</span></a>
+  </div>
+  <style>
+.tbsib{max-width:1120px;margin:22px auto 0;padding:0 12px 40px;font-family:inherit;color:#14212b}
+.tbsib h2{font-size:15px;margin:0 0 6px;color:#14212b}
+.tbsib .tbsib-lead{font-size:12.5px;color:#67788a;line-height:1.6;margin:0 0 10px}
+.tbsib .tbsib-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tbsib a.tbsib-item{display:block;min-width:0;border:1px solid #dce4ec;border-radius:12px;background:#fff;padding:11px 13px;text-decoration:none;color:inherit}
+.tbsib a.tbsib-item:hover,.tbsib a.tbsib-item:focus-visible{border-color:#0f766e}
+.tbsib a.tbsib-item b{display:block;font-size:13.5px;line-height:1.35;color:#14212b}
+.tbsib a.tbsib-item span{display:block;font-size:12px;line-height:1.55;color:#67788a;margin-top:2px}
+@media(max-width:560px){.tbsib .tbsib-grid{grid-template-columns:1fr}}
+</style>
+</section>
+<!--/TB-SIBLINGS-->
+
+
+<div id="tbSticky" role="complementary" aria-label="정식판 구매">
+  <div class="in">
+    <div class="tx">식자재라벨킷 정식판<b>9,000원 · 결제 즉시 다운로드</b></div>
+    <a class="go" href="https://ctee.kr/item/store/130812" target="_blank" rel="noopener">정식판 구매 →</a>
+    <button class="x" type="button" aria-label="닫기">×</button>
+  </div>
+</div>
+<script>
+(function(){
+  try{
+    var bar=document.getElementById('tbSticky'); if(!bar) return;
+    var closed=false;
+    var xb=bar.querySelector('.x'); if(xb) xb.addEventListener('click',function(){closed=true;bar.classList.remove('on');});
+    function vis(el){ if(!el) return false; var r=el.getBoundingClientRect(); return r.top < window.innerHeight && r.bottom > 0; }
+    function upd(){
+      if(closed){return;}
+      var y=window.scrollY||document.documentElement.scrollTop||0;
+      var show=(y>420) && !vis(document.getElementById('tbFunnel')) && !vis(document.getElementById('notify'));
+      if(show) bar.classList.add('on'); else bar.classList.remove('on');
+    }
+    window.addEventListener('scroll',upd,{passive:true});
+    window.addEventListener('resize',upd);
+    upd();
+  }catch(e){}
+})();
+</script>
+<!--/TB-STICKY-->
+
+<!--ELLOO-BRAND-FOOTER-->
+<style>@media print{#ellooBrandFooter{display:none!important}}</style>
+<div id="ellooBrandFooter" style="max-width:1120px;margin:18px auto 0;padding:14px 14px 20px;border-top:1px solid #e2e8f0;color:#64748b;font-family:system-ui,-apple-system,'Malgun Gothic','Apple SD Gothic Neo',sans-serif;font-size:12.5px;line-height:1.7;text-align:center">
+  <b style="color:#0f172a">엘루툴즈 (Elloo Tools)</b> · 공식 사이트 <a href="https://ellootools.com" style="color:#0e5b48;font-weight:700;text-decoration:underline">ellootools.com</a> · 문의 <a href="mailto:ellootools@gmail.com" style="color:#0e5b48;text-decoration:underline">ellootools@gmail.com</a>
+</div>
+<!--/ELLOO-BRAND-FOOTER-->
+</body>
+</html>

@@ -1,0 +1,1537 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>급여명세킷 PayStubKit — 4대보험·간이세액 자동 급여명세서 · 근로기준법 제48조 A4 임금명세서 · 주휴·연장·야간·휴일수당</title>
+<meta name="description" content="소상공인·스타트업·1~10인 사업장용 급여명세서 생성기. 기본급·식대·자가운전보조금(각 월 20만 원 비과세)·연장·야간·휴일수당(통상시급 1.5배·2배)·주휴수당을 계산하고 2026년 4대보험 요율과 근로소득세·지방소득세 간이세액을 자동 공제해 근로기준법 제48조 산출식이 담긴 A4 임금명세서를 인쇄합니다. 급여대장 CSV·JSON 백업. 설치 0·서버 전송 0·외부 CDN 0.">
+<link rel="icon" type="image/webp" href="data:image/webp;base64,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">
+<style>
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#eef2ef;color:#15261f;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;font-size:14px;line-height:1.55}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3{margin:0}
+a{color:#0e5b48}
+.wrap{max-width:1120px;margin:0 auto;padding:0 12px}
+.top{background:linear-gradient(160deg,#0a2d26 0%,#0f5645 55%,#1b7a63 100%);color:#fff;padding:16px 0 18px;margin-bottom:14px}
+.top .wrap{max-width:1120px}
+.brandline{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.brandlogo{width:42px;height:42px;border-radius:12px;background:#fff;display:inline-flex;align-items:center;justify-content:center;padding:2px;flex:0 0 auto;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.brandlogo img.elloo,.elloo{width:36px;height:36px;aspect-ratio:100/100;aspect-ratio:1/1;object-fit:contain;display:block;border-radius:8px}
+.brand{font-size:19px;font-weight:900;letter-spacing:-.01em}
+.branden{font-size:13px;font-weight:700;color:#bfe3d6;letter-spacing:.02em}
+.ver{font-size:11.5px;color:#9cccc0;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:2px 9px}
+.tag-demo{font-size:11.5px;font-weight:800;background:#ffcf5c;color:#3d2a00;border-radius:999px;padding:2px 10px}
+.top h1{font-size:22px;letter-spacing:-.02em;margin:10px 0 6px;line-height:1.3}
+.top .lead{margin:0 0 10px;color:#d9ece5;font-size:13.5px;line-height:1.65;max-width:920px}
+.top .lead b{color:#fff}
+.toprow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.privacy{font-size:12px;color:#b7dbcf;border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:3px 11px}
+.why{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.why>div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:11px;padding:9px 11px}
+.why b{display:block;font-size:12.5px;color:#fff}
+.why span{display:block;font-size:11.5px;color:#c6e0d7;line-height:1.5;margin-top:1px}
+.demo-banner{margin-top:10px;background:rgba(255,207,92,.14);border:1px solid rgba(255,207,92,.55);border-radius:11px;padding:9px 12px;font-size:12.5px;color:#fff3d6;line-height:1.6}
+.demo-banner b{color:#ffe39b}
+.card{background:#fff;border:1px solid #d9e2dd;border-radius:15px;padding:14px 16px 16px;margin:0 0 14px;box-shadow:0 1px 3px rgba(10,45,38,.05)}
+.card h2{font-size:17px;letter-spacing:-.01em;margin-bottom:4px;color:#0a2d26}
+.card .sub{margin:0 0 10px;font-size:12.5px;color:#5a6c64;line-height:1.6}
+.badge{display:inline-block;font-size:11.5px;font-weight:800;background:#e4f0ec;color:#0e5b48;border-radius:999px;padding:1px 9px;vertical-align:middle}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end}
+.row[hidden],.field[hidden]{display:none}
+.field{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1 1 170px;margin-top:6px}
+.field label,.lbl{font-size:12px;font-weight:700;color:#3a4c44}
+input[type=text],input[type=email],input[type=date],input[type=month],input[type=time],input[type=number],select,textarea{width:100%;border:1px solid #c3d1ca;border-radius:9px;padding:8px 10px;font-size:14px;background:#fff;min-height:40px}
+textarea{resize:vertical;line-height:1.6;min-height:54px}
+input:focus,select:focus,textarea:focus{outline:2px solid #1b7a63;outline-offset:-1px;border-color:#1b7a63}
+button{cursor:pointer}
+.primary{background:#0e5b48;color:#fff;border:1px solid #0a4637;border-radius:10px;padding:9px 15px;font-weight:800;min-height:42px}
+.primary:hover{background:#0b4b3b}
+.ghost{background:#fff;color:#0e5b48;border:1px solid #b7cbc2;border-radius:10px;padding:8px 13px;font-weight:700;min-height:40px}
+.ghost:hover{background:#f1f7f4}
+.danger{background:#b0261c;color:#fff;border:1px solid #8f1d15;border-radius:10px;padding:8px 14px;font-weight:800;min-height:40px}
+.sm{padding:6px 11px;min-height:34px;font-size:12.5px;border-radius:9px}
+.btnlike{display:inline-flex;align-items:center;justify-content:center;background:#fff;color:#0e5b48;border:1px solid #b7cbc2;border-radius:10px;padding:8px 13px;font-weight:700;min-height:40px;cursor:pointer;font-size:13px}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hint{font-size:12px;color:#5a6c64;line-height:1.55}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chipbtn{border:1px solid #b7cbc2;background:#f4f9f6;color:#0e5b48;border-radius:999px;padding:6px 13px;font-weight:800;font-size:12.5px;min-height:34px}
+.vlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.vempty{border:1px dashed #c6d5ce;border-radius:12px;padding:14px;text-align:center;color:#62736b;font-size:12.5px;margin-top:8px;grid-column:1/-1}
+.ccard{border:1px solid #d5e1db;border-radius:12px;padding:10px 12px;background:#f9fcfb;min-width:0}
+.ccard.active{border-color:#1b7a63;box-shadow:0 0 0 2px rgba(27,122,99,.15);background:#f3faf6}
+.ccard .chead{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.ccard .chead b{font-size:14.5px;font-weight:900;color:#0a2d26;letter-spacing:-.01em}
+.ccard .cmeta{font-size:12px;color:#51637a;line-height:1.55;margin-top:3px;word-break:keep-all}
+.ccard .cact{display:flex;gap:5px;margin-top:7px;flex-wrap:wrap}
+.ccard .cact button{padding:4px 9px;min-height:30px;font-size:11.5px;border-radius:8px}
+.kpi{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:4px 0 8px}
+.kpi>div{border:1px solid #d9e3dd;border-radius:12px;padding:9px 11px;background:#f8fbf9;min-width:0}
+.kpi b{display:block;font-size:11.5px;font-weight:800;color:#5a6c64}
+.kpi strong{display:block;font-size:16.5px;font-weight:900;letter-spacing:-.02em;color:#0a2d26;line-height:1.3;white-space:nowrap}
+.kpi span{display:block;font-size:11.5px;color:#5a6c64;line-height:1.4;word-break:keep-all}
+.kpi .k-paid{background:#eef8f1;border-color:#bfe0cb}.kpi .k-paid strong{color:#12693c}
+.kpi .k-warn{background:#fff8e8;border-color:#ecd9a4}.kpi .k-warn strong{color:#7a5a00}
+.kpi .k-bad{background:#fdf0ee;border-color:#eab7b0}.kpi .k-bad strong{color:#9b1c12}
+.kpi .k-blue{background:#eef3fb;border-color:#c5d4ea}.kpi .k-blue strong{color:#1c3f73}
+.costgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:6px 0 4px}
+.costgrid>div{border:1px solid #d9e3dd;border-radius:11px;padding:8px 10px;background:#f8fbf9}
+.costgrid b{display:block;font-size:11.5px;color:#5a6c64;font-weight:800}
+.costgrid strong{display:block;font-size:14.5px;font-weight:900;color:#0a2d26;white-space:nowrap}
+.costgrid span{display:block;font-size:11px;color:#5a6c64;line-height:1.4}
+.ledgerwrap{overflow-x:auto;margin-top:8px;border:1px solid #dde6e1;border-radius:11px}
+table.ledger{width:100%;border-collapse:collapse;font-size:12.5px;min-width:680px}
+table.ledger th{background:#f1f7f4;color:#0e5b48;font-weight:800;text-align:left;padding:8px 8px;border-bottom:1px solid #d2e0d9;white-space:nowrap}
+table.ledger td{padding:7px 8px;border-bottom:1px solid #e6ede9;vertical-align:middle}
+table.ledger tr:last-child td{border-bottom:0}
+table.ledger td.num,table.ledger th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+table.ledger td.mid{white-space:nowrap}
+table.ledger tfoot td{background:#f1f7f4;font-weight:800;border-top:1px solid #c8dbd2}
+table.ledger tr.tot td{background:#f1f7f4;font-weight:800}
+table.book{min-width:1200px}
+table.book td,table.book th{padding:6px 7px;font-size:12px}
+.minihead{display:block;font-size:12.5px;font-weight:800;color:#0e5b48;margin:12px 0 4px}
+.infobox{margin-top:8px;background:#fff8e5;border:1px solid #ead9a4;border-radius:10px;padding:8px 11px;font-size:12.5px;color:#6a5208;line-height:1.6}
+.infobox.bad{background:#fdf0ee;border-color:#eab7b0;color:#8a1f15}
+.infobox.ok{background:#eef8f2;border-color:#b9dfc8;color:#175a34}
+.alertbox{margin-top:8px;display:flex;flex-direction:column;gap:6px}
+.alert{border:1px solid #d9e3dd;border-radius:10px;padding:8px 11px;font-size:12.5px;line-height:1.55;background:#f6faf8;color:#2a4038}
+.alert.ok{background:#eef8f2;border-color:#b9dfc8;color:#175a34}
+.alert.warn{background:#fff8e5;border-color:#ead9a4;color:#6a5208}
+.alert.bad{background:#fdf0ee;border-color:#eab7b0;color:#8a1f15}
+.alert.info{background:#eef3fb;border-color:#c5d4ea;color:#1c3f73}
+.confirm{margin-top:10px;background:#fdf3f1;border:1px solid #eab7b0;border-radius:11px;padding:10px 12px;font-size:13px;color:#7c1b12}
+.confirm .row{margin-top:6px}
+.lockcard{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;border:1px dashed #cdd9d3;border-radius:11px;padding:9px 12px;margin-top:8px;background:#f8faf9}
+.lockcard .lk-t b{display:block;font-size:13px;color:#0a2d26}
+.lockcard .lk-d{display:block;font-size:12px;color:#62736b;line-height:1.5}
+.netbox{margin-top:10px;border:1px solid #b9dfc8;background:#eef8f2;border-radius:12px;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.netbox b{display:block;font-size:12.5px;color:#175a34;font-weight:800}
+.netbox strong{font-size:21px;font-weight:900;letter-spacing:-.02em;color:#0e5b48;font-variant-numeric:tabular-nums}
+.netbox span{display:block;font-size:12px;color:#3f6457;line-height:1.5}
+.icard{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;border:1px solid #d9e3dd;border-radius:11px;padding:8px 11px;margin-top:6px;background:#f9fcfb;font-size:12.5px}
+.icard .ic-main b{font-size:13px;color:#0a2d26}
+.icard .ic-main span{color:#3a4c44;margin-left:6px}
+.icard .ic-main small{display:block;color:#62736b;font-size:11.5px;margin-top:2px}
+.icard button{padding:4px 9px;min-height:30px;font-size:11.5px;border-radius:8px}
+.disc{max-width:1120px;margin:-2px auto 22px;padding:0 14px;font-size:11.5px;color:#5a6c64;line-height:1.65}
+.disc b{color:#33463e}
+#printRoot{margin:0 auto 30px;max-width:1120px;padding:0 12px}
+.previewHead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 0 8px}
+.previewHead h2{font-size:17px;color:#0a2d26}
+#sheetHost{display:flex;flex-direction:column;gap:10px;align-items:center}
+.sheetWrap{width:100%;overflow-x:auto;display:flex;justify-content:center}
+.sheet{width:210mm;min-height:297mm;background:#fff;color:#111;box-sizing:border-box;padding:10mm 10mm 9mm;position:relative;box-shadow:0 2px 10px rgba(15,30,60,.14);font-family:-apple-system,"Malgun Gothic","Noto Sans KR",sans-serif;font-size:8pt;line-height:1.4;flex:0 0 auto}
+.sh-top{display:flex;justify-content:space-between;align-items:flex-start;gap:4mm;border-bottom:2px solid #0a2d26;padding-bottom:1.4mm}
+.sh-title{font-size:17pt;font-weight:900;letter-spacing:.02em;color:#0a2d26;line-height:1.2}
+.sh-sub{font-size:6.6pt;color:#444;margin-top:0.8mm;line-height:1.45}
+.sh-formno{font-size:6.4pt;color:#555;text-align:right;line-height:1.5;white-space:nowrap}
+.sh-info{display:grid;grid-template-columns:repeat(4,1fr);gap:0.9mm 1.8mm;margin:1.6mm 0 1.8mm}
+.sh-info div{border:1px solid #999;border-radius:0.8mm;padding:0.8mm 1.3mm;min-height:7.6mm;background:#fafafa}
+.sh-info b{display:block;font-size:6pt;color:#555;font-weight:700}
+.sh-info span{display:block;font-size:7.3pt;font-weight:800;color:#111;line-height:1.3;word-break:break-all}
+.sh-tbl{width:100%;border-collapse:collapse;font-size:6.7pt;table-layout:fixed}
+.sh-tbl th{border:1px solid #666;background:#e6e6e6;padding:0.6mm 0.5mm;font-weight:800;text-align:center;line-height:1.25;word-break:keep-all}
+.sh-tbl td{border:1px solid #888;padding:0.6mm 0.9mm;vertical-align:middle;word-break:break-all;overflow-wrap:anywhere;line-height:1.3}
+.sh-tbl td.r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sh-tbl td.c{text-align:center;white-space:nowrap}
+.sh-tbl tfoot td{background:#f1f1f1;font-weight:800}
+.sh-tbl .w-item{width:36mm}
+.sh-tbl .w-amt{width:24mm}
+.sh-sec{margin-top:2mm;border:1px solid #444;border-radius:0.8mm;padding:1.2mm 1.6mm}
+.sh-sec h3{font-size:7.8pt;font-weight:900;margin:0 0 0.8mm;color:#0a2d26}
+.sh-sumline{font-size:6.9pt;line-height:1.55;color:#111}
+.sh-sumline b{font-weight:800}
+.sh-net{margin-top:2mm;border:1.4px solid #0a2d26;border-radius:0.8mm;padding:1.6mm 2mm;display:flex;align-items:center;justify-content:space-between;gap:3mm;background:#f6faf8}
+.sh-net .sh-net-l{font-size:7.2pt;font-weight:800;color:#0a2d26}
+.sh-net .sh-net-r{text-align:right}
+.sh-net strong{font-size:14pt;font-weight:900;color:#0a2d26;letter-spacing:.01em;font-variant-numeric:tabular-nums}
+.sh-net .sh-net-h{font-size:6.6pt;color:#444}
+.sh-note{margin-top:1.8mm;font-size:6pt;color:#444;line-height:1.5;border-top:1px dashed #888;padding-top:0.9mm}
+.sh-wm{position:absolute;left:0;right:0;top:45%;text-align:center;font-size:30pt;font-weight:900;color:rgba(176,32,22,.2);transform:rotate(-28deg);pointer-events:none;letter-spacing:.04em;font-family:-apple-system,"Malgun Gothic",sans-serif;white-space:nowrap}
+.pwm{display:none}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:#0a2d26;color:#fff;padding:9px 16px;border-radius:999px;font-size:13px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;z-index:999;max-width:92vw;text-align:center;box-shadow:0 6px 18px rgba(10,20,40,.3)}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.tbsib{max-width:1120px;margin:22px auto 0;padding:0 12px 40px;font-family:inherit;color:#14212b}
+.tbsib h2{font-size:15px;margin:0 0 6px;color:#14212b}
+.tbsib .tbsib-lead{font-size:12.5px;color:#67788a;line-height:1.6;margin:0 0 10px}
+.tbsib .tbsib-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tbsib a.tbsib-item{display:block;min-width:0;border:1px solid #dce4ec;border-radius:12px;background:#fff;padding:11px 13px;text-decoration:none;color:inherit}
+.tbsib a.tbsib-item:hover,.tbsib a.tbsib-item:focus-visible{border-color:#0e5b48}
+.tbsib a.tbsib-item b{display:block;font-size:13.5px;line-height:1.35;color:#14212b}
+.tbsib a.tbsib-item span{display:block;font-size:12px;line-height:1.55;color:#67788a;margin-top:2px}
+@media (max-width:900px){
+  .why{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kpi{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .costgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .vlist{grid-template-columns:1fr}
+}
+@media (max-width:620px){
+  .top h1{font-size:18px}
+  .card{padding:12px 12px 14px}
+  .tbsib .tbsib-grid{grid-template-columns:1fr}
+  .field{flex:1 1 100%}
+  .row .field[style]{flex:1 1 100% !important}
+  .kpi{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .costgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sheetWrap{justify-content:flex-start}
+  .netbox strong{font-size:18px}
+}
+@media print{
+  @page{size:A4;margin:0}
+  html,body{background:#fff !important}
+  body > *:not(#printRoot){display:none !important}
+  #printRoot{display:block !important;max-width:none;margin:0;padding:0}
+  #printRoot .no-print{display:none !important}
+  #sheetHost{display:block}
+  .sheetWrap{display:block;overflow:visible;width:auto;margin:0;break-after:page}
+  .sheetWrap:last-child{break-after:auto}
+  .sheet{width:210mm;min-height:290mm;margin:0;box-shadow:none;border:0;transform:none}
+  .sheet .sh-wm{display:none}
+  .pwm{display:block;position:fixed;left:0;right:0;top:46%;text-align:center;font-size:30pt;font-weight:900;color:rgba(176,32,22,.22);transform:rotate(-28deg);pointer-events:none;z-index:99;letter-spacing:.04em;font-family:-apple-system,"Malgun Gothic",sans-serif;white-space:nowrap}
+}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="wrap">
+    <div class="brandline">
+      <span class="brandlogo"><img class="elloo" id="ellooImg" src="data:image/webp;base64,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" width="36" height="36" alt="엘루 Elloo 로고"></span>
+      <span class="brand">급여명세킷</span>
+      <span class="branden">PayStubKit</span>
+      <span class="ver">v1.0 · 4대보험·간이세액 자동 급여명세서 · 근로기준법 제48조</span>
+      <!--DEMO-ONLY--><span class="tag-demo">체험판</span><!--/DEMO-ONLY-->
+    </div>
+    <h1>직원 한 명당 30초, 근로기준법 제48조 급여명세서</h1>
+    <p class="lead">기본급·식대·자가운전보조금(각 월 20만 원 비과세)에 <b>연장·야간·휴일수당(통상시급 1.5배·2배)</b>과 <b>주휴수당</b>을 더하고, <b>2026년 4대보험 요율</b>(국민연금 4.75% · 건강보험 3.595% · 장기요양 건강보험료의 13.14% · 고용보험 0.9%)과 <b>근로소득세·지방소득세 간이세액</b>을 자동 공제해 <b>산출식·계산방법이 적힌 A4 임금명세서</b>를 인쇄합니다. 급여대장 CSV·JSON 백업까지. 설치 0 · 서버 전송 0 · 이 브라우저에서만 저장.</p>
+    <div class="toprow">
+      <span class="privacy">설치 0 · 회원가입 0 · 서버 전송 0 · 입력 내용은 이 브라우저(localStorage)에만</span>
+      <button class="ghost sm" id="sampleBtn" type="button">예시 불러오기</button>
+    </div>
+    <div class="why">
+      <div><b>2026년 4대보험 자동 공제</b><span>국민연금 4.75% · 건강보험 3.595% · 장기요양 13.14% · 고용보험 0.9%</span></div>
+      <div><b>수당 자동 계산</b><span>연장 1.5배 · 야간 1.5배 · 휴일 8시간 이내 1.5배·초과 2배 · 주휴수당</span></div>
+      <div><b>간이세액 자동</b><span>근로소득공제·인적공제·연금공제·근로소득세액공제 → 원천세 + 지방소득세 10%</span></div>
+      <div><b>제48조 A4 임금명세서</b><span>구성항목별 금액·계산방법, 공제 항목별 금액·계산방법 기재 · 직원별 1쪽 인쇄</span></div>
+    </div>
+    <!--DEMO-ONLY-->
+    <div class="demo-banner" id="demoBanner"><b>체험판 안내</b> — 체험판은 <b>직원 2명</b>·<b>급여명세서 4건</b>까지 저장할 수 있고, 인쇄물에 <b>워터마크</b>가 표시되며, <b>급여대장 CSV·JSON 백업</b>이 잠깁니다. <b>정식판(크티 9,000원 · 1회 결제)</b>은 직원·명세서 무제한, 워터마크 0, CSV·JSON 백업을 제공합니다. <button class="sm ghost" id="demoReset" type="button">처음부터 시작</button><a href="https://ctee.kr/item/store/130827" target="_blank" rel="noopener" style="display:inline-block;margin-left:8px;font-weight:800;text-decoration:underline;white-space:nowrap;color:#0e5b48">정식판 구매 — 9,000원 →</a></div>
+    <!--/DEMO-ONLY-->
+  </div>
+</header>
+
+<section class="card" id="settingsCard">
+  <h2>⓪ 사업장 정보 · 귀속연월</h2>
+  <p class="sub">임금명세서 머리말에 찍히는 사업장 정보입니다. <b>근로기준법 제48조</b>에 따라 사용자는 임금을 지급할 때 임금의 구성항목별 금액·계산방법과 공제 항목별 금액·계산방법을 적은 임금명세서를 근로자에게 교부해야 합니다.</p>
+  <div class="row">
+    <div class="field" style="flex:2 1 240px"><label for="sCompany">사업장명 (상호)</label><input type="text" id="sCompany" maxlength="80" placeholder="예: 한결스튜디오" autocomplete="off"></div>
+    <div class="field" style="flex:1 1 160px"><label for="sBizNo">사업자등록번호</label><input type="text" id="sBizNo" maxlength="20" placeholder="123-45-67890" autocomplete="off"></div>
+    <div class="field" style="flex:1 1 130px"><label for="sCeo">대표자</label><input type="text" id="sCeo" maxlength="40" placeholder="박지훈" autocomplete="off"></div>
+  </div>
+  <div class="row">
+    <div class="field" style="flex:2 1 300px"><label for="sAddr">주소</label><input type="text" id="sAddr" maxlength="120" placeholder="서울특별시 송파구 올림픽로 100, 3층" autocomplete="off"></div>
+    <div class="field" style="flex:1 1 150px"><label for="sTel">연락처</label><input type="text" id="sTel" maxlength="30" placeholder="02-555-0100" autocomplete="off"></div>
+    <div class="field" style="flex:0 1 150px"><label for="sMonth">귀속연월</label><input type="month" id="sMonth"></div>
+    <div class="field" style="flex:0 1 150px"><label for="sPayDay">지급일</label><input type="text" id="sPayDay" maxlength="30" placeholder="매월 25일" autocomplete="off"></div>
+  </div>
+  <div class="infobox" id="settingsHint">귀속연월과 지급일은 급여명세서·급여대장·CSV 파일명에 반영됩니다. 입력은 즉시 이 브라우저(localStorage)에 저장되며 외부로 전송되지 않습니다.</div>
+</section>
+
+<section class="card" id="empCard">
+  <h2>① 직원 목록 <span class="badge" id="empCount">0명</span></h2>
+  <p class="sub">직원 카드를 선택해 ②에서 급여 조건을 입력하면 ③ 계산·④ 급여명세서·⑤ 급여대장에 바로 반영됩니다. 카드의 <b>실지급</b>은 공제 후 실제 지급액입니다.</p>
+  <div class="row">
+    <button type="button" class="primary" id="empNewBtn">＋ 새 직원</button>
+    <span class="hint" id="empHint">직원 이름·사번·직책·입사일은 임금명세서에 그대로 찍힙니다.</span>
+  </div>
+  <div class="vlist" id="empList"></div>
+</section>
+
+<section class="card" id="payCard">
+  <h2>② 직원 급여 조건 · 지급 항목 <span class="badge">입력 즉시 자동 저장</span></h2>
+  <p class="sub"><b>통상시급</b>은 월급제는 월 기본급 ÷ 209시간(주 40시간 기준), 시급제는 입력한 시급입니다. <b>연장근로</b>는 통상시급 × 1.5, <b>야간근로</b>(22시~06시)는 통상시급 × 1.5, <b>휴일근로</b>는 8시간 이내 1.5배·8시간 초과분 2배로 계산합니다. 연장과 야간이 겹치는 시간은 [야간근로 시간]에 따로 적지 마세요(연장 1.5배에 야간 가산 0.5배를 더해 2배).</p>
+  <div class="row">
+    <div class="field" style="flex:1 1 180px"><label for="eName">성명 (필수)</label><input type="text" id="eName" maxlength="40" placeholder="예: 김민지" autocomplete="off"></div>
+    <div class="field" style="flex:0 1 120px"><label for="eEmpNo">사번</label><input type="text" id="eEmpNo" maxlength="20" placeholder="EMP-001" autocomplete="off"></div>
+    <div class="field" style="flex:1 1 140px"><label for="ePosition">직책 · 부서</label><input type="text" id="ePosition" maxlength="40" placeholder="예: 사원 · 디자인팀" autocomplete="off"></div>
+    <div class="field" style="flex:0 1 150px"><label for="eHireDate">입사일</label><input type="date" id="eHireDate"></div>
+    <div class="field" style="flex:0 1 120px"><label for="eFamilyCount">공제대상 가족 수 (본인 포함)</label><input type="number" id="eFamilyCount" min="1" max="11" step="1" inputmode="numeric"></div>
+  </div>
+  <div class="row">
+    <div class="field" style="flex:0 1 200px"><label for="eWorkType">고용형태</label><select id="eWorkType"><option value="monthly">월급제 (월 기본급)</option><option value="hourly">시급제 (시급 × 근로시간)</option></select></div>
+    <div class="field" style="flex:0 1 150px"><label for="eWeeklyHours">주 소정근로시간 (시간)</label><input type="number" id="eWeeklyHours" min="0" max="60" step="0.5" inputmode="decimal"></div>
+    <div class="field" id="baseRow" style="flex:1 1 200px"><label for="eBasePay">월 기본급 (원)</label><input type="number" id="eBasePay" min="0" step="10000" inputmode="numeric" placeholder="3200000"></div>
+    <div class="field" id="hourlyRow" style="flex:1 1 200px" hidden><label for="eHourlyWage">시급 (원)</label><input type="number" id="eHourlyWage" min="0" step="10" inputmode="numeric" placeholder="12000"></div>
+    <div class="field" style="flex:2 1 260px"><label class="lbl">통상시급 · 주휴수당</label><span class="hint" id="hourlyHint">—</span></div>
+  </div>
+  <div class="row">
+    <div class="field" style="flex:1 1 180px"><label for="eMealAllow">식대 (월, 원) — 비과세 20만 원 한도</label><input type="number" id="eMealAllow" min="0" step="10000" inputmode="numeric" placeholder="200000"></div>
+    <div class="field" style="flex:1 1 180px"><label for="eCarAllow">자가운전보조금 (월, 원) — 비과세 20만 원 한도</label><input type="number" id="eCarAllow" min="0" step="10000" inputmode="numeric" placeholder="0"></div>
+    <div class="field" style="flex:1 1 180px"><label for="eOtherPay">기타 수당 (월, 원, 과세)</label><input type="number" id="eOtherPay" min="0" step="10000" inputmode="numeric" placeholder="0"></div>
+  </div>
+  <div class="row">
+    <div class="field" style="flex:1 1 150px"><label for="eOvertime">연장근로 시간 (월, 1.5배)</label><input type="number" id="eOvertime" min="0" max="744" step="0.5" inputmode="decimal" placeholder="0"></div>
+    <div class="field" style="flex:1 1 150px"><label for="eNight">야간근로 시간 (월, 22~06시, 1.5배)</label><input type="number" id="eNight" min="0" max="744" step="0.5" inputmode="decimal" placeholder="0"></div>
+    <div class="field" style="flex:1 1 150px"><label for="eHoliday">휴일근로 시간 (월, 8h 초과 2배)</label><input type="number" id="eHoliday" min="0" max="744" step="0.5" inputmode="decimal" placeholder="0"></div>
+    <div class="field" style="flex:2 1 260px"><label for="eMemo">메모</label><input type="text" id="eMemo" maxlength="150" placeholder="예: 12월 연장 12시간 · 식대 20만" autocomplete="off"></div>
+  </div>
+  <div class="infobox" id="payHint">식대와 자가운전보조금은 각각 월 20만 원까지 비과세이고, 초과분은 과세 대상 급여(4대보험·간이세액 기준)에 포함됩니다. 자가운전보조금 비과세는 종업원 소유 차량을 사용하고 상시 출장 등 요건을 갖춘 경우에 한정되므로 사업장 상황에 맞게 입력하세요. 주휴수당은 주 15시간 이상 근무 시 주 소정근로시간 ÷ 40 × 8시간으로 계산합니다(월급제는 기본급에 포함).</div>
+</section>
+
+<section class="card" id="calcCard">
+  <h2>③ 급여 계산 결과 <span class="badge">2026년 요율 · 실시간 자동</span></h2>
+  <p class="sub">과세 대상 급여(지급 합계 − 비과세)를 기준으로 4대보험과 간이세액을 계산합니다. 4대보험은 10원 미만 절사, 국민연금은 기준소득월액 상·하한(2026.7~2027.6: 월 410만~659만 원)을 적용합니다.</p>
+  <div class="kpi" id="kpi"></div>
+  <div class="infobox" id="calcHint"></div>
+  <b class="minihead">지급 항목 — 금액과 산출식·계산방법</b>
+  <div class="ledgerwrap">
+    <table class="ledger" id="payTable" style="min-width:700px">
+      <thead><tr><th style="width:170px">항목</th><th class="num" style="width:130px">금액 (원)</th><th>산출식 · 계산방법</th></tr></thead>
+      <tbody id="payBody"></tbody>
+    </table>
+  </div>
+  <b class="minihead">공제 항목 — 금액과 산출식·계산방법</b>
+  <div class="ledgerwrap">
+    <table class="ledger" id="dedTable" style="min-width:700px">
+      <thead><tr><th style="width:170px">항목</th><th class="num" style="width:130px">금액 (원)</th><th>산출식 · 계산방법</th></tr></thead>
+      <tbody id="dedBody"></tbody>
+    </table>
+  </div>
+  <div class="netbox" id="netBox"></div>
+  <div class="infobox" id="taxNote"></div>
+</section>
+
+<section class="card" id="sheetCard">
+  <h2>④ A4 급여명세서 인쇄 (근로기준법 제48조 임금명세서)</h2>
+  <p class="sub">직원마다 <b>A4 한 장</b>으로 임금의 구성항목별 금액·계산방법과 공제 항목별 금액·계산방법을 인쇄합니다. 인쇄 대화상자에서 용지 A4·여백 없음·배율 100%로 인쇄하거나 ‘PDF로 저장’을 고르세요. 아래 미리보기는 직원 순서대로 1쪽씩 이어집니다.</p>
+  <div class="row">
+    <button type="button" class="primary" id="printBtn">A4 급여명세서 인쇄 / PDF 저장</button>
+    <span class="hint" id="printInfo"></span>
+  </div>
+  <div class="infobox" id="fitWarn" hidden></div>
+  <ul class="hint" style="margin:8px 0 0;padding-left:18px">
+    <li>임금명세서에는 근로기준법 제48조에 따라 <b>임금의 구성항목별 금액, 계산방법, 공제 항목별 금액과 계산방법</b>이 모두 적힙니다.</li>
+    <li>교부 확인(근로자 서명)란을 두어 임금명세서 교부 사실을 남길 수 있습니다.</li>
+  </ul>
+</section>
+
+<section class="card" id="bookCard">
+  <h2>⑤ 이번 달 급여대장 · 명세서 발행 <span class="badge" id="issueCount">발행 0건</span></h2>
+  <p class="sub">귀속연월의 전체 직원 급여대장입니다. [이번 달 급여명세서 발행]을 누르면 지금 계산된 금액으로 직원별 명세서 발행 기록이 남고, 다시 누르면 같은 달의 기록을 최신 금액으로 갱신합니다.</p>
+  <div class="costgrid" id="bookKpi"></div>
+  <div class="ledgerwrap">
+    <table class="ledger book" id="bookTable">
+      <thead><tr>
+        <th>사번</th><th>성명</th><th>직책</th><th>고용형태</th>
+        <th class="num">지급 합계</th><th class="num">비과세</th><th class="num">과세 대상</th>
+        <th class="num">국민연금</th><th class="num">건강보험</th><th class="num">장기요양</th><th class="num">고용보험</th>
+        <th class="num">근로소득세</th><th class="num">지방소득세</th><th class="num">공제 합계</th><th class="num">실지급액</th>
+      </tr></thead>
+      <tbody id="bookBody"></tbody>
+      <tfoot id="bookFoot"></tfoot>
+    </table>
+  </div>
+  <div class="row" style="margin-top:10px">
+    <button type="button" class="primary" id="issueBtn">이번 달 급여명세서 발행</button>
+    <span class="hint" id="issueHint">발행 기록은 이 브라우저(localStorage)에만 저장됩니다.</span>
+  </div>
+  <div id="issueList"></div>
+</section>
+
+<section class="card" id="dataCard">
+  <h2>⑥ 저장 · 백업 · 초기화</h2>
+  <p class="sub">모든 자료는 이 브라우저(localStorage)에만 있습니다. 다른 기기로 옮기거나 브라우저 기록을 지우기 전에 백업하세요. CSV는 UTF-8 BOM과 수식 주입 방어가 들어간 엑셀용 급여대장 파일로 내려받습니다.</p>
+  
+
+  <!--DEMO-ONLY-->
+  <div class="lockcard" id="csvCard"><div class="lk-t"><b>급여대장 CSV</b><span class="lk-d">급여대장 CSV 저장은 정식판 기능입니다(크티 9,000원). 귀속연월의 전체 직원 지급·공제·실지급액과 합계를 내려받습니다.</span></div><button type="button" class="ghost sm" data-lock="csv">급여대장 CSV 저장</button></div>
+  <div class="lockcard" id="jsonCard"><div class="lk-t"><b>JSON 백업 · 복원</b><span class="lk-d">JSON 백업·복원은 정식판 기능입니다(크티 9,000원).</span></div><button type="button" class="ghost sm" data-lock="json">JSON 백업</button></div>
+  <!--/DEMO-ONLY-->
+  <div class="row" style="margin-top:10px">
+    <button type="button" class="ghost" id="resetBtn">전체 초기화</button>
+    <span class="hint" style="margin:0">두 번 확인합니다.</span>
+  </div>
+  <div class="confirm" id="resetConfirm" hidden>
+    <b>정말 모든 데이터를 지울까요?</b> 사업장 정보·직원·발행 기록이 모두 삭제됩니다.
+    <div class="row"><button type="button" class="danger" id="resetYes">삭제</button><button type="button" class="ghost" id="resetNo">취소</button></div>
+  </div>
+</section>
+
+<p class="disc" id="discBottom"><b>이 도구는 급여명세서 작성을 돕는 참고용 계산 도구이며 법률·세무 자문이 아닙니다.</b> 4대보험 요율은 2026년 기준(국민연금 4.75% · 건강보험 3.595% · 장기요양 건강보험료의 13.14% · 고용보험 0.9%)이고, 실제 고지 금액은 국민연금공단·국민건강보험공단·근로복지공단 고지서를 확인하세요. 근로소득세는 국세청 간이세액표의 산식을 단순화한 추정치이므로 정확한 원천징수세액은 국세청 간이세액표와 세무대리인 확인을 받으세요. 산재보험·고용안정·직업능력개발 사업 보험료 등 사업주 부담은 참고로만 표시합니다. 화면의 사업장·직원 이름과 금액은 모두 예시이며 실제와 무관합니다. 입력한 내용은 이 브라우저(localStorage)에만 저장되며 서버로 전송되지 않습니다.</p>
+</div>
+
+<div id="printRoot">
+  <div class="previewHead no-print"><h2>A4 급여명세서 미리보기 (직원별 1쪽)</h2><button type="button" class="primary sm" id="printBtn2">A4 급여명세서 인쇄 / PDF 저장</button></div>
+  <div id="sheetHost"></div>
+  <!--DEMO-ONLY--><div class="pwm" aria-hidden="true">체험판 — 급여명세킷 정식판 아님</div><!--/DEMO-ONLY-->
+</div>
+
+<!--DEMO-ONLY-->
+<section id="notify" style="max-width:1120px;margin:18px auto 0;padding:0 12px 44px;font-family:inherit">
+  <div style="border:1px solid #d9e3ee;border-radius:14px;background:#f7fafd;padding:16px;font-family:inherit">
+    <h2 style="font-size:16px;margin:0 0 6px;color:#0f172a">정식판 구매 — 9,000원</h2>
+    <p style="font-size:13px;color:#475569;line-height:1.6;margin:0 0 12px">지금 바로 구매할 수 있습니다. <b>1회 결제 · 평생 사용</b> — 체험판의 모든 제한과 워터마크가 사라집니다.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <a href="https://ctee.kr/item/store/130827" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:10px;background:#0e5b48;color:#fff;font-size:14px;font-weight:800;text-decoration:none">크티에서 구매 — 9,000원 (즉시 다운로드) →</a>
+      <a href="https://code-market.kr/resources/급여명세킷-4대보험-간이세액-자동-급여명세서-주휴-연장-야간-휴일수당-a4-임금명세서-급여대장-csv-26cu" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid #c2d0dd;background:#fff;color:#0f172a;font-size:13.5px;font-weight:700;text-decoration:none">코드마켓에서 보기</a>
+    </div>
+    <p style="font-size:12px;color:#64748b;line-height:1.5;margin:10px 0 0">크티: 결제 즉시 다운로드 · 코드마켓: 결제 확인 후 평일 24시간 이내 판매자 전달 · 문의·환불은 판매처 규정 기준입니다.</p>
+  </div>
+</section>
+<script>
+window.__PS_DEMO__ = {
+  maxEmployees: 2,
+  maxIssues: 4,
+  lockLabel: '체험판 잠금',
+  wm: '체험판 — 급여명세킷 정식판 아님',
+  msg: {
+    employees: '체험판은 직원을 2명까지 저장할 수 있습니다. 정식판(12,000원)은 무제한입니다.',
+    issues: '체험판은 급여명세서를 4건까지 발행할 수 있습니다. 정식판(12,000원)은 무제한입니다.',
+    csv: '급여대장 CSV 저장은 정식판 기능입니다(크티 9,000원). 체험판에서는 잠겨 있습니다.',
+    json: 'JSON 백업·복원은 정식판 기능입니다(크티 9,000원).',
+    lock: '정식판 기능입니다(크티 9,000원).'
+  }
+};
+</script>
+<!--/DEMO-ONLY-->
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* 급여명세킷 PayStubKit v1.0 — 단일 HTML, 서버 전송 0, localStorage 저장 */
+(function(){
+'use strict';
+var DEMO = true;
+var CFG = window['__PS_DEMO'+'__'] || {};
+var LIM_EMP = CFG.maxEmployees || 99999;
+var LIM_ISSUES = CFG.maxIssues || 99999;
+var WM = CFG.wm || '';
+var MSG = CFG.msg || {};
+var LS_SET = 'paystub_v1_settings';
+var LS_EMP = 'paystub_v1_employees';
+var LS_ACTIVE = 'paystub_v1_active';
+var LS_ISSUES = 'paystub_v1_issues';
+var TODAY_OVERRIDE = null;
+
+/* 2026년 요율 (근로자 부담) — 국민연금법·건강보험법·고용보험법 2026.1.1 시행 */
+var RATES = {
+  pension: 0.0475,
+  health: 0.03595,
+  ltcRatio: 0.1314,
+  employment: 0.009,
+  employmentEmployer: 0.0115,
+  pensionCap: 6590000,
+  pensionFloor: 410000
+};
+var MEAL_LIMIT = 200000;
+var CAR_LIMIT = 200000;
+var MONTHLY_HOURS = 209;
+var WEEKS = 4.3452;
+var MIN_WEEK_HOURS = 15;
+var HOLIDAY_PREF_HOURS = 8;
+var WORK_TYPES = { monthly: '월급제', hourly: '시급제' };
+
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
+function pad2(n){ return (n < 10 ? '0' : '') + n; }
+function num(n){ var v = Math.round(Number(n) || 0); return String(v).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+function fmtH(v){ v = Number(v) || 0; return String(Math.round(v * 100) / 100); }
+function toInt(v){
+  if (v == null) return 0;
+  var s = String(v).replace(/[,\s원₩]/g, '');
+  if (!s) return 0;
+  var n = parseFloat(s);
+  if (!isFinite(n)) return 0;
+  return Math.trunc(n);
+}
+function toNum(v){
+  if (v == null) return 0;
+  var s = String(v).replace(/[,\s]/g, '');
+  if (!s) return 0;
+  var n = parseFloat(s);
+  return isFinite(n) ? n : 0;
+}
+function floor10(x){ x = Number(x) || 0; return Math.floor(x / 10 + 1e-9) * 10; }
+function isYmd(s){
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(String(s || ''))) return false;
+  var p = String(s).split('-');
+  var d = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2]));
+  return d.getUTCFullYear() === +p[0] && d.getUTCMonth() === +p[1] - 1 && d.getUTCDate() === +p[2];
+}
+function isMonth(s){ return /^\d{4}-(0[1-9]|1[0-2])$/.test(String(s || '')); }
+function todayYmd(){
+  if (TODAY_OVERRIDE) return TODAY_OVERRIDE;
+  var d = new Date();
+  return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+}
+function setToday(ymd){
+  if (ymd && isYmd(ymd)) TODAY_OVERRIDE = ymd; else TODAY_OVERRIDE = null;
+  return todayYmd();
+}
+function toKrwWords(n){
+  n = Math.round(Math.abs(Number(n) || 0));
+  if (n === 0) return '영';
+  var DIG = ['', '일', '이', '삼', '사', '오', '육', '칠', '팔', '구'];
+  var UNIT = ['천', '백', '십', ''];
+  var BIG = ['', '만', '억', '조', '경'];
+  var parts = [], i = 0;
+  while (n > 0) {
+    var c = n % 10000;
+    if (c > 0) {
+      var d = [Math.floor(c / 1000) % 10, Math.floor(c / 100) % 10, Math.floor(c / 10) % 10, c % 10];
+      var s = '';
+      for (var j = 0; j < 4; j++) {
+        if (!d[j]) continue;
+        if (d[j] === 1 && j < 3) s += UNIT[j]; else s += DIG[d[j]] + UNIT[j];
+      }
+      parts.unshift(s + BIG[i]);
+    }
+    n = Math.floor(n / 10000);
+    i++;
+  }
+  return parts.join('');
+}
+
+/* ================= 상태 · 정규화 ================= */
+function defaultSettings(){
+  return { company: '', bizNo: '', ceo: '', addr: '', tel: '', month: todayYmd().slice(0, 7), payDay: '' };
+}
+function defaultEmployee(){
+  return {
+    id: '', name: '', empNo: '', position: '', hireDate: '', familyCount: 1, workType: 'monthly',
+    basePay: 0, hourlyWage: 0, weeklyHours: 40, mealAllow: 0, carAllow: 0, otherPay: 0,
+    overtimeHours: 0, nightHours: 0, holidayHours: 0, memo: ''
+  };
+}
+function normalizeSettings(s){
+  s = (s && typeof s === 'object') ? s : {};
+  var d = defaultSettings();
+  ['company', 'bizNo', 'ceo', 'addr', 'tel', 'payDay'].forEach(function(k){
+    if (typeof s[k] === 'string') d[k] = s[k].slice(0, k === 'addr' ? 120 : 80);
+  });
+  if (isMonth(s.month)) d.month = s.month;
+  return d;
+}
+function normalizeEmployee(e, i){
+  var d = defaultEmployee();
+  e = (e && typeof e === 'object') ? e : {};
+  d.id = (typeof e.id === 'string' && e.id) ? e.id.slice(0, 40) : ('e' + (i + 1));
+  ['name', 'empNo', 'position', 'memo'].forEach(function(k){
+    if (typeof e[k] === 'string') d[k] = e[k].slice(0, k === 'memo' ? 150 : 40);
+  });
+  d.hireDate = isYmd(e.hireDate) ? e.hireDate : '';
+  d.familyCount = Math.min(11, Math.max(1, Math.round(toNum(e.familyCount) || 1)));
+  d.workType = (e.workType === 'hourly') ? 'hourly' : 'monthly';
+  d.basePay = Math.max(0, toInt(e.basePay));
+  d.hourlyWage = Math.max(0, toInt(e.hourlyWage));
+  d.weeklyHours = Math.min(60, Math.max(0, Math.round(toNum(e.weeklyHours) * 100) / 100));
+  d.mealAllow = Math.max(0, toInt(e.mealAllow));
+  d.carAllow = Math.max(0, toInt(e.carAllow));
+  d.otherPay = Math.max(0, toInt(e.otherPay));
+  d.overtimeHours = Math.min(744, Math.max(0, Math.round(toNum(e.overtimeHours) * 100) / 100));
+  d.nightHours = Math.min(744, Math.max(0, Math.round(toNum(e.nightHours) * 100) / 100));
+  d.holidayHours = Math.min(744, Math.max(0, Math.round(toNum(e.holidayHours) * 100) / 100));
+  return d;
+}
+function normalizeEmployees(arr){
+  if (!Array.isArray(arr)) return [];
+  var out = [], seen = {};
+  arr.forEach(function(e, i){
+    if (!e || typeof e !== 'object') return;
+    var n = normalizeEmployee(e, i);
+    if (seen[n.id]) n.id = n.id + '_' + i;
+    seen[n.id] = 1;
+    out.push(n);
+  });
+  return out;
+}
+function normalizeIssue(it, i){
+  it = (it && typeof it === 'object') ? it : {};
+  return {
+    id: (typeof it.id === 'string' && it.id) ? it.id.slice(0, 40) : ('is' + (i + 1)),
+    month: isMonth(it.month) ? it.month : '',
+    employeeId: String(it.employeeId == null ? '' : it.employeeId).slice(0, 40),
+    name: String(it.name == null ? '' : it.name).slice(0, 40),
+    empNo: String(it.empNo == null ? '' : it.empNo).slice(0, 20),
+    position: String(it.position == null ? '' : it.position).slice(0, 40),
+    grossPay: Math.max(0, toInt(it.grossPay)),
+    totalDeduction: Math.max(0, toInt(it.totalDeduction)),
+    netPay: Math.max(0, toInt(it.netPay)),
+    issuedAt: isYmd(it.issuedAt) ? it.issuedAt : '',
+    createdAt: Math.max(0, toInt(it.createdAt))
+  };
+}
+function normalizeIssues(arr){
+  if (!Array.isArray(arr)) return [];
+  var out = [], seen = {};
+  arr.forEach(function(it, i){
+    if (!it || typeof it !== 'object') return;
+    var n = normalizeIssue(it, i);
+    if (!n.month) return;
+    if (seen[n.id]) n.id = n.id + '_' + i;
+    seen[n.id] = 1;
+    out.push(n);
+  });
+  return out;
+}
+
+var S = { settings: defaultSettings(), employees: [], activeId: '', issues: [] };
+var delEmpId = null, delEmpTimer = null;
+var toastTimer = null, sampleArmed = false, sampleTimer = null;
+var _deferT = null;
+
+function activeEmployee(){
+  for (var i = 0; i < S.employees.length; i++) if (S.employees[i].id === S.activeId) return S.employees[i];
+  if (!S.employees.length) S.employees.push(normalizeEmployee({ id: 'e1' }, 0));
+  S.activeId = S.employees[0].id;
+  return S.employees[0];
+}
+function saveSettings(){ try { localStorage.setItem(LS_SET, JSON.stringify(S.settings)); } catch(e){} }
+function saveEmployees(){ try { localStorage.setItem(LS_EMP, JSON.stringify(S.employees)); } catch(e){} }
+function saveActive(){ try { localStorage.setItem(LS_ACTIVE, S.activeId || ''); } catch(e){} }
+function saveIssues(){ try { localStorage.setItem(LS_ISSUES, JSON.stringify(S.issues)); } catch(e){} }
+function saveAll(){ saveSettings(); saveEmployees(); saveActive(); saveIssues(); }
+function loadState(){
+  var settings = defaultSettings();
+  try { var s = localStorage.getItem(LS_SET); if (s) settings = normalizeSettings(JSON.parse(s)); } catch(e){ settings = defaultSettings(); }
+  var emps = [];
+  try { var a = localStorage.getItem(LS_EMP); if (a) emps = normalizeEmployees(JSON.parse(a)); } catch(e){ emps = []; }
+  if (DEMO && emps.length > LIM_EMP) emps = emps.slice(0, LIM_EMP);
+  if (!emps.length) emps = [ normalizeEmployee({ id: 'e1' }, 0) ];
+  var issues = [];
+  try { var b = localStorage.getItem(LS_ISSUES); if (b) issues = normalizeIssues(JSON.parse(b)); } catch(e){ issues = []; }
+  if (DEMO && issues.length > LIM_ISSUES) issues = issues.slice(0, LIM_ISSUES);
+  var aid = '';
+  try { aid = localStorage.getItem(LS_ACTIVE) || ''; } catch(e){}
+  if (!aid || !emps.some(function(x){ return x.id === aid; })) aid = emps[0].id;
+  S = { settings: settings, employees: emps, activeId: aid, issues: issues };
+}
+
+/* ================= 계산 ================= */
+function holidayHoursOf(weekly){
+  weekly = Number(weekly) || 0;
+  if (weekly < MIN_WEEK_HOURS) return 0;
+  return Math.min(weekly, 40) / 40 * 8;
+}
+function earnedDeduction(annual){
+  annual = Math.max(0, Number(annual) || 0);
+  var d;
+  if (annual <= 5000000) d = annual * 0.7;
+  else if (annual <= 15000000) d = 3500000 + (annual - 5000000) * 0.4;
+  else if (annual <= 45000000) d = 7500000 + (annual - 15000000) * 0.15;
+  else if (annual <= 100000000) d = 12000000 + (annual - 45000000) * 0.05;
+  else d = 14750000 + (annual - 100000000) * 0.02;
+  if (d > 20000000) d = 20000000;
+  if (d < 0) d = 0;
+  return Math.round(d);
+}
+function bracketTax(base){
+  base = Number(base) || 0;
+  if (base <= 0) return 0;
+  if (base <= 14000000) return base * 0.06;
+  if (base <= 50000000) return 840000 + (base - 14000000) * 0.15;
+  if (base <= 88000000) return 6240000 + (base - 50000000) * 0.24;
+  if (base <= 150000000) return 15360000 + (base - 88000000) * 0.35;
+  if (base <= 300000000) return 37060000 + (base - 150000000) * 0.38;
+  if (base <= 500000000) return 94060000 + (base - 300000000) * 0.4;
+  if (base <= 1000000000) return 174060000 + (base - 500000000) * 0.42;
+  return 384060000 + (base - 1000000000) * 0.45;
+}
+function earnedTaxCredit(calcTax, annual){
+  calcTax = Number(calcTax) || 0;
+  annual = Number(annual) || 0;
+  var cr;
+  if (calcTax <= 1300000) cr = calcTax * 0.55;
+  else cr = 715000 + (calcTax - 1300000) * 0.3;
+  var cap;
+  if (annual <= 33000000) cap = 740000;
+  else if (annual <= 70000000) cap = 660000;
+  else if (annual <= 120000000) cap = 500000;
+  else cap = 200000;
+  return Math.min(cr, cap);
+}
+function taxDetail(taxableMonthly, familyCount, pensionMonthly){
+  var annual = Math.max(0, Math.round(Number(taxableMonthly) || 0)) * 12;
+  var fam = Math.max(1, Math.min(11, Math.round(Number(familyCount) || 1)));
+  var earned = earnedDeduction(annual);
+  var personal = 1500000 * fam;
+  var pensionDed = Math.max(0, Math.round(Number(pensionMonthly) || 0)) * 12;
+  var std = 130000;
+  var base = Math.max(0, Math.floor(annual - earned - personal - pensionDed - std));
+  var calcTax = bracketTax(base);
+  var credit = earnedTaxCredit(calcTax, annual);
+  var finalTax = Math.max(0, calcTax - credit);
+  var monthly = Math.floor(finalTax / 12 / 10 + 1e-9) * 10;
+  return { annual: annual, family: fam, earned: earned, personal: personal, pensionDed: pensionDed, std: std, base: base, calcTax: calcTax, credit: credit, finalTax: finalTax, monthly: monthly };
+}
+function estimateIncomeTax(taxableMonthly, familyCount, pensionMonthly){
+  return taxDetail(taxableMonthly, familyCount, pensionMonthly).monthly;
+}
+function calcEmployee(e){
+  var weekly = Math.max(0, Math.min(60, toNum(e.weeklyHours)));
+  var holHours = holidayHoursOf(weekly);
+  var isHourly = (e.workType === 'hourly');
+  var hourly, basePay;
+  if (isHourly) {
+    hourly = Math.max(0, toInt(e.hourlyWage));
+    basePay = Math.round(hourly * weekly * WEEKS);
+  } else {
+    basePay = Math.max(0, toInt(e.basePay));
+    hourly = basePay / MONTHLY_HOURS;
+  }
+  var weeklyPayCalc = Math.round(hourly * holHours * WEEKS);
+  var weeklyPay = isHourly ? weeklyPayCalc : 0;
+  var otH = Math.max(0, toNum(e.overtimeHours));
+  var nightH = Math.max(0, toNum(e.nightHours));
+  var holH = Math.max(0, toNum(e.holidayHours));
+  var overtimePay = Math.round(hourly * 1.5 * otH);
+  var nightPay = Math.round(hourly * 1.5 * nightH);
+  var holidayPay = Math.round(hourly * 1.5 * Math.min(holH, HOLIDAY_PREF_HOURS) + hourly * 2 * Math.max(0, holH - HOLIDAY_PREF_HOURS));
+  var mealAllow = Math.max(0, toInt(e.mealAllow));
+  var carAllow = Math.max(0, toInt(e.carAllow));
+  var otherPay = Math.max(0, toInt(e.otherPay));
+  var mealNonTax = Math.min(mealAllow, MEAL_LIMIT);
+  var carNonTax = Math.min(carAllow, CAR_LIMIT);
+  var mealTaxable = mealAllow - mealNonTax;
+  var carTaxable = carAllow - carNonTax;
+  var grossPay = basePay + weeklyPay + overtimePay + nightPay + holidayPay + mealAllow + carAllow + otherPay;
+  var nonTaxTotal = mealNonTax + carNonTax;
+  var taxablePay = grossPay - nonTaxTotal;
+  var pensionBase = 0, pension = 0, health = 0, ltc = 0, employment = 0;
+  if (taxablePay > 0) {
+    pensionBase = Math.min(Math.max(taxablePay, RATES.pensionFloor), RATES.pensionCap);
+    pension = floor10(pensionBase * RATES.pension);
+    health = floor10(taxablePay * RATES.health);
+    ltc = floor10(health * RATES.ltcRatio);
+    employment = floor10(taxablePay * RATES.employment);
+  }
+  var insTotal = pension + health + ltc + employment;
+  var fam = Math.max(1, Math.min(11, Math.round(toNum(e.familyCount) || 1)));
+  var td = taxDetail(taxablePay, fam, pension);
+  var incomeTax = td.monthly;
+  var localTax = floor10(incomeTax * 0.1);
+  var taxTotal = incomeTax + localTax;
+  var totalDeduction = insTotal + taxTotal;
+  var netPay = grossPay - totalDeduction;
+  var employer = {
+    pension: pensionBase > 0 ? floor10(pensionBase * RATES.pension) : 0,
+    health: taxablePay > 0 ? floor10(taxablePay * RATES.health) : 0,
+    ltc: 0, employment: 0, total: 0
+  };
+  employer.ltc = floor10(employer.health * RATES.ltcRatio);
+  employer.employment = taxablePay > 0 ? floor10(taxablePay * RATES.employmentEmployer) : 0;
+  employer.total = employer.pension + employer.health + employer.ltc + employer.employment;
+  return {
+    workType: e.workType, isHourly: isHourly, weeklyHours: weekly, holidayHours: holHours,
+    hourlyWage: hourly, hourlyWageRound: Math.round(hourly),
+    basePay: basePay, weeklyPayCalc: weeklyPayCalc, weeklyPay: weeklyPay,
+    overtimeHours: otH, nightHours: nightH, holidayHoursDone: holH,
+    overtimePay: overtimePay, nightPay: nightPay, holidayPay: holidayPay,
+    mealAllow: mealAllow, mealNonTax: mealNonTax, mealTaxable: mealTaxable,
+    carAllow: carAllow, carNonTax: carNonTax, carTaxable: carTaxable, otherPay: otherPay,
+    grossPay: grossPay, nonTaxTotal: nonTaxTotal, taxablePay: taxablePay,
+    pensionBase: pensionBase, pension: pension, health: health, ltc: ltc, employment: employment,
+    insTotal: insTotal, familyCount: fam, td: td, incomeTax: incomeTax, localTax: localTax, taxTotal: taxTotal,
+    totalDeduction: totalDeduction, netPay: netPay, employer: employer
+  };
+}
+
+/* ================= 예시 ================= */
+function sampleState(){
+  return {
+    settings: { company: '한결스튜디오', bizNo: '123-45-67890', ceo: '박지훈', addr: '서울특별시 송파구 올림픽로 100, 3층', tel: '02-555-0100', month: '2026-12', payDay: '매월 25일' },
+    employees: [
+      { id: 'e1', name: '김민지', empNo: 'EMP-001', position: '사원 · 디자인팀', hireDate: '2024-03-02', familyCount: 1, workType: 'monthly',
+        basePay: 3200000, hourlyWage: 0, weeklyHours: 40, mealAllow: 200000, carAllow: 0, otherPay: 0,
+        overtimeHours: 12, nightHours: 0, holidayHours: 0, memo: '12월 연장 12시간 · 식대 20만 원' },
+      { id: 'e2', name: '박서준', empNo: 'EMP-002', position: '주방팀', hireDate: '2025-06-16', familyCount: 2, workType: 'hourly',
+        basePay: 0, hourlyWage: 12000, weeklyHours: 25, mealAllow: 100000, carAllow: 0, otherPay: 0,
+        overtimeHours: 6, nightHours: 0, holidayHours: 0, memo: '주 25시간 시급제 · 주휴수당 포함' },
+      { id: 'e3', name: '이하늘', empNo: 'EMP-003', position: '매니저 · 운영팀', hireDate: '2023-01-09', familyCount: 3, workType: 'monthly',
+        basePay: 4500000, hourlyWage: 0, weeklyHours: 40, mealAllow: 300000, carAllow: 200000, otherPay: 0,
+        overtimeHours: 10, nightHours: 4, holidayHours: 10, memo: '식대 30만(초과 10만 과세) · 자가운전 20만 · 휴일 10시간' }
+    ],
+    issues: []
+  };
+}
+
+/* ================= 항목 행 ================= */
+function payRows(e, c){
+  var isH = c.isHourly;
+  var hr = c.hourlyWageRound;
+  var rows = [];
+  rows.push({ k: 'base', label: '기본급', amount: c.basePay,
+    formula: isH ? ('시급 ' + num(e.hourlyWage) + '원 × 주 소정근로 ' + fmtH(c.weeklyHours) + '시간 × 4.3452 = ' + num(c.basePay) + '원')
+                 : ('월 기본급 ' + num(c.basePay) + '원') });
+  if (isH) {
+    rows.push({ k: 'weekly', label: '주휴수당', amount: c.weeklyPay,
+      formula: c.holidayHours > 0
+        ? ('시급 ' + num(e.hourlyWage) + '원 × 주휴 ' + fmtH(c.holidayHours) + '시간 × 4.3452 = ' + num(c.weeklyPay) + '원 (주 ' + fmtH(c.weeklyHours) + '시간 근무 → 주 15시간 이상)')
+        : ('주 ' + fmtH(c.weeklyHours) + '시간(15시간 미만) → 주휴수당 없음') });
+  } else {
+    rows.push({ k: 'weekly', label: '주휴수당 (월급 포함)', amount: null,
+      formula: '월급제 — 기본급에 포함 (참고: 통상시급 ' + num(hr) + '원 × 주휴 ' + fmtH(c.holidayHours) + '시간 × 4.3452 = ' + num(c.weeklyPayCalc) + '원)' });
+  }
+  rows.push({ k: 'overtime', label: '연장근로수당', amount: c.overtimePay,
+    formula: '통상시급 ' + num(hr) + '원 × 1.5 × ' + fmtH(c.overtimeHours) + '시간 = ' + num(c.overtimePay) + '원 (가산 50%)' });
+  rows.push({ k: 'night', label: '야간근로수당', amount: c.nightPay,
+    formula: '통상시급 ' + num(hr) + '원 × 1.5 × ' + fmtH(c.nightHours) + '시간 = ' + num(c.nightPay) + '원 (22시~06시, 가산 50%)' });
+  rows.push({ k: 'holiday', label: '휴일근로수당', amount: c.holidayPay,
+    formula: c.holidayHoursDone > HOLIDAY_PREF_HOURS
+      ? ('통상시급 ' + num(hr) + '원 × 1.5 × 8시간 + 2.0 × ' + fmtH(c.holidayHoursDone - HOLIDAY_PREF_HOURS) + '시간 = ' + num(c.holidayPay) + '원 (8시간 초과분 2배)')
+      : ('통상시급 ' + num(hr) + '원 × 1.5 × ' + fmtH(c.holidayHoursDone) + '시간 = ' + num(c.holidayPay) + '원 (8시간 이내 1.5배)') });
+  rows.push({ k: 'meal', label: '식대', amount: c.mealAllow,
+    formula: '월 ' + num(c.mealAllow) + '원 — 비과세 ' + num(c.mealNonTax) + '원(한도 200,000원)' + (c.mealTaxable > 0 ? ' / 과세 ' + num(c.mealTaxable) + '원(한도 초과)' : '') });
+  rows.push({ k: 'car', label: '자가운전보조금', amount: c.carAllow,
+    formula: '월 ' + num(c.carAllow) + '원 — 비과세 ' + num(c.carNonTax) + '원(한도 200,000원)' + (c.carTaxable > 0 ? ' / 과세 ' + num(c.carTaxable) + '원(한도 초과)' : '') });
+  rows.push({ k: 'other', label: '기타 수당', amount: c.otherPay, formula: '과세 수당 ' + num(c.otherPay) + '원' });
+  rows.push({ k: 'gross', label: '지급 합계 (A)', amount: c.grossPay, total: true,
+    formula: '기본급 + 주휴수당(시급제) + 연장·야간·휴일수당 + 식대 + 자가운전보조금 + 기타 수당' });
+  return rows;
+}
+function dedRows(c){
+  var td = c.td;
+  var rows = [];
+  rows.push({ k: 'pension', label: '국민연금 (근로자)', amount: c.pension,
+    formula: '기준소득월액 ' + num(c.pensionBase) + '원 × 4.75% = ' + num(c.pension) + '원 (보수월액 ' + num(c.taxablePay) + '원, 상·하한 ' + num(RATES.pensionFloor) + '~' + num(RATES.pensionCap) + '원·10원 미만 절사)' });
+  rows.push({ k: 'health', label: '건강보험 (근로자)', amount: c.health,
+    formula: '보수월액 ' + num(c.taxablePay) + '원 × 3.595% = ' + num(c.health) + '원 (2026년 보험료율 7.19%의 1/2 · 10원 미만 절사)' });
+  rows.push({ k: 'ltc', label: '장기요양보험 (근로자)', amount: c.ltc,
+    formula: '건강보험료 ' + num(c.health) + '원 × 13.14% = ' + num(c.ltc) + '원 (장기요양 0.9448% ÷ 건강보험 7.19%)' });
+  rows.push({ k: 'employment', label: '고용보험 (근로자)', amount: c.employment,
+    formula: '보수월액 ' + num(c.taxablePay) + '원 × 0.9% = ' + num(c.employment) + '원 (실업급여 1.8%의 1/2)' });
+  rows.push({ k: 'incomeTax', label: '근로소득세 (간이세액)', amount: c.incomeTax,
+    formula: '연간 과세급여 ' + num(td.annual) + '원 → 과세표준 ' + num(td.base) + '원 → 산출세액 ' + num(Math.round(td.calcTax)) + '원 − 근로소득세액공제 ' + num(Math.round(td.credit)) + '원 = 결정세액 ' + num(Math.round(td.finalTax)) + '원 ÷ 12 (10원 미만 절사)' });
+  rows.push({ k: 'localTax', label: '지방소득세', amount: c.localTax,
+    formula: '근로소득세 ' + num(c.incomeTax) + '원 × 10% = ' + num(c.localTax) + '원 (10원 미만 절사)' });
+  rows.push({ k: 'dedTotal', label: '공제 합계 (B)', amount: c.totalDeduction, total: true,
+    formula: '4대보험 ' + num(c.insTotal) + '원 + 근로소득세·지방소득세 ' + num(c.taxTotal) + '원' });
+  return rows;
+}
+function rowHtml(r){
+  var amt = (r.amount === null) ? '포함' : num(r.amount);
+  return '<tr data-k="' + esc(r.k) + '"' + (r.total ? ' class="tot"' : '') + '><td>' + esc(r.label) + '</td><td class="num">' + amt + '</td><td class="hint">' + esc(r.formula) + '</td></tr>';
+}
+
+/* ================= 렌더 ================= */
+function renderEmployees(){
+  var host = $('empList');
+  $('empCount').textContent = S.employees.length + '명';
+  if (!S.employees.length) { host.innerHTML = '<div class="vempty">저장된 직원이 없습니다. [＋ 새 직원]을 눌러 시작하세요.</div>'; return; }
+  host.innerHTML = S.employees.map(function(e){
+    var c = calcEmployee(e);
+    var active = (e.id === S.activeId);
+    return '<div class="ccard' + (active ? ' active' : '') + '" data-id="' + esc(e.id) + '">' +
+      '<div class="chead"><b>' + esc(e.name || '(이름 없음)') + '</b>' + (active ? ' <span class="badge">편집 중</span>' : '') + '</div>' +
+      '<div class="cmeta">' + esc(e.empNo || '사번 없음') + ' · ' + esc(e.position || '-') + ' · ' + esc(WORK_TYPES[e.workType]) + ' · 주 ' + fmtH(e.weeklyHours) + '시간</div>' +
+      '<div class="cmeta">지급 ' + num(c.grossPay) + '원 · 공제 ' + num(c.totalDeduction) + '원 · 실지급 <b>' + num(c.netPay) + '원</b></div>' +
+      '<div class="cact"><button type="button" class="ghost sm" data-eact="load" data-id="' + esc(e.id) + '">불러오기</button>' +
+      '<button type="button" class="ghost sm" data-eact="dup" data-id="' + esc(e.id) + '">복제</button>' +
+      '<button type="button" class="ghost sm" data-eact="del" data-id="' + esc(e.id) + '">' + (delEmpId === e.id ? '삭제 확인?' : '삭제') + '</button></div></div>';
+  }).join('');
+}
+function syncFormUI(){
+  var s = S.settings, e = activeEmployee();
+  $('sCompany').value = s.company || '';
+  $('sBizNo').value = s.bizNo || '';
+  $('sCeo').value = s.ceo || '';
+  $('sAddr').value = s.addr || '';
+  $('sTel').value = s.tel || '';
+  $('sMonth').value = s.month || '';
+  $('sPayDay').value = s.payDay || '';
+  $('eName').value = e.name || '';
+  $('eEmpNo').value = e.empNo || '';
+  $('ePosition').value = e.position || '';
+  $('eHireDate').value = e.hireDate || '';
+  $('eFamilyCount').value = String(e.familyCount);
+  $('eWorkType').value = e.workType;
+  $('eWeeklyHours').value = String(e.weeklyHours);
+  $('eBasePay').value = e.basePay ? String(e.basePay) : '';
+  $('eHourlyWage').value = e.hourlyWage ? String(e.hourlyWage) : '';
+  $('eMealAllow').value = e.mealAllow ? String(e.mealAllow) : '';
+  $('eCarAllow').value = e.carAllow ? String(e.carAllow) : '';
+  $('eOtherPay').value = e.otherPay ? String(e.otherPay) : '';
+  $('eOvertime').value = e.overtimeHours ? String(e.overtimeHours) : '';
+  $('eNight').value = e.nightHours ? String(e.nightHours) : '';
+  $('eHoliday').value = e.holidayHours ? String(e.holidayHours) : '';
+  $('eMemo').value = e.memo || '';
+  $('baseRow').hidden = (e.workType === 'hourly');
+  $('hourlyRow').hidden = (e.workType !== 'hourly');
+  var c = calcEmployee(e);
+  $('hourlyHint').textContent = '통상시급 ' + num(c.hourlyWageRound) + '원 · ' + (c.isHourly
+    ? ('주휴 ' + fmtH(c.holidayHours) + '시간/주 × 4.3452 → 주휴수당 ' + num(c.weeklyPay) + '원')
+    : ('월급제 주휴수당은 기본급에 포함(참고 ' + num(c.weeklyPayCalc) + '원)'));
+}
+function renderCalc(e, c){
+  var kpi = [
+    { cls: 'k-blue', b: '지급 합계', v: num(c.grossPay) + '원', sp: '기본급 + 수당 + 비과세' },
+    { cls: '', b: '비과세 합계', v: num(c.nonTaxTotal) + '원', sp: '식대·자가운전 각 20만 한도' },
+    { cls: '', b: '과세 대상', v: num(c.taxablePay) + '원', sp: '4대보험·간이세액 기준' },
+    { cls: 'k-warn', b: '공제 합계', v: num(c.totalDeduction) + '원', sp: '4대보험 ' + num(c.insTotal) + ' + 세금 ' + num(c.taxTotal) },
+    { cls: 'k-paid', b: '실지급액', v: num(c.netPay) + '원', sp: '지급 합계 − 공제 합계' },
+    { cls: '', b: '사업주 부담 (참고)', v: num(c.employer.total) + '원', sp: '4대보험 사업주 몫' }
+  ];
+  $('kpi').innerHTML = kpi.map(function(x){ return '<div class="' + x.cls + '"><b>' + x.b + '</b><strong>' + x.v + '</strong><span>' + x.sp + '</span></div>'; }).join('');
+  $('calcHint').textContent = '통상시급 ' + num(c.hourlyWageRound) + '원 (월급제: 월 기본급 ÷ 209시간, 시급제: 입력 시급) · 주휴수당 ' + (c.isHourly ? (num(c.weeklyPay) + '원') : ('기본급 포함(참고 ' + num(c.weeklyPayCalc) + '원)')) +
+    ' · 연장 1.5배 · 야간 22~06시 1.5배 · 휴일 8시간 이내 1.5배·초과 2배 · 식대·자가운전보조금 각 월 20만 원까지 비과세.';
+  $('payBody').innerHTML = payRows(e, c).map(rowHtml).join('');
+  $('dedBody').innerHTML = dedRows(c).map(rowHtml).join('');
+  var td = c.td;
+  $('netBox').innerHTML = '<div><b>실지급액 (차인지급액)</b><span>지급 합계 ' + num(c.grossPay) + '원 − 공제 합계 ' + num(c.totalDeduction) + '원 · 일금 ' + toKrwWords(c.netPay) + '원정</span></div><strong>' + num(c.netPay) + '원</strong>';
+  $('taxNote').textContent = '근로소득세 간이세액 산출: 연간 과세급여 ' + num(td.annual) + '원 − 근로소득공제 ' + num(td.earned) + '원 − 인적공제 ' + num(td.personal) + '원(공제대상 가족 ' + td.family + '명 × 150만 원) − 국민연금공제 ' + num(td.pensionDed) + '원 − 표준세액공제 ' + num(td.std) + '원 = 과세표준 ' + num(td.base) + '원 → 산출세액 ' + num(Math.round(td.calcTax)) + '원 − 근로소득세액공제 ' + num(Math.round(td.credit)) + '원 = 결정세액 ' + num(Math.round(td.finalTax)) + '원 → 월 ' + num(td.monthly) + '원. 지방소득세는 근로소득세의 10%입니다. 국세청 간이세액표 산식을 단순화한 추정치입니다.';
+}
+
+/* ================= A4 급여명세서 ================= */
+function shInfo(label, val){
+  return '<div><b>' + esc(label) + '</b><span>' + esc(val == null || val === '' ? '-' : val) + '</span></div>';
+}
+function sheetHtml(e, c){
+  var st = S.settings;
+  var isH = c.isHourly;
+  var rows = payRows(e, c).map(function(r){
+    var amt = (r.amount === null) ? '포함' : num(r.amount);
+    return '<tr' + (r.total ? ' class="tot"' : '') + '><td>' + esc(r.label) + '</td><td class="r">' + amt + '</td><td>' + esc(r.formula) + '</td></tr>';
+  }).join('');
+  var drows = dedRows(c).map(function(r){
+    return '<tr' + (r.total ? ' class="tot"' : '') + '><td>' + esc(r.label) + '</td><td class="r">' + num(r.amount) + '</td><td>' + esc(r.formula) + '</td></tr>';
+  }).join('');
+  var h = '<div class="sh-top">' +
+    '<div><div class="sh-title">급여명세서 (임금명세서)</div>' +
+    '<div class="sh-sub">근로기준법 제48조에 따른 임금명세서 — 임금의 구성항목별 금액·계산방법과 공제 항목별 금액·계산방법을 적습니다. · ' + esc(WORK_TYPES[e.workType]) + ' · 주 소정근로 ' + esc(fmtH(c.weeklyHours)) + '시간</div></div>' +
+    '<div class="sh-formno">PayStubKit v1.0<br>귀속연월 ' + esc(st.month || '-') + '<br>지급일 ' + esc(st.payDay || '-') + '<br>출력일 ' + esc(todayYmd()) + '</div>' +
+    '</div>' +
+    '<div class="sh-info">' +
+    shInfo('사업장명', st.company) + shInfo('사업자등록번호', st.bizNo) + shInfo('대표자', st.ceo) + shInfo('주소 · 연락처', [st.addr, st.tel].filter(Boolean).join(' · ')) +
+    shInfo('성명 (사번)', (e.name || '-') + (e.empNo ? ' (' + e.empNo + ')' : '')) + shInfo('직책 · 부서', e.position) + shInfo('입사일', e.hireDate) + shInfo('고용형태', WORK_TYPES[e.workType]) +
+    shInfo('공제대상 가족 수 (본인 포함)', c.familyCount + '명') + shInfo('통상시급', num(c.hourlyWageRound) + '원') + shInfo('비과세 합계', num(c.nonTaxTotal) + '원') + shInfo('과세 대상 (4대보험·세금 기준)', num(c.taxablePay) + '원') +
+    '</div>' +
+    '<div class="sh-sec"><h3>1. 지급 항목 — 임금의 구성항목별 금액과 계산방법</h3>' +
+    '<table class="sh-tbl"><colgroup><col class="w-item"><col class="w-amt"><col></colgroup>' +
+    '<thead><tr><th>항목</th><th>금액 (원)</th><th>산출식 · 계산방법</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+    '<div class="sh-sumline">비과세 합계 <b>' + num(c.nonTaxTotal) + '원</b>(식대 ' + num(c.mealNonTax) + ' + 자가운전 ' + num(c.carNonTax) + ') · 과세 대상 급여 <b>' + num(c.taxablePay) + '원</b> = 지급 합계 ' + num(c.grossPay) + ' − 비과세 합계 ' + num(c.nonTaxTotal) + '</div></div>' +
+    '<div class="sh-sec"><h3>2. 공제 항목 — 공제 항목별 금액과 계산방법</h3>' +
+    '<table class="sh-tbl"><colgroup><col class="w-item"><col class="w-amt"><col></colgroup>' +
+    '<thead><tr><th>항목</th><th>금액 (원)</th><th>산출식 · 계산방법</th></tr></thead><tbody>' + drows + '</tbody></table></div>' +
+    '<div class="sh-net"><div><div class="sh-net-l">실지급액 (차인지급액) = 지급 합계 (A) − 공제 합계 (B)</div><div class="sh-net-h">일금 ' + esc(toKrwWords(c.netPay)) + '원정</div></div><div class="sh-net-r"><strong>' + num(c.netPay) + '원</strong></div></div>' +
+    '<div class="sh-sec"><h3>3. 사업주 부담 4대보험 참고 (근로자 공제 아님)</h3><div class="sh-sumline">국민연금 <b>' + num(c.employer.pension) + '원</b> · 건강보험 <b>' + num(c.employer.health) + '원</b> · 장기요양 <b>' + num(c.employer.ltc) + '원</b> · 고용보험 <b>' + num(c.employer.employment) + '원</b>(실업급여 0.9% + 고용안정·직업능력개발 0.25%, 150명 미만) = 합계 <b>' + num(c.employer.total) + '원</b> · 산재보험은 업종별 사업주 전액 부담으로 공제하지 않습니다.</div></div>' +
+    '<div class="sh-note">근로기준법 제48조: 사용자는 임금을 지급하는 때에 근로자에게 임금의 구성항목별 금액, 계산방법, 공제 항목별 금액과 계산방법을 적은 임금명세서를 교부해야 합니다(위반 시 과태료). 4대보험 요율은 2026년 기준(국민연금 4.75% · 건강보험 3.595% · 장기요양 건강보험료의 13.14% · 고용보험 0.9%)이며 10원 미만 절사·국민연금 기준소득월액 상·하한(410만~659만 원)을 적용합니다. 근로소득세는 국세청 간이세액표 산식을 단순화한 추정치이므로 실제 원천징수는 국세청 간이세액표와 고용노동부 고시를 확인하세요. · 교부 확인(근로자 서명) ____________________ (연월일: ______년 ____월 ____일) · 입력 내용은 이 브라우저에만 저장되며 서버로 전송되지 않습니다.</div>';
+  return h;
+}
+function renderSheet(){
+  var host = $('sheetHost');
+  if (!S.employees.length) { host.innerHTML = ''; LAST_SHEETS = 0; return fitCheck(); }
+  host.innerHTML = S.employees.map(function(e){
+    var c = calcEmployee(e);
+    return '<div class="sheetWrap"><div class="sheet" data-eid="' + esc(e.id) + '">' + sheetHtml(e, c) + (WM ? '<div class="sh-wm">' + esc(WM) + '</div>' : '') + '</div></div>';
+  }).join('');
+  LAST_SHEETS = S.employees.length;
+  return fitCheck();
+}
+var LAST_SHEETS = 0;
+function fitCheck(){
+  var wraps = document.querySelectorAll('#sheetHost .sheetWrap');
+  var n = wraps.length, total = 0, maxP = 0;
+  Array.prototype.forEach.call(wraps, function(w){
+    var sh = w.querySelector('.sheet');
+    var p = Math.max(1, Math.ceil((sh.scrollHeight - 8) / 1122));
+    total += p;
+    if (p > maxP) maxP = p;
+  });
+  if (!n) total = 1;
+  $('printInfo').textContent = 'A4 210×297mm · 직원 ' + LAST_SHEETS + '명 · 예상 ' + total + '쪽';
+  var fw = $('fitWarn');
+  if (n && total > n) {
+    fw.hidden = false; fw.className = 'infobox bad';
+    fw.textContent = '예상 ' + total + '쪽으로 직원 수(' + n + '명)보다 많습니다. 긴 산출식으로 한 장을 넘는 직원이 있으니 미리보기에서 잘림이 없는지 확인하세요.';
+  } else if (n) {
+    fw.hidden = false; fw.className = 'infobox ok';
+    fw.textContent = '직원 ' + n + '명 — 각 1쪽(A4)에 들어갑니다. 인쇄 미리보기에서 잘림이 없는지 한 번 확인하세요.';
+  } else { fw.hidden = true; }
+  return { pages: maxP, total: total, sheets: n };
+}
+
+/* ================= 급여대장 · 명세서 발행 ================= */
+function renderBook(){
+  var tot = { gross: 0, nonTax: 0, taxable: 0, pension: 0, health: 0, ltc: 0, employment: 0, incomeTax: 0, localTax: 0, ded: 0, net: 0, er: 0 };
+  var body = S.employees.map(function(e){
+    var c = calcEmployee(e);
+    tot.gross += c.grossPay; tot.nonTax += c.nonTaxTotal; tot.taxable += c.taxablePay;
+    tot.pension += c.pension; tot.health += c.health; tot.ltc += c.ltc; tot.employment += c.employment;
+    tot.incomeTax += c.incomeTax; tot.localTax += c.localTax; tot.ded += c.totalDeduction; tot.net += c.netPay; tot.er += c.employer.total;
+    return '<tr data-eid="' + esc(e.id) + '"><td>' + esc(e.empNo || '-') + '</td><td><b>' + esc(e.name || '(이름 없음)') + '</b></td><td>' + esc(e.position || '-') + '</td><td>' + esc(WORK_TYPES[e.workType]) + '</td>' +
+      '<td class="num">' + num(c.grossPay) + '</td><td class="num">' + num(c.nonTaxTotal) + '</td><td class="num">' + num(c.taxablePay) + '</td>' +
+      '<td class="num">' + num(c.pension) + '</td><td class="num">' + num(c.health) + '</td><td class="num">' + num(c.ltc) + '</td><td class="num">' + num(c.employment) + '</td>' +
+      '<td class="num">' + num(c.incomeTax) + '</td><td class="num">' + num(c.localTax) + '</td><td class="num"><b>' + num(c.totalDeduction) + '</b></td><td class="num"><b>' + num(c.netPay) + '</b></td></tr>';
+  }).join('');
+  if (!body) body = '<tr><td colspan="15" class="vempty">직원이 없습니다. [＋ 새 직원]을 눌러 추가하세요.</td></tr>';
+  $('bookBody').innerHTML = body;
+  $('bookFoot').innerHTML = '<tr><td colspan="4">합계 (' + S.employees.length + '명)</td>' +
+    '<td class="num">' + num(tot.gross) + '</td><td class="num">' + num(tot.nonTax) + '</td><td class="num">' + num(tot.taxable) + '</td>' +
+    '<td class="num">' + num(tot.pension) + '</td><td class="num">' + num(tot.health) + '</td><td class="num">' + num(tot.ltc) + '</td><td class="num">' + num(tot.employment) + '</td>' +
+    '<td class="num">' + num(tot.incomeTax) + '</td><td class="num">' + num(tot.localTax) + '</td><td class="num">' + num(tot.ded) + '</td><td class="num">' + num(tot.net) + '</td></tr>';
+  var kk = [
+    { b: '직원', v: S.employees.length + '명', sp: '귀속연월 ' + (S.settings.month || '-') },
+    { b: '지급 합계', v: num(tot.gross) + '원', sp: '비과세 ' + num(tot.nonTax) + '원 · 과세 ' + num(tot.taxable) + '원' },
+    { b: '공제 합계', v: num(tot.ded) + '원', sp: '4대보험+세금 ' + num(tot.pension + tot.health + tot.ltc + tot.employment + tot.incomeTax + tot.localTax) + '원' },
+    { b: '실지급 합계', v: num(tot.net) + '원', sp: '사업주 부담 참고 ' + num(tot.er) + '원' }
+  ];
+  $('bookKpi').innerHTML = kk.map(function(x){ return '<div><b>' + x.b + '</b><strong>' + x.v + '</strong><span>' + x.sp + '</span></div>'; }).join('');
+  TOTALS = tot;
+}
+var TOTALS = { gross: 0, nonTax: 0, taxable: 0, pension: 0, health: 0, ltc: 0, employment: 0, incomeTax: 0, localTax: 0, ded: 0, net: 0, er: 0 };
+function renderIssues(){
+  $('issueCount').textContent = '발행 ' + S.issues.length + '건' + (DEMO ? ' / ' + LIM_ISSUES + '건' : '');
+  var host = $('issueList');
+  if (!S.issues.length) { host.innerHTML = '<div class="vempty">발행된 급여명세서 기록이 없습니다. [이번 달 급여명세서 발행]을 눌러 기록을 남기세요.</div>'; return; }
+  host.innerHTML = S.issues.map(function(it){
+    return '<div class="icard" data-id="' + esc(it.id) + '"><div class="ic-main"><b>' + esc(it.month) + ' · ' + esc(it.name || '(이름 없음)') + '</b>' +
+      '<span>지급 ' + num(it.grossPay) + '원 · 공제 ' + num(it.totalDeduction) + '원 · 실지급 ' + num(it.netPay) + '원</span>' +
+      '<small>발행일 ' + esc(it.issuedAt || '-') + (it.empNo ? ' · 사번 ' + esc(it.empNo) : '') + (it.position ? ' · ' + esc(it.position) : '') + '</small></div>' +
+      '<button type="button" class="ghost sm" data-iact="del" data-id="' + esc(it.id) + '">삭제</button></div>';
+  }).join('');
+}
+
+/* ================= 저장 · CSV · JSON ================= */
+function csvSafe(v){
+  var s = String(v == null ? '' : v);
+  if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+  if (/[",\r\n]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
+  return s;
+}
+function buildLedgerCsv(){
+  var head = ['귀속월', '사번', '성명', '직책', '입사일', '고용형태', '주소정근로시간', '공제대상가족수', '기본급', '주휴수당', '연장수당', '야간수당', '휴일수당',
+    '식대', '자가운전보조금', '기타수당', '지급합계', '비과세합계', '과세대상', '국민연금', '건강보험', '장기요양보험', '고용보험', '근로소득세', '지방소득세', '공제합계', '실지급액', '사업주부담'];
+  var lines = [head.map(csvSafe).join(',')];
+  var t = TOTALS;
+  S.employees.forEach(function(e){
+    var c = calcEmployee(e);
+    lines.push([S.settings.month, e.empNo, e.name, e.position, e.hireDate, WORK_TYPES[e.workType], String(c.weeklyHours), String(c.familyCount),
+      String(c.basePay), String(c.weeklyPay), String(c.overtimePay), String(c.nightPay), String(c.holidayPay),
+      String(c.mealAllow), String(c.carAllow), String(c.otherPay), String(c.grossPay), String(c.nonTaxTotal), String(c.taxablePay),
+      String(c.pension), String(c.health), String(c.ltc), String(c.employment), String(c.incomeTax), String(c.localTax),
+      String(c.totalDeduction), String(c.netPay), String(c.employer.total)].map(csvSafe).join(','));
+  });
+  lines.push('');
+  lines.push(['[요약]', '귀속연월', S.settings.month, '인원', S.employees.length + '명'].map(csvSafe).join(','));
+  lines.push(['[요약]', '지급 합계', String(t.gross) + '원', '비과세 합계', String(t.nonTax) + '원', '과세 대상 합계', String(t.taxable) + '원'].map(csvSafe).join(','));
+  lines.push(['[요약]', '공제 합계', String(t.ded) + '원', '실지급 합계', String(t.net) + '원', '사업주 부담 합계', String(t.er) + '원'].map(csvSafe).join(','));
+  return '\ufeff' + lines.join('\r\n') + '\r\n';
+}
+function jsonPayload(){
+  return { app: 'paystub-kit', v: 1, exportedAt: new Date().toISOString(), settings: S.settings, activeId: S.activeId, employees: S.employees, issues: S.issues };
+}
+function downloadText(name, text, mime){
+  var blob = new Blob([text], { type: (mime || 'text/plain') + ';charset=utf-8' });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url; a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ try { URL.revokeObjectURL(url); } catch(e){} }, 1500);
+}
+function exportCsv(){
+  if (DEMO) return;
+  downloadText('PayStubKit_급여대장_' + (S.settings.month || todayYmd().slice(0, 7)) + '.csv', buildLedgerCsv(), 'text/csv');
+  toast('급여대장 CSV를 내려받았습니다 (' + S.employees.length + '명).');
+}
+function exportJson(){
+  if (DEMO) return;
+  downloadText('PayStubKit_백업_' + todayYmd() + '.json', JSON.stringify(jsonPayload(), null, 2), 'application/json');
+  toast('JSON 백업을 내려받았습니다.');
+}
+function importJsonText(text){
+  var o;
+  try { o = JSON.parse(String(text)); } catch(e){ toast('JSON 파일을 읽을 수 없습니다.'); return false; }
+  if (!o || typeof o !== 'object' || o.app !== 'paystub-kit') { toast('이 도구의 JSON 백업 파일이 아닙니다.'); return false; }
+  if (o.v !== 1) { toast('지원하지 않는 백업 버전입니다.'); return false; }
+  if (!Array.isArray(o.employees) || !o.employees.length) { toast('백업 파일에 직원 자료가 없습니다.'); return false; }
+  var emps = normalizeEmployees(o.employees);
+  if (DEMO && emps.length > LIM_EMP) emps = emps.slice(0, LIM_EMP);
+  if (!emps.length) { toast('백업 파일에 직원 자료가 없습니다.'); return false; }
+  var issues = normalizeIssues(o.issues || []);
+  if (DEMO && issues.length > LIM_ISSUES) issues = issues.slice(0, LIM_ISSUES);
+  var aid = (typeof o.activeId === 'string' && emps.some(function(x){ return x.id === o.activeId; })) ? o.activeId : emps[0].id;
+  S = { settings: normalizeSettings(o.settings), employees: emps, activeId: aid, issues: issues };
+  delEmpId = null;
+  saveAll();
+  syncFormUI(); renderAll();
+  toast('JSON 백업을 복원했습니다 (직원 ' + S.employees.length + '명).');
+  return true;
+}
+function resetAll(){
+  try { localStorage.removeItem(LS_SET); localStorage.removeItem(LS_EMP); localStorage.removeItem(LS_ACTIVE); localStorage.removeItem(LS_ISSUES); } catch(e){}
+  S = { settings: normalizeSettings({}), employees: [ normalizeEmployee({ id: 'e1' }, 0) ], activeId: 'e1', issues: [] };
+  delEmpId = null;
+  saveAll();
+  syncFormUI(); renderAll();
+  toast('모든 데이터를 초기화했습니다.');
+}
+
+/* ================= 직원 · 발행 조작 ================= */
+function nextEmpId(){
+  var n = S.employees.length + 1, id;
+  do { id = 'e' + n; n++; } while (S.employees.some(function(x){ return x.id === id; }));
+  return id;
+}
+function addEmployee(){
+  if (DEMO && S.employees.length >= LIM_EMP) { toast(MSG.employees || '직원 한도를 넘었습니다.'); return false; }
+  var id = nextEmpId();
+  var e = normalizeEmployee({ id: id }, S.employees.length);
+  S.employees.push(e);
+  S.activeId = id;
+  saveAll();
+  syncFormUI(); renderAll();
+  toast('새 직원을 추가했습니다. ②에서 이름과 급여 조건을 입력하세요.');
+  return true;
+}
+function loadEmployee(id){
+  if (!S.employees.some(function(x){ return x.id === id; })) return false;
+  S.activeId = id; delEmpId = null;
+  saveActive(); syncFormUI(); renderAll();
+  return true;
+}
+function duplicateEmployee(id){
+  var src = null;
+  S.employees.forEach(function(x){ if (x.id === id) src = x; });
+  if (!src) return false;
+  if (DEMO && S.employees.length >= LIM_EMP) { toast(MSG.employees || '직원 한도를 넘었습니다.'); return false; }
+  var copy = JSON.parse(JSON.stringify(src));
+  copy.id = nextEmpId();
+  copy.name = (src.name || '직원') + ' (복사)';
+  copy.empNo = '';
+  S.employees.push(normalizeEmployee(copy, S.employees.length));
+  S.activeId = copy.id;
+  saveAll(); syncFormUI(); renderAll();
+  toast(copy.name + ' 직원을 복제했습니다.');
+  return true;
+}
+function deleteEmployee(id){
+  var idx = -1;
+  S.employees.forEach(function(x, i){ if (x.id === id) idx = i; });
+  if (idx < 0) return false;
+  if (delEmpId !== id) {
+    delEmpId = id; renderEmployees();
+    clearTimeout(delEmpTimer);
+    delEmpTimer = setTimeout(function(){ delEmpId = null; renderEmployees(); }, 4000);
+    return false;
+  }
+  S.employees.splice(idx, 1);
+  delEmpId = null; clearTimeout(delEmpTimer);
+  if (S.activeId === id || !S.employees.some(function(x){ return x.id === S.activeId; })) {
+    S.activeId = S.employees.length ? S.employees[Math.max(0, idx - 1)].id : '';
+  }
+  if (!S.employees.length) { S.employees.push(normalizeEmployee({ id: 'e1' }, 0)); S.activeId = 'e1'; }
+  saveAll(); syncFormUI(); renderAll();
+  toast('직원을 삭제했습니다.');
+  return true;
+}
+function nextIssueId(){
+  var n = S.issues.length + 1, id;
+  do { id = 'is' + n; n++; } while (S.issues.some(function(x){ return x.id === id; }));
+  return id;
+}
+function issueCurrentMonth(){
+  var m = S.settings.month;
+  if (!isMonth(m)) { toast('귀속연월을 YYYY-MM 형식으로 입력하세요.'); return false; }
+  var newCount = 0;
+  S.employees.forEach(function(e){
+    if (!S.issues.some(function(x){ return x.month === m && x.employeeId === e.id; })) newCount++;
+  });
+  if (DEMO && S.issues.length + newCount > LIM_ISSUES) { toast(MSG.issues || '명세서 발행 한도를 넘었습니다.'); return false; }
+  var made = 0, updated = 0;
+  S.employees.forEach(function(e){
+    var c = calcEmployee(e);
+    var found = null;
+    S.issues.forEach(function(x){ if (x.month === m && x.employeeId === e.id) found = x; });
+    if (found) {
+      found.name = e.name; found.empNo = e.empNo; found.position = e.position;
+      found.grossPay = c.grossPay; found.totalDeduction = c.totalDeduction; found.netPay = c.netPay; found.issuedAt = todayYmd();
+      updated++;
+    } else {
+      S.issues.push(normalizeIssue({ id: nextIssueId(), month: m, employeeId: e.id, name: e.name, empNo: e.empNo, position: e.position,
+        grossPay: c.grossPay, totalDeduction: c.totalDeduction, netPay: c.netPay, issuedAt: todayYmd(), createdAt: Date.now() }, S.issues.length));
+      made++;
+    }
+  });
+  saveIssues(); renderIssues();
+  var parts = [];
+  if (made) parts.push(made + '건 발행');
+  if (updated) parts.push(updated + '건 갱신');
+  toast('급여명세서 ' + parts.join(' · ') + ' (' + m + ')');
+  return true;
+}
+function deleteIssue(id){
+  var before = S.issues.length;
+  S.issues = S.issues.filter(function(x){ return x.id !== id; });
+  if (S.issues.length === before) return false;
+  saveIssues(); renderIssues();
+  toast('발행 기록을 삭제했습니다.');
+  return true;
+}
+
+/* ================= 공통 갱신 · 토스트 · 인쇄 ================= */
+var FMAP = {
+  eName: ['name', 'str'], eEmpNo: ['empNo', 'str'], ePosition: ['position', 'str'], eHireDate: ['hireDate', 'str'],
+  eFamilyCount: ['familyCount', 'int'], eBasePay: ['basePay', 'int'], eHourlyWage: ['hourlyWage', 'int'],
+  eWeeklyHours: ['weeklyHours', 'num'], eMealAllow: ['mealAllow', 'int'], eCarAllow: ['carAllow', 'int'],
+  eOtherPay: ['otherPay', 'int'], eOvertime: ['overtimeHours', 'num'], eNight: ['nightHours', 'num'],
+  eHoliday: ['holidayHours', 'num'], eMemo: ['memo', 'str']
+};
+var SMAP = { sCompany: ['company', 'str'], sBizNo: ['bizNo', 'str'], sCeo: ['ceo', 'str'], sAddr: ['addr', 'str'], sTel: ['tel', 'str'], sPayDay: ['payDay', 'str'] };
+function applyField(id, el){
+  var e = activeEmployee(), m = FMAP[id];
+  if (!m) return;
+  var k = m[0], t = m[1];
+  if (t === 'str') e[k] = String(el.value == null ? '' : el.value).slice(0, id === 'eMemo' ? 150 : 40);
+  else if (t === 'int') e[k] = Math.max(0, toInt(el.value));
+  else e[k] = Math.max(0, toNum(el.value));
+  if (id === 'eFamilyCount') e.familyCount = Math.min(11, Math.max(1, Math.round(e.familyCount || 1)));
+  if (id === 'eWeeklyHours') e.weeklyHours = Math.min(60, e.weeklyHours);
+  if (id === 'eOvertime' || id === 'eNight' || id === 'eHoliday') e[k] = Math.min(744, e[k]);
+  saveEmployees();
+}
+function applySetting(id, el){
+  var m = SMAP[id];
+  if (!m) return;
+  S.settings[m[0]] = String(el.value == null ? '' : el.value).slice(0, id === 'sAddr' ? 120 : 80);
+  saveSettings();
+}
+function refreshComputed(){
+  var e = activeEmployee();
+  var c = calcEmployee(e);
+  renderEmployees();
+  renderCalc(e, c);
+  renderSheet();
+  renderBook();
+  renderIssues();
+  $('hourlyHint').textContent = '통상시급 ' + num(c.hourlyWageRound) + '원 · ' + (c.isHourly
+    ? ('주휴 ' + fmtH(c.holidayHours) + '시간/주 × 4.3452 → 주휴수당 ' + num(c.weeklyPay) + '원')
+    : ('월급제 주휴수당은 기본급에 포함(참고 ' + num(c.weeklyPayCalc) + '원)'));
+}
+function scheduleRefresh(){
+  clearTimeout(_deferT);
+  _deferT = setTimeout(function(){ refreshComputed(); }, 0);
+}
+function renderAll(){
+  syncFormUI();
+  refreshComputed();
+}
+function toast(msg){
+  var t = $('toast');
+  t.textContent = String(msg == null ? '' : msg);
+  t.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove('on'); }, 2800);
+}
+function doPrint(){ try { window.print(); } catch(e){} }
+
+/* ================= 이벤트 ================= */
+function bind(){
+  Object.keys(FMAP).forEach(function(id){
+    var el = $(id);
+    if (!el) return;
+    el.addEventListener('input', function(){ applyField(id, el); refreshComputed(); });
+    el.addEventListener('change', function(){ applyField(id, el); scheduleRefresh(); });
+  });
+  Object.keys(SMAP).forEach(function(id){
+    var el = $(id);
+    if (!el) return;
+    el.addEventListener('input', function(){ applySetting(id, el); refreshComputed(); });
+    el.addEventListener('change', function(){ applySetting(id, el); scheduleRefresh(); });
+  });
+  $('sMonth').addEventListener('change', function(){
+    if (isMonth($('sMonth').value)) { S.settings.month = $('sMonth').value; saveSettings(); }
+    else { $('sMonth').value = S.settings.month || ''; }
+    refreshComputed();
+  });
+  $('eWorkType').addEventListener('change', function(){
+    var e = activeEmployee();
+    var v = ($('eWorkType').value === 'hourly') ? 'hourly' : 'monthly';
+    if (v === 'hourly' && !e.hourlyWage && e.basePay) e.hourlyWage = Math.round(e.basePay / MONTHLY_HOURS);
+    if (v === 'monthly' && !e.basePay && e.hourlyWage) e.basePay = Math.round(e.hourlyWage * MONTHLY_HOURS);
+    e.workType = v;
+    saveEmployees();
+    syncFormUI(); refreshComputed();
+  });
+  $('eHireDate').addEventListener('change', function(){
+    var e = activeEmployee();
+    e.hireDate = isYmd($('eHireDate').value) ? $('eHireDate').value : '';
+    saveEmployees(); scheduleRefresh();
+  });
+  $('empNewBtn').addEventListener('click', addEmployee);
+  $('empList').addEventListener('click', function(ev){
+    var b = ev.target && ev.target.closest ? ev.target.closest('button[data-eact]') : null;
+    if (!b) return;
+    var id = b.getAttribute('data-id'), act = b.getAttribute('data-eact');
+    if (act === 'load') loadEmployee(id);
+    else if (act === 'dup') duplicateEmployee(id);
+    else if (act === 'del') deleteEmployee(id);
+  });
+  $('issueBtn').addEventListener('click', issueCurrentMonth);
+  $('issueList').addEventListener('click', function(ev){
+    var b = ev.target && ev.target.closest ? ev.target.closest('button[data-iact]') : null;
+    if (!b) return;
+    if (b.getAttribute('data-iact') === 'del') deleteIssue(b.getAttribute('data-id'));
+  });
+  $('printBtn').addEventListener('click', doPrint);
+  $('printBtn2').addEventListener('click', doPrint);
+  $('sampleBtn').addEventListener('click', onSampleClick);
+  $('resetBtn').addEventListener('click', function(){ $('resetConfirm').hidden = false; });
+  $('resetYes').addEventListener('click', function(){ $('resetConfirm').hidden = true; resetAll(); });
+  $('resetNo').addEventListener('click', function(){ $('resetConfirm').hidden = true; });
+  var csvBtn = $('csvBtn'); if (csvBtn) csvBtn.addEventListener('click', exportCsv);
+  var jsonBtn = $('jsonBtn'); if (jsonBtn) jsonBtn.addEventListener('click', exportJson);
+  var jsonFile = $('jsonFile');
+  if (jsonFile) jsonFile.addEventListener('change', function(){
+    var f = jsonFile.files && jsonFile.files[0];
+    if (!f) return;
+    var fr = new FileReader();
+    fr.onload = function(){ importJsonText(String(fr.result || '')); jsonFile.value = ''; };
+    fr.onerror = function(){ toast('파일을 읽을 수 없습니다.'); jsonFile.value = ''; };
+    fr.readAsText(f);
+  });
+  document.addEventListener('click', function(ev){
+    var el = ev.target && ev.target.closest ? ev.target.closest('[data-lock]') : null;
+    if (el) toast(MSG[el.getAttribute('data-lock')] || MSG.lock || '잠겨 있습니다.');
+  });
+  var dr = $('demo' + 'Reset');
+  if (dr) dr.addEventListener('click', function(){
+    try { localStorage.removeItem(LS_SET); localStorage.removeItem(LS_EMP); localStorage.removeItem(LS_ACTIVE); localStorage.removeItem(LS_ISSUES); } catch(e){}
+    location.reload();
+  });
+  var rz = null;
+  window.addEventListener('resize', function(){ clearTimeout(rz); rz = setTimeout(fitCheck, 90); });
+}
+function onSampleClick(){
+  var e = activeEmployee();
+  var hasData = S.employees.length > 1 || S.issues.length > 0 || !!(e && (e.name || e.empNo)) || !!(S.settings.company || S.settings.bizNo);
+  if (hasData && !sampleArmed) {
+    sampleArmed = true;
+    toast('한 번 더 누르면 예시로 바꿉니다 — 지금 입력한 자료는 사라집니다.');
+    clearTimeout(sampleTimer);
+    sampleTimer = setTimeout(function(){ sampleArmed = false; }, 4000);
+    return;
+  }
+  sampleArmed = false; clearTimeout(sampleTimer);
+  applySample();
+}
+function applySample(){
+  var s = sampleState();
+  var emps = normalizeEmployees(s.employees);
+  if (DEMO) emps = emps.slice(0, LIM_EMP);
+  S = { settings: normalizeSettings(s.settings), employees: emps, activeId: emps[0].id, issues: [] };
+  delEmpId = null;
+  saveAll(); syncFormUI(); renderAll();
+  toast('예시를 불러왔습니다 — 직원 ' + S.employees.length + '명');
+  return true;
+}
+
+function init(){
+  loadState();
+  bind();
+  syncFormUI();
+  refreshComputed();
+  window.__PS__ = {
+    isDemo: function(){ return DEMO; },
+    state: function(){ return S; },
+    activeEmployee: activeEmployee,
+    calc: calcEmployee,
+    calcEmployee: calcEmployee,
+    estimateIncomeTax: estimateIncomeTax,
+    taxDetail: taxDetail,
+    holidayHoursOf: holidayHoursOf,
+    floor10: floor10,
+    buildLedgerCsv: buildLedgerCsv,
+    jsonPayload: jsonPayload,
+    importJsonText: importJsonText,
+    applySample: applySample,
+    sampleState: sampleState,
+    resetAll: resetAll,
+    addEmployee: addEmployee,
+    loadEmployee: loadEmployee,
+    duplicateEmployee: duplicateEmployee,
+    deleteEmployee: deleteEmployee,
+    issueCurrentMonth: issueCurrentMonth,
+    deleteIssue: deleteIssue,
+    renderAll: renderAll,
+    refreshComputed: refreshComputed,
+    fitCheck: fitCheck,
+    setToday: setToday,
+    todayYmd: todayYmd,
+    toKrwWords: toKrwWords,
+    num: num,
+    normalizeEmployee: normalizeEmployee,
+    normalizeEmployees: normalizeEmployees,
+    normalizeSettings: normalizeSettings,
+    normalizeIssues: normalizeIssues,
+    RATES: RATES, WORK_TYPES: WORK_TYPES,
+    LS_SET: LS_SET, LS_EMP: LS_EMP, LS_ACTIVE: LS_ACTIVE, LS_ISSUES: LS_ISSUES
+  };
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+else init();
+})();
+
+</script>
+<!--TB-FUNNEL-->
+<section class="tbf" id="tbFunnel" aria-label="정식판 구매 안내">
+<style>
+.tbf{max-width:1120px;margin:18px auto 0;padding:0 12px 8px;font-family:inherit;color:#0f1b2d;line-height:1.6;text-align:left}
+.tbf *{box-sizing:border-box}
+.tbf-card{border:1px solid #d9e3ee;border-radius:16px;background:#ffffff;padding:18px 16px;box-shadow:0 8px 22px rgba(15,27,45,.06)}
+.tbf-kicker{display:inline-block;font-size:12px;font-weight:800;color:#0e5b48;background:#e8f7f0;border:1px solid #bfe3d4;border-radius:999px;padding:4px 10px;margin:0 0 10px}
+.tbf h2{font-size:20px;line-height:1.3;margin:0 0 6px;letter-spacing:-.02em;color:#0f1b2d}
+.tbf-sub{font-size:13.5px;color:#475569;margin:0 0 12px}
+.tbf-trust{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:0;margin:0 0 14px}
+.tbf-trust li{font-size:12.5px;font-weight:700;color:#0f1b2d;background:#f3f7fb;border:1px solid #dbe5f0;border-radius:10px;padding:8px 10px;min-width:0;word-break:keep-all}
+.tbf-cmp{width:100%;border-collapse:collapse;margin:0 0 14px;font-size:12.5px;table-layout:fixed}
+.tbf-cmp th,.tbf-cmp td{border:1px solid #dbe5f0;padding:8px 8px;text-align:left;vertical-align:top;word-break:keep-all;overflow-wrap:anywhere}
+.tbf-cmp thead th{background:#f3f7fb;font-size:12px}
+.tbf-cmp th:first-child{width:24%}
+.tbf-cmp .win{background:#f1fbf6;font-weight:800;color:#0e5b48}
+.tbf-btns{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 8px}
+.tbf-btns a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 18px;border-radius:12px;font-size:14.5px;font-weight:900;text-decoration:none;text-align:center;line-height:1.35}
+.tbf-buy{flex:1 1 260px;background:#0e5b48;color:#ffffff !important}
+.tbf-alt{flex:1 1 160px;border:1px solid #c2d0dd;background:#ffffff;color:#0f1b2d !important}
+.tbf-note{font-size:11.5px;color:#64748b;margin:0}
+.tbf-faq{margin:14px 0 0;border-top:1px dashed #d9e3ee;padding-top:12px}
+.tbf-faq h3{font-size:15px;margin:0 0 6px;color:#0f1b2d}
+.tbf-faq details{border:1px solid #dbe5f0;border-radius:10px;padding:10px 12px;margin:6px 0;background:#fbfdff}
+.tbf-faq summary{font-size:13px;font-weight:800;cursor:pointer;color:#0f1b2d}
+.tbf-faq details p{font-size:12.5px;color:#475569;margin:6px 0 0}
+@media(max-width:600px){.tbf-trust{grid-template-columns:1fr}.tbf h2{font-size:18px}.tbf-cmp{font-size:11.5px}.tbf-cmp th,.tbf-cmp td{padding:6px 6px}}
+#tbSticky{position:fixed;left:0;right:0;bottom:0;z-index:9999;display:none;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid #d9e3ee;box-shadow:0 -6px 18px rgba(15,27,45,.12);font-family:inherit;text-align:left}
+#tbSticky.on{display:block}
+#tbSticky .in{max-width:1120px;margin:0 auto;display:flex;align-items:center;gap:8px}
+#tbSticky .tx{flex:1 1 auto;min-width:0;font-size:12px;line-height:1.35;color:#0f1b2d;font-weight:700;overflow:hidden;text-overflow:ellipsis}
+#tbSticky .tx b{display:block;font-size:13px;color:#0e5b48}
+#tbSticky a.go{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:10px;background:#0e5b48;color:#ffffff !important;font-size:13.5px;font-weight:900;text-decoration:none;white-space:nowrap}
+#tbSticky button.x{flex:0 0 auto;width:36px;height:44px;border:0;background:transparent;color:#64748b;font-size:18px;cursor:pointer}
+@media print{#tbSticky{display:none !important}}
+</style>
+<div class="tbf-card">
+  <span class="tbf-kicker">정식판 9,000원 · 1회 결제 · 평생 사용</span>
+  <h2>급여명세킷 정식판 — 체험판에서 확인하셨다면, 이제 제한 없이 쓰세요.</h2>
+  <p class="tbf-sub">설치·회원가입 없이 파일 하나로 동작합니다. 체험판의 모든 제한이 풀리고, 결제 후 바로 내려받아 지금부터 계속 씁니다.</p>
+  <ul class="tbf-trust">
+    <li>✓ 결제 즉시 다운로드 (크티)</li>
+    <li>✓ 1회 결제 · 평생 사용</li>
+    <li>✓ 설치·회원가입 없음</li>
+    <li>✓ 입력 자료 서버 전송 0</li>
+  </ul>
+  <table class="tbf-cmp">
+    <thead><tr><th>비교</th><th>체험판 (무료)</th><th class="win">정식판 (9,000원)</th></tr></thead>
+    <tbody>
+      <tr><td>가격</td><td>0원</td><td class="win">9,000원 · 1회 결제</td></tr>
+      <tr><td>사용 기간</td><td>무제한</td><td class="win">평생 소장 (파일 1개)</td></tr>
+      <tr><td>기능 제한</td><td>일부 제한·체험판 표시</td><td class="win">모든 제한 해제</td></tr>
+      <tr><td>받는 방법</td><td>지금 이 페이지</td><td class="win">크티 결제 즉시 다운로드 · 코드마켓 평일 24시간 이내 전달</td></tr>
+      <tr><td>설치·회원가입</td><td>없음</td><td class="win">없음 (동일)</td></tr>
+    </tbody>
+  </table>
+  <div class="tbf-btns">
+    <a class="tbf-buy" href="https://ctee.kr/item/store/130827" target="_blank" rel="noopener">크티에서 구매 — 9,000원 (즉시 다운로드) →</a>
+    <a class="tbf-alt" href="https://code-market.kr/resources/급여명세킷-4대보험-간이세액-자동-급여명세서-주휴-연장-야간-휴일수당-a4-임금명세서-급여대장-csv-26cu" target="_blank" rel="noopener">코드마켓에서 보기</a>
+  </div>
+  <p class="tbf-note">크티: 결제 즉시 다운로드 · 코드마켓: 결제 확인 후 평일 24시간 이내 판매자 전달 · 문의·환불은 판매처 규정 기준입니다.</p>
+  <div class="tbf-faq"><h3>구매 전 자주 묻는 질문</h3><details><summary>정식판은 어떻게 받나요?</summary><p>크티에서는 결제 즉시 다운로드로 받고, 코드마켓에서는 결제 확인 후 평일 24시간 이내에 판매자가 전달합니다. 받은 파일 하나를 브라우저에서 열면 바로 씁니다.</p></details><details><summary>설치나 회원가입이 필요한가요?</summary><p>아니요. 설치·회원가입·로그인 없이 브라우저에서 파일 하나만 열면 됩니다.</p></details><details><summary>어떤 기기에서 쓸 수 있나요?</summary><p>PC·태블릿·휴대폰의 최신 브라우저에서 동작합니다. 현장에서 휴대폰으로 열어 바로 쓸 수 있습니다.</p></details><details><summary>입력한 자료는 서버로 전송되나요?</summary><p>아니요. 모든 계산과 처리는 지금 쓰는 브라우저 안에서만 이루어지고 서버로 전송되지 않습니다.</p></details><details><summary>결제 후 환불·문의는 어떻게 하나요?</summary><p>결제·환불은 판매처(크티·코드마켓)의 규정에 따르며, 상품 문의는 판매처 메시지로 남겨 주세요.</p></details></div>
+</div>
+</section>
+<!--/TB-FUNNEL-->
+
+<!--TB-SIBLINGS-->
+<section class="tbsib" id="siblings" aria-label="함께 쓰는 무료 도구">
+  <h2>함께 쓰는 무료 도구</h2>
+  <p class="tbsib-lead">같이 쓰면 좋은 도구입니다. 모두 설치·회원가입 없이 브라우저에서만 동작하고, 입력 내용은 서버로 전송되지 않습니다.</p>
+  <div class="tbsib-grid">
+    <a class="tbsib-item" href="https://ellootools.com/quotekit-demo/" target="_blank" rel="noopener"><b>견적킷 QuoteKit</b><span>시공·인테리어 견적서 — 원가·마진·부가세·한글 금액과 A4 견적서 PDF</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/launchcheck/" target="_blank" rel="noopener"><b>LaunchCheck</b><span>출시 전 개인정보 처리방침·AI 고지 초안과 점검 결과</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/receiptkit/" target="_blank" rel="noopener"><b>영수증킷 ReceiptKit</b><span>영수증·카드내역을 경비 CSV로 — 계약서 위험 조항도 표시</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/fieldlog/" target="_blank" rel="noopener"><b>현장로그 FieldLog</b><span>현장 사진을 넣으면 사진+설명이 정리된 A4 작업일지 PDF</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/shiftcheck/" target="_blank" rel="noopener"><b>ShiftCheck</b><span>3교대 근무표의 중복·최소 휴식·주휴 위반을 브라우저에서 검사</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/yearend-kit/" target="_blank" rel="noopener"><b>연말정산 서류 취합</b><span>직원별 제출 현황과 독촉 문구 — 주민등록번호·금액 저장 없음</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/bidmargin/" target="_blank" rel="noopener"><b>낙찰계산킷 BidMargin Kit</b><span>경매 입찰 전 실질 총매입원가·취득세·최대 입찰가 계산</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/sellerpick/" target="_blank" rel="noopener"><b>셀러픽킷 SellerPick Kit</b><span>상품명 SEO·썸네일 규격·마진·손익분기 ROAS·상품 CSV 정리</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/datapick/" target="_blank" rel="noopener"><b>데이터픽킷 DataPick Kit</b><span>SEO 점검·표 추출·CSV 병합·PDF 병합과 텍스트 추출</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/orderkit/" target="_blank" rel="noopener"><b>발주변환킷 OrderKit</b><span>의뢰사 주문 표를 5대 택배사 CSV로 — 합포장·수식 방어</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/sessionkit/" target="_blank" rel="noopener"><b>회차킷 SessionKit</b><span>학원·필라테스 수강권 회차·출결·홀딩·미납 관리</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/subtitlekit/" target="_blank" rel="noopener"><b>자막픽킷 SubtitlePick Kit</b><span>SRT·VTT 자막 오류 진단·싱크·줄바꿈·용어 일괄 치환</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/adcheck/" target="_blank" rel="noopener"><b>협찬검수킷 AdCheckKit</b><span>공정위 표시 문구·위험 표현 87종·UTM/QR·해시태그 검수</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/rentkit/" target="_blank" rel="noopener"><b>임대정산킷 RentKit</b><span>호실 계약·관리비 안분·월세 수납·퇴실 정산 — 개인 임대인</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/laborcheck/" target="_blank" rel="noopener"><b>노무계약킷 LaborCheckKit</b><span>주휴·연차·퇴직금·4대보험 실수령·표준근로계약서 A4 인쇄</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/detailcut/" target="_blank" rel="noopener"><b>상세컷킷 DetailCutKit</b><span>상세페이지 긴 이미지 자동 분할·여백 트리밍·용량 최적화</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/clubsplit/" target="_blank" rel="noopener"><b>총무정산킷 ClubSplitKit</b><span>동호회·모임 회비·지출 더치페이·미납 독촉문·A4 정산표</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/lessonroll/" target="_blank" rel="noopener"><b>회차출결킷 LessonRollKit</b><span>공부방·PT·미용실 회차권 차감·보강·재등록 문자</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/freebill/" target="_blank" rel="noopener"><b>프리랜서정산킷 FreeBillKit</b><span>3.3% 원천징수·분할 입금·미수금 독촉·A4 견적서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/sitedoc/" target="_blank" rel="noopener"><b>현장공무킷 SiteDocKit</b><span>작업일보·일용직 노무비(15만 원 공제)·자재검수·A4 사진대지</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/menumargin/" target="_blank" rel="noopener"><b>메뉴마진킷 MenuMarginKit</b><span>카페·음식점 메뉴 원가·배달 수수료 반영 실마진과 목표 마진 역산</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/shiftroster/" target="_blank" rel="noopener"><b>교대근무킷 ShiftRosterKit</b><span>3교대 근무표·주휴·야간·연장수당·4대보험·A4 급여명세서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/receipt2csv/" target="_blank" rel="noopener"><b>Receipt2CSV (EN)</b><span>영수증 사진을 QuickBooks·Xero용 CSV로 바꾸는 글로벌 도구</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/importmargin/" target="_blank" rel="noopener"><b>직구마진킷 ImportMarginKit</b><span>해외구매대행 원가·관세·부가세·마켓 수수료·마진 계산</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/docform/" target="_blank" rel="noopener"><b>서식문서킷 DocFormKit</b><span>재직·경력·퇴직증명서·위임장·차용증·합의서 12종 A4 문서 즉시 인쇄</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/aptadmin/" target="_blank" rel="noopener"><b>단지관리킷 AptAdminKit</b><span>아파트 시설점검·하자보수·장기수선충당금·비교견적·A4 보고서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/revisit/" target="_blank" rel="noopener"><b>예약리콜킷 RevisitKit</b><span>미용실·네일 1인샵 시술 주기 리콜·정액권 잔액·카톡 문구 관리</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/localpdf/" target="_blank" rel="noopener"><b>로컬PDF킷 LocalPDFKit</b><span>PDF 합치기·나누기·회전·워터마크·이미지 PDF — 서버 업로드 0</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/cardnews/" target="_blank" rel="noopener"><b>카드뉴스킷 CardNewsKit</b><span>1080×1080·1080×1350 인스타·블로그 카드뉴스 제작과 PNG·ZIP 저장</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/biztrip/" target="_blank" rel="noopener"><b>출장경비킷 BizTripKit</b><span>출장 유류비·통행료·숙박·식대 정산과 A4 지출결의서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/giftledger/" target="_blank" rel="noopener"><b>경조사맞교환킷 GiftLedgerKit</b><span>축의금·부의금 장부, 사람별 주고받은 내역 검색과 내 행사 정산</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/propbrief/" target="_blank" rel="noopener"><b>부동산브리핑킷 PropBriefKit</b><span>매물 비교·취득세·중개보수·대출 한도·수익률 계산과 A4 매물 브리핑서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/seatplan/" target="_blank" rel="noopener"><b>행사좌석킷 SeatPlanKit</b><span>결혼식·세미나 하객 좌석 배치·정원 초과 경고·A4 좌석 배치도·안내 명단표 인쇄</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/blurkit/" target="_blank" rel="noopener"><b>사진가림킷 PhotoBlurKit</b><span>얼굴·번호판·주소·계좌번호 가림 + EXIF 위치정보 자동 삭제</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/wagereverse/" target="_blank" rel="noopener"><b>인건비역산킷 WageReverseKit</b><span>실수령액에서 세전 월급·사업주 4대보험·퇴직충당금 역산과 A4 인건비 내역서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/careguide/" target="_blank" rel="noopener"><b>시술안내킷 CareGuideKit</b><span>피부·네일·헤어·필라테스 시술 후 주의사항과 재방문 안내문·A4 안내지</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/freightrate/" target="_blank" rel="noopener"><b>운임단가킷 FreightRateKit</b><span>화물·용달·택배 운임·부피중량·팔레트 적재 계산과 A4 운임 견적서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/tripsplit/" target="_blank" rel="noopener"><b>여행정산킷 TripSplitKit</b><span>다통화 여행 경비·멤버 가중치·최소 송금 경로와 A4 정산서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/foodlabel/" target="_blank" rel="noopener"><b>식자재라벨킷 FoodLabelKit</b><span>식품 표시사항·알레르기 19종·소비기한·영양성분 A4 라벨지 인쇄</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/utmkit/" target="_blank" rel="noopener"><b>마케팅링크킷 UTMKit</b><span>인스타·블로그·유튜브·카톡 UTM 링크 8채널 일괄 생성·규칙 검증·QR 코드</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/legalnotice/" target="_blank" rel="noopener"><b>내용증명킷 LegalNoticeKit</b><span>상황별 8대 내용증명 자동 작성·지연이자 계산·우체국 A4 3통 인쇄</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/studyloop/" target="_blank" rel="noopener"><b>회독오답킷 StudyLoopKit</b><span>에빙하우스 복습(D+1·3·7·14·30)·교재 회독 진도·오답 원인 분석·A4 오답 시험지</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/sitegantt/" target="_blank" rel="noopener"><b>공정일정킷 SiteGanttKit</b><span>공사 공정표 간트차트 자동 생성·휴일 제외·A4 공정표 인쇄</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/grouppay/" target="_blank" rel="noopener"><b>공구입금킷 GroupPayKit</b><span>공구 주문·은행 입금 자동 대조·미입금 독촉 문자·송장 CSV·A4 정산 대장</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/stockexpiry/" target="_blank" rel="noopener"><b>재고기한킷 StockExpiryKit</b><span>재고 입출고·유통기한 D-Day 경보·안전재고 부족·FIFO 출고·A4 발주서</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/drivelog/" target="_blank" rel="noopener"><b>차량운행킷 DriveLogKit</b><span>업무용 승용차 운행기록부 자동 작성·업무사용비율·연 1,500만 원 한도 경보·A4 인쇄</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/auctionbid/" target="_blank" rel="noopener"><b>경매역산킷 AuctionBidKit</b><span>경매 입찰 전 배당표·인수권리(대항력)·취득세·최대 입찰가 역산</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/weddingbudget/" target="_blank" rel="noopener"><b>웨딩예산킷 WeddingBudgetKit</b><span>결혼 예산·납부 일정·축의금 회수율·양가 분담·A4 정산표</span></a>
+    <a class="tbsib-item" href="https://ellootools.com/returncs/" target="_blank" rel="noopener"><b>반품정산킷 ReturnCSKit</b><span>귀책별 왕복택배비·부분환불액·고객 CS 답변 문구·A4 정산서</span></a>
+  </div>
+</section>
+<!--/TB-SIBLINGS-->
+
+
+<div id="tbSticky" role="complementary" aria-label="정식판 구매">
+  <div class="in">
+    <div class="tx">급여명세킷 정식판<b>9,000원 · 결제 즉시 다운로드</b></div>
+    <a class="go" href="https://ctee.kr/item/store/130827" target="_blank" rel="noopener">정식판 구매 →</a>
+    <button class="x" type="button" aria-label="닫기">×</button>
+  </div>
+</div>
+<script>
+(function(){
+  try{
+    var bar=document.getElementById('tbSticky'); if(!bar) return;
+    var closed=false;
+    var xb=bar.querySelector('.x'); if(xb) xb.addEventListener('click',function(){closed=true;bar.classList.remove('on');});
+    function vis(el){ if(!el) return false; var r=el.getBoundingClientRect(); return r.top < window.innerHeight && r.bottom > 0; }
+    function upd(){
+      if(closed){return;}
+      var y=window.scrollY||document.documentElement.scrollTop||0;
+      var show=(y>420) && !vis(document.getElementById('tbFunnel')) && !vis(document.getElementById('notify'));
+      if(show) bar.classList.add('on'); else bar.classList.remove('on');
+    }
+    window.addEventListener('scroll',upd,{passive:true});
+    window.addEventListener('resize',upd);
+    upd();
+  }catch(e){}
+})();
+</script>
+<!--/TB-STICKY-->
+
+<!--ELLOO-BRAND-FOOTER-->
+<style>@media print{#ellooBrandFooter{display:none!important}}</style>
+<div id="ellooBrandFooter" style="max-width:1120px;margin:18px auto 0;padding:14px 14px 20px;border-top:1px solid #e2e8f0;color:#64748b;font-family:system-ui,-apple-system,'Malgun Gothic','Apple SD Gothic Neo',sans-serif;font-size:12.5px;line-height:1.7;text-align:center">
+  <b style="color:#0f172a">엘루툴즈 (Elloo Tools)</b> · 공식 사이트 <a href="https://ellootools.com" style="color:#0e5b48;font-weight:700;text-decoration:underline">ellootools.com</a> · 문의 <a href="mailto:ellootools@gmail.com" style="color:#0e5b48;text-decoration:underline">ellootools@gmail.com</a>
+</div>
+<!--/ELLOO-BRAND-FOOTER-->
+</body>
+</html>
