@@ -41,7 +41,15 @@ BRAND_OUT = os.path.join(BASE, "brand_unify_20261220", "out")
 DEMO_FALLBACK = {
     "freelancetax": os.path.join(BASE, "g13_freelancetax_global", "dist", "demo"),
     "rentalanalyzer": os.path.join(BASE, "g14_rentalanalyzer_global", "dist", "demo"),
+    "vatledger": os.path.join(BASE, "v62_vatledger_kr", "dist", "demo"),
+    "careertrack": os.path.join(BASE, "publish_20261220", "careertrack"),
 }
+
+# program counts are derived from the catalog so every rebuild stays in sync (KR 62 + Global 15 = 77)
+_CATALOG_BOOT = json.load(open(CATALOG, encoding="utf-8"))
+N_TOTAL = len(_CATALOG_BOOT["tools"])
+N_KR = sum(1 for _t in _CATALOG_BOOT["tools"] if _t.get("region") == "KR")
+N_EN = sum(1 for _t in _CATALOG_BOOT["tools"] if _t.get("region") == "EN")
 DOMAIN = "https://ellootools.com"
 EMAIL = "ellootools@gmail.com"
 X_HANDLE = "https://x.com/ellootools"
@@ -100,24 +108,84 @@ FOOT_MARK_CLOSE = "<!--/ELLOO-BRAND-FOOTER-->"
 FOOT_PRINT_STYLE = "<style>@media print{#ellooBrandFooter{display:none!important}}</style>"
 
 
-def transform_demo_html(s):
+GATE_OPEN = "<!--ELLOO-GOLDEN-GATE-->"
+GATE_CLOSE = "<!--/ELLOO-GOLDEN-GATE-->"
+GATE_JS_SRC = "/assets/elloo-demo-gate.js"
+LEGACY_GATE_MAP = {"receipt2csv": "receiptkit", "safemargin": "safemargin-kit"}
+
+
+def gate_buy_links(tool, lang):
+    """Real market links for one program, from tools_catalog.json (never invented)."""
+    links = []
+    if not tool:
+        return links
+    if tool.get("region") == "KR":
+        if tool.get("buy"):
+            links.append({"label": ("크티에서 정식판 구매" if lang == "ko" else "Buy full version on CTEE"),
+                          "url": tool["buy"], "primary": True})
+        if tool.get("codemarket"):
+            links.append({"label": ("코드마켓에서 구매" if lang == "ko" else "Buy on CodeMarket"),
+                          "url": tool["codemarket"]})
+    else:
+        gm = tool.get("gumroad") or tool.get("buy")
+        if gm:
+            links.append({"label": ("Buy on Gumroad" if lang == "en" else "Gumroad에서 정식판 구매"),
+                          "url": gm, "primary": True})
+        for k in ("polar", "whop", "itch"):
+            if tool.get(k):
+                names = {"polar": "Polar", "whop": "Whop", "itch": "Itch.io"}
+                links.append({"label": ("Buy on " + names[k] if lang == "en" else names[k] + "에서 구매"), "url": tool[k]})
+    return links
+
+
+def gate_snippet(tool, lang):
+    """Golden-line gate config + shared script (assets/elloo-demo-gate.js)."""
+    if not tool:
+        return ""
+    if tool.get("region") == "KR":
+        try:
+            price = f"{int(tool.get('price_krw')):,}원"
+        except Exception:
+            price = ""
+    else:
+        price = str(tool.get("price_usd") or "")
+    cfg = {
+        "slug": tool.get("slug") or "",
+        "lang": "en" if lang == "en" else "ko",
+        "name": (tool.get("name_en") or tool.get("name") or "") if lang == "en" else (tool.get("name") or tool.get("name_en") or ""),
+        "price": price,
+        "buyLinks": gate_buy_links(tool, lang),
+    }
+    j = json.dumps(cfg, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    return (f"\n{GATE_OPEN}\n<script>window.ELLOO_GATE={j};</script>\n"
+            f'<script src="{GATE_JS_SRC}"></script>\n{GATE_CLOSE}\n')
+
+
+def transform_demo_html(s, tool=None):
     # 1) self / cross links: lightpia74.github.io/<slug>/ -> ellootools.com/<slug>/
     s = s.replace("https://lightpia74.github.io/", DOMAIN + "/")
     s = s.replace("http://lightpia74.github.io/", DOMAIN + "/")
     s = s.replace("https://lightpia74.github.io", DOMAIN)
+    m = re.search(r'<html[^>]*\blang="([a-zA-Z-]+)"', s)
+    lang = (m.group(1).lower() if m else "ko").split("-")[0]
     # 2) brand footer (ellootools.com + ellootools@gmail.com) if not already present
     if "ellooBrandFooter" not in s:
-        m = re.search(r'<html[^>]*\blang="([a-zA-Z-]+)"', s)
-        lang = (m.group(1).lower() if m else "ko").split("-")[0]
         foot = FOOT_KO if lang == "ko" else FOOT_EN
         i = s.lower().rfind("</body>")
         if i >= 0:
             block = f"\n{FOOT_MARK_OPEN}\n{FOOT_PRINT_STYLE}\n{foot}\n{FOOT_MARK_CLOSE}\n"
             s = s[:i] + block + s[i:]
+    # 3) golden-line free-preview gate (print/PDF/export/copy/save/load/4+ items -> upgrade modal)
+    if tool:
+        if GATE_OPEN in s:
+            s = re.sub(re.escape(GATE_OPEN) + r".*?" + re.escape(GATE_CLOSE) + r"\n?", "", s, flags=re.S)
+        i = s.lower().rfind("</body>")
+        if i >= 0:
+            s = s[:i] + gate_snippet(tool, lang) + s[i:]
     return s
 
 
-def copy_demo(slug, src_dir, manifest):
+def copy_demo(slug, src_dir, manifest, tool=None):
     dst_dir = os.path.join(HERE, slug)
     if os.path.isdir(dst_dir):
         shutil.rmtree(dst_dir)
@@ -131,7 +199,7 @@ def copy_demo(slug, src_dir, manifest):
             os.makedirs(os.path.dirname(out), exist_ok=True)
             if f.lower().endswith((".html", ".htm")):
                 raw = open(src, encoding="utf-8", errors="ignore").read()
-                new = transform_demo_html(raw)
+                new = transform_demo_html(raw, tool)
                 with open(out, "w", encoding="utf-8") as fh:
                     fh.write(new)
                 files.append(rel.replace(os.sep, "/"))
@@ -161,6 +229,7 @@ def copy_demo(slug, src_dir, manifest):
 def sync_demos(cat):
     manifest = []
     missing = []
+    tools_by_slug = {t["slug"]: t for t in cat["tools"]}
     for t in cat["tools"]:
         slug = t["slug"]
         src = os.path.join(BRAND_OUT, slug)
@@ -169,11 +238,11 @@ def sync_demos(cat):
         if not src or not os.path.isdir(src) or not os.path.exists(os.path.join(src, "index.html")):
             missing.append(slug)
             continue
-        copy_demo(slug, src, manifest)
+        copy_demo(slug, src, manifest, t)
     for slug in EXTRA_DEMOS:
         src = os.path.join(BRAND_OUT, slug)
         if os.path.isdir(src) and os.path.exists(os.path.join(src, "index.html")):
-            copy_demo(slug, src, manifest)
+            copy_demo(slug, src, manifest, tools_by_slug.get(LEGACY_GATE_MAP.get(slug, slug)))
     # returncs -> redirect page to returnsettle (linked from some older demos)
     rc_dir = os.path.join(HERE, "returncs")
     os.makedirs(rc_dir, exist_ok=True)
@@ -233,10 +302,10 @@ TEXT = {
         "og_locale": "ko_KR",
         "og_locale_alt": "en_US",
         "lang_switch": '<a href="/?lang=ko" class="on" aria-current="true">KO</a><a href="/en/?lang=en" hreflang="en" lang="en">EN</a>',
-        "title": "ELLOO TOOLS — 어두운 곳을 밝히는 빛의 요정 | 프로그램 75종 · 맞춤 개발",
-        "desc": "어두운 곳을 밝히는 빛의 요정 ELLOO가 만든 실용 프로그램 75종(국내 61 · 글로벌 14). 무료 체험판은 ellootools.com에서 설치 없이 바로, 정식판은 1회 결제 평생 소장. 맞춤 프로그램 개발 의뢰도 환영합니다.",
+        "title": f"ELLOO TOOLS — 어두운 곳을 밝히는 빛의 요정 | 프로그램 {N_TOTAL}종 · 맞춤 개발",
+        "desc": f"어두운 곳을 밝히는 빛의 요정 ELLOO가 만든 실용 프로그램 {N_TOTAL}종(국내 {N_KR} · 글로벌 {N_EN}). 무료 체험판은 ellootools.com에서 설치 없이 바로, 정식판은 1회 결제 평생 소장. 맞춤 프로그램 개발 의뢰도 환영합니다.",
         "og_title": "ELLOO TOOLS — 어두운 곳을 밝히는 빛의 요정",
-        "og_desc": "실용 프로그램 75종 · 무료 체험판 즉시 열기 · 1회 결제 평생 소장 · 맞춤 개발 의뢰",
+        "og_desc": f"실용 프로그램 {N_TOTAL}종 · 무료 체험판 즉시 열기 · 1회 결제 평생 소장 · 맞춤 개발 의뢰",
         "skip": "본문으로 건너뛰기",
         "nav": [["#mission", "브랜드"], ["#programs", "프로그램"], ["#request", "맞춤 개발"], ["#faq", "FAQ"]],
         "nav_cta": "개발 의뢰",
@@ -246,12 +315,12 @@ TEXT = {
             "eyebrow": "ELLOO TOOLS · LTRIP CO., LTD. — 프로그램 개발회사",
             "h1": '어두운 곳을 밝히는<br><span class="grad">빛의 요정, ELLOO</span>',
             "lead": "불편한 곳을 비추어 불편을 해소하고, 좀 더 넓고 밝은 길로 안내합니다.<br>ELLOO TOOLS는 이렇게 꼭 필요한 프로그램을 개발합니다.",
-            "cta1": "프로그램 75종 둘러보기",
+            "cta1": f"프로그램 {N_TOTAL}종 둘러보기",
             "cta2": "맞춤 개발 의뢰하기",
-            "stats": [["75", "국내외 프로그램"], ["61", "국내 판매 중"], ["14", "글로벌 English"], ["0", "설치·회원가입"]],
-            "stat_t0": "전체 프로그램 75종 보기",
-            "stat_t1": "국내 판매 프로그램 61종 보기",
-            "stat_t2": "글로벌 English 프로그램 14종 보기",
+            "stats": [[str(N_TOTAL), "국내외 프로그램"], [str(N_KR), "국내 판매 중"], [str(N_EN), "글로벌 English"], ["0", "설치·회원가입"]],
+            "stat_t0": f"전체 프로그램 {N_TOTAL}종 보기",
+            "stat_t1": f"국내 판매 프로그램 {N_KR}종 보기",
+            "stat_t2": f"글로벌 English 프로그램 {N_EN}종 보기",
             "stat_t3": "무료 체험판으로 바로 이동 · 100% 로컬 실행",
             "bubble0": "안녕하세요! 빛의 요정 ELLOO예요. 클릭해 보세요!",
             "bubble_msgs": [
@@ -280,7 +349,7 @@ TEXT = {
         },
         "programs": {
             "kicker": "프로그램 컬렉션",
-            "h2": '국내·해외 <span class="grad2">75종</span>을 한눈에 보고, 바로 구매',
+            "h2": f'국내·해외 <span class="grad2">{N_TOTAL}종</span>을 한눈에 보고, 바로 구매',
             "sub": "무료 체험판은 ellootools.com 안에서 설치 없이 바로 열립니다. 마음에 들면 마켓에서 정식판을 클릭 한 번으로 결제하세요.",
             "markets": "판매처 · 국내 크티(ctee.kr) · 코드마켓(code-market.kr) / 글로벌 Gumroad · Polar · Whop · Itch.io",
             "trust": ["1회 결제 · 평생 소장", "구매자 1인 최대 2기기", "설치·회원가입 없음", "서버 전송 0 · 100% 로컬"],
@@ -361,7 +430,7 @@ TEXT = {
                 ["무료 체험판과 정식판은 무엇이 다른가요?",
                  "무료 체험판은 ellootools.com/{이름}/에서 설치 없이 바로 열리는 버전으로, 저장 건수·내보내기 등 일부 기능에 제한이 있습니다. 정식판은 모든 기능과 저장·내보내기·인쇄(PDF)가 열리며, 마켓에서 1회 결제로 평생 소장합니다."],
                 ["어디서 결제하나요? (국내 · 해외)",
-                 "국내 프로그램 61종은 크티(ctee.kr)와 코드마켓(code-market.kr)에서, 글로벌 프로그램 14종은 Gumroad · Polar · Whop · Itch.io에서 판매 중입니다. 각 프로그램 카드의 구매 버튼이 해당 상품 결제 페이지로 바로 연결됩니다."],
+                 f"국내 프로그램 {N_KR}종은 크티(ctee.kr)와 코드마켓(code-market.kr)에서, 글로벌 프로그램 {N_EN}종은 Gumroad · Polar · Whop · Itch.io에서 판매 중입니다. 각 프로그램 카드의 구매 버튼이 해당 상품 결제 페이지로 바로 연결됩니다."],
                 ["결제 후 사용 기한이나 추가 비용이 있나요?",
                  "1회 결제 평생 소장입니다. 구독료나 추가 비용은 없으며, 구매자 1인 최대 2기기까지 사용할 수 있는 라이선스가 적용됩니다(최신 프로그램 기준). 번들(세트)은 포함된 5종을 한 번에 더 저렴하게 구매하는 상품입니다."],
                 ["입력한 자료가 서버로 전송되나요?",
@@ -392,10 +461,10 @@ TEXT = {
         "og_locale": "en_US",
         "og_locale_alt": "ko_KR",
         "lang_switch": '<a href="/?lang=ko" hreflang="ko" lang="ko">KO</a><a href="/en/?lang=en" class="on" aria-current="true">EN</a>',
-        "title": "ELLOO TOOLS — The fairy of light for practical software | 75 programs & custom builds",
-        "desc": "ELLOO TOOLS builds practical single-file HTML programs (61 Korea · 14 Global). Try every free demo right on ellootools.com, own the full version with one payment — and request a custom program anytime.",
+        "title": f"ELLOO TOOLS — The fairy of light for practical software | {N_TOTAL} programs & custom builds",
+        "desc": f"ELLOO TOOLS builds practical single-file HTML programs ({N_KR} Korea · {N_EN} Global). Try every free demo right on ellootools.com, own the full version with one payment — and request a custom program anytime.",
         "og_title": "ELLOO TOOLS — The fairy of light for practical software",
-        "og_desc": "75 practical programs · instant free demos · one-time payment, lifetime access · custom builds welcome",
+        "og_desc": f"{N_TOTAL} practical programs · instant free demos · one-time payment, lifetime access · custom builds welcome",
         "skip": "Skip to content",
         "nav": [["#mission", "Brand"], ["#programs", "Programs"], ["#request", "Custom build"], ["#faq", "FAQ"]],
         "nav_cta": "Request a build",
@@ -405,12 +474,12 @@ TEXT = {
             "eyebrow": "ELLOO TOOLS · LTRIP CO., LTD. — SOFTWARE DEVELOPMENT",
             "h1": 'A fairy of light<br><span class="grad">for the dark corners</span>',
             "lead": "ELLOO shines on what is inconvenient so it can be resolved, and guides the way to a wider, brighter road.<br>ELLOO TOOLS builds the practical software you truly need.",
-            "cta1": "Explore all 75 programs",
+            "cta1": f"Explore all {N_TOTAL} programs",
             "cta2": "Request a custom build",
-            "stats": [["75", "programs"], ["61", "Korea market"], ["14", "Global English"], ["0", "install · signup"]],
-            "stat_t0": "Show all 75 programs",
-            "stat_t1": "Show the 61 Korea-market programs",
-            "stat_t2": "Show the 14 Global English programs",
+            "stats": [[str(N_TOTAL), "programs"], [str(N_KR), "Korea market"], [str(N_EN), "Global English"], ["0", "install · signup"]],
+            "stat_t0": f"Show all {N_TOTAL} programs",
+            "stat_t1": f"Show the {N_KR} Korea-market programs",
+            "stat_t2": f"Show the {N_EN} Global English programs",
             "stat_t3": "Jump to a free demo · 100% local, no install",
             "bubble0": "Hi! I'm ELLOO, your fairy of light. Click me!",
             "bubble_msgs": [
@@ -439,7 +508,7 @@ TEXT = {
         },
         "programs": {
             "kicker": "PROGRAM COLLECTION",
-            "h2": 'All <span class="grad2">75 programs</span> in one place — compare and buy in a click',
+            "h2": f'All <span class="grad2">{N_TOTAL} programs</span> in one place — compare and buy in a click',
             "sub": "Free demos open right on ellootools.com with no install. When a program fits, check out the full version from your market in one click.",
             "markets": "Where to buy · Korea: Ctee (ctee.kr) · CodeMarket (code-market.kr) / Global: Gumroad · Polar · Whop · Itch.io",
             "trust": ["One-time payment · lifetime access", "Up to 2 devices per buyer", "No install · no signup", "0 server upload · 100% local"],
@@ -520,7 +589,7 @@ TEXT = {
                 ["What is the difference between a free demo and the full version?",
                  "The free demo opens at ellootools.com/{slug}/ with no install and has limits on saved items, exports and similar. The full version unlocks everything — saving, export, PDF printing — and is a one-time purchase for lifetime use from the marketplace."],
                 ["Where do I pay? (Korea · Global)",
-                 "The 61 Korean-market programs are sold on Ctee (ctee.kr) and CodeMarket (code-market.kr); the 14 global programs are sold on Gumroad, Polar, Whop and Itch.io. Each card's buy button links straight to that product's checkout."],
+                 f"The {N_KR} Korean-market programs are sold on Ctee (ctee.kr) and CodeMarket (code-market.kr); the {N_EN} global programs are sold on Gumroad, Polar, Whop and Itch.io. Each card's buy button links straight to that product's checkout."],
                 ["Is there a subscription or any extra cost?",
                  "No. It is a one-time payment with lifetime access — no subscription, no extra fees — and a license for up to 2 devices per buyer applies (latest programs). Bundles package 5 programs at a lower price."],
                 ["Is my data uploaded to a server?",
@@ -1201,7 +1270,7 @@ def jsonld_for(lang, cat):
             "name": (x["name_en"] if lang == "en" else f'{x["name"]} ({x["name_en"]})'),
             "url": x["demo"],
         })
-    itemlist = {"@type": "ItemList", "name": "ELLOO TOOLS programs" if lang == "en" else "ELLOO TOOLS 프로그램 75종",
+    itemlist = {"@type": "ItemList", "name": "ELLOO TOOLS programs" if lang == "en" else f"ELLOO TOOLS 프로그램 {N_TOTAL}종",
                 "numberOfItems": len(items), "itemListElement": items}
     faq = {
         "@type": "FAQPage",
@@ -1663,18 +1732,18 @@ PACKAGE_JSON = {
     "private": True,
     "version": "2.0.0",
     "type": "module",
-    "description": "ELLOO TOOLS official homepage (ellootools.com) + 75 self-hosted demos — built by build_hub.py",
+    "description": f"ELLOO TOOLS official homepage (ellootools.com) + {N_TOTAL} self-hosted demos — built by build_hub.py",
 }
 
-README_MD = """# elloo-tools — ELLOO TOOLS official homepage
+README_MD = f"""# elloo-tools — ELLOO TOOLS official homepage
 
 `https://ellootools.com` (KO) · `https://ellootools.com/en/` (EN) — official homepage of **ELLOO TOOLS (LTRIP CO., LTD. / 엘트립(주), 844-88-02027)**.
 
 ## Structure
 - `index.html` — Korean homepage (build output)
 - `en/index.html` — English homepage (build output)
-- `assets/` — Elloo full-body & icon concept #4 images, OG card, emoji
-- `/<slug>.html` — 75 free single-HTML program demos (61 KR + 14 Global); `cleanUrls` serves `/<slug>` and
+- `assets/` — Elloo full-body & icon concept #4 images, OG card, emoji · `elloo-demo-gate.js` (golden-line free-preview gate injected into every demo)
+- `/<slug>.html` — {N_TOTAL} free single-HTML program demos ({N_KR} KR + {N_EN} Global); `cleanUrls` serves `/<slug>` and
   vercel.json rewrites serve the canonical `https://ellootools.com/<slug>/` URL
   (plus legacy `receipt2csv.html`, `safemargin.html`, `returncs.html` redirect and `<slug>-en.html` English subpages)
 - `middleware.js` — geo language routing: KR → `/`, non-KR → `/en/`; `?lang=ko|en` cookie override; crawler exempt
@@ -1696,7 +1765,9 @@ Rules kept by the build:
 - No phone numbers anywhere; contact is **ellootools@gmail.com** only.
 - Company: **LTRIP CO., LTD.** / 엘트립(주) · 844-88-02027. No personal names, no other business names.
 - Every free-demo link points to `https://ellootools.com/<slug>/` (no `lightpia74.github.io`).
-- Demo pages keep their brand footer (ellootools.com + ellootools@gmail.com) and the 75 demos are all single-file HTML.
+- Demo pages keep their brand footer (ellootools.com + ellootools@gmail.com) and the {N_TOTAL} demos are all single-file HTML.
+- Golden-line free preview (all {N_TOTAL} demos + `-en` subpages): typing, calculating and on-screen preview stay 100% free; print/PDF, Excel/CSV/TSV/JSON/TXT downloads, copy, save/load, 4th+ row/bulk paste and 4+ file uploads open the dark/mint upgrade modal with that product's real market links (from tools_catalog.json). `@media print` shows the ELLOO TOOLS free-preview notice instead of the screen. Config is embedded per demo as `window.ELLOO_GATE`; script is `assets/elloo-demo-gate.js`.
+- Paid full-version ZIPs on Ctee/CodeMarket/Gumroad/Polar/Whop/Itch are NOT touched — only the ellootools.com free-preview web pages.
 """
 
 
@@ -1800,7 +1871,9 @@ def main():
              "discount": b.get("discount"), "includes": b.get("includes"), "polar": b.get("checkout_url"), "gumroad": b.get("gumroad_url")}
             for b in ledger.get("bundles", [])
         ]
-    assert len(cat["tools"]) == 75, len(cat["tools"])
+    assert len(cat["tools"]) == N_TOTAL and N_KR + N_EN == N_TOTAL, (len(cat["tools"]), N_TOTAL, N_KR, N_EN)
+    # keep cards / ItemList grouped KR first then Global (stable: catalog order inside each region)
+    cat["tools"] = sorted(cat["tools"], key=lambda t: 0 if t.get("region") == "KR" else 1)
 
     # 1) assets
     try:
