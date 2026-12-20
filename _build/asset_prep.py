@@ -27,38 +27,70 @@ FONT_REG = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.
 
 
 def cut_white_bg(img: Image.Image) -> Image.Image:
-    """Remove the pure-white studio background by flood-filling from the borders."""
+    """Remove the white studio background AND the light grey floor shadow under the feet.
+
+    Pass 1/2: flood-fill near-white + light grey (only below 74% height) reachable from the image border.
+    Pass 3: the small light patch of background seen between the legs (seeded explicitly).
+    The boundary is feathered so the character blends softly on the dark hero background.
+    """
     im = img.convert("RGBA")
     a = np.array(im)
     h, w, _ = a.shape
     rgb = a[:, :, :3].astype(int)
     mn = rgb.min(axis=2)
     mx = rgb.max(axis=2)
-    cand = (mn >= 236) & ((mx - mn) <= 16)  # near-white, low saturation
-    visited = np.zeros((h, w), dtype=bool)
+    sat = mx - mn
+    yy = np.arange(h)[:, None]
+    cand_white = (mn >= 232) & (sat <= 18)
+    cand_shadow = (mn >= 188) & (sat <= 20) & (yy >= int(h * 0.74))
+    walk = cand_white | cand_shadow
+    bg = np.zeros((h, w), dtype=bool)
     dq = deque()
     for x in range(w):
         for y in (0, h - 1):
-            if cand[y, x] and not visited[y, x]:
-                visited[y, x] = True
+            if walk[y, x] and not bg[y, x]:
+                bg[y, x] = True
                 dq.append((y, x))
     for y in range(h):
         for x in (0, w - 1):
-            if cand[y, x] and not visited[y, x]:
-                visited[y, x] = True
+            if walk[y, x] and not bg[y, x]:
+                bg[y, x] = True
                 dq.append((y, x))
     while dq:
         y, x = dq.popleft()
         for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1)):
             ny, nx = y + dy, x + dx
-            if 0 <= ny < h and 0 <= nx < w and not visited[ny, nx] and cand[ny, nx]:
-                visited[ny, nx] = True
+            if 0 <= ny < h and 0 <= nx < w and not bg[ny, nx] and walk[ny, nx]:
+                bg[ny, nx] = True
                 dq.append((ny, nx))
+    # pass 3: background patch between the legs (pale low-saturation area, not reachable from the border)
+    gap = (mn >= 170) & (sat <= 30) & (yy >= int(h * 0.84)) & (yy < int(h * 0.93))
+    # find the lightest remaining low-sat pixel in the leg gap near the bottom centre as a seed
+    cy0, cy1 = int(h * 0.86), int(h * 0.90)
+    cx0, cx1 = int(w * 0.46), int(w * 0.55)
+    sub = np.where(gap[cy0:cy1, cx0:cx1] & (~bg[cy0:cy1, cx0:cx1]), mn[cy0:cy1, cx0:cx1], 0)
+    if sub.max() > 0:
+        iy, ix = np.unravel_index(np.argmax(sub), sub.shape)
+        sy, sx = cy0 + int(iy), cx0 + int(ix)
+        if not bg[sy, sx]:
+            bg[sy, sx] = True
+            dq.append((sy, sx))
+            while dq:
+                y, x = dq.popleft()
+                for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                    ny, nx = y + dy, x + dx
+                    if 0 <= ny < h and 0 <= nx < w and not bg[ny, nx] and gap[ny, nx]:
+                        bg[ny, nx] = True
+                        dq.append((ny, nx))
     alpha = a[:, :, 3].copy()
-    alpha[visited] = 0
-    a[:, :, 3] = alpha
-    out = Image.fromarray(a)
-    bbox = out.getchannel("A").point(lambda v: 255 if v > 10 else 0).getbbox()
+    alpha[bg] = 0
+    mask_img = Image.fromarray((bg * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.5))
+    m = np.array(mask_img).astype(float) / 255.0
+    af = alpha.astype(float) * (1 - m)
+    a2 = a.copy()
+    a2[:, :, 3] = np.clip(af, 0, 255).astype(np.uint8)
+    out = Image.fromarray(a2)
+    bbox = out.getchannel("A").point(lambda v: 255 if v > 14 else 0).getbbox()
     return out.crop(bbox) if bbox else out
 
 
