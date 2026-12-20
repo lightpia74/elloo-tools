@@ -73,7 +73,7 @@ def main():
         html = open(src, encoding="utf-8", errors="ignore").read()
         if os.path.exists(os.path.join(HERE, slug, "en", "index.html")):
             # make the English subpage link absolute so it works with or without trailing slash
-            new = html.replace('href="en/"', f'href="/{slug}/en/"')
+            new = html.replace('href="en/"', f'href="/{slug}-en"')
             changed_rel += (new != html)
             html = new
         with open(os.path.join(DEPLOY, slug + ".html"), "w", encoding="utf-8") as fh:
