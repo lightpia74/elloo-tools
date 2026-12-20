@@ -73,13 +73,15 @@ export default function middleware(request) {
   });
   if (!decision) return; // continue -> serve the static page at this path
 
-  const res = Response.redirect(new URL(decision.redirect, url), 307);
+  // NOTE: Response.redirect() returns immutable headers on Vercel, so build the redirect Response directly.
+  const headers = new Headers();
+  headers.set('Location', new URL(decision.redirect, url).toString());
+  headers.set('Cache-Control', 'no-store');
+  headers.set('Vary', 'User-Agent, Cookie, x-vercel-ip-country');
   if (decision.setCookie) {
-    res.headers.append('Set-Cookie', COOKIE_NAME + '=' + decision.setCookie + '; Path=/; Max-Age=' + COOKIE_MAX_AGE + '; SameSite=Lax');
+    headers.append('Set-Cookie', COOKIE_NAME + '=' + decision.setCookie + '; Path=/; Max-Age=' + COOKIE_MAX_AGE + '; SameSite=Lax');
   }
-  res.headers.set('Cache-Control', 'no-store');
-  res.headers.set('Vary', 'User-Agent, Cookie, x-vercel-ip-country');
-  return res;
+  return new Response(null, { status: 307, headers });
 }
 
 export const config = { matcher: ['/', '/en', '/en/:path*'] };
