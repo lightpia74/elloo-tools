@@ -43,6 +43,8 @@ DEMO_FALLBACK = {
     "rentalanalyzer": os.path.join(BASE, "g14_rentalanalyzer_global", "dist", "demo"),
     "vatledger": os.path.join(BASE, "v62_vatledger_kr", "dist", "demo"),
     "careertrack": os.path.join(BASE, "publish_20261220", "careertrack"),
+    "paycalc": os.path.join(BASE, "v63_paycalc_kr", "dist", "demo"),
+    "nexustracker": os.path.join(BASE, "g16_nexustracker_global", "dist", "demo"),
 }
 
 # program counts are derived from the catalog so every rebuild stays in sync (KR 62 + Global 15 = 77)
