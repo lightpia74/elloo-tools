@@ -55,7 +55,7 @@ N_EN = sum(1 for _t in _CATALOG_BOOT["tools"] if _t.get("region") == "EN")
 DOMAIN = "https://ellootools.com"
 EMAIL = "ellootools@gmail.com"
 X_HANDLE = "https://x.com/ellootools"
-LASTMOD = "2026-12-20"
+LASTMOD = "2026-12-21"
 EXTRA_DEMOS = ["receipt2csv", "safemargin"]  # legacy single-HTML demos cross-linked from other demos
 
 # --------------------------------------------------------------------------------------
@@ -133,10 +133,13 @@ def gate_buy_links(tool, lang):
         if gm:
             links.append({"label": ("Buy on Gumroad" if lang == "en" else "Gumroad에서 정식판 구매"),
                           "url": gm, "primary": True})
-        for k in ("polar", "whop", "itch"):
+        for k in ("polar", "whop", "itch", "buymeacoffee"):
             if tool.get(k):
-                names = {"polar": "Polar", "whop": "Whop", "itch": "Itch.io"}
-                links.append({"label": ("Buy on " + names[k] if lang == "en" else names[k] + "에서 구매"), "url": tool[k]})
+                names = {"polar": "Polar", "whop": "Whop", "itch": "Itch.io", "buymeacoffee": "Buy Me a Coffee"}
+                if k == "buymeacoffee":
+                    links.append({"label": "Buy Me a Coffee", "url": tool[k]})
+                else:
+                    links.append({"label": ("Buy on " + names[k] if lang == "en" else names[k] + "에서 구매"), "url": tool[k]})
     return links
 
 
@@ -353,7 +356,7 @@ TEXT = {
             "kicker": "프로그램 컬렉션",
             "h2": f'국내·해외 <span class="grad2">{N_TOTAL}종</span>을 한눈에 보고, 바로 구매',
             "sub": "무료 체험판은 ellootools.com 안에서 설치 없이 바로 열립니다. 마음에 들면 마켓에서 정식판을 클릭 한 번으로 결제하세요.",
-            "markets": "판매처 · 국내 크티(ctee.kr) · 코드마켓(code-market.kr) / 글로벌 Gumroad · Polar · Whop · Itch.io",
+            "markets": "판매처 · 국내 크티(ctee.kr) · 코드마켓(code-market.kr) / 글로벌 Gumroad · Polar · Whop · Itch.io · Buy Me a Coffee",
             "trust": ["1회 결제 · 평생 소장", "구매자 1인 최대 2기기", "설치·회원가입 없음", "서버 전송 0 · 100% 로컬"],
             "bundles_kicker": "BUNDLE · 세트로 더 알맞게",
             "bundles": {
@@ -432,7 +435,7 @@ TEXT = {
                 ["무료 체험판과 정식판은 무엇이 다른가요?",
                  "무료 체험판은 ellootools.com/{이름}/에서 설치 없이 바로 열리는 버전으로, 저장 건수·내보내기 등 일부 기능에 제한이 있습니다. 정식판은 모든 기능과 저장·내보내기·인쇄(PDF)가 열리며, 마켓에서 1회 결제로 평생 소장합니다."],
                 ["어디서 결제하나요? (국내 · 해외)",
-                 f"국내 프로그램 {N_KR}종은 크티(ctee.kr)와 코드마켓(code-market.kr)에서, 글로벌 프로그램 {N_EN}종은 Gumroad · Polar · Whop · Itch.io에서 판매 중입니다. 각 프로그램 카드의 구매 버튼이 해당 상품 결제 페이지로 바로 연결됩니다."],
+                 f"국내 프로그램 {N_KR}종은 크티(ctee.kr)와 코드마켓(code-market.kr)에서, 글로벌 프로그램 {N_EN}종은 Gumroad · Polar · Whop · Itch.io · Buy Me a Coffee에서 판매 중입니다. 각 프로그램 카드의 구매 버튼이 해당 상품 결제 페이지로 바로 연결됩니다."],
                 ["결제 후 사용 기한이나 추가 비용이 있나요?",
                  "1회 결제 평생 소장입니다. 구독료나 추가 비용은 없으며, 구매자 1인 최대 2기기까지 사용할 수 있는 라이선스가 적용됩니다(최신 프로그램 기준). 번들(세트)은 포함된 5종을 한 번에 더 저렴하게 구매하는 상품입니다."],
                 ["입력한 자료가 서버로 전송되나요?",
@@ -512,7 +515,7 @@ TEXT = {
             "kicker": "PROGRAM COLLECTION",
             "h2": f'All <span class="grad2">{N_TOTAL} programs</span> in one place — compare and buy in a click',
             "sub": "Free demos open right on ellootools.com with no install. When a program fits, check out the full version from your market in one click.",
-            "markets": "Where to buy · Korea: Ctee (ctee.kr) · CodeMarket (code-market.kr) / Global: Gumroad · Polar · Whop · Itch.io",
+            "markets": "Where to buy · Korea: Ctee (ctee.kr) · CodeMarket (code-market.kr) / Global: Gumroad · Polar · Whop · Itch.io · Buy Me a Coffee",
             "trust": ["One-time payment · lifetime access", "Up to 2 devices per buyer", "No install · no signup", "0 server upload · 100% local"],
             "bundles_kicker": "BUNDLE · BETTER TOGETHER",
             "bundles": {
@@ -591,7 +594,7 @@ TEXT = {
                 ["What is the difference between a free demo and the full version?",
                  "The free demo opens at ellootools.com/{slug}/ with no install and has limits on saved items, exports and similar. The full version unlocks everything — saving, export, PDF printing — and is a one-time purchase for lifetime use from the marketplace."],
                 ["Where do I pay? (Korea · Global)",
-                 f"The {N_KR} Korean-market programs are sold on Ctee (ctee.kr) and CodeMarket (code-market.kr); the {N_EN} global programs are sold on Gumroad, Polar, Whop and Itch.io. Each card's buy button links straight to that product's checkout."],
+                 f"The {N_KR} Korean-market programs are sold on Ctee (ctee.kr) and CodeMarket (code-market.kr); the {N_EN} global programs are sold on Gumroad, Polar, Whop, Itch.io and Buy Me a Coffee. Each card's buy button links straight to that product's checkout."],
                 ["Is there a subscription or any extra cost?",
                  "No. It is a one-time payment with lifetime access — no subscription, no extra fees — and a license for up to 2 devices per buyer applies (latest programs). Bundles package 5 programs at a lower price."],
                 ["Is my data uploaded to a server?",
@@ -1161,6 +1164,8 @@ def market_buttons(t, lang):
             more.append((t["itch"], "Itch.io"))
         if t.get("whop"):
             more.append((t["whop"], "Whop"))
+        if t.get("buymeacoffee"):
+            more.append((t["buymeacoffee"], "Buy Me a Coffee"))
     buy_html = ""
     if buy_url:
         buy_html = (f'<a class="btn btn-buy btn-sm" href="{esc(enc_url(buy_url))}" target="_blank" '
@@ -1222,13 +1227,15 @@ def bundle_html(b, lang):
     sep = esc(str(b.get("separate_total", "")))
     inc = " · ".join(b.get("includes", []))
     links = ""
-    if b.get("gumroad"):
-        links += (f'<a class="btn btn-buy btn-sm" href="{esc(enc_url(b["gumroad"]))}" target="_blank" '
-                  f'rel="noopener nofollow sponsored">{esc(BP.get("gumroad_label", "Gumroad"))} · {esc(P["bundle_buy"])} →</a>')
-    if b.get("polar"):
-        cls = "btn btn-line btn-sm" if b.get("gumroad") else "btn btn-buy btn-sm"
-        links += (f'<a class="{cls}" href="{esc(enc_url(b["polar"]))}" target="_blank" '
-                  f'rel="noopener nofollow sponsored">{esc(BP.get("polar_label", "Polar"))} · {esc(P["bundle_buy"])} →</a>')
+    primary_done = False
+    for key, lbl in (("gumroad", "Gumroad"), ("polar", "Polar"), ("itch", "Itch.io"), ("whop", "Whop"), ("buymeacoffee", "Buy Me a Coffee")):
+        u = b.get(key)
+        if not u:
+            continue
+        cls = "btn btn-buy btn-sm" if not primary_done else "btn btn-line btn-sm"
+        primary_done = True
+        links += (f'<a class="{cls}" href="{esc(enc_url(u))}" target="_blank" '
+                  f'rel="noopener nofollow sponsored">{esc(lbl)} · {esc(P["bundle_buy"])} →</a>')
     return (
         f'<div class="bundle">'
         f'<span class="b-tag">{esc(P["bundle_badge"])} · {esc(code)} · {esc(meta.get("badge", ""))}</span>'
@@ -1837,12 +1844,12 @@ def write_meta_files(cat):
     L.append("")
     L.append(f"## Programs ({len(cat['tools'])})")
     L.append("")
-    L.append("### Korea (61) — Korean UI, KRW, sold on Ctee & CodeMarket")
+    L.append(f"### Korea ({len([t for t in cat['tools'] if t['region'] == 'KR'])}) — Korean UI, KRW, sold on Ctee & CodeMarket")
     for t in cat["tools"]:
         if t["region"] == "KR":
             L.append(f"- [{t['name']} / {t['name_en']}]({t['demo']}) — {t['short']} (₩{int(t['price_krw']):,}, {t['cat']})")
     L.append("")
-    L.append("### Global (14) — English UI, USD, sold on Gumroad / Polar / Whop / Itch.io")
+    L.append(f"### Global ({len([t for t in cat['tools'] if t['region'] == 'EN'])}) — English UI, USD, sold on Gumroad / Polar / Whop / Itch.io / Buy Me a Coffee")
     for t in cat["tools"]:
         if t["region"] == "EN":
             L.append(f"- [{t['name']}]({t['demo']}) — {t['short_en']} ({t['price_usd']})")
@@ -1853,7 +1860,7 @@ def write_meta_files(cat):
     L.append("")
     L.append("## Notes")
     L.append("- Every free demo is a self-hosted single HTML file at https://ellootools.com/{slug}/ — no install, no signup, 0 server uploads.")
-    L.append("- Full versions are sold on Ctee (ctee.kr) and CodeMarket (code-market.kr) for Korea, Gumroad / Polar / Whop / Itch.io globally.")
+    L.append("- Full versions are sold on Ctee (ctee.kr) and CodeMarket (code-market.kr) for Korea, Gumroad / Polar / Whop / Itch.io / Buy Me a Coffee globally.")
     L.append("- All programs are reference calculators and organizers (software), not legal, tax or investment advice.")
     L.append("- One-time payment, lifetime access, license for up to 2 devices per buyer.")
     L.append("- Homepage language is chosen by country (Korea → Korean, elsewhere → English); visitors can switch anytime with the KO/EN toggle.")
