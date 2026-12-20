@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>CareerTrack OS v1.0 — Job Search CRM, Follow-up Planner &amp; Offer Comparison (single HTML)</title>
+<meta name="description" content="Track your job search offline in one HTML file: application pipeline, follow-up D-day list, interview notes, and a side-by-side offer comparison with bonuses, equity, 401(k) match, PTO, commute cost and an estimated after-tax first-year value. No install, no account, 100% browser-local.">
+<link rel="icon" type="image/webp" href="data:image/webp;base64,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">
+<style>:root{--ink:#0f1b2d;--ink2:#334155;--muted:#64748b;--line:#e2e8f0;--bg:#f4f7fb;--surface:#fff;--navy:#0b1b33;--brand:#2563eb;--brand-d:#1d4ed8;--brand-soft:#e8f0fe;--amber:#b45309;--amber-bg:#fef3c7;--red:#b91c1c;--red-bg:#fee2e2;--go:#047857;--go-bg:#d1fae5;--watch:#92400e;--watch-bg:#fef3c7;--radius:16px;--shadow:0 1px 2px rgba(15,27,45,.04),0 8px 24px rgba(15,27,45,.06);--font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}*{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.6;overflow-wrap:anywhere}h1,h2,h3,h4{line-height:1.3;margin:0;letter-spacing:-.02em}p{margin:0}button{font-family:inherit;cursor:pointer}img{max-width:100%}.wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 18px}.muted{color:var(--muted)}.small{font-size:12px}.pos{color:#047857;font-weight:800}.neg{color:#b91c1c;font-weight:800}.site-header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}.header-in{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:62px;padding-top:6px;padding-bottom:6px}.brand{display:flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none;min-width:0}.brand-txt{display:flex;flex-direction:column;min-width:0}.brand-name{font-weight:800;font-size:16.5px;letter-spacing:-.03em;line-height:1.15}.brand-sub{font-size:10.5px;color:var(--muted);font-weight:600;letter-spacing:.02em}.ellooBadge{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:40px;height:40px;padding:2px;border-radius:10px;background:#fff;border:1px solid var(--line);line-height:0;overflow:hidden}.ellooBadge img.elloo{display:block;width:34px;height:34px;aspect-ratio:1/1;object-fit:contain;border-radius:8px}.top-nav{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.top-nav a{color:var(--ink2);font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap}.top-nav a:hover{color:var(--brand-d)}.header-right{display:flex;align-items:center;gap:8px;min-width:0;flex-wrap:wrap;justify-content:flex-end}.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:11px;border:1px solid transparent;font-weight:700;font-size:14px;padding:10px 15px;line-height:1.25;text-decoration:none;transition:.15s ease}.btn:hover{transform:translateY(-1px)}.btn:disabled{opacity:.5;cursor:default;transform:none}.btn-primary{background:var(--brand);color:#fff;box-shadow:0 5px 14px rgba(14,159,110,.25)}.btn-primary:hover{background:var(--brand-d)}.btn-dark{background:var(--navy);color:#fff}.btn-ghost{background:#fff;border-color:#cbd5e1;color:var(--ink)}.btn-ghost:hover{border-color:#94a3b8;background:#f8fafc}.btn-danger{background:#fff;border-color:#fca5a5;color:var(--red)}.btn-sm{padding:6px 10px;font-size:12.5px;border-radius:9px}.btn-lg{padding:13px 20px;font-size:15.5px;border-radius:13px}.legal-bar{background:#fffbeb;border-bottom:1px solid #fde68a;color:#713f12;font-size:11.5px;line-height:1.6;padding:8px 0}.legal-bar strong{color:#78350f;margin-right:4px}.legal-bar a{color:#92400e;font-weight:800;text-decoration:underline;white-space:nowrap}.legal-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:6px}.legal-strip div{background:rgba(255,255,255,.55);border:1px solid #fde68a;border-radius:9px;padding:6px 9px;font-size:11px;line-height:1.5}.legal-strip b{display:block;color:#78350f;font-size:11.5px}.hero{background:radial-gradient(1000px 420px at 88% -10%,rgba(59,130,246,.26),transparent 60%),radial-gradient(760px 380px at -5% 110%,rgba(16,185,129,.16),transparent 60%),linear-gradient(160deg,#0b1b33 0,#10294a 58%,#0e3b3a 100%);color:#fff;padding:38px 0 32px}.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:28px;align-items:center}.eyebrow{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:700;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22)}.eyebrow .dot{width:7px;height:7px;border-radius:50%;background:#60a5fa;box-shadow:0 0 0 4px rgba(52,211,153,.22)}.hero h1{font-size:clamp(24px,3.3vw,35px);font-weight:800;margin:14px 0 10px;letter-spacing:-.035em}.hero h1 em{font-style:normal;color:#93c5fd}.hero-sub{color:#cbd5e1;font-size:14.5px;max-width:650px}.hero-pills{display:flex;flex-wrap:wrap;gap:6px;margin:15px 0 17px}.hero-pills span{font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#e2e8f0}.hero-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.hero-actions .btn-ghost{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.28);color:#fff}.hero-note{font-size:11.5px;color:#94a3b8;margin-top:12px;line-height:1.55}.hero-panel{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:16px}.hero-panel strong{display:block;font-size:14px;margin-bottom:8px}.hero-panel ul{margin:0;padding:0;list-style:none;display:grid;gap:7px}.hero-panel li{font-size:12.5px;color:#dbe4ee;line-height:1.45;padding-left:20px;position:relative}.hero-panel li::before{content:"\2713";position:absolute;left:0;top:0;color:#93c5fd;font-weight:900}.hero-panel .hb{margin-top:10px;padding-top:9px;border-top:1px solid rgba(255,255,255,.14);font-size:11px;color:#94a3b8}main{padding-bottom:24px}.block{padding:18px 0 0}.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px}.sec-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}.sec-head h2{font-size:19px;letter-spacing:-.025em}.sec-head .sub{font-size:12.5px;color:var(--muted);margin-top:3px;max-width:760px}.chip{display:inline-flex;align-items:center;font-size:11.5px;font-weight:800;color:var(--brand-d);background:var(--brand-soft);border:1px solid #bfe3d4;border-radius:999px;padding:4px 10px;white-space:nowrap}.chip.warn{color:#92400e;background:var(--watch-bg);border-color:#fcd34d}.sec-h{font-size:13px;font-weight:800;color:var(--ink2);margin:14px 0 7px;letter-spacing:-.01em}.sub{font-size:12.5px;color:var(--muted)}.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.kpi{border:1px solid var(--line);border-radius:13px;padding:11px 12px;background:#fbfdff;min-width:0}.kpi .k{font-size:11px;font-weight:800;color:var(--muted);letter-spacing:.02em;text-transform:uppercase}.kpi .v{font-size:21px;font-weight:900;letter-spacing:-.03em;margin-top:2px;line-height:1.2}.kpi .s{font-size:11px;color:var(--muted);margin-top:2px;line-height:1.4}.kpi.good{background:#f1fbf6;border-color:#bfe3d4}.kpi.warn{background:#fffbeb;border-color:#fde68a}.kpi.bad{background:#fef2f2;border-color:#fecaca}.progress{height:11px;border-radius:999px;background:#e6edf5;overflow:hidden;margin-top:8px}.progress>i{display:block;height:100%;background:linear-gradient(90deg,#60a5fa,#2563eb);border-radius:999px}.formgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.formgrid.three{grid-template-columns:repeat(3,minmax(0,1fr))}.fld{display:flex;flex-direction:column;gap:4px;min-width:0}.fld label{font-size:11.5px;font-weight:800;color:var(--ink2)}.fld input,.fld select{border:1px solid #cbd5e1;border-radius:10px;padding:9px 10px;font-size:13.5px;font-family:inherit;width:100%;background:#fff;color:var(--ink);min-height:40px}.fld input:focus,.fld select:focus{outline:2px solid rgba(14,159,110,.35);border-color:var(--brand)}.fld .hint{font-size:10.5px;color:var(--muted);line-height:1.4}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row.mt{margin-top:10px}.tablewrap{width:100%;overflow-x:auto;border:1px solid var(--line);border-radius:12px}table.grid{width:100%;border-collapse:collapse;font-size:12.5px;min-width:560px}table.grid th,table.grid td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:middle}table.grid thead th{background:#f3f7fb;font-size:11px;text-transform:uppercase;letter-spacing:.03em;color:var(--muted);position:sticky;top:0}table.grid tbody tr:last-child td{border-bottom:0}table.grid td.num,table.grid th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}table.grid tr.total td{font-weight:800;background:#f8fafc}table.grid input{width:100%;border:1px solid #cbd5e1;border-radius:8px;padding:5px 7px;font-size:12.5px;font-family:inherit;text-align:right}.empty{padding:18px 12px;text-align:center;color:var(--muted);font-size:12.5px;border:1px dashed #cbd5e1;border-radius:12px;margin-top:8px}.del{border:1px solid #fca5a5;background:#fff;color:var(--red);border-radius:8px;font-size:11.5px;font-weight:800;padding:4px 8px}.tag{display:inline-block;font-size:10.5px;font-weight:800;border-radius:999px;padding:2px 8px;background:#eef2f7;color:var(--ink2);white-space:nowrap}.tag.go{background:var(--go-bg);color:var(--go)}.tag.review{background:var(--watch-bg);color:var(--watch)}.tag.no{background:var(--red-bg);color:var(--red)}.result{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.res{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fbfdff;min-width:0}.res .k{font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.02em}.res .v{font-size:18px;font-weight:900;letter-spacing:-.02em}.res .s{font-size:10.5px;color:var(--muted);line-height:1.4}.callout{border:1px solid #bfe3d4;background:#f1fbf6;border-radius:12px;padding:10px 12px;font-size:12.5px;line-height:1.55;color:#0b3b2e}.callout.warn{border-color:#fde68a;background:#fffbeb;color:#713f12}.callout b{font-weight:800}.tips{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.tips li{font-size:12px;line-height:1.5;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:#fbfdff}.tips li b{display:block;font-size:12.5px;color:var(--ink)}#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(20px);z-index:2000;background:#0f1b2d;color:#fff;font-size:13px;font-weight:700;padding:10px 16px;border-radius:11px;box-shadow:0 10px 28px rgba(15,27,45,.35);opacity:0;pointer-events:none;transition:.2s ease;max-width:min(92vw,560px);text-align:center;line-height:1.45}#toast.on{opacity:1;transform:translateX(-50%) translateY(0)}.gate{position:fixed;inset:0;z-index:1000;background:rgba(8,17,31,.72);display:flex;align-items:center;justify-content:center;padding:14px}.gate[hidden]{display:none}.gate-box{width:100%;max-width:640px;background:#fff;border-radius:18px;padding:20px;box-shadow:0 24px 60px rgba(0,0,0,.35);max-height:calc(100vh - 32px);overflow:auto}.gate-head{display:flex;align-items:center;gap:11px;margin-bottom:11px}.gate-head img{width:44px;height:44px;border-radius:11px;border:1px solid var(--line);background:#fff;padding:2px;object-fit:contain;flex:0 0 auto}.gate-head strong{display:block;font-size:17px;letter-spacing:-.03em}.gate-head span{display:block;font-size:11.5px;color:var(--muted)}.gate-items{display:grid;gap:7px;margin-bottom:10px}.gate-items div{border:1px solid #fde68a;background:#fffbeb;border-radius:11px;padding:9px 11px}.gate-items b{display:block;font-size:12.5px;color:#78350f}.gate-items p{font-size:11.5px;color:#5b4300;line-height:1.55;margin-top:2px}.gate-agree{display:flex;gap:8px;align-items:flex-start;font-size:12px;line-height:1.5;color:var(--ink2);margin:6px 0 10px;cursor:pointer}.gate-agree input{margin-top:3px;width:17px;height:17px;flex:0 0 auto}.gate-note{font-size:10.5px;color:var(--muted);margin-top:7px;line-height:1.5}.disclaimer{border:1px solid var(--line);border-radius:var(--radius);background:#fff;padding:18px;box-shadow:var(--shadow)}.disclaimer h2{font-size:18px;margin-bottom:8px}.disclaimer h3{font-size:14px;margin:12px 0 4px}.disclaimer p{font-size:12.5px;color:var(--ink2);line-height:1.65}.site-footer{border-top:1px solid var(--line);margin-top:22px;padding:16px 0 30px;color:var(--muted);font-size:11.5px;line-height:1.65}.site-footer b{color:var(--ink2)}#printRoot{display:none}@media print{@page{size:A4;margin:12mm}body{background:#fff}.site-header,.legal-bar,.hero,#tbSticky,.btn,.gate,#toast,.site-footer,main>.block{display:none !important}#printRoot{display:block !important}#printArea{font-size:11px;color:#000}.pr-head{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #0f1b2d;padding-bottom:6px;margin-bottom:10px}.pr-head h1{font-size:18px;letter-spacing:-.02em}.pr-head .meta{font-size:10px;color:#475569;text-align:right;line-height:1.45}.pr-sec{margin-top:12px}.pr-sec h2{font-size:12.5px;border-left:4px solid #0e9f6e;padding-left:7px;margin-bottom:5px}.pr-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.pr-kpi{border:1px solid #cbd5e1;border-radius:6px;padding:5px 7px}.pr-kpi .k{font-size:8.5px;color:#475569}.pr-kpi .v{font-size:12.5px;font-weight:800}table.pr{width:100%;border-collapse:collapse;font-size:9.5px}table.pr th,table.pr td{border:1px solid #cbd5e1;padding:3px 5px;text-align:left;vertical-align:top}table.pr th{background:#f1f5f9}table.pr td.num,table.pr th.num{text-align:right;font-variant-numeric:tabular-nums}.pr-note{font-size:8.5px;color:#475569;margin-top:5px;line-height:1.5}.pr-wm{position:fixed;inset:0;pointer-events:none;z-index:9999;overflow:hidden}.pr-wm span{position:absolute;top:46%;left:50%;transform:translate(-50%,-50%) rotate(-28deg);font-size:42px;font-weight:900;color:rgba(190,18,60,.13);white-space:nowrap;letter-spacing:.02em}.pr-wm.pr-wm-buyer span{top:30%;font-size:15px;color:rgba(15,27,45,.16);transform:translate(-50%,-50%) rotate(-18deg)}.pr-wm.pr-wm-buyer span:nth-child(2){top:66%;transform:translate(-50%,-50%) rotate(-18deg)}}@media(max-width:980px){.hero-grid{grid-template-columns:1fr;gap:16px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.formgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.result{grid-template-columns:repeat(2,minmax(0,1fr))}.top-nav{display:none}}@media(max-width:600px){.wrap{padding:0 12px}.card{padding:14px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.kpi .v{font-size:18px}.formgrid,.formgrid.three{grid-template-columns:1fr}.result{grid-template-columns:1fr}.legal-strip{grid-template-columns:1fr}.tips{grid-template-columns:1fr}.brand-sub{display:none}.hero{padding:26px 0 22px}.hero h1{font-size:23px}table.grid{min-width:520px}}.stage-pill{display:inline-block;font-size:10.5px;font-weight:800;border-radius:999px;padding:2px 8px;white-space:nowrap}.st-saved{background:#f1f5f9;color:#475569}.st-applied{background:#e0f2fe;color:#075985}.st-screening{background:#ede9fe;color:#5b21b6}.st-interview{background:#fef3c7;color:#92400e}.st-offer{background:#d1fae5;color:#047857}.st-rejected{background:#fee2e2;color:#b91c1c}.st-ghosted{background:#e2e8f0;color:#64748b}.due-pill{display:inline-block;font-size:10.5px;font-weight:800;border-radius:999px;padding:1px 7px;white-space:nowrap}.due-over{background:#fee2e2;color:#b91c1c}.due-today{background:#fef3c7;color:#92400e}.due-soon{background:#dbeafe;color:#1d4ed8}.due-none{background:#f1f5f9;color:#64748b}.entry-form{border:1px solid var(--line);border-radius:13px;background:#fbfdff;padding:13px;margin-bottom:12px}.entry-form h3{font-size:14px;margin-bottom:7px}.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:11px;background:#fff}table.data{width:100%;border-collapse:collapse;font-size:12.5px;min-width:860px}table.data th,table.data td{border-bottom:1px solid #e8eef4;padding:7px 8px;text-align:left;vertical-align:top}table.data td.r,table.data th.r{text-align:right;white-space:nowrap}table.data th{background:#f3f7fb;font-size:11px;color:var(--ink2);font-weight:800;white-space:nowrap}table.data tbody tr:last-child td{border-bottom:0}table.data tr.row-over td{background:#fff5f5}.mini-btn{border:1px solid #cbd5e1;background:#fff;border-radius:7px;padding:3px 7px;font-size:11px;font-weight:700;color:var(--ink2)}.mini-btn:hover{border-color:var(--brand);color:var(--brand-d)}.mini-btn.danger:hover{border-color:var(--red);color:var(--red)}.cell-sub{display:block;font-size:10.5px;color:var(--muted);font-weight:600;margin-top:1px}.empty-state{border:1px dashed #cbd5e1;border-radius:12px;padding:16px;text-align:center;color:var(--muted);font-size:12.5px;background:#fbfdff}.limit-note{margin-top:8px;border:1px solid #f2c65c;background:#fff8e1;color:#5b4300;border-radius:10px;padding:8px 10px;font-size:12px;font-weight:700;line-height:1.5}.filter-bar{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:10px 0}.filter-bar select,.filter-bar input[type=text]{border:1px solid #cbd5e1;border-radius:9px;padding:7px 9px;font-size:12.5px;font-family:inherit;color:var(--ink);background:#fff;min-width:0}.filter-bar input[type=text]{flex:1 1 180px}.offer-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.offer-card{border:1px solid var(--line);border-radius:12px;background:#fff;padding:12px;min-width:0}.offer-card.best{border-color:#86efac;background:linear-gradient(170deg,#f0fdf4,#fff)}.offer-card h4{font-size:14px;margin-bottom:2px;word-break:break-word}.offer-rank{font-size:10.5px;font-weight:800;color:var(--brand-d);text-transform:uppercase;letter-spacing:.05em}.offer-big{font-size:22px;font-weight:800;letter-spacing:-.02em;margin:5px 0 2px;word-break:keep-all}.offer-sub{font-size:11px;color:var(--muted)}.offer-list{margin:8px 0 0;padding:0;list-style:none;font-size:11.5px;line-height:1.6}.offer-list li{display:flex;justify-content:space-between;gap:8px;border-bottom:1px dashed #e8eef4;padding:2px 0}.offer-list li:last-child{border-bottom:0}.verdict-box{border-radius:12px;padding:11px 13px;margin-top:10px;border:1px solid var(--line);background:#f8fafc}.verdict-box strong{display:block;font-size:14.5px}.verdict-box p{font-size:12px;color:var(--ink2);margin-top:3px;line-height:1.55}.verdict-go{background:#d1fae5;border-color:#86efac}.follow-list{display:grid;gap:6px}.follow-item{display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid var(--line);border-radius:10px;background:#fff;padding:8px 10px;font-size:12.5px;min-width:0}.follow-item.over{border-color:#fca5a5;background:#fff5f5}.follow-item b{font-size:12.5px}.summary-line{font-size:12px;color:var(--muted);line-height:1.55;margin-top:7px}.chip-row{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.chip-btn{border:1px solid #cbd5e1;background:#fff;border-radius:999px;padding:5px 11px;font-size:12px;font-weight:700;color:var(--ink2)}.chip-btn.on{background:var(--brand-soft);border-color:var(--brand);color:var(--brand-d)}@media(max-width:860px){.offer-grid{grid-template-columns:1fr}}.fieldgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px 10px}.fieldgrid.c3{grid-template-columns:repeat(3,minmax(0,1fr))}.fieldgrid.c2{grid-template-columns:repeat(2,minmax(0,1fr))}.fld{display:flex;flex-direction:column;gap:3px;min-width:0}.fld label{font-size:11.5px;font-weight:700;color:var(--ink2);line-height:1.35}.fld input[type=text],.fld input[type=number],.fld input[type=password],.fld input[type=email],.fld select,.fld textarea{border:1px solid #cbd5e1;border-radius:9px;padding:8px 9px;font-size:13.5px;font-family:inherit;color:var(--ink);background:#fff;min-width:0;width:100%}.fld input:focus,.fld select:focus,.fld textarea:focus{outline:2px solid rgba(37,99,235,.25);border-color:var(--brand)}.span2{grid-column:span 2}.row{display:flex;flex-wrap:wrap;gap:7px;align-items:center}.row.tight{gap:5px}.entry-form{border:1px solid var(--line);border-radius:13px;background:#fbfdff;padding:13px;margin-bottom:12px}@media(max-width:960px){.fieldgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:640px){.fieldgrid,.fieldgrid.c3,.fieldgrid.c2{grid-template-columns:repeat(2,minmax(0,1fr))}.fieldgrid .span2{grid-column:span 2}}</style>
+
+</head>
+<body class="">
+
+
+<!-- Legal consent gate (shared) -->
+<div id="consentGate" class="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle" hidden>
+  <div class="gate-box">
+    <div class="gate-head">
+      <img id="gateLogo" src="data:image/webp;base64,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" alt="Elloo mascot" width="44" height="44">
+      <div><strong id="gateTitle">CareerTrack OS v1.0</strong><span>Informational job-search organizer &amp; arithmetic software — read before you start</span></div>
+    </div>
+    <div class="gate-items">
+      <div><b>1. Not career, legal, tax or financial advice</b><p>This tool is a plain organizer and arithmetic software. It is not a recruiter, career coach, attorney, accountant or financial adviser, and nothing here is a job offer, salary recommendation or personalized advice.</p></div>
+      <div><b>2. Estimates only — verify with offer letters and official sources</b><p>Salary, bonus, equity, 401(k) match, health premiums, PTO value, commute cost, relocation and tax rates are assumptions you enter. Estimated taxes are simplified (a flat rate you choose) and do not reflect your actual bracket, state rules, deductions, vesting cliffs, equity price changes or benefits fine print. Verify every number with written offer letters, your HR contact and official tax sources.</p></div>
+      <div><b>3. Limitation of liability</b><p>LTRIP CO., LTD. is not liable for any direct or indirect loss, missed opportunity, career decision, tax or negotiation outcome made in reliance on this tool. Your application and career decisions are your own responsibility.</p></div>
+    </div>
+    <label class="gate-agree" for="agreeChk"><input type="checkbox" id="agreeChk"> <span>I have read all three notices (not advice / estimates only / limitation of liability) and understand this is <b>informational organizer and calculator software</b>, not career, legal, tax or financial advice.</span></label>
+    <button type="button" id="agreeBtn" class="btn btn-primary btn-lg" disabled>Agree &amp; start</button>
+    <p class="gate-note">You cannot use the tool without agreeing. Your consent is stored in this browser (localStorage) only and is never sent to a server.</p>
+  </div>
+</div>
+
+
+<div id="appShell">
+
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="brand" href="#top" aria-label="CareerTrack OS home">
+      <span class="ellooBadge"><img class="elloo" id="ellooImg" src="data:image/webp;base64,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" width="34" height="34" alt="Elloo mascot"></span>
+      <span class="brand-txt">
+        <span class="brand-name">CareerTrack OS <small style="font-weight:700;color:var(--muted)">v1.0</small></span>
+        <span class="brand-sub">Job search CRM · follow-up planner · offer comparison · offline HTML</span>
+      </span>
+    </a>
+    <div class="header-right">
+      
+
+      <nav class="top-nav" aria-label="Sections">
+        <a href="#appSection">① Applications</a>
+        <a href="#offerSection">② Offers</a>
+        <a href="#followSection">③ Follow-ups</a>
+        <a href="#exportSection">④ Export</a>
+        <a href="#disclaimer">Disclaimer</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<!-- Top legal notice -->
+<div class="legal-bar" id="legalNotice" role="note" aria-label="Legal summary">
+  <div class="wrap">
+    <strong>Legal notice</strong> This is <b>informational job-search organizer and calculator software</b> — not a recruiter, career coach, attorney, accountant or financial adviser. Every figure (including estimated taxes) is an <b>estimate</b> based on assumptions you enter; verify with written offer letters, HR and official tax sources. LTRIP CO., LTD. is not liable for any loss or decision made in reliance on this tool. <a href="#disclaimer">Full disclaimer</a>
+    <div class="legal-strip">
+      <div><b>1. Not career, legal or tax advice</b>Organizer and plain arithmetic — not a recommendation or offer.</div>
+      <div><b>2. Estimates only</b>Your assumptions — verify with offer letters, HR and official tax sources.</div>
+      <div><b>3. Limitation of liability</b>No liability for losses, missed opportunities or career decisions.</div>
+    </div>
+  </div>
+</div>
+
+<div id="demoBanner" style="max-width:1180px;margin:10px auto 0;padding:0 12px;box-sizing:border-box"><div style="border:1px solid #f2c65c;background:#fff8e1;color:#5b4300;border-radius:12px;padding:10px 13px;font-size:12.5px;line-height:1.65">Free trial: save up to <b>5 applications</b>, compare up to <b>2 offers</b>, see all follow-ups, and print with a trial watermark. CSV/JSON export &amp; restore are locked. The full version is <b>$12 · one-time · yours forever</b> — <a href="https://buy.polar.sh/polar_cl_GFHBmLFNgXVrDIWpMxtoeIGlpJX6ieR5LrlNg3bXKUe" target="_blank" rel="noopener" style="color:#7a4b00;font-weight:800">Get the full version — $12 →</a></div></div>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow"><span class="dot"></span> LTRIP CO., LTD. · Career &amp; solo-work tools</span>
+        <h1>Run your job search like a pipeline —<br><em>and compare offers on real numbers</em></h1>
+        <p class="hero-sub">Log every application, see which follow-up is overdue, keep interview notes in one place, and compare multiple offers side by side with bonus, equity, 401(k) match, health premium, PTO value, commute cost and an <b>estimated after-tax first-year value</b>. One HTML file, no Notion, no account, no subscription — everything stays in your browser.</p>
+        <div class="hero-pills">
+          <span>📋 Application pipeline &amp; stages</span>
+          <span>⏰ Follow-up D-day list</span>
+          <span>🧮 Offer comparison (cash + equity + benefits)</span>
+          <span>🖨 A4 report · CSV/JSON backup</span>
+        </div>
+        <div class="hero-actions">
+          <a href="#appSection" class="btn btn-primary btn-lg">① Add your first application</a>
+          <button type="button" class="btn btn-lg btn-ghost" id="heroSampleBtn">Load sample pipeline</button>
+          <span class="small" id="netBadge" style="color:#94a3b8">External requests: 0 · 100% local</span>
+        </div>
+        <p class="hero-note">All figures are estimates from the assumptions you enter and are not career, legal, tax or financial advice. Verify with written offer letters, your HR contact and official tax sources.</p>
+      </div>
+      <aside class="hero-panel" aria-label="What is inside">
+        <strong>v1.0 — 4 modules in one HTML file</strong>
+        <ul>
+          <li><b>① Application CRM</b> — company, role, stage, source, salary range, contact, resume version, follow-up date, notes; edit &amp; delete</li>
+          <li><b>② Offer comparison</b> — base, bonus %, sign-on, equity/yr, 401(k) match, health premium, PTO, commute, relocation; ranked by estimated after-tax first-year value</li>
+          <li><b>③ Follow-up planner</b> — overdue / today / upcoming list built from your application dates</li>
+          <li><b>④ Export</b> — A4 report, applications CSV, offers CSV, JSON backup &amp; restore (formula-injection safe)</li>
+        </ul>
+        <div class="hb">Sample pipeline (6 applications · 3 offers) is built in — try it with no keys. Nothing you type is sent anywhere.</div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ① APPLICATIONS -->
+  <section class="block" id="appSection">
+    <div class="wrap">
+      <div class="card">
+        <div class="sec-head">
+          <div>
+            <div class="kicker">Step 1 · Application Pipeline</div>
+            <h2>① Application CRM — every role, stage and next follow-up</h2>
+            <p class="sub">Add a role, pick its stage, set a <b>next follow-up date</b>, and the pipeline KPIs and follow-up list update instantly. Click [Edit] on a row to load it back into the form.</p>
+          </div>
+          <div class="row tight">
+            <button type="button" class="btn btn-primary btn-sm" id="sampleBtn">Load sample pipeline</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="appClearFilterBtn">Reset filters</button>
+          </div>
+        </div>
+
+        <div class="entry-form" id="appFormBox">
+          <h3 id="appFormTitle">Add application</h3>
+          <div class="fieldgrid">
+            <div class="fld"><label for="aCompany">Company *</label><input type="text" id="aCompany" placeholder="e.g. Northwind Labs" maxlength="80"></div>
+            <div class="fld"><label for="aRole">Role *</label><input type="text" id="aRole" placeholder="e.g. Senior Product Designer" maxlength="80"></div>
+            <div class="fld"><label for="aStage">Stage</label>
+              <select id="aStage">
+                <option value="saved">Saved</option>
+                <option value="applied" selected>Applied</option>
+                <option value="screening">Screening</option>
+                <option value="interview">Interview</option>
+                <option value="offer">Offer</option>
+                <option value="rejected">Rejected</option>
+                <option value="ghosted">Ghosted</option>
+              </select>
+            </div>
+            <div class="fld"><label for="aSource">Source</label>
+              <select id="aSource">
+                <option value="LinkedIn">LinkedIn</option>
+                <option value="Referral">Referral</option>
+                <option value="Company site">Company site</option>
+                <option value="Job board">Job board</option>
+                <option value="Recruiter">Recruiter</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="fld"><label for="aLocation">Location</label><input type="text" id="aLocation" placeholder="e.g. Remote / Austin, TX" maxlength="60"></div>
+            <div class="fld"><label for="aMode">Work mode</label>
+              <select id="aMode">
+                <option value="Remote" selected>Remote</option>
+                <option value="Hybrid">Hybrid</option>
+                <option value="Onsite">Onsite</option>
+              </select>
+            </div>
+            <div class="fld"><label for="aDate">Applied date</label><input type="text" id="aDate" inputmode="numeric" placeholder="YYYY-MM-DD" maxlength="10"></div>
+            <div class="fld"><label for="aFollow">Next follow-up date</label><input type="text" id="aFollow" inputmode="numeric" placeholder="YYYY-MM-DD (optional)" maxlength="10"></div>
+            <div class="fld"><label for="aSalaryMin">Salary range min (USD/yr)</label><input type="text" id="aSalaryMin" inputmode="numeric" placeholder="e.g. 120000"></div>
+            <div class="fld"><label for="aSalaryMax">Salary range max (USD/yr)</label><input type="text" id="aSalaryMax" inputmode="numeric" placeholder="e.g. 140000"></div>
+            <div class="fld"><label for="aContactName">Contact name</label><input type="text" id="aContactName" placeholder="Recruiter or hiring manager" maxlength="60"></div>
+            <div class="fld"><label for="aContactEmail">Contact email</label><input type="email" id="aContactEmail" placeholder="name@company.com" maxlength="80"></div>
+            <div class="fld"><label for="aResumeVer">Resume version</label><input type="text" id="aResumeVer" placeholder="e.g. v3-product" maxlength="40"></div>
+            <div class="fld"><label for="aUrl">Job post URL</label><input type="text" id="aUrl" placeholder="Paste the job post link (optional)" maxlength="200"></div>
+            <div class="fld span2"><label for="aNotes">Notes · interview prep · next step</label><input type="text" id="aNotes" placeholder="e.g. Recruiter screen done; take-home due Friday" maxlength="240"></div>
+          </div>
+          <div class="row" style="margin-top:9px">
+            <button type="button" class="btn btn-primary btn-sm" id="appAddBtn">Add to pipeline</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="appCancelBtn" hidden>Cancel edit</button>
+            <span class="small muted" id="appHint">Dates accept YYYY-MM-DD, YYYY.MM.DD or YYYYMMDD.</span>
+          </div>
+        </div>
+
+        <div class="kpis" id="pipeKpi"></div>
+
+        <div class="filter-bar">
+          <select id="stageFilter" aria-label="Filter by stage">
+            <option value="all">All stages</option>
+            <option value="active">Active (not rejected/ghosted)</option>
+            <option value="saved">Saved</option>
+            <option value="applied">Applied</option>
+            <option value="screening">Screening</option>
+            <option value="interview">Interview</option>
+            <option value="offer">Offer</option>
+            <option value="rejected">Rejected</option>
+            <option value="ghosted">Ghosted</option>
+            <option value="overdue">Overdue follow-up</option>
+          </select>
+          <input type="text" id="appSearch" placeholder="Search company, role, notes, contact" aria-label="Search applications">
+          <select id="appSort" aria-label="Sort applications">
+            <option value="follow">Next follow-up (soonest)</option>
+            <option value="updated">Recently updated</option>
+            <option value="company">Company A–Z</option>
+            <option value="salary">Salary (highest max)</option>
+          </select>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data" id="appTable">
+            <thead>
+              <tr>
+                <th>Company · Role</th>
+                <th>Stage</th>
+                <th>Applied</th>
+                <th>Follow-up</th>
+                <th class="r">Salary range</th>
+                <th>Contact · Resume</th>
+                <th>Notes</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="appBody"></tbody>
+          </table>
+        </div>
+        <div class="limit-note" id="demoLimitNote" hidden></div>
+        <div class="empty-state" id="appEmpty">No applications yet. Click [Load sample pipeline] or add your first role above.</div>
+        <p class="summary-line" id="appCount"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ② OFFERS -->
+  <section class="block" id="offerSection">
+    <div class="wrap">
+      <div class="card">
+        <div class="sec-head">
+          <div>
+            <div class="kicker">Step 2 · Offer Comparison</div>
+            <h2>② Compare offers on real numbers — cash, equity, benefits, commute and estimated tax</h2>
+            <p class="sub">Enter each offer. The tool ranks offers by <b>estimated after-tax first-year value</b> = base + bonus + sign-on + equity/yr + 401(k) match + health premium + PTO value + relocation + other − commute cost − estimated tax. The tax line is a <b>flat-rate estimate you choose</b> (default 24%) — it is not your real bracket.</p>
+          </div>
+          <div class="row tight">
+            <button type="button" class="btn btn-ghost btn-sm" id="offerClearBtn">Clear offer form</button>
+          </div>
+        </div>
+
+        <div class="entry-form" id="offerFormBox">
+          <h3 id="offerFormTitle">Add offer</h3>
+          <div class="fieldgrid">
+            <div class="fld"><label for="oName">Employer *</label><input type="text" id="oName" placeholder="e.g. Northwind Labs" maxlength="80"></div>
+            <div class="fld"><label for="oBase">Base salary (USD/yr) *</label><input type="text" id="oBase" inputmode="numeric" placeholder="e.g. 135000"></div>
+            <div class="fld"><label for="oBonusPct">Annual bonus (% of base)</label><input type="text" id="oBonusPct" inputmode="decimal" placeholder="e.g. 10"></div>
+            <div class="fld"><label for="oSignOn">Sign-on bonus (USD, year 1)</label><input type="text" id="oSignOn" inputmode="numeric" placeholder="e.g. 5000"></div>
+            <div class="fld"><label for="oEquityYr">Equity value per year (USD)</label><input type="text" id="oEquityYr" inputmode="numeric" placeholder="e.g. 12000"></div>
+            <div class="fld"><label for="oMatchPct">401(k) match (% of base)</label><input type="text" id="oMatchPct" inputmode="decimal" placeholder="e.g. 4"></div>
+            <div class="fld"><label for="oHealth">Employer health premium (USD/yr)</label><input type="text" id="oHealth" inputmode="numeric" placeholder="e.g. 6000"></div>
+            <div class="fld"><label for="oPtoDays">Paid time off (days/yr)</label><input type="text" id="oPtoDays" inputmode="numeric" placeholder="e.g. 20"></div>
+            <div class="fld"><label for="oCommute">Commute cost (USD/yr)</label><input type="text" id="oCommute" inputmode="numeric" placeholder="e.g. 0 for remote"></div>
+            <div class="fld"><label for="oReloc">Relocation / moving (USD, year 1)</label><input type="text" id="oReloc" inputmode="numeric" placeholder="e.g. 0"></div>
+            <div class="fld"><label for="oOther">Other value (USD/yr)</label><input type="text" id="oOther" inputmode="numeric" placeholder="e.g. learning budget"></div>
+            <div class="fld"><label for="oTaxPct">Estimated tax rate (%)</label><input type="text" id="oTaxPct" inputmode="decimal" placeholder="24" value="24"></div>
+          </div>
+          <div class="row" style="margin-top:9px">
+            <button type="button" class="btn btn-primary btn-sm" id="offerAddBtn">Add offer</button>
+            <span class="small muted">Estimates only. Equity vesting cliffs, 401(k) caps/match formulas, benefit fine print and real tax brackets are not modeled — check the written offer letter.</span>
+          </div>
+        </div>
+
+        <div class="offer-grid" id="offerGrid"></div>
+        <div class="empty-state" id="offerEmpty">No offers yet. Add an offer above (or load the sample pipeline in section ① — it includes 3 sample offers).</div>
+        <div class="limit-note" id="offerLimitNote" hidden></div>
+        <div class="verdict-box" id="offerVerdict"><strong>Offer ranking appears here.</strong><p>Add two or more offers to see which one pays the most after estimated tax in year 1 — and how much more base another offer would need to match it.</p></div>
+        <p class="summary-line" id="offerCount"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ③ FOLLOW-UPS -->
+  <section class="block" id="followSection">
+    <div class="wrap">
+      <div class="card">
+        <div class="sec-head">
+          <div>
+            <div class="kicker">Step 3 · Follow-up Planner</div>
+            <h2>③ Follow-up queue — who to nudge today</h2>
+            <p class="sub">Built automatically from each application's next follow-up date. Overdue items are highlighted; [Snooze 7d] moves a follow-up one week forward so you never lose track.</p>
+          </div>
+        </div>
+        <div class="kpis" id="followKpi"></div>
+        <div class="follow-list" id="followList"></div>
+        <div class="empty-state" id="followEmpty">No follow-up dates set. Add a next follow-up date on any application.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ④ EXPORT -->
+  <section class="block" id="exportSection">
+    <div class="wrap">
+      <div class="card">
+        <div class="sec-head">
+          <div>
+            <div class="kicker">Step 4 · Print &amp; Backup</div>
+            <h2>④ A4 report · CSV &amp; JSON backup</h2>
+            <p class="sub">Print a clean A4 report (pipeline summary, applications, follow-ups, offer comparison, legal notice) or save as PDF. Back up everything as JSON and restore it later. CSV exports protect against spreadsheet formula injection.</p>
+          </div>
+          <div class="row tight">
+            <button type="button" class="btn btn-primary btn-sm" id="printReportBtn">Print A4 report / PDF</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="exportJsonBtn">JSON backup</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="exportCsvBtn">Applications CSV</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="exportOffersCsvBtn">Offers CSV</button>
+            <label class="btn btn-ghost btn-sm" for="restoreInput">Restore JSON<input type="file" id="restoreInput" accept=".json,application/json" style="display:none"></label>
+            <button type="button" class="btn btn-ghost btn-sm" id="restoreBtn">Restore from pasted JSON</button>
+          </div>
+        </div>
+        <textarea id="restoreText" placeholder="Paste a CareerTrack OS JSON backup here, then click [Restore from pasted JSON]." style="display:none;width:100%;min-height:110px;border:1px solid #cbd5e1;border-radius:10px;padding:9px 10px;font-size:12px;font-family:ui-monospace,Menlo,Consolas,monospace;margin-top:8px"></textarea>
+        <div class="small muted" id="dataSummary"></div>
+        <div class="reset-confirm" id="resetConfirm" hidden style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:8px;border:1px solid #fca5a5;background:#fef2f2;border-radius:10px;padding:8px 10px;font-size:12px;color:#991b1b">
+          <span>Delete all saved applications, offers and settings? This cannot be undone.</span>
+          <button type="button" class="btn btn-danger btn-sm" id="resetYes">Delete everything</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="resetNo">Cancel</button>
+        </div>
+        <div class="row" style="margin-top:9px">
+          <button type="button" class="btn btn-ghost btn-sm" id="resetAllBtn">Reset saved data</button>
+        </div>
+        <p class="summary-line">Everything is stored only in this browser's localStorage. Clearing browser data or opening the file on another device hides it — keep a JSON backup. CSV fields starting with =, +, -, @ are prefixed with an apostrophe to block formula injection.</p>
+      </div>
+    </div>
+  </section>
+
+  
+  <section class="block" id="tbFunnel" style="max-width:1180px;margin:0 auto;padding:20px 12px 0">
+    <style>
+    .tbf *{box-sizing:border-box}
+    .tbf-card{border:1px solid #d9e3ee;border-radius:16px;background:#fff;padding:18px 16px;box-shadow:0 8px 22px rgba(15,27,45,.06)}
+    .tbf-kicker{display:inline-block;font-size:12px;font-weight:800;color:#1d4ed8;background:#eef4ff;border:1px solid #bfd4fb;border-radius:999px;padding:4px 10px;margin:0 0 10px}
+    .tbf h2{font-size:20px;line-height:1.3;margin:0 0 6px;letter-spacing:-.02em;color:#0f1b2d}
+    .tbf-sub{font-size:13.5px;color:#475569;margin:0 0 12px}
+    .tbf-trust{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:0;margin:0 0 14px}
+    .tbf-trust li{font-size:12.5px;font-weight:700;color:#0f1b2d;background:#f3f7fb;border:1px solid #dbe5f0;border-radius:10px;padding:8px 10px;min-width:0;word-break:keep-all}
+    .tbf-cmp{width:100%;border-collapse:collapse;margin:0 0 14px;font-size:12.5px;table-layout:fixed}
+    .tbf-cmp th,.tbf-cmp td{border:1px solid #dbe5f0;padding:8px 8px;text-align:left;vertical-align:top;word-break:keep-all;overflow-wrap:anywhere}
+    .tbf-cmp thead th{background:#f3f7fb;font-size:12px}
+    .tbf-cmp th:first-child{width:22%}
+    .tbf-cmp .win{background:#eef4ff;font-weight:800;color:#1d4ed8}
+    .tbf-btns{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 8px}
+    .tbf-btns a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 18px;border-radius:12px;font-size:14.5px;font-weight:900;text-decoration:none;text-align:center;line-height:1.35}
+    .tbf-buy{flex:1 1 260px;background:#1d4ed8;color:#fff !important}
+    .tbf-alt{flex:1 1 160px;border:1px solid #c2d0dd;background:#fff;color:#0f1b2d !important}
+    .tbf-note{font-size:11.5px;color:#64748b;margin:0}
+    .tbf-faq{margin:14px 0 0;border-top:1px dashed #d9e3ee;padding-top:12px}
+    .tbf-faq h3{font-size:15px;margin:0 0 6px;color:#0f1b2d}
+    .tbf-faq details{border:1px solid #dbe5f0;border-radius:10px;padding:10px 12px;margin:6px 0;background:#fbfdff}
+    .tbf-faq summary{font-size:13px;font-weight:800;cursor:pointer;color:#0f1b2d}
+    .tbf-faq details p{font-size:12.5px;color:#475569;margin:6px 0 0}
+    @media(max-width:600px){.tbf-trust{grid-template-columns:1fr}.tbf h2{font-size:18px}.tbf-cmp{font-size:11.5px}.tbf-cmp th,.tbf-cmp td{padding:6px 6px}}
+    </style>
+    <div class="tbf-card">
+      <span class="tbf-kicker">Full version $12 · one-time · yours forever</span>
+      <h2>CareerTrack OS — remove every limit.</h2>
+      <p class="tbf-sub">One HTML file, no install, no Notion, no account. The full version unlocks unlimited applications and offers, CSV/JSON export &amp; restore, and a watermark-free A4 report with your buyer license.</p>
+      <ul class="tbf-trust">
+        <li>✓ Instant download after checkout (ZIP)</li>
+        <li>✓ One-time $12 · lifetime v1.0 access</li>
+        <li>✓ No install · no account · no cloud</li>
+        <li>✓ Your data never leaves your browser</li>
+      </ul>
+      <table class="tbf-cmp">
+        <thead><tr><th>Compare</th><th>Free trial</th><th class="win">Full version ($12)</th></tr></thead>
+        <tbody>
+          <tr><td>Price</td><td>$0</td><td class="win">$12 · one-time</td></tr>
+          <tr><td>Applications</td><td>5 saved</td><td class="win">Unlimited</td></tr>
+          <tr><td>Offer comparison</td><td>2 offers</td><td class="win">Unlimited offers</td></tr>
+          <tr><td>CSV exports</td><td>Locked</td><td class="win">Applications CSV · offers CSV</td></tr>
+          <tr><td>JSON backup &amp; restore</td><td>Locked</td><td class="win">Backup + restore JSON</td></tr>
+          <tr><td>A4 report PDF</td><td>“Trial version” watermark</td><td class="win">Clean report · buyer-only license</td></tr>
+          <tr><td>License</td><td>None (free trial)</td><td class="win">Email + order number · up to 2 devices · offline</td></tr>
+          <tr><td>Delivery</td><td>This page</td><td class="win">Instant ZIP download after checkout</td></tr>
+        </tbody>
+      </table>
+      <div class="tbf-btns">
+        <a class="tbf-buy" id="buyLink" href="https://buy.polar.sh/polar_cl_GFHBmLFNgXVrDIWpMxtoeIGlpJX6ieR5LrlNg3bXKUe" target="_blank" rel="noopener">Get the full version — $12 →</a>
+      </div>
+      <p class="tbf-note">Instant download after checkout · 100% offline after download · Not career, legal, tax or financial advice — estimates only.</p>
+      <div class="tbf-faq">
+        <h3>Frequently asked questions</h3>
+        <details><summary>What do I get after checkout?</summary><p>A ZIP with index.html (the full unlimited app), UserGuide.txt and UserGuide.pdf. Unzip it and open index.html in any modern browser — that is all.</p></details>
+        <details><summary>Why not use a Notion template or a free web tracker?</summary><p>Notion templates need a Notion account and Plus for some views; web trackers ask for sign-up and a subscription. This is one offline HTML file with a one-time price, and your salary and notes never leave your computer.</p></details>
+        <details><summary>How does the offer comparison work?</summary><p>It adds base, bonus, sign-on, equity per year, 401(k) match, employer health premium, PTO value, relocation and other value, subtracts commute cost and an estimated flat tax rate you choose, and ranks the offers. It also shows how much more base another offer would need to match the leader.</p></details>
+        <details><summary>Do I need an account or internet?</summary><p>No account and no sign-up. Only the first license activation needs internet; after that the app opens offline and saves everything in your browser's localStorage.</p></details>
+        <details><summary>Can I use it on more than one device?</summary><p>Yes — one license activates on up to 2 devices (first activation online, later offline). A 3rd device is blocked. To replace a device, email <a href="mailto:ellootools@gmail.com">ellootools@gmail.com</a> from the email you used at checkout.</p></details>
+        <details><summary>Is my data private?</summary><p>Yes. There is no network code except license activation, no analytics, no CDN and no font request. Your applications and offers stay in this browser's localStorage and in files you export yourself.</p></details>
+      </div>
+    </div>
+  </section>
+  <section class="block" id="notify" style="max-width:1180px;margin:0 auto;padding:0 12px 12px">
+    <div class="card">
+      <h2 style="font-size:16px">Get update notes (optional)</h2>
+      <p class="sub">Leave your email to hear about product updates. Sent through a Google Form.</p>
+      <form class="wlform" id="waitlist" action="https://docs.google.com/forms/d/e/1FAIpQLSfe7_yPEbS0BcstMWW1rj_3cm5A-BcM7YhglV_HrN8o5bDCvA/formResponse" method="post" target="_blank" style="display:flex;gap:7px;flex-wrap:wrap;margin-top:8px">
+        <input id="wlEmail" type="email" name="entry.1834814202" required autocomplete="email" placeholder="name@example.com" style="flex:1 1 220px;border:1px solid #cbd5e1;border-radius:9px;padding:9px 10px;font-size:13.5px">
+        <button type="submit" class="btn btn-sm btn-primary">Notify me</button>
+      </form>
+    </div>
+  </section>
+  
+
+  <!-- DISCLAIMER -->
+  <section class="block" id="disclaimer">
+    <div class="wrap">
+      <div class="disclaimer">
+        <h2>Legal disclaimer (full text)</h2>
+        <p>CareerTrack OS (“this tool”) is <b>informational job-search organizer and calculator software</b> published by <b>LTRIP CO., LTD.</b> Read the four points below before using it.</p>
+        <h3>1. Not career, legal, tax or financial advice</h3>
+        <p>This tool stores lists and performs arithmetic on the figures you enter. It is not a recruiter, staffing agency, career coach, attorney, certified public accountant or financial adviser, and nothing in this tool or its outputs is a job offer, salary benchmark, negotiation recommendation or personalized career, legal, tax or financial advice. No advisory or fiduciary relationship is created.</p>
+        <h3>2. Estimates only — verify with written offer letters and official sources</h3>
+        <p>Salary, bonus percentage, sign-on, equity value, 401(k) match, employer health premium, PTO days, commute cost, relocation and the estimated tax rate are <b>assumptions you enter</b>. Estimated tax is a simple flat percentage and ignores federal and state brackets, FICA caps, deductions, credits, RSU withholding and vesting schedules, 401(k) contribution limits and match formulas, benefit plan details and relocation clawbacks. Verify every figure with written offer letters, your HR/recruiter contact, plan documents and official tax sources or a qualified professional before making a decision.</p>
+        <h3>3. Limitation of liability</h3>
+        <p>To the maximum extent permitted by law, <b>LTRIP CO., LTD. disclaims all liability</b> for any direct, indirect, incidental or consequential loss, missed opportunity, lost income, tax or penalty, negotiation outcome or employment decision arising from use of or reliance on this tool or its outputs. Your application and career decisions are your own responsibility.</p>
+        <h3>4. Copyright and no copying or redistribution</h3>
+        <p>Copyright © 2026 LTRIP CO., LTD. All rights reserved. The licensed copy is for the buyer's personal use only. Copying, distributing, selling, renting, sharing or reselling the file, code or screens is prohibited and may violate copyright law. Licensed copies display the buyer email, order number and device as a watermark on screen and on printed reports, and a license may be activated on up to 2 devices.</p>
+        <p style="margin-top:8px">This tool stores data only in your browser's localStorage and never sends it to a server. Operator: LTRIP CO., LTD. · Business Registration No. 844-88-02027 · Official site <b>https://ellootools.com</b> · Support <a href="mailto:ellootools@gmail.com" style="color:#92400e;font-weight:800">ellootools@gmail.com</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <b>CareerTrack OS v1.0</b> · Informational job-search organizer &amp; calculator software · Operated by LTRIP CO., LTD. (Business Registration No. 844-88-02027) · Official site https://ellootools.com · Support: <a href="mailto:ellootools@gmail.com">ellootools@gmail.com</a> · No install, no account, no external CDN, fonts or trackers. All entries are stored only in this browser's localStorage.<br>
+      Not career, legal, tax or financial advice. All figures are estimates based on the assumptions you enter and may differ from actual results. Verify with written offer letters, HR and official tax sources. LTRIP CO., LTD. is not liable for any loss arising from use of this tool. © <span id="yearNow">2026</span> LTRIP CO., LTD. Unauthorized copying, distribution or resale is prohibited.
+      
+
+    </div>
+  </footer>
+</main>
+</div>
+
+<!-- Print area -->
+<div id="printRoot"><div id="printArea"></div></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+
+<div id="tbSticky" role="complementary" aria-label="Get the full version">
+  <div class="in">
+    <div class="tx">CareerTrack OS<b>$12 · one-time · instant download</b></div>
+    <a class="go" id="buyCta" href="https://buy.polar.sh/polar_cl_GFHBmLFNgXVrDIWpMxtoeIGlpJX6ieR5LrlNg3bXKUe" target="_blank" rel="noopener">Get full version →</a>
+    <button class="x" type="button" aria-label="Close">×</button>
+  </div>
+</div>
+<style>
+#tbSticky{position:fixed;left:0;right:0;bottom:0;z-index:9999;display:none;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid #d9e3ee;box-shadow:0 -6px 18px rgba(15,27,45,.12);text-align:left}
+#tbSticky.on{display:block}
+#tbSticky .in{max-width:1120px;margin:0 auto;display:flex;align-items:center;gap:8px}
+#tbSticky .tx{flex:1 1 auto;min-width:0;font-size:12px;line-height:1.35;color:#0f1b2d;font-weight:700;overflow:hidden;text-overflow:ellipsis}
+#tbSticky .tx b{display:block;font-size:13px;color:#1d4ed8}
+#tbSticky a.go{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:10px;background:#1d4ed8;color:#fff !important;font-size:13.5px;font-weight:900;text-decoration:none;white-space:nowrap}
+#tbSticky button.x{flex:0 0 auto;width:36px;height:44px;border:0;background:transparent;color:#64748b;font-size:18px;cursor:pointer}
+@media print{#tbSticky{display:none !important}}
+</style>
+<script>
+(function(){
+  try{
+    var bar=document.getElementById('tbSticky'); if(!bar) return;
+    var closed=false;
+    var xb=bar.querySelector('.x'); if(xb) xb.addEventListener('click',function(){closed=true;bar.classList.remove('on');});
+    function vis(el){ if(!el) return false; var r=el.getBoundingClientRect(); return r.top < window.innerHeight && r.bottom > 0; }
+    function upd(){
+      if(closed){return;}
+      var y=window.scrollY||document.documentElement.scrollTop||0;
+      var show=(y>420) && !vis(document.getElementById('tbFunnel')) && !vis(document.getElementById('notify'));
+      if(show) bar.classList.add('on'); else bar.classList.remove('on');
+    }
+    window.addEventListener('scroll',upd,{passive:true});
+    window.addEventListener('resize',upd);
+    upd();
+  }catch(e){}
+})();
+</script>
+<script>
+window['__CT_DEMO'+'_LIMITS__']={maxApps:5,maxOffers:2};
+window['__CT_DEMO'+'_MSG__']={
+  appLimit:'The free trial saves up to 5 applications. The full version ($12) unlocks unlimited applications.',
+  offerLimit:'The free trial compares up to 2 offers. The full version ($12) unlocks unlimited offers.',
+  csv:'CSV export is locked in the trial. Unlock it in the full version ($12).',
+  json:'JSON backup is locked in the trial. Unlock it in the full version ($12).',
+  restore:'JSON restore is locked in the trial. Unlock it in the full version ($12).',
+  extra:'Trial limit — the full version ($12) removes every limit.'
+};
+</script>
+
+
+<script>var DEMO_FLAG=true;</script>
+<script>window.__CT_SAMPLE__={
+  "meta": { "label": "Sample pipeline (fictional data)", "asOf": "2026-12-20" },
+  "apps": [
+    {"id":"s1","company":"Lumen Studio","role":"Design Lead","stage":"offer","source":"Referral","location":"New York, NY","mode":"Onsite","date":"2026-11-20","follow":"2026-12-23","salaryMin":135000,"salaryMax":150000,"contactName":"Priya Natarajan","contactEmail":"priya@example.com","resumeVer":"v3-lead","url":"https://example.com/jobs/lumen-design-lead","notes":"Offer received Dec 18 — decide by Dec 29. Ask about equity refresh.","updatedAt":"2026-12-18 16:20"},
+    {"id":"s2","company":"Northwind Labs","role":"Senior Product Designer","stage":"interview","source":"LinkedIn","location":"Remote","mode":"Remote","date":"2026-12-01","follow":"2026-12-18","salaryMin":120000,"salaryMax":140000,"contactName":"Maya Chen","contactEmail":"maya.chen@example.com","resumeVer":"v3-product","url":"https://example.com/jobs/northwind-spd","notes":"Recruiter screen done. Panel interview Dec 12. Take-home due — thank-you note sent.","updatedAt":"2026-12-15 09:40"},
+    {"id":"s3","company":"Brightline Health","role":"Product Designer","stage":"screening","source":"Referral","location":"Austin, TX","mode":"Hybrid","date":"2026-12-05","follow":"2026-12-22","salaryMin":115000,"salaryMax":130000,"contactName":"Jordan Lee","contactEmail":"jordan.lee@example.com","resumeVer":"v3-product","url":"https://example.com/jobs/brightline-pd","notes":"Referral from Sam. Hiring manager wants a portfolio walkthrough.","updatedAt":"2026-12-17 11:05"},
+    {"id":"s4","company":"Acme Cloud","role":"UX Researcher","stage":"applied","source":"Company site","location":"Remote","mode":"Remote","date":"2026-12-08","follow":"2026-12-19","salaryMin":105000,"salaryMax":120000,"contactName":"","contactEmail":"","resumeVer":"v2-research","url":"https://example.com/jobs/acme-uxr","notes":"Applied through careers page. Follow up with recruiter on LinkedIn.","updatedAt":"2026-12-08 20:10"},
+    {"id":"s5","company":"Harbor Analytics","role":"Senior UX Designer","stage":"applied","source":"LinkedIn","location":"Remote","mode":"Remote","date":"2026-12-12","follow":"2026-12-27","salaryMin":125000,"salaryMax":145000,"contactName":"","contactEmail":"","resumeVer":"v3-product","url":"https://example.com/jobs/harbor-suxd","notes":"Easy Apply — find a contact for a warm follow-up.","updatedAt":"2026-12-12 13:30"},
+    {"id":"s6","company":"Greenfield Co","role":"Product Designer","stage":"rejected","source":"Job board","location":"Remote","mode":"Remote","date":"2026-11-28","follow":"","salaryMin":100000,"salaryMax":115000,"contactName":"","contactEmail":"","resumeVer":"v3-product","url":"","notes":"Rejected Dec 9 — no sponsorship.","updatedAt":"2026-12-09 10:00"}
+  ],
+  "offers": [
+    {"id":"o1","name":"Lumen Studio","base":145000,"bonusPct":10,"signOn":5000,"equityYr":8000,"matchPct":4,"health":6000,"ptoDays":20,"commute":1800,"reloc":0,"other":0,"taxPct":24},
+    {"id":"o2","name":"Northwind Labs","base":135000,"bonusPct":8,"signOn":10000,"equityYr":12000,"matchPct":4,"health":7500,"ptoDays":25,"commute":0,"reloc":2000,"other":0,"taxPct":24},
+    {"id":"o3","name":"Brightline Health","base":128000,"bonusPct":6,"signOn":3000,"equityYr":5000,"matchPct":3,"health":5200,"ptoDays":18,"commute":2600,"reloc":5000,"other":1000,"taxPct":22}
+  ]
+}
+;</script>
+<script>(function(){'use strict';var DEMO=(typeof DEMO_FLAG!=='undefined')?DEMO_FLAG:false;var SAMPLE=window.__CT_SAMPLE__||{apps:[],offers:[],meta:{}};var DEMO_LIMITS=window['__CT_DEMO'+'_LIMITS__']||null;var DEMO_MSG=window['__CT_DEMO'+'_MSG__']||null;var LS={agreed:'careertrack_v1_agreed',state:'careertrack_v1_state'};var STAGES={saved:{label:'Saved',cls:'st-saved'},applied:{label:'Applied',cls:'st-applied'},screening:{label:'Screening',cls:'st-screening'},interview:{label:'Interview',cls:'st-interview'},offer:{label:'Offer',cls:'st-offer'},rejected:{label:'Rejected',cls:'st-rejected'},ghosted:{label:'Ghosted',cls:'st-ghosted'}};var STAGE_KEYS=['saved','applied','screening','interview','offer','rejected','ghosted'];var SOURCES=['LinkedIn','Referral','Company site','Job board','Recruiter','Other'];var MODES=['Remote','Hybrid','Onsite'];var state=null;var editingAppId=null;var lastRanking=[];var lastComputed=[];function el(id){return document.getElementById(id);}
+function val(id){var e=el(id);return e?e.value:'';}
+function num(v){if(typeof v==='number')return isFinite(v)?v:0;var s=String(v===null||v===undefined?'':v).replace(/[,$\s%]/g,'').trim();if(!s)return 0;var neg=/^\(.*\)$/.test(s);s=s.replace(/[()]/g,'');var n=Number(s);if(!isFinite(n))return 0;return neg?-Math.abs(n):n;}
+function pad2(n){return(n<10?'0':'')+n;}
+function esc(s){return String(s===null||s===undefined?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
+function fmtInt(n){n=Math.round(Number(n)||0);var neg=n<0;var s=String(Math.abs(n)).replace(/\B(?=(\d{3})+(?!\d))/g,',');return(neg?'-':'')+s;}
+function fmtUSD(n){var v=Math.round(Number(n)||0);return(v<0?'-$':'$')+fmtInt(Math.abs(v));}
+function todayIso(){var d=new Date();return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate());}
+function nowStr(){var d=new Date();return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate())+' '+pad2(d.getHours())+':'+pad2(d.getMinutes());}
+var toastTimer=null;function toast(msg){var t=el('toast');if(!t)return;t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove('show');},2600);}
+function isoDate(raw){var s=String(raw===null||raw===undefined?'':raw).trim();if(!s)return'';var m=s.match(/^(\d{4})[-./](\d{1,2})[-./](\d{1,2})$/);if(m)return m[1]+'-'+pad2(Number(m[2]))+'-'+pad2(Number(m[3]));m=s.match(/^(\d{4})(\d{2})(\d{2})$/);if(m)return m[1]+'-'+m[2]+'-'+m[3];return'';}
+function validDate(iso){var m=String(iso||'').match(/^(\d{4})-(\d{2})-(\d{2})$/);if(!m)return false;var y=Number(m[1]),mo=Number(m[2]),d=Number(m[3]);if(y<2000||y>2100||mo<1||mo>12||d<1||d>31)return false;var dt=new Date(y,mo-1,d);return dt.getFullYear()===y&&dt.getMonth()===mo-1&&dt.getDate()===d;}
+function addDays(iso,days){var m=String(iso||'').match(/^(\d{4})-(\d{2})-(\d{2})$/);if(!m)return iso;var dt=new Date(Number(m[1]),Number(m[2])-1,Number(m[3]));dt.setDate(dt.getDate()+Number(days||0));return dt.getFullYear()+'-'+pad2(dt.getMonth()+1)+'-'+pad2(dt.getDate());}
+function daysBetween(fromIso,toIso){var a=String(fromIso||'').match(/^(\d{4})-(\d{2})-(\d{2})$/);var b=String(toIso||'').match(/^(\d{4})-(\d{2})-(\d{2})$/);if(!a||!b)return null;var da=Date.UTC(Number(a[1]),Number(a[2])-1,Number(a[3]));var db=Date.UTC(Number(b[1]),Number(b[2])-1,Number(b[3]));return Math.round((da-db)/86400000);}
+function defaultSettings(){return{taxDefault:'24'};}
+function defaultState(){return{apps:[],offers:[],settings:defaultSettings(),seq:1};}
+function normalizeApp(raw){if(!raw||typeof raw!=='object')return null;var stage=STAGES[raw.stage]?raw.stage:'applied';var source=SOURCES.indexOf(String(raw.source||''))>=0?String(raw.source):'Other';var mode=MODES.indexOf(String(raw.mode||''))>=0?String(raw.mode):'Remote';var date=isoDate(raw.date);var follow=isoDate(raw.follow);return{id:raw.id?String(raw.id):'',company:String(raw.company||'').trim().slice(0,80),role:String(raw.role||'').trim().slice(0,80),stage:stage,source:source,location:String(raw.location||'').trim().slice(0,60),mode:mode,date:date,follow:follow,salaryMin:Math.max(0,Math.round(num(raw.salaryMin))),salaryMax:Math.max(0,Math.round(num(raw.salaryMax))),contactName:String(raw.contactName||'').trim().slice(0,60),contactEmail:String(raw.contactEmail||'').trim().slice(0,80),resumeVer:String(raw.resumeVer||'').trim().slice(0,40),url:String(raw.url||'').trim().slice(0,200),notes:String(raw.notes||'').trim().slice(0,240),updatedAt:String(raw.updatedAt||nowStr()).slice(0,20)};}
+function normalizeOffer(raw){if(!raw||typeof raw!=='object')return null;return{id:raw.id?String(raw.id):'',name:String(raw.name||'').trim().slice(0,80),base:Math.max(0,Math.round(num(raw.base))),bonusPct:Math.max(0,num(raw.bonusPct)),signOn:Math.max(0,Math.round(num(raw.signOn))),equityYr:Math.max(0,Math.round(num(raw.equityYr))),matchPct:Math.max(0,num(raw.matchPct)),health:Math.max(0,Math.round(num(raw.health))),ptoDays:Math.max(0,num(raw.ptoDays)),commute:Math.max(0,Math.round(num(raw.commute))),reloc:Math.max(0,Math.round(num(raw.reloc))),other:Math.max(0,Math.round(num(raw.other))),taxPct:Math.min(80,Math.max(0,raw.taxPct===''||raw.taxPct===undefined?24:num(raw.taxPct)))};}
+function loadLS(){state=defaultState();try{var raw=localStorage.getItem(LS.state);if(raw){var o=JSON.parse(raw);if(o&&typeof o==='object'){state.settings={taxDefault:String((o.settings&&o.settings.taxDefault)||'24')};state.seq=Number(o.seq)||1;if(Array.isArray(o.apps)){for(var i=0;i<o.apps.length;i++){var a=normalizeApp(o.apps[i]);if(a&&a.company){if(!a.id)a.id=newId('a');state.apps.push(a);}}}
+if(Array.isArray(o.offers)){for(var j=0;j<o.offers.length;j++){var f=normalizeOffer(o.offers[j]);if(f&&f.name){if(!f.id)f.id=newId('o');state.offers.push(f);}}}}}}catch(e){state=defaultState();}}
+function saveState(){try{localStorage.setItem(LS.state,JSON.stringify(state));}catch(e){}}
+function isAgreed(){try{return localStorage.getItem(LS.agreed)==='1';}catch(e){return false;}}
+function newId(prefix){state.seq=(state.seq||1)+1;return(prefix||'x')+Date.now().toString(36)+state.seq.toString(36)+Math.floor(Math.random()*1296).toString(36);}
+function computeOffer(o){var base=o.base||0;var bonus=Math.round(base*(o.bonusPct||0)/100);var match=Math.round(base*(o.matchPct||0)/100);var ptoValue=Math.round((o.ptoDays||0)*base/260);var cashComp=base+bonus+(o.signOn||0)+(o.equityYr||0);var benefits=match+(o.health||0)+ptoValue+(o.reloc||0)+(o.other||0);var year1Total=cashComp+benefits-(o.commute||0);var estTax=Math.round(cashComp*(o.taxPct||0)/100);var netYear1=year1Total-estTax;var recurringGross=base+bonus+(o.equityYr||0)+match+(o.health||0)+ptoValue+(o.other||0)-(o.commute||0);var recurringTax=Math.round((base+bonus+(o.equityYr||0))*(o.taxPct||0)/100);return{base:base,bonus:bonus,signOn:o.signOn||0,equityYr:o.equityYr||0,match:match,health:o.health||0,ptoDays:o.ptoDays||0,ptoValue:ptoValue,commute:o.commute||0,reloc:o.reloc||0,other:o.other||0,taxPct:o.taxPct||0,cashComp:cashComp,benefits:benefits,year1Total:year1Total,estTax:estTax,netYear1:netYear1,recurringNet:recurringGross-recurringTax};}
+function rankOffers(offers){var arr=[];for(var i=0;i<(offers||[]).length;i++){var o=offers[i];var c=computeOffer(o);arr.push({offer:o,calc:c});}
+arr.sort(function(a,b){return b.calc.netYear1-a.calc.netYear1;});var top=arr.length?arr[0].calc.netYear1:0;for(var k=0;k<arr.length;k++){arr[k].rank=k+1;arr[k].gap=top-arr[k].calc.netYear1;arr[k].extraBaseNeeded=(k===0||arr[k].calc.taxPct>=100)?0:Math.ceil(arr[k].gap/(1-arr[k].calc.taxPct/100));}
+return arr;}
+function followInfo(app,today){var t=today||todayIso();if(!app.follow)return{state:'none',days:null,label:'No date',cls:'due-none'};var d=daysBetween(app.follow,t);if(d===null)return{state:'none',days:null,label:'No date',cls:'due-none'};if(d<0)return{state:'overdue',days:d,label:'Overdue '+(-d)+'d',cls:'due-over'};if(d===0)return{state:'today',days:0,label:'Due today',cls:'due-today'};if(d<=7)return{state:'soon',days:d,label:'In '+d+'d',cls:'due-soon'};return{state:'later',days:d,label:'In '+d+'d',cls:'due-none'};}
+function readAppForm(){return{company:val('aCompany').trim(),role:val('aRole').trim(),stage:val('aStage')||'applied',source:val('aSource')||'Other',location:val('aLocation').trim(),mode:val('aMode')||'Remote',date:isoDate(val('aDate')),follow:isoDate(val('aFollow')),salaryMin:Math.round(num(val('aSalaryMin'))),salaryMax:Math.round(num(val('aSalaryMax'))),contactName:val('aContactName').trim(),contactEmail:val('aContactEmail').trim(),resumeVer:val('aResumeVer').trim(),url:val('aUrl').trim(),notes:val('aNotes').trim()};}
+function resetAppForm(){editingAppId=null;if(el('appFormTitle'))el('appFormTitle').textContent='Add application';if(el('appAddBtn'))el('appAddBtn').textContent='Add to pipeline';if(el('appCancelBtn'))el('appCancelBtn').hidden=true;['aCompany','aRole','aLocation','aDate','aFollow','aSalaryMin','aSalaryMax','aContactName','aContactEmail','aResumeVer','aUrl','aNotes'].forEach(function(id){if(el(id))el(id).value='';});if(el('aStage'))el('aStage').value='applied';if(el('aSource'))el('aSource').value='LinkedIn';if(el('aMode'))el('aMode').value='Remote';if(el('aDate'))el('aDate').value=todayIso();}
+function addApp(raw){if(DEMO&&DEMO_LIMITS&&state.apps.length>=DEMO_LIMITS.maxApps){return{ok:false,limit:true,error:(DEMO_MSG&&DEMO_MSG.appLimit)||'limit'};}
+var a=normalizeApp(raw);if(!a)return{ok:false,error:'Invalid application.'};if(!a.company)return{ok:false,error:'Company is required.'};if(!a.role)return{ok:false,error:'Role is required.'};a.id=newId('a');a.updatedAt=nowStr();state.apps.push(a);saveState();return{ok:true,app:a};}
+function updateApp(id,raw){for(var i=0;i<state.apps.length;i++){if(state.apps[i].id===id){var a=normalizeApp(raw);if(!a||!a.company||!a.role)return{ok:false,error:'Company and role are required.'};a.id=id;a.updatedAt=nowStr();state.apps[i]=a;saveState();return{ok:true,app:a};}}
+return{ok:false,error:'Application not found.'};}
+function removeApp(id){for(var i=0;i<state.apps.length;i++){if(state.apps[i].id===id){state.apps.splice(i,1);saveState();return{ok:true};}}
+return{ok:false};}
+function snoozeApp(id,days){for(var i=0;i<state.apps.length;i++){if(state.apps[i].id===id){var base=state.apps[i].follow||todayIso();if(base<todayIso())base=todayIso();state.apps[i].follow=addDays(base,days||7);state.apps[i].updatedAt=nowStr();saveState();return{ok:true,follow:state.apps[i].follow};}}
+return{ok:false};}
+function resetOfferForm(){['oName','oBase','oBonusPct','oSignOn','oEquityYr','oMatchPct','oHealth','oPtoDays','oCommute','oReloc','oOther'].forEach(function(id){if(el(id))el(id).value='';});if(el('oTaxPct'))el('oTaxPct').value=state.settings.taxDefault||'24';}
+function readOfferForm(){return{name:val('oName').trim(),base:Math.round(num(val('oBase'))),bonusPct:num(val('oBonusPct')),signOn:Math.round(num(val('oSignOn'))),equityYr:Math.round(num(val('oEquityYr'))),matchPct:num(val('oMatchPct')),health:Math.round(num(val('oHealth'))),ptoDays:num(val('oPtoDays')),commute:Math.round(num(val('oCommute'))),reloc:Math.round(num(val('oReloc'))),other:Math.round(num(val('oOther'))),taxPct:val('oTaxPct')===''?24:num(val('oTaxPct'))};}
+function addOffer(raw){if(DEMO&&DEMO_LIMITS&&state.offers.length>=DEMO_LIMITS.maxOffers){return{ok:false,limit:true,error:(DEMO_MSG&&DEMO_MSG.offerLimit)||'limit'};}
+var o=normalizeOffer(raw);if(!o)return{ok:false,error:'Invalid offer.'};if(!o.name)return{ok:false,error:'Employer name is required.'};if(!(o.base>0))return{ok:false,error:'Base salary must be greater than 0.'};o.id=newId('o');state.offers.push(o);saveState();return{ok:true,offer:o};}
+function removeOffer(id){for(var i=0;i<state.offers.length;i++){if(state.offers[i].id===id){state.offers.splice(i,1);saveState();return{ok:true};}}
+return{ok:false};}
+function setText(id,text){var e=el(id);if(e)e.textContent=text;}
+function setHtml(id,html){var e=el(id);if(e)e.innerHTML=html;}
+function stagePill(stage){var s=STAGES[stage]||STAGES.applied;return'<span class="stage-pill '+s.cls+'">'+esc(s.label)+'</span>';}
+function renderKpis(){var total=state.apps.length;var active=0,interviewing=0,offers=0,overdue=0,week=0;var today=todayIso();for(var i=0;i<state.apps.length;i++){var a=state.apps[i];if(a.stage!=='rejected'&&a.stage!=='ghosted')active++;if(a.stage==='interview'||a.stage==='offer')interviewing++;if(a.stage==='offer')offers++;var f=followInfo(a,today);if(a.stage!=='rejected'&&a.stage!=='ghosted'){if(f.state==='overdue')overdue++;if(f.state==='today'||(f.state==='soon'&&f.days<=7))week++;}}
+setHtml('pipeKpi','<div class="kpi"><span>Applications</span><strong>'+total+'</strong></div>'+'<div class="kpi"><span>Active</span><strong>'+active+'</strong></div>'+'<div class="kpi"><span>Interviewing</span><strong>'+interviewing+'</strong></div>'+'<div class="kpi"><span>Offers</span><strong>'+offers+'</strong></div>'+'<div class="kpi"><span>Overdue follow-ups</span><strong class="'+(overdue?'neg':'pos')+'">'+overdue+'</strong></div>'+'<div class="kpi"><span>Due in 7 days</span><strong>'+week+'</strong></div>');}
+function filteredApps(){var sf=val('stageFilter')||'all';var q=String(val('appSearch')||'').trim().toLowerCase();var sort=val('appSort')||'follow';var today=todayIso();var arr=[];for(var i=0;i<state.apps.length;i++){var a=state.apps[i];if(sf==='active'&&(a.stage==='rejected'||a.stage==='ghosted'))continue;if(sf==='overdue'&&followInfo(a,today).state!=='overdue')continue;if(sf!=='all'&&sf!=='active'&&sf!=='overdue'&&a.stage!==sf)continue;if(q){var hay=(a.company+' '+a.role+' '+a.location+' '+a.source+' '+a.contactName+' '+a.contactEmail+' '+a.notes+' '+a.resumeVer).toLowerCase();if(hay.indexOf(q)<0)continue;}
+arr.push(a);}
+arr.sort(function(x,y){if(sort==='company')return x.company.localeCompare(y.company);if(sort==='salary')return(y.salaryMax||0)-(x.salaryMax||0);if(sort==='updated')return String(y.updatedAt||'')<String(x.updatedAt||'')?-1:1;var fx=x.follow||'9999-99-99',fy=y.follow||'9999-99-99';return fx<fy?-1:fx>fy?1:0;});return arr;}
+function renderApps(){var rows=filteredApps();var today=todayIso();var html='';for(var i=0;i<rows.length;i++){var a=rows[i];var f=followInfo(a,today);var over=(f.state==='overdue'&&a.stage!=='rejected'&&a.stage!=='ghosted')?' class="row-over"':'';var sal=(a.salaryMin||a.salaryMax)?(fmtUSD(a.salaryMin)+' – '+fmtUSD(a.salaryMax)):'—';html+='<tr'+over+' data-id="'+esc(a.id)+'">'+'<td><b>'+esc(a.company)+'</b><span class="cell-sub">'+esc(a.role)+(a.location?' · '+esc(a.location)+' · '+esc(a.mode):'')+'</span></td>'+'<td>'+stagePill(a.stage)+'<span class="cell-sub">'+esc(a.source)+'</span></td>'+'<td>'+esc(a.date||'—')+'</td>'+'<td>'+(a.follow?esc(a.follow)+'<span class="cell-sub"><span class="due-pill '+f.cls+'">'+esc(f.label)+'</span></span>':'—')+'</td>'+'<td class="r">'+esc(sal)+'</td>'+'<td>'+(a.contactName?esc(a.contactName):'—')+(a.contactEmail?'<span class="cell-sub">'+esc(a.contactEmail)+'</span>':'')+(a.resumeVer?'<span class="cell-sub">Resume '+esc(a.resumeVer)+'</span>':'')+'</td>'+'<td>'+(a.notes?esc(a.notes):'—')+'</td>'+'<td class="r"><button type="button" class="mini-btn" data-act="edit" data-id="'+esc(a.id)+'">Edit</button> '+'<button type="button" class="mini-btn danger" data-act="del" data-id="'+esc(a.id)+'">Delete</button></td>'+'</tr>';}
+setHtml('appBody',html);if(el('appEmpty'))el('appEmpty').hidden=rows.length>0;setText('appCount','Showing '+rows.length+' of '+state.apps.length+' applications'+(DEMO&&DEMO_LIMITS?' · trial limit '+state.apps.length+'/'+DEMO_LIMITS.maxApps:''));}
+function renderOffers(){lastRanking=rankOffers(state.offers);var html='';for(var i=0;i<lastRanking.length;i++){var r=lastRanking[i],o=r.offer,c=r.calc;html+='<div class="offer-card'+(i===0?' best':'')+'" data-id="'+esc(o.id)+'">'+'<div class="offer-rank">'+(i===0?'★ Best value':'Rank '+r.rank)+'</div>'+'<h4>'+esc(o.name)+'</h4>'+'<div class="offer-big">'+fmtUSD(c.netYear1)+'</div>'+'<div class="offer-sub">Estimated net year-1 value · tax '+c.taxPct+'%</div>'+'<ul class="offer-list">'+'<li><span>Base</span><b>'+fmtUSD(c.base)+'</b></li>'+'<li><span>Bonus ('+o.bonusPct+'%)</span><b>'+fmtUSD(c.bonus)+'</b></li>'+'<li><span>Sign-on</span><b>'+fmtUSD(c.signOn)+'</b></li>'+'<li><span>Equity / yr</span><b>'+fmtUSD(c.equityYr)+'</b></li>'+'<li><span>401(k) match ('+o.matchPct+'%)</span><b>'+fmtUSD(c.match)+'</b></li>'+'<li><span>Health premium</span><b>'+fmtUSD(c.health)+'</b></li>'+'<li><span>PTO value ('+o.ptoDays+'d)</span><b>'+fmtUSD(c.ptoValue)+'</b></li>'+'<li><span>Relocation</span><b>'+fmtUSD(c.reloc)+'</b></li>'+'<li><span>Other / yr</span><b>'+fmtUSD(c.other)+'</b></li>'+'<li><span>Commute cost</span><b>-'+fmtUSD(c.commute)+'</b></li>'+'<li><span>Est. tax</span><b>-'+fmtUSD(c.estTax)+'</b></li>'+'<li><span>Recurring net (yr 2+)</span><b>'+fmtUSD(c.recurringNet)+'</b></li>'+'</ul>'+'<div class="row" style="margin-top:8px"><button type="button" class="mini-btn danger" data-act="del-offer" data-id="'+esc(o.id)+'">Remove</button></div>'+'</div>';}
+setHtml('offerGrid',html);if(el('offerEmpty'))el('offerEmpty').hidden=lastRanking.length>0;var vbox=el('offerVerdict');if(vbox){if(!lastRanking.length){vbox.className='verdict-box';vbox.innerHTML='<strong>Offer ranking appears here.</strong><p>Add two or more offers to see which one pays the most after estimated tax in year 1 — and how much more base another offer would need to match it.</p>';}else if(lastRanking.length===1){var t0=lastRanking[0];vbox.className='verdict-box verdict-go';vbox.innerHTML='<strong>'+esc(t0.offer.name)+' — estimated net year-1 value '+fmtUSD(t0.calc.netYear1)+'</strong><p>Add a second offer to compare side by side. Figures use a flat '+t0.calc.taxPct+'% tax estimate you chose and are not tax advice.</p>';}else{var top=lastRanking[0],second=lastRanking[1];vbox.className='verdict-box verdict-go';vbox.innerHTML='<strong>Best estimated net year-1 value: '+esc(top.offer.name)+' — '+fmtUSD(top.calc.netYear1)+'</strong>'+'<p>Beats '+esc(second.offer.name)+' by <b>'+fmtUSD(second.gap)+'</b> in estimated year-1 value. '+
+esc(second.offer.name)+' would need roughly <b>'+fmtUSD(second.extraBaseNeeded)+'</b> more base salary to match it (rough: ignores bonus/match scaling and tax brackets). '+'Estimates only — compare the written offer letters, vesting schedules and benefit details.</p>';}}
+setText('offerCount','Comparing '+state.offers.length+' offers'+(DEMO&&DEMO_LIMITS?' · trial limit '+state.offers.length+'/'+DEMO_LIMITS.maxOffers:'')+' · all values USD per year unless noted.');}
+function renderFollow(){var today=todayIso();var items=[];for(var i=0;i<state.apps.length;i++){var a=state.apps[i];if(a.stage==='rejected'||a.stage==='ghosted')continue;if(!a.follow)continue;var f=followInfo(a,today);items.push({app:a,f:f});}
+items.sort(function(x,y){return(x.f.days===null?99999:x.f.days)-(y.f.days===null?99999:y.f.days);});var overdue=0,dueToday=0,soon=0,later=0;var html='';for(var j=0;j<items.length;j++){var it=items[j];if(it.f.state==='overdue')overdue++;else if(it.f.state==='today')dueToday++;else if(it.f.state==='soon')soon++;else later++;html+='<div class="follow-item'+(it.f.state==='overdue'?' over':'')+'" data-id="'+esc(it.app.id)+'">'+'<div><b>'+esc(it.app.company)+' — '+esc(it.app.role)+'</b><span class="cell-sub">'+stagePill(it.app.stage)+' · follow-up '+esc(it.app.follow)+'</span></div>'+'<div class="row tight"><span class="due-pill '+it.f.cls+'">'+esc(it.f.label)+'</span>'+'<button type="button" class="mini-btn" data-act="snooze" data-id="'+esc(it.app.id)+'">Snooze 7d</button></div>'+'</div>';}
+setHtml('followList',html);setHtml('followKpi','<div class="kpi"><span>Overdue</span><strong class="'+(overdue?'neg':'')+'">'+overdue+'</strong></div>'+'<div class="kpi"><span>Due today</span><strong>'+dueToday+'</strong></div>'+'<div class="kpi"><span>Next 7 days</span><strong>'+soon+'</strong></div>'+'<div class="kpi"><span>Later</span><strong>'+later+'</strong></div>');if(el('followEmpty'))el('followEmpty').hidden=items.length>0;}
+function renderDataSummary(){setText('dataSummary','Saved: '+state.apps.length+' applications · '+state.offers.length+' offers · stored in this browser only.');}
+function renderAll(){renderKpis();renderApps();renderOffers();renderFollow();renderDataSummary();}
+function loadSample(){var apps=(SAMPLE&&Array.isArray(SAMPLE.apps))?SAMPLE.apps:[];var offs=(SAMPLE&&Array.isArray(SAMPLE.offers))?SAMPLE.offers:[];var addedA=0,addedO=0,cutA=0,cutO=0;for(var i=0;i<apps.length;i++){if(DEMO&&DEMO_LIMITS&&state.apps.length>=DEMO_LIMITS.maxApps){cutA=apps.length-i;break;}
+var a=normalizeApp(apps[i]);if(!a||!a.company)continue;a.id=newId('a');state.apps.push(a);addedA++;}
+for(var j=0;j<offs.length;j++){if(DEMO&&DEMO_LIMITS&&state.offers.length>=DEMO_LIMITS.maxOffers){cutO=offs.length-j;break;}
+var o=normalizeOffer(offs[j]);if(!o||!o.name)continue;o.id=newId('o');state.offers.push(o);addedO++;}
+saveState();renderAll();if(cutA>0||cutO>0){toast('Trial loaded '+addedA+' applications and '+addedO+' offers (limits applied).');var note=el('demoLimitNote');if(note&&cutA>0){note.hidden=false;note.textContent='Free trial loads up to '+(DEMO_LIMITS?DEMO_LIMITS.maxApps:5)+' applications ('+addedA+' loaded, '+cutA+' skipped). The full version ($12) unlocks unlimited applications.';}
+var onote=el('offerLimitNote');if(onote&&cutO>0){onote.hidden=false;onote.textContent='Free trial compares up to '+(DEMO_LIMITS?DEMO_LIMITS.maxOffers:2)+' offers ('+addedO+' loaded, '+cutO+' skipped). The full version ($12) unlocks unlimited offers.';}}else{toast('Sample pipeline loaded — '+addedA+' applications and '+addedO+' offers.');}
+return{apps:addedA,offers:addedO,skippedApps:cutA,skippedOffers:cutO};}
+function csvSafe(v){if(typeof v==='number')return String(v);var s=String(v===null||v===undefined?'':v);if(/^[=+\-@\t\r]/.test(s))s="'"+s;if(/[",\r\n]/.test(s))s='"'+s.replace(/"/g,'""')+'"';return s;}
+function joinCsv(rows){var out=[];for(var i=0;i<rows.length;i++){var line=[];for(var j=0;j<rows[i].length;j++)line.push(csvSafe(rows[i][j]));out.push(line.join(','));}
+return'\ufeff'+out.join('\r\n')+'\r\n';}
+function exportAppsCsvText(){var head=['#','Company','Role','Stage','Source','Location','Mode','Applied','Next follow-up','Follow-up status','Salary min','Salary max','Contact name','Contact email','Resume version','Job URL','Notes','Updated'];var rows=[head];var today=todayIso();for(var i=0;i<state.apps.length;i++){var a=state.apps[i];rows.push([i+1,a.company,a.role,(STAGES[a.stage]||{}).label||a.stage,a.source,a.location,a.mode,a.date,a.follow,followInfo(a,today).label,a.salaryMin,a.salaryMax,a.contactName,a.contactEmail,a.resumeVer,a.url,a.notes,a.updatedAt]);}
+return joinCsv(rows);}
+function exportOffersCsvText(){var head=['Rank','Employer','Base','Bonus %','Bonus $','Sign-on','Equity/yr','401k match %','401k match $','Health premium','PTO days','PTO value','Relocation','Other','Commute cost','Tax % (est.)','Est. tax','Gross year-1 total','Net year-1 value','Recurring net (yr 2+)','Gap to best','Extra base needed to match best'];var rows=[head];var rk=rankOffers(state.offers);for(var i=0;i<rk.length;i++){var r=rk[i],o=r.offer,c=r.calc;rows.push([r.rank,o.name,c.base,o.bonusPct,c.bonus,c.signOn,c.equityYr,o.matchPct,c.match,c.health,c.ptoDays,c.ptoValue,c.reloc,c.other,c.commute,c.taxPct,c.estTax,c.year1Total,c.netYear1,c.recurringNet,r.gap,r.extraBaseNeeded]);}
+return joinCsv(rows);}
+function exportJsonText(){var payload={app:'careertrack-os',version:1,exportedAt:new Date().toISOString(),apps:state.apps,offers:state.offers,settings:state.settings};var lic=getLicenseMeta?getLicenseMeta():null;if(lic){payload._license={product:'g15',program:'g15_jobtracker_global',licensedTo:lic.maskedEmail,orderNo:lic.orderNo,deviceLabel:lic.deviceLabel,deviceLimit:lic.maxDevices,notice:'Buyer-only license — no copying or redistribution'};}
+return JSON.stringify(payload,null,2);}
+function importJsonText(text){if(DEMO_LIMITS)return{ok:false,locked:true,error:(DEMO_MSG&&DEMO_MSG.restore)||'locked'};var o;try{o=JSON.parse(String(text));}catch(e){return{ok:false,error:'Not valid JSON.'};}
+if(!o||typeof o!=='object')return{ok:false,error:'Not a CareerTrack OS backup file.'};if(o.app!=='careertrack-os')return{ok:false,error:'App mismatch (expected careertrack-os).'};if(o.version!==1)return{ok:false,error:'Unsupported version.'};var addedA=0,addedO=0,skipped=0;if(Array.isArray(o.apps)){for(var i=0;i<o.apps.length;i++){var a=normalizeApp(o.apps[i]);if(!a||!a.company){skipped++;continue;}
+a.id=newId('a');state.apps.push(a);addedA++;}}
+if(Array.isArray(o.offers)){for(var j=0;j<o.offers.length;j++){var f=normalizeOffer(o.offers[j]);if(!f||!f.name){skipped++;continue;}
+f.id=newId('o');state.offers.push(f);addedO++;}}
+if(o.settings&&typeof o.settings==='object'&&o.settings.taxDefault)state.settings.taxDefault=String(o.settings.taxDefault);saveState();renderAll();return{ok:true,addedApps:addedA,addedOffers:addedO,skipped:skipped};}
+function downloadText(filename,text,mime){try{var blob=new Blob([text],{type:mime||'text/plain;charset=utf-8'});var url=URL.createObjectURL(blob);var a=document.createElement('a');a.href=url;a.download=filename;a.style.display='none';document.body.appendChild(a);a.click();setTimeout(function(){try{document.body.removeChild(a);URL.revokeObjectURL(url);}catch(e){}},400);return true;}catch(e2){toast('Download failed.');return false;}}
+function safeFileStem(){return'CareerTrackOS_'+todayIso().replace(/-/g,'');}
+function printLegalBlock(){return'<div class="pr-disclaimer"><b>Legal notice — LTRIP CO., LTD.</b><br>'+'1. Not career, legal, tax or financial advice: this is informational job-search organizer and arithmetic software — not a recruiter, career coach, attorney, accountant or financial adviser.<br>'+'2. Estimates only: salary, bonus, equity, 401(k) match, health premium, PTO value, commute and tax rate are assumptions you enter; estimated tax is a flat percentage and ignores brackets, deductions, caps and vesting. Verify with written offer letters, HR and official tax sources.<br>'+'3. Limitation of liability: LTRIP CO., LTD. disclaims all liability for any loss, missed opportunity, tax or decision made in reliance on this tool.<br>'+'© 2026 LTRIP CO., LTD. (Business Registration No. 844-88-02027) · https://ellootools.com · ellootools@gmail.com · Unauthorized copying, distribution or resale is prohibited.</div>';}
+function buildReportHTML(){var today=todayIso();var h='';h+='<div class="pr-h1">CareerTrack OS v1.0 — Job Search Report</div>';h+='<div class="pr-meta">Printed '+esc(nowStr())+' · '+state.apps.length+' applications · '+state.offers.length+' offers · Estimates only, not career, legal, tax or financial advice.</div>';var active=0,interviewing=0,offerCount=0,overdue=0;for(var i=0;i<state.apps.length;i++){var a=state.apps[i];if(a.stage!=='rejected'&&a.stage!=='ghosted')active++;if(a.stage==='interview'||a.stage==='offer')interviewing++;if(a.stage==='offer')offerCount++;if(a.stage!=='rejected'&&a.stage!=='ghosted'&&followInfo(a,today).state==='overdue')overdue++;}
+h+='<div class="pr-sec"><h3>1. Pipeline summary</h3><table class="pr-tbl"><tbody>'+'<tr><th>Applications</th><td>'+state.apps.length+'</td><th>Active</th><td>'+active+'</td></tr>'+'<tr><th>Interviewing</th><td>'+interviewing+'</td><th>Offers</th><td>'+offerCount+'</td></tr>'+'<tr><th>Overdue follow-ups</th><td>'+overdue+'</td><th>Report date</th><td>'+esc(today)+'</td></tr>'+'</tbody></table></div>';h+='<div class="pr-sec"><h3>2. Applications</h3><table class="pr-tbl"><thead><tr><th>Company</th><th>Role</th><th>Stage</th><th>Applied</th><th>Follow-up</th><th class="r">Salary range</th><th>Contact</th></tr></thead><tbody>';for(var j=0;j<state.apps.length;j++){var b=state.apps[j];var f=followInfo(b,today);h+='<tr><td>'+esc(b.company)+'</td><td>'+esc(b.role)+'</td><td>'+esc((STAGES[b.stage]||{}).label||b.stage)+'</td><td>'+esc(b.date||'—')+'</td><td>'+esc(b.follow?b.follow+' ('+f.label+')':'—')+'</td><td class="r">'+esc((b.salaryMin||b.salaryMax)?fmtUSD(b.salaryMin)+'–'+fmtUSD(b.salaryMax):'—')+'</td><td>'+esc(b.contactName||'—')+'</td></tr>';}
+h+='</tbody></table></div>';var rk=rankOffers(state.offers);if(rk.length){h+='<div class="pr-sec"><h3>3. Offer comparison (estimated, USD/yr)</h3><table class="pr-tbl"><thead><tr><th>Rank</th><th>Employer</th><th class="r">Base</th><th class="r">Bonus</th><th class="r">Sign-on</th><th class="r">Equity/yr</th><th class="r">401(k)</th><th class="r">Health</th><th class="r">PTO value</th><th class="r">Commute</th><th class="r">Est. tax</th><th class="r">Net year 1</th></tr></thead><tbody>';for(var k=0;k<rk.length;k++){var r=rk[k],o=r.offer,c=r.calc;h+='<tr><td>'+r.rank+'</td><td>'+esc(o.name)+'</td><td class="r">'+fmtUSD(c.base)+'</td><td class="r">'+fmtUSD(c.bonus)+'</td><td class="r">'+fmtUSD(c.signOn)+'</td><td class="r">'+fmtUSD(c.equityYr)+'</td><td class="r">'+fmtUSD(c.match)+'</td><td class="r">'+fmtUSD(c.health)+'</td><td class="r">'+fmtUSD(c.ptoValue)+'</td><td class="r">-'+fmtUSD(c.commute)+'</td><td class="r">-'+fmtUSD(c.estTax)+'</td><td class="r"><b>'+fmtUSD(c.netYear1)+'</b></td></tr>';}
+h+='</tbody></table>';if(rk.length>1)h+='<p style="font-size:9.5px;margin-top:4px">Best estimated net year-1 value: <b>'+esc(rk[0].offer.name)+' ('+fmtUSD(rk[0].calc.netYear1)+')</b>, ahead of '+esc(rk[1].offer.name)+' by '+fmtUSD(rk[1].gap)+'. Flat tax rate estimate — not tax advice.</p>';h+='</div>';}
+var fl=[];for(var m=0;m<state.apps.length;m++){var ap=state.apps[m];if(ap.stage==='rejected'||ap.stage==='ghosted')continue;if(!ap.follow)continue;fl.push({app:ap,f:followInfo(ap,today)});}
+fl.sort(function(x,y){return(x.f.days||0)-(y.f.days||0);});if(fl.length){h+='<div class="pr-sec"><h3>4. Follow-up queue</h3><table class="pr-tbl"><thead><tr><th>Company</th><th>Role</th><th>Follow-up date</th><th>Status</th><th>Notes</th></tr></thead><tbody>';for(var n=0;n<fl.length;n++)h+='<tr><td>'+esc(fl[n].app.company)+'</td><td>'+esc(fl[n].app.role)+'</td><td>'+esc(fl[n].app.follow)+'</td><td>'+esc(fl[n].f.label)+'</td><td>'+esc(fl[n].app.notes||'')+'</td></tr>';h+='</tbody></table></div>';}
+h+=printLegalBlock();h+=printWatermarkHtml();return h;}
+function printNow(){var pa=el('printArea');if(!pa)return;pa.innerHTML=buildReportHTML();try{window.print();}catch(e){}}
+function bindEvents(){function on(id,ev,fn){var e=el(id);if(e)e.addEventListener(ev,fn);}
+on('sampleBtn','click',loadSample);on('heroSampleBtn','click',function(){loadSample();var s=el('appSection');if(s)s.scrollIntoView({behavior:'smooth'});});on('appAddBtn','click',function(){var a=readAppForm();if(!a.company){toast('Company is required.');return;}
+if(!a.role){toast('Role is required.');return;}
+if(a.date&&!validDate(a.date)){toast('Applied date must be a valid date (YYYY-MM-DD).');return;}
+if(val('aFollow')&&!a.follow){toast('Follow-up date must be a valid date (YYYY-MM-DD).');return;}
+if(editingAppId){var r=updateApp(editingAppId,a);if(!r.ok){toast(r.error||'Update failed.');return;}
+toast('Application updated.');resetAppForm();renderAll();}else{var r2=addApp(a);if(!r2.ok){toast(r2.error||'Could not add application.');return;}
+toast('Application added.');resetAppForm();renderAll();}});on('appCancelBtn','click',function(){resetAppForm();});on('appBody','click',function(ev){var t=ev.target;if(!t||!t.getAttribute)return;var act=t.getAttribute('data-act'),id=t.getAttribute('data-id');if(!act||!id)return;if(act==='edit'){for(var i=0;i<state.apps.length;i++){if(state.apps[i].id===id){var a=state.apps[i];editingAppId=id;setText('appFormTitle','Edit application — '+a.company+' · '+a.role);if(el('appAddBtn'))el('appAddBtn').textContent='Save changes';if(el('appCancelBtn'))el('appCancelBtn').hidden=false;if(el('aCompany'))el('aCompany').value=a.company;if(el('aRole'))el('aRole').value=a.role;if(el('aStage'))el('aStage').value=a.stage;if(el('aSource'))el('aSource').value=a.source;if(el('aLocation'))el('aLocation').value=a.location;if(el('aMode'))el('aMode').value=a.mode;if(el('aDate'))el('aDate').value=a.date;if(el('aFollow'))el('aFollow').value=a.follow;if(el('aSalaryMin'))el('aSalaryMin').value=a.salaryMin?String(a.salaryMin):'';if(el('aSalaryMax'))el('aSalaryMax').value=a.salaryMax?String(a.salaryMax):'';if(el('aContactName'))el('aContactName').value=a.contactName;if(el('aContactEmail'))el('aContactEmail').value=a.contactEmail;if(el('aResumeVer'))el('aResumeVer').value=a.resumeVer;if(el('aUrl'))el('aUrl').value=a.url;if(el('aNotes'))el('aNotes').value=a.notes;var form=el('appFormBox');if(form&&form.scrollIntoView)form.scrollIntoView({behavior:'smooth',block:'center'});break;}}}else if(act==='del'){var r=removeApp(id);if(r.ok){if(editingAppId===id)resetAppForm();toast('Application deleted.');renderAll();}}});on('stageFilter','change',renderApps);on('appSearch','input',renderApps);on('appSort','change',renderApps);on('appClearFilterBtn','click',function(){if(el('stageFilter'))el('stageFilter').value='all';if(el('appSearch'))el('appSearch').value='';if(el('appSort'))el('appSort').value='follow';renderApps();});on('offerAddBtn','click',function(){var o=readOfferForm();if(!o.name){toast('Employer name is required.');return;}
+if(!(o.base>0)){toast('Base salary must be greater than 0.');return;}
+var r=addOffer(o);if(!r.ok){toast(r.error||'Could not add offer.');return;}
+toast('Offer added.');resetOfferForm();renderAll();});on('offerClearBtn','click',function(){resetOfferForm();resetOfferForm();});on('offerGrid','click',function(ev){var t=ev.target;if(!t||!t.getAttribute)return;if(t.getAttribute('data-act')==='del-offer'){var id=t.getAttribute('data-id');var r=removeOffer(id);if(r.ok){toast('Offer removed.');renderAll();}}});on('followList','click',function(ev){var t=ev.target;if(!t||!t.getAttribute)return;if(t.getAttribute('data-act')==='snooze'){var id=t.getAttribute('data-id');var r=snoozeApp(id,7);if(r.ok){toast('Snoozed 7 days → '+r.follow);renderAll();}}});on('printReportBtn','click',printNow);on('exportJsonBtn','click',function(){if(DEMO_LIMITS){toast((DEMO_MSG&&DEMO_MSG.json)||'');return;}
+downloadText(safeFileStem()+'.json',exportJsonText(),'application/json;charset=utf-8');toast('JSON backup saved.');});on('exportCsvBtn','click',function(){if(DEMO_LIMITS){toast((DEMO_MSG&&DEMO_MSG.csv)||'');return;}
+downloadText(safeFileStem()+'_applications.csv',exportAppsCsvText(),'text/csv;charset=utf-8');toast('Applications CSV saved.');});on('exportOffersCsvBtn','click',function(){if(DEMO_LIMITS){toast((DEMO_MSG&&DEMO_MSG.csv)||'');return;}
+downloadText(safeFileStem()+'_offers.csv',exportOffersCsvText(),'text/csv;charset=utf-8');toast('Offers CSV saved.');});on('restoreBtn','click',function(){var tx=el('restoreText');if(tx&&tx.style.display==='none'){tx.style.display='block';tx.focus();return;}
+var txt=tx?tx.value:'';var r=importJsonText(txt);if(r.locked)toast(r.error||'Locked in trial.');else if(!r.ok)toast(r.error||'Restore failed.');else toast('Restored '+r.addedApps+' applications and '+r.addedOffers+' offers'+(r.skipped?' (skipped '+r.skipped+')':'')+'.');});on('restoreInput','change',function(){var f=this.files&&this.files[0];if(!f)return;var inp=this;try{var fr=new FileReader();fr.onload=function(){var r=importJsonText(String(fr.result||''));if(r.locked)toast(r.error||'Locked in trial.');else if(!r.ok)toast(r.error||'Restore failed.');else toast('Restored '+r.addedApps+' applications and '+r.addedOffers+' offers'+(r.skipped?' (skipped '+r.skipped+')':'')+'.');try{inp.value='';}catch(e){}};fr.readAsText(f,'utf-8');}catch(e){toast('Could not read file.');}});on('resetAllBtn','click',function(){var c=el('resetConfirm');if(c)c.hidden=false;});on('resetNo','click',function(){var c=el('resetConfirm');if(c)c.hidden=true;});on('resetYes','click',function(){state.apps=[];state.offers=[];state.settings=defaultSettings();state.seq=1;editingAppId=null;saveState();resetAppForm();resetOfferForm();renderAll();var c=el('resetConfirm');if(c)c.hidden=true;toast('Saved data cleared.');});}
+function initConsentGate(){var cg=el('consentGate'),chk=el('agreeChk'),btn=el('agreeBtn');if(!cg)return;if(chk&&btn){chk.addEventListener('change',function(){btn.disabled=!chk.checked;});btn.addEventListener('click',function(){try{localStorage.setItem(LS.agreed,'1');}catch(e){}
+cg.hidden=true;});}
+if(isAgreed())cg.hidden=true;else cg.hidden=false;}
+function startApp(){initConsentGate();var y=el('yearNow');if(y)y.textContent=String(new Date().getFullYear());resetAppForm();resetOfferForm();renderAll();}
+var licInfo=null;function getLicenseMeta(){return null;}
+function printWatermarkHtml(){return'<div class="pr-wm pr-wm-trial"><span>Trial version — not the full version</span></div>';}
+var CT=window.CT={version:'1.0',isDemo:function(){return DEMO;},getState:function(){return state;},addApp:addApp,updateApp:updateApp,removeApp:removeApp,snoozeApp:snoozeApp,addOffer:addOffer,removeOffer:removeOffer,computeOffer:computeOffer,rankOffers:rankOffers,followInfo:followInfo,loadSample:loadSample,isoDate:isoDate,addDays:addDays,daysBetween:daysBetween,csvSafe:csvSafe,fmtUSD:fmtUSD,exportJsonText:exportJsonText,importJsonText:importJsonText,exportAppsCsvText:exportAppsCsvText,exportOffersCsvText:exportOffersCsvText,buildReportHTML:buildReportHTML,printReport:printNow,renderAll:renderAll};loadLS();bindEvents();startApp();})();</script>
+<!--TB-SIBLINGS-->
+<section class="tbsib" id="siblings" aria-label="More free tools">
+  <style>*{box-sizing:border-box}
+.tbsib{max-width:1180px;margin:22px auto 0;padding:0 12px 40px;color:#10202f;font-family:inherit}
+.tbsib h2{font-size:15px;margin:0 0 6px}
+.tbsib .tbsib-lead{font-size:12.5px;color:#66788b;line-height:1.6;margin:0 0 10px}
+.tbsib .tbsib-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tbsib a.tbsib-item{display:block;min-width:0;border:1px solid #dbe4ec;border-radius:12px;background:#fff;padding:11px 13px;text-decoration:none;color:inherit}
+.tbsib a.tbsib-item:hover{border-color:#0e9f6e}
+.tbsib a.tbsib-item b{display:block;font-size:13px;line-height:1.35;color:#10202f}
+.tbsib a.tbsib-item span{display:block;font-size:12px;line-height:1.55;color:#66788b;margin-top:2px}
+@media(max-width:620px){.tbsib .tbsib-grid{grid-template-columns:1fr}}
+@media print{.tbsib{display:none !important}}
+</style>
+  <h2>More free tools</h2>
+  <p class="tbsib-lead">Tools that go well together. All run in your browser with no install or account, and nothing you type is sent to a server.</p>
+  <div class="tbsib-grid">
+    <a class="tbsib-item" href="https://lightpia74.github.io/propadmin/" target="_blank" rel="noopener"><b>PropAdmin Pro (EN)</b><span>Landlord & rental property manager: rent ledger, Schedule E, PDF statements</span></a>
+    <a class="tbsib-item" href="https://lightpia74.github.io/solobizos/" target="_blank" rel="noopener"><b>SoloBiz OS (EN)</b><span>Freelancer CRM, projects, invoices & estimated tax in one file</span></a>
+    <a class="tbsib-item" href="https://lightpia74.github.io/freelancepm/" target="_blank" rel="noopener"><b>FreelancePM Pro (EN)</b><span>Client, project, time & invoice OS for freelancers in one HTML file</span></a>
+    <a class="tbsib-item" href="https://lightpia74.github.io/moneyflowone/" target="_blank" rel="noopener"><b>MoneyFlow One (EN)</b><span>Multi-currency budget, subscription & net worth tracker</span></a>
+    <a class="tbsib-item" href="https://lightpia74.github.io/creatorprofit/" target="_blank" rel="noopener"><b>CreatorProfit OS (EN)</b><span>Multi-channel creator income, brand deals, content ROI & tax reserve</span></a>
+    <a class="tbsib-item" href="https://lightpia74.github.io/sellerprofit/" target="_blank" rel="noopener"><b>SellerProfit Pro (EN)</b><span>Amazon, Shopify, Etsy & eBay fees, margins and break-even price</span></a>
+    <a class="tbsib-item" href="https://lightpia74.github.io/receipt2csv/" target="_blank" rel="noopener"><b>Receipt2CSV (EN)</b><span>Paste receipts, get a clean expense CSV for QuickBooks & Xero</span></a>
+    <a class="tbsib-item" href="https://lightpia74.github.io/craftcost/" target="_blank" rel="noopener"><b>CraftCost Studio (EN)</b><span>Material, BOM, margin & order OS for Etsy and handmade makers</span></a>
+    <a class="tbsib-item" href="https://lightpia74.github.io/debtzero/" target="_blank" rel="noopener"><b>DebtZero Planner (EN)</b><span>Debt payoff simulator: Snowball vs Avalanche, extra payments & debt-free date</span></a>
+    <a class="tbsib-item" href="https://lightpia74.github.io/focusblock/" target="_blank" rel="noopener"><b>FocusBlock ADHD OS (EN)</b><span>Brain dump, Pick ONE next step, visual timer & micro-steps</span></a>
+    <a class="tbsib-item" href="https://lightpia74.github.io/localpdf/" target="_blank" rel="noopener"><b>LocalPDF Studio (EN)</b><span>Merge, split, rotate, watermark & sanitize PDFs in your browser</span></a>
+    <a class="tbsib-item" href="https://lightpia74.github.io/biztemplates-en/" target="_blank" rel="noopener"><b>Business Templates OS (EN)</b><span>12 practical business templates in one offline HTML file</span></a>
+    <a class="tbsib-item" href="https://lightpia74.github.io/aiplaybook-en/" target="_blank" rel="noopener"><b>AI Work Playbook (EN)</b><span>63 practical AI prompts for 7 roles — auto-fill variables, one-click copy</span></a>
+    <a class="tbsib-item" href="https://lightpia74.github.io/freelancetax/" target="_blank" rel="noopener"><b>Freelance Tax Kit (EN)</b><span>1099 and self-employment tax, quarterly estimates & reserve tracker</span></a>
+  </div>
+</section>
+<!--/TB-SIBLINGS-->
+
+</body>
+</html>
